@@ -2,65 +2,47 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30610606A31C
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 12:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C23606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 16:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbszWd0v
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RGgr6Pcm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jcn8d2TTRz2yLY;
-	Sun, 29 Nov 2026 23:51:29 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795956689;
-	cv=none; b=WqKdc9Ah4l9K0eqUbk5Tfg0X2zgOR3KX4w+iz5A4YhWOOGPhsDWmThwWFJ/kGIrHxdHEmETGTMqBvQCUun2H9iyj/4p7XkzEBpX8WF5gZwq+NHzkXeVNj1YOy8KOQg+TyxOkK1U31oYSomX6O4Tc5GIOl5inW4Y0msjq1WCpruPLjW33ngGzRBVO0SFTXW5Rc3VY5VC6spBOmwD+D8RTHKxXnv8TjNqJLG1/4E6yGlJ/3bqb7tKY44hTDrDUYmpkpl4B+iCzibB3J81mtXd49euIEMa3E6dnX9k+zRIftvfRKpZkI6WTBpS2vF6LEqNws0Gf0RvFSlu7aXf/7Wm4dg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jcszz2VtDz2xSl;
+	Mon, 30 Nov 2026 03:29:19 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795969759;
+	cv=none; b=S3kG3Ax8nDcIXCTk4K5trRgxdplJPiJNIdDckw2XRKazy+wYRm6Z975BbnowMrZYFYM/JmWkDfbt+txhmrPfQnCrfunNktC7aGKt2Wqdeqgd51CSJB1PcIYrpG5epIejurGInpQPBMQW+CEK16BVqANDFSce79hGCp4M6+wkiaSwREicXUsh9Dsoo99XxhlInbnaFMHDRyncaw6UlMQn6Y6C+9ZHxh69b4tYwTbqkrXErUDyy+0D9/ES1Oo09qihqB0ntSn9tfKEwFGJHuoDy8OMJW/aWdE/ru1zmrB5O1WpKaoz7qJ+obDJd0aFx1TYSR3iF0af+XNwitrELSzWkQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795956689; c=relaxed/relaxed;
-	bh=WAm20ebaevTxa6wyIRlzT8uZBDCX1wfc9I26y7AbmAc=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=c3qkAQBTKdJE1l1n6JGLaq9KHbMb7D39uaSHEra6XZ902vjEvb8frOhnt2TQEUI7R5ZxE7iATp9ko8aP8u0oMuAGG9cMzpF4tYBZXXhcDOMK3t2ZzkWX7829ZSj7ZjuIu0oGvBkNuxxNbyoBWHgdZeqRARbQLKTvbArstpd1mASkv6MGU2nbmSq+S5S+20TwGWF7FcHDCc3fJwdtnyohVhqp3i9MWWOA9OMY/SQKroEEQiS7okTW7mhcdTVSTzNJ135eKSjIED27/SE+L/q0hK8dZQeDIstCjMpl/h6VKNgWh1lCb/i2vmSHiNbNBuMirl0BWTYExw1LXNOQ5aHqtw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbszWd0v; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1795969759; c=relaxed/relaxed;
+	bh=3wj089gH1NYmhzCxnDyTUgPSJGhM5/g94iaEBn+OzHs=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=gE68ysWo+vimGCcYwnW25+/GEphN+Xv1UruRTth+CGP8xNmOUpgUmyz7F5mo/uMatfW5erAg4UjADLVDIriR/0fi8w3boa84tIaIdCxZU6pJFLMDv/ihTXRbQLVC7kuVcJ0rsaXYfN0ZlIGJdTMTWX1UInffrfPA2xJeOQUOottkShyplI8c2Iot2uGhKOO/SzqI+So6Fcnva4BnUa6hWDeO68OMKmnxRay/3bbSZJeBwmycHc+8P5aqmPGewt0678XtrQlECybpTp/FtXqCjPFmiUWYEkqKWge7nu+sLb7zyBI6mI8FaFG4QY3WXz51o4/AEh4N9uimlv2ERutIww==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RGgr6Pcm; dkim-atps=neutral; spf=pass (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=liguangshuo@mail.sdu.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=mail.sdu.edu.cn
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbszWd0v;
+	dkim=pass (1024-bit key; unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RGgr6Pcm;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=mail.sdu.edu.cn (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=liguangshuo@mail.sdu.edu.cn; receiver=lists.ozlabs.org)
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcn8c5p25z2yKn
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 23:51:28 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 52F184195F;
-	Sun, 29 Nov 2026 12:51:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33511F000C1;
-	Sun, 29 Nov 2026 12:51:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956687;
-	bh=WAm20ebaevTxa6wyIRlzT8uZBDCX1wfc9I26y7AbmAc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RbszWd0voEodGDIG3EnVmIkLodgh6q+fLyTMC0+Jk0opra3Jn6UQzB/dSGV6LwEOk
-	 1iMSU135hUrbnnKi6M2CBlQSvQZZdX9N30r4sSJRXwRabm6AccCRHqYRNlExCmc+yb
-	 wflzDUUMrYQAbqjn69xMnXdwuZdlMVsfrozIi1Ylv6SvXbG1znIPXCx1HhwNsUhQnZ
-	 qFoXbDt6l9E5wwZ8kKpV1xjGAcgZ+sCiphw5GgayuzHM3mVelY5t2SvtFkfVUddNns
-	 tgnL3aehk87sLrIhpbDaksyC9K3owwJ8T7P3cTFZ2ajqwxWefwSe5BKrwPIh+yRrnz
-	 2NCDX8ReNaedg==
-From: Thorsten Blum <blum@kernel.org>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	Jean Delvare <khali@linux-fr.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcszx15G8z2xGF
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 03:29:16 +1100 (AEDT)
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566456069;
+	Mon, 30 Nov 2026 00:29:05 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: qiang.zhao@nxp.com,
+	chleroy@kernel.org,
+	leoyang.li@nxp.com,
+	linux@rasmusvillemoes.dk,
+	timur@kernel.org
 Cc: linuxppc-dev@lists.ozlabs.org,
-	Thorsten Blum <blum@kernel.org>
-Subject: [PATCH 3/3] macintosh/windfarm: Return -ENOMEM on LM75 allocation failure
-Date: Sun, 29 Nov 2026 13:50:40 +0100
-Message-ID: <20261129125037.1173191-8-blum@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129125037.1173191-5-blum@kernel.org>
-References: <20261129125037.1173191-5-blum@kernel.org>
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] soc: fsl: qe: Disable manual unbind of the interrupt controller
+Date: Mon, 30 Nov 2026 00:29:03 +0800
+Message-ID: <20261130-7242f82796-u42-0@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -74,36 +56,52 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=764; i=blum@kernel.org; h=from:subject; bh=rFnNIMGFSakefG3FtriKVr00UrIpumoDX/lKtDzELlc=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNk88ktKwgqnMMhs/H5h+232iV/erCl4/WSXUO7CZ5ce6 T/fc6HlWkcpC4MYF4OsmCLLg1k/ZviW1lRuMonYCTOHlQlkCAMXpwBM5E8Sw39np3uR8V//fGz4 tU1plWKbScpp62oR3bC1r/rK/EK/bcpl+J/IVpLQa62wjVNF44bH+uMTVAUV/d/9dpjKweC85tp 6e14A
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-HM-Tid: 0aa22823832203a1kunme8f6892d4a2c7d
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQxpCVh0eGhhCTx5DS08fTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=RGgr6PcmyKMOsUjmuoZXwh8JIKLtWQm8gmNHd5jW+8fNK2fiVYuhYBgYZXKXpc8Z8ekqBuefK4ITaxXq/mYZvFc/cUKVePNtxY3G15m2BAXfKXfqeEHfKMaowDQ1WlICfsyvxdNDOeNveyjth1MXKOQFy86AlaeAa3zuNDQkJm8=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=3wj089gH1NYmhzCxnDyTUgPSJGhM5/g94iaEBn+OzHs=;
+	h=date:mime-version:subject:message-id:from;
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Return -ENOMEM instead of -ENODEV when kzalloc_obj() fails in
-wf_lm75_probe().
+The built-in QUICC Engine interrupt controller leaves its cascaded
+handlers and interrupt domain active when manually unbound. Suppress the
+sysfs bind and unbind attributes so that they cannot outlive the
+controller they dispatch through.
 
-Fixes: 351ca3e31197 ("windfarm: Convert to new-style i2c drivers")
-Signed-off-by: Thorsten Blum <blum@kernel.org>
+This issue was found by our static analysis tool under development.
+
+Fixes: 4e0e161d3cc4 ("soc: fsl: qe: move calls of qe_ic_init out of arch/powerpc/")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- drivers/macintosh/windfarm_lm75_sensor.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/soc/fsl/qe/qe_ic.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/macintosh/windfarm_lm75_sensor.c b/drivers/macintosh/windfarm_lm75_sensor.c
-index 128e9944429a..ad74182242d8 100644
---- a/drivers/macintosh/windfarm_lm75_sensor.c
-+++ b/drivers/macintosh/windfarm_lm75_sensor.c
-@@ -132,7 +132,7 @@ static int wf_lm75_probe(struct i2c_client *client)
- 
- 	lm = kzalloc_obj(struct wf_lm75_sensor);
- 	if (lm == NULL)
--		return -ENODEV;
-+		return -ENOMEM;
- 
- 	lm->inited = 0;
- 	lm->ds1775 = ds1775;
+diff --git a/drivers/soc/fsl/qe/qe_ic.c b/drivers/soc/fsl/qe/qe_ic.c
+index f9fc976a1dd4..71cb44e7d942 100644
+--- a/drivers/soc/fsl/qe/qe_ic.c
++++ b/drivers/soc/fsl/qe/qe_ic.c
+@@ -466,6 +466,7 @@ static struct platform_driver qe_ic_driver =
+ {
+ 	.driver	= {
+ 		.name		= "qe-ic",
++		.suppress_bind_attrs = true,
+ 		.of_match_table	= qe_ic_ids,
+ 	},
+ 	.probe	= qe_ic_init,
+
+base-commit: 9592e3c9af2c97cd7220c22ecab97e0875a0f51a
+-- 
+2.43.0
+
 
