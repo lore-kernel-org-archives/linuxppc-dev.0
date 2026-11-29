@@ -2,50 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A55A6606A31C
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 11:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818D2606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 11:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT1sciqU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLVAolno
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jclBW509Sz2y2T;
-	Sun, 29 Nov 2026 22:22:59 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795951379;
-	cv=none; b=VV40rTrGkQ+SD5UTydZbHM9j9zbXOwbq7Eqku1SrjDTTm7S/Eogi/qKQEJbJ+M1VxQkTd2QpmzS73QbnbLAabZxPhJfUwoTBDzuG4g3tVCGgo4ZgdUU0Zd0e7rRV7hR9eog19fSy+5wM4fP59czL+sjBL6gitP3YqaQb3u4AOjRdONedLJ6aiLIOhocssEBnLQDnOIDwskKGPqy/0Mrg4q46+4PMozSVIWNPXq458TwDBJGRyAuQiRyr16ZL/6hoHl3r6uhCpodCqyFPK/YS7iDs6kG0ImhPMOFDJuJQx1ZkbbEBCWWxsX7Zv1vevIQ4DVcNr4ziRtT2K89xjPRQSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795951379; c=relaxed/relaxed;
-	bh=6qT08H10VeDi7/qCk/+kj8I3OD0qOLCPfKashb/lo7Y=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=jHXT85KzW5hFhwIxmbnYzPLftZ37I97OMpG1fK4gIE+dTBcCpCxCoEwxHP7yMRM3UPXSEIHv1WrYe2mTtEDr5iGicKJwGhDVrBQnhvLHH+yNpBK21xXrVa/K/GD66fIoiONhJb6F/wh1VwmxON45kvOnVBp+k/lf+2yZeEpE7oMAHcwb/8IsNaTNOtcn1DAZM5pfBidOPxO69XB7oPpW7a4shRLdlKY4T7qxkal9WaiO+GEYkQH46PQ8b3cvnPatUdznDavEHjx/sBfFhbXhCGZJew/dfsnLYyGT7qkPGKJ/nddxLrOLU1t54aL7VJoWDXMavd8NCp+TPNsmleXW5Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT1sciqU; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jclC61pYBz2yDs;
+	Sun, 29 Nov 2026 22:23:30 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25" arc.chain=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795937498;
+	cv=pass; b=j1crneQXQW4OkOOgtBD7Szc7yusweqlCt4hcAahlyflSP/u6qAPXTNqDLvFkKB0kET+SC8o1oPlp521Pt2ySENb+3z6J1UCr/JWk5Bxy1HXxdEJl6zNvd4v3APxCysmL/MI31ZAx0Chhmw8+tgmFiZjMu+TrxTjzrRrU3axUvxYV7b9sScJVZZW27UqlMWfFR9wp2Pbvsny7Ayh2rVZUyaI1TFFd3nZfF2elqbXG/bNerYfWXSy/L2OPjl0kspVZRF0oae6L0JJOVy1wTsGVrssf2yyMR5qvPnB7RN3y3u2dB+GdXG6PpCEEM1ADX/YsBqTT0P4GDpobQAqksrv2iQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1795937498; c=relaxed/relaxed;
+	bh=WKDag+nmCHxjS5rIUZIVSEOP09+/pUgvlWFVOHi7vYo=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc; b=HkbgtSV1/tqrxJyZWF/UmmLMNZtFR55UUZNRbghU0E711njRlaECAeeXuXh8J8JzBMnsFe/4xYAOCZ9YDPaMrACEyKZAXgvFmgyHFQjnh8VAOe29w/jNuHp788i8crOF2yRRWnD+oQ4TRJ9L/6Hyv5PGXwG6ccx1OdVBuiW+GCE/BVZZw4lkP9yoGtJQypKArNN9hB1JdPHq8PrD0/65+pFuWyqZTc9jS7oJf0nrLJmmn0o6U8zf72j96BNzH4sbvNxqm3I3qdBs9maJtjiox18N6txeZVbT0DPcJyWGsb0bgvsQNCpwmjZ26KBwv2Plie7t8AKbigSDFtrNnieN7w==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLVAolno; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT1sciqU;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLVAolno;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jclBV5gd7z2xLt
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 22:22:58 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcf3Y2Crbz2xS2
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 18:31:37 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F13FA611AA;
-	Sun, 29 Nov 2026 11:22:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3C21F000C1;
-	Sun, 29 Nov 2026 11:22:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2854C4486D;
+	Sun, 29 Nov 2026 07:31:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937494;
+	b=0gWcACrj19loq0R3hfqkjZhhLuWbYc45iFu5+nlk+9Nt1njkWcE68ypL5nKgq3ZCK0P0
+	 8jKWBaWuwNA2cWCROjA0MFKpILjfDqzjXz0etvZ6iPfAfYEQx0+fbgtEp7g0N7jHPYG3w
+	 DmB7sW7iIlyKXdFZZXcFU+xCK0YAHTbv833lwQNBf0MNJUBiiaAdU3R724SzdurfkzoQw
+	 UHd/C0ebRNfRLu6fhbD36VfDyVwIUmmx2w4UoOpoJIPswaSuIGdGhKrCWPJKDLUNzndaT
+	 qoIhj1t/1V323r7buu7Nj2okbHZX0olekumUEt/FFg2vziYyyH2tNlCqiAfDDTqPS2Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937494;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WKDag+nmCHxjS5rIUZIVSEOP09+/pUgvlWFVOHi7vYo=;
+	b=ggi4VtEgv2ecqcfFd/LYFN21jOww1/F/Pg6L3lwcuUbY6GBu8OM2XBnBsF+ZaW4ecTX8
+	 wJr8ezonhS97e2Yp+GcHTXNCZ8KuLDU/q1gjhTBY2d0OkTV/1tJtm/NlfKQ3NE9c/8PeP
+	 iK1nV7ijwKC91jjn9hDcYJN+82DQSdxRbBYe/PAxG0zQOQqAE9WQldYP4Gin1Vtn1KmQw
+	 znYdvumSsG4KaoOcMvfj2S3THI/8C+kqPp3bYRAa94zkVbbX8DHjFWKftIaxqRZfkqvoD
+	 oDuPYDm6jAT0Y22mQYuoYe4ocSlpbRNTfPk92qoGDs7mdG6ZMtM/dD9+/Q7nlCp8C5Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 167011F00923;
+	Sun, 29 Nov 2026 07:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795951375;
-	bh=6qT08H10VeDi7/qCk/+kj8I3OD0qOLCPfKashb/lo7Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DT1sciqUcpxVyO6fafEH8Cc9sTAMw0AzB3j2H8RRsRF8MjkcucL+efqwesT0nRrNv
-	 OpC/9+Pk4FvAzNFyzPJswnYNy0Yh34+qvHJO/2xV50+XHnQVSlqg8TdTVk3PBEOZTH
-	 tS8niBJZGM2uKrPLmou7oRPS+4JlqerDbZHzSjtDe4sT8ZXMspVT0kyYABlgvK8l0s
-	 ehfJiybt9VilKg5j/FtdeJkUsf4MztB7f3prKbp+N+K2YWMJf4Qzu33Xxd4gokOepY
-	 x8VrN9YGf1y12CnY0GeSf47qLai7f70oEx/zuEGuLwPUYggXvGvDW7JBwMRQYJXuWg
-	 8cihmli7gOgoQ==
-Message-ID: <937939b6-5762-4ec3-a650-6942e5cf61bf@kernel.org>
-Date: Sun, 29 Nov 2026 12:22:49 +0100
+	s=k20260515; t=1795937494;
+	bh=WKDag+nmCHxjS5rIUZIVSEOP09+/pUgvlWFVOHi7vYo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=NLVAolnoR/PETuPhghXpYP0GhgciwgcQ49L6IO3TaFpHRjl2vOROZElTSXZWMai8T
+	 s8kJ7aFCFBzoHc+7xr9GWSIGvWB81ZdYqzmPNz1Zz7OfqHOWPCllQ1f2bdvN7bPPnL
+	 S4GMoDSA4UxFRVRJbQRerO9e906QUhMfsUA3w50rlH7DvhKUUigIwlJIwBa85DjvnR
+	 kYZHwEZp3eHWOFTjf/Ot2S6dWR3OFsKMQgC5ZLTvmJFk6pPxPcX1aIww6YZJYvO4dC
+	 iLNT2JgSvSNP0EiBm8ktMA40MIXNVIin5iKxC7UXr3UeajMsedbZEoJHBf4P59Tktu
+	 fqUIj6vimQGzw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 97D494E3CE;
+	Sun, 29 Nov 2026 07:31:27 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:31:23 +0400
+Subject: [PATCH] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the
+ component is gone
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,131 +89,144 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv3 2/4] powerpc/watchdog: Disable preemption in
- arch_touch_nmi_watchdog()
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
-Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Venkat Rao Bagalkote <venkat88@linux.ibm.com>, linux-kernel@vger.kernel.org,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, stable@vger.kernel.org
-References: <cover.1795441238.git.ritesh.list@gmail.com>
- <8a70fa42449a63a73b8340d3296974cc519b5826.1795441238.git.ritesh.list@gmail.com>
- <awZ2qXSxXPO3XUUb@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
- <o6bdjkq1.ritesh.list@gmail.com>
- <76a1d48f-7425-4cd9-a88b-dbb453c6f95c@kernel.org>
- <jylzkbvr.ritesh.list@gmail.com> <33slw1da.ritesh.list@gmail.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <33slw1da.ritesh.list@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAQBCF4VfRXNsyQ1u8ilywOxgXaAcpeXeLy
+ 6/+cy5QDsIKVXJB4ENUljkC0wTc2M4DG/HRQBlZRCqN0mo8ZmRyKrHIHTvqLcR8DdzL+V3VzW/
+ du4nd9u7hvh8f85QybAAAAA==
+X-Change-ID: 20261129-s2p-d102-329143cec2f6
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937484; l=3503;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=t9WKqhqtxAjT1D9micbQtDx7yLuoTVRocuvK8Sc7Wjo=;
+ b=Z7iMnnpL1xG1hVJj/EHDckCRk3zJnI4xl1gVl4lDKXeB5P0BBUQnt+f1oLttJhgVGWG3jndMA
+ QyFekvvk7nPBXaSha7DI1fvBrqB6oHy/zcOhTjzGTKZj7PHgsVZL1GV
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ritesh,
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Le 28/11/2026 à 14:07, Ritesh Harjani a écrit :
-> 
-> Hi Christophe,
-> 
-> Ritesh Harjani (IBM) <ritesh.list@gmail.com> writes:
-> 
->> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> writes:
->>
->>> Le 25/11/2026 à 10:58, Ritesh Harjani a écrit :
->>>> Mukesh Kumar Chaurasiya <mkchauras@gmail.com> writes:
->>>>
->>>>> On Mon, Nov 23, 2026 at 07:21:51PM +0530, Ritesh Harjani (IBM) wrote:
->>>>>> touch_nmi_watchdog() can be called from preemptible context, e.g.
->>>>>> sysrq-w via /proc/sysrq-trigger. The powerpc implementation uses
->>>>>> smp_processor_id(), so with DEBUG_PREEMPT we get:
->>>>>>
->>>>>>     root@buildroot:/# echo w > /proc/sysrq-trigger
->>>>>>     sysrq: Show Blocked State
->>>>>>     BUG: using smp_processor_id() in preemptible [00000000] code: bash/238
->>>>>>     caller is arch_touch_nmi_watchdog+0x3c/0xd4
->>>>>>     CPU: 0 UID: 0 PID: 238 Comm: bash Not tainted 7.4.0-rc2-00029-g7664547149ae-dirty #126 PREEMPT
->>>>>>     Call Trace:
->>>>>>      dump_stack_lvl+0x138/0x150 (unreliable)
->>>>>>      check_preemption_disabled+0x120/0x158
->>>>>>      arch_touch_nmi_watchdog+0x3c/0xd4
->>>>>>      show_state_filter+0xf0/0x338
->>>>>>      sysrq_handle_showstate_blocked+0x24/0x38
->>>>>>      __handle_sysrq+0x134/0x3a8
->>>>>>      write_sysrq_trigger+0x178/0x22c
->>>>>>      proc_reg_write+0xf4/0x150
->>>>>>      vfs_write+0xfc/0x71c
->>>>>>      ksys_write+0x8c/0x150
->>>>>>      system_call_exception+0x310/0x590
->>>>>>      system_call_vectored_common+0x15c/0x2ec
->>>>>>     ---- interrupt: 3000 at 0x7ffd01755b98
->>>>>>
->>>>>> Unlike the generic version, which only sets a flag, we update the CPU's
->>>>>> timebase stamp and its SMP watchdog pending bit, so a migration in
->>>>>> between touches the state of a CPU we are no longer on.
->>>>>>
->>>>>> Disable preemption across the update. While at it, let's also mark the
->>>>>> function as notrace (since we might be within a tracer when this
->>>>>> function gets called).
->>>>> Do we need to also mark wd_smp_clear_cpu_pending as notrace?
->>>>>
->>>>
->>>> aah yes, I didn't see that there is another function which is not
->>>> inlined. Thanks for spotting that. The reason I added "notrace" was
->>>> mainly to have consistency with kernel/watchdog.c which is due to this
->>>> commit:
->>>>
->>>> cb9d7fd51d9f ("watchdog: Mark watchdog touch functions as notrace")
->>>>
->>>>
->>>> However, after looking more closely now, I don't think we need notrace
->>>> here at all. To simply put, on powerpc, we don't use stop_machine() from
->>>> within arch_ftrace_update_code() like how arch/arm does and besides, I
->>>> think it is even safe for one cpu to be executing the instruction on
->>>> powerpc, while another cpu modifying that atomically.
->>>
->>> But haven't we identified in another discussion that it might be needed
->>> to use stop_machine() ? See
->>> https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fall%2Fqzh06fxn.ritesh.list%40gmail.com%2F&data=05%7C02%7Cchristophe.leroy%40csgroup.eu%7Ca7e4473668e84432906208df4d51244b%7C8b87af7d86474dc78df45f69a2011bb5%7C0%7C0%7C639314683044236632%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=C0E9zD2jpQQUZaWl9COwKyiqLGupuxRB9XlvH0uWjVo%3D&reserved=0
->>>
->>
->> Yes, that is why I also quoted second reason too on why we don't need it
->> on powerpc. But here is the detailed explaination of what I understood -
->> while looking at the history of changes on why "notrace" was added to
->> some arch (like arm or to the generic definition) in the first place.
->>
->> On ARM, ftrace call sites were patched under stop_machine() and the code
->> used to rely on other CPUs not executing any call site meanwhile. (Note
->> that this itself is not needed on PowerPC see commit ee456bb346e7).
->> However, with a THUMB-2 instruction set on ARM, a 4byte instruction is
->> only 2 byte aligned, so while patching the instruction it can result
->> into a 2 x 16bit stores. Now after commit ce4f06dcbb5d ("stop_machine:
->> Touch_nmi_watchdog() after MULTI_STOP_PREPARE"), stopped cpus started
->> calling the watchdog touch functions (which were not marked notrace yet)
->> from multi_cpu_stop(), so a stopped cpu could therefore execute the
->> ftrace call site of those functions between the two stores. This
->> resulted into kernel crashes as seen on ARM while enabling/disabling
->> ftrace on ARM kernels built with THUMB-2 instruction set.
->> Therefore commit cb9d7fd51d9f ("watchdog: Mark watchdog touch functions
->> as notrace") was needed on ARM to fix these crashes.
->>
->> So I still think we don't need a "notrace" on arch_touch_nmi_watchdog()
->> on powerpc, even if tomorrow, we extend the use of stop_machine() for
->> patching usecase, as we discussed on that other thread.
->>
-> 
-> Just wondering if this answer your concerns? I see that others have
-> provided their Tested-by on v4 of this patch series. If that looks ok to
-> you - I was hoping if we could get that series queued up in powerpc's
-> next. Thoughts?
+The component is registered with devm_snd_soc_register_component(), but
+the workqueue used to send messages to the remote core is destroyed by
+hand in remove(). devres unregisters the component only after remove()
+has returned, which unbinds the card and closes any stream that is
+still open. Stopping and freeing that stream goes through
+imx_rpmsg_insert_workqueue() and imx_rpmsg_pcm_hw_free(), which call
+queue_work() and flush_workqueue() on the workqueue that was already
+destroyed.
 
-Yes your response makes sense, i'm fine with it.
+Allocate the workqueue with devm_alloc_ordered_workqueue() before the
+component is registered, so devres destroys it after the component is
+gone, and drop remove() and the error path that are no longer needed.
 
-Christophe
+Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ sound/soc/fsl/imx-pcm-rpmsg.c | 36 +++++++++---------------------------
+ 1 file changed, 9 insertions(+), 27 deletions(-)
+
+diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
+index 6852f49a18ad..266ce3b3d333 100644
+--- a/sound/soc/fsl/imx-pcm-rpmsg.c
++++ b/sound/soc/fsl/imx-pcm-rpmsg.c
+@@ -696,7 +696,7 @@ static void imx_rpmsg_pcm_work(struct work_struct *work)
+ static int imx_rpmsg_pcm_probe(struct platform_device *pdev)
+ {
+ 	struct rpmsg_info *info;
+-	int ret, i;
++	int i;
+ 
+ 	info = devm_kzalloc_obj(&pdev->dev, *info);
+ 	if (!info)
+@@ -707,10 +707,11 @@ static int imx_rpmsg_pcm_probe(struct platform_device *pdev)
+ 	info->rpdev = container_of(pdev->dev.parent, struct rpmsg_device, dev);
+ 	info->dev = &pdev->dev;
+ 	/* Setup work queue */
+-	info->rpmsg_wq = alloc_ordered_workqueue(info->rpdev->id.name,
+-						 WQ_HIGHPRI |
+-						 WQ_UNBOUND |
+-						 WQ_FREEZABLE);
++	info->rpmsg_wq = devm_alloc_ordered_workqueue(&pdev->dev,
++						      info->rpdev->id.name,
++						      WQ_HIGHPRI |
++						      WQ_UNBOUND |
++						      WQ_FREEZABLE);
+ 	if (!info->rpmsg_wq) {
+ 		dev_err(&pdev->dev, "workqueue create failed\n");
+ 		return -ENOMEM;
+@@ -740,27 +741,9 @@ static int imx_rpmsg_pcm_probe(struct platform_device *pdev)
+ 	spin_lock_init(&info->lock[RX]);
+ 	spin_lock_init(&info->wq_lock);
+ 
+-	ret = devm_snd_soc_register_component(&pdev->dev,
+-					      &imx_rpmsg_soc_component,
+-					      NULL, 0);
+-	if (ret)
+-		goto fail;
+-
+-	return 0;
+-
+-fail:
+-	if (info->rpmsg_wq)
+-		destroy_workqueue(info->rpmsg_wq);
+-
+-	return ret;
+-}
+-
+-static void imx_rpmsg_pcm_remove(struct platform_device *pdev)
+-{
+-	struct rpmsg_info *info = platform_get_drvdata(pdev);
+-
+-	if (info->rpmsg_wq)
+-		destroy_workqueue(info->rpmsg_wq);
++	return devm_snd_soc_register_component(&pdev->dev,
++					       &imx_rpmsg_soc_component,
++					       NULL, 0);
+ }
+ 
+ static int imx_rpmsg_pcm_runtime_resume(struct device *dev)
+@@ -832,7 +815,6 @@ MODULE_DEVICE_TABLE(platform, imx_rpmsg_pcm_id_table);
+ 
+ static struct platform_driver imx_pcm_rpmsg_driver = {
+ 	.probe  = imx_rpmsg_pcm_probe,
+-	.remove = imx_rpmsg_pcm_remove,
+ 	.id_table = imx_rpmsg_pcm_id_table,
+ 	.driver = {
+ 		.name = IMX_PCM_DRV_NAME,
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-d102-329143cec2f6
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
 
