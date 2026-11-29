@@ -1,67 +1,70 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF02B606A331
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF09B606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjLb83Vo
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EVtMTfEG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jcz8g5Ttqz2yDc;
-	Mon, 30 Nov 2026 07:22:11 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1245"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795983731;
-	cv=none; b=hFAvFD3mvdL9wDyGS+5zkYOxpt/YkTxFzI2SE7YzmqYu5bQBnXXIskRYLNjbNpcwK1s6wqomi7UQcebw6S0vg88tt+J5tl9c99vu28+2xiHHTNruR6x3fB0/kUeBmq7BfHSQewtT/xma9giYfqCvVAnZX1Kb7fCdRMMWbnarZ86XCuCoTrTd0KnP5sC3ipR45HPdT2hWCtkWd6KuEjGarEbz2h5QmFitDLj15cPwmWOJ9cFah/11v5RfgXgD5B41xbdBTq0cZ8UofhxK/1kPfQMm7a6F7L93hBNGkBPo+aqDyUofjIn0QUXI7NkU7FSyMrWN4a4J/ZLeOk8b8wfrdQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jcz8h67zHz2yMl;
+	Mon, 30 Nov 2026 07:22:12 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1347"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795983732;
+	cv=none; b=Ok+T5+yphSDqqP5sEdnBU3hJ1c+ky0Fqq8blM4oTZRRazz/CpbD3dEc0OzaPFIwhd3Y2qhY5IEJi75UzSXmqv56DzoINNURZDQ4M1inuXB/Wpr2hSpugRW+O+MtCZpgHmUya1YaqUjrCRCE4eg4CCyq/5T5ArlleuOLiFMtBEn3EKDQ8YxOTu1J1jcNyKJxjuYOAu6cSFzOXYc3c06htE28oI2GulexX70ayzg4YtVpD5BZaaX2H/d1uUkUxuWDje4+9FOETdSaRI6mmn0UmXAfqhtN+btJErA8yCdC4ut8nJnEHE+vFI54xy7+gk6VLjxyyvYVINKflTRSlXxcqXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795983731; c=relaxed/relaxed;
-	bh=msyIQ0zByGrOualZNhJ148I8FSacYFmBKjOmZVvRDzM=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=Lcd+dukf4K+rRqOwTw3HeRT/n2TZUUBO/p+eXP+ZHEYxUMO2u7OqA7yOjNrnWhlmVzYLe08b9w7u+eknMktNKANndTfFO0T1njCj7k53UhIMbnqgH3FeHKX1vr1MRhFKwaN/tlWR31vpcTkCPJawL4A9kF3mdjg8pJ7MG2CHavhsmZvE3Vm2X+32vuXIytEMOmMAh1Jd9a0umf1UgAPB7uQ6Y97ybYArni8F+Se3MHpHzKSKnwYTJbx9bszcp7S3xTEjsaaztJRXB3Ho69xGqFHghGJbCaVQMiv9kgnJ4sT4f14LOGtY5tNP7V8SqM6VVJijf1maXpb5xygDgQptcw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjLb83Vo; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1245; helo=mail-dl1-x1245.google.com; envelope-from=3bokmawykdbmbdax6uz77z4x.v75416dg88v-wxe41bcb.7i4tub.7az@flex--surenb.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--surenb.bounces.google.com
+	t=1795983732; c=relaxed/relaxed;
+	bh=CHKBFWl9b3wYYmTM7OhHnzVQ2NjhljiITP8oBlnjhcc=;
+	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
+	 To:Cc:Content-Type; b=PpZQ6tmg2ivagzSstJEpYt86BQHtT34pKntfZSTGxghr6oS1RfVjpO8JawWgN8FfUlEbtYRp30Rw9WeOuTS5A/+NVohjU4iOAyC/iN9VXG3rVdmV2mXXjrYjSBimK70/Ulf1A1s+AzAGl97fU18iEWv8kTUY4VNWVdKSA5Akkwn2yYmTORblJjuk9WbBb4kWh1bT/rSBUzovo/cQuCAXFAgTfZj47bDuACUYG6LPefrrs/pzZa5hI4H7exmp2JuD7lvbSoDrZIW1efPkxlG2Euj4RabQDnUok61BpsR1DahelZ0gqMci9MyiAqL05lGCPekX5CYLliG0V073YHmb0w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EVtMTfEG; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1347; helo=mail-dy1-x1347.google.com; envelope-from=3cikmawykdbudfcz8w19916z.x97638fiaax-yzg63ded.9k6vwd.9c1@flex--surenb.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjLb83Vo;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EVtMTfEG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--surenb.bounces.google.com (client-ip=2607:f8b0:4864:20::1245; helo=mail-dl1-x1245.google.com; envelope-from=3bokmawykdbmbdax6uz77z4x.v75416dg88v-wxe41bcb.7i4tub.7az@flex--surenb.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1245.google.com (mail-dl1-x1245.google.com [IPv6:2607:f8b0:4864:20::1245])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--surenb.bounces.google.com (client-ip=2607:f8b0:4864:20::1347; helo=mail-dy1-x1347.google.com; envelope-from=3cikmawykdbudfcz8w19916z.x97638fiaax-yzg63ded.9k6vwd.9c1@flex--surenb.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1347.google.com (mail-dy1-x1347.google.com [IPv6:2607:f8b0:4864:20::1347])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcz8f1TJ2z2xGF
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 07:22:09 +1100 (AEDT)
-Received: by mail-dl1-x1245.google.com with SMTP id a92af1059eb24-154e9d2d94fso2631116c88.0
-        for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 12:22:09 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcz8g56Hzz2xVY
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 07:22:11 +1100 (AEDT)
+Received: by mail-dy1-x1347.google.com with SMTP id 5a478bee46e88-38531c1a566so8123546eec.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 12:22:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795983727; x=1796588527; darn=lists.ozlabs.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=msyIQ0zByGrOualZNhJ148I8FSacYFmBKjOmZVvRDzM=;
-        b=KjLb83Vo2NaBxmZ0zuM4+whVrfyxft4dB/h9DVmqbIyjk5DcEPBv6Ry1D8/yJfwEie
-         V+auXrasaQtab8HIdTwZ+EqDqkeBQuPLBfh4nGRR0O2WftAU9ygD07C9GXNgrKWSV++p
-         qhh+7tz8FyB/H1Fi8dJUH5ZA3iIRg8SmXUevPl5yHRZnLd1z2gI1WF6mCivOMtalT8sq
-         j6sWhZWSIrG6i04MYp44cBfnbFe+VudYt1+s9nGBQtmLWymdSwUXLZh7fa+geZ16MJlD
-         Nu5lNvMDYBPGbGvrkG8EyIt3sY82AAsQyYeFu61s9wACqsbWMBNJYHGaUj064ZN4ujyh
-         W60w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795983727; x=1796588527;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1795983729; x=1796588529; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=msyIQ0zByGrOualZNhJ148I8FSacYFmBKjOmZVvRDzM=;
-        b=wADVzJi0rNjdOvjQucuv1gyvHq/wRzh7OX5DgyMV1x5DgSxiY+TB+4+r8xDK1bCwDM
-         aM7MQChuNTLnbSlzSPoTU5YXn091PqTTmfxZwoQz7NwozMqQ0SOT+1LtQHhVQOSuYqy4
-         /gQW80JUVhIhV2lE9ZneLSQ4jiC5jYnD2U88I/hb6so4UAqPCJAC9AQ57qpKWqX3G55W
-         gwR6T2fP3M9xBchrsADVw+15WAuF86LzQQ7QM2VeOejf6Xq1aVm2LpU9PK3CL0yy8Cek
-         PPcp7mGbetxt33r/UpIvonId7X/W/IX2F1TEDyFPUFPbSnAGMqvfON2HlZjH70Zwxi7h
-         NPRg==
-X-Forwarded-Encrypted: i=1; AL+hErEVFkPYxgN9jkA16qgV2cxrGZR5tLIe/1h8qtsPEvzdq6qeqyjssLCFhglD0wxEeoccORaoynLAtbBQciw=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+iOWRgsB43634kxVNLgicLZwJ4FjEo28BhwIlsK6tvvsZwdQ1T
-	GGzHSboF1TGJO53/4ot6roFwL0aRnpQwfKTIhY9zYY6SlqfAvOz8WU0m0EOwAzgasqpcVpqwmcE
-	pJFbrwQ==
-X-Received: from dldz13-n2.prod.google.com ([2002:a05:701b:418d:20b0:15d:6b8d:2adc])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b044:10b0:181:73fc:e53
- with SMTP id a92af1059eb24-1b5568e7699mr34510073c88.29.1795983726433; Sun, 29
- Nov 2026 12:22:06 -0800 (PST)
-Date: Sun, 29 Nov 2026 12:22:01 -0800
+        bh=CHKBFWl9b3wYYmTM7OhHnzVQ2NjhljiITP8oBlnjhcc=;
+        b=EVtMTfEGjtrZvMrUHGndsWXi/P9kH/lqsBNuR4x2EYeM3Cz/yQdXUJNdifoKIZB3vd
+         nI3x5/AT/nXmTUow5R0Pkxtg6caPHy/ZJkzT0Yl8P/VTUouVltuYxrdkabomr8c2R5+d
+         /qiqU7Mv3dZVAiyKcR30ZxEWznR9Kz5XZTW66Hf+KxwpIAi/tkI4XUlLgvgCb/bQlOIp
+         ROOLvk+QZTrOqcd7fFQzoBfAOPbPI2Uquzl0FnfT58mt1BoLU/is8ddOo9f2432bhsqR
+         i5C2nRxYh0HZxMVRc+BSb83D8QN0mE/RrItIIJyHIlWd16Mj1bqx5ZEe4d5dAw5x4IZP
+         PKkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795983729; x=1796588529;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CHKBFWl9b3wYYmTM7OhHnzVQ2NjhljiITP8oBlnjhcc=;
+        b=rbiqz43yC7Ki2kuNz1pELJpMLZHwmiq32IgourT5pSW9HuNAs9ipv3j82EK8tiPPLu
+         JmKeguPb9TupdJUSPo4vl3PabNWY3ZDqY9I++YUA/2BrxWX22sSUI7I3hyQBcoq9Z3Vi
+         UID0Hw9YuuNB1fQeyy4eg7xvMr4nxvm+r57jKqclqnWAvsic96DC0sC5QQEzVK/3KCtQ
+         p9tDzJT5wv7Zkv0CsasPSP/LleXXxQ70wIrp8HDesSUJliJnkg1Oq7kkS3OvxPX72czz
+         06dCjjD0Q6r2eClwIJeti8+xprwUFMoDm3l3DZPMsXt1uEHqcOqVZ/qc9KScPPPoeSPc
+         vLVg==
+X-Forwarded-Encrypted: i=1; AL+hErEX1mHFavC9rHI46VjPXgsjxqGz24jPyve3Fk12A/yZW00He3WPj0ANumECLbCpJSouQjG0AB1rRc5FveA=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/cLN3gIpCnV/eDF9tJo+O17gENpPPUPn7M3fdpHSGL+Xc6a0Ky
+	rs5v4dEE7XGos76VkoKbYFzhneXJc+Z0DRuz56U1xg+W6oNyeuG56/YOzxURX40BvTugnR5myCc
+	oxBTGyw==
+X-Received: from dyrp21.prod.google.com ([2002:a05:693c:69d5:b0:36a:e67:fbc2])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:c3aa:b0:385:c28b:a4d5
+ with SMTP id 5a478bee46e88-385c28baffbmr32205191eec.17.1795983728731; Sun, 29
+ Nov 2026 12:22:08 -0800 (PST)
+Date: Sun, 29 Nov 2026 12:22:02 -0800
+In-Reply-To: <20261129202203.1183277-1-surenb@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -75,9 +78,10 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261129202203.1183277-1-surenb@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129202203.1183277-1-surenb@google.com>
-Subject: [RFC PATCH 0/2] mm: separate the fallback to mmap_lock from VM_FAULT_RETRY
+Message-ID: <20261129202203.1183277-2-surenb@google.com>
+Subject: [RFC PATCH 1/2] mm: introduce should_retry_mm_fault() helper
 From: Suren Baghdasaryan <surenb@google.com>
 To: akpm@linux-foundation.org
 Cc: david@kernel.org, willy@infradead.org, ljs@kernel.org, liam@infradead.org, 
@@ -98,72 +102,211 @@ Cc: david@kernel.org, willy@infradead.org, ljs@kernel.org, liam@infradead.org,
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linux-doc@vger.kernel.org, Suren Baghdasaryan <surenb@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VM_FAULT_RETRY is returned from the page fault path for two different
-reasons.  Usually it means that the fault handler had to drop its lock,
-typically to wait for something, and the fault has to be handled again.
-With per-VMA locks it is also returned when the fault can not be handled
-under the per-VMA lock at all and has to be handled under mmap_lock. The
-architecture fault handlers can not tell these two cases apart, so every
-VM_FAULT_RETRY from a fault handled under the per-VMA lock results in a
-retry under mmap_lock.
+Page fault handlers test VM_FAULT_RETRY in the result of handle_mm_fault()
+to decide whether the fault has to be retried.  For a fault that was
+handled under the per-VMA lock, this means falling back to handling it
+under mmap_lock.
 
-This series separates the two cases:
+Introduce should_retry_mm_fault() and use it for these checks in the
+per-VMA lock path of the architecture fault handlers, in
+fault_signal_pending() and in mm_account_fault().  This keeps the set of
+fault codes that request a retry in one place, in preparation for
+splitting VM_FAULT_RETRY into separate codes.
 
-Patch 1 introduces should_retry_mm_fault() and uses it in the per-VMA lock
-path of the architecture fault handlers, in fault_signal_pending() and in
-mm_account_fault() instead of testing VM_FAULT_RETRY directly.
+The checks done after handling the fault under mmap_lock are left
+unchanged.
 
-Patch 2 introduces VM_FAULT_RETRY_LOCK_MM and returns it from the places
-that fall back from the per-VMA lock to mmap_lock: vmf_can_call_fault(),
-__vmf_anon_prepare() and the device private paths in do_swap_page() and
-do_huge_pmd_device_private(). VM_FAULT_RETRY keeps being returned in all
-the other cases.
+No functional change intended.
 
-should_retry_mm_fault() accepts both codes and the architecture fault
-handlers keep retrying under mmap_lock in both cases, so no functional
-change is intended.  The series only makes the reason for the retry
-visible to the callers of handle_mm_fault().
+Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+---
+ arch/arm/mm/fault.c          |  4 ++--
+ arch/arm64/mm/fault.c        |  4 ++--
+ arch/loongarch/mm/fault.c    |  4 ++--
+ arch/powerpc/mm/fault.c      |  4 ++--
+ arch/riscv/mm/fault.c        |  4 ++--
+ arch/s390/mm/fault.c         |  4 ++--
+ arch/x86/mm/fault.c          |  4 ++--
+ include/linux/mm_types.h     | 12 ++++++++++++
+ include/linux/sched/signal.h |  2 +-
+ mm/memory.c                  |  2 +-
+ 10 files changed, 28 insertions(+), 16 deletions(-)
 
-Only the checks in the per-VMA lock path are converted.  The checks done
-after handling a fault under mmap_lock still test VM_FAULT_RETRY, since
-VM_FAULT_RETRY_LOCK_MM is never returned there.
-
-Drivers and filesystems that return VM_FAULT_RETRY are left unchanged.
-panthor_gem_any_fault() might return it after dropping the per-VMA lock
-and waiting, which is treated as a generic retry.
-
-The series is based on mm-unstable.
-
-Suren Baghdasaryan (2):
-  mm: introduce should_retry_mm_fault() helper
-  mm: split VM_FAULT_RETRY_LOCK_MM out of VM_FAULT_RETRY
-
- Documentation/filesystems/porting.rst |  4 ++--
- arch/arm/mm/fault.c                   |  4 ++--
- arch/arm64/mm/fault.c                 |  4 ++--
- arch/loongarch/mm/fault.c             |  4 ++--
- arch/powerpc/mm/fault.c               |  4 ++--
- arch/riscv/mm/fault.c                 |  4 ++--
- arch/s390/mm/fault.c                  |  4 ++--
- arch/x86/mm/fault.c                   |  4 ++--
- include/linux/mm_types.h              | 23 ++++++++++++++++++++++-
- include/linux/sched/signal.h          |  2 +-
- mm/huge_memory.c                      |  2 +-
- mm/hugetlb.c                          |  9 +++++----
- mm/internal.h                         |  2 +-
- mm/memory.c                           | 20 +++++++++++---------
- 14 files changed, 57 insertions(+), 33 deletions(-)
-
-
-base-commit: 890dc639d8a33e674caa7ea9993dbd2416660447
+diff --git a/arch/arm/mm/fault.c b/arch/arm/mm/fault.c
+index 0a09d4ff7718..48e2aa4dbb63 100644
+--- a/arch/arm/mm/fault.c
++++ b/arch/arm/mm/fault.c
+@@ -407,10 +407,10 @@ do_page_fault(unsigned long addr, unsigned int fsr, struct pt_regs *regs)
+ 		goto bad_area;
+ 	}
+ 	fault = handle_mm_fault(vma, addr, flags | FAULT_FLAG_VMA_LOCK, regs);
+-	if (!(fault & (VM_FAULT_RETRY | VM_FAULT_COMPLETED)))
++	if (!should_retry_mm_fault(fault) && !(fault & VM_FAULT_COMPLETED))
+ 		vma_end_read(vma);
+ 
+-	if (!(fault & VM_FAULT_RETRY)) {
++	if (!should_retry_mm_fault(fault)) {
+ 		count_vm_vma_lock_event(VMA_LOCK_SUCCESS);
+ 		goto done;
+ 	}
+diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
+index b22736853fcd..41165beccab0 100644
+--- a/arch/arm64/mm/fault.c
++++ b/arch/arm64/mm/fault.c
+@@ -718,10 +718,10 @@ static int __kprobes do_page_fault(unsigned long far, unsigned long esr,
+ 	}
+ 
+ 	fault = handle_mm_fault(vma, addr, mm_flags | FAULT_FLAG_VMA_LOCK, regs);
+-	if (!(fault & (VM_FAULT_RETRY | VM_FAULT_COMPLETED)))
++	if (!should_retry_mm_fault(fault) && !(fault & VM_FAULT_COMPLETED))
+ 		vma_end_read(vma);
+ 
+-	if (!(fault & VM_FAULT_RETRY)) {
++	if (!should_retry_mm_fault(fault)) {
+ 		count_vm_vma_lock_event(VMA_LOCK_SUCCESS);
+ 		goto done;
+ 	}
+diff --git a/arch/loongarch/mm/fault.c b/arch/loongarch/mm/fault.c
+index 2c93d33356e5..edbf700af18e 100644
+--- a/arch/loongarch/mm/fault.c
++++ b/arch/loongarch/mm/fault.c
+@@ -247,10 +247,10 @@ static void __kprobes __do_page_fault(struct pt_regs *regs,
+ 	}
+ 
+ 	fault = handle_mm_fault(vma, address, flags | FAULT_FLAG_VMA_LOCK, regs);
+-	if (!(fault & (VM_FAULT_RETRY | VM_FAULT_COMPLETED)))
++	if (!should_retry_mm_fault(fault) && !(fault & VM_FAULT_COMPLETED))
+ 		vma_end_read(vma);
+ 
+-	if (!(fault & VM_FAULT_RETRY)) {
++	if (!should_retry_mm_fault(fault)) {
+ 		count_vm_vma_lock_event(VMA_LOCK_SUCCESS);
+ 		goto done;
+ 	}
+diff --git a/arch/powerpc/mm/fault.c b/arch/powerpc/mm/fault.c
+index 806c74e0d5ab..eaadb8023eb2 100644
+--- a/arch/powerpc/mm/fault.c
++++ b/arch/powerpc/mm/fault.c
+@@ -503,10 +503,10 @@ static int ___do_page_fault(struct pt_regs *regs, unsigned long address,
+ 	}
+ 
+ 	fault = handle_mm_fault(vma, address, flags | FAULT_FLAG_VMA_LOCK, regs);
+-	if (!(fault & (VM_FAULT_RETRY | VM_FAULT_COMPLETED)))
++	if (!should_retry_mm_fault(fault) && !(fault & VM_FAULT_COMPLETED))
+ 		vma_end_read(vma);
+ 
+-	if (!(fault & VM_FAULT_RETRY)) {
++	if (!should_retry_mm_fault(fault)) {
+ 		count_vm_vma_lock_event(VMA_LOCK_SUCCESS);
+ 		goto done;
+ 	}
+diff --git a/arch/riscv/mm/fault.c b/arch/riscv/mm/fault.c
+index 04ed6f8acae4..742b2cc3b495 100644
+--- a/arch/riscv/mm/fault.c
++++ b/arch/riscv/mm/fault.c
+@@ -360,10 +360,10 @@ void handle_page_fault(struct pt_regs *regs)
+ 	}
+ 
+ 	fault = handle_mm_fault(vma, addr, flags | FAULT_FLAG_VMA_LOCK, regs);
+-	if (!(fault & (VM_FAULT_RETRY | VM_FAULT_COMPLETED)))
++	if (!should_retry_mm_fault(fault) && !(fault & VM_FAULT_COMPLETED))
+ 		vma_end_read(vma);
+ 
+-	if (!(fault & VM_FAULT_RETRY)) {
++	if (!should_retry_mm_fault(fault)) {
+ 		count_vm_vma_lock_event(VMA_LOCK_SUCCESS);
+ 		goto done;
+ 	}
+diff --git a/arch/s390/mm/fault.c b/arch/s390/mm/fault.c
+index 46d828926009..3056b33496ec 100644
+--- a/arch/s390/mm/fault.c
++++ b/arch/s390/mm/fault.c
+@@ -303,9 +303,9 @@ static void do_exception(struct pt_regs *regs, int access)
+ 		return handle_fault_error_nolock(regs, SEGV_ACCERR);
+ 	}
+ 	fault = handle_mm_fault(vma, address, flags | FAULT_FLAG_VMA_LOCK, regs);
+-	if (!(fault & (VM_FAULT_RETRY | VM_FAULT_COMPLETED)))
++	if (!should_retry_mm_fault(fault) && !(fault & VM_FAULT_COMPLETED))
+ 		vma_end_read(vma);
+-	if (!(fault & VM_FAULT_RETRY)) {
++	if (!should_retry_mm_fault(fault)) {
+ 		count_vm_vma_lock_event(VMA_LOCK_SUCCESS);
+ 		goto done;
+ 	}
+diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
+index aa88370ce739..23edca8f0555 100644
+--- a/arch/x86/mm/fault.c
++++ b/arch/x86/mm/fault.c
+@@ -1341,10 +1341,10 @@ void do_user_addr_fault(struct pt_regs *regs,
+ 		return;
+ 	}
+ 	fault = handle_mm_fault(vma, address, flags | FAULT_FLAG_VMA_LOCK, regs);
+-	if (!(fault & (VM_FAULT_RETRY | VM_FAULT_COMPLETED)))
++	if (!should_retry_mm_fault(fault) && !(fault & VM_FAULT_COMPLETED))
+ 		vma_end_read(vma);
+ 
+-	if (!(fault & VM_FAULT_RETRY)) {
++	if (!should_retry_mm_fault(fault)) {
+ 		count_vm_vma_lock_event(VMA_LOCK_SUCCESS);
+ 		goto done;
+ 	}
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 4c576e24ce42..7a80c904eab9 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1739,6 +1739,18 @@ enum vm_fault_reason {
+ 			VM_FAULT_SIGSEGV | VM_FAULT_HWPOISON |	\
+ 			VM_FAULT_HWPOISON_LARGE | VM_FAULT_FALLBACK)
+ 
++/**
++ * should_retry_mm_fault - Check whether a page fault has to be retried.
++ * @fault: The fault result returned by handle_mm_fault().
++ *
++ * Return: true if the fault was not handled and the caller has to retry it,
++ * false otherwise.
++ */
++static inline bool should_retry_mm_fault(vm_fault_t fault)
++{
++	return !!(fault & VM_FAULT_RETRY);
++}
++
+ #define VM_FAULT_RESULT_TRACE						\
+ 	{ (__force u32)VM_FAULT_OOM,                 "OOM" },		\
+ 	{ (__force u32)VM_FAULT_SIGBUS,              "SIGBUS" },	\
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 0adb51ab1542..9e1334379296 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -448,7 +448,7 @@ static inline int signal_pending_state(unsigned int state, struct task_struct *p
+ static inline bool fault_signal_pending(vm_fault_t fault_flags,
+ 					struct pt_regs *regs)
+ {
+-	return unlikely((fault_flags & VM_FAULT_RETRY) &&
++	return unlikely(should_retry_mm_fault(fault_flags) &&
+ 			(fatal_signal_pending(current) ||
+ 			 (user_mode(regs) && signal_pending(current))));
+ }
+diff --git a/mm/memory.c b/mm/memory.c
+index 90fc7c395124..e0f1aeed713c 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -6876,7 +6876,7 @@ static inline void mm_account_fault(struct mm_struct *mm, struct pt_regs *regs,
+ 	bool major;
+ 
+ 	/* Incomplete faults will be accounted upon completion. */
+-	if (ret & VM_FAULT_RETRY)
++	if (should_retry_mm_fault(ret))
+ 		return;
+ 
+ 	/*
 -- 
 2.56.1.839.g22a8290db9-goog
 
