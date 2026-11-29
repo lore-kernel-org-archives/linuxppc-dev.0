@@ -1,110 +1,95 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E443606A31C
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:57:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D37606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 21:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAuUjkDf
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=QeHhAm0j
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jczxZ33l2z2xVY;
-	Mon, 30 Nov 2026 07:57:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132c"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795970413;
-	cv=none; b=AB8qZFiU9xEM8SqKv9itxvDf9GYV7+cj+LMYvc80yuLnoUCVukkd/F7kyqIN53l/mY8Guekkra0hlMGUfgUS+GYveGYImNqgIcsXg3V1fCjqXSi3xFKZ3nH7T7X1Tg9pyIgy49wJLdMilBAuUCSkmN0chBC2QvvMcUyJxaFdOyeR/c5NrXg8Sm3S6MwCi/uJFIMqYd4yUbtjZ8iAl2PKhma1ys6kxyrSz3N6Aur9dJ4CU2qFPNN1dHjaPSyyrdMqRFU4Xqsxu8alAZtq54CWD3yCoTJUpy7+lOPO5YsjAH7evpauMRWzIfjGBWhjzQW20R+v8G223n/kwXlCm1GZHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795970413; c=relaxed/relaxed;
-	bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=ICa/WmvDbLNbQD3urymvifCIb73sjBFmX3To+oVbj4/bJd+s/PU95+fBFVetj9Ech89kJoffiTKficpI9sgqC0aPDjR2uU2vge0C1oSgCDDZviIPH3vr2NoUrC8b5sBUMNKQbOw/szpkbf1unqD2OwkrWk6Ka80JjatoV8DZPJGz64TauKvbXb/DdZq9pwj8FqYNnBkrsQiIncE+MJ6JzTgOSC9fudN6Uw3AffhCl5wkrxO8ozEWSk0eG41H7F1uqSVSxvKYyv7DaHRoLZL6STSn/SAnRuqc48ZK3/H2gGn4BGuF3hBGAP7taXewzbOYX/D9N8rF73Rn7c7bmXLiYg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAuUjkDf; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132c; helo=mail-dy1-x132c.google.com; envelope-from=tanishdesai37@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jd01w13dgz2xKx;
+	Mon, 30 Nov 2026 08:01:24 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::b12b" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795982624;
+	cv=pass; b=g3O5yJk4kw/qi8TYlr0KM1vseBihmOAaatbXHB/SRqpYkk0MxD5qEkG2QGTWY+UeFVrnp1CKbbnXq+3G3+RHDX2pacqNgJjfOSgrzKyIYpJAXlpPlJB9frobjWq4BEi/23XjRKu8lASPLbQ4x/mqNp6Fzqx67bXBtzcJsUOp7upTdrLmP8srhbQ/KU6wZNrWd3xkyWdFe3uzRSeQLI8uJzsoak0rT/1btlwCmbrRi43Aecnw63QY1qD6+kg7wyivsqqnPymeo6rvmZd/CEr8vfQxaR+k4BP2Z97VAM9jW+s2jpLTjnsYn/1raEyWkF1dpH4hqy0vEYNBrL6xUozPwA==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1795982624; c=relaxed/relaxed;
+	bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
+	h=MIME-Version:In-Reply-To:References:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=muGMtxYJSp/KYWIl5Y1zbiOrTqvudFh7TsFXj1M11YXjQ4xq+oYp5XlcCjtDCjcbP3iTiwkiNQSToR6nb5LVH8B//757WTKCBC7OTMwVCru/PvbRGbjwX0LsyyRPNq3AZgTKFduQ8KMXChnzQkEkkEdoiBpcnP6CE6ND+w1Z1rlI3MZf3H2+UID81tyh2pVOuZ+QGrdYblI9/CJFaorZWfgqaVTP7OVkzbZRZ2YfX9mFB64tIVmNftmzU9OvX3M5d84aUJcSihFnIjQTNKYF2847pqK/mpNY9AY29UC7M/RhnWnEgdcIsZVI6913hr1S+G2sLL3ojvHrDp3HTheGYQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=certik.com; dkim=pass (1024-bit key; unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=QeHhAm0j; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::b12b; helo=mail-yx1-xb12b.google.com; envelope-from=dickson.wu@certik.com; receiver=lists.ozlabs.org) smtp.mailfrom=certik.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=certik.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAuUjkDf;
+	dkim=pass (1024-bit key; unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=QeHhAm0j;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132c; helo=mail-dy1-x132c.google.com; envelope-from=tanishdesai37@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x132c.google.com (mail-dy1-x132c.google.com [IPv6:2607:f8b0:4864:20::132c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=certik.com (client-ip=2607:f8b0:4864:20::b12b; helo=mail-yx1-xb12b.google.com; envelope-from=dickson.wu@certik.com; receiver=lists.ozlabs.org)
+Received: from mail-yx1-xb12b.google.com (mail-yx1-xb12b.google.com [IPv6:2607:f8b0:4864:20::b12b])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jctDX0SqKz2xGF
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 03:40:11 +1100 (AEDT)
-Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-38699cf08dfso12831449eec.1
-        for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 08:40:11 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcylL3WZkz2xKx
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 07:03:40 +1100 (AEDT)
+Received: by mail-yx1-xb12b.google.com with SMTP id 956f58d0204a3-67db763cec7so9740777d50.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 12:03:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795982617; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W/tiUyy0WmdCmXwi63k6NmhVkE0USVqD29egRKEEM1FZ0158s13wc/iiaaczzd2yxE
+         vLQN8Y7e8X6Nkr31CT0jsAG6JYveI7Sf+DnkcNH3/AbmZK6o0C532HTbb28U+WBPMc//
+         RahsZAizfRlVc1tWNUdbHt69tyyTecJI02dWxtL9kXuQTaTJKwD0PMwseisplc7ce4Ag
+         ed84+VvVjquSXvpYiLQIpliIhonECUjLZtRowxOkhitTJxhz1wnExi13OpJlx1toc9Fm
+         8xmRu54fugzNMxsP2f/Mf0E2fp6ETToZRbmyI62L5WQ1VvbXXPQybefpV8alntKS/qv/
+         P05A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
+        fh=ZkMLpibe9Yq42AtYtt1YEB9B2qV4bMF5RG6yM6MHiHU=;
+        b=gvTZLBKeetwk2DEIGvA1HV8yCDdpxhisIZ/Absg+rXZmz0D2EpI8Huo6PEdD1I5una
+         WMo2KqHXhuB/WRacoI0A+o293KydI2osnaWnluxL90fAk7D2vZwpSOosbIStmBiPFPHs
+         HC6O+zAbHSynBwObVoJrPkDuQa1PVSgchXCsRAdHFZeRy6N4kcOvZFxuqA6U89LZsTdr
+         6Y2DlYpSfzuA7prS/hJ7mAT66Tj5E+cL+iKeIIZE5sJA9nFAywSXdOv/3LcHHdYQEFvb
+         spY7/WcJxWhmokvqajzwN5sg+P/LilHmdqgSBvCavqIUudKLpiZBbSCSJX3zmQYK2Wg9
+         q2EQ==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795970409; x=1796575209; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
-        b=NAuUjkDfIhUedXp3ktI3TXuQsnlTtSNfThLrMfCVxDr+QrJVMyMRZl6CBgMgUwm7Ih
-         SEWRWwouE/3FMttetK3TYr0QGid2+9zAf1CFNB6ZjmjgW6TPk5CSJimp0klQgKWcTCk0
-         OgClrP1bnsLv564OxrKrvRXX8Kp1uvYOMOC2t5SLmtZfvuXK7h8LPfICV21mSqCHbSBQ
-         2Do/hedGpkF8SvtfSdjZHQeVxxwKtqCDsby+HSPHmnGhzoHXBx101227RbmHaqPOsflp
-         VjgNESUpoDc8uprOHTTYOssmYxVU/PYQ6mUkfesZjt82dbuq8UYyLKdvBYlsjJDxu/qT
-         YBfg==
+        d=certik.com; s=google; t=1795982617; x=1796587417; darn=lists.ozlabs.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
+        b=QeHhAm0jF8uRHPb7//NRZugA389j1iTpoHPBszM7TMjVWVxWGEexuq4/R0PcFjUKHR
+         bffoHALnCVppEk52Fs6uvFQsLHSjBJtlvdeXp5mk8SOFH1bdyvdgOLYktwGPgXXQaM4h
+         hiePhWc0GH2BkFX4D2+gu4zSX6ev+I/wfDgN4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970409; x=1796575209;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
-        b=E5C5Jfih+YLTTQXl2e6fEd5RjuG82Py4GzSizVKFQa5Vd1yrdr8niXbnBQObA9M6Re
-         GEH01Wa3VgTWZ8c6CkojkQkzB/C0EIg5EBoz9TGZNDsfzVN5SQsAdDVKhTDtj/+fepxF
-         cGLydXJ/gMC43bczjtgL7RSa/kxE64QX5Ckkq9XZsjncv4Isd3XuXxbFh9r5fpUGkXYl
-         25t2DNdCGRXuqpmXJAe2Jn2ytF5S1EszUY9RXgYM1Z/GhQxqzDCc+N5b5CCZ2lHrehPR
-         VlVdRlOdNp+/2z+Xsi/F7MLDMuIc88qwvHFVLefMlj/DWz8w0yXguFNg9e1XKXWTSROM
-         K/6A==
-X-Forwarded-Encrypted: i=1; AL+hErFkgqwqJuRx4S4916DWpS2iRYzYJY5ayZztp0IFUh+xM5kyyAzhOyWUbXu2kEU74SGns7EBZaZrNeFxgKw=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+S/54Caz+tIUdMOzCg/dTP4k73VqT9+1BOUO2QqDdB2KRD0kxv
-	n3RYWQgst5oLSAJ5pvbEkOxpt2PPZMAezCeXi2aYD5TKXNO7eDw+1pT/
-X-Gm-Gg: AZFdTZca0z1rfckfiIBCGS5c0fmpQvo/fn0In5DsDOwTs5l4lMjoeNswSBC2jjgLtlj
-	rzlLxrmn1ABBeZivo5o0oESlfKcGUhPe8mudf3JNdUhsDOVEW8V+joxye3ehMQtqkESbx2hLyjL
-	8DYpYoF5U3471RwZMfSikzhHQMAXxd2rWo6W5Wwx37bgWuscEHwrPqE3MBPjW3mcpp+JcKUhaMW
-	oceXUpEUzaCf7sq3Oq0erZuwdfc+I3kC0CU8C+PPcOpOn26mHVU6Hy6VzN+NAHhuZ46BkoYjfcP
-	/pmj5mtrVv197z/m3koShAmRTvsFumEcS/CnUsmVDvt7oa4EkfMGqXYptPt95rYJevuqAyCyUjo
-	mDPO00xBtYkVyunQG0lLA+jHNdkVFdAE1tdVEAYB8vPfRJwJZ0/Yk1DD+zkwT5JqWMbR7JLnADB
-	0yKH3+t6GQ8l2HkDUeZzsk03BbBnknbZzJqHdcJuVKAbsFypkQ5Iq7udLHhGstIgc7X/lQ6Tjxw
-	3h+QU0gOtGKjfESuDekE8ETnPTamzRlin2+aGyl7knXNMUjfWz/VWWO9EWXn9OfcCJxexQYJFt4
-	re85p33aQwv7IZIZUlL6sMzmptVrndaqH49ZFE/t0xOZYw7e1sDogRriplIPam2KCSkwOsuMcZ8
-	YvxEtfb2LGY7SWVdG
-X-Received: by 2002:a05:7300:1909:b0:383:f646:9feb with SMTP id 5a478bee46e88-3856c4b8304mr45182748eec.2.1795970408517;
-        Sun, 29 Nov 2026 08:40:08 -0800 (PST)
-Received: from dev ([223.181.113.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm51901718eec.17.2026.11.29.08.39.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:40:07 -0800 (PST)
-From: Tanish Desai <tanishdesai37@gmail.com>
-To: dwmw2@infradead.org
-Cc: joro@8bytes.org,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	thomas.lendacky@amd.com,
-	ashish.kalra@amd.com,
-	michael.roth@amd.com,
-	nsaenz@amazon.com,
-	anelkz@amazon.de,
-	James.Bottomley@HansenPartnership.com,
-	huibo.wang@amd.com,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	kvm-riscv@lists.infradead.org,
-	x86@kernel.org,
-	coconut-svsm@lists.linux.dev,
-	joerg.roedel@amd.com,
-	hmushi@amazon.co.uk,
-	snambakam@linux.microsoft.com,
-	dwmw@amazon.co.uk
-Subject: Re: [PATCH 17/16] Documentation: kvm: Renumber KVM_CREATE_PLANE and restore the kvm_run label
-Date: Sun, 29 Nov 2026 22:09:55 +0530
-Message-ID: <20261129163955.17613-1-tanishdesai37@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261113002948.53522-1-dwmw2@infradead.org>
-References: <20261113002948.53522-1-dwmw2@infradead.org>
+        d=1e100.net; s=20260707; t=1795982617; x=1796587417;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
+        b=lDqI8Wv8dlmZKJX7bAt6W6lTBDHoc9f59wJ3i1pkfglyNiw02vAOKPY1AfN1r0A1TH
+         nXxMgO/Qyi/DbPhWdgCcpr0arQTAlFspVHeqJs2Ck250db1v5b0SsQrpLA66Em3lNF7P
+         egkCA9VogEFn7O/FISEtSMoS/0IkKoBKKx0vd0IbVh2xaVkpgKihVJ+C+uAI8wJbWTxz
+         FsIwhwo2CVwvNT2pq/QUs8dPqcUvvWu8grykytxGdDcD4l9jn8NC5Rf+WW/KJtWHl5Em
+         bbtQ/T3kdBr0S3AIgIq7XB+MYKk1c3PDchSmFhDyvAiwQt5arArBKHaJP4rh4oBsxsfj
+         4kYg==
+X-Forwarded-Encrypted: i=1; AL+hErFaDLBnybVrVjaIvZqAA6m2zd3TWMcvbpXRLZn+rCy6gwg7bkcWWygLZFxRVOQBaaZ6pQF+adl6KtUJl8Q=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/Z3cxDGA987sLXN26+sjATh23Nw6hNnL+ShAI7EGendX4+x1uJ
+	EG3NlVmKlLkIxzUlH3WIPVzQOQa+0I9bXqbAf8nSLnDWTy4Dsm3ibMh/r8svOfKC/VlCVt3p4kc
+	ivLnIIe4zfaC7lBd01KnwyVxGu0/O45qCIVvX1HyyCA==
+X-Gm-Gg: AZFdTZe2hANGA+XqcWLshD/fXGK8TrUBmB5Fg+/MCBbbLn20Z1ZN0J3qLSVox8yXkK0
+	OeWD3ZeocJ1EEfaiVOkXe1I87HedAhN1PIVvVsFEPvUb5z7kHvDgzfkGIKXavRCXxC0LNVYO07S
+	tD9PmBbRplYdYT+jklaF4dtdUun0Y/gbpW6E3tpAPLIfMkQ8fWKkzYIi7JqyivcYAV2aTDJ0YOk
+	o8WCoYqZUtFTy1qkxFnJKaBUfgDtafY7Qw74BEHAFTmELdZrc4ERWecijSFtgyUSG8tFk/XSDsS
+	pr8zGH8IWMwV5kSl2b32nYObkJZ30eW1a8q01SixapUBGvCFWe1BGsuUzTYFiejwd56o3HiUPzZ
+	kMnFyE5NQqjAv3kPZC/uyvyGP8udiTwGqSdsSyXYWhWdQGYdv3CkrReCqY4qLOrMlLtqSmlXqHM
+	srvg9iJtRRKajXSrnJm8pgj0x+vbGcvbooOgvdqG6sMtSQLYSnB9eerrdYfR91aCeshPHE9/YwX
+	jRxpkE8k3op5XxuX9I13OXAxp/hfxA5z1d8QTRIHaNowTB/av44ITpAPZY=
+X-Received: by 2002:a05:690e:804:20b0:67b:eda0:b411 with SMTP id
+ 956f58d0204a3-67df44259e8mr7435660d50.48.1795982617314; Sun, 29 Nov 2026
+ 12:03:37 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 20:03:36 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -118,35 +103,58 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+In-Reply-To: <2026-11-28-1-daily-reply-0015@kernel.org>
+References: <20261128-nx-612-v1-1-7610a67512f3@certik.com> <2026-11-28-1-daily-reply-0015@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Sun, 29 Nov 2026 20:03:36 +0000
+X-Gm-Features: Aa3M54oI2DCcGGYlW7gIXMt6HV-OzXFvoEEorEPclvpDTAChnMXpI8mUI3CUiIM
+Message-ID: <CAFaZ9epBAggphEZeRKXcFxPdtFaDP720czVTi3+R_=33XQ2QBA@mail.gmail.com>
+Subject: Re: [PATCH 6.12.y] crypto: nx - fix nx_crypto_ctx_exit argument
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>, Sam James <sam@gentoo.org>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Eric Biggers <ebiggers@kernel.org>, leitao@debian.org, 
+	Nayna Jain <nayna@linux.ibm.com>, Paulo Flabiano Smorigo <pfsmorigo@gmail.com>, linux-crypto@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, 
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-David Woodhouse wrote:
-> -.. _kvm_run:
-> -
->  .. _KVM_CREATE_PLANE:
->  
-> -4.145 KVM_CREATE_PLANE
-> +4.147 KVM_CREATE_PLANE
->  ----------------------
-[...]
-> +.. _kvm_run:
-> +
->  5. The kvm_run structure
->  ========================
+On Sun, Nov 29, 2026 at 06:59:42PM +0000, Sasha Levin wrote:
+> This is an adapted backport of 4e67f504ee9d ("crypto: nx - fix
+> nx_crypto_ctx_exit argument") rather than the upstream diff: only
+> nx_crypto_ctx_skcipher_exit() changes. Could you get an ack from the
+> crypto/nx folks (Herbert, Eric or Breno) on the adapted version first?
 
-I hit the same kvm_run label problem while reviewing patch 08:
-with the original placement, the :ref:`kvm_run` in the
-KVM_CAP_SYNC_REGS section rendered as "4.145 KVM_CREATE_PLANE".
-Moving the label back above section 5 fixes it in an htmldocs
-build, and 4.147 is the next free number after
-4.146 KVM_SET_MEMORY_ATTRIBUTES2 in current mainline.
+Sure, thanks Sasha.
 
-Reviewed-by: Tanish Desai <tanishdesai37@gmail.com>
+Herbert, Eric, Breno: could one of you take a look at the 6.12.y
+version above? 6.12 predates 9420e628e7d8, so the shash exit path that
+the upstream fix changes isn't there and only the skcipher half
+applies. It's a one-line change: nx_crypto_ctx_skcipher_exit() passes
+crypto_skcipher_tfm(tfm) instead of crypto_skcipher_ctx(tfm), so
+nx_crypto_ctx_exit() gets the crypto_tfm it expects. It's build-tested
+only, since I don't have NX hardware.
+
+An Acked-by from one of you would let Sasha queue it.
+
+Thanks,
+Dickson
+
+
+On Sun, 29 Nov 2026 13:59:42 -0500, Sasha Levin <sashal@kernel.org> wrote:
+> > [ adapted to 6.12.y: pass the skcipher tfm to the legacy exit helper ]
+>
+> This is an adapted backport of 4e67f504ee9d ("crypto: nx - fix
+> nx_crypto_ctx_exit argument") rather than the upstream diff: only
+> nx_crypto_ctx_skcipher_exit() changes. Could you get an ack from the
+> crypto/nx folks (Herbert, Eric or Breno) on the adapted version first?
+>
+> --
+> Thanks,
+> Sasha
 
