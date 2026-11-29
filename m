@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7966A606A31C
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 12:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30610606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 29 Nov 2026 12:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORVD6bdd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbszWd0v
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jcn8W1LRwz2y2T;
-	Sun, 29 Nov 2026 23:51:23 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jcn8d2TTRz2yLY;
+	Sun, 29 Nov 2026 23:51:29 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795956683;
-	cv=none; b=OQmDOfjRnaRetjkIyYliDXBwcOeyzX2NT23Kh69WUCJEOyDSXkkq2n/UnxeQUoh8cwdmWgGlWbWWmGEWgfNIl5d918Vk/rVz+EK/p39wvHH5JWJVq4WQZ5QMNregIJN0oN0Po/vqJQHuWWN5EycEg60Dkq2JRSmrv3p3QZEWefjglpXcdWY1k70Lfe7Vg92fq8FfiXO6Qr2WaIK+uePObMEXiHwwlavioYIO0Gf6nS9xrgQcOE8ht0G6tq8DsQ4jwYMCeiSSmswbtB6IeYZS1cSZHy9e3qbvi2avH843eSYYeLMRNkOEf36S7YqHjQcN3N6I3eOVh797T0b2jcAjqw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795956689;
+	cv=none; b=WqKdc9Ah4l9K0eqUbk5Tfg0X2zgOR3KX4w+iz5A4YhWOOGPhsDWmThwWFJ/kGIrHxdHEmETGTMqBvQCUun2H9iyj/4p7XkzEBpX8WF5gZwq+NHzkXeVNj1YOy8KOQg+TyxOkK1U31oYSomX6O4Tc5GIOl5inW4Y0msjq1WCpruPLjW33ngGzRBVO0SFTXW5Rc3VY5VC6spBOmwD+D8RTHKxXnv8TjNqJLG1/4E6yGlJ/3bqb7tKY44hTDrDUYmpkpl4B+iCzibB3J81mtXd49euIEMa3E6dnX9k+zRIftvfRKpZkI6WTBpS2vF6LEqNws0Gf0RvFSlu7aXf/7Wm4dg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795956683; c=relaxed/relaxed;
-	bh=voyBqA4T8ex+q2/3FeNUXnP3LgjU8slPqZdUrBmBWxw=;
+	t=1795956689; c=relaxed/relaxed;
+	bh=WAm20ebaevTxa6wyIRlzT8uZBDCX1wfc9I26y7AbmAc=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=F7+4hdkDUWhqbBfZBsORy/bobL7dTUred6S4XcCyo+fJlP1C3cxABnb2qfTRz4AnPIp7hQ2ys2iTOxrELuSfjqwgTH2IA0qb0WKR/k0YR5TwHwttcfNSWAZ+MUFRFirE19+++oI9XNHowjWkrDUk8fRSpk/0oRvWpEhltJbv1XTlZm7U05s+rWRc9ZhksXq/zoja1xBTTP6p1QzxbNMquIpICrGehGSgvk2y4nC1uEDgKdZF+wf0X8gXO/u4heOjrWk0qrjEsw50v8ZEIqoK3RMoHiV0wTtxuV44Y3eEbutIYMMfXsrkgjLkr74fTPo5sqEk5hUM6v5pf58HBvvz0Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORVD6bdd; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=c3qkAQBTKdJE1l1n6JGLaq9KHbMb7D39uaSHEra6XZ902vjEvb8frOhnt2TQEUI7R5ZxE7iATp9ko8aP8u0oMuAGG9cMzpF4tYBZXXhcDOMK3t2ZzkWX7829ZSj7ZjuIu0oGvBkNuxxNbyoBWHgdZeqRARbQLKTvbArstpd1mASkv6MGU2nbmSq+S5S+20TwGWF7FcHDCc3fJwdtnyohVhqp3i9MWWOA9OMY/SQKroEEQiS7okTW7mhcdTVSTzNJ135eKSjIED27/SE+L/q0hK8dZQeDIstCjMpl/h6VKNgWh1lCb/i2vmSHiNbNBuMirl0BWTYExw1LXNOQ5aHqtw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbszWd0v; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORVD6bdd;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbszWd0v;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcn8V4HzNz2xLq
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 23:51:22 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcn8c5p25z2yKn
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 29 Nov 2026 23:51:28 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1CE55403A1;
-	Sun, 29 Nov 2026 12:51:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B031F000C1;
-	Sun, 29 Nov 2026 12:51:18 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 52F184195F;
+	Sun, 29 Nov 2026 12:51:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33511F000C1;
+	Sun, 29 Nov 2026 12:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956681;
-	bh=voyBqA4T8ex+q2/3FeNUXnP3LgjU8slPqZdUrBmBWxw=;
+	s=k20260515; t=1795956687;
+	bh=WAm20ebaevTxa6wyIRlzT8uZBDCX1wfc9I26y7AbmAc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ORVD6bddGkr05qUVYQbS5hIIMh0sJUCYmLZV9sKEQT+C40Fo6FffGSz/P/nQHbNbo
-	 8Ce1mM76yAXXQskPb27ALOQeBirI4bSOhBWnymPLpOGk64Qj2cXxxmg4WoplLkAzY0
-	 yoZTcsKj2qQS49RduB8UYIWB6Y304e00y+fsCKKciVxdKxeUpqbkeikVN73l5TPOb3
-	 ztJ7xLH3jQH9aEtYb5DPvKKsnLo4NtEebGXimAko4PdL/M0UM7grYas05wSAkqNZx+
-	 AwL6dFreME0loiBhe/LMzzLh667jq9KqmgPEdx/cOei4YCQJsZ35wy3wqFiS+y6Fs/
-	 Rj0Yroax6sGkg==
+	b=RbszWd0voEodGDIG3EnVmIkLodgh6q+fLyTMC0+Jk0opra3Jn6UQzB/dSGV6LwEOk
+	 1iMSU135hUrbnnKi6M2CBlQSvQZZdX9N30r4sSJRXwRabm6AccCRHqYRNlExCmc+yb
+	 wflzDUUMrYQAbqjn69xMnXdwuZdlMVsfrozIi1Ylv6SvXbG1znIPXCx1HhwNsUhQnZ
+	 qFoXbDt6l9E5wwZ8kKpV1xjGAcgZ+sCiphw5GgayuzHM3mVelY5t2SvtFkfVUddNns
+	 tgnL3aehk87sLrIhpbDaksyC9K3owwJ8T7P3cTFZ2ajqwxWefwSe5BKrwPIh+yRrnz
+	 2NCDX8ReNaedg==
 From: Thorsten Blum <blum@kernel.org>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Michael Ellerman <mpe@ellerman.id.au>,
@@ -55,9 +55,9 @@ To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Jean Delvare <khali@linux-fr.org>
 Cc: linuxppc-dev@lists.ozlabs.org,
 	Thorsten Blum <blum@kernel.org>
-Subject: [PATCH 2/3] macintosh/windfarm: Return -ENOMEM on LM87 allocation failure
-Date: Sun, 29 Nov 2026 13:50:39 +0100
-Message-ID: <20261129125037.1173191-7-blum@kernel.org>
+Subject: [PATCH 3/3] macintosh/windfarm: Return -ENOMEM on LM75 allocation failure
+Date: Sun, 29 Nov 2026 13:50:40 +0100
+Message-ID: <20261129125037.1173191-8-blum@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129125037.1173191-5-blum@kernel.org>
 References: <20261129125037.1173191-5-blum@kernel.org>
@@ -74,7 +74,7 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=758; i=blum@kernel.org; h=from:subject; bh=pPG69bDcwSoXbnxrUAjvRI0NkY6sqpc3RbmEb/1mTdg=; b=kA0DAAoWXqtxINjMdS4ByyZiAGsMH6GjFLaD7iKAaS2OiXJQeOrAD/CjNgSus0xHPbRTz5rqN oh1BAAWCgAdFiEE4Jr4mE11fHmyNFi5XqtxINjMdS4FAmsMH6EACgkQXqtxINjMdS7GuAEAl26t Mwa+kXXTjTK/sH4yBnJV4+f/5wxPXZhkPI7LncsBAPbn/n7gRM3PHOdbCgzto6m0p0SsiQFsYP+ 6pyDbFJYE
+X-Developer-Signature: v=1; a=openpgp-sha256; l=764; i=blum@kernel.org; h=from:subject; bh=rFnNIMGFSakefG3FtriKVr00UrIpumoDX/lKtDzELlc=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNk88ktKwgqnMMhs/H5h+232iV/erCl4/WSXUO7CZ5ce6 T/fc6HlWkcpC4MYF4OsmCLLg1k/ZviW1lRuMonYCTOHlQlkCAMXpwBM5E8Sw39np3uR8V//fGz4 tU1plWKbScpp62oR3bC1r/rK/EK/bcpl+J/IVpLQa62wjVNF44bH+uMTVAUV/d/9dpjKweC85tp 6e14A
 X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -85,25 +85,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Return -ENOMEM instead of -ENODEV when kzalloc_obj() fails in
-wf_lm87_probe().
+wf_lm75_probe().
 
-Fixes: 08fe5bc75f8c ("powerpc/windfarm: Add lm87 sensor")
+Fixes: 351ca3e31197 ("windfarm: Convert to new-style i2c drivers")
 Signed-off-by: Thorsten Blum <blum@kernel.org>
 ---
- drivers/macintosh/windfarm_lm87_sensor.c | 2 +-
+ drivers/macintosh/windfarm_lm75_sensor.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/macintosh/windfarm_lm87_sensor.c b/drivers/macintosh/windfarm_lm87_sensor.c
-index a571035daff6..81dae7b4dbc3 100644
---- a/drivers/macintosh/windfarm_lm87_sensor.c
-+++ b/drivers/macintosh/windfarm_lm87_sensor.c
-@@ -130,7 +130,7 @@ static int wf_lm87_probe(struct i2c_client *client)
+diff --git a/drivers/macintosh/windfarm_lm75_sensor.c b/drivers/macintosh/windfarm_lm75_sensor.c
+index 128e9944429a..ad74182242d8 100644
+--- a/drivers/macintosh/windfarm_lm75_sensor.c
++++ b/drivers/macintosh/windfarm_lm75_sensor.c
+@@ -132,7 +132,7 @@ static int wf_lm75_probe(struct i2c_client *client)
  
- 	lm = kzalloc_obj(struct wf_lm87_sensor);
+ 	lm = kzalloc_obj(struct wf_lm75_sensor);
  	if (lm == NULL)
 -		return -ENODEV;
 +		return -ENOMEM;
  
- 	lm->i2c = client;
- 	lm->sens.name = name;
+ 	lm->inited = 0;
+ 	lm->ds1775 = ds1775;
 
