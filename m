@@ -2,100 +2,72 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27985606A320
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 22:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045B2606A32E
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 22:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UI0yQ+ar
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RvXDcOKQ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jddJv38mjz2y2T;
-	Tue, 01 Dec 2026 09:01:35 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796076095;
-	cv=none; b=VRKNt38NTJRMK+JiP2WD5uWRAncIJoZwtQ72g7FXyM16rP1BbA/PAexFqqU6qzbK71XgR0ctT7f8JAkpann4iOnpkmCxZY36DEOyquLyE96RTV6LZzi4jI2AHbmRXlWCpVYGVsUNy3jAAi1hXhNoc0s4aabq53rBvM9DNecjTGmcVRDEzBEU3c2JaXwH7cw0rLXsgWz5Tq0WlLUIl7zc6vHvlwvwxe+ofHMCQ8gFQgIeIVCXn9+ZYhOfyMgBs7S8Jo9jkiNFcswYz2wvptw2gjPEgMeKWKldfwlQjRyRN6nMJooEvcTp3xa+Vut7hQqCl/DS1VBHFIzHZXQBwQTdRQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdf9t4cChz2y2T;
+	Tue, 01 Dec 2026 09:40:34 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796078434;
+	cv=none; b=YBv68kwuOd5woMXwkd50T5OcFgc8MenR6N1FqP/HTCDsI96v04hhGYogxSLT3bJDes/UXp5l4jnFJY8soifGNBIn8fK2VENZB7hu0hpbNhIyxiMhp8ypBo7gt75pwmmSTMXvqhGiKcbwvhW/fybQ1lIbj6erP0UF6eCVjfT4UJNOXrj4RXKAwvSa2/Wfhcab9sJ0Lnmnx7sACmNnBBO2/g9MWwPMnTUgdFO+vZu124iju0aOEryzAv/2at049uvaYTdzQWrRs/m0RSqVg3/qZ0Pb0D0CiPDNc3Hfg7hQ2Q2I+oTRXaGL7agk1th29qu1dhxbBqeehhVPZ0c93aHDIw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796076095; c=relaxed/relaxed;
-	bh=Pty4eB3p/OJmEByQhW69YBZOv+f3Kna44RyhpRVyf8I=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=NwyEfoO9KcGnMlXscWTvTPndTrI0PcVk4BS7yjOoRtkHrQYUAFc5znmk3u5SDeGRG9hq3AmSe1SK4O2qUkA6x3iTN3l3KcXQhAH7lGa6uXU7G4the4mrnZeIy4/anfdP+OWbbwqK1tCPfHbsW3DxmdMD8AdSfFdJWERhsrLeFvr+68XI1MlyeBtPZ87QpWMKzvlnkA9QAeZSdfqXOI3vQM22kHAEqc6LJ3sMoQXKEWahQsZrM7wSq4yaTHS0Eb6KKHy37kWftWEPYI2QhITTLOKMy0kUYp06RJwMYT0gBFHu0qGttD1eE7KVrobE9RyOhf/d51FHmF9d27wPkAG3aw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UI0yQ+ar; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796078434; c=relaxed/relaxed;
+	bh=dls4kVh4CmhxBUgDLXjwToGvNQkjP2EoaP+SKlMF1dA=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=PJ56WApe95Zukn970DF1WNP2Puxh7i3rEGHJzEojb6TF9qQtdYLZBCaBR/DKtkVzGXxjof7R3MMmhNxSTVND/lUKFsYiZsj5U0zY/GGuuShwjCvOpmN+qo9VbCXlTAGz0acvU4t6CvYMkSDO67gA6DrfmYY9OZwZJF0tRWTpfPgL6H0KVFXZ9+HJKq1EpVdjrYThDzxREXDjuphBkv3E9TT0Mj86yyqI+npIdWR/R9iiulUbp18kUdo5NQCNW0OasitXlaT/2TE8DQoUW4utKlJ/ZwRS+/2yVth+5jvyrMEaFHOfZY9j2EHzQEt/Kur8rZroUfuss2oQ31/JAD/0Rw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RvXDcOKQ; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UI0yQ+ar;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RvXDcOKQ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com [IPv6:2a00:1450:4864:20::32f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jddJs5tTdz2y2R
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 09:01:32 +1100 (AEDT)
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so65155065e9.1
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 14:01:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796076090; x=1796680890; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Pty4eB3p/OJmEByQhW69YBZOv+f3Kna44RyhpRVyf8I=;
-        b=UI0yQ+armcagpeom7dn4HL5zJ4WJSgwvduBLov7Sxb8d63w74Z1VEzE0fwg+Z4osMZ
-         gXElknTKPseNXpIY6gVAFaPYyg6IsIyhyN5tt9agW1R6Wjf5onFoY5BFTygLlF6MeHzu
-         gPcEpVobdRI4NaVmzuABrKOxx6NEO7J3C1piwq+7qwIv9JynqwUucLGw09AVjCU0HI/H
-         Ank+ezuFJuiKTsDugwFjxWswNWHhMpN3w6x7k0TdAPmmuBnfUr1dOmO7aAgO4E1kBdAz
-         ZSlUqcSOYIhXkTCfW60bmqXNwhT4WRbf8pNiFwvgmVhZ8siKVkr++/bA3QsCAoBOXZub
-         gO3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076090; x=1796680890;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pty4eB3p/OJmEByQhW69YBZOv+f3Kna44RyhpRVyf8I=;
-        b=hIU/zMw9LFKrU4QKNumBA3GwYzaf9ytX3eBe5WpyvEV5WcDF9v/9rWIfmWym7rIfoJ
-         3rxVsKBcZFt/kL4WDDV5lja3Va4ZysdwtYlo6NZRUJ+K6bqBOHJBvYPoUjjULon80Oyy
-         NVKHaKrHW5Vk1RLpB7d2reTEZtcunj/Zpj5ZdZSk40Zz4phQ7qIPRwnaGnxkh5yKqKvp
-         Jszr7NvJDZSEnXPOvG2gsmHhX+8caT++/r+1VuMZ+fK3IXU0s0q7FtCGROlKoCPYM+bK
-         KBDXhkFH2Qg9gXABJWWdBVNkXnZFL/tLzlqbfh/OfhP0+izmFKvPpr/Ort1kI391E0Am
-         8tBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFM0sq54yt20CjHnvnqnXM9HgHE2XRfKVJuHqQDhPACSobyD1liidNXONTFb+pDreGuxbre1Bhiwt/8mqw=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8tShpMA3lpdjdW1DPKq7/B09UwaMnymBSsX9oYcQXif+cGFUmh
-	brBiEQI54LJrV+W9Pcbp+DwUW50hypCv5dFynozIlklB6MdJO6/MI4n2
-X-Gm-Gg: AZFdTZcLAs0gC7vc98M3qZiowIfjkDcoQE7/xPfaOpHBvBPoDKm43xxbUZWSkuOrLLf
-	KD9SvcUt7NJMPttdAJKeaelLW6lkFPPHgpeUoKm9DPdj8pPXcB0JAaijg/NaGzsLYZ01WF6+/tm
-	KgKbPzeTqPijVOSGO9oJtGWa5842vH5VsglM1mPwU/+YkDpdGeDgbZ8ZKnKRjPOGxbEk3I1xn4r
-	ikffFBDGO4EuUSGI1YLaFzwzGSUKAxz2n/yFDtG89xEzyx3Pw1VyLo533sQBNbaX3TRz6Kj8QnI
-	KKN/mdKtKuyVL3ZqgYXJ1qHqsUOo2t52rhG3gtr7yonylA16rZXCOfVe2OYC1dlqeOxFsUI2zhe
-	Ung/Exl3dw2biQ44Th2l4/ynhP+/UD3rkWK+56qA79qmF/pbeKWjx46fiqc/34nffSio6ZkHyjo
-	/Z0UrmEf0uwPRFBPmIQiQtja4ACrXI26rwsplyAgpztsZ6NnNPxw8d17zh9w0zgUyB1pRk2fKef
-	5suqEb6d/DiNtTyxp/WH7wGdIylLN0v7JsOMivXTJsseMN7EYgP00ZoBM29QX8U5AsBXUo1U2XH
-	RtPC9r3SBgZMAvgER371ZGvjGhl296+6xovFBhxqhTLvBs7CCgtB/76dKC+LI92atg==
-X-Received: by 2002:a05:600c:a08b:b0:4a5:87b3:ddc1 with SMTP id 5b1f17b1804b1-4bb88922c52mr649440175e9.13.1796076089477;
-        Mon, 30 Nov 2026 14:01:29 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853c9170sm1016757685e9.14.2026.11.30.14.01.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:01:29 -0800 (PST)
-Date: Mon, 30 Nov 2026 22:01:23 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
- Jeevitha Palanisamy <jeevitha@linux.ibm.com>, Madhavan Srinivasan
- <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas
- Piggin <npiggin@gmail.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan Chancellor
- <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
- Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
- Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
- <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
- <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
- <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <20261130220123.1cb380db@pumpkin>
-In-Reply-To: <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
-	<20261125174035.1412724-2-nysal@linux.ibm.com>
-	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdf9s26vtz2xnv
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 09:40:32 +1100 (AEDT)
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUI4dPn3833905;
+	Mon, 30 Nov 2026 22:40:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=dls4kV
+	h4CmhxBUgDLXjwToGvNQkjP2EoaP+SKlMF1dA=; b=RvXDcOKQl27VCxMJhSrgy1
+	hfgnrvfqzURiNx9roanZAT4d9rPRLz3x7eKVpvSqpiF3zM5cIP6MF0gyWTy+LaEQ
+	x4an+kARTe7vxmM4iI6i/umgUw831ogXk0uptvb/MiFG8AOLR5mrsKUmGDoCfUSw
+	+lLhyU8xYZ5HlxM2eflfJZYlziewfzLSl+9+tcov182Anr443qg2iD6EOWHT3zt5
+	B2hQybedXmAkWo1cmJ14J2a72qZDK2YfwQZIpJ1v1uoqYNja/Ik6C9sEHxz4P6OE
+	ifOMLc5H8oMpQnRJ/YL7kmpXssAUXEMuXxxR6o2R9z2YmzHPopjmVUHTyvaf7bOA
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku1n97-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 22:40:17 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUMPnH1270585;
+	Mon, 30 Nov 2026 22:40:16 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s6y06-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 22:40:16 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUMeEGI19661390
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 22:40:15 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E5748580E7;
+	Mon, 30 Nov 2026 22:32:17 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D19BA580E8;
+	Mon, 30 Nov 2026 22:32:14 +0000 (GMT)
+Received: from [9.67.17.168] (unknown [9.67.17.168])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 22:32:14 +0000 (GMT)
+Message-ID: <a980e511-022e-4166-8f9a-5e938a1bc329@linux.ibm.com>
+Date: Mon, 30 Nov 2026 14:32:14 -0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -109,274 +81,130 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_2 autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 0/2] ibmveth: two TX and reset fixes
+To: Daniel Machon <daniel.machon@microchip.com>
+Cc: netdev@vger.kernel.org, nnac123@linux.ibm.com, maddy@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+        ritesh.list@gmail.com, sshegde@linux.ibm.com, andrew+netdev@lunn.ch,
+        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
+        davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
+        bjking1@linux.ibm.com, shaik.abdulla1@ibm.com
+References: <20261123075102.2962-1-mmc@linux.ibm.com>
+ <20261130120501.wkwn2i6uuesh7v7m@DEN-DL-M70577.microsemi.net>
+Content-Language: en-US
+From: mingming cao <mmc@linux.ibm.com>
+In-Reply-To: <20261130120501.wkwn2i6uuesh7v7m@DEN-DL-M70577.microsemi.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0dfb51 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=XYAwZIGsAAAA:8 a=9PFkF99ptCO8OdLRieEA:9 a=QEXdDO2ut3YA:10
+ a=E8ToXWR_bxluHZ7gmE-Z:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX/G9vB1yfZxfy
+ qaUBM3a0rWoME0o617FT1XFqhwGteGGVYdwqbIm2bGBJBPiS0SHHRqutMit5xL3RsBScnXZ5nGI
+ /RgCoObSAQYxYQgT5Oit9tREJ/r4lIltLe668vFbTFZ/jlw/mXpAAWRXW5Imb3RTpQzaWEuuskJ
+ w1OBvrnxF9D/TvpuIUsKZFUp+wdNXSEdCJw42nWknTsN93uuFipxSd9Uu0M3hYBi4ZU+os7P2Od
+ LsF7fyPu85PKn4THONh0/GBfxgvdu8t9cgaA5FEmFI8dg+Je1H874ee3D14ydfTI+77UWNuqI1h
+ DqvcvD187tvgKH5s4cZzxv7OonyeLB2f4L4r27Od6tRE7xrucMrvSqL8v81ZFdCZwfmwf+mrvQa
+ h+2oIgM8jexrWdKLN2YiVLORXRvCV2S3pMyN0dodXBU+8LBzdcXCUdodvSw41iQGObgHY+4eT4p
+ 2LBFqPCPMo1XnJwwrVA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX2oCrCeI1/9+A
+ 2cZWE2tOTeyrn8BWTvxltB+viw0/JXN2eMzAy4KADBX22bDMkJkg/rco91w72I5J0Bi74K+z1Y/
+ R/Isbe6becU4l1VuT0k3ExJVdgb4pA4=
+X-Proofpoint-ORIG-GUID: LRJwKFr4uFt-W4vu8XveCjPTDC9HxQ-S
+X-Proofpoint-GUID: yL2bGzwSA8krgmuy201xI5RExVSzy0Jc
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300091
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 18:58:11 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-> Le 25/11/2026 =C3=A0 18:40, Nysal Jan K.A. a =C3=A9crit=C2=A0:
-> > Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
-> > little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
-> > instructions.
-> >=20
-> > This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
-> > __update_freelist_fast() path and provides kmalloc_nolock() required by
-> > BPF task-local storage and arena allocations.
-> > Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
-> > page as required by quadword load/store instructions.
-> >=20
-> > The lqarx and stqcx. instructions require a consecutive even/odd
-> > register pair, with the most significant 64 bits in the even register
-> > and the least significant 64 bits in the odd register. Leverage GCC's
-> > PTI mode variable attribute to allow the compiler to allocate suitable
-> > register pairs. On little-endian, the halves are swapped to match the
-> > memory layout.
-> >=20
-> > Link: https://github.com/linuxppc/issues/issues/463
-> > Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=3D106895
-> > Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
-> > ---
-> >   arch/powerpc/Kconfig                   |  8 ++++
-> >   arch/powerpc/include/asm/cmpxchg.h     | 60 ++++++++++++++++++++++++++
-> >   arch/powerpc/platforms/Kconfig.cputype |  3 ++
-> >   3 files changed, 71 insertions(+)
-> >=20
-> > diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-> > index c3b6cd655606..79cda056dfc4 100644
-> > --- a/arch/powerpc/Kconfig
-> > +++ b/arch/powerpc/Kconfig
-> > @@ -15,6 +15,9 @@ config CC_HAS_PCREL
-> >   	# do pcrel yet.
-> >   	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=3Dpower10 -mpcrel)
-> >  =20
-> > +config CC_HAS_PTI_MODE_VAR_ATTR
-> > +	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __at=
-tribute__((__mode__(PTI))); }' | $(CC) -x c - -c -o /dev/null)
-> > +
-> >   config 32BIT
-> >   	bool
-> >   	default y if PPC32
-> > @@ -214,6 +217,7 @@ config PPC
-> >   	select GENERIC_PCI_IOMAP		if PCI
-> >   	select GENERIC_SMP_IDLE_THREAD
-> >   	select HAS_IOPORT			if PCI
-> > +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIA=
-N && CC_HAS_PTI_MODE_VAR_ATTR
-> >   	select HAVE_ARCH_AUDITSYSCALL
-> >   	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
-> >   	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
-> > @@ -234,6 +238,7 @@ config PPC
-> >   	select HAVE_ARCH_SECCOMP_FILTER
-> >   	select HAVE_ARCH_TRACEHOOK
-> >   	select HAVE_ASM_MODVERSIONS
-> > +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && =
-CC_HAS_PTI_MODE_VAR_ATTR
-> >   	select HAVE_CONTEXT_TRACKING_USER
-> >   	select HAVE_C_RECORDMCOUNT
-> >   	select HAVE_DEBUG_KMEMLEAK
-> > @@ -341,6 +346,9 @@ config PPC_BARRIER_NOSPEC
-> >   config PPC_HAS_LBARX_LHARX
-> >   	bool
-> >  =20
-> > +config PPC_HAS_LQARX
-> > +	bool
-> > +
-> >   config EARLY_PRINTK
-> >   	bool
-> >   	default y
-> > diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/=
-asm/cmpxchg.h
-> > index dbb50c06f0bf..b3164c3c0b81 100644
-> > --- a/arch/powerpc/include/asm/cmpxchg.h
-> > +++ b/arch/powerpc/include/asm/cmpxchg.h
-> > @@ -6,6 +6,7 @@
-> >   #include <linux/compiler.h>
-> >   #include <asm/synch.h>
-> >   #include <linux/bug.h>
-> > +#include <linux/types.h>
-> >  =20
-> >   #ifdef __BIG_ENDIAN
-> >   #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_=
-BYTE)
-> > @@ -617,6 +618,65 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, u=
-nsigned long new)
-> >   }
-> >   #endif
-> >  =20
-> > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
-> > +union __u128_halves {
-> > +	u128 full __mode(PTI);
-> > +	struct {
-> > +		u64 low, high;
-> > +	};
-> > +};
-> > +
-> > +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
-> > +static __always_inline u128					\
-> > +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
-> > +{								\
-> > +	union __u128_halves tmp, r, o =3D { .full =3D (old) };	\
-> > +								\
-> > +	__asm__ __volatile__ (					\
-> > +	entry_mb						\
-> > +"1:     lqarx   %[r],0,%[ptr]\n"				\
-> > +"       xor     %L[t],%L[r],%[ol]\n"				\
-> > +"       xor     %[t],%[r],%[oh]\n"				\
-> > +"       or.     %[t],%[t],%L[t]\n"				\
-> > +"       bne-    2f\n"						\
-> > +"       mr      %L[t],%[n]\n"					\
-> > +"       mr      %[t],%L[n]\n"					\
-> > +"       stqcx.  %[t],0,%[ptr]\n"				\
-> > +"       bne-    1b\n"						\
-> > +	exit_mb							\
-> > +"2:     mr      %[t],%[r]\n"					\
-> > +"       mr      %[r],%L[r]\n"					\
-> > +"       mr      %L[r],%[t]\n"					\
-> > +	: [r] "=3D&r" (r.full),					\
-> > +	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
-> > +	: [ptr] "r" (p),					\
-> > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
-> > +	  [n] "r" (new)						\
-> > +	: "cc", "memory");					\ =20
->=20
-> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no=20
-> direct hidden memory modification in the sequence.
->=20
-> > +								\
-> > +	return r.full;						\
-> > +} =20
->=20
-> You get much better code if you leave the last three 'mr' to the=20
-> compiler, something like the following IIUC:
->=20
-> diff --git a/arch/powerpc/include/asm/cmpxchg.h=20
-> b/arch/powerpc/include/asm/cmpxchg.h
-> index efd7261a4a53..1770d48a11b9 100644
-> --- a/arch/powerpc/include/asm/cmpxchg.h
-> +++ b/arch/powerpc/include/asm/cmpxchg.h
-> @@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old,=20
-> u128 new)	\
->   "       stqcx.  %[t],0,%[ptr]\n"				\
->   "       bne-    1b\n"						\
->   	exit_mb							\
-> -"2:     mr      %[t],%[r]\n"					\
-> -"       mr      %[r],%L[r]\n"					\
-> -"       mr      %L[r],%[t]\n"					\
-> +"2:\n"								\
->   	: [r] "=3D&r" (r.full),					\
->   	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
->   	: [ptr] "r" (p),					\
-> @@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old,=20
-> u128 new)	\
->   	  [n] "r" (new)						\
->   	: "cc", "memory");					\
->   								\
-> +	tmp.low =3D r.low;					\
-> +	r.low =3D r.high;						\
-> +	r.high =3D tmp.low;					\
-> +								\
->   	return r.full;						\
+On 11/30/26 4:05 AM, Daniel Machon wrote:
+> Hi Mingming
+>
+>> Two independent bugs in ibmveth that exist on today's kernels.
+>>
+>>    1. After ethtool -L shrinks the TX queues, a sender that already
+>>       picked a removed queue (AF_PACKET PACKET_QDISC_BYPASS, pktgen)
+>>       can memcpy into a NULL long-term buffer. Drop that packet, and
+>>       stop TX with netif_tx_disable() so a sender already in xmit is
+>>       done before ethtool -L allocates or frees a buffer.
+>>
+>>    2. ibmveth_reset() closes and reopens the device without checking
+>>       whether the admin already set it down, and can bring it back up.
+>>       Skip the reopen if the device is not running.
+>>
+>> Both came up during review of the v8 multi-queue series [1]: patch 1
+>> on v8 06/15, patch 2 while splitting that series. Neither was
+>> reproduced; the fixes are based on analysis of the code paths, and
+>> each commit message says so. They carry Fixes: tags, but the
+>> triggers are narrow and the second multi-queue series builds on them,
+>> so please take them through net-next. The first multi-queue series,
+>> posted separately, does not depend on them.
+>>
+>> Tested: on a PowerVM LPAR: ethtool -L TX shrink under traffic,
+>> ifdown/up under iperf3, and a queued reset while the admin has set
+>> the device down. v2 on QEMU pseries only: TX shrink and restore under
+>> UDP traffic, MTU change, open/close churn.
+> 1/2 was pretty easy to reproduce in QEMU:
+>
+>    BUG: Kernel NULL pointer dereference on write at 0x00000000
+>    NIP [c00000000009dac0] memcpy_power7+0x40/0x7d0
+>    LR [c00800000079104c] ibmveth_start_xmit+0xd4/0x550 [ibmveth]
+>    Call Trace:
+>     pktgen_xmit+0x144/0x1490 [pktgen]
+>     pktgen_thread_worker+0x12c/0xaa8 [pktgen]
+>     kthread+0x124/0x130
+>
+> With the series applied, the splat is gone.
+>
+> Nit: in 1/2, the same buffer is called "ptr" in ibmveth_allocate_tx_ltb()
+> and "ltb" in ibmveth_start_xmit().
 
-Or even just:
-	return (u128)r.low << 64 | r.high;
+Hi Daniel,
 
-I missed it earlier, but you don't need the instructions to
-word-swap [n] (aka new) either.
-Just get the compiler to allocate them the correct way around (aka swapped).
+Thanks for the review, and for reproducing 1/2 on QEMU. We only had the 
+code analysis for it, so the pktgen splat in |ibmveth_start_xmit()| 
+confirms the bug. It is also good to know the series fixes it.
 
-It does look as though your struct/union naming is wrong.
-I think the first u64 is the low numbered register and the high 64 bits
-(so doesn't really match a u128 for LE).
-So you need to do o =3D { .low =3D old, .high =3D old >> 64 }
+You're right about the nit: |ibmveth_allocate_tx_ltb()| calls the buffer 
+|ptr| and |ibmveth_start_xmit()| calls it |ltb|. Part 1 is already 
+merged into net-next, so I won't send a separate patch for it. Series 2 
+only calls that function and doesn't change it. I'll add the rename to 
+the series 2 patch that sits next to it if that looks fine to the 
+reviewers, and otherwise leave it.
 
-This is also a real function: u128 f(void *p, u128 old, u128 new).
-It looks like that uses r3 for p, r4 for old.lo, r5 for old.hi and r6/r7 fo=
-r new.
-That doesn't help code generation, I think you need new.hi in an even numbe=
-red
-register.
-Actually is using _PTI here even worth the effort at all.
-Since it is a real function you know where the values start and which
-registers can be used - so just use asm to define register numbers that
-minimise the number of register-register moves and sort out an order
-for the arguments that makes life easy.
-It might mean you need a C wrapper that swaps things around.
-Something like:
-u128 _cmpxchg(u64 o_hi, u64 o_lo, u64 n_hi, u64 n_lo, u128 *p);
-#define cmpxchg128(p, old, new) ({ \
-	u128 _old =3D old, _new =3D new; \
-	_cmpxchg(old >> 64, old, new >> 64, new, p);})
+I'll also add your pktgen reproducer to my QEMU testing.
 
-But maybe that isn't quite right.
+>> Changes in v2:
+>> - 1/2: wake the TX queues under netif_tx_lock_bh(), and map a new
+>>    long-term buffer before publishing its pointer (Sashiko)
+>> - 2/2: say the bug was found during review and was not reproduced
+>>
+>> v1: https://lore.kernel.org/netdev/20261119000235.15622-1-mmc@linux.ibm.com/
+>>
+>> [1] https://lore.kernel.org/netdev/20261109235556.60604-1-mmc@linux.ibm.com/
+> Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
 
+Thanks again,
 
-David
-
->   }
->   #else
->=20
->=20
-> > +
-> > +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
-> > +__CMPXCHG128(_local, ,)
-> > +
-> > +#undef __CMPXCHG128
-> > +
-> > +#define system_has_cmpxchg128() 1
-> > +
-> > +#define arch_cmpxchg128(ptr, o, n)				\
-> > +({								\
-> > +	BUILD_BUG_ON(sizeof(*(ptr)) !=3D 16);			\
-> > +	__cmpxchg_u128((ptr), (o), (n));			\
-> > +})
-> > +
-> > +#define arch_cmpxchg128_local(ptr, o, n)			\
-> > +({								\
-> > +	BUILD_BUG_ON(sizeof(*(ptr)) !=3D 16);			\
-> > +	__cmpxchg_u128_local((ptr), (o), (n));			\
-> > +})
-> > +#endif
-> > +
-> >   static __always_inline unsigned long
-> >   __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
-> >   	  unsigned int size)
-> > diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/plat=
-forms/Kconfig.cputype
-> > index f0adbf7ecb7f..a42fd4c64159 100644
-> > --- a/arch/powerpc/platforms/Kconfig.cputype
-> > +++ b/arch/powerpc/platforms/Kconfig.cputype
-> > @@ -163,12 +163,14 @@ config POWER8_CPU
-> >   	select ARCH_HAS_FAST_MULTIPLIER
-> >   	select PPC_64S_HASH_MMU
-> >   	select PPC_HAS_LBARX_LHARX
-> > +	select PPC_HAS_LQARX
-> >  =20
-> >   config POWER9_CPU
-> >   	bool "POWER9"
-> >   	depends on PPC_BOOK3S_64
-> >   	select ARCH_HAS_FAST_MULTIPLIER
-> >   	select PPC_HAS_LBARX_LHARX
-> > +	select PPC_HAS_LQARX
-> >  =20
-> >   config POWER10_CPU
-> >   	bool "POWER10"
-> > @@ -176,6 +178,7 @@ config POWER10_CPU
-> >   	select ARCH_HAS_FAST_MULTIPLIER
-> >   	select PPC_HAVE_PREFIXED_SUPPORT
-> >   	select PPC_HAVE_PCREL_SUPPORT
-> > +	select PPC_HAS_LQARX
-> >  =20
-> >   config E5500_CPU
-> >   	bool "Freescale e5500" =20
->=20
->=20
+Mingming
 
 
