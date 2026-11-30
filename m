@@ -2,93 +2,74 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A973606A331
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 10:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BA2606A325
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 12:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVw199yV
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ly00S9N/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdLJH3vs6z2xyB;
-	Mon, 30 Nov 2026 21:45:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::535" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796035503;
-	cv=pass; b=P3QTwdmtwUNshAaiYXm20Db9HSrw/Gb4tzuNDXsVnrs7rn89uAOjXWi6rZIHkIvL21OViPBPkzvIi/6aBDf0x/ch6SLMx3xp3hkY0polSiYp5zUnKufUJa/9rmiYo34Dfodr7lGK1hLhmNRS2QrsAwzG60RjMgy8jMnLM9mzM+zm248d/K/xIxB82VFoTxCuQqJimlIc8gI+Lf16Us+aSdJXIJJYmeClYzV0gzV2u1pAMZCJhQ3oLCuFPvncZ/l0y4phN51AYi3NUSFN74TCjL3taF6nkQd7s5os2255wYgy9pDyIe7XyLsdKCDyROM/rT6vDNWZr0mrUJCar4fKYA==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796035503; c=relaxed/relaxed;
-	bh=DDNG1SlIg5mtlPkq14uA4JUuZnIX4ucyUzQ/BOAPRlg=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=AIAevbszkvGv6bWPcaBK6bk7kTp2V+i7z3XyQZmt0zscK6uGrspld2/6nNTNUE0Zb7zyn6TtwUAkTbCJ6RaSNWRjQ0DWwWGked3LvIBN/Mat3yJAMZuWLT7zejEkOY2+2PGo5m4w7uldpRD/Ja87ra2dm2Ir5kWdNzCMLwz7+oqKJdJIxjMVx2vFCskn4SjwCskrV9v6QAdKN4Koqnj6QBN5cuPh/BW2Uxdx1G5IuBhux2r1rmGPTJU4OCJy53gaMQTuj33Z1aYIBzyoG2KH7zSa0BOIEDy+fjnTGAkpwq8EH5NpVerwcntj1Id5GcnuqJ/Onj9hmaWTrj/l7JFiVg==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVw199yV; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::535; helo=mail-pg1-x535.google.com; envelope-from=naranjo.manuel@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdN5z0rzCz2xRm;
+	Mon, 30 Nov 2026 23:06:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=68.232.153.233
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796040375;
+	cv=none; b=FhUA3H/EZCQTp4g5jrXCHpDORQhjcvoxm+oDRjw42eEWxS6aNQrp8Hi4RXieYWsQP91qrILcMZOe+x/o+7AwLcUXcTJ3asctD207c51G2qMM7XDi8l2owmCE4qLEdQfn0DAObqNzI49iavB5qGL+M6fmorjXnxMZsfRIhcltxEQLFCZ0DDCt77HIrD1PJH7ZQuMDuwsfZ9sA58Yvb51o/JmSDLTqV6HIq9a9lzHE29zUpgecxuFqAdmdcdTFH1HBFJkEZfbbaswV1NHJUWp+yZmu+LJ13Pyepq3qngrHJoMdYAdAZp7Lc6Jt9XZWaquzgbXtv3pE7iOMuifT3TNBcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796040375; c=relaxed/relaxed;
+	bh=PGuvYYuL+37BOVT47QH7Zu/42NoVrChaoZJs5fuY1vE=;
+	h=Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=najp9jxCFPgnz3tToRhhPwbrp7rlMPHds2wIZCExTGJHbriEMf3Rt3jcTAn+hhIPkQU7QGmzI2KiJzdP+Ium8sp2toLHKjPOUKxm18Tixkii5nVxXOm5F8tKiheOcLvEgYRv8ernYJsAorTUWPeo0B66eFTeXzyEDI9RmZr0KlsTCpeHP23JQ1I8h5XWaNLwjvfqOjPTVFFhfJqw4p7DZIBdMrT4e7g3DZP9WH1x/IUsvLFbN+EiWmU+iTu7CzE+5oE5jw/JV5TjYhf+wma500LVwjVQd4YecMD/iG0ogDZhA0BVnYGHTjmXkCrFSaz6RXk2ucP2pMov75Uv7zqkAw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=microchip.com; dkim=pass (2048-bit key; unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ly00S9N/; dkim-atps=neutral; spf=pass (client-ip=68.232.153.233; helo=esa.microchip.iphmx.com; envelope-from=prvs=78763810b=daniel.machon@microchip.com; receiver=lists.ozlabs.org) smtp.mailfrom=microchip.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVw199yV;
+	dkim=pass (2048-bit key; unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ly00S9N/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::535; helo=mail-pg1-x535.google.com; envelope-from=naranjo.manuel@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pg1-x535.google.com (mail-pg1-x535.google.com [IPv6:2607:f8b0:4864:20::535])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=microchip.com (client-ip=68.232.153.233; helo=esa.microchip.iphmx.com; envelope-from=prvs=78763810b=daniel.machon@microchip.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 63 seconds by postgrey-1.37 at boromir; Mon, 30 Nov 2026 23:06:13 AEDT
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdLJG0vg5z2xNC
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 21:45:01 +1100 (AEDT)
-Received: by mail-pg1-x535.google.com with SMTP id 41be03b00d2f7-cdb684859cbso5970517a12.1
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 02:45:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796035499; cv=none;
-        d=google.com; s=arc-20260327;
-        b=swljIr4OPqoMweVEQsSJmmn+/oUqNYn589kuNUSfyidJ1umBMR7anJ9VHFo7AFmdUQ
-         Mm4Rp69Plspo2u/m9Pvqonml48VIzf4uvWy+9UyS/ITFEruzpISuXOya3vHJ3VpFT8WB
-         9zbfNImQ9aXxsOwa0NmZeuTg4MJjXqt8DxdnUpcNJNmb5YIQTWkOJtM/oUpeX0Z2g6e/
-         id6o9kzCdAGmTije8ObcRvR2/ArXupEx31fEjYa74GjmFb4p3eQddNhWgW5S4syDgXnm
-         YU/leeS+ZHKOV2/ObhVCUL0+QR2I0Er4OVBfG58LRntSxq8tRd8AB5YyXmO8WB5982ex
-         lkSw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=DDNG1SlIg5mtlPkq14uA4JUuZnIX4ucyUzQ/BOAPRlg=;
-        fh=EtUQpyv0zh7XE9DH2O7GJGJFay/Ix/MUQ7heZnZbJe0=;
-        b=pk2C4vwXn0w9n0VzwCI/L7OWG0AjQ+Cz24jjSQgAM70/jzh879iR+QyGoSR/FcnVwL
-         U0DueCzEHEIgwrf+nVgm0tu1djo0NjLeViuSZkcNCRt7BeGZqKKcrA6ULclS0WisVB/j
-         SKWA2hG7Kg9xmZaGkvqXX7zkR2PSzNKpF7MoHWCRvlXQPoQfo/QyawCGh+c2QWX9XAAb
-         HBhItFXZArfzq8HJ9SVmluMte1eNuF7WSK8cN2Qvhxy6I6PbUTGTmbobxUyYv7eZRf5q
-         rC76cseFG8fhBBj1iwDNSPYYQbJ8Gd802qIxvnTnB2KzIk0w+QMMumKsXBm1vZFMzcsX
-         FWjQ==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796035499; x=1796640299; darn=lists.ozlabs.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DDNG1SlIg5mtlPkq14uA4JUuZnIX4ucyUzQ/BOAPRlg=;
-        b=hVw199yV6J1J9lT4Up+81/CF7kB/W5WSixDnbouz8uCLa7ipPAoBwyxtooZvQYJV5W
-         Eb4ENdJoEM/i0RVLaGWlFJKRRaPWVSk0WwQYAPXVGdvRLcwSC56aDhBi8mGYYk2GLJyA
-         r0sKuCNgBeXzjQ3w5ELlZYi8zyZdAQX70mA+GuXm4XzaU6hitR3SrVVKdCfIokR9htGg
-         VHxX1roKQkm4+Az11RKv9Ys7QoyfLjXelD3tz5us4E6Anvw50k+Y4pguoU7gQbZXI8iL
-         lbAyibFpM+qrRUrlmHEM5Opu8OxfU/wsof074kct09zIpS4Ki2whYhT9GuD+PjZLKI+q
-         UzwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035499; x=1796640299;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DDNG1SlIg5mtlPkq14uA4JUuZnIX4ucyUzQ/BOAPRlg=;
-        b=EguwGn4qBsPU4slS/rl+0ke7Gj6ONte4hS5Ac52Oolqy5msV1zROpDGI34ce2eG5jD
-         ik4nFn6wUUN7KXNg/0/fcAaVwdAjn9ekMC6kPTXFsNQiPogHjeMjp99quLGjuzVBZrpS
-         i5Dy18wgRkuYdC2mWxzhqUC/aZI8fUKHNMcwhhtlEFNBQ3MDyiis0a6ns0G5hdxKgEg/
-         oLTc9hL6IOkVbJZIm9qUHBjnBpfZrJNbae/aWWFJ6SWBswptT+WY6ZflfvvwgaPMbf+S
-         NW9FwNWj1r2nJ/9LoHCC7k1GIAMqVCfqN1bMOtxzbmXjmDUM5IxPdoo4eyd2Upa635z+
-         DFNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEhn3v5MBVJAgrlS+5iKaAFMNc6vLepg9+r7gHaMMH+b3uPijBZyv+ZnmKdMJjBXaruviwJJ36uR1H3Q1Q=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8eu0dbT3VeTTItj3wCWqksNDavmOM0DpEysVOUtfznS69bHbht
-	6pFCD+tcOCqfzjp1hnQzTGvovAEOzJsqGzBE+o3a2fH38UNRwuj6Et4tCH8s7osLEyAT4XrIv8F
-	uWjtALAwwI82Kh/gR3armKcni2JF5Avs=
-X-Gm-Gg: AZFdTZeyzSkkMutKrueNCakAD01RetjBdBS7OPbFhD8f+L4FZROkW9WONiMfLGD0jPO
-	tNOyjg4yjjz/e7mGI0R19/FpzsLGCjWOZye/kk6Z3nso+6BcrWaGzzbcZC+8yfBssYEkVh1YPib
-	9lfJ3vCtTYDNXJpTcWpqNueUA1vWNPesWyPdbREizBe3/9xLahhnZBLbXtyOanp4OOJmPrqvWjI
-	5YOcRtn7SE2Cft9wWCmMhUB/owxBh9dLeP1haJgXeAQFkUnt7Alg9w8G7s4VF1LMANeISH3dTWs
-	11gYTqIB1GnorjOUOFV5n4evthNvDKGDLoGL0Nvuq+y7YGs5hv2QY5Gnqb79XEDb7eOcGM+wZF3
-	EWkusWxjZqSCNOp33dHH7sjQkNMMtS+4=
-X-Received: by 2002:a17:90b:5543:b0:3b0:a1af:e4fa with SMTP id
- 98e67ed59e1d1-3b41c9e4290mr33984993a91.24.1796035498670; Mon, 30 Nov 2026
- 02:44:58 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdN5x2lt1z2xKx
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 23:06:13 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796040373; x=1827576373;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hekcY+dZ7nsk6YswTOxqnQLjxfLjYPW50sPN6GWZGhs=;
+  b=Ly00S9N/mRDV7pFem2PqVO9ted34VxYOg7CAUjSc/WyF0mDEk4ICWUfy
+   BjdwAkj4Sohk78NxEzI3ymXegAQed7xlGF2pEcnwSLbpPfb4b2Rw2HUmR
+   rM3TYikYNdG0Jhd9uKJD0d1kNcVFI9V/JMzqdof4CrYoV8gBJkGujci48
+   nZ/zdesxV4YEeKFzwjAnjZmpQNmhSztCMPbRM2XW09T345ynSkUfDWPWW
+   Qty0FsgLQwJe0V290yN55ZTB3N8BxibYhVVj/yctFdeCBsHJlVbqa3J93
+   Mjk7J6RfQ90dA3vkivFvtnU4YkvmwCxPSH0R1w+J5zLiPCIKZuLW3JUHq
+   w==;
+X-CSE-ConnectionGUID: yn+XeoUqTaCAAyxwmdk/TQ==
+X-CSE-MsgGUID: yHU640m6RX2wrQKg3grZrg==
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="298629099"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:05:06 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 30 Nov 2026 05:05:05 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 05:05:02 -0700
+Date: Mon, 30 Nov 2026 13:05:01 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Mingming Cao <mmc@linux.ibm.com>
+CC: <netdev@vger.kernel.org>, <nnac123@linux.ibm.com>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <linuxppc-dev@lists.ozlabs.org>, <horms@kernel.org>,
+	<davemarq@linux.ibm.com>, <haren@linux.ibm.com>, <ricklind@linux.ibm.com>,
+	<bjking1@linux.ibm.com>, <shaik.abdulla1@ibm.com>
+Subject: Re: [PATCH net-next v2 0/2] ibmveth: two TX and reset fixes
+Message-ID: <20261130120501.wkwn2i6uuesh7v7m@DEN-DL-M70577.microsemi.net>
+References: <20261123075102.2962-1-mmc@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -102,98 +83,67 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261129100353.3055950-1-naranjo.manuel@gmail.com> <aw1NUZlvl3cQdsfJ@hovoldconsulting.com>
-In-Reply-To: <aw1NUZlvl3cQdsfJ@hovoldconsulting.com>
-From: Manuel <naranjo.manuel@gmail.com>
-Date: Mon, 30 Nov 2026 11:44:21 +0100
-X-Gm-Features: Aa3M54r1Xqy72J1LB57tDAGvcVI8FiXfGYA_dIId9aQNa7dslAX3-Wy5w9bXts0
-Message-ID: <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
-Subject: Re: [PATCH 0/2] Remove obsolete AIRcable USB serial driver
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, linux-usb@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, linux-mips@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org
-Content-Type: multipart/alternative; boundary="000000000000e6ffb006617c1922"
-X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261123075102.2962-1-mmc@linux.ibm.com>
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000e6ffb006617c1922
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi Mingming
 
-Johan,
+> Two independent bugs in ibmveth that exist on today's kernels.
+> 
+>   1. After ethtool -L shrinks the TX queues, a sender that already
+>      picked a removed queue (AF_PACKET PACKET_QDISC_BYPASS, pktgen)
+>      can memcpy into a NULL long-term buffer. Drop that packet, and
+>      stop TX with netif_tx_disable() so a sender already in xmit is
+>      done before ethtool -L allocates or frees a buffer.
+> 
+>   2. ibmveth_reset() closes and reopens the device without checking
+>      whether the admin already set it down, and can bring it back up.
+>      Skip the reopen if the device is not running.
+> 
+> Both came up during review of the v8 multi-queue series [1]: patch 1
+> on v8 06/15, patch 2 while splitting that series. Neither was
+> reproduced; the fixes are based on analysis of the code paths, and
+> each commit message says so. They carry Fixes: tags, but the
+> triggers are narrow and the second multi-queue series builds on them,
+> so please take them through net-next. The first multi-queue series,
+> posted separately, does not depend on them.
+> 
+> Tested: on a PowerVM LPAR: ethtool -L TX shrink under traffic,
+> ifdown/up under iperf3, and a queued reset while the admin has set
+> the device down. v2 on QEMU pseries only: TX shrink and restore under
+> UDP traffic, MTU change, open/close churn.
 
-Because I was part of the company back then and it wasn't a sales success,
-it was used pretty much by us and a few other people who were not really
-Linux people.
+1/2 was pretty easy to reproduce in QEMU:
 
-I'm fine with it staying in the kernel as long as it doesn't create any
-maintenance work for you.
+  BUG: Kernel NULL pointer dereference on write at 0x00000000
+  NIP [c00000000009dac0] memcpy_power7+0x40/0x7d0
+  LR [c00800000079104c] ibmveth_start_xmit+0xd4/0x550 [ibmveth]
+  Call Trace:
+   pktgen_xmit+0x144/0x1490 [pktgen]
+   pktgen_thread_worker+0x12c/0xaa8 [pktgen]
+   kthread+0x124/0x130
 
-Manuel
------------------------------
-Naranjo, Manuel Francisco
+With the series applied, the splat is gone.
 
+Nit: in 1/2, the same buffer is called "ptr" in ibmveth_allocate_tx_ltb()
+and "ltb" in ibmveth_start_xmit().
 
+> 
+> Changes in v2:
+> - 1/2: wake the TX queues under netif_tx_lock_bh(), and map a new
+>   long-term buffer before publishing its pointer (Sashiko)
+> - 2/2: say the bug was found during review and was not reproduced
+> 
+> v1: https://lore.kernel.org/netdev/20261119000235.15622-1-mmc@linux.ibm.com/
+> 
+> [1] https://lore.kernel.org/netdev/20261109235556.60604-1-mmc@linux.ibm.com/
 
-On Mon, Nov 30, 2026 at 11:17=E2=80=AFAM Johan Hovold <johan@kernel.org> wr=
-ote:
-
-> On Sun, Nov 29, 2026 at 11:03:51AM +0100, Manuel Naranjo wrote:
-> > As the original author of the aircable USB serial driver, I'd like to
-> > remove it from the kernel. The AIRcable USB Bluetooth dongle hardware
-> > was last sold over 20 years ago and is no longer available or testable.
->
-> Why do you want to do this? And how do you know that no one still has
-> this device and uses it?
->
-> After the driver was rewritten to reuse the common implementation in
-> 2010 there is not much driver specific code left so I don't see any
-> reason why we would drop it now.
->
-> Johan
->
-
---000000000000e6ffb006617c1922
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Johan,</div><div><br></div><div>Because I was part of=
- the company=C2=A0back then and it wasn&#39;t a sales success, it was used =
-pretty much by us and a few other people who were not really Linux people.<=
-/div><div><br></div><div>I&#39;m fine with it staying in the kernel as long=
- as it doesn&#39;t create any maintenance work for you.</div><div><br></div=
-><div>Manuel</div><div><div dir=3D"ltr" class=3D"gmail_signature" data-smar=
-tmail=3D"gmail_signature">-----------------------------<br>Naranjo, Manuel =
-Francisco<br><br></div></div><br></div><br><div class=3D"gmail_quote gmail_=
-quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30, 2026=
- at 11:17=E2=80=AFAM Johan Hovold &lt;<a href=3D"mailto:johan@kernel.org">j=
-ohan@kernel.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" s=
-tyle=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);pad=
-ding-left:1ex">On Sun, Nov 29, 2026 at 11:03:51AM +0100, Manuel Naranjo wro=
-te:<br>
-&gt; As the original author of the aircable USB serial driver, I&#39;d like=
- to<br>
-&gt; remove it from the kernel. The AIRcable USB Bluetooth dongle hardware<=
-br>
-&gt; was last sold over 20 years ago and is no longer available or testable=
-.<br>
-<br>
-Why do you want to do this? And how do you know that no one still has<br>
-this device and uses it?<br>
-<br>
-After the driver was rewritten to reuse the common implementation in<br>
-2010 there is not much driver specific code left so I don&#39;t see any<br>
-reason why we would drop it now.<br>
-<br>
-Johan<br>
-</blockquote></div>
-
---000000000000e6ffb006617c1922--
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
 
