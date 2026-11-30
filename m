@@ -2,86 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE39606A329
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 12:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F9D606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 12:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TgdANpzA
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VPbS4TDD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdNYr4MWWz2yLF;
-	Mon, 30 Nov 2026 23:26:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796041616;
-	cv=none; b=k60d/tIkoCoh4NvfQz0OP9RG1O43fXRQpMbUOOzaC9FKmF+mEjE0PIyQEOFLe6Yg6DGj6OWcAdp0QiE6lfTR2HUs2CNHzd2Vqy1nwa3Dez94DPHZXzplNpgC14lXFUXN7CQQwqGjmgMggbp6TGYLJY1DYJcfK08mWfZtjsBrY8ZTVrsZA0ZrxyiJfgTQggwmj9m9AlYoOcaUv78gE+YlURgBqJusKx++w0KlNID1PFL10iymOXJ55Her4uUEKYqnH3StBl/gb6GJ3emWX13YvXm3HsgVFhLiO6DjhIZNL6o3C4kLKZEjFIyf7S3QV7IhCkO5gJ0iq3Mb1L0MboaicA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdNYw0SdVz2yKn;
+	Mon, 30 Nov 2026 23:27:00 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796041620;
+	cv=none; b=UZo5JYTNE1EEEn2G3GyAyCBk+l21WaL2N0HhZtnWQsM/ANzwjA4zcIlibafHwv7jVKsPDXLW6aoKwfvQcGJsGCCT/Dytho317KeThr0X33sMShucB6c/w5cDmzhf+9h+o1oqbY7gi+CSagDj9f0JP2e0Jg0r/xi3F+KUZxdxZr20LHCjHdpUaSe9Hd3tIqFwx7wYf5vCqJC+EgZAVjB01A715qCbGSdhdM7dm4UB5htssSpGCJP/cM+UKO1zou9xEM6TiAwRx3N+zR+AWrZkYb/0izmvBQf5OhORf5+ApZaobi+/dXzxSI/OMkC1K5z6ACUswJ6PYyB4i+c8Brd5BA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796041616; c=relaxed/relaxed;
-	bh=eHR2GDLCCrdQLwqwF0ZtM6rLyd84L+BDdED3H/njEqY=;
+	t=1796041620; c=relaxed/relaxed;
+	bh=HLYmexQv62cq5qSXhicZLinhc4j8saGc9SyTVBalTLc=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=gkXkztYKdKywdZDgJ8WpVSIVOU+yTwuBIqEejNnw4ncy8fI9HKN3zGVTCnKvk2rlM4LeJ//B9X9pUEwZL1aPTUIlgfigqvOQlKgvytXvXDLNli6Z+fVN8Fp8GYM1pwUyOpdrvwMZdo4rnXT6sIg+9l0uyBPnqRcJoq/+JzJukoFGgRG3wDMnb74HZAl6v1ZaZtW5p49vZbpwypL5qpNfK2z8YzGFEZ7xCx/V6oxN6w67hY7G4WWyN+YfH388j2X8aIzGYw96qldunEsBUAM99kJMbnYCYoahwInISjcsxnCJ48IHWM6ecst1ObOeufqA4CGIvssTI5my4nIqkUi6Cg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TgdANpzA; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 MIME-Version:Content-Type; b=AGlXdI8DWj2z7KPRj99Iyl2HP7D1jCP9UH+APnOXCCaHHKq5iat3/+yyL7SYEWEKLlNNMu+VdNwvMXY3ed+3yl2iRg4d+AjEwSShaxPszpZ2wjkiS+JFC97F+o55sEsVPXV30c9gcvAj/HjTl3MU1iJXfXTm3kxQml6kwyOxPTcRB0pQH/h1BF/1//JG+Qhk8ZFGicdXD1gqKDE0MUUjY6XWjcJk0+xzTRw8hQMFBJHYFf1ebJs+X2oBemQNEYhLmHg3LpHvENsfuNWkI8hGM3NYNow94jbGoGWbqsLaaIusrbEM+HpXmmnb0OFBBzAbHXjiVDIVDp1VixBZRtU9TA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VPbS4TDD; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TgdANpzA;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VPbS4TDD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdNYq68DBz2yHD
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 23:26:55 +1100 (AEDT)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YiLJ2800062;
-	Mon, 30 Nov 2026 12:26:25 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdNYv1f5Xz2yHD
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 23:26:59 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Ysdg1538807;
+	Mon, 30 Nov 2026 12:26:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=eHR2GD
-	LCCrdQLwqwF0ZtM6rLyd84L+BDdED3H/njEqY=; b=TgdANpzADwr4Yf3lVs3iFw
-	nStx1gxCg4+8rYcoTOA4jAUI5W5MYm9gKFbrG4HwmzEBVX81WosMSCulBME0Hh9U
-	zZiUuiT2EgbGCK81JTkwYUuJcbM99hLOMPRfieuwyRMsnHTNI0TpOXhAe5xLCELH
-	2WOlS0DSricEN1vFvyazv8gqpYeuvt8rsFtzeLijKkSVC6olUqsx2rDO7g2rF6nq
-	4HoIgwtcVUrQTOg2+aybyJ88LjNTK1T2ZHLonxd1TmQLox2YpXWccSKIH79XCyTa
-	NOJG9hCRDG+3FN2x0h8Yp/iVcO9RD5S0vOLKBj4S/KnZZJsdzEiDhNJng22Ngzcg
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HLYmex
+	Qv62cq5qSXhicZLinhc4j8saGc9SyTVBalTLc=; b=VPbS4TDDkbEJTGLJTbiBvW
+	u2u7WqmLzqgza3mj6+TjJjJb0KsVl1MeO/lCzMF1K7XPjiWraggI0kBCuJqokpyq
+	lGPspFMenlpQsK6rAVjetmwnlVdxE5vOYKkee1ewepcwxgSRZhAXxDa1u34YirbY
+	wpWkGIquT9vDQ9GZOc5agb+Ac+2zwKxcRxG9C5Khsj5DjDMk+sZJURe7tp6HLIjd
+	WXephDY4KUc4LmCGntOm+EANP47VSb7wnt02jmUirvX3g6FnU+5/6ak1VKKeIn5v
+	zIT7V1pKrhyNFAo3v1nkUsDGsGA0wRJPD6jHk18o4oOT58KqAP2FFcHHzMq18pEA
 	==
 Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5qq0y-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchff1n-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:24 +0000 (GMT)
+	Mon, 30 Nov 2026 12:26:36 +0000 (GMT)
 Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YHKE3927104;
-	Mon, 30 Nov 2026 12:26:23 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s50r9-1
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YIjq3927112;
+	Mon, 30 Nov 2026 12:26:35 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s50rq-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:23 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUCQKXN48431606
+	Mon, 30 Nov 2026 12:26:35 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUCQW1h16515544
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 12:26:20 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2893E20043;
-	Mon, 30 Nov 2026 12:26:20 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 224F620040;
-	Mon, 30 Nov 2026 12:26:17 +0000 (GMT)
+	Mon, 30 Nov 2026 12:26:32 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 32AE920043;
+	Mon, 30 Nov 2026 12:26:32 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5767F20040;
+	Mon, 30 Nov 2026 12:26:30 +0000 (GMT)
 Received: from Linuxdev.ibmuc.com (unknown [9.43.87.11])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 12:26:16 +0000 (GMT)
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 12:26:30 +0000 (GMT)
 From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Aditya Gupta <adityag@linux.ibm.com>,
-        Hari Bathini <hbathini@linux.ibm.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>, Thorsten Blum <blum@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] powerpc/kexec_file: Simplify add_usable_mem()
-Date: Mon, 30 Nov 2026 17:56:15 +0530
-Message-ID: <179604151697.510846.11331021460121121022.b4-ty@linux.ibm.com>
+To: linuxppc-dev@lists.ozlabs.org, Jyoti Gupta <jyoti@linux.ibm.com>
+Cc: npiggin@gmail.com, chleroy@kernel.org, sshegde@linux.ibm.com,
+        oss@buserror.net, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: Re: [PATCH v3] powerpc: Fix missing of_node_put() calls
+Date: Mon, 30 Nov 2026 17:56:29 +0530
+Message-ID: <179604151703.510846.11282562980951309266.b4-ty@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260916153149.127278-3-blum@kernel.org>
-References: <20260916153149.127278-3-blum@kernel.org>
+In-Reply-To: <20261120110648.333973-1-jyoti@linux.ibm.com>
+References: <20261120110648.333973-1-jyoti@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -99,33 +93,32 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: cDhbUgDsh1cp1GEZ3_ISurROjAXXiffd
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX9reEAup7Y7en
- bsyc5Ljl0DHOlE/K3Is9PSllckw9M6PczviEIy700xmjiB8YyfiyQ1yqcOnNl93Ac6OhlISAAkC
- lbkwbaJSPyqICt2p9t8xMp1YpAnqnUo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX33T0MokUz7rH
- m1FyOJgkBB36a/JLEixH1uxc+QUPfYAi1GylbKm15qb7qEUQgwA83Ok7mCt339Uw1qVUJ7t4SD7
- EIPF5qfNr5YrdYUfP67dkQpFajPXDn+WttQyB738VvLyxEyxmP07GldcUOGHpXAUmaZG3TI/I6K
- ME68hyn3D04nmArp7hbQFtu3JFaZkI30ukNmy9wodKJNgO6oZwHR6f+Ej9MrlSUP6MYt4v/ISXN
- zGV1+PENEqP4+7cjOkZ3ljZIZgLyFfrmGUZ4u/Owd/YtITY1xzFKYR6RC+7YLYRlCw1oIfOhEtV
- mNAiykgOqaqsDR+JYfFIvuPqyGQkrQ0xmAn95Y3jMtSS+OzDWGjrOpixiY3v6DuAi2r6Q6jOFSx
- avT8tmEgX5y2Y/pUCqkDSamrfg914cHyfqr7ep48FWXneePqzOo0XgS67zAQ1mcrvxvzUVlGZFE
- Ut78Sl+ZdpWYTl0e0yA==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0d6b71 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX09BA2jcdFIip
+ 5/3tdzbbuDM2uNTXZVjtP3qQkqkzGIZss2ZePJVgP3yhQPTf/0m17MWKoqVkwVF019kM/2s/dRX
+ KET+4A4Ne/G6hvl4fJ0rDdELvLjljZ9hBE4Wizzwcc5TFQ1qxg6Sg1/+Khy3zWbyScT0M52wpWK
+ DHWl5IWRP4b2Q16XpSTRFxiOnibuBjwRLbIA9WQuhHxiHNCe2tut+HK3rH4MUnOySIXOAdQNtUz
+ RiOOLWlGk3UiaBvzmNbOM7etbhVA6NSeE2fgeqI2fbXHm+gFvfhSfeRXT0WllWIJlpHwH3dlYCR
+ EY13cIkXcs7JISfFhVNoWyIOWpESqVKcXcYAouf0X1xhds5mzZzPX4mC2ZeNO0UG5op01BZ4YE7
+ rn6Q2y3cjrugjxwFpu6dlK4G50mnox0zGHSGC4nbQMOGk40z+Vbk1O2WfX5cNG96QXoCwxCn0F0
+ ZDwEGY4th9jY8bXgaiA==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d6b7d cx=c_pps
  a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=V9fIVY6CW5wdaxHFTkMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: QF49uvfC2RJwoHSH489zzagHhJCglccT
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=mXNm-wJikMwytiP0F2EA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: mOYVUSYCp5okLqYq7nx6FynTLLTDgChE
+X-Proofpoint-GUID: TMsSUUMIIuGf4yOt1oUAIatUaxTCSsAO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX1C2R4gfPIXxS
+ KwvZBl4k+clerlbrHS5nJw2Cd6ES9BJv9cMXvuFxyJRlk9puQgXQVfZGACK5kG1Trnc234+mI+5
+ SVwsXM4OMZBTlWQAzWrbauRBifC/Vv0=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300048
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
@@ -133,17 +126,22 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Sep 2026 17:31:49 +0200, Thorsten Blum wrote:
-> Use max() and min() to calculate loc_base and loc_end, respectively.
-> Skip to the next range if loc_base > loc_end and drop the now-obsolete
-> boolean add variable.
+On Fri, 20 Nov 2026 16:36:48 +0530, Jyoti Gupta wrote:
+> Several PowerPC code paths acquire device tree node references but fail
+> to drop them on error paths, early exits.
 > 
+> Add the missing of_node_put() calls across PowerPC platform to ensure
+> proper device node reference counting.
 > 
+> These changes prevent device node reference leaks and improve overall
+> resource management in PowerPC code.
+> 
+> [...]
 
 Applied to powerpc/next.
 
-[1/1] powerpc/kexec_file: Simplify add_usable_mem()
-      https://git.kernel.org/powerpc/c/35716a2bf2d9d1b1300727e4ec2197814a04334d
+[1/1] powerpc: Fix missing of_node_put() calls
+      https://git.kernel.org/powerpc/c/36c9d97c53704a3b8e4443b70d6a22be0952f038
 
 cheers
 
