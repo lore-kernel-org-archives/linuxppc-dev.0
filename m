@@ -2,84 +2,86 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DEC606A325
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 12:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C147606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 12:36:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a8N68SqL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=to5ZnAs2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdNZ76Sk1z2yLH;
-	Mon, 30 Nov 2026 23:27:11 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796041631;
-	cv=none; b=U1QgLaVwZlTYJTxnJsXYBBi28Gxhau6h4cylr3njUwqWrwGG72s5n6Cbq6wPt1UsadmGSSy4W3tgD0jAc4BWY92N0pCNvuEIKUD0prHNMr9i1vFbdQ1N582cI6TGJCnQopA9BXCdEyorl3b/A7OEQtrrJOAzyF5kF1N5XEyqYVEqLM2vxLqy6U/ieo8/IP6z6IgpMprN83Uq8Si/fdVs+g5ShA7Llc45WJLNJX1aJSwVHsG79XRIL7hDYstMcSoR/WTpdj0hSum6dIHvuN9LtY7w2UakHyt96vC0wnEcUkXZCMtkA6rsBq1kPazRbwn+wG5g8tUrRGSbX9wbtOGoUQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdNmN6wR8z2xlh;
+	Mon, 30 Nov 2026 23:36:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1330"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796042164;
+	cv=none; b=Cd4+X4IYojfWU4ZOfBqQnL99fupeLGc/NH9h3eKE6y4hb+xtrngmDCmESNLvcJzHYSSnxzhQenzoJOGv7uz/Qmiyv3NTW+xAWAyUMzAjhlLihmdLR583QrCT4CH+1IEiVYPK9yZeOiRiVnf3btTBPziN6b7lpO/sPBIua0uIATyqFVPsaf/Za+g8SaIi8Xor+OpntUGK4Rg4YbJujLFAT+7Ku62qMTrRyswYppRZ+IHITnko5653HEvDKdCiSEt7GNZSZ8Bu/5w4X1fdm4bdrKcZm//9quac6xmdoGAAL+aAGUSASsA88jbrsoqFwVFcrfZryBsTJ0KalYhVNDHibg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796041631; c=relaxed/relaxed;
-	bh=iUmHwqYqqErZjCy9PzLoSePchEIU92M85RjWLGdLjDs=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=YcFL7CpUzozRqFVrJ+jSW2Cef7oBBbVCN9bN3XpiWvIxL0YQQJPle46cpr0T82t2ZPiUv7FYPetegoDG4kAkewxmlze6o/FG8rKQVS2hg5hX59ZQrA96O0mgz2LXb/O5gfFCggf4QTh5e/Qe/bu1JTtyFrqSZkF1FfF+hdMx5YAVGl3m9x+ixGf9QRSJSCzDfojj8l0Nkc9KPPgXUsRWFxla3T+QQmEX456uErufaLom1cV0z7Wh7d2t5XZJ33zxsinS2nPc9oXoDsuBlHBw+KWEN128XSQnkY8pS0vLH2u+rHNaYuqp17kthFEZhmSMrriEt92K2rEuQgjn4sQGaw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a8N68SqL; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1796042164; c=relaxed/relaxed;
+	bh=IaPbjgHFt9iRzgdDGKtH4zXYm6AHEt89zu4phvtIEL8=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=PWyoRktjXR0ELfVO9lWMMK7nDwlNKEsYf1bkTH+ZdS7ZJNBBzjGGtA9SA6XFJtABhNBBwsSJV9oEa2sKSjWf0jAFCY8qEyuN7fBbTfjcDo7nhgMLzHSLzU4b+DGzfJwQBvZylvzru70g3BhT2cLmTCiuzBphHtzDe9+zAJK5YcQ4R3zyfXZgw5Ue17H8vBi5zXaO0WHUbftkXFLACFcaNyFrVyTN7PpcnDHBIuZt0LsDH+8R00r+P1S6GdjJuOy9oJ7xC/2NMWhc266VxU3R6u5aw2b4MQDhq/gft5/sTLMiizl00wEIDXLyN4PJoS5oHwbaLMt5kXbJpqn8foVarg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=to5ZnAs2; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a8N68SqL;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=to5ZnAs2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1330.google.com (mail-dy1-x1330.google.com [IPv6:2607:f8b0:4864:20::1330])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdNZ710ttz2yHD
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 23:27:10 +1100 (AEDT)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YiLN2800062;
-	Mon, 30 Nov 2026 12:26:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iUmHwq
-	YqqErZjCy9PzLoSePchEIU92M85RjWLGdLjDs=; b=a8N68SqLvR1bpGWxcRwb3v
-	sILu0BN6IXubWQA5LATiVIp+jUN87+eMWcGXtCCbARmPF77yafqmtvI2s9mkcPAY
-	DAvRnQt3VmSNZEvVBKiK00IA63aePSIY6MVxVTMSKLNJvDtTZVgE5l8wkbeucpiQ
-	6eP2/xt1QxeS7/ZEuOgFPWEquKD21sRfuMKD8/VkEqAA5WdQeUGg7x4eNv7+JM7b
-	w4kx2k6aW1JIvh1qRKuSTz6qEd9euZ2JUVqRWqYIvWq8O55I7EBJPmA5ObXFubf6
-	wP816xE6r+p9AGkxmcoQPX0tDPq/q1iobkEa+f0bX/YHKoAosjMdWIJy3YYpjr4w
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5qq2b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:52 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YROH3289293;
-	Mon, 30 Nov 2026 12:26:52 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvcxnw-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:51 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUCQmmr32309634
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 12:26:48 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EA17820043;
-	Mon, 30 Nov 2026 12:26:47 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 968BF20040;
-	Mon, 30 Nov 2026 12:26:45 +0000 (GMT)
-Received: from Linuxdev.ibmuc.com (unknown [9.43.87.11])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 12:26:45 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: Venkat Rao Bagalkote <venkat88@linux.ibm.com>,
-        linux-kernel@vger.kernel.org, chleroy@kernel.org,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Subject: Re: [PATCHv3 00/19] powerpc/mm, pseries, powernv: Enable clang context analysis
-Date: Mon, 30 Nov 2026 17:56:44 +0530
-Message-ID: <179604151704.510846.10351959125286033732.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1795147055.git.ritesh.list@gmail.com>
-References: <cover.1795147055.git.ritesh.list@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdNmM5Kcgz2xL5
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 23:36:03 +1100 (AEDT)
+Received: by mail-dy1-x1330.google.com with SMTP id 5a478bee46e88-386bd881d39so3153694eec.1
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 04:36:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796042161; x=1796646961; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IaPbjgHFt9iRzgdDGKtH4zXYm6AHEt89zu4phvtIEL8=;
+        b=to5ZnAs2eEtdMKiYML2a6x3cP9OXfXLZeKkndGUAtvbplYvcpilnoLU19amgcS+sNu
+         fdMWcFXld8ATtvR3IFgodLgXIvRNuvhxwoqsVzyIL7up8qSd3qIF2lvcOLeUuKruZf/n
+         G8SqBEdgES9ow5PqF99ObydPnJZSuTxXGxOevCRxv+IpcGXfLpe9H5EUACHMByQs8hbI
+         rHsdNTYB1GfH/lMdS4DHIeuP89i8Z4PvYg01v0HTIBCeC78f3i5DCCeK+N3rRyRscx6W
+         RWMWHlOm1auZJD+QUf6iSEfjI7pd6qnO4s+JGb3szaaWG3NxYoQuiFpT7zT4EdKw14JQ
+         dVXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796042161; x=1796646961;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IaPbjgHFt9iRzgdDGKtH4zXYm6AHEt89zu4phvtIEL8=;
+        b=AXVKrejJgmxot0zS6Qoob5Y9xmuvRn5sH6SY9PVa/VYfRfrQR1/W+4ny9lZ0ACCpMG
+         pthITTXVvK/uv7Ct6TNlKpQanglJUIpVUPQSNrmnFwUv9jp1qqxGDTxwOj2kMkdIbs9Y
+         rU0SHQ0E9OLefTdoxGRHXJxY3P/t+pjgjP3rITDTlXwcOXLiryFD3w+6ljE+oR8mHWQX
+         GIdsyw41YJTrfEVhQYaZny5Z2fTuVlfWmfztLjpZxlvfP53ykg3yBALwrnCT1j9BKpMw
+         Qw3fvvcoFgpSIqGs5ezmuCp2C1M4y1R9uoh9eDr4zSs85wPNd8gbE7kvhfButsohFAwo
+         wIwg==
+X-Gm-Message-State: APuU4Z9zST1QVwU64rUe9I8rcMOGzEPwrfltmIYNyZq0tqOrmYyuKF9Y
+	GeUa3pDLS9MapvLnNylloJ/JmWxylJprtMi1TXGOTCQr3EUlrqaCZcWJ
+X-Gm-Gg: AZFdTZdDWB5qsHRGX6SL2SA4UG6wNFqcSrNySdtclAUsXWVkOlVcN3HmskI1Th3wJAi
+	nW9TFoZWEveuEB6i2N9u8DAk6n5lBsvMLLAWjeEIj7j/a38TmEzg9FUZsfYGlTP/et0XdBU9bb3
+	EcEP+ZdHPqNnXSGi30Yt4HTp2PHbl4jcdmLqOuxC9b1NiQL7YJWaVDPEdhYPSZ70r/T+Fi2WKbC
+	KaRGQjjUzMxEMQpdJB58o7j2udbQsL+zwBRZ5FTj+IlmxzyL4v+L4lSfXNsYEaOTGwgcXvFcuUU
+	Y38Usn2wsy+e10IoASfKtDDcLmIVVPwcq31r6BcpRiQgUTWfLiOmYR64rymsslS1JK/qMVyeKK7
+	Xtff7OKXMzu7txUSistSVl9KrKlPjyD/bXC6Fz3znRYzf2pxPVqqNSIW+T2scn28xXMKD/hcxeO
+	NCpDXtON498lIOX7rfvPSedViD8UL5klJGKMx+w18JOQ9txWHMoh7xkJCQiwZNwkg9sCycAvd6Z
+	Ak4FEmcAmriIS2Ef7YzDkteKAATgX0xvEJVI68IMLdYK9K3W7+nJAEg0Ys/+TZ/anRYac3SIaGd
+	RYZDGTYKJVKPBVgeUXiGckMhkYLaALJDSab+Q/FnvPOdnzOvtw==
+X-Received: by 2002:a05:7300:f68e:b0:369:f291:49da with SMTP id 5a478bee46e88-38571814b1dmr32681715eec.40.1796042160516;
+        Mon, 30 Nov 2026 04:36:00 -0800 (PST)
+Received: from localhost.localdomain ([103.170.55.66])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm105057617eec.6.2026.11.30.04.35.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:36:00 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: tiwai@suse.de,
+	perex@perex.cz,
+	johannes@sipsolutions.net
+Cc: linuxppc-dev@lists.ozlabs.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Subject: [PATCH] ALSA: aoa: Return ENODEV when no sound card is available
+Date: Mon, 30 Nov 2026 12:34:45 +0000
+Message-ID: <20261130123445.3060-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -93,97 +95,43 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: cberSUXvLnJcRxJspyRbtd3brGOjwpum
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXzC/fWuiUSinr
- Mfu+6Qn7KxUMlmO87MVbu7wFLgnvzxypChSgNBzXJxHghwqCFD3wAIQ/vj4FruF1GW7y69YN1dI
- PR1IxZW0lcIUcOgS4Gj2cmNIx+nL6+0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX0/keKFDYIBXu
- ea5aXOpcNVv77uCawDIdNKNtH4IYutiR8luVCmqLDkVrZH94IcYSGSdVsVqHSIrICdjXjpdfkcK
- +ft5KUuCTxDG9Ml5V1Bjo8If3njjMVS+qHyB4QhtC//oLRK+VeulzIqoyHq1RC7OuG3S5ao2sjE
- ztzOogYKnAxTWzmkZGeeOx1nKY9uMXBfN8FOwd0k3on+sGygXiX20zGgTnmtOEhqnKsyCvv6E3I
- oBFFI5ibVDXou/oU3+lOI5Tp26Z8A/r6PrfhhJjr7e978Mr6VQPZO+dOMWKdiGuVb78aOiTWryX
- k6YceydYLAE3Vwar8q8kSIRHKUPe2HNHRQGojAhkyhWw8rhYPac6OvNxKc7bDmeBsVptUHMQBzx
- kpChzjMcydoClxvUlDWdP6WI3KIexzzJs0onhPIjkOtCXIKoDDVUTrnyl+UXeqOUW2MgJMH39ar
- AuSGzwQD3ha01eVaJHQ==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0d6b8d cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=9zWaVFnyQGDlAAbWz_wA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: YI3ZyPVOe-8llnys2RK48pkZIetECh1-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300048
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 20 Nov 2026 09:32:59 +0530, Ritesh Harjani (IBM) wrote:
-> Enable Clang context analysis checking for most of powerpc/mm, pseries & powernv
-> platforms.
-> 
-> Lock acquire and release checking used to be done with Sparse. That support was
-> removed [1] and replaced with Clang context analysis [2].
-> 
-> Note that enabling this caught a real locking rcu bug in arch/powerpc/mm
-> (Patch-1). Note, more invasive checkers to check what each lock protects
-> is deferred for later enablement.
-> 
-> [...]
+aoa_snd_device_new() returns -ENOMEM when aoa_get_card()
+returns NULL.
 
-Applied to powerpc/next.
+This is misleading because the failure indicates that no ALSA
+card is available, not that memory allocation failed.
 
-[01/19] powerpc/mm/book3s64: unlock RCU before returning from mm_iommu_is_devmem()
-        https://git.kernel.org/powerpc/c/d8a6f573d2e41f7780966d433fe6c66d79a6930c
-[02/19] powerpc/mm/book3s64: Rework tlbie() to remove conditional locking
-        https://git.kernel.org/powerpc/c/649a01e51a587293351c0fe7e26ad888856239fd
-[03/19] powerpc/64s/hash: Reference all arguments in the 4K pte_iterate_hashed_subpages()
-        https://git.kernel.org/powerpc/c/32f3ad73a01243d819aec542be634cce71b55539
-[04/19] powerpc/mm/book3s64: Rework native_flush_hash_range() to remove conditional locking
-        https://git.kernel.org/powerpc/c/c159e25b1565528a3f66edf0aee5b9e06f6d4ba7
-[05/19] powerpc/mm/book3s64: Annotate the subpage-protection PTE lock
-        https://git.kernel.org/powerpc/c/bed9247d45f30b16c474cd265c8c5852ac16f231
-[06/19] powerpc/mm: Rework nohash TLB broadcast locking
-        https://git.kernel.org/powerpc/c/65424ff9efd6f1adf60dc2376ddefe84b031afc7
-[07/19] powerpc/mm: Enable context analysis
-        https://git.kernel.org/powerpc/c/87ef3133325bfbe13a16a244199ebe664bb19636
-[08/19] powerpc/pseries: Drop inline from hugepage invalidate
-        https://git.kernel.org/powerpc/c/2663a5d2ce312eb57c53008c2ad0f861231ae72d
-[09/19] powerpc/pseries: Rework hugepage invalidate to remove conditional locking
-        https://git.kernel.org/powerpc/c/9ef129cddb7c64144ce4e224fc49f9ea1fa3fe5b
-[10/19] powerpc/pseries: Rework hash flush to remove conditional locking
-        https://git.kernel.org/powerpc/c/1d39eacbdddacd53e2d5b95c63b660c2d3bb89b5
-[11/19] powerpc/pseries: Add context annotations for the DTL worker lock
-        https://git.kernel.org/powerpc/c/196ad45c594bb46310661d77446a427b6f8d1b4e
-[12/19] powerpc/pseries: Annotate the VPD sequence lock context
-        https://git.kernel.org/powerpc/c/e0b1d91610a688ad1f8adff33962f00fae176845
-[13/19] powerpc/pseries: Annotate the RTAS indices sequence lock context
-        https://git.kernel.org/powerpc/c/23ae8c49d986fd998db0e4d581512a7950fe29e0
-[14/19] powerpc/pseries: Annotate the RTAS physical-attestation sequence lock context
-        https://git.kernel.org/powerpc/c/dc032ac72d240354a8b11f56e234927f6b250945
-[15/19] powerpc/pseries: Annotate the DTL debugfs read lock context
-        https://git.kernel.org/powerpc/c/f40d8b9c6efb73b93af952be612e9a6c46f852a1
-[16/19] powerpc/pseries: Disable context analysis for the CMM hotplug notifier
-        https://git.kernel.org/powerpc/c/5bf31ab770fc4b714c25fb29a89dd383a17369ba
-[17/19] powerpc/pseries: Enable context analysis
-        https://git.kernel.org/powerpc/c/dc3641bd40c73b346b4dfb9a6af18d5a19c0a5ef
-[18/19] powerpc/powernv: Rework OPAL console write to remove conditional locking
-        https://git.kernel.org/powerpc/c/eb917a9846aac7cb470293ce89f08d6eec2c5524
-[19/19] powerpc/powernv: Enable context analysis
-        https://git.kernel.org/powerpc/c/57f7a692020a3511f884ded876bbf37025927502
+Return -ENODEV instead to report the missing device correctly.
 
-cheers
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+ sound/aoa/core/alsa.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/sound/aoa/core/alsa.c b/sound/aoa/core/alsa.c
+index aad7dfe089c7..bc7e576ab279 100644
+--- a/sound/aoa/core/alsa.c
++++ b/sound/aoa/core/alsa.c
+@@ -64,7 +64,8 @@ int aoa_snd_device_new(enum snd_device_type type,
+ 	struct snd_card *card = aoa_get_card();
+ 	int err;
+ 
+-	if (!card) return -ENOMEM;
++	if (!card)
++		return -ENODEV;
+ 
+ 	err = snd_device_new(card, type, device_data, ops);
+ 	if (err) {
+-- 
+2.55.0
+
 
