@@ -2,72 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C984606A329
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 07:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528DC606A320
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 08:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MZRwdPrd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdGBh0Lnxz2yFb;
-	Mon, 30 Nov 2026 18:39:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796024395;
-	cv=none; b=nbOomfkAtmTOoGl0o8Qg/2ieBK6Ah+ULX+uvbL82RhwUOTWv0+p7qKUdsV4+TEDVcxP+LVxPQ8sVpeciP00vtz1NnlGxzEu/dP5GD2hoijbI8F8RWsT2c/vuYTDPpWlC1iju4TVGh102dRmLO3TchlwX+GnKgfrFnUT0UHxTfp2MVm/mWVL1oFxizpFpA1CbX2wnB6EjQ2eY4NLXUaUlobcg8MDgpSfBg960efwK0245g7x0pG+4FQ5W4SVT3L+N426u6zwfHxg4nvkaNFKEei3isjTw5jJH2IYKg5djZbVpCZhhhz7tOlTDt5bHKojLyYCso2rin/Nlhu1509lXew==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdGwY4f6gz2xnQ;
+	Mon, 30 Nov 2026 19:12:45 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796026365;
+	cv=none; b=UE1qMRMZzF9ihWQpPF8+ME9sJQAyQCAnpSjmMndRUYOvmVsAjf+srxm/93fIYmjGg7xQsZblpvq3M9GV4ho/Npdp7sBdLxfRmb7weBOlzoyKpdSOUKRpGNYr4npuPV2+YPTEd8sbL7KjpxT0ry43tmpKLGShFDVIbiaWfLDRkCf0EUsr5Uy9XI0bB/dOgD3lWN4qCfYIEK734IbQ7z+2fLOoBju2v0zMMDg/v5ug5B3ioeR6YnHudcHjwO2y06qSD2+k2l6K52GIe0ngcUT8/lGGF6U8hEpJhESBHpltAEpCgv2vUJ1jGv3RE7LS/YuKG+I4+xR5bnuZHa430/VOWw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796024395; c=relaxed/relaxed;
-	bh=RFem4KEdJoxfqrkkQQnS+CZkug/0miEZlrjw35Sttog=;
-	h=Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Message-Id:References:To; b=Lp+BKOJB+pi+0Pys1/y6k8+vT7vBoGDyf9X45fkCIHQXgEx+vizePXlGgd5gWgRzfLv7BA8a2koPWEYpMZL0t8ks79sRIwXWZ/QoUVVT46iS5VIBAaWVroWSSOsQ7rmYduA58Jt+/JXBeWQbdNwzELmqUm8CwhwGjlzdNXA47RkGtV4RRAefenreMVDMDfXNWtgM3GukIRJtbVpGCbrKIbEucJ1HGyXDYhxX7FkoKqXgsr/cMW0MblaODX4srgrPaACigBk8dulXcMNUyWLhgsPVlSnEwj5cCqIYDdMf+Go+SxCeMnU0tWsnXjPWjntHd+KUlCdzjqhhRkp3TSHP8g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MZRwdPrd; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=venkat88@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1796026365; c=relaxed/relaxed;
+	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
+	h=Mime-Version:Content-Type:Date:Message-Id:Subject:Cc:From:To:
+	 References:In-Reply-To; b=NCFwgik8QMw2F/7ZYCvUOxRPmJ8yl9xnJXtCB7GtMlvMGgFqoEG6H3PH3j4IH2RWd1axB/3YEdhgxjVINJ4VZuVNbS5VesI5irMSFQ78vTWRnkfniKTwB6bbzv8dR/bDBbtPXYWPs7RqrnVlBQsDPvl0c16HvsvAy/ZPTgcHFpD8IEzg+m5odx5MbnnKg8Fkz2kPC7XDXt+CJRXBydVCVQXkLbZtKdsndbgYdd3u/rQhXlai6TfQolIAXwnsm0NuQzRb5Okt7/35HajpuMz7L457oOQFjyI8/HQjaZg5n2Z/tJnkVfFpw+P5FdEqTDCP8wn4/MuHaoH0xZwVW4Hn3g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mwalle@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MZRwdPrd;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=venkat88@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mwalle@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdGBf6w82z2y1Y
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 18:39:54 +1100 (AEDT)
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5YuQp2323644;
-	Mon, 30 Nov 2026 07:39:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=RFem4K
-	EdJoxfqrkkQQnS+CZkug/0miEZlrjw35Sttog=; b=MZRwdPrdLb+NLcH/sjTuLr
-	5/SCuzg8ZRYuK4NGHg6dLgF3AgczjONkexeZawHsnplAh8vEXYkGjY6IOu8C4bjq
-	XzFSCy2a+tPTkVNGy/MlHNTvruywHN7Y+jBAq4uNj8GzWVFHAxpVPpvrwlmteJQa
-	XqRP7ISzdbjoqEpOSomf3hnWRXsoHI3z2B6s/cBr4N4hh2iMBWiX2R0N6YxajWlc
-	0Rwxl531yRX8zKg6kfDasT59kgS1PZGe6Jxfwm/QcRj8K4X7zSAnBYxiP+a7NRd+
-	foSMXgLMFavaSFk+s3OzwyPjCCbliY6dSK+50ViWxolITpNaiOofSIMRljNpgyvQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pktxbpk-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 07:39:27 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JV5J3016767;
-	Mon, 30 Nov 2026 07:39:27 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvc4b0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 07:39:27 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU7dQXp26411528
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 07:39:26 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 254B95805A;
-	Mon, 30 Nov 2026 07:39:26 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 729E058054;
-	Mon, 30 Nov 2026 07:39:23 +0000 (GMT)
-Received: from smtpclient.apple (unknown [9.61.252.130])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 30 Nov 2026 07:39:23 +0000 (GMT)
-Content-Type: text/plain;
-	charset=utf-8
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jdGwX4whvz2xH7
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 19:12:44 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 2491561200;
+	Mon, 30 Nov 2026 08:12:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3960E1F00897;
+	Mon, 30 Nov 2026 08:12:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796026361;
+	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
+	h=Date:Subject:Cc:From:To:References:In-Reply-To;
+	b=kucoXTY8hsfY+/VFMyKkA3PHBCnYyUvklRx5qoQTmH/cs3pizHHRab1o11Z3xfOJi
+	 f4I/QX2UXbAojqBtQQXMumpCadXkspkhAz1ceBuM5iM7Z8MTJ2Is2hR0h+hEgTayqG
+	 ixBn9G3e6H+I0QftNuMhcpUFNG/QfiHOfjqfUkKlukY/xiPKPzTdH0VcUwrTmqHVIf
+	 F+0CFtIcO15xAkhJpBex53XF6m6lSvgQx2GkhFe5sZuJQKtaTEzwUkbswneoP+gSfH
+	 YJjuUrA6QDFHQpAf240aGTdw8dAqOX0nkLU3PZCCTgIRJaZUufK3KVa6pg5kMupCZ0
+	 P/2wlTl5psrJg==
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -80,185 +56,106 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
-Subject: Re: [PATCHv3 00/19] powerpc/mm, pseries, powernv: Enable clang
- context analysis
-From: Venkat <venkat88@linux.ibm.com>
-In-Reply-To: <cover.1795147055.git.ritesh.list@gmail.com>
-Date: Mon, 30 Nov 2026 13:09:10 +0530
-Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>,
-        linux-kernel@vger.kernel.org, chleroy@kernel.org,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <F094A537-FEBD-4CAC-AB51-16FA07422A19@linux.ibm.com>
-References: <cover.1795147055.git.ritesh.list@gmail.com>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-X-Mailer: Apple Mail (2.3864.600.51.1.1)
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0d2830 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=pGLkceISAAAA:8 a=CSdmRbZznwUpNf599NMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMCBTYWx0ZWRfXwnFlUrKzOcfY
- Bc/FSFTjD4vNbEPr2JVy951CJPQxBxzFvOoNavxIOxXksl1XKTdb53OLuUuadQTp7VKFZj427/b
- cfJhwjnhDEneEnx7T6dFbhFRkj8KhOpE9dDINiG+KA47MiOiiEB5PJM1JMz7TvZC/2hVYyFe/kO
- Nn6E9OtCu8QqCisD5TjSY0lpIAjbaqhSCoxc7bjVHtDrQvBMjl27f2nXKTdPNQPaR17Bv9IjNiT
- 5rWCc8NPO0UG9t0UiKQ9ucvU+Lvy2tSeGhdNtc75A37vdkOmgZUM1xq/c4KUjydD6m63H3EybO5
- qToxEjQFLvYC15jBLwiQaNNwPr3UpM9yCY41R7CZmM3YnAqLrwiMKntQKkoUlsuElKpK0wdQuUz
- vGnnDmT3xOdoP3iJ5dd8vaJ7lAdwx2CrK0ZxgHiHiEWj5ktgHeElA1uVlz8hh6J8mNdFGoRoVIm
- Ql3tMoalwCUu02fjl/A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMCBTYWx0ZWRfX+hLXdjVz17Br
- Ap/rRsCswZYXxdpOFuLrq1kJFkrumVwosQ4MfjUT01p1oJpSd0/XFgUlOi2EA5dyHwg5KsyiHG6
- dIgwohVx3QJOm8bEbd3XgwRvA6BbFQs=
-X-Proofpoint-ORIG-GUID: DajiGL_QYe0g8p0eNd2Uv94TVp_8Dq22
-X-Proofpoint-GUID: WX6feAaI1Tvx-MQ5z3owiE4NhgPzYjEf
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300030
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 09:12:37 +0100
+Message-Id: <DN8E7IDQ3FMA.C1F6Q88WCQJV@kernel.org>
+Subject: Re: [PATCH 02/10] mtd: spi-nor: Use named initializers for
+ spi_device_id
+Cc: <linux-mtd@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linuxppc-dev@lists.ozlabs.org>, <imx@lists.linux.dev>,
+ <linux-mips@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <linux-arm-msm@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>, <linux-sunxi@lists.linux.dev>,
+ <linux-tegra@vger.kernel.org>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+ <u.kleine-koenig@baylibre.com>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Pawel Zalewski" <pzalewski@thegoodpenguin.co.uk>, "Miquel Raynal"
+ <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>,
+ "Vignesh Raghavendra" <vigneshr@ti.com>, "Pratyush Yadav"
+ <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
+ "Vladimir Zapolskiy" <vz@mleia.com>, "Robert Jarzmik"
+ <robert.jarzmik@free.fr>, "Alexander Usyskin"
+ <alexander.usyskin@intel.com>, "Joern Engel" <joern@lazybastard.org>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman"
+ <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>, "Christophe
+ Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Michal
+ Simek" <michal.simek@amd.com>, "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>, "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>, "Brian Norris" <computersforpeace@gmail.com>,
+ "Kamal Dasu" <kamal.dasu@broadcom.com>, "Broadcom internal kernel review
+ list" <bcm-kernel-feedback-list@broadcom.com>, "William Zhang"
+ <william.zhang@broadcom.com>, "Anand Gore" <anand.gore@broadcom.com>,
+ "Kursad Oney" <kursad.oney@broadcom.com>, "Florian Fainelli"
+ <florian.fainelli@broadcom.com>, =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?=
+ <rafal@milecki.pl>, "Ray Jui" <rjui@broadcom.com>, "Scott Branden"
+ <sbranden@broadcom.com>, "Han Xu" <han.xu@nxp.com>, "Paul Cercueil"
+ <paul@crapouillou.net>, "Harvey Hunt" <harveyhuntnexus@gmail.com>, "Keguang
+ Zhang" <keguang.zhang@gmail.com>, "Piotr Wojtaszczyk"
+ <piotr.wojtaszczyk@timesys.com>, "Liang Yang" <liang.yang@amlogic.com>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman"
+ <khilman@baylibre.com>, "Jerome Brunet" <jbrunet@baylibre.com>, "Martin
+ Blumenstingl" <martin.blumenstingl@googlemail.com>, "Matthias Brugger"
+ <matthias.bgg@gmail.com>, "AngeloGioacchino Del Regno"
+ <angelogioacchino.delregno@collabora.com>, "Frank Li" <Frank.Li@nxp.com>,
+ "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix Kernel Team"
+ <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Chen-Yu Tsai" <wens@kernel.org>, "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>, "Samuel Holland"
+ <samuel@sholland.org>, "Stefan Agner" <stefan@agner.ch>, "Lucas Stach"
+ <dev@lynxeye.de>, "Thierry Reding" <thierry.reding@kernel.org>, "Jonathan
+ Hunter" <jonathanh@nvidia.com>, "Jacky Huang" <ychuang3@nuvoton.com>,
+ "Shan-Chun Hung" <schung@nuvoton.com>, "Tudor Ambarus"
+ <tudor.ambarus@linaro.org>, "Linus Walleij" <linusw@kernel.org>, "Kyungmin
+ Park" <kyungmin.park@samsung.com>
+X-Mailer: aerc 0.20.0
+References: <20261125-acpi-mtd-v1-0-42ad2f645bee@thegoodpenguin.co.uk>
+ <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
+In-Reply-To: <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Ritesh,
+--cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-I have tested this series on both pseries LPAR and Baremetal machine.
+On Wed Nov 25, 2026 at 5:28 PM CET, Pawel Zalewski wrote:
+> Use a designated initializer for the spi_device_id fields which makes the
+> code more readable and consistent with how lists are initialized in the
+> rest of the kernel code base.
+>
+> Put every list item on a new line and unify the list terminator to have
+> a single space between the brackets and no trailing comma.
 
-Toolchain: Clang 24.0.0git (39103f5c4c73), =
-CONFIG_WARN_CONTEXT_ANALYSIS=3Dy.
-The only extra flag was KCFLAGS=3D-Wno-unsequenced-volatile, to work =
-around
-an unrelated Clang 24 error on 'jiffies' in kernel/sched/topology.c.
+Honestly, this is old legacy code and it's not expected that there
+will be any new entries. And I'm not sure this improves readability.
+Since they don't use the data pointers, this is not really needed
+for the conversion, correct?
 
+-michael
 
-Build (both machines): no -Wthread-safety warnings or errors.
+--cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
+Content-Type: application/pgp-signature; name="signature.asc"
 
-On pseries LPAR:
+-----BEGIN PGP SIGNATURE-----
 
-  - Radix: powerpc/mm selftests 14/14 pass. papr_vpd selftest 8/8 pass.
-  - CMM booted with cmm.simulate=3D1: sysfs and cmmthread present.=20
-  - Hash (disable_radix, CONFIG_PPC_SUBPAGE_PROT=3Dy): powerpc/mm =
-selftests
-    14/14 pass plus stress-ng with no errors.
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaw0v9hIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/ikCwF/Qlkl1ihgjOQMaGJ59Z/918P8NrFzf02y
++HtYgmkhg4fOhH/94WCjzPbV+YBKPjGhAYDN36VLSr1oRZtoRbNC9E6fda7Zvwoe
+R81eL27PB2EvKI3lJKaMPuXwnt4m/lp2Zk8=
+=CKVS
+-----END PGP SIGNATURE-----
 
-PowerNV bare metal (9006-22C POWER9, skiboot-v6.8, ppc64le, 64K pages):
-  - Radix: powerpc/mm selftests pass, stress-ng mmap/vm/mprotect/fork/
-    pthread (60s each) pass.
-  - Hash (disable_radix, CONFIG_PPC_SUBPAGE_PROT=3Dy): powerpc/mm =
-selftests
-    14/14 pass. The same stress-ng workloads pass.
-  - No BUG/WARNING/lockdep/stall messages in dmesg in any run.
-
-If it makes sense, then please add below tag.
-
-Tested-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
-
-Regards,
-Venkat.
-
-> On 20 Nov 2026, at 9:32=E2=80=AFAM, Ritesh Harjani (IBM) =
-<ritesh.list@gmail.com> wrote:
->=20
-> Enable Clang context analysis checking for most of powerpc/mm, pseries =
-& powernv
-> platforms.
->=20
-> Lock acquire and release checking used to be done with Sparse. That =
-support was
-> removed [1] and replaced with Clang context analysis [2].
->=20
-> Note that enabling this caught a real locking rcu bug in =
-arch/powerpc/mm
-> (Patch-1). Note, more invasive checkers to check what each lock =
-protects
-> is deferred for later enablement.
->=20
-> The series was build tested with LLVM/Clang 23.x
->=20
-> [1] 5b63d0ae94cc ("compiler-context-analysis: Remove Sparse support")
-> [2] 3269701cb256 ("compiler-context-analysis: Add infrastructure for =
-Context Analysis with Clang")
->=20
->=20
-> v2 -> v3:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D
-> 1. Added patch-3 to remove -Wunused-but-set-variable on 4K with Hash =
-(reported
->   by Sashiko).
->=20
-> v1 -> v2:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> 1. Dropped RFC tag, since this series is looking in shape to be =
-included for
->   v7.5
-> 2. Clubbed both RFC series {pseries|powernv} and mm into one.
-> 2. Patch-3 changed the type of i from "unsigned long i" to "int i"
-> 3. Fixed commit msg for patch-14 - as pointed by Sashiko
->=20
->=20
-> Ritesh Harjani (IBM) (19):
->  powerpc/mm/book3s64: unlock RCU before returning from =
-mm_iommu_is_devmem()
->  powerpc/mm/book3s64: Rework tlbie() to remove conditional locking
->  powerpc/64s/hash: Reference all arguments in the 4K =
-pte_iterate_hashed_subpages()
->  powerpc/mm/book3s64: Rework native_flush_hash_range() to remove =
-conditional locking
->  powerpc/mm/book3s64: Annotate the subpage-protection PTE lock
->  powerpc/mm: Rework nohash TLB broadcast locking
->  powerpc/mm: Enable context analysis
->  powerpc/pseries: Drop inline from hugepage invalidate
->  powerpc/pseries: Rework hugepage invalidate to remove conditional =
-locking
->  powerpc/pseries: Rework hash flush to remove conditional locking
->  powerpc/pseries: Add context annotations for the DTL worker lock
->  powerpc/pseries: Annotate the VPD sequence lock context
->  powerpc/pseries: Annotate the RTAS indices sequence lock context
->  powerpc/pseries: Annotate the RTAS physical-attestation sequence lock =
-context
->  powerpc/pseries: Annotate the DTL debugfs read lock context
->  powerpc/pseries: Disable context analysis for the CMM hotplug =
-notifier
->  powerpc/pseries: Enable context analysis
->  powerpc/powernv: Rework OPAL console write to remove conditional =
-locking
->  powerpc/powernv: Enable context analysis
->=20
-> arch/powerpc/include/asm/book3s/64/hash-4k.h  |   4 +
-> arch/powerpc/mm/Makefile                      |   2 +
-> arch/powerpc/mm/book3s32/Makefile             |   2 +
-> arch/powerpc/mm/book3s64/Makefile             |   2 +
-> arch/powerpc/mm/book3s64/hash_native.c        | 122 +++++++++++-------
-> arch/powerpc/mm/book3s64/iommu_api.c          |   6 +-
-> arch/powerpc/mm/book3s64/subpage_prot.c       |   2 +
-> arch/powerpc/mm/nohash/Makefile               |   2 +
-> arch/powerpc/mm/nohash/mmu_context.c          |   1 +
-> arch/powerpc/mm/nohash/tlb.c                  |   8 +-
-> arch/powerpc/platforms/powernv/Makefile       |   2 +
-> arch/powerpc/platforms/powernv/opal.c         |  30 +++--
-> arch/powerpc/platforms/pseries/Makefile       |   3 +
-> arch/powerpc/platforms/pseries/cmm.c          |   1 +
-> arch/powerpc/platforms/pseries/dtl.c          |   8 ++
-> arch/powerpc/platforms/pseries/lpar.c         |  59 +++++----
-> arch/powerpc/platforms/pseries/papr-indices.c |   3 +
-> .../platforms/pseries/papr-phy-attest.c       |   4 +
-> arch/powerpc/platforms/pseries/papr-vpd.c     |   3 +
-> 19 files changed, 183 insertions(+), 81 deletions(-)
->=20
-> --
-> 2.39.5
->=20
-
+--cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68--
 
