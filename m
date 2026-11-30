@@ -1,92 +1,62 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC971606A31C
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 13:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C511606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 15:05:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGqYj2/D
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FlennNgp
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdPcR2zDvz2xlh;
-	Tue, 01 Dec 2026 00:14:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796044455;
-	cv=none; b=N/1Qh150d8vV+KZbG++y4c7CEHVisxNR9aHMw8M5Moz0Zan0MWy1xRgHW3cCdjqsbqQcWanIqx2Y9+1HiY+ERHvwi2C/37qCY/xrWxkicv2HMyYVC5M/wSKjJhtihO2SfBCpTMJv9sqiG4UYl5GWkNtbKiDRVIBYkeCQsO96cuUEw2OPTc1fz6hqrguF30/nj99XBqQC8kCRMLlnH0nlA52SP9lud9G5U50sQkS2TeWA6f974ZYbrU6FlIF7h1NogMFMGZZTX5Pof5TGhO1DguMli8kc5l/Pdj2+LpUmnxL4Seh7nOyamQXHyIP1htAXmfLduMEMZzxIv+pMfEG6jw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdS4L4qT9z2xnv;
+	Tue, 01 Dec 2026 02:05:06 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796051106;
+	cv=none; b=aILiDYk7+Wsn2qfF3JscNE3puBCxyZi9oydt4vqW8HcMbcIUVBaDKNmlJ+NJBrg9owF/DER3jWplVl3glIrYzBBWE7JH/2hc58SHmj0abYq5VFj+aUcKbmd2Oit+INFmfjw3myZGPFVzDdYrlg89A4Cug/xjyWKjxGnoRNpCryfNZj2L8BPBFPu0FdQFt3K+5Dj1oAGmNNJIumOL85GYAQEENq5Pufs+8R+rfDA9jDIJndKpcwcjvVgs7+J8/W63TG9oSUh9bbLYOlgdMPySPxc9frCJNOeDrQaWLD8N9xwVL4P0AEJhDf8HrNdcMDntbWwar8JixzfFWxEE7vjZtA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796044455; c=relaxed/relaxed;
-	bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=FQSOc1JLvWDxQmQb4Vx7ZAC+1pdkj6kAFwJYvq55uy7u3uOZn/YNilY0YF5NEBqi56NFY+Ge6dsUeWv3tAWftedgiu4+dC3QLPD0dM46ByND2DxW3XTnS8QZ+95mxVEXe+T33zJY79yHsIIoGLA7dwGYD+Xj6kquleWPRmfB4EEQ4/HfAiQJX3X+KkxDCrStYXp3Xky0Qpxz4BKMEKrGEukFwwJLaxH7Yh564luPCqqqp6nJ9SKj4FtFDJJYFYYGHn8u1g5/DuQ75GBVHqQP44dsUNyT1VHymR3Z/avz4A+T3XkBzdk6uSnHkhGz0sCVY6ZqCkLaZ916AkDv1O7g8Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGqYj2/D; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796051106; c=relaxed/relaxed;
+	bh=5btIWBTr9ExMBYvSV0W3GLXf4eZwTHZHXuI/GoeyD0Q=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=BWlMUCgHzwCuiCUGeQmnQkZ2Zo+95SsHm6qUJvZFWOLNj3cmwc00+0urYa0entBCfo1GkdXXcZFX7M0u20Nzqju2bDlisNfUlm70vYeTulFGqFjriumhtUEq8ILF5rVZ8APD7G3YIuejeLImODhPjStr+gjGC1x7BbkOl0mOSYjyf/JLi1s7AdAT+Orw6YDfvUOk+1o3WbcSPur9n+RQT0tFC/J7qe2G7JhNnUEn1D2yyfp/IT66xlvAZ+eY6gl2v0gnWx183Prz+dIg/kI+f9k6A9BKfJfU+SwXXdJFg4h+6NiBBVn1/mu38jSbYlqLnMHLOCi+w7UA/QPpa4IHxQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FlennNgp; dkim-atps=neutral; spf=pass (client-ip=198.175.65.11; helo=mgamail.intel.com; envelope-from=sathyanarayanan.kuppuswamy@linux.intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGqYj2/D;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FlennNgp;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x132f.google.com (mail-dy1-x132f.google.com [IPv6:2607:f8b0:4864:20::132f])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.intel.com (client-ip=198.175.65.11; helo=mgamail.intel.com; envelope-from=sathyanarayanan.kuppuswamy@linux.intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdPcP5HDjz2xL5
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 00:14:12 +1100 (AEDT)
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso9540776eec.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 05:14:12 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdS4H6WhVz2xL5
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 02:05:02 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044450; x=1796649250; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
-        b=RGqYj2/DP8mjOY3rCdzLmN08qX471NpOyyIJTTt/DScvtOV8PaTu7WaM1D3VN9AuEG
-         4LFyOUcRvyB461ioMe6AwsvVfCsQsNkW+JVHxn48dzgkW2X/+VvZvzG5hLugvRbaXCK0
-         zO+joyNkvYKEJEjzWm5SmF5bbrlSFfR6GnVmt+dh5I46j6NiQ14U6HtOfHcNAio4s0mH
-         qaDJZjteqzWCknuztg+aMwl4Y3BsyGzHsH16Xseu/u+rjT42hqUqbNOTTQqJ6rcxv0Jl
-         So9AxdBdM0OtsYKptsCpiMINh0UIEmWH/SU1qU1jM5WGnoSYi+/YX+uiw0sDx5LVaiFE
-         AClA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044450; x=1796649250;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
-        b=cyVP6nTcntRHi40yxg9INHPxMemNI7Ruo9JgsO9pKSOcmEagFZF0Klz7SoDxMR727r
-         ZI+1M4MAt1dRWXY8IBJmLlXzhShoNlHUqUndp6dNuRh5G2ImKkvfWJSAr8DwB8zLt/VO
-         hbmLZuSyw9JbYXkpzYnCXhrlhmuo7WdpmW4yvHgYGx9rLQ22yblsAQ4z/otHQXP/gD+i
-         Glw9MAlQDX6s0354fhcIYdAh2slWYy3XnAEzkkBZWsUoRyFurCn+ftwxjmgtwOcFIO0+
-         bK2cLRF5DKbz0OuobI5IVPQlzIQjwXztcPJPji07ssk9+GMNAtp3XKfJL6ysMaP77ZC6
-         vOIg==
-X-Forwarded-Encrypted: i=1; AL+hErGW3oj5UFAu0XWoliaTEs15ffIh7Y7f3N6tYjhaJSjrTgQmBGPpulX52e54VI+W+EDzgMmFKm6auHrexmk=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z9u420QWyv/XwDQhGWUPNtVbxoZL/+Y7xDzU3wjyVnEurZ0DE4H
-	paWd1mVgFUWE7CASPmpkAOtVXhwAM59rebO0MpbueVMpby6BSfXINxZr
-X-Gm-Gg: AZFdTZfZAe+cHnestYD9hziio9CD3YZ2YqLhUYjGNNky4a3Y1RlSld0OE+4lZrkZe+2
-	MLPdQk0WNlHnCCVxjrzcG0Ziu3Rq+mUhGS0nr4nxwP+IbFjhht7LoZE1kUhAZJjcpzrMFJqW0uK
-	PZoUPXFK1aBNc3Tl0qumAS2zNv7oCpOlVQQm4ARP3TmrxlCUvKACr4bzoJ6liTjfYpruHmtcUV9
-	7J808Y3pxR3jkfP2eQy9CENZBLRN4dbxPkfE+zlZZCjULi75uPo6byylagp5Elf3QqnhLektzia
-	PCn1JtQ7ZysXGCDwJnHNBZFlRfXpLjKfGHTqIivip9KhgIkDE915rw/Pqdn8rJrTp2E8YZ6vnJ9
-	3p5+Wulyr1+UYr5Bqymf0SbnHjjNw3rvhF0UWjFMVSl0P1DNs+L4jnAzSORflr36lvZCN4T4geo
-	40Ms+YSHA/TLmsldNopsru9Q2CDPMq/nl94J6cJ6KBpg5029YnJtyiC6UKjThYuZLTtzSE6gP6x
-	SH0kirm7EqjYk24dXqau3om368mkm6gvEDbpVfOOqbF6MOXzmDqOTxM0HHdUd8Mbgh9y8t5bVRt
-	Tn0DIHYaSEXt5Qu6JdvPzF88O/VbaiRXv8RSyuEi5rLQR+QbAw==
-X-Received: by 2002:a05:693c:69dc:b0:386:aff0:6109 with SMTP id 5a478bee46e88-386aff061f8mr24543343eec.2.1796044450419;
-        Mon, 30 Nov 2026 05:14:10 -0800 (PST)
-Received: from localhost.localdomain ([103.170.55.66])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm60566268eec.17.2026.11.30.05.14.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:14:10 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	johannes@sipsolutions.net,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v2] ALSA: aoa: Fix GPIO notification IRQ cleanup
-Date: Mon, 30 Nov 2026 13:13:10 +0000
-Message-ID: <20261130131310.3114-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130130232.2813-1-sreekuttan2156239@gmail.com>
-References: <20261130130232.2813-1-sreekuttan2156239@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796051104; x=1827587104;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=5btIWBTr9ExMBYvSV0W3GLXf4eZwTHZHXuI/GoeyD0Q=;
+  b=FlennNgpFD2uK/LNBPwwHLQ1XH4Dzg+M4RsG+wVCgA7LkGh2IxY+8/iz
+   rvNwyNg1UQmbwBZdQ6FOAGmq34kfFVuluI8qzF+2qkjHKE6693yoaeBWb
+   HjXeAlGonvQstUKTudcDFmIH6+0DvzXufFfuA2wkvDE6ar+EWfZPKs3i/
+   aHmHgUMpnLaLtUaS/1EuSYtTj1luMkfcbh7GQWOOwpjoHUy7rGPQqPDTO
+   R8vNhsXlnTsldTP02mcAoUXlzAnKuEx16hMoPfeSY6sZ6D6U5cQ/Lm5v2
+   xEBz71e76aR49ldDvIIH4hnG0bKHe9qWZO2hh11mgnpkbWrGrLA64+6/y
+   w==;
+X-CSE-ConnectionGUID: r7KRwfT/TRyCwu92lHMTUA==
+X-CSE-MsgGUID: mAvEOn2xTwWRButOCOY9Bg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4773494"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4773494"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:04:57 -0800
+X-CSE-ConnectionGUID: 40cRnZX0RHGfD+Wg0avt6A==
+X-CSE-MsgGUID: DVHioyK7QV+BKdn9fAfYSw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12949050"
+Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:04:58 -0800
+Message-ID: <fa68dad4-3b03-4601-b410-00e1f1e8eab7@linux.intel.com>
+Date: Mon, 30 Nov 2026 07:04:57 -0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -100,50 +70,95 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/AER: Check error status registers if Error Source ID
+ is zero
+To: Lukas Wunner <lukas@wunner.de>, Bjorn Helgaas <helgaas@kernel.org>,
+ linux-pci@vger.kernel.org
+Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
+ Oliver OHalloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org,
+ Keith Busch <kbusch@kernel.org>,
+ Maciej Grochowski <Maciej.Grochowski@sony.com>,
+ Yazen Ghannam <yazen.ghannam@amd.com>
+References: <1ddc35c51b5317988bbf235c467a9534218c6ea4.1795717157.git.lukas@wunner.de>
+Content-Language: en-US
+From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+In-Reply-To: <1ddc35c51b5317988bbf235c467a9534218c6ea4.1795717157.git.lukas@wunner.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The feature GPIO implementation checks gpio_private when
-cleaning up the line-in and line-out notification IRQs.
+Hi,
 
-However, ftr_set_notify() registers these IRQs using request_irq()
-and tracks the registered callbacks through the notify field.
+On 11/26/26 10:35, Lukas Wunner wrote:
+> Since commit 6d69eeae8966 ("PCI/AER: Check validity of Error Source ID
+> register"), the AER driver checks whether the Error Source ID register
+> contains either the ID of the Root Port (or RCEC) itself, or of a device
+> subordinate to the Root Port (or associated with the RCEC).
+> 
+> If this check succeeds, the Error Source ID register is assumed to contain
+> a valid value and is not double-checked by reading error status registers.
+> 
+> However per PCIe r7.1 sec 2.2.9.1, devices may send Completions with a
+> zero Completer ID "prior to the initial device Configuration Write
+> Request".  Similarly, CXL r4.0 sec 8.1.5.1 states that a Component may
+> generate a CREDIT_RTN IP2PM message with a zero bus number after reset,
+> which can fail ACS Source Validation and trigger an ACS Violation Error.
+> 
+> On ARM platforms, there is often a Root Port at address 0000:00:00.0,
+> which makes it impossible to discern whether a zero Error Source ID refers
+> to the Root Port or to an uninitialized device downstream.
+> 
+> For this reason, always double-check error status registers if the Error
+> Source ID is zero.
+> 
+> Fixes: 6d69eeae8966 ("PCI/AER: Check validity of Error Source ID register")
+> Signed-off-by: Lukas Wunner <lukas@wunner.de>
+> ---
 
-Check notify consistently for all notification IRQs so that
-registered line-in and line-out IRQs are released during teardown.
+Reviewed-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
 
-Fixes: f3d9478b2ce4 ("[ALSA] snd-aoa: add snd-aoa")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
-v2:
- - Add Fixes trailer.
+> base-commit: 6d69eeae8966bc3bea0facbd550f45ef9de41cc4
+>  
+> This fixes a commit queued on pci/aer.  It can either be folded into
+> that commit or applied on top of pci/aer, whichever is preferred.
+>  
+>  drivers/pci/pcie/aer.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+> index 1973b6e..24b014b 100644
+> --- a/drivers/pci/pcie/aer.c
+> +++ b/drivers/pci/pcie/aer.c
+> @@ -1158,6 +1158,10 @@ static int add_error_device(struct aer_err_info *e_info, struct pci_dev *dev)
+>  
+>  static bool source_id_valid(struct pci_dev *root, u16 id)
+>  {
+> +	/* ID is zero prior to initial device config (PCIe r7.1 sec 2.2.9.1) */
+> +	if (id == 0)
+> +		return true;
+> +
+>  	/* The Root Port or RCEC can itself be a valid Error Source */
+>  	if (pci_dev_id(root) == id)
+>  		return true;
+> @@ -1186,7 +1190,7 @@ static bool is_error_source(struct pci_dev *dev, struct aer_err_info *e_info)
+>  	u16 reg16;
+>  
+>  	/* Some Root Ports report an invalid Error Source ID */
+> -	if (e_info->id_valid &&
+> +	if (e_info->id && e_info->id_valid &&
+>  	    !(dev->bus->bus_flags & PCI_BUS_FLAGS_NO_AERSID)) {
+>  		/* Device ID match? */
+>  		if (e_info->id == pci_dev_id(dev))
 
- sound/aoa/core/gpio-feature.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/sound/aoa/core/gpio-feature.c b/sound/aoa/core/gpio-feature.c
-index 19ed0e6907da..2549b660caa4 100644
---- a/sound/aoa/core/gpio-feature.c
-+++ b/sound/aoa/core/gpio-feature.c
-@@ -285,9 +285,9 @@ static void ftr_gpio_exit(struct gpio_runtime *rt)
- 	rt->implementation_private = 0;
- 	if (rt->headphone_notify.notify)
- 		free_irq(headphone_detect_irq, &rt->headphone_notify);
--	if (rt->line_in_notify.gpio_private)
-+	if (rt->line_in_notify.notify)
- 		free_irq(linein_detect_irq, &rt->line_in_notify);
--	if (rt->line_out_notify.gpio_private)
-+	if (rt->line_out_notify.notify)
- 		free_irq(lineout_detect_irq, &rt->line_out_notify);
- 	cancel_delayed_work_sync(&rt->headphone_notify.work);
- 	cancel_delayed_work_sync(&rt->line_in_notify.work);
 -- 
-2.55.0
+Sathyanarayanan Kuppuswamy
+Linux Kernel Developer
 
 
