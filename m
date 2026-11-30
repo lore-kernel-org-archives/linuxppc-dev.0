@@ -2,51 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF8F606A331
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 17:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51439606A680
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 17:58:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSK5adSz
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdVqT58Rrz2xyh;
-	Tue, 01 Dec 2026 04:09:09 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=144.76.133.104
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796058549;
-	cv=none; b=eCqTDHesEXU31H8r4roMykB1rls7fjUO5cqXYKiAGShOpwi/VtSQ0N4AQ9FEkIV2SPYJY536GJTLeUOq/kGOjkXWQbJeQnvBDi0F+4Ceq6w7st7g1swuYkMCDohgaC1pHy0JnfkXi5ff1kdDmLkGxtQ7CSN2I3RJeLL81hjurm9cPacpSHOObKv4wRsrwGPyOJpr3i0a8ZxtHdzFc5VRZ0XfdJUVGUJT1rRp7Yk4Oy0LZ10pieJcCeyU5APyavKPRF67pS5ESBa1e3i4bsD/VUT+PH+6JjRA010SXY/tXXK1KKWQAOoycIru1zOWvbp4lTtERHdglcObAZIrAKogBw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdWwK1Zt5z2xyh;
+	Tue, 01 Dec 2026 04:58:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796061505;
+	cv=none; b=cXyBjZnJref1Bze5a5PofZUUE+DsCbg+X3kCG0e+F9o2P69Rv0qV64QQhX9tTkbVgT5+xnPjS3FezOFL2p7wGDYehkyuCNVhTwHmGXoqJaOSrtEcwJLNVffUFz09sJ3o8BLX2S0xBDdb4BUEe7a5UYHUBNn7v9Ewu/Tek8i55SKYD3J7pQrEkyKQz6LOhmPFHW/k6gTxzZscrnYQ2amvTZ9+G+ZrVKtrgGMPOzwxa4yGrLppbB7XOFkCP1gqyAj+BCXj9gOM6Kr2I9N9DeWdWX2fS6FNeMAwkIn1OudyCn1bkEOK8F88pItGlgIarDJhMymDkXuDYh2Pi+j3JffIyw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796058549; c=relaxed/relaxed;
-	bh=FUwehRL3MLVerZsUroOiyXfcVSGvOMO0vf26kLyloug=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=FDuw3Fbw4wrwpB3/JsNRv0gC8zb811qMKzwJNjfihasVVo8uYc4o5EiIaVBjgyPBQVtBfA58hkmBnVqJUCJxGa89jA0+MlyKllmnEX9DHEH4MIvY7lRYHKeQ5jHONs0L9NlDTK5K1izUx3ilputFzEtxp+bVr5EIMgUANvR1lLb4xBYGnvTjkGNQoZ/4KhaMX+fHnZk0b3wnoQ+h9/NLJ0solmipBQAv0rjRmWhimyRvJ0gwJ+5Fu1p/9IRlVqq9RgUKUiBm4fRFgiC/sz+UVX2UWFdsHvJDPv8ObblaUpZ8tBDQQWXuzbdMv2MUBGQQ62DLn5L07ADXgvvqEPu7Uw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de; spf=pass (client-ip=144.76.133.104; helo=mailout3.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org) smtp.mailfrom=wunner.de
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wunner.de (client-ip=144.76.133.104; helo=mailout3.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org)
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	t=1796061505; c=relaxed/relaxed;
+	bh=SutIdhMJ6LWmZlLrsLpRnOgZQErK3NS9u6EWac18GSU=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=jLb3DwFr7y6ZPPaJDZU+9DJfEVV0HmpbcsJC+rXv68dWsrFvFiR7cGI/qKalIWMTf1x2n/sjdSFsvQUH3N5fyRDltJPZMmJhYJS0l2I56JOkI2o8MYP+2hSQsbEiJ8YgsSNcBDosUGS/kyjljioiaPV3gbJK08tTceeKClg0NZIafA/ZGydIfl968QNxs6Um5G0OQhdpK8aEy6ch7t+CXPyL3wOoqHcEhkJpXeek8IAjLfV2tglhukkTK5IFau7CVWrjD1ANjMgDZ6CtADaIWxA27KzH8KlDxcPhTgn2ZVCmh9uueMgKE2RZMlznGH7DTrouKgrcKHM0okXqQ5PTaw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSK5adSz; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSK5adSz;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdVqS46qrz2xjP
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 04:09:06 +1100 (AEDT)
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id CA85AC98;
-	Mon, 30 Nov 2026 18:09:00 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 932F36024EDC; Mon, 30 Nov 2026 18:09:00 +0100 (CET)
-Date: Mon, 30 Nov 2026 18:09:00 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Oliver OHalloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org,
-	Sathyanarayanan Kuppuswamy <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Keith Busch <kbusch@kernel.org>,
-	Maciej Grochowski <Maciej.Grochowski@sony.com>
-Subject: Re: [PATCH] PCI/AER: Check error status registers if Error Source ID
- is zero
-Message-ID: <aw2trLVDTkS3UIoM@wunner.de>
-References: <1ddc35c51b5317988bbf235c467a9534218c6ea4.1795717157.git.lukas@wunner.de>
- <20261130161857.GA14048@yaz-khff2.amd.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdWwH6ThRz2xL5
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 04:58:23 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 635574325B;
+	Mon, 30 Nov 2026 17:58:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B1C1F000C1;
+	Mon, 30 Nov 2026 17:58:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796061500;
+	bh=SutIdhMJ6LWmZlLrsLpRnOgZQErK3NS9u6EWac18GSU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GSK5adSzFiU1ocuzs8DGICXFDs4QjkTnVPQ/1K9j7zs/0vjPT4vPHyxjECoeTa5NB
+	 G4rRI4gQ6P+C3PCBQpLY66ZpSMiFmA0dNw64rAVK8MiYSNFR0Mo/dssiVKvXU2WoZx
+	 3cwEKNvQYMvODex37gAKbF/axpKd+qxNhgmN4Xba2n8T+gVGyX5xGhY0Jo+4TsQmQp
+	 ef7LGgmG1myzLGUhlN4WKEfkfrl4MX+jZ9kez1VVIg4a5OrkK/kjYQzL8sjdassYgz
+	 XgovE/zrXQOBiBtn/ZUkYi1Tb8B3qtnJgufyOrBEYlGtLQ++2aGI8vhPYLbobBii1S
+	 oKl4qB9BdxjzQ==
+Message-ID: <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+Date: Mon, 30 Nov 2026 18:58:11 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,86 +59,250 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130161857.GA14048@yaz-khff2.amd.com>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
+ Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+ <20261125174035.1412724-2-nysal@linux.ibm.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261125174035.1412724-2-nysal@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 11:18:57AM -0500, Yazen Ghannam wrote:
-> On Thu, Nov 26, 2026 at 07:35:00PM +0100, Lukas Wunner wrote:
-> > However per PCIe r7.1 sec 2.2.9.1, devices may send Completions with a
-> > zero Completer ID "prior to the initial device Configuration Write
-> > Request".  Similarly, CXL r4.0 sec 8.1.5.1 states that a Component may
-> > generate a CREDIT_RTN IP2PM message with a zero bus number after reset,
-> > which can fail ACS Source Validation and trigger an ACS Violation Error.
+
+
+Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
+> Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
+> little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
+> instructions.
 > 
-> The Error Source ID records the "Requester ID" of a device. So how does
-> the "Completer ID" behavior relate here?
+> This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
+> __update_freelist_fast() path and provides kmalloc_nolock() required by
+> BPF task-local storage and arena allocations.
+> Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
+> page as required by quadword load/store instructions.
 > 
-> Can a device send ERR_* messages before it is initialized?
-
-As an example, at any point in time can an Endpoint raise a Receiver
-Error due to signaling issues at the physical layer.  That could occur
-prior to the Endpoint receiving its initial device Configuration Write
-Request from which it learns its bus, device and function number.
-
-So yes I do believe that an error message could be generated with
-a zero Requester ID.  The reason for referencing sec 2.2.9.1 is to
-make it clear that the device learns its BDF from the first Config
-Write Request and prior to that, the device uses zero as its ID.
-
-I'm wondering if we should perform a single Config Write (e.g. to
-the Vendor ID register) immediately after issuing a SBR, FLR or coming
-out of D3hot/D3cold, to ensure the device gets its ID as early as
-possible.  However that would only shrink, not eliminate the time window
-within which the device uses a zero ID.  So we have to cope with a
-zero ID regardless.
-
-> >  static bool source_id_valid(struct pci_dev *root, u16 id)
-> >  {
-> > +	/* ID is zero prior to initial device config (PCIe r7.1 sec 2.2.9.1) */
-> > +	if (id == 0)
-> > +		return true;
-> > +
-> >
+> The lqarx and stqcx. instructions require a consecutive even/odd
+> register pair, with the most significant 64 bits in the even register
+> and the least significant 64 bits in the odd register. Leverage GCC's
+> PTI mode variable attribute to allow the compiler to allocate suitable
+> register pairs. On little-endian, the halves are swapped to match the
+> memory layout.
 > 
-> What is this hunk supposed to catch?
-
-Without this, if the Root Port is not located at 00:00.0, users would
-see a gratuitous " (invalid source)" message in dmesg for a zero
-Error Source ID.  That message would not be correct because zero *is*
-a valid Error Source ID if the device is uninitialized.
-
-(The message was introduced by 6d69eeae8966, which is queued on pci/aer
-and which is fixed by this patch.)
-
-> >
-> >  	/* The Root Port or RCEC can itself be a valid Error Source */
-> >  	if (pci_dev_id(root) == id)
-> >  		return true;
+> Link: https://github.com/linuxppc/issues/issues/463
+> Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
+> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+> ---
+>   arch/powerpc/Kconfig                   |  8 ++++
+>   arch/powerpc/include/asm/cmpxchg.h     | 60 ++++++++++++++++++++++++++
+>   arch/powerpc/platforms/Kconfig.cputype |  3 ++
+>   3 files changed, 71 insertions(+)
 > 
-> The ARM "RP 0:0.0" case would already be covered by this. ^^^
+> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+> index c3b6cd655606..79cda056dfc4 100644
+> --- a/arch/powerpc/Kconfig
+> +++ b/arch/powerpc/Kconfig
+> @@ -15,6 +15,9 @@ config CC_HAS_PCREL
+>   	# do pcrel yet.
+>   	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=power10 -mpcrel)
+>   
+> +config CC_HAS_PTI_MODE_VAR_ATTR
+> +	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __attribute__((__mode__(PTI))); }' | $(CC) -x c - -c -o /dev/null)
+> +
+>   config 32BIT
+>   	bool
+>   	default y if PPC32
+> @@ -214,6 +217,7 @@ config PPC
+>   	select GENERIC_PCI_IOMAP		if PCI
+>   	select GENERIC_SMP_IDLE_THREAD
+>   	select HAS_IOPORT			if PCI
+> +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>   	select HAVE_ARCH_AUDITSYSCALL
+>   	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+>   	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+> @@ -234,6 +238,7 @@ config PPC
+>   	select HAVE_ARCH_SECCOMP_FILTER
+>   	select HAVE_ARCH_TRACEHOOK
+>   	select HAVE_ASM_MODVERSIONS
+> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>   	select HAVE_CONTEXT_TRACKING_USER
+>   	select HAVE_C_RECORDMCOUNT
+>   	select HAVE_DEBUG_KMEMLEAK
+> @@ -341,6 +346,9 @@ config PPC_BARRIER_NOSPEC
+>   config PPC_HAS_LBARX_LHARX
+>   	bool
+>   
+> +config PPC_HAS_LQARX
+> +	bool
+> +
+>   config EARLY_PRINTK
+>   	bool
+>   	default y
+> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
+> index dbb50c06f0bf..b3164c3c0b81 100644
+> --- a/arch/powerpc/include/asm/cmpxchg.h
+> +++ b/arch/powerpc/include/asm/cmpxchg.h
+> @@ -6,6 +6,7 @@
+>   #include <linux/compiler.h>
+>   #include <asm/synch.h>
+>   #include <linux/bug.h>
+> +#include <linux/types.h>
+>   
+>   #ifdef __BIG_ENDIAN
+>   #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_BYTE)
+> @@ -617,6 +618,65 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
+>   }
+>   #endif
+>   
+> +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> +union __u128_halves {
+> +	u128 full __mode(PTI);
+> +	struct {
+> +		u64 low, high;
+> +	};
+> +};
+> +
+> +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
+> +static __always_inline u128					\
+> +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> +{								\
+> +	union __u128_halves tmp, r, o = { .full = (old) };	\
+> +								\
+> +	__asm__ __volatile__ (					\
+> +	entry_mb						\
+> +"1:     lqarx   %[r],0,%[ptr]\n"				\
+> +"       xor     %L[t],%L[r],%[ol]\n"				\
+> +"       xor     %[t],%[r],%[oh]\n"				\
+> +"       or.     %[t],%[t],%L[t]\n"				\
+> +"       bne-    2f\n"						\
+> +"       mr      %L[t],%[n]\n"					\
+> +"       mr      %[t],%L[n]\n"					\
+> +"       stqcx.  %[t],0,%[ptr]\n"				\
+> +"       bne-    1b\n"						\
+> +	exit_mb							\
+> +"2:     mr      %[t],%[r]\n"					\
+> +"       mr      %[r],%L[r]\n"					\
+> +"       mr      %L[r],%[t]\n"					\
+> +	: [r] "=&r" (r.full),					\
+> +	  [t] "=&r" (tmp.full), "+m" (*p)			\
+> +	: [ptr] "r" (p),					\
+> +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> +	  [n] "r" (new)						\
+> +	: "cc", "memory");					\
 
-Right.
+Why a memory clobber ? Is it to get a barrier ? Otherwise I see no 
+direct hidden memory modification in the sequence.
 
-> >  	/* Some Root Ports report an invalid Error Source ID */
-> > -	if (e_info->id_valid &&
-> > +	if (e_info->id && e_info->id_valid &&
-> >  	    !(dev->bus->bus_flags & PCI_BUS_FLAGS_NO_AERSID)) {
-> >  		/* Device ID match? */
-> >  		if (e_info->id == pci_dev_id(dev))
-> > -- 
-> 
-> So adding the "e_info->id" check is to let the ARM "RP 0:0.0" case fall
-> through and be double-checked, right?
+> +								\
+> +	return r.full;						\
+> +}
 
-Yes.
+You get much better code if you leave the last three 'mr' to the 
+compiler, something like the following IIUC:
 
-Thanks for taking a look!
+diff --git a/arch/powerpc/include/asm/cmpxchg.h 
+b/arch/powerpc/include/asm/cmpxchg.h
+index efd7261a4a53..1770d48a11b9 100644
+--- a/arch/powerpc/include/asm/cmpxchg.h
++++ b/arch/powerpc/include/asm/cmpxchg.h
+@@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, 
+u128 new)	\
+  "       stqcx.  %[t],0,%[ptr]\n"				\
+  "       bne-    1b\n"						\
+  	exit_mb							\
+-"2:     mr      %[t],%[r]\n"					\
+-"       mr      %[r],%L[r]\n"					\
+-"       mr      %L[r],%[t]\n"					\
++"2:\n"								\
+  	: [r] "=&r" (r.full),					\
+  	  [t] "=&r" (tmp.full), "+m" (*p)			\
+  	: [ptr] "r" (p),					\
+@@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, 
+u128 new)	\
+  	  [n] "r" (new)						\
+  	: "cc", "memory");					\
+  								\
++	tmp.low = r.low;					\
++	r.low = r.high;						\
++	r.high = tmp.low;					\
++								\
+  	return r.full;						\
+  }
+  #else
 
-Lukas
+
+> +
+> +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+> +__CMPXCHG128(_local, ,)
+> +
+> +#undef __CMPXCHG128
+> +
+> +#define system_has_cmpxchg128() 1
+> +
+> +#define arch_cmpxchg128(ptr, o, n)				\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128((ptr), (o), (n));			\
+> +})
+> +
+> +#define arch_cmpxchg128_local(ptr, o, n)			\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128_local((ptr), (o), (n));			\
+> +})
+> +#endif
+> +
+>   static __always_inline unsigned long
+>   __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
+>   	  unsigned int size)
+> diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
+> index f0adbf7ecb7f..a42fd4c64159 100644
+> --- a/arch/powerpc/platforms/Kconfig.cputype
+> +++ b/arch/powerpc/platforms/Kconfig.cputype
+> @@ -163,12 +163,14 @@ config POWER8_CPU
+>   	select ARCH_HAS_FAST_MULTIPLIER
+>   	select PPC_64S_HASH_MMU
+>   	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>   
+>   config POWER9_CPU
+>   	bool "POWER9"
+>   	depends on PPC_BOOK3S_64
+>   	select ARCH_HAS_FAST_MULTIPLIER
+>   	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>   
+>   config POWER10_CPU
+>   	bool "POWER10"
+> @@ -176,6 +178,7 @@ config POWER10_CPU
+>   	select ARCH_HAS_FAST_MULTIPLIER
+>   	select PPC_HAVE_PREFIXED_SUPPORT
+>   	select PPC_HAVE_PCREL_SUPPORT
+> +	select PPC_HAS_LQARX
+>   
+>   config E5500_CPU
+>   	bool "Freescale e5500"
+
 
