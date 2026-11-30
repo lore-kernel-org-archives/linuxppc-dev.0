@@ -2,79 +2,60 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CAD606A31C
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 07:33:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E4F606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 07:34:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2ES6Y+D
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Ns48pfM3
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdG3c5xqNz2xlP;
-	Mon, 30 Nov 2026 18:33:48 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.30.132
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796010129;
-	cv=none; b=gg3m9it4taTmhBtCvtVUHHOCPANI0WtE4+g1bVYaf+QDr+psZ0bmUNDeuAA1cxFJDV5LsjA66wuszY6rC7beA0gIDIYpb0/oqYewcb3akBcJ0jrQdF6NTVWzzOfMPUKpCkMQYKCY0kdcbcL8K2e6tq0isXgvel2Qkdl+r1K+bog7AVcFKMtaMj6DAOOrk1ykt3fuaKCycr3BGfDF0kkHq1ZBnLxNJ2N1FdEsanfrYE0ytUZTVjDWaUJo4OfncL1bsPjo8SMPaIGHWesWADqQ7DQksZXfqyuJKHaM3roCxbic5pYs3UZss9enc73XgdoPr0f1TYLFNY5sOWDw2d5Dxg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdG4b0HqWz2y1Y;
+	Mon, 30 Nov 2026 18:34:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=111.22.67.135
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796012890;
+	cv=none; b=Ae3/9PelOyLYG8+bZh5TaQrqSHi83tMz3rR48Oz4UbB/+qNB15wZsdIOV6Pm4FogPNmWW5AcYP17eOte4xOAfi0BD2tm4mYY6xEALLQMrKDF9T+QY3gu+/qr0ndJxwzzV0JTgH1JAFgFOIwdp1JQYlU3sg6LmDVi6DOFHNWFSWj+s20mNt9rQQ+yzc0POym4mKjUlF19h5yR9RW74Csx8C9blhDJ/qT/cUdBt3SC+HukVG+IWf0rZF3ybKpNBdgyMAhcMhiig5IPcEGd7xl6QVjdKUTC6gVy/ggtQ5MXHtz6RseKAMlPZtUaUBNzrZF5ox+OOO1LZb3ll+m4rvoEoQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796010129; c=relaxed/relaxed;
-	bh=s6otI8ahxr6fWLXM1cQjry9o38GSpsR133CcK0SNa2Q=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=m1hj3CvmU9sr/HKOO/YJUdYhMhYZEzaSX0b406pGU0VYy56F/kwaltBRjmTYmac9A+jaK62C79RF23hjOnilUWWOlu9rPqHQgqn08tg2za8SJ1QhwnU8nb+2JmVwBChszcxhUh2BtuGYfNFbB1KDZ0LOetk5EYf1jExmBEF+vD99fva3RNtKH/K4OSvPqcD8p94zAn2SpGdO3pmc3xgKKVCWIrhSJ8obIVSStPT3cPpRZOfFIipAjlN8VsRp87UHl4sNq+8NBSRoKAuxGy8633sdItEcRpoFOHVkYMH6cFqxu5+wZnI1SQEKE1xZhOWmyzYahLkl3kgNjWYQCn8nYQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com; dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2ES6Y+D; dkim-atps=neutral; spf=pass (client-ip=115.124.30.132; helo=out30-132.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.alibaba.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+	t=1796012890; c=relaxed/relaxed;
+	bh=ZHJQt4tHC3igw7eEiBvfg3w69U2l3ulXIxg7aoMESL0=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=GxI3R+D6OOh5U1WiyuQ8USpqx862tB9U5/0f5r5o1vUKQktWtF/pkablGYo3A/1U8UgJ/veJIRCvl4s5XNKDJzrZ1o9mdsrm33OERCJeJi2Cfv6h1VIoeH/Xj880K+b6IFj5jtGSwVXDrSusBi0YZlDT6RuKfBBJqSggRX8LAbvZJ3N1HSWglgG/NA152edIRHl/EgcCgaVBZZBBjCosUSYVB0j4wxkU5maXHFmI9dh3MqkQIU6MZtKLh1OKXx2nd8UoaWLVTH0A+z5YArZfguUIWkBGkprBZlCf2nOdfJNeS15SBsnis1AlJiSTArc2MR2MWJiavc0jeJVM4awcfA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com; dkim=pass (1024-bit key; unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Ns48pfM3; dkim-atps=neutral; spf=pass (client-ip=111.22.67.135; helo=cmccmta2.chinamobile.com; envelope-from=zhaofeng2@cmss.chinamobile.com; receiver=lists.ozlabs.org) smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2ES6Y+D;
+	dkim=pass (1024-bit key; unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Ns48pfM3;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.alibaba.com (client-ip=115.124.30.132; helo=out30-132.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org)
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jd8wG6BVhz2xdb
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 14:42:05 +1100 (AEDT)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796010120; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=s6otI8ahxr6fWLXM1cQjry9o38GSpsR133CcK0SNa2Q=;
-	b=Z2ES6Y+D/gpAOydTUb3pzny+PjgutQAlasPO38LpiqSNpR7PZuIUj2Hk4LwpIYQeNTc3uoQxL9OdQDjefM2Q2Sw0M3nNYDFj7RkVkwgJqhyWSy1OwbKBTQxNoOQAbO4k3iy3iPkjyAHuz46YessuXFCxiyyMoR4Xxs+Kgwxz2P8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=30;SR=0;TI=SMTPD_---0XFeJH9z_1796010108;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XFeJH9z_1796010108 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 11:41:57 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: tianruidong@linux.alibaba.com
-Cc: catalin.marinas@arm.com,
-	will@kernel.org,
-	rafael@kernel.org,
-	tony.luck@intel.com,
-	guohanjun@huawei.com,
-	mchehab@kernel.org,
-	xueshuai@linux.alibaba.com,
-	tongtiangen@huawei.com,
-	james.morse@arm.com,
-	robin.murphy@arm.com,
-	andreyknvl@gmail.com,
-	dvyukov@google.com,
-	vincenzo.frascino@arm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	ryabinin.a.a@gmail.com,
-	glider@google.com,
-	christophe.leroy@csgroup.eu,
-	aneesh.kumar@kernel.org,
-	naveen.n.rao@linux.ibm.com,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	ashok.raj@oss.qualcomm.com,
-	nikumbh.adi@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cmss.chinamobile.com (client-ip=111.22.67.135; helo=cmccmta2.chinamobile.com; envelope-from=zhaofeng2@cmss.chinamobile.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 182 seconds by postgrey-1.37 at boromir; Mon, 30 Nov 2026 15:28:06 AEDT
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jd9xL5QPRz2xRv
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 15:28:06 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Ns48pfM3XaNScUkxXui6lmJHPXgZmw7If4kOtSxmLfoVykKycznijTKo8kXQXIka/JeBJUomJ1KBv
+	 IgZCx7wPzur3gAe6/ax45oWLfWKK4bLdpPvyLcJYYQ0MAahq7PQntIxKTX50POAkW8wMcQWJHkDlJ9
+	 UqOmszRRHDYA1iBM=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0cfa95924-42e9b;
+	Mon, 30 Nov 2026 12:24:56 +0800 (CST)
+X-RM-TRANSID:2ee36b0cfa95924-42e9b
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from Z04181456177947 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b0cfa95eab-e6421;
+	Mon, 30 Nov 2026 12:24:56 +0800 (CST)
+X-RM-TRANSID:2ee56b0cfa95eab-e6421
+From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
+To: Li Yang <leoyang.li@nxp.com>
+Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
+	Roy Pledge <Roy.Pledge@nxp.com>,
 	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	kasan-dev@googlegroups.com
-Subject: Re: [PATCH v15 0/8] arm64: add ARCH_HAS_COPY_MC support
-Date: Mon, 30 Nov 2026 11:41:45 +0800
-Message-ID: <20261130034145.3949645-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260618092124.3901230-1-tianruidong@linux.alibaba.com>
-References: <20260618092124.3901230-1-tianruidong@linux.alibaba.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] soc: fsl: qbman: fix OF node leak in qbman_init_private_mem()
+Date: Mon, 30 Nov 2026 12:24:53 +0800
+Message-ID: <20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -89,50 +70,97 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ruidong,
+From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 
-On Thu, 18 Jun 2026, Ruidong Tian wrote:
-> This series continues Tong Tiangen's work on arm64 ARCH_HAS_COPY_MC
-> support. We encounter the same problem, and from a forward-looking
-> perspective, large-memory ARM machines will suffer more from this class
-> of issues, which motivates us to push this feature upstream.
+qbman_init_private_mem() obtains a reference to the reserved-memory
+node via of_parse_phandle() (falling back to
+of_find_compatible_node()), but never releases it: the
+of_reserved_mem_lookup() failure path, all the reg-property
+insertion error paths and the successful return all leak the
+reference.
 
-Are you still planning to respin this series?
+Converge the failure paths on a common out_put label that drops the
+reference, and let the successful path fall through to the same
+cleanup.
 
-I would like to help move it forward. Ashok's July 2 comments appear to
-need addressing in the next version:
+Fixes: 42d0349784c7 ("soc/fsl/qbman: Add common routine for QBMan private allocations")
+Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+---
+Verified against current upstream master.  Leak found by code
+inspection (OF reference-counting audit of qbman_init_private_mem()).
 
-- Patch 5/9: satisfy the tree-wide caller audit condition attached to
-  Ashok's Reviewed-by for the highpage return value change.
-- Patch 6/9: address the ACPI_APEI_SEA Kconfig dependency, MOPS
-  documentation, build and fixup issues, MTE failure state, and poison
-  queue/offline ordering.
+ drivers/soc/fsl/qbman/dpaa_sys.c | 29 ++++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
 
-There is also Adi's non-APEI copy_mc_to_kernel() patch:
+--- a/drivers/soc/fsl/qbman/dpaa_sys.c
++++ b/drivers/soc/fsl/qbman/dpaa_sys.c
+@@ -39,7 +39,7 @@
+ {
+ 	struct device_node *mem_node;
+ 	struct reserved_mem *rmem;
+-	int err;
++	int err = 0;
+ 	__be32 *res_array;
+ 
+ 	mem_node = of_parse_phandle(dev->of_node, "memory-region", idx);
+@@ -55,7 +55,8 @@
+ 	rmem = of_reserved_mem_lookup(mem_node);
+ 	if (!rmem) {
+ 		dev_err(dev, "of_reserved_mem_lookup() returned NULL\n");
+-		return -ENODEV;
++		err = -ENODEV;
++		goto out_put;
+ 	}
+ 	*addr = rmem->base;
+ 	*size = rmem->size;
+@@ -70,24 +71,32 @@
+ 		struct property *prop;
+ 
+ 		prop = devm_kzalloc_obj(dev, *prop);
+-		if (!prop)
+-			return -ENOMEM;
++		if (!prop) {
++			err = -ENOMEM;
++			goto out_put;
++		}
+ 		prop->value = res_array = devm_kzalloc(dev, sizeof(__be32) * 4,
+ 						       GFP_KERNEL);
+-		if (!prop->value)
+-			return -ENOMEM;
++		if (!prop->value) {
++			err = -ENOMEM;
++			goto out_put;
++		}
+ 		res_array[0] = cpu_to_be32(upper_32_bits(*addr));
+ 		res_array[1] = cpu_to_be32(lower_32_bits(*addr));
+ 		res_array[2] = cpu_to_be32(upper_32_bits(*size));
+ 		res_array[3] = cpu_to_be32(lower_32_bits(*size));
+ 		prop->length = sizeof(__be32) * 4;
+ 		prop->name = devm_kstrdup(dev, "reg", GFP_KERNEL);
+-		if (!prop->name)
+-			return -ENOMEM;
++		if (!prop->name) {
++			err = -ENOMEM;
++			goto out_put;
++		}
+ 		err = of_add_property(mem_node, prop);
+ 		if (err)
+-			return err;
++			goto out_put;
+ 	}
+ 
+-	return 0;
++out_put:
++	of_node_put(mem_node);
++	return err;
+ }
 
-  https://lore.kernel.org/all/20261028045028.72644-1-nikumbh.adi@gmail.com/
 
-It conflicts with v15, but Adi has offered to rework it on top of your
-series. So far it appears to have only automated review, not maintainer
-acceptance. Would the maintainers prefer non-APEI recovery to remain a
-separate follow-up, or should its requirements be considered in the next
-version of this series?
-
-If you are already preparing v16, I can help with review, the caller
-audit, and build/KUnit coverage. If not, would you be open to me assisting
-with a respin? Any such respin should preserve the original authorship and
-existing tags whose conditions still hold, while major rewrites should
-receive fresh review. The per-version changes and review history should be
-documented in the cover letter.
-
-Best regards,
-Jiangtian
 
