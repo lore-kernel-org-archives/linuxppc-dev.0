@@ -2,87 +2,91 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E205606A68D
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 13:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC971606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 13:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0HtuFQO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGqYj2/D
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdPN01G7yz2xL5;
-	Tue, 01 Dec 2026 00:03:28 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1331"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796043808;
-	cv=none; b=JSmW0KkPux1YmyV8+GN8s9wtHd3FpbOOguh+Ga4MFYfyNPRHfFQKiK97S6OPred2b8UiMvXINQVsyrdjTvKpXjXS7uBUWtVp0M/KzoPlcNwZl1W8uDuMrVqYW+jCzo4VCSIiG1MYy2s3wPA/s19c5P+kGLB5QuW4OLVvut/fxDDp7T9mKRifioXfFSe13RgvUeRWGB1JDH1ZuUIdYf+Rl9Pw5qYaRFZukc6qdwblomvIwQZXVGAOzV5+e5hzYzUviLfKmYWVah94Ca2g7O+usf3zr59mc2aEVl47ZwdLOeI7rzpcRtF51Wj2ODSRuHge7mf9fGYfW4z66CVvmZcjuw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdPcR2zDvz2xlh;
+	Tue, 01 Dec 2026 00:14:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132f"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796044455;
+	cv=none; b=N/1Qh150d8vV+KZbG++y4c7CEHVisxNR9aHMw8M5Moz0Zan0MWy1xRgHW3cCdjqsbqQcWanIqx2Y9+1HiY+ERHvwi2C/37qCY/xrWxkicv2HMyYVC5M/wSKjJhtihO2SfBCpTMJv9sqiG4UYl5GWkNtbKiDRVIBYkeCQsO96cuUEw2OPTc1fz6hqrguF30/nj99XBqQC8kCRMLlnH0nlA52SP9lud9G5U50sQkS2TeWA6f974ZYbrU6FlIF7h1NogMFMGZZTX5Pof5TGhO1DguMli8kc5l/Pdj2+LpUmnxL4Seh7nOyamQXHyIP1htAXmfLduMEMZzxIv+pMfEG6jw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796043808; c=relaxed/relaxed;
-	bh=NRkgH8tkFbijtI5yki2QT7boZO0wIaJoBMTnQ8LQg10=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=kCanX8XzV3Zm+9X5TCIEJ1a9lrfPGsTF9l/u5fvP3I4gwTrColBodSPlJ+tTmy1/0fnvmxl53jKxLlSWkr0kJNIToRr/W6CcGbIyxK8TFu4YUcdz40UU+TjY+RWtomWwc/IJ9BNC4Kggdi4tvML5eig393upzD62T50GZVDCr9R7JVdLAmTt2UjeTG5zX3D15sHsSYraG4xwPeB2jU+OIl5BZAplP/Vv1kYfElFD+W7/YPKjVUB40CIEcq3jQwKHOgIY7CB6Pj2AvvlieKDQS32ABg8FiyxWYow0O5iS8G4L7hcOFxKLI8pEo4Usd+O54dWiVOy3PfnvsjdRX1ycRw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0HtuFQO; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1331; helo=mail-dy1-x1331.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1796044455; c=relaxed/relaxed;
+	bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=FQSOc1JLvWDxQmQb4Vx7ZAC+1pdkj6kAFwJYvq55uy7u3uOZn/YNilY0YF5NEBqi56NFY+Ge6dsUeWv3tAWftedgiu4+dC3QLPD0dM46ByND2DxW3XTnS8QZ+95mxVEXe+T33zJY79yHsIIoGLA7dwGYD+Xj6kquleWPRmfB4EEQ4/HfAiQJX3X+KkxDCrStYXp3Xky0Qpxz4BKMEKrGEukFwwJLaxH7Yh564luPCqqqp6nJ9SKj4FtFDJJYFYYGHn8u1g5/DuQ75GBVHqQP44dsUNyT1VHymR3Z/avz4A+T3XkBzdk6uSnHkhGz0sCVY6ZqCkLaZ916AkDv1O7g8Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGqYj2/D; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0HtuFQO;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGqYj2/D;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1331; helo=mail-dy1-x1331.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x1331.google.com (mail-dy1-x1331.google.com [IPv6:2607:f8b0:4864:20::1331])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com; envelope-from=sreekuttan2156239@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x132f.google.com (mail-dy1-x132f.google.com [IPv6:2607:f8b0:4864:20::132f])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdPMy4MSsz2x9N
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 00:03:25 +1100 (AEDT)
-Received: by mail-dy1-x1331.google.com with SMTP id 5a478bee46e88-386c71feeeaso7397509eec.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 05:03:25 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdPcP5HDjz2xL5
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 00:14:12 +1100 (AEDT)
+Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso9540776eec.0
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 05:14:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796043803; x=1796648603; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NRkgH8tkFbijtI5yki2QT7boZO0wIaJoBMTnQ8LQg10=;
-        b=I0HtuFQOHNJU74XURC/XRKyJ42EoyigutKFWCg+fBIyn3Wls8whfbeJ8TeWP0Bg1PN
-         TVrB/zFcTsiFgMN1wseVIWhLgM80PM5FjpXy9K1Qf/k3XtUnzMj1mp+e2bHMHlAcy1U+
-         gUfDq4NvryxQyIg+8A4BPqvLNTsjzO0HCblig0+/T8wT+UaepwLQTxZHtIjCKnJ9Xh6r
-         wmCSw7uW5sP0iEgayIsqDrqIfS2/VRtRIdrSK9cA1SidYYr35r4ywvVeV6Hpvkba/8dp
-         89EKT8nec3KQbkvCv5H2/Kl2804iuq42UjSM3a9VHWPQvB1xLFY75UKGGD1Nk0+Z7c8A
-         4ddA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043803; x=1796648603;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796044450; x=1796649250; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NRkgH8tkFbijtI5yki2QT7boZO0wIaJoBMTnQ8LQg10=;
-        b=rm69bLIbruKq3B3+2d9NDzZhTPdO1Wr7bNyfd36whq5vvatIO4jRhCGZRIrQNo51Dq
-         RTwwTGxj18u6OfWsfDJNLw/9z2gx0Udeb3+PpA90emdP3Cjt1YYr/624pKiWwcuzwJlL
-         fMvXeuqNpkEcsHm2srShSETXOe4DpeD9ys/EM1uij59y47gvs+d7k+HYLT3+bgYP5pyg
-         s1T+byMSy4fU8POMtnb6VPRKlYyCHRH+VE1aXZ7SK2nJ5d1fLYYW2TfqBK4T6M02yt2n
-         Z2zflxs39zQohrajhpWd/Sx470Kc+fG3m+xWABqEyPsy8FpCWgH1MQeF/cEbH7ta3idz
-         j8mA==
-X-Forwarded-Encrypted: i=1; AL+hErHOA/6RDXa/lMydZldVNLPsCzgcqneF+sukm5CSaEP29DYllTu0bOiFuomIg7nQSWNz3fn0bjpb8ZP/QoE=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/Gl7EZD0WiKkatIvj+b0ONFeF7PYgj0n1NS/ycY6huUnFZYZQ+
-	Sz4ZBckugSSYfMMR9BoApGC0SQshVsx2nGrIshVH6FEWzmI1+AJBh0fi
-X-Gm-Gg: AZFdTZcKratq+Vf0WXx2Np/ABZeF7AtyqsqsnUDdmFf4AWjkz2vvSn3QdR5C4QoZaFm
-	Gzd2SHaxiTIVr84u9GX6OOETJXhoeSnBZgGrQkLUUR2TOCncBUNNjWbDANUrBPkAcb1NytlB2Ai
-	zRSUtznmGmdQU2taZxeYI9NEqjLZcS+A85g0nGY4njoieJ677SsnlAFoN3quZxoCVWVX0AATfQm
-	94mPhQDW0zSRrWgJD28T1GihlqD1+m/1tbXqaAg0VwrxCjxKgttc1/vTZx4DCjWRJu9NsWsA64a
-	tcMouhIleoI+QedeU5S+kHq86pYjVr08sdPY2sJ4E0I3qyZ8PGeWIfdQUkuRORMzPPKkRu2lI8c
-	tsQ3jDJ6UprEnTITn0nHmki7xxPeogHvNipDIGA7Qx7UaX5CqJrY5Mv96+1BHl8C3firL2uJ3d3
-	GpISMqy3IE2snvGklZGsBJqOV2qZ+yS2Ya07YDF8noowss9Z/MhT0JDfEwsGcgg1fonBN9DMs32
-	QFCyyoA4w2M8qQ7+mqted4DRvt4etE6jYrhXfFfwTJTHil3aMOP1lsFykzkw6t9jj8NzI5iiIAy
-	mpmQwf0OALRFa3rBeTSdXhaPDtger8Kv0XQPwc4FH4piQ2COatHQ+Y1weGjn+YnzqNDKAPk=
-X-Received: by 2002:a05:7300:ce8f:b0:369:f035:661 with SMTP id 5a478bee46e88-38570450918mr26727862eec.15.1796043802805;
-        Mon, 30 Nov 2026 05:03:22 -0800 (PST)
+        bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
+        b=RGqYj2/DP8mjOY3rCdzLmN08qX471NpOyyIJTTt/DScvtOV8PaTu7WaM1D3VN9AuEG
+         4LFyOUcRvyB461ioMe6AwsvVfCsQsNkW+JVHxn48dzgkW2X/+VvZvzG5hLugvRbaXCK0
+         zO+joyNkvYKEJEjzWm5SmF5bbrlSFfR6GnVmt+dh5I46j6NiQ14U6HtOfHcNAio4s0mH
+         qaDJZjteqzWCknuztg+aMwl4Y3BsyGzHsH16Xseu/u+rjT42hqUqbNOTTQqJ6rcxv0Jl
+         So9AxdBdM0OtsYKptsCpiMINh0UIEmWH/SU1qU1jM5WGnoSYi+/YX+uiw0sDx5LVaiFE
+         AClA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796044450; x=1796649250;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
+        b=cyVP6nTcntRHi40yxg9INHPxMemNI7Ruo9JgsO9pKSOcmEagFZF0Klz7SoDxMR727r
+         ZI+1M4MAt1dRWXY8IBJmLlXzhShoNlHUqUndp6dNuRh5G2ImKkvfWJSAr8DwB8zLt/VO
+         hbmLZuSyw9JbYXkpzYnCXhrlhmuo7WdpmW4yvHgYGx9rLQ22yblsAQ4z/otHQXP/gD+i
+         Glw9MAlQDX6s0354fhcIYdAh2slWYy3XnAEzkkBZWsUoRyFurCn+ftwxjmgtwOcFIO0+
+         bK2cLRF5DKbz0OuobI5IVPQlzIQjwXztcPJPji07ssk9+GMNAtp3XKfJL6ysMaP77ZC6
+         vOIg==
+X-Forwarded-Encrypted: i=1; AL+hErGW3oj5UFAu0XWoliaTEs15ffIh7Y7f3N6tYjhaJSjrTgQmBGPpulX52e54VI+W+EDzgMmFKm6auHrexmk=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9u420QWyv/XwDQhGWUPNtVbxoZL/+Y7xDzU3wjyVnEurZ0DE4H
+	paWd1mVgFUWE7CASPmpkAOtVXhwAM59rebO0MpbueVMpby6BSfXINxZr
+X-Gm-Gg: AZFdTZfZAe+cHnestYD9hziio9CD3YZ2YqLhUYjGNNky4a3Y1RlSld0OE+4lZrkZe+2
+	MLPdQk0WNlHnCCVxjrzcG0Ziu3Rq+mUhGS0nr4nxwP+IbFjhht7LoZE1kUhAZJjcpzrMFJqW0uK
+	PZoUPXFK1aBNc3Tl0qumAS2zNv7oCpOlVQQm4ARP3TmrxlCUvKACr4bzoJ6liTjfYpruHmtcUV9
+	7J808Y3pxR3jkfP2eQy9CENZBLRN4dbxPkfE+zlZZCjULi75uPo6byylagp5Elf3QqnhLektzia
+	PCn1JtQ7ZysXGCDwJnHNBZFlRfXpLjKfGHTqIivip9KhgIkDE915rw/Pqdn8rJrTp2E8YZ6vnJ9
+	3p5+Wulyr1+UYr5Bqymf0SbnHjjNw3rvhF0UWjFMVSl0P1DNs+L4jnAzSORflr36lvZCN4T4geo
+	40Ms+YSHA/TLmsldNopsru9Q2CDPMq/nl94J6cJ6KBpg5029YnJtyiC6UKjThYuZLTtzSE6gP6x
+	SH0kirm7EqjYk24dXqau3om368mkm6gvEDbpVfOOqbF6MOXzmDqOTxM0HHdUd8Mbgh9y8t5bVRt
+	Tn0DIHYaSEXt5Qu6JdvPzF88O/VbaiRXv8RSyuEi5rLQR+QbAw==
+X-Received: by 2002:a05:693c:69dc:b0:386:aff0:6109 with SMTP id 5a478bee46e88-386aff061f8mr24543343eec.2.1796044450419;
+        Mon, 30 Nov 2026 05:14:10 -0800 (PST)
 Received: from localhost.localdomain ([103.170.55.66])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm64236215eec.0.2026.11.30.05.03.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm60566268eec.17.2026.11.30.05.14.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:03:21 -0800 (PST)
+        Mon, 30 Nov 2026 05:14:10 -0800 (PST)
 From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: johannes@sipsolutions.net,
+To: sreekuttan2156239@gmail.com,
+	johannes@sipsolutions.net,
 	perex@perex.cz,
 	tiwai@suse.de
 Cc: linux-kernel@vger.kernel.org,
 	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH] ALSA: aoa: Fix GPIO notification IRQ cleanup
-Date: Mon, 30 Nov 2026 13:02:32 +0000
-Message-ID: <20261130130232.2813-1-sreekuttan2156239@gmail.com>
+	linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v2] ALSA: aoa: Fix GPIO notification IRQ cleanup
+Date: Mon, 30 Nov 2026 13:13:10 +0000
+Message-ID: <20261130131310.3114-1-sreekuttan2156239@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130130232.2813-1-sreekuttan2156239@gmail.com>
+References: <20261130130232.2813-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -114,8 +118,12 @@ and tracks the registered callbacks through the notify field.
 Check notify consistently for all notification IRQs so that
 registered line-in and line-out IRQs are released during teardown.
 
+Fixes: f3d9478b2ce4 ("[ALSA] snd-aoa: add snd-aoa")
 Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 ---
+v2:
+ - Add Fixes trailer.
+
  sound/aoa/core/gpio-feature.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
