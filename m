@@ -2,81 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4DE606A33D
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 07:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CAD606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 07:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pVb+FBwe
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2ES6Y+D
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdFP036nlz2yPq;
-	Mon, 30 Nov 2026 18:03:48 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796022228;
-	cv=none; b=eLb82N9r+WPptM7rQlCk/YlgtickwZnIj7eVhYSARxNlK3PdM6HIH6v8tbphVuiUF/OM3hd2T2nUvrQnc3oZwFFtGXBlCWQG+d/PUIGJ0SyrvUvkvMHERtznmyVgG17B5jbzzv6dfTHYT8TVoV5bvVEsWfJ7kmuXpHhXeIf0i184bFQ/ZdPVPOEJu3/1yeyW09ALSgRN6bMaMzk0eYlqNBVe0PmUbFy/LNP2W/h6RMiFjCAJJu9+0cIXcwzfDs07FUmDFi0tmuPu83xwdfN6U6686ZnvnbmJYR9aNKPl/CyvUbTKLyVZ2Lvpztpur3KVVBr7KiJooDS6GEdnmB532A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdG3c5xqNz2xlP;
+	Mon, 30 Nov 2026 18:33:48 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.30.132
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796010129;
+	cv=none; b=gg3m9it4taTmhBtCvtVUHHOCPANI0WtE4+g1bVYaf+QDr+psZ0bmUNDeuAA1cxFJDV5LsjA66wuszY6rC7beA0gIDIYpb0/oqYewcb3akBcJ0jrQdF6NTVWzzOfMPUKpCkMQYKCY0kdcbcL8K2e6tq0isXgvel2Qkdl+r1K+bog7AVcFKMtaMj6DAOOrk1ykt3fuaKCycr3BGfDF0kkHq1ZBnLxNJ2N1FdEsanfrYE0ytUZTVjDWaUJo4OfncL1bsPjo8SMPaIGHWesWADqQ7DQksZXfqyuJKHaM3roCxbic5pYs3UZss9enc73XgdoPr0f1TYLFNY5sOWDw2d5Dxg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796022228; c=relaxed/relaxed;
-	bh=Czn8fYKblcbUbiqRv1Cukcy7jgakDe6Sm5ow9YIvciQ=;
+	t=1796010129; c=relaxed/relaxed;
+	bh=s6otI8ahxr6fWLXM1cQjry9o38GSpsR133CcK0SNa2Q=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=bS6tJjH+UObMW43fo/jo9fxGRNM8rj+Ib0l21cz8yK8yoaPw0bZWRHl3PTBMo27xG0YNOLX3M1GooVaZv4eSbyAlG3DYll4ScuPyOPon8363sEPiDKpS5LNDLZAALBdZuMkWtMguz1wldeBJsziYRGZIcthPekqIa8qtsi3QeV6LRJnYd5nv3jHse1HjJDVL4V58I7dKD+E6fm1pofjjVYWTihT10DxD4fZSb4a8+PzLhQS/NNPeWJgu/V8raiAF4+YgdRRGn98FAWCSnqAf1BoMWABkODJ5HxKCqfVfl9vwyMCOEMpwMf7gs/jp0ZVwgvb48CphCJJFmdZiPM8vQw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pVb+FBwe; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=shivani@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	 MIME-Version; b=m1hj3CvmU9sr/HKOO/YJUdYhMhYZEzaSX0b406pGU0VYy56F/kwaltBRjmTYmac9A+jaK62C79RF23hjOnilUWWOlu9rPqHQgqn08tg2za8SJ1QhwnU8nb+2JmVwBChszcxhUh2BtuGYfNFbB1KDZ0LOetk5EYf1jExmBEF+vD99fva3RNtKH/K4OSvPqcD8p94zAn2SpGdO3pmc3xgKKVCWIrhSJ8obIVSStPT3cPpRZOfFIipAjlN8VsRp87UHl4sNq+8NBSRoKAuxGy8633sdItEcRpoFOHVkYMH6cFqxu5+wZnI1SQEKE1xZhOWmyzYahLkl3kgNjWYQCn8nYQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com; dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2ES6Y+D; dkim-atps=neutral; spf=pass (client-ip=115.124.30.132; helo=out30-132.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.alibaba.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pVb+FBwe;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2ES6Y+D;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=shivani@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.alibaba.com (client-ip=115.124.30.132; helo=out30-132.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org)
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdFNz4dVBz2xNT
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 18:03:47 +1100 (AEDT)
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Ylg71064199;
-	Mon, 30 Nov 2026 07:03:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=Czn8fYKblcbUbiqRv
-	1Cukcy7jgakDe6Sm5ow9YIvciQ=; b=pVb+FBwebafZZ6yQQGMP3KzGubAqK3XF2
-	YDBZjQUghYCtiK28yEF9+8a6mNIxGkjuE3JLyynOp5FW6AU4a7cw6s2g8RCUgWrD
-	0yxvFlQ2fxKgl8e7lgVygA6X/lF0hsStfIVvONZ5iOqoHn2KlbAN3PGCBnUWlhB9
-	MmZL6EZrx+nHIPmFC1KpnGzyHLPEug3Nz6Q8wKm61Zd0RvmDUddeaH56yAq8Mja/
-	29o2a94CRmJoK6CU5VSSHQSWvjDNUK3g7jmHISnoUoTXxCZeDN53zkZ3V5D8+hiq
-	MZEFArDeOgpFp9/9KIc2sddYS2o10069k3Ij2c2VWh1nJpKb0YkTw==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchec1m-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 07:03:18 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JO8x634116;
-	Mon, 30 Nov 2026 07:03:18 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asgktxd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 07:03:18 +0000 (GMT)
-Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU73ERB28967570
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 07:03:14 GMT
-Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 229E520040;
-	Mon, 30 Nov 2026 07:03:14 +0000 (GMT)
-Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E02E32004B;
-	Mon, 30 Nov 2026 07:03:11 +0000 (GMT)
-Received: from li-1f41034c-3387-11b2-a85c-e9b9dc24f310.bl1-in.ibm.com (unknown [9.123.2.4])
-	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 07:03:11 +0000 (GMT)
-From: Shivani Nittor <shivani@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, chleroy@kernel.org,
-        ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
-        eddyz87@gmail.com, shuah@kernel.org, bpf@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] selftests/bpf: Add callx tests for PPC64
-Date: Mon, 30 Nov 2026 12:33:07 +0530
-Message-ID: <20261130070307.126765-2-shivani@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130070307.126765-1-shivani@linux.ibm.com>
-References: <20261130070307.126765-1-shivani@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jd8wG6BVhz2xdb
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 14:42:05 +1100 (AEDT)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796010120; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=s6otI8ahxr6fWLXM1cQjry9o38GSpsR133CcK0SNa2Q=;
+	b=Z2ES6Y+D/gpAOydTUb3pzny+PjgutQAlasPO38LpiqSNpR7PZuIUj2Hk4LwpIYQeNTc3uoQxL9OdQDjefM2Q2Sw0M3nNYDFj7RkVkwgJqhyWSy1OwbKBTQxNoOQAbO4k3iy3iPkjyAHuz46YessuXFCxiyyMoR4Xxs+Kgwxz2P8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=30;SR=0;TI=SMTPD_---0XFeJH9z_1796010108;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XFeJH9z_1796010108 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 11:41:57 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: tianruidong@linux.alibaba.com
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	rafael@kernel.org,
+	tony.luck@intel.com,
+	guohanjun@huawei.com,
+	mchehab@kernel.org,
+	xueshuai@linux.alibaba.com,
+	tongtiangen@huawei.com,
+	james.morse@arm.com,
+	robin.murphy@arm.com,
+	andreyknvl@gmail.com,
+	dvyukov@google.com,
+	vincenzo.frascino@arm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	ryabinin.a.a@gmail.com,
+	glider@google.com,
+	christophe.leroy@csgroup.eu,
+	aneesh.kumar@kernel.org,
+	naveen.n.rao@linux.ibm.com,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	ashok.raj@oss.qualcomm.com,
+	nikumbh.adi@gmail.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	kasan-dev@googlegroups.com
+Subject: Re: [PATCH v15 0/8] arm64: add ARCH_HAS_COPY_MC support
+Date: Mon, 30 Nov 2026 11:41:45 +0800
+Message-ID: <20261130034145.3949645-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20260618092124.3901230-1-tianruidong@linux.alibaba.com>
+References: <20260618092124.3901230-1-tianruidong@linux.alibaba.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -91,120 +89,50 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfX11G5IcIcAIoQ
- h3wQQXGrVG7Fr7k7qNi/sRgT59140u95Q1TA1nUr7ax2ASrdn3mvyA6L4pb7hm2FMtvfcEbJ31D
- hW4tKzusIAYZExm/alxF3lRifpvfO/QeXvhnHFYB201E5Tn7X4wz9nsSOlsXQzRVxQ25Wg0/TJ2
- LwDoai31idjE0HatbRpcor0RuqorRdhOkq8MpNv9Go1swdb1spMOzBEetzJYPifBV7qgPlJlQzN
- 2pALNvH754KhAFyObgpGTJH6wHu1Kamzm12vATqJV5sSFieVs6fshxXKRGrZyTK1VhT2hM5rUTw
- iIbT3W/gv3ACtg5GAdLL60Qu53YuM5uWjwkXhgNjAMb2xnR3bJ+Cd93Yc5cmhHCcMMQnbKKOMpd
- Y8Pc17pL7kTSEXQiTDKM8I8cHaSncV+ByhqJKCx1p0hNuQtwiRXeefZtMxlpbDj1VxyZa4V4cnu
- fhc/acRR/gfn2jQanbw==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d1fb7 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=BlJ_2VJjLSZJ9O1IrtYA:9
-X-Proofpoint-ORIG-GUID: LG_WVvbdZQfrY7YZhX0HTTAESxvZb28N
-X-Proofpoint-GUID: Sm_jjTfWbYCvByaRcRaQKCS4A5E_egkk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfX9zDH+9Y9DDzp
- kBbx5e2piSzw4fq4FeCawoyH/sz6fNMe9PaYQo9SFHdXvbgECSqWhZFUekeI3ek/6vbFIvxi2Ul
- lOpG0aNeez7tuQhO6Tw3J2lE/Qr5YpI=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300026
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend the existing BPF CALLX selftests to support PPC64.
+Hi Ruidong,
 
-Enable the callx_func_ptr_map and callx_rodata_lskel tests for PPC64
-by adding a PPC64 ELF ABI v2 condition to their architecture checks.
-The gate uses (defined(__powerpc64__) && defined(_CALL_ELF) &&
-_CALL_ELF == 2) to ensure tests run only on ELF ABI v2 builds,
-where JIT CALLX support is enabled, and skip cleanly on ELF ABI v1
-builds.
+On Thu, 18 Jun 2026, Ruidong Tian wrote:
+> This series continues Tong Tiangen's work on arm64 ARCH_HAS_COPY_MC
+> support. We encounter the same problem, and from a forward-looking
+> perspective, large-memory ARM machines will suffer more from this class
+> of issues, which motivates us to push this feature upstream.
 
-Also enable verifier_callx and verifier_callx_rodata for the PPC64
-BPF target by adding __TARGET_ARCH_powerpc to their architecture
-checks. This allows the verifier tests to exercise indirect calls
-through function pointers, including pointers stored in read-only
-data, for the PPC64 BPF target.
+Are you still planning to respin this series?
 
-Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
----
- tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c | 3 ++-
- tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c | 3 ++-
- tools/testing/selftests/bpf/progs/verifier_callx.c          | 3 ++-
- tools/testing/selftests/bpf/progs/verifier_callx_rodata.c   | 3 ++-
- 4 files changed, 8 insertions(+), 4 deletions(-)
+I would like to help move it forward. Ashok's July 2 comments appear to
+need addressing in the next version:
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c b/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c
-index cc63b84e4d94..ddb488708b94 100644
---- a/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c
-+++ b/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c
-@@ -9,7 +9,8 @@
- #include <bpf/btf.h>
- 
- #if defined(__x86_64__) || defined(__aarch64__) || \
--    (defined(__riscv) && __riscv_xlen == 64)
-+    (defined(__riscv) && __riscv_xlen == 64) || \
-+    (defined(__powerpc64__) && defined(_CALL_ELF) && _CALL_ELF == 2)
- 
- #define CALLEE_INSN	6
- #define DATA		0x1234
-diff --git a/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c b/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c
-index f6ef67c3141e..80f029f358e1 100644
---- a/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c
-+++ b/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c
-@@ -4,7 +4,8 @@
- #include "callx_rodata.lskel.h"
- 
- #if defined(__x86_64__) || defined(__aarch64__) || \
--    (defined(__riscv) && __riscv_xlen == 64)
-+    (defined(__riscv) && __riscv_xlen == 64) || \
-+    (defined(__powerpc64__) && defined(_CALL_ELF) && _CALL_ELF == 2)
- 
- static void run(int prog_fd, int expected, const char *name)
- {
-diff --git a/tools/testing/selftests/bpf/progs/verifier_callx.c b/tools/testing/selftests/bpf/progs/verifier_callx.c
-index a12bc421e75c..b99eab7b3725 100644
---- a/tools/testing/selftests/bpf/progs/verifier_callx.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_callx.c
-@@ -8,7 +8,8 @@
- 
- /* gcc doesn't support indirect calls */
- #if defined(__clang__) && (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
--    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64))
-+    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
-+    defined(__TARGET_ARCH_powerpc))
- 
- #define CALLX_INSN(DST, SRC, OFF, IMM) \
- 	BPF_RAW_INSN(BPF_JMP | BPF_CALL | BPF_X, DST, SRC, OFF, IMM)
-diff --git a/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c b/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c
-index 6cf58ca9ac5b..56be21e7bbcd 100644
---- a/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c
-@@ -8,7 +8,8 @@
- 
- /* gcc doesn't support indirect calls */
- #if defined(__clang__) && (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
--    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64))
-+    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
-+    defined(__TARGET_ARCH_powerpc))
- 
- /*
-  * Read-only data with pointers to functions, where the compiler puts tables
--- 
-2.52.0
+- Patch 5/9: satisfy the tree-wide caller audit condition attached to
+  Ashok's Reviewed-by for the highpage return value change.
+- Patch 6/9: address the ACPI_APEI_SEA Kconfig dependency, MOPS
+  documentation, build and fixup issues, MTE failure state, and poison
+  queue/offline ordering.
 
+There is also Adi's non-APEI copy_mc_to_kernel() patch:
+
+  https://lore.kernel.org/all/20261028045028.72644-1-nikumbh.adi@gmail.com/
+
+It conflicts with v15, but Adi has offered to rework it on top of your
+series. So far it appears to have only automated review, not maintainer
+acceptance. Would the maintainers prefer non-APEI recovery to remain a
+separate follow-up, or should its requirements be considered in the next
+version of this series?
+
+If you are already preparing v16, I can help with review, the caller
+audit, and build/KUnit coverage. If not, would you be open to me assisting
+with a respin? Any such respin should preserve the original authorship and
+existing tags whose conditions still hold, while major rewrites should
+receive fresh review. The per-version changes and review history should be
+documented in the cover letter.
+
+Best regards,
+Jiangtian
 
