@@ -2,66 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC14606A320
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 18:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C69606A31C
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 18:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=VOgpeuOW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmVFh4ft
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdXtP2Stxz2yFb;
-	Tue, 01 Dec 2026 05:41:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:67c:2050:0:465::201"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796064109;
-	cv=none; b=iaulUtTkPujj+TKnwFnhiVJalMTkN45XfGBMsr+YRL8k3H8XX25Woq+vS5e5ToJQRk9LD9OpqXy7v8c6J7X89v0680rSdEwNeJaPnZ6ZXUmqf9aMDN3kCMhIt3Bqx5USVADjgxTr6Lx6LDiuO/jmtbSb50o9phy7sh8+2fJutKoR+vsIOdozGkFpxrxcVFA0r0U8oY0cz/jGDh3nVlB1Mngee3seiMdg2t9wA+JTW5XJud6EbY/aOhk8bzoLpKro7MOOxAUXwA4/NQmDoc4dgGlxsIXChEOIptMLhdkTVzlxHBv5V6B45udvayIr+e6vU6ldo3Ja4l5I0dF/mRHN3g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdYB55JkTz2xnv;
+	Tue, 01 Dec 2026 05:55:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796064925;
+	cv=none; b=Up7VfmV3JE1VSPLo/KQqofKwqzELsXEdtZDxM3LN+RTfFejW2ic9HJx6p+CrxmcaFDikSx/9QPHQL/zv//u3TrIlkltLTxJN4y1s9+EKXvIQq0l86GFWiD6fCrSq9DSPHXX2hrKT2j3MggsrErA+WkhFYdTEOKyYvj7R54UeEjS6ZJvCX1I+SnFAtGp6ZDG5sx3FdoDa7ZDLHInG7gaF1coR2VXWmY5s4Hb5bK+tEwr+fTqELJAGYUxWzxl5BveOdvzbuUrd5SLcOeM8aUfg7NsXXSBZH0rVuwfyKCQbCZVIbi9WSL4ok8D3u3o3HIh6TwAN047SsdmhgawpGN4LGA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796064109; c=relaxed/relaxed;
-	bh=Q5VnP6BOSItfP/us081GIDFSrlXZTqbf4TIifNBhwDM=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=B/q+XMRuUrgds/QDRl+ROb7ueybIPdfl4JYKj5jNXq/S2cFz+Xt/HTREjs0j1sVZJym++QpFRvw7VTZCmHZAMDRCUrWxZHu1u+EivaReQBQBtLrsFf4dtIC3Eav9cgW6mCrMh0R2s8EOADvc9u3vVkS4wF9TgxdkyuoR7BAhStacOYZZM8gyoYAd2JObY3U4y4SG74ktcwAodSSvoCmWeiGTlE0AGQ4/h2iTPlgs0pN6PeMW/q4Nh4hR/SCT8+e30GxKXJ9NY4ijWuoVbWd+MmBM5VBZXnfLOPU78jfQuLwKOLmQ89A6ly429RNLIt0uIBLtSgg6oE2fz6Ky9os3eg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org; dkim=pass (2048-bit key; secure) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=VOgpeuOW; dkim-atps=neutral; spf=pass (client-ip=2001:67c:2050:0:465::201; helo=mout-p-201.mailbox.org; envelope-from=manuelebnerli@mailbox.org; receiver=lists.ozlabs.org) smtp.mailfrom=mailbox.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+	t=1796064925; c=relaxed/relaxed;
+	bh=G0Dx124Od/JIPV8WJauAVYZA+N00gESO0lj8THPeVxA=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=JuRL5ebzU75CX+1IClk87bFqZcpQI2SRhTCl6a5Ehr3jNte5KlrYEXbfa5ueftWeztSjdhQ1z+5gJhXC2DXzc9IT4FlNjt35SlAtFl2NSqxZqXBOhoB+lOW2Mwn/1c7SCuy9u6NelPNcjq+E1vIZ0F6TQYJ8ErlMEvrV4cq2Bp9Po4+7o4yi47YgptDTwe6sc/Hf3/J3M/BB6FNgB6GZT4O8kvGd3S6SljGaP1OmKenjVGoFDL2vxaOqW/BNEQyGo2IxiyRRyT+vfUkv8V17UwV7X03N40AhyITzFNr2owWeaCJG11VFMMs5VJ3GIU61fxT5pm5CQNr82YZFJx7UfQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmVFh4ft; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=VOgpeuOW;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmVFh4ft;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=mailbox.org (client-ip=2001:67c:2050:0:465::201; helo=mout-p-201.mailbox.org; envelope-from=manuelebnerli@mailbox.org; receiver=lists.ozlabs.org)
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [IPv6:2001:67c:2050:0:465::201])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bit raw public key) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdXtM62Vvz2y8F
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 05:41:46 +1100 (AEDT)
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jdXt81xDszMlm5;
-	Mon, 30 Nov 2026 19:41:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796064096;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Q5VnP6BOSItfP/us081GIDFSrlXZTqbf4TIifNBhwDM=;
-	b=VOgpeuOWeO9bO/raX0m5g6512tn+bA1ijd7dawefFVcRcfcpTwUweZATRoYYVK6ozKXXXO
-	1HU3r+1TaO/ZkLJbkpbaejA2sT+0i1035GVOe+qSzcYOT6DjHLiUpgHHHYBBw7bk3uCPK4
-	wE35AeBDhmW1/oT7aZa1JlNvtBpxXMjZtBcarLQog7URuwxov3HBbeLl4q4C0kxUNQj6cL
-	v/7pcRuIfx97D8+oKzqz5OrYq5CI0baM5gv7qubXK598c1NVWoyEVSxDD7aHKhMW6Uepzc
-	3470l0FFvNTS5EdnPQ6OAywqIasnWyFhiiNkqcGQ+ezn5KgddtGAG55+zxFr0Q==
-From: Manuel Ebner <manuelebnerli@mailbox.org>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: fsl_aud2htx: Fix kernel-doc
-Date: Mon, 30 Nov 2026 19:41:24 +0100
-Message-ID: <20261130184125.1824415-1-manuelebnerli@mailbox.org>
-X-Mailer: git-send-email 2.56.0
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdYB444Jsz2xL5
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 05:55:24 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4A26460A79;
+	Mon, 30 Nov 2026 18:55:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7222B1F0089B;
+	Mon, 30 Nov 2026 18:55:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796064920;
+	bh=G0Dx124Od/JIPV8WJauAVYZA+N00gESO0lj8THPeVxA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DmVFh4ft2SVSzE13k322jgiUwX8Ddhh2mJ7XDcl6SQlhMc4cV6IHZSbuhLX6WjQFg
+	 VQBzBNybC+Yyjaa+i151hFi1hOuP+/0T6bY7uPwsnnFPlE1X0ewxULrXJPSdTmHvRH
+	 ClO0R07Hfi1RVTSv7/aCrcJOTHITdtcBra/HWUSV5QHKnm4slKUShJ1kQ3yEPh1RsT
+	 48z6Oxd7ICUfEIBo9i9TfDqIiv95lmnc63+xpKtn90NW/KkU6sXDNC6O3syigBXceJ
+	 RhB5ebif/O12xqPeZdxWsdEwidInBshpkpTJTHTTuZZCgA1B/oTLz2dnvrADrbS/gk
+	 jC5vi6uZY9a4g==
+Message-ID: <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
+Date: Mon, 30 Nov 2026 19:55:06 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -75,39 +59,158 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] powerpc: Implement 128-bit cmpxchg fallback
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, SJ Park <sj@kernel.org>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, Usama Arif <usama.arif@linux.dev>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+ <20261125174035.1412724-3-nysal@linux.ibm.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261125174035.1412724-3-nysal@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 37376e412edc07f2eba
-X-MBO-RS-META: ed8u3wu4w7rhnyyy78et1tjsu7yeu5rr
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add 'struct' to kernel-doc, fixing:
-  $ ./scripts/kernel-doc --none sound/soc/fsl/fsl_aud2htx.h
-  Warning: sound/soc/fsl/fsl_aud2htx.h:58 cannot understand function prototype: 'struct fsl_aud2htx'
 
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
----
- sound/soc/fsl/fsl_aud2htx.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/fsl/fsl_aud2htx.h b/sound/soc/fsl/fsl_aud2htx.h
-index cf292e3ccc..51e48ae603 100644
---- a/sound/soc/fsl/fsl_aud2htx.h
-+++ b/sound/soc/fsl/fsl_aud2htx.h
-@@ -48,7 +48,7 @@
- #define AUD2HTX_MAXBURST         0x10
- 
- /**
-- * fsl_aud2htx: AUD2HTX private data
-+ * struct fsl_aud2htx: AUD2HTX private data
-  *
-  * @pdev: platform device pointer
-  * @regmap: regmap handler
--- 
-2.56.0
+Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
+> Compilers that lack support for the PTI mode attribute (such as Clang
+> and older GCC versions) cannot dynamically allocate consecutive even/odd
+> register pairs for inline assembly operands. Implement a fallback path
+> for 128-bit cmpxchg using hard register constraints:
+>    - r14/r15: pair for lqarx target (old value read from memory)
+>    - r16/r17: pair for stqcx. source (new value to store)
+> 
+> With this fallback in place, remove the compiler dependency for
+> selecting HAVE_CMPXCHG_DOUBLE and HAVE_ALIGNED_STRUCT_PAGE on
+> supported CPUs.
+> 
+> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+> ---
+>   arch/powerpc/Kconfig               |  4 +--
+>   arch/powerpc/include/asm/cmpxchg.h | 42 +++++++++++++++++++++++++++++-
+>   2 files changed, 43 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+> index 79cda056dfc4..0b9071b16b21 100644
+> --- a/arch/powerpc/Kconfig
+> +++ b/arch/powerpc/Kconfig
+> @@ -217,7 +217,7 @@ config PPC
+>   	select GENERIC_PCI_IOMAP		if PCI
+>   	select GENERIC_SMP_IDLE_THREAD
+>   	select HAS_IOPORT			if PCI
+> -	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+> +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN
+>   	select HAVE_ARCH_AUDITSYSCALL
+>   	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+>   	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+> @@ -238,7 +238,7 @@ config PPC
+>   	select HAVE_ARCH_SECCOMP_FILTER
+>   	select HAVE_ARCH_TRACEHOOK
+>   	select HAVE_ASM_MODVERSIONS
+> -	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN
+>   	select HAVE_CONTEXT_TRACKING_USER
+>   	select HAVE_C_RECORDMCOUNT
+>   	select HAVE_DEBUG_KMEMLEAK
+> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
+> index b3164c3c0b81..efd7261a4a53 100644
+> --- a/arch/powerpc/include/asm/cmpxchg.h
+> +++ b/arch/powerpc/include/asm/cmpxchg.h
+> @@ -619,13 +619,20 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
+>   #endif
+>   
+>   #ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> +#ifdef CONFIG_CC_HAS_PTI_MODE_VAR_ATTR
+> +#define __PPC_PTI_MODE __mode(PTI)
+> +#else
+> +#define __PPC_PTI_MODE
+> +#endif
+> +
+>   union __u128_halves {
+> -	u128 full __mode(PTI);
+> +	u128 full __PPC_PTI_MODE;
+>   	struct {
+>   		u64 low, high;
+>   	};
+>   };
+>   
+> +#ifdef CONFIG_CC_HAS_PTI_MODE_VAR_ATTR
+>   #define __CMPXCHG128(name, entry_mb, exit_mb)			\
+>   static __always_inline u128					\
+>   __cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> @@ -656,6 +663,39 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+>   								\
+>   	return r.full;						\
+>   }
+> +#else
+> +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
+> +static __always_inline u128					\
+> +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> +{								\
+> +	union __u128_halves tmp, r, o = { .full = (old) },	\
+> +				    n = { .full = (new) };	\
+> +								\
+> +	__asm__ __volatile__ (					\
+> +	entry_mb						\
+> +"1:     lqarx   14,0,%[ptr]\n"					\
+> +"       xor     %[tl],15,%[ol]\n"				\
+> +"       xor     %[th],14,%[oh]\n"				\
+> +"       or.     %[th],%[th],%[tl]\n"				\
+> +"       bne-    2f\n"						\
+> +"       mr      17,%[nl]\n"					\
+> +"       mr      16,%[nh]\n"					\
+> +"       stqcx.  16,0,%[ptr]\n"					\
+> +"       bne-    1b\n"						\
+> +	exit_mb							\
+> +"2:     mr      %[rh],14\n"					\
+> +"       mr      %[rl],15\n"					\
+> +	: [rl] "=&r" (r.low), [rh] "=&r" (r.high),		\
+> +	  [tl] "=&r" (tmp.low), [th] "=&r" (tmp.high),		\
+> +	  "+m" (*p)						\
+> +	: [ptr] "r" (p),					\
+> +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> +	  [nl] "r" (n.low), [nh] "r" (n.high)			\
+> +	: "r14", "r15", "r16", "r17", "cc", "memory");		\
+
+Would probably be better to declare some local variable as asm("r14") 
+and asm("r15") instead of using clobber, something like:
+
+   register u64 pair_hi asm("r14");
+   register u64 pair_lo asm("r15");
+
+Also, why using non-volatile registers, forcing GCC to save them and 
+restore them ? Why not use r10/r11 instead which are volatile ?
+
+And do we really need r16/r17 at all ? Can't we reuse the same pair as 
+lqarx ?
+
+> +								\
+> +	return r.full;						\
+> +}
+> +#endif
+>   
+>   __CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+>   __CMPXCHG128(_local, ,)
 
 
