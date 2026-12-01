@@ -2,72 +2,94 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045B2606A32E
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 30 Nov 2026 22:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B52606A320
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 02:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RvXDcOKQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKgKSTNO
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdf9t4cChz2y2T;
-	Tue, 01 Dec 2026 09:40:34 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796078434;
-	cv=none; b=YBv68kwuOd5woMXwkd50T5OcFgc8MenR6N1FqP/HTCDsI96v04hhGYogxSLT3bJDes/UXp5l4jnFJY8soifGNBIn8fK2VENZB7hu0hpbNhIyxiMhp8ypBo7gt75pwmmSTMXvqhGiKcbwvhW/fybQ1lIbj6erP0UF6eCVjfT4UJNOXrj4RXKAwvSa2/Wfhcab9sJ0Lnmnx7sACmNnBBO2/g9MWwPMnTUgdFO+vZu124iju0aOEryzAv/2at049uvaYTdzQWrRs/m0RSqVg3/qZ0Pb0D0CiPDNc3Hfg7hQ2Q2I+oTRXaGL7agk1th29qu1dhxbBqeehhVPZ0c93aHDIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796078434; c=relaxed/relaxed;
-	bh=dls4kVh4CmhxBUgDLXjwToGvNQkjP2EoaP+SKlMF1dA=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=PJ56WApe95Zukn970DF1WNP2Puxh7i3rEGHJzEojb6TF9qQtdYLZBCaBR/DKtkVzGXxjof7R3MMmhNxSTVND/lUKFsYiZsj5U0zY/GGuuShwjCvOpmN+qo9VbCXlTAGz0acvU4t6CvYMkSDO67gA6DrfmYY9OZwZJF0tRWTpfPgL6H0KVFXZ9+HJKq1EpVdjrYThDzxREXDjuphBkv3E9TT0Mj86yyqI+npIdWR/R9iiulUbp18kUdo5NQCNW0OasitXlaT/2TE8DQoUW4utKlJ/ZwRS+/2yVth+5jvyrMEaFHOfZY9j2EHzQEt/Kur8rZroUfuss2oQ31/JAD/0Rw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RvXDcOKQ; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdksk2JdNz2xGg;
+	Tue, 01 Dec 2026 13:11:54 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::1032" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796091114;
+	cv=pass; b=CcQ+CiNbyQ+dZ9VuFlcQeYqz+7XkKSFZsW7tVs8hR9Nu/CCFOCMnoEUXIfyKifIGRrwSXTfKW10/I2AfhgDdDQtprXom7tZJWU8gTVOGL0WII3T504V89KXf3r1nFnXf9cU9TaAPTy83C4BwyG1sQo5igrLy9OoDCxD1yyag1apxX9lV5x/lwV1tH2GdH09LlE79v/r7SzKOVvKmhpqAkEzLRkogBnlb3LzSIMuwBZdxvj8cSI9i9bbh8vaxL62Wzhkswprry/EyfSIy7b7AHskRcGd3ibGpPMPKFAAUEtlgNCR9aborUoVj3M73TlV320X28cWmE0vAQXZ9tY2wwg==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796091114; c=relaxed/relaxed;
+	bh=Mt6LaLcHJ+7HJT7dwlBRU2nZNyOpqCJp1BsGYOf/ebc=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=jLP89bI6m49r3xqv5zuTLF+yoKQFlasujFfqgS+JHvS7Lj9T1pQ2wnJb6mIbiIyKDOwj6GR547x0WzX9p+bL0uzQeVXl6czvGWbQWrwKaejx4SfIqh0gYR80STbFfryGf9c36Ms/rfNp/41+EipH/oYChxHilfkCpOKM76nGaIyqsY8FwV3lI34a0R8qk41DGVAv1YaP/ZtGyDXI4qER1feAfLlU0zXI6E+qIawzYhvqM0oask1VeiFN05NVepINbTs/wgE5q7g/pe0o0x5tZ63FJtVRpnvSIUc4IoONuM21tFfyNP0mJBhp6+UyRGNmqXI/tmXUtbyaDHJosOG8/Q==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKgKSTNO; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1032; helo=mail-pj1-x1032.google.com; envelope-from=shengjiu.wang@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RvXDcOKQ;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKgKSTNO;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1032; helo=mail-pj1-x1032.google.com; envelope-from=shengjiu.wang@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x1032.google.com (mail-pj1-x1032.google.com [IPv6:2607:f8b0:4864:20::1032])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdf9s26vtz2xnv
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 09:40:32 +1100 (AEDT)
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUI4dPn3833905;
-	Mon, 30 Nov 2026 22:40:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=dls4kV
-	h4CmhxBUgDLXjwToGvNQkjP2EoaP+SKlMF1dA=; b=RvXDcOKQl27VCxMJhSrgy1
-	hfgnrvfqzURiNx9roanZAT4d9rPRLz3x7eKVpvSqpiF3zM5cIP6MF0gyWTy+LaEQ
-	x4an+kARTe7vxmM4iI6i/umgUw831ogXk0uptvb/MiFG8AOLR5mrsKUmGDoCfUSw
-	+lLhyU8xYZ5HlxM2eflfJZYlziewfzLSl+9+tcov182Anr443qg2iD6EOWHT3zt5
-	B2hQybedXmAkWo1cmJ14J2a72qZDK2YfwQZIpJ1v1uoqYNja/Ik6C9sEHxz4P6OE
-	ifOMLc5H8oMpQnRJ/YL7kmpXssAUXEMuXxxR6o2R9z2YmzHPopjmVUHTyvaf7bOA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku1n97-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 22:40:17 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUMPnH1270585;
-	Mon, 30 Nov 2026 22:40:16 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s6y06-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 22:40:16 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUMeEGI19661390
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 22:40:15 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E5748580E7;
-	Mon, 30 Nov 2026 22:32:17 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D19BA580E8;
-	Mon, 30 Nov 2026 22:32:14 +0000 (GMT)
-Received: from [9.67.17.168] (unknown [9.67.17.168])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 22:32:14 +0000 (GMT)
-Message-ID: <a980e511-022e-4166-8f9a-5e938a1bc329@linux.ibm.com>
-Date: Mon, 30 Nov 2026 14:32:14 -0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdksj1vJwz2x9N
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 13:11:52 +1100 (AEDT)
+Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so276303a91.1
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 30 Nov 2026 18:11:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796091109; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qQ7S4lHEo0TUsf3IAdz9a5Tf81PIItAD9TR9I9zxMe/YX+7CZ7ve9xR4n+Xe86Q93r
+         G0DQ6nB6c3BQlHzg2RWov2Vv31Xge+Xkd1QppO4+WNoE6XkuCFd4lnGbc6/0Cwcsi9zW
+         WMd3XPSUjUAVklzNx4TgqvLx/P4EoE0yS9nmDVEP1b/67dZjAjik11Jn2IADB4SeI2hc
+         AgHjum4nsIu8/yAVCOODYTK08RapjzFGXOijU65R7rotCM3defzsIwYRDHV97PF8Ghos
+         29fI1Lz5evBGTYajzdEZ36BM/BnTT6Wk0XJmiBZ87yPv4kSlLgGEHp4OGzWla+o5sU+u
+         oeVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Mt6LaLcHJ+7HJT7dwlBRU2nZNyOpqCJp1BsGYOf/ebc=;
+        fh=BUB81AVR0ptKgheC8tSz9QSpp2kOXprRMVQOBs52dNo=;
+        b=Z3JqtECb9kADFObmKwC+rUIcDQ3Jfa+Vws5YVY78h5jV1kHGN2R7tMB+Re/a0FGgbr
+         Y4y39YOU4X2c89B5UvxDmCS+I6MQn2qnrpEda5PNJ+iXroxPEIBHb5MFWtP4jQ9ptHul
+         SNtSxcvS+72KeQwPhTtX9k8BFvLHyDNmZVw8I1QwEC1vU9xSdjeiL7/ykkJ6crw9BHqs
+         yMWR5y9YezH4LH2AdC+0Fv0If6BavC36FHiuDzW8hXshJ3eTBclZc9YjgnD3Hk+i7tXs
+         x5cEbvcYDYRZ2s43r+7gjZousO8GXRi7vWkIjnTPt7r/HQlDeJXlYJlqZSbblekUTWvB
+         yz2w==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796091109; x=1796695909; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Mt6LaLcHJ+7HJT7dwlBRU2nZNyOpqCJp1BsGYOf/ebc=;
+        b=uKgKSTNOqL0O0ziaGF6217Jfe63wocIpkv1EP3jS/MIdGXv1pNy7t2MP4mTHAWM89U
+         ucUGxMN7XwCe23cbdCCtbuhbsrPwQ8tTEoE//hsug5d/loGeqWQRUe/pgcPK//cty/8g
+         S6mDokvhwCr3ShHBnBt0oiGYF2VCl6JG+QBirYn4yJcK5Y2hy9VyJmRbViV5YHL1o2yM
+         yuKLock4QETSHfBYjmQ1PAlfhHBWD4iAVQ5/s/CBfqYyFkhzzlR5/hkDe7TXgTje6wyS
+         sjhgLxtQAI3Ddx3j67u0f3j709dD4WTn0Ulu7dIqR9z1rKZ8P8etUvIA6AZcwS9qO255
+         zWug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796091109; x=1796695909;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mt6LaLcHJ+7HJT7dwlBRU2nZNyOpqCJp1BsGYOf/ebc=;
+        b=rLVGpjWQpneD19M0G052zmF75uc3kW2xS+5Me9F4Rs6gfkiWMHOkVq6R1/NVZtka4r
+         9xrGQ9oyM63m+aUk9S8RGXV9trZ+UZz6+tkceTAQaCSmvZbFH5i1b7hFK5zTXuJNyXmw
+         iTt15yGwKg2SABXnJmmQlcrRZGu4pUszkKFNs0kOuh4Xvu3yDGQoMA+2vrZa0YYmU6/H
+         4DybtsIPQQQni6BzQiZk4QS+x+bzCAR1k/kW7eIq2fqRPUXuIMPaBJMMSEFfHve8oiSN
+         1lb4O3nepBCRcs9mg72XB11JZ0NIet8x8P361lBPn98Jr0IqJpzZ1Ca5PUUDeCVJcXPp
+         p+uw==
+X-Forwarded-Encrypted: i=1; AL+hErHKdhGMfo97r+BzJZSwfyRdozjRdwaAbFdDQLglF2g/Fs65G9j1yARVihtQuZ4Nw3Zi3+9RDi96I6ADGsU=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z8OykEjCFhQj5dc/JdVPQuMXkSAg3gVVRXWqpidRXV2BAbR/mUp
+	vSp9PC9WdnTN+3WznOss8GMbsDNQO0jI03PGj/bGZCmfdBVhjBmjbas6QthbzTvsNYtxEhB9lhu
+	kHfa7XzXDIA/9JUAm+zJ55HBX4z+TYcY=
+X-Gm-Gg: AZFdTZfUnxd103Y9s1Ew1hzF+ThGIWhnVxH6lkMkmiTHclyp5Kh0q9/SWwHB+tQu9ZN
+	WFGLeDZfAtA1d5192qmwZkpfFadIHdnqTqPym48j+JzNuF9p3dgmHqyBJA6kEOl/ZCZ2+2sRb9B
+	f/A0eSTzqfpyWN8hM1By9FeSRknFNeYIMJBYKtFyi8ii93IhB0Scwx8MGY9Y2lurmrPWfaiZgVC
+	RvhIefPlviu9wKnzC9p8K5AgiCvahi5DfXQVL3boA9eeK91VcF8r1GBPk1gcf5BWnx//T5PjwiM
+	6oEmqV51Q0q9UQFY1Tuqpzd+LvbsULsGwdaKsR5YHY308kL6j3bxucRX4uyUqweFWw8YWT6kKMg
+	chRhckRKJLhAeSbMmWCDLGOGTipkaipSMh2XNCUQJa0TFHk+oxkjgD4AMrA==
+X-Received: by 2002:a17:90b:3e48:b0:3ab:55de:e089 with SMTP id
+ 98e67ed59e1d1-3b40a611fbfmr27037191a91.40.1796091109008; Mon, 30 Nov 2026
+ 18:11:49 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,130 +103,61 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 0/2] ibmveth: two TX and reset fixes
-To: Daniel Machon <daniel.machon@microchip.com>
-Cc: netdev@vger.kernel.org, nnac123@linux.ibm.com, maddy@linux.ibm.com,
-        mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
-        ritesh.list@gmail.com, sshegde@linux.ibm.com, andrew+netdev@lunn.ch,
-        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
-        davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
-        bjking1@linux.ibm.com, shaik.abdulla1@ibm.com
-References: <20261123075102.2962-1-mmc@linux.ibm.com>
- <20261130120501.wkwn2i6uuesh7v7m@DEN-DL-M70577.microsemi.net>
-Content-Language: en-US
-From: mingming cao <mmc@linux.ibm.com>
-In-Reply-To: <20261130120501.wkwn2i6uuesh7v7m@DEN-DL-M70577.microsemi.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0dfb51 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=XYAwZIGsAAAA:8 a=9PFkF99ptCO8OdLRieEA:9 a=QEXdDO2ut3YA:10
- a=E8ToXWR_bxluHZ7gmE-Z:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX/G9vB1yfZxfy
- qaUBM3a0rWoME0o617FT1XFqhwGteGGVYdwqbIm2bGBJBPiS0SHHRqutMit5xL3RsBScnXZ5nGI
- /RgCoObSAQYxYQgT5Oit9tREJ/r4lIltLe668vFbTFZ/jlw/mXpAAWRXW5Imb3RTpQzaWEuuskJ
- w1OBvrnxF9D/TvpuIUsKZFUp+wdNXSEdCJw42nWknTsN93uuFipxSd9Uu0M3hYBi4ZU+os7P2Od
- LsF7fyPu85PKn4THONh0/GBfxgvdu8t9cgaA5FEmFI8dg+Je1H874ee3D14ydfTI+77UWNuqI1h
- DqvcvD187tvgKH5s4cZzxv7OonyeLB2f4L4r27Od6tRE7xrucMrvSqL8v81ZFdCZwfmwf+mrvQa
- h+2oIgM8jexrWdKLN2YiVLORXRvCV2S3pMyN0dodXBU+8LBzdcXCUdodvSw41iQGObgHY+4eT4p
- 2LBFqPCPMo1XnJwwrVA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX2oCrCeI1/9+A
- 2cZWE2tOTeyrn8BWTvxltB+viw0/JXN2eMzAy4KADBX22bDMkJkg/rco91w72I5J0Bi74K+z1Y/
- R/Isbe6becU4l1VuT0k3ExJVdgb4pA4=
-X-Proofpoint-ORIG-GUID: LRJwKFr4uFt-W4vu8XveCjPTDC9HxQ-S
-X-Proofpoint-GUID: yL2bGzwSA8krgmuy201xI5RExVSzy0Jc
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300091
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+References: <20261130184125.1824415-1-manuelebnerli@mailbox.org>
+In-Reply-To: <20261130184125.1824415-1-manuelebnerli@mailbox.org>
+From: Shengjiu Wang <shengjiu.wang@gmail.com>
+Date: Tue, 1 Dec 2026 10:11:30 +0800
+X-Gm-Features: Aa3M54rqA5DKpEoDHm-t78vXiO-Vt5FwBaykW_KVXZMUZom4aZUfB40jLX978fk
+Message-ID: <CAA+D8AMAuBQjbyLWxroEP39AEN0uiDyn63AoE+Njm6P5QNd2Ew@mail.gmail.com>
+Subject: Re: [PATCH] ASoC: fsl_aud2htx: Fix kernel-doc
+To: Manuel Ebner <manuelebnerli@mailbox.org>
+Cc: Xiubo Li <Xiubo.Lee@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
+	Nicolin Chen <nicoleotsuka@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On 11/30/26 4:05 AM, Daniel Machon wrote:
-> Hi Mingming
+On Tue, Dec 1, 2026 at 2:41=E2=80=AFAM Manuel Ebner <manuelebnerli@mailbox.=
+org> wrote:
 >
->> Two independent bugs in ibmveth that exist on today's kernels.
->>
->>    1. After ethtool -L shrinks the TX queues, a sender that already
->>       picked a removed queue (AF_PACKET PACKET_QDISC_BYPASS, pktgen)
->>       can memcpy into a NULL long-term buffer. Drop that packet, and
->>       stop TX with netif_tx_disable() so a sender already in xmit is
->>       done before ethtool -L allocates or frees a buffer.
->>
->>    2. ibmveth_reset() closes and reopens the device without checking
->>       whether the admin already set it down, and can bring it back up.
->>       Skip the reopen if the device is not running.
->>
->> Both came up during review of the v8 multi-queue series [1]: patch 1
->> on v8 06/15, patch 2 while splitting that series. Neither was
->> reproduced; the fixes are based on analysis of the code paths, and
->> each commit message says so. They carry Fixes: tags, but the
->> triggers are narrow and the second multi-queue series builds on them,
->> so please take them through net-next. The first multi-queue series,
->> posted separately, does not depend on them.
->>
->> Tested: on a PowerVM LPAR: ethtool -L TX shrink under traffic,
->> ifdown/up under iperf3, and a queued reset while the admin has set
->> the device down. v2 on QEMU pseries only: TX shrink and restore under
->> UDP traffic, MTU change, open/close churn.
-> 1/2 was pretty easy to reproduce in QEMU:
+> Add 'struct' to kernel-doc, fixing:
+>   $ ./scripts/kernel-doc --none sound/soc/fsl/fsl_aud2htx.h
+>   Warning: sound/soc/fsl/fsl_aud2htx.h:58 cannot understand function prot=
+otype: 'struct fsl_aud2htx'
 >
->    BUG: Kernel NULL pointer dereference on write at 0x00000000
->    NIP [c00000000009dac0] memcpy_power7+0x40/0x7d0
->    LR [c00800000079104c] ibmveth_start_xmit+0xd4/0x550 [ibmveth]
->    Call Trace:
->     pktgen_xmit+0x144/0x1490 [pktgen]
->     pktgen_thread_worker+0x12c/0xaa8 [pktgen]
->     kthread+0x124/0x130
+> Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+
+Best regards
+Whengjiu Wang
+> ---
+>  sound/soc/fsl/fsl_aud2htx.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> With the series applied, the splat is gone.
+> diff --git a/sound/soc/fsl/fsl_aud2htx.h b/sound/soc/fsl/fsl_aud2htx.h
+> index cf292e3ccc..51e48ae603 100644
+> --- a/sound/soc/fsl/fsl_aud2htx.h
+> +++ b/sound/soc/fsl/fsl_aud2htx.h
+> @@ -48,7 +48,7 @@
+>  #define AUD2HTX_MAXBURST         0x10
 >
-> Nit: in 1/2, the same buffer is called "ptr" in ibmveth_allocate_tx_ltb()
-> and "ltb" in ibmveth_start_xmit().
-
-Hi Daniel,
-
-Thanks for the review, and for reproducing 1/2 on QEMU. We only had the 
-code analysis for it, so the pktgen splat in |ibmveth_start_xmit()| 
-confirms the bug. It is also good to know the series fixes it.
-
-You're right about the nit: |ibmveth_allocate_tx_ltb()| calls the buffer 
-|ptr| and |ibmveth_start_xmit()| calls it |ltb|. Part 1 is already 
-merged into net-next, so I won't send a separate patch for it. Series 2 
-only calls that function and doesn't change it. I'll add the rename to 
-the series 2 patch that sits next to it if that looks fine to the 
-reviewers, and otherwise leave it.
-
-I'll also add your pktgen reproducer to my QEMU testing.
-
->> Changes in v2:
->> - 1/2: wake the TX queues under netif_tx_lock_bh(), and map a new
->>    long-term buffer before publishing its pointer (Sashiko)
->> - 2/2: say the bug was found during review and was not reproduced
->>
->> v1: https://lore.kernel.org/netdev/20261119000235.15622-1-mmc@linux.ibm.com/
->>
->> [1] https://lore.kernel.org/netdev/20261109235556.60604-1-mmc@linux.ibm.com/
-> Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-
-Thanks again,
-
-Mingming
-
+>  /**
+> - * fsl_aud2htx: AUD2HTX private data
+> + * struct fsl_aud2htx: AUD2HTX private data
+>   *
+>   * @pdev: platform device pointer
+>   * @regmap: regmap handler
+> --
+> 2.56.0
+>
 
