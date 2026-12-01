@@ -1,63 +1,65 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF57606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 12:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF0D606A339
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 13:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABLpecxF
+	dkim=pass (1024-bit key) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=U8rH/mha
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf16M2XYsz3chS;
-	Tue, 01 Dec 2026 23:53:47 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796129627;
-	cv=none; b=e9Ld0rdeIy9umb55t1f9vpn3JrIxQvaxqkZ5A27GgrZbK+sDs0cjHiObQukH5kpld/Ystd/NaafP3gmXC+Ou2QcxdzjmOMIvjevY1bwQ1fNJx4DAXjUhMTYToQDeotrxModtYMSzMMeI1MVvaPr6h8vQzKAGYbf1LCwbmYpDp/gScMZCrILpbochm15Zm+lR7yuskisL732anoL97C566e2F1fUsUgQUw3q19/+6VOw53229HPFKLoxQXhL9tsdY/bahaQEqqUYU8+JfGcwCXrma3fnhtGDnAAXmVvzakkJANWpJ+zx3qoF6EhQRIf6uwpimSXXFn5uctnu+KzfwtQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf29P48jkz3cWR;
+	Wed, 02 Dec 2026 00:41:29 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=130.136.161.50
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796132489;
+	cv=none; b=HtJ2ORk3PW2PS+EsQv3d/NnXYSMUbM3MP+1B5h20hl8zlasYwJ5k7thQW7W6cMo3Jr1CITc+nZv9ME1HCKXTPY5SeqjvWWcIqaes6NSN7euvUeer2azPry3VGKXTXdMPbu2D32rd/UyePI61wmjugDrBxPtMrnc9nJAIMR6+aYgS1UJUNx5/879ugWQJhiTAAKUyObPMyvp8aAHlxWrnb8/7Hb2DL9/j0/GQkFCppWe6CB0LBb8j668trDmIxAcNiAtr3nbIcMWRqd0N06Qy1nutwQahHnfQ31CHaNOanBEl0dbfF2v/wq1q4LT5ErbrpXs6ucYePvnh2Q+6ZJYdUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796129627; c=relaxed/relaxed;
-	bh=M5RMXvWjWnfF2TVR94eZ/s2hqkwk8TzHuv0akOyEpzw=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=l7XReCkUZ6FpsNJZYkDQ/O4/xihRSLwW+wftV6CdLtkZpTEhjNDeCPH0mXDYiNMto/9jBTKQXiaqhL1I426WJ7GLq8oBtN8xQ0t3RAV1op82PNWm7Xem5agte9wGrKf4jGkj8S03W5YkJozYmPrkCKLmVHeJco/i4U+xTqgXk3MKUIPntQ2ISS+u7vEDqBz/xxxB/RVlLn7jM1DKkvRjrIGUeHouTTExjHtR4Yhs0irjL9i9EI4jfOwHGJYxyWarVECSc7vg5X9enGPk9YTZBtmVim/UrvlJfLYM+G01GYHvCbnHMZbxVye9LLMW53gITsMjFuf7rwL2leQ7jhY3Eg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABLpecxF; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796132489; c=relaxed/relaxed;
+	bh=t3J6IPELVyiDEBXxC5ZOznVnpTKelL23GXNEbHiZKnM=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=O97XUdR6V0I2doJtbsh+lkGr5BefniOCAWMYCAQ1FTwCXwTAQmWCD/wijx7f32GWkNN+G7TxdLF/ooW1FCewZzEXG1cvGXdwZOksDTxF8PqA2u1GI4u+QHkV3nfOxBYrnXe2cNZfuEjnNsKe9TD9UnVNO3l5wvS+ckQZfy/ExjnsNO6pxGcRMbZEHNtO3ixReo7oqnpm57JgGwq3iZTQqB6219yQlpryFxVJJDKS0DocGkWTNlhwVj7fbfqRFQULASwVh3t6pj7TVQuCb8ferVCkOLAaW5UXdmsYaS4hMh2hYpV2vb+JFnRazVYxpC7efCAq8FgY8IH71wsCl0bu+Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it; dkim=pass (1024-bit key; unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=U8rH/mha; dkim-atps=neutral; spf=pass (client-ip=130.136.161.50; helo=mail.virtlab.unibo.it; envelope-from=renzo@cs.unibo.it; receiver=lists.ozlabs.org) smtp.mailfrom=cs.unibo.it
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABLpecxF;
+	dkim=pass (1024-bit key; unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=U8rH/mha;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf16L5NTLz3cZt
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 23:53:46 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 612EF62548;
-	Tue,  1 Dec 2026 12:53:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B02BF1F00893;
-	Tue,  1 Dec 2026 12:53:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129623;
-	bh=M5RMXvWjWnfF2TVR94eZ/s2hqkwk8TzHuv0akOyEpzw=;
-	h=From:To:Cc:Subject:Date;
-	b=ABLpecxFOSYr318g5zj22qYk05LVnrnpuv/gYOrn8gbNO5xYMEpoD2bW1cIhOX1VB
-	 bVPt/Tlwi+KFUEjTdZq9o5hb8x0a/b0BTFeq+kXZHZH6/arC+3Ht2b7Y3uJInllcF7
-	 21fIxNb746OFvUuI+tDLZPoO2mymABtoE1KX41Lo5o2o/xuw+T47KmpsWMKRDzYsye
-	 IZg+3W6411YtYgL/gvKiRE6h0zw1nsWDv9YiVc0s9OD+uQEcosEp49H/6BWfwj2ij/
-	 8rpcfRkecFOB7Iar4yKBLJ/P6L/HLhIJwTE0q/sQ4zJB7c/hTqC1Fe1AtlbFpWjx/9
-	 I1h8JVvgYDDkA==
-From: Thorsten Blum <blum@kernel.org>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Mark A. Greer" <mgreer@mvista.com>,
-	Paul Mackerras <paulus@ozlabs.org>
-Cc: Thorsten Blum <blum@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH] powerpc/boot: Restore /chosen error check in of_console_open()
-Date: Tue,  1 Dec 2026 13:52:57 +0100
-Message-ID: <20261201125259.1590111-2-blum@kernel.org>
-X-Mailer: git-send-email 2.56.1
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cs.unibo.it (client-ip=130.136.161.50; helo=mail.virtlab.unibo.it; envelope-from=renzo@cs.unibo.it; receiver=lists.ozlabs.org)
+Received: from mail.virtlab.unibo.it (mail.virtlab.unibo.it [130.136.161.50])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf29L1FbRz3bmM
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 00:41:23 +1100 (AEDT)
+Received: from cs.unibo.it (host0.studiodavoli.it [109.234.61.1])
+	by mail.virtlab.unibo.it (Postfix) with ESMTPSA id 3D7711C006E;
+	Tue,  1 Dec 2026 14:41:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=cs.unibo.it;
+	s=virtlab; t=1796132475;
+	bh=LqvTKvLq5GlTZ8EN0xeQYUootEyJ00K5AoYI4ZtJVIA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=U8rH/mhauKgKNH8bkGJEEE8ybX8VYeofrjdxXD3r1vWja5oAHfIy7zOPpjERtkzLB
+	 jWDne8rBRovgpxl8FDKY7ADNBr2oUCL/gqNUgdfnZE5rj6fihttSiiw+LROThzg3lE
+	 r74KFajpEoJ6H8B1ASURtWqC9U52ZeN5jXPzN5VU=
+Date: Tue, 1 Dec 2026 14:41:13 +0100
+From: Renzo Davoli <renzo@cs.unibo.it>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Kees Cook <kees@kernel.org>, linux-kernel@vger.kernel.org,
+	Davide Berardi <berardi.dav@gmail.com>,
+	Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, Thomas Gleixner <tglx@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, "Dmitry V . Levin" <ldv@strace.io>,
+	Alexey Gladkov <legion@kernel.org>,
+	Eugene Syromyatnikov <evgsyr@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, strace-devel@lists.strace.io
+Subject: Re: [PATCH v11 1/3] seccomp: let the tracer skip a syscall
+ independently of its number
+Message-ID: <aw7OeaUqwQr_Mfnu@cs.unibo.it>
+References: <20261114181923.370930-1-renzo@cs.unibo.it>
+ <20261114181923.370930-2-renzo@cs.unibo.it>
+ <avyGylgRmpAHan9r@redhat.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -71,37 +73,57 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=930; i=blum@kernel.org; h=from:subject; bh=vNcNahzjCKLwIx3DdahT/skK71zla4ZgrmNAZytJXu4=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNl8h7WtJCoMZncpirBxLzFZcX3X5f7JHU/r/Kza171qr /abEqfaUcrCIMbFICumyPJg1o8ZvqU1lZtMInbCzGFlAhnCwMUpABNZOIGR4UgHI/+xlErOW0J2 7vXy6btqAoxVk+z71Q96lzzgsV4/m+F/0UWXaf7LChI2cVkddv+sFx936/39BGumrCn/+XqX3WH lBAA=
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+In-Reply-To: <avyGylgRmpAHan9r@redhat.com>
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Before the boot wrapper reorganization, the code checked if finddevice()
-returned (void *)-1. The reorganization replaced that check with a NULL
-check. Restore the (void *)-1 check so a failed lookup does not pass an
-invalid handle to of_getprop().
+Hi Kees,
 
-Fixes: b2c5f61920ee ("[POWERPC] Start arch/powerpc/boot code reorganization")
-Signed-off-by: Thorsten Blum <blum@kernel.org>
----
- arch/powerpc/boot/ofconsole.c | 1 +
- 1 file changed, 1 insertion(+)
+gentle ping on this one. Oleg has reviewed it, and the only open point is
+the new ptrace_skip member in struct seccomp.
 
-diff --git a/arch/powerpc/boot/ofconsole.c b/arch/powerpc/boot/ofconsole.c
-index 8eb0f1c452c5..6dbb0e46ed02 100644
---- a/arch/powerpc/boot/ofconsole.c
-+++ b/arch/powerpc/boot/ofconsole.c
-@@ -21,6 +21,7 @@ static int of_console_open(void)
- 	void *devp;
- 
- 	if (((devp = of_finddevice("/chosen")) != NULL)
-+	    && (devp != (void *)-1)
- 	    && (of_getprop(devp, "stdout", &of_stdout_handle,
- 			   sizeof(of_stdout_handle))
- 		== sizeof(of_stdout_handle))) {
+If you'd prefer it stored elsewhere, I'll rework the patch.
+
+Thanks,
+  renzo
+
+On Tue, Nov 17, 2026 at 05:54:34PM +0100, Oleg Nesterov wrote:
+> On 11/14, Renzo Davoli wrote:
+> >
+> > Add a per-task flag which the tracer sets with
+> > seccomp_ptrace_skip_syscall() while the tracee is stopped at the
+> > PTRACE_EVENT_SECCOMP stop, after it has set the return value.  When the
+> > tracee resumes, seccomp skips the system call like for
+> > SECCOMP_RET_ERRNO, which every architecture already handles without
+> > touching the return value.
+> >
+> > The flag is cleared by the tracee before the stop and written by the
+> > tracer only while the tracee is stopped, so it needs no locking: the
+> > wake-up of the tracee orders it like the registers written by the
+> > tracer.
+> >
+> > The next patch uses this in PTRACE_SET_SYSCALL_INFO.
+> >
+> > Suggested-by: Michal Suchánek <msuchanek@suse.de>
+> > Assisted-by: claude-opus-5-5
+> > Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
+> 
+> I am not comfortable to review this change ;) Kees, can you take a look?
+> 
+> But it LGTM. So FWIW
+> 
+> Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+> 
+> 
+> 
+> (As for the new new member in struct seccomp... we can probably avoid it
+>  if you don't like it, but .ptrace_skip looks like the simplest solution
+>  for the start)
 
