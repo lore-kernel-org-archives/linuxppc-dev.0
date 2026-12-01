@@ -2,102 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5EC606A6B8
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C80B2606A322
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 17:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SoskMrLl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gc226y7i
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf6nW6Dwtz3f1J;
-	Wed, 02 Dec 2026 04:09:35 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::335"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796144975;
-	cv=none; b=Npr3qvVNxj0LSpEtKFpWNuQUTQy5nuu2ihfecZ6cSxomS+n+4MzKZ7Z806YdvenAKLmtC9v5CS0b5UhVeHuWpJXvEVi2WLHERTSW/rb8YqP5p84kIXJEenHuugoezQ18pErQj07Fja41oZeOTg/+8kfOV2zaVDeLzWSUQ9tmHrUXx5girvbZ0XT+vUgJj1V0qafcOiW8psa/6PZybvOW2BW/oY7JPEffPV+TE/HNfSREqJ1MGb+4pzWl/yYf1Mlq6yBJRTnAoJKLVwtuvVHyDo0fTOvehxlNmSngUcHbHHPMJJJjfF7VRZWoY7gL6VSGx5xsmJYG+DDuEwdvOyGUuQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf71q09RGz3f1s;
+	Wed, 02 Dec 2026 04:20:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796145614;
+	cv=none; b=mty9GgDV6eXmZfL3mL0CcNY9432PG2laqtuVby7zywfV+vSKMmDglV5qAJlh9m3jzshUGyB2M42NjUjN+qA4cCOiouZiINRksaXosWUIi6/VH8pB23fFoAj98xh5AX6U2OwQpxlPFUoSGYHNKwxGtp6PLtfT0p6lEcGB0FONstp2roo4mitwjQKyr+Mf6EbG2yiRQZa2IJRNUzIVymTnj09eHqI/6pYK218sOywtGF60NYmXXD8Wiv2vNsebf9c/zlUQQ/g4WqZ0nPq2wNiPu/3J+nhw/McFVTgaS2s7xQo3bGyR29XMfF6aX0EJGdowkVGtwtZxidI8ltkDEVOglw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796144975; c=relaxed/relaxed;
-	bh=9vtKgl5Nw/cgbqHN0T2GSJVZxmYka9Xsw1DHvbjDeI4=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=bW42knRsb4lGZB8B/buph/005OvXHQu4KE136mm+Wq85ggck6eiMDxZIWZMQj+3plY5wLqszXTETZFZFVrHDUntiSSw/88n6iQAbLiVEr8erpY4kSyEUSbwjtm8LcdB60cO1JUkpadb8FdwR4k3YikQz+stNL1H+oEGfk3t11CWiR4Crf9EPaWal4d9AjgfzimZp2tiZhkSzvEzgAfp0yzKv6WhyyPtq1CIJKqe8JNpKA6W0dHoKtikflYOP/KCdbvSMaFvgKez52zf9XyY4BVYFOTTqeMQKMrGDOTmEgRYlKtCb+++c5putym1l2nB7gJh86zh6xnt/nOuutUBM4g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SoskMrLl; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796145614; c=relaxed/relaxed;
+	bh=9WJ8uCqZDH35ivqvLe4wCVytk82GnNryG6+wBjELq0I=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=PfF1+nXnjpywZtS6vdPuGZs1vIEmdBzjbbCd3tmr2EXmz94Fw5FdlQiTARA65i8zWvxC9ywzjbMr3kYcQ7wOpaJ6/vKN1/fmFHMqzxZu6oV2s8hjLVtGVpie1+eO9MmHNfF5/aep3teWACOHJleRsfk2d7BbN5gw2cTGIHqP+dueFNVJ1fiCpjqmrSdJkGcgmdGxKtYHTSgw4EDh6pY1LFco1Ktzf6hVIveNO/WQSvkygt47iQzSpmalbtVs6+zOsdTn9GgSuricoqRaT5YAO91eWoEbBTgO6Iep8kBbP0Bwzk6A0CoiFv1R+OKlk2ceQSBybBEf8ZrogX/H+7An+Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gc226y7i; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SoskMrLl;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gc226y7i;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x335.google.com (mail-wm1-x335.google.com [IPv6:2a00:1450:4864:20::335])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf6nS5fDQz3dLZ
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 04:09:31 +1100 (AEDT)
-Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so113041695e9.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 09:09:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144968; x=1796749768; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9vtKgl5Nw/cgbqHN0T2GSJVZxmYka9Xsw1DHvbjDeI4=;
-        b=SoskMrLlOhTOj6eu0GqVTUfl5cLODcbnJxuJBH+M2L3eN/t5TOtuxZWYlGNmaJqXzZ
-         IlDMDBrFVhsfRDv9Ti2hibwZ78/5Sq0VhIY8zgeTGG3F0dRP9CE0WyPFq2NLaLBxH9Vj
-         3iPLs9IyYnTtWtbZ7Rzx0HPtg9Fb4zse/NQvQZ5zJ4v0W6j/nCROO5bG9jX/LlXPdXQu
-         z3xkbrsX/GR89GhWcg3jl/QA4rV2e4p71E2+Mo1in6rxIAzhn2g6xgMPBlJPaJleTD2a
-         HgHPFVmMSZnLoA0bSwciXVMGyhwCgDE6W+9mUFn30+hXD6GDIbuHpSdbdqZ+2JYZi6tr
-         3lAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144968; x=1796749768;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9vtKgl5Nw/cgbqHN0T2GSJVZxmYka9Xsw1DHvbjDeI4=;
-        b=xs0daAdilvG1HPmEVYylFSAbyun069ePb66j3SUw0LUoKnjV6yHGYwe33l/vx68X+7
-         ci5RLv92mf4T15OBtbxzTSpbvQw6gvSNVc/cgaK1QxWHhrVI6PXVeN3esrqfbIkSFanA
-         n7G5wKPMexcaO12OFygPdwSzXX/j6Hc/YtQzZqf7F+xQ50H9PiA/UjwOTWOC4KaNIJ/v
-         1RNZBEjFWa6q2wJJp/3dO4JHHBSRoMfop57KlF5R1obrvikCkhsM56qyJPKx5uEQcem7
-         GPeObO5Yuga/qYAmA41NyeUVkbA4fyfh/ZfiulR2j6L1Ub2381FXmH0yHLl3ysl3Wyqv
-         XlVA==
-X-Gm-Message-State: APuU4Z/8AI+OmAp4mRrdIPU0YTFWt0BhAp+7QXBh6VdkF5igQ4PKkWQn
-	9MCAf5HoywI6UPpJS97wWS0pM2rgBZ/PIFwoNVzT1xdK1WKDfqhZAJt+
-X-Gm-Gg: AZFdTZdPvdbXGHj5eUP+azttI/XRc3WC6BTYdyUDCDH4qTKRSjrB7OKen2WoKkLzMuA
-	Qrq+YjmdF5D1rf7rRmYWBC/sg57srmE0SleMj7MmUWzXILpkiXWv1vVWyqNnCrOGpaQAVbDaF1W
-	7g1abiqM/h5y8uQymWsK7d2eekfaqkYy7/ENIpwEUWxXAArwaovlelQzCB/j4FAkRI0IvGs2/9U
-	FD6nPjfIteiRopaxC6918bDnjObcZ8p6aV2gkPjCLCGkGFYiXVSIQYa97gIC3XJvfCW2LSBtkog
-	nPDirhuaJltzTDvKNUdpFdiTuFsKmusYDQj1BbTfzonbRbSrEDqjQnyPLW2Wq/xrs8cGpECEPEq
-	/oSy9lDPzwL8ZAXtRl/vBxqWSITAq/ORY9tDyUfFGsgsDbvR8jIIzdpy8qQU153x6VffixRUGKH
-	v1w2n9iUJC4Qo2uW2J8+IehFmjbifeCR5J6gGKiL5SQgukUVgCINtOVEeomDZB0s+bRb7Ag5Zwx
-	j3NcggCvZag8WVk7x3DXQdjFQDkf0NepuTJLRcLBCyEM1RWzBn7+67OhokSADN+f9clfpuX2A06
-	v0xIq/nWofdatOphQBmfeW5xcja+Qsf4tMD0dWaLUdQ/J4HoakzsArt7xEDGTb+h
-X-Received: by 2002:a05:600c:4e4c:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bb88938d2dmr703765285e9.32.1796144968034;
-        Tue, 01 Dec 2026 09:09:28 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a68048esm75755120f8f.29.2026.12.01.09.09.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:09:27 -0800 (PST)
-Date: Tue, 1 Dec 2026 17:09:26 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Nysal Jan K.A." <nysal@linux.ibm.com>
-Cc: linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
- <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan
- Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
- <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
- <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
- <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <20261201170926.39183e2a@pumpkin>
-In-Reply-To: <20261201145831.7d897df2@pumpkin>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
-	<20261125174035.1412724-2-nysal@linux.ibm.com>
-	<20261126112714.021a3e66@pumpkin>
-	<aw7LJHdBGG1IOY5S@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-	<20261201144804.6a0270d5@pumpkin>
-	<20261201145831.7d897df2@pumpkin>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf71n5zDTz3f1Y
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 04:20:13 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C9D1040643;
+	Tue,  1 Dec 2026 17:20:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20211F00893;
+	Tue,  1 Dec 2026 17:20:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145610;
+	bh=9WJ8uCqZDH35ivqvLe4wCVytk82GnNryG6+wBjELq0I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gc226y7iZ+CcUyD7SyT79RFcxj8jYCdEugP+o2BnqbzGxrQl4KQKNGhcD3jXc+YLb
+	 a1iB2WitdTUCg3u2K/r8LUo5U90agZ7VDyIdzd02AlSDt1JK8QIphKkxRdNfsvAati
+	 lpyIEkWvURkcMgNUSt9c6mxkYAZ8eeC2yDZXBw23hiooyrOnIicfgDwkpSJ1/yi8wD
+	 4EiPA32a5J7kOMzQMEYR8wJSITmzpwswsb16BuHpYoc3T+kZPaERXrRcLDOvs6IGgh
+	 MNS0kOC05lO12p5/6FEjSm6pD6vIR721I2qLyJuM3I/RMlC98Hz/sj1xfHm8kAtDPo
+	 iDi5S17KzaspQ==
+Message-ID: <408cb5f5-7497-4318-b7a5-fb3dbc707a53@kernel.org>
+Date: Tue, 1 Dec 2026 18:19:59 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -111,93 +59,129 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=no autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 04/10] powerpc: kvm: allow flexible PAGE_OFFSET
+To: Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
+ linux-mm@kvack.org, Crystal Wood <crwood@redhat.com>,
+ Alexander Graf <graf@amazon.com>
+Cc: Andreas Larsson <andreas@gaisler.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Linus Walleij <linusw@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Malin Jonsson <malin.jonsson@est.tech>, Matthew Wilcox
+ <willy@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
+ Michal Simek <monstr@monstr.eu>, Mike Rapoport <rppt@kernel.org>,
+ Nicholas Piggin <npiggin@gmail.com>, Nishanth Menon <nm@ti.com>,
+ Richard Weinberger <richard@nod.at>, Russell King <linux@armlinux.org.uk>,
+ Thomas Gleixner <tglx@linutronix.de>, linux-arm-kernel@lists.infradead.org,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+References: <20261116124832.662455-1-arnd@kernel.org>
+ <20261116124832.662455-5-arnd@kernel.org>
+ <afebfaf5-f3ee-4234-875d-e5ebf1ee64fd@kernel.org>
+ <83495d02-4e09-40f0-94fe-e57a1e73d1a3@app.fastmail.com>
+ <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
+ <93593ec2-0f7e-43a9-9166-dee90a9cd2c3@app.fastmail.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <93593ec2-0f7e-43a9-9166-dee90a9cd2c3@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026 14:58:31 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
 
-> On Tue, 1 Dec 2026 14:48:04 +0000
-> David Laight <david.laight.linux@gmail.com> wrote:
+
+Le 17/11/2026 à 16:41, Arnd Bergmann a écrit :
+> On Tue, Nov 17, 2026, at 16:11, Christophe Leroy (CS GROUP) wrote:
+>> Le 16/11/2026 à 23:54, Arnd Bergmann a écrit :
+>>> On Mon, Nov 16, 2026, at 14:38, Christophe Leroy (CS GROUP) wrote:
+>>>> Le 16/11/2026 à 13:48, Arnd Bergmann a écrit :
+>>>
+>>> --- a/arch/powerpc/kvm/book3s_32_sr.S
+>>> +++ b/arch/powerpc/kvm/book3s_32_sr.S
+>>> @@ -107,14 +107,12 @@
+>>>           KVM_LOAD_BAT(2, r9, r10, r11)
+>>>           KVM_LOAD_BAT(3, r9, r10, r11)
+>>>    
+>>> -       /* Restore Segment Registers */
+>>> -
+>>> -       /* 0xc - 0xf */
+>>> -
+>>> -        li      r0, 4
+>>> +       /* Restore Segment Registers, assumes PAGE_OFFSET is segment aligned */
+>>> +        li      r0, (0x100000000 - PAGE_OFFSET) >> 28
+>>
+>> Fine, thank should work allthough I would have used 0x10 - (PAGE_OFFSET
+>>   >> 28)
+>>
+>>>            mtctr   r0
+>>> -       LOAD_REG_IMMEDIATE(r3, 0x20000000 | (0x111 * 0xc))
+>>> -        lis     r4, 0xc000
+>>> +       LOAD_REG_IMMEDIATE(r3, 0x20000000 | (0x111 * (PAGE_OFFSET >> 28)))
+>>
+>> Maybe an opportunity to replace 0x20000000 by SR_KP
 > 
-> > On Tue, 1 Dec 2026 19:22:06 +0530
-> > "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
-> >   
-> > > On Thu, Nov 26, 2026 at 11:27:14AM +0000, David Laight wrote:    
-> > > > On Wed, 25 Nov 2026 23:10:22 +0530
-> > > > "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
-> > > >       
-> > > > >  
-> > > > > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
-> > > > > +union __u128_halves {
-> > > > > +	u128 full __mode(PTI);
-> > > > > +	struct {
-> > > > > +		u64 low, high;      
-> > > > 
-> > > > There seems to be a mismatch between the register order that PTI
-> > > > assigns and the one that C uses.
-> > > > It might be less confusing to swap low and high in the above
-> > > > and only use 'full' (probably renamed) in the asm statement.
-> > > >       
-> > > 
-> > > I can swap high and low here to indicate that it maps to the big-endian
-> > > register layout if that makes it less confusing.    
-> > 
-> > But AFICT it doesn't (if I believe the AI from google for "ppc64le lq word order".
-> > The high bits (from EA + 8) end up in the even register and the low bits
-> > (from EA) in the odd register.  
+> Ok, changed both.
 > 
-> But that doesn't match a test I just did on godbolt.
-> If the order is backwards then you do need to swap low and high
-> and only use 'full' (aka full_partially_be) for the asm constraint.
-
-I'm getting more confused. I don't have a cpu to test this on either.
-The above AI says you can do (reg + reg), but godbolt's gcc 16.2.0
-will only assemble (reg + const*16).
-See https://www.godbolt.org/z/KParbvPa7
-(and fiddle with what is assigned to [v])
-
-I also found this comment in a patch to qemu:
-+    /* Note that the low part is always in RD+1, even in LE mode.  */
-+    lo = cpu_gpr[rd + 1];
-+    hi = cpu_gpr[rd];
-
-So it might be that gcc is actually getting it wrong.
-Needs testing on a physical cpu.
-
-David
-
+>>>>> @@ -115,7 +115,8 @@ static u32 get_host_mas0(unsigned long eaddr)
+>>>>>     	mtspr(SPRN_MAS6, 0);
+>>>>>     	mas4 = mfspr(SPRN_MAS4);
+>>>>>     	mtspr(SPRN_MAS4, mas4 & ~MAS4_TLBSEL_MASK);
+>>>>> -	asm volatile("tlbsx 0, %0" : : "b" (eaddr & ~CONFIG_PAGE_OFFSET));
+>>>>> +	asm volatile("tlbsx 0, %0" :
+>>>>> +		: "b" (eaddr & (rounddown_pow_of_two(PAGE_OFFSET)-1)));
+>>>>
+>>>> I think this is not valid.
+>>>>
+>>>> With PAGE_OFFSET equal to 0xc0000000,
+>>>>
+>>>> Before:
+>>>>
+>>>> eaddr & 0x3fffffff
+>>>>
+>>>> Now:
+>>>>
+>>>> eaddr & (0x80000000 - 1) = eaddr & 0x7fffffff
+>>>
+>>> I'm probably still misunderstanding the intention of this code then,
+>>> my reading of the comment was that both 0x3fffffff and 0x7fffffff
+>>> would be valid choices here as both are below PAGE_OFFSET and
+>>> large enough to alias the correct set.
+>>>
+>>> What are the actual requirements for the mask?
+>>
+>> I'm also struggling to understand this so I might be wrong. My
+>> understanding at the moment is that here we are looking for the physical
+>> address matching that effective addr in order to find the 1:1 MMU
+>> mapping. The particularity of booke is that you cannot turn off the MMU,
+>> so to simulate MMU off you have to have a MMU translation to translate
+>> logical address 0 to physical address 0.
+>>
+>> Therefore IIUC the correct calculation should be (eaddr - PAGE_OFFSET)
 > 
-> David
-> 
-> > 
-> > I suspect (as in the other email I just sent) that when you do:
-> > 	u128 x;
-> > 
-> > 	asm(... : "=r" (x))
-> > you are getting the register that holds the low bits of 'x'.
-> > But you want the one containing the high bits so that you can use L[]
-> > to reference the low bits.
-> > The code might appear to work because on a function call the lower
-> > register contains the low bits; so, if the register isn't reused,
-> > L[x] will be the high bits.
-> > 
-> > You might be able to tell which registers gcc thinks are 'live'
-> > by adding one to the clobber list.
-> > You can't add one that is in use; so it should force an alternative
-> > register allocation.
-> > 
-> > David
-> > 
-> > 
-> >    
-> 
+> AIU that would be wrong for PAGE_OFFSET=0x70000000 if eaddr>0xf0000000
+> is a valid argument here, as that would still point into the linear
+> lowmem map. I've added Crystal and Alex to Cc with their current
+> work emails, maybe one of them knows.
 
+Didn't see any feedback from them. What is the way forward ?
+
+By the way, it reminded me an additional issue, see 
+https://github.com/linuxppc/issues/issues/334
+
+In addition to the hard-coding of 0xc0000000, there is also a problem 
+with perm bits, especially SR_NX which should be set on all kernel 
+segments except the one containing MODULES_VADDR/MODULES_END with 
+STRICT_KERNEL_RWX is set.
+
+Christophe
 
