@@ -1,102 +1,83 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A957606A691
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 14:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85665606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECAlRjod
+	dkim=pass (2048-bit key, unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g3KF+qmv
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf3tR2JS9z3dVH;
-	Wed, 02 Dec 2026 01:58:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::434"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796137119;
-	cv=none; b=ERHTreJhQz3ZfpW4KnSsI/QcAutjtOtrZec00e83KXWjy8apOS6clJfkYzLmTrJ3ahQa5rsZXDGl8z17VTVlfltEOVyIH0i1TRpK4uLAXan1zO4OuJKTWcr5Cm5aZURI3dnWMyo2UXvOOQsG1RA6uD9LAmFmE9R014onxnfGM+ssAEKcJxQjf+cAITcpqWnRVVNmMvCfu6gGEGMkcVr1fxLm/c4rwS1V32jKzGQhiiT9yhoWDmtSSdph9VVm8l2BClNLnbfm3RTXhsIykINgBNMSAMQWJhRQybzwOHTJG/ipXx6eE6hteEhnCWKdwO+noOWYIzeu3ObAZKdzKXv//g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5MZ4y4Rz3dVq;
+	Wed, 02 Dec 2026 03:05:30 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::429"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141130;
+	cv=none; b=TmUq5fdzsL9dWjHvEX/FAZ4fiAv8JoNYxaHnr8Cp7bVRcMQMxhkjt0mxjvJ0vnvNFmHlTE6JlPexQkcS9osTKzd3YgkOqRph4q/46Rodj+0R0KOQ/taqJAJiTVNKB2YXE+Ruc4z1/HTiX5FsxYXuT+8E2oc21kZnlrEyHK2z1vrAIUevnoe4ZjugeJE47AfnKKtyPOvw0RioUOH3aIklBmZZU1L7mzmaDdNXkRTvq2giDWoh8BuLmLyd36J0ljw8HfYqrapwIWkSm9k+Ur8wmtapfkFjE5CJ2e6pzZnFryRUdX4vJmIgr+POtVUnGtVOn4IlaYuTVFWMHV6p/G4Apg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796137119; c=relaxed/relaxed;
-	bh=EC0ehaQVn4VUcvXcOWBfss86TQ5nCPEQxdfoepXA5Vo=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=PfrkWzddaLBdvq8eJKKin6d2kfAygdeh4FZY8rag6M0gEk4vAiBrXgxXmOG9VdjYm539tdUXgtmflSJKYwTwJAMbrWxofhkn7Ztuzep+gaECAdclA5TK/cFIN7Wvd0NVu/KWsVeobHWBdAbqly/+2Vgp+6Ky6UY+9Ul37C2Hs4OvTct+jL/iwi8awbrZywLdd1czWob8qJt2Zu6kh4iMVTQOTlUJxrYlSqZs3it3S4TTdHbSCEno7GF7y7xb182rAFntAaUUs0dUae89ftqOQfHja8OSMKTAUh0C5RRzO4s7/pIBRVY7i2LAr/yJsuxhooaul1Xyc/Sb83Upubu9SQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECAlRjod; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796141130; c=relaxed/relaxed;
+	bh=zAVRT55nik5NprNX8KkdQOoowvqWgiJUqnN8FDBXnQQ=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=lGRhp6MXqPATlQS0T77g1I4UmDPIaGtdfwguexvwdm+crj90GPF18g2KY+YpBX48wkRpCH+KPBRr5yeITpz6deqoTjd3YGvE4KM7Y/7y8fcfaWEZAcMgGCloYBh1T/0w66WgKrftw+LkpGg9I+xXsawtgphydF294k0ekmkSOyyHk8WxJly2MK+KSmRAYjXPVAiGNQnjwmos9DFK+5deHUTXtp2mi4niNbE5/mFn7FW0ipyP1LiXzN+P0P2hGkof8BBIf3irfMzIXciwWVMcMcn9mVjMebJVmVDu1Lc0YFOrPIunsWby+bno7/NKdbF0in0PCce9Pe6LFXQbElK5Ow==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de; dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g3KF+qmv; dkim-atps=neutral; spf=temperror (client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org) smtp.mailfrom=lukasstockner.de
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECAlRjod;
+	dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g3KF+qmv;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com [IPv6:2a00:1450:4864:20::434])
+Authentication-Results: lists.ozlabs.org; spf=temperror (SPF Temporary Error: DNS Timeout) smtp.mailfrom=lukasstockner.de (client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com [IPv6:2a00:1450:4864:20::429])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf3tP5sHzz3dTp
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 01:58:36 +1100 (AEDT)
-Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4a9be758734so7570102f8f.1
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 06:58:36 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5MX2pZcz3dTL
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:05:06 +1100 (AEDT)
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1925036f8f.0
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:05:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796137113; x=1796741913; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EC0ehaQVn4VUcvXcOWBfss86TQ5nCPEQxdfoepXA5Vo=;
-        b=ECAlRjodJQZIxvSMz4Wj4OfbF0LGVIhNE45AeCs2BsyPAuMuP6+D82KQHTX1V4vcTc
-         kLpAOD2Izht1jmn06ca1COlwcOfHd12VxNo7GJAHmxhB5KkozlUbaIr+sYhJ8ehL3Ry9
-         /oY3aa1P9/hoI1BALWrkOHl7Nby/8vbLus6iglgRvLAFxXPNDHevpP42dMsqmixnqGPn
-         glAkql2vV2Skyk5QgxGjSHBIc2AF6il78O66TqWXVp7CIshrJSioaXCq1W/7PdTD5f+Y
-         x0u3MEYrkhLXMmR0lyE2qXfuIQHwS3UL3NtQlpAyGKVCIwTwNq1slmxWm4Q7IKxtnf1e
-         3uxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137113; x=1796741913;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=lukasstockner-de.20260707.gappssmtp.com; s=20260707; t=1796141102; x=1796745902; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EC0ehaQVn4VUcvXcOWBfss86TQ5nCPEQxdfoepXA5Vo=;
-        b=KffjLop7mmUxFinyfhvrwuGZahLyu+WmbU3MygppyRqTWLMIC96GHD4Cw0YChptM1C
-         +jIQsqrK6ZTHnIwy3CGbQpyvcmyS8+srLIVf0fhKlr2LNHYjS72J7jJkd3ycQ8iSsjZW
-         ReyPTRtB4iir/8XXg8copDgZltjrlNroCG6CLma/OkBh1IhLmkn/GZWW+Z1qEkhT7D+L
-         gGnx1f4hIj5Z5TAXP1a2GQ06hP/8oN/sGMCxRX62jH+8yQXwrpUoHGclV6grD8iAjdD8
-         wKG1f5MpTMXLzLOdm2H61iD3iSomrosSr4kfP7oZl7vcFCFxSlw7lRzadCU8cWJekAOL
-         aarg==
-X-Gm-Message-State: APuU4Z9H37WU12DwcQk5Uk4fzuML8bT3BgLoK8DV+dVx4x6oq6CkVVpz
-	Xt9haiDdOazKeXhJ+zbWmPLKuO4XYM8zZuNg1RFQzLiibwE3AR62DUJl
-X-Gm-Gg: AZFdTZeYv+HlAkaA9WOTC8o+x0Iex5LiDoV57BR4MBrMmvD//UvYw9DxVy1X6ffnrla
-	ZETiKihFC2KtgNZmthRzNveZ7dHWP4+dIlBPPPWd4IvN3ZCDaPUQTZnDStVMLox9IWSXCtHwgVS
-	bN8/VEFiKFaeWBAjltXIDnWwa/TDLMKgVp7QtxC1PL8Pf7cg3yxa5PPsmNK24D/YvpE72J6HfFb
-	h0yPyyNjm+nqZj8ufwsBM86tHlu67QWbJ6h3PRhFh6acXmjdCkFg4a0MsXlNkuqQuXYcHYzfJHM
-	PPvF76ciXeglFNPC3RVp5KZMVwfY/c54OurMAq+BIAHz81/RbxJnniDhTB4i+AWEMGS+fxa7WNK
-	wrAuN+jyvp4pIz0ezOHucmAgOhDJ7VW+/O3Rr7Fp7Vu3tVaRdiZ3dsI7rJQlFnNOMMFvan6h1a2
-	ibuUD2Azdh9jXeDi5KAOQDox4lKHKxyi8pbb6wvKk6Q0BPkRZ4oFi8TZy2i7sH+RYxlZMp7KF+M
-	pTyeTSVSiNbiJKEU8SF9asmjrbQsf+MaJXHdTED2t89NIVL9ZnEg13sBraQRhjqmxW7Bc4zylXi
-	vhQpJZRdvJHpqHLxsoPc2xZwL+Vc3dcduHRw9JEqsc0r4bpE0haDrg6TCg405qpm
-X-Received: by 2002:a05:6000:2c13:b0:48d:f95e:6e8 with SMTP id ffacd0b85a97d-4abab02d26emr68917770f8f.1.1796137113311;
-        Tue, 01 Dec 2026 06:58:33 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm72096675f8f.3.2026.12.01.06.58.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:58:33 -0800 (PST)
-Date: Tue, 1 Dec 2026 14:58:31 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Nysal Jan K.A." <nysal@linux.ibm.com>
-Cc: linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
- <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan
- Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
- <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
- <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
- <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <20261201145831.7d897df2@pumpkin>
-In-Reply-To: <20261201144804.6a0270d5@pumpkin>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
-	<20261125174035.1412724-2-nysal@linux.ibm.com>
-	<20261126112714.021a3e66@pumpkin>
-	<aw7LJHdBGG1IOY5S@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-	<20261201144804.6a0270d5@pumpkin>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=zAVRT55nik5NprNX8KkdQOoowvqWgiJUqnN8FDBXnQQ=;
+        b=g3KF+qmv4R3qBrAR7hsGdZiaWfjnG++19dXQ75Qu3OLq8Vwgkb22ClGstgxRXUOIp0
+         IYg0zytdKiiEdsvfn4bqfqri9POec5TR00WaHYd5n7j6xkxrd+JLgkH6A80jLrVfvxDM
+         1sk85WSM44oBO3ny//KjaEmrLeg9BMQqgBtWQ0QL8qMMEymo1r3KOyKEtJg4X00MrtTa
+         71UF6+aaMZSBgnCnHfgZdhoKVNXXr4gOBBMotrDK15GDRESnbvUuP5ETOIRknRxAW/nf
+         JipNoImogaUkKyI7X/W+vyW03KobnZcF5NGPEqK/Xv52kvF4Xyzx7CROH6xKf3FDQ+qb
+         B6DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141102; x=1796745902;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zAVRT55nik5NprNX8KkdQOoowvqWgiJUqnN8FDBXnQQ=;
+        b=UyVjcOsKSgOoNCabhVnhkR1aMa47yD+A8flbcqD53jwJCJnHZWaEhyUC7Y9DY+VMZR
+         8DmrPfuRUr/eqx5yD0K2jGX+lsZFlsRMZA4mZiCCkG/jjUGVhtUGUst0y/o4qicgfBbi
+         zgloZCv6m5iy3mlAdO6buogLLnL4QFG9ChxXXTutTBRxdx8TC75TeOIyHEw26YbmpqIs
+         JRtYV1UrV9kAGtwgAhtFvj389DrahLBEFunSjB0bG9AX/q+SZbr9jk4A7F11z+vjAe4Y
+         Jz+QL3mgKJz9GEf5TjKjEfPkZn3381bYj06c3TV6kZ/tdkU4crvvhw63Ut7V3So6cUii
+         h5QQ==
+X-Forwarded-Encrypted: i=1; AL+hErEP4dHkcZgMP9OxKaO5KdI8XFGMJFdWcmLP+maG9T5wPb1+nNtSZXAabJqqHeZLYtWN2YE8ggEyKuqC4IY=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+Iy1uPXloQy9x0w2RjilSzoIg54zGKbynhf1MjBPrVUp1iav9R
+	vCM13h/HqSAt+tXEUxYqVI2sP6DPlzdAuJYL2ZYriCjHSKz1/qI1sZ/LfJM07zpFP7Q=
+X-Gm-Gg: AZFdTZfY5TyY4S0yds2v/2VFw2DBaoEASoXSMum1L90/mjIRY/+ZUriAEaVwt12ej0O
+	VoKMrHgGhW6qvp5ymbLamp5estwWVMPufdQDp/5v8O7WcjYmt8elIKx3GxB4J9GWxxWxdvJ2uhI
+	DGHRFKKy2lJ0r2uIFGZZfUar/Yxaf73B+2Ey4x0cL0MqhARYXFYrkO6MPtXH9maPMQt7aaeEHKy
+	mOvPoBxHA2MOb/lCX6NcqBRSws5E6Lsa/YgkqTNrH6xXa21jIEkou3zI4zmE3Psfi3sdO1O3ymt
+	5NT7TzQgv2vMcAWF90A7T5NrdDwwofFjkZxUkPCqArFSv7/wu0dnIcZooep2+RL3/y6eTIchrpP
+	OI+bPpj095HIN0d1S3/1ry59yW1I5IZuOr5siiAklrHBgQdQs81nVaY6UDQxXm1umdE3TI+5cao
+	WNgxVMGDgQClzhhwar0bZyFzJ/wuXbQF3AEkgUdfkH/Yn3VDcuvUF+mYCPZqhqFIaRhn/zXSPvo
+	uKD3lIb26xwRVBnUQ/sW9kDts0H28bAWbjBWolfZWWTgYdn80gjUz6GC5a5+anjNgzBOpgNnuiv
+	NhnCvSTyxCt07IJKN9/fwCfovLNCiqMOVR+N4G+RIlUFNRgDvsQ4biEc4Jt48VDnvyDr5irbN+F
+	sZ/kgYmAtMqJiWFrbzg4FBI2agoR6ccxdunXrqyaTpsy8TvY/UJeeG8isOs9lLfc=
+X-Received: by 2002:a05:6000:2383:b0:492:aff5:da4d with SMTP id ffacd0b85a97d-4aa545e244fmr99816461f8f.7.1796141102295;
+        Tue, 01 Dec 2026 08:05:02 -0800 (PST)
+Received: from ?IPV6:2003:fe:ff05:c900:ea9c:25ff:fe6d:4397? (p200300feff05c900ea9c25fffe6d4397.dip0.t-ipconnect.de. [2003:fe:ff05:c900:ea9c:25ff:fe6d:4397])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm60412749f8f.46.2026.12.01.08.05.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 08:05:01 -0800 (PST)
+Message-ID: <3585827c-eb4b-49ed-9a5f-317586d227aa@lukasstockner.de>
+Date: Tue, 1 Dec 2026 17:05:01 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -110,72 +91,97 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=no autolearn_force=no
-	version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] powerpc32/bpf: don't fold MOV into instructions that
+ use dst_reg
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ Hari Bathini <hbathini@linux.ibm.com>, bpf@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org
+Cc: Naveen N Rao <naveen@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+References: <20261122194205.218543-1-lukas@lukasstockner.de>
+ <20261122194205.218543-5-lukas@lukasstockner.de>
+ <d0ad1f7a-28b2-4c10-9c5e-57fe2df585ba@kernel.org>
+Content-Language: en-US
+From: Lukas Stockner <lukas@lukasstockner.de>
+In-Reply-To: <d0ad1f7a-28b2-4c10-9c5e-57fe2df585ba@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026 14:48:04 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
 
-> On Tue, 1 Dec 2026 19:22:06 +0530
-> "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+On 11/28/26 7:32 PM, Christophe Leroy (CS GROUP) wrote:
 > 
-> > On Thu, Nov 26, 2026 at 11:27:14AM +0000, David Laight wrote:  
-> > > On Wed, 25 Nov 2026 23:10:22 +0530
-> > > "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
-> > >     
-> > > >  
-> > > > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
-> > > > +union __u128_halves {
-> > > > +	u128 full __mode(PTI);
-> > > > +	struct {
-> > > > +		u64 low, high;    
-> > > 
-> > > There seems to be a mismatch between the register order that PTI
-> > > assigns and the one that C uses.
-> > > It might be less confusing to swap low and high in the above
-> > > and only use 'full' (probably renamed) in the asm statement.
-> > >     
-> > 
-> > I can swap high and low here to indicate that it maps to the big-endian
-> > register layout if that makes it less confusing.  
+> I think you should do that instead:
 > 
-> But AFICT it doesn't (if I believe the AI from google for "ppc64le lq word order".
-> The high bits (from EA + 8) end up in the even register and the low bits
-> (from EA) in the odd register.
+> diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
+> index bfdc50740da8..a2ec60f2f5da 100644
+> --- a/arch/powerpc/net/bpf_jit_comp32.c
+> +++ b/arch/powerpc/net/bpf_jit_comp32.c
+> @@ -355,6 +355,10 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+>              insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1) {
+>              src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
+>              src2_reg_h = src2_reg - 1;
+> +            if (src_reg == dst_reg) {
+> +                src_reg = src2_reg;
+> +                src_reg_h = src2_reg_h;
+> +            }
+>              ctx->idx = addrs[i - 1] / 4;
+>          }
 
-But that doesn't match a test I just did on godbolt.
-If the order is backwards then you do need to swap low and high
-and only use 'full' (aka full_partially_be) for the asm constraint.
+Good point, that's actually all it takes to handle this correctly (assuming everything else
+correctly handles src_reg2 etc, more on that below).
 
-David
+>>
+>> In particular, this also happens for zero-extension MOVs inserted by the
+>> verifier, where "r2 = r1; w2 = w2" becomes just "w2 = w2", so the actual
+>> assignment is skipped.
+> 
+> What is w2 ?
+> 
+> Are you talking about the zero extension added by commit 8ecf3c1dab1c ("powerpc/bpf/32: Fix failing test_bpf tests") ? Maybe I missed something in that commit which was after commit 19daf0aef84f.
+> 
+> Or you are just talking about the /* special mov32 for zext */ ? This one is normally skipped by insn[i - 1].imm != 1
+w2 here is notation for the lower half of r2, so "w2 = w2" is supposed to be the special zext mov32, yes.
+insn[i - 1].imm != 1 only checks the first instruction (always mov), the case that crashed for us
+was a regular mov (imm == 0) followed by a zext mov32.
 
 > 
-> I suspect (as in the other email I just sent) that when you do:
-> 	u128 x;
+> What about that instead:
 > 
-> 	asm(... : "=r" (x))
-> you are getting the register that holds the low bits of 'x'.
-> But you want the one containing the high bits so that you can use L[]
-> to reference the low bits.
-> The code might appear to work because on a function call the lower
-> register contains the low bits; so, if the register isn't reused,
-> L[x] will be the high bits.
-> 
-> You might be able to tell which registers gcc thinks are 'live'
-> by adding one to the clobber list.
-> You can't add one that is in use; so it should force an alternative
-> register allocation.
-> 
-> David
-> 
-> 
->  
+> diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
+> index bfdc50740da8..842498efa414 100644
+> --- a/arch/powerpc/net/bpf_jit_comp32.c
+> +++ b/arch/powerpc/net/bpf_jit_comp32.c
+> @@ -352,9 +352,14 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+>          if (i && (BPF_CLASS(code) == BPF_ALU64 || BPF_CLASS(code) == BPF_ALU) &&
+>              (BPF_CLASS(prevcode) == BPF_ALU64 || BPF_CLASS(prevcode) == BPF_ALU) &&
+>              BPF_OP(prevcode) == BPF_MOV && BPF_SRC(prevcode) == BPF_X &&
+> -            insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1) {
+> +            insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1 &&
+> +            !insn[i - 1].off) {
+>              src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
+>              src2_reg_h = src2_reg - 1;
+> +            if (src_reg == dst_reg) {
+> +                src_reg = src2_reg;
+> +                src_reg_h = src2_reg_h;
+> +            }
+>              ctx->idx = addrs[i - 1] / 4;
+>          }
 
+Looks good, but it also needs a bunch of extra fixes because some of the code below
+doesn't use src2_reg correctly. For the zext mov32 case, it only zeroes dst_reg_h,
+so if dst_reg != src2_reg due to folding, the actual move is dropped).
+
+The review bot above also flagged more cases (and a jump corner case), so I'll
+follow up with a v2 series that has all these fixes.
+
+Thanks for the review!
 
