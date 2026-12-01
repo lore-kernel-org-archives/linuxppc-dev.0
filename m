@@ -2,80 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD19C606A320
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 18:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB8C606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 18:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz3RmlV4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsLUyHCq
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf8G82H85z3f8B;
-	Wed, 02 Dec 2026 05:16:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::630"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796148960;
-	cv=none; b=OAUe24nHGHbAHN5ty389WKAE2DEgW+7kQblAY+nUY6C7HMay12wEIls3rA0F6TzQD9XJgmytGtluuw/r4xQYE8mqPHaNlmslvBOyVRQfggqmbEIgkJOJF/p2IX8UbQ7P6zAZe0qSTiXhdN6ZY1m8FFu6xRks6wXSe9IrB8hGrPcd/Pg1ltwkGekVDgYZxoJYPn5VpzomM+1EYW/M5gqFk34zz7ERo2an1bZawKbyjQd6y3gz1oPLaoZZx/B/RD3bsD32LugDYZWioKXVq54VlPwbapsEU62C2x2DIhtyHXnUDVEQY+rh2O7VbUOJ7YfkgMi01+3NbKE4KXZZ6gcuGw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf8H26YRkz3f8m;
+	Wed, 02 Dec 2026 05:16:46 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1233"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796149006;
+	cv=none; b=GPKt3V3AmyLPVs33k1scpzDmqVzEdxYMOPiYQqbH1BCEoxwnx1gZ49URnFKW7eLLrR0uWnW2aBEbgPfOqNVF+qobJD4lv767fl8QeieKZkgFFSC9CGcT7kixDJ9BoNZ/nuVA7BSeFRhdyYG9CSToUjIyCjXNWv9T4+DN789RlG59RKW4GsR7Y/U5lvsdi0aplUXsA5wVu9nY3MMTzxZXhSwWKF20Ya1BHNrJY0LISR8GGhj+h+N7vY8fRqZKxVFauhOYS9YeECTpgNp6ZcF9r1HciPtbg/3IpAQ6Iye6xpU9FItqip2KBsUFMdgztLeGMn4tc3hmCJmhhPslYvHOYw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796148960; c=relaxed/relaxed;
-	bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
+	t=1796149006; c=relaxed/relaxed;
+	bh=TF2PDbV5OydZzsbyspC7GTB4k6g+4GCD7rDBgBChBeg=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=NoHZsfXJyeqAepRaRQVkJ+SklZYW2/njHCumtsFs28dGHWYY+Z+FJjd8n0MsolvgDcs2+BvbfUTfFv6XhzJeUQRiASHTCByxOH279Y2hsdj35oGnuusMGV0G4CaFxlGpS9g2ZOBQ7o8Wj9ItXo+IvT1fBznE6sbt6XhFsjORKJQbtLZgzWSEgsYeCAoZSUv+hX4Dw+NjcvnxpOvIJDzer6o9ZIGTYV+Lh+sbAlOcWJlKS1UuwraugkL3+20uBEdNW7q7a/HPH9wjAfnDH4Hdov8Ol2W7EJTraTjsepnXO3CdD5xh0l0uQ7KMo/XGnm11JvzxA0Q3iB4zTihxbuDiFA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz3RmlV4; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 Content-Type:Content-Disposition:In-Reply-To; b=P11NYshgKRe1kipvJgNhULdVaZNcrONJSPm6YSF4YYGh9OrGDdH2/IOVDy52mgKBflgRe1ltLLXRIShFCmZiwkV5ef1LJgk1wiGMU3ftZUZbosofiHCdOXlM22Ht3LsF9IRjtMPOTzQITaUUz7HWVSQ5w7aUxOARKiIznJ3eqa7wH1JgaLkKhv7nRqJpkkp809TuEK7kqmc1QU8A9WngUJiCK8gK6rsD/UQX3eHvk4FBNXlLpvWugn9z5zLuKmeW5tzWJDhNZLMWuDx5phM9aTTomP9QBHI1ZAKFxLjbNrSZ7R9A+0eKovUoVJb4Nk4Sbpw1+OzZJHHX5Qhutffyfw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsLUyHCq; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1233; helo=mail-dl1-x1233.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz3RmlV4;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsLUyHCq;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com [IPv6:2607:f8b0:4864:20::630])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1233; helo=mail-dl1-x1233.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dl1-x1233.google.com (mail-dl1-x1233.google.com [IPv6:2607:f8b0:4864:20::1233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf8G64wcVz3f7j
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 05:15:57 +1100 (AEDT)
-Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f066274caeso61222365ad.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 10:15:57 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf8H13NZXz3f8B
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 05:16:45 +1100 (AEDT)
+Received: by mail-dl1-x1233.google.com with SMTP id a92af1059eb24-15ea896ddc8so19766022c88.0
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 10:16:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796148955; x=1796753755; darn=lists.ozlabs.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
-        b=oz3RmlV4mbUv6O0Ay3Ra6TR0mA3oBcsPlasj2fR+7jc+psUIeI1S4d9F4TnESZo82e
-         w4HNPY6IKhaI+x0FYevpZyVu/Qn5Z889Nx27nVr35HmO8NWmj4mB0VP+5OrcPBk6Js/U
-         o69Yy9yDUQSludSFVT3xwpw6/do/0g0UO6msA0GsCw+ecS+0q9HuDX9Z55tkWIMRma3y
-         RjR/ju8g/GtWXZA51u1rB7bsLF0jB0VTUYTSxddxAVvLPfZOsb/PEdFvzIAtMccqIrKw
-         3/M5Jc2NHyt1anrXNG7M7hX7WK6qgolKOLC3U/6QDpDoLxsgkj+KKwGNV0WVrk9wS7cv
-         aZeA==
+        d=gmail.com; s=20260707; t=1796149003; x=1796753803; darn=lists.ozlabs.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TF2PDbV5OydZzsbyspC7GTB4k6g+4GCD7rDBgBChBeg=;
+        b=GsLUyHCqLOSeW6+6biFxh2ukNjykFqz+qpPKHLB+NPCAcLv0qXmZF4TrDdr42QLQDg
+         zpnX0NlXm4DxmBmYtTUZhkubmfa7dlXgOq78PZRHK0sFr+/43edbL4OyEEpN14Aj8NG4
+         Q5LUVSlK3lk7OWfX/Jhaw87VyS7YHSz31GJQFLgtFw56pcRw8Gw74HgQa1aq9ZmHKC6p
+         X3aheaeDIltgVwk4awu1+W+FcFP9SoayHUmnZgxCOeZU1RSgiPYlCwtLgsqlGiXC+2py
+         dedkHst/CikrFqHyfLaOlvFIQ0j4mS6LnoMQ4kmxHVfN9W8TT8tFqaye+Kab9DSUJ7CC
+         fjWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796148955; x=1796753755;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
-        b=Ln1J3OvPwvTm8I1zKwrZL6SivugidTleFKhWHhFvvITe+31kobapWacGJic5rqNRYt
-         SzxxqmP+6JVWNzuNZbA7++ceIXIP5Y7Hzq2ZpdfkE5OSjgg/pDsk/Ux2fjW6W3TpYjwG
-         vvVJ7Ck2/nuERfQaIeJMg2UK7mBBQzAwKlstsOgkOxmUMdFhg/ouxS/EbD1pEdUrfgu/
-         QZvdoVfEdIaqGosN1kRapcbXkl/+DkRTfibOBQt7/+Y14vikQqw5fday0lILOnbugKSQ
-         Nv/uRmKsbVn68sD0BL+4bVjOZLtwebfJGDx/nO/wVMuUjkp4O2MTbQodQBnbpoadOZAI
-         O8JQ==
-X-Forwarded-Encrypted: i=1; AL+hErHclG36RsO2rAO9y5jMUcZUKez65eKKOTISYIwYGLQfUCTQnHaM/2WbKlL+S5ShVGXiJMihvNEDy+Nrg7A=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z9f67XeJUgi8lkL6inIQrma2PXpH2BQbHN/R1VwBrl4E9gW8eM2
-	KXUXBzibdWqV7Oo/kXc40EiK4TvJ92hA+yp+QwwuFnVNvPkvtCmQNsVi
-X-Gm-Gg: AZFdTZdqnRaY3WtPe8oyp/sZiXNCgtmr5gzyQWvufebyJanQFoFwTr1JvcFcUDdS+iy
-	/+JLLvOOaiV045BfeW4FTjTEQ8ninfyoo9/t/EqTagU1Wb4KJiCuEx3jYlcDSDyIY6o6nCZlGFH
-	vjNsZ0Xyzk5b9mxB66CNvOdV5pMRqlHZKIMMC1iL48CKudzQUPdm6GLCCwnqeiVOkzpZjET5Jpu
-	kDXY7G/OO99rVTciX0SD0A1KFSHWBYQua+VzyuEcTB5zxSbo0nAk96HhDMfHQUvyoUtvzoDotDa
-	AZHZ59yHSie34/Cxzuk7LrlS0tEeSj6J6n4JoyEu7aHWE7KTE6VvWOB6HFMQ8RoUOnMY4clchHe
-	xSPyHWswPRh+jgBnQ/V0Var/8EicwMpT+i0Nr17+YwPgNvAQXu020wM+gcwfHQvgx8tW0ZR0tg4
-	ib2S0DJO9PuxooiP4fHKhCIvlPXR14e/2lOLiUV2g/0KpsEM8nkmi0C5MHQCCMEIYz66maC5wxE
-	1Meef0H0bd8yF9Rbv7J4RheNCiYlGJUPWSuz8zqwUKLEzD9Mt+cLxDdPqYzVshrkIW66lbu6d6d
-	qT8D+ab3xmpvsqhw4Ack9cmsZaAKEBFW4lBF9FL494lC3TtNv3fS3/kTc44lA8P7l42ySHNYfcH
-	S
-X-Received: by 2002:a17:902:c40c:b0:2e9:a782:bb82 with SMTP id d9443c01a7336-2f03f1ec257mr421857325ad.54.1796148955147;
-        Tue, 01 Dec 2026 10:15:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796149003; x=1796753803;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TF2PDbV5OydZzsbyspC7GTB4k6g+4GCD7rDBgBChBeg=;
+        b=S9sWibSUY4lX0VwjXVfqQZWrMTwp8vaBqcI73CcjyWME918fuGP4z/7OjKb62u1RdS
+         Zv8M4Zj7Pdam564nuPyDk2+QZl5QBYxWuArHkl+ip7M+P+3moaPVBNztyZA5RaBzlRV7
+         70bj8fcf5Z5j6/51OYHkgtRtrVfPVFFC+PzKEdnGDeoJbrs+TifWK3KM5YIzmrvunGzg
+         pQC58zls1NokOPQuYV4LgvSlbuj4Jh/OY2pRCx4yY+xXNHcNvrJPqaY+/auogpsjjjLl
+         4IXkRwQ1ujVExjYvSo9NRZTEULWoLqB1oKpV8Jg39zgc2cbApUKS/bxfK1F4c/DBxjKQ
+         NfXA==
+X-Forwarded-Encrypted: i=1; AL+hErH7Xbf1O6mkdiGpnwaJo/s+tiMhIy8LICgSmAbxMQYbWqchyKEGUvnC8eptIxjry/ZNUHAfbgEwEK0fznk=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+o0De3YuC01tU9bIqZ27cTHedlO+ensZYdNychHnDGdW1rDyrY
+	Qc4NfRTjg+0KknGZw1PG7IJhcgn0H0zh52XiYTB41A3l3YqqaHmQ/JiZ
+X-Gm-Gg: AZFdTZc2qI9uf4wwlLUuqNnwM3jcrL6JA1SRx6L0nsKV5oWgmWqGeCvdn3+EcZ5NYfZ
+	DEfskO6GCTvkeklh1dkOBN/JCJ6JfK5hKVJe1CzxoWgZPEWatNWVWUH20NxQDebz7n8l6WipCrZ
+	WSvrgn0BU8/y4WVqtqN0w1k6acjd8U8mKqLy47/+kXBgyOCtfh54TKcMPwKfrKjdktadjZFvQew
+	Q/bKhuDKubCRHveGoApurbllEyIQG97IZ6qxwgzrWLa8iBzKhBMWenDtHYl+WpNF3AyKM3DXwBN
+	lJVLnHruIZlRlssBWhDZ5wAZ3bCR0jXrRq6Yh2jHbrYCj6baaHNTulFVGYQPp9UGsBLa/C4Mk1X
+	2/sHk7em9mZiTksmajNevpKUBuYyBuN5TXp3zObLNI85clyeNlZoWadnrN0ySPC7jBiAI2475wd
+	jI55/yoQ4dJ1H3ONFZWDk1TseIJ1+z/Ifv+blqMvMt79/zQ5jD1Eb3BqxAEgCYbD0zv7k6+hJvh
+	DX/7o7kIoPo0ABxJgWxBUq6L3aW9i5HsISROqP82cxccevLZNCSrlikvig44pjCY+lw9RliMqxU
+	SF4JzKCSaQg8MZNNnuW/uYgzw0tMSa2YSGNk+GrjZQeNZiTJgTaJ0CFHWBBO8uAnux/uH2ahPoK
+	/YKnBU8v790ppXiLLa4YiTw==
+X-Received: by 2002:a05:7301:2222:b0:384:2662:a7fe with SMTP id 5a478bee46e88-3856c9a1180mr33575879eec.1.1796149003236;
+        Tue, 01 Dec 2026 10:16:43 -0800 (PST)
 Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([122.161.48.149])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c6e50sm188026335ad.13.2026.12.01.10.15.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm127866659eec.5.2026.12.01.10.16.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:15:54 -0800 (PST)
-Date: Tue, 1 Dec 2026 23:45:47 +0530
+        Tue, 01 Dec 2026 10:16:42 -0800 (PST)
+Date: Tue, 1 Dec 2026 23:46:35 +0530
 From: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
 To: Renzo Davoli <renzo@cs.unibo.it>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, 
@@ -86,10 +86,11 @@ Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	"Dmitry V . Levin" <ldv@strace.io>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
 	Andrew Morton <akpm@linux-foundation.org>, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
 	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] powerpc/syscall: Remove TIF_SYSCALL_RET
-Message-ID: <aw8Oo7pyPGECQFNl@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+Subject: Re: [PATCH v3 2/2] powerpc/syscall: Return the preset value of
+ skipped syscalls
+Message-ID: <aw8O86C11mccjcn9@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
 References: <20261030084926.1068384-1-renzo@cs.unibo.it>
- <20261030084926.1068384-2-renzo@cs.unibo.it>
+ <20261030084926.1068384-3-renzo@cs.unibo.it>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -103,10 +104,9 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261030084926.1068384-2-renzo@cs.unibo.it>
+In-Reply-To: <20261030084926.1068384-3-renzo@cs.unibo.it>
 X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -115,90 +115,58 @@ X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Oct 30, 2026 at 09:49:24AM +0100, Renzo Davoli wrote:
-> Commit 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for
-> seccomp and ptrace") added TIF_SYSCALL_RET, set by
-> syscall_set_return_value(), so that system_call_exception() skips a
-> system call whose return value has already been set.
+On Fri, Oct 30, 2026 at 09:49:25AM +0100, Renzo Davoli wrote:
+> When ptrace or seccomp skip a system call, r3 (and CR0.SO for "sc")
+> already hold its return value, set either through
+> syscall_set_return_value() or directly by a tracer, e.g. with
+> PTRACE_POKEUSER at a PTRACE_EVENT_SECCOMP stop.
 > 
-> The flag is set with set_thread_flag(), i.e. on current rather than on
-> the task passed to syscall_set_return_value().  When the caller is a
-> tracer, as with PTRACE_SET_SYSCALL_INFO and op ==
-> PTRACE_SYSCALL_INFO_EXIT, the flag ends up on the tracer, and the next
-> system call of the tracer is silently not executed.  Setting it on the
-> right task would not be enough either: at a syscall-exit stop the flag
-> would then skip the next system call of the tracee.
+> Since commit 05c033db7e9a ("entry, treewide: Make
+> syscall_enter_from_user_mode[_work]() indicate syscall execution"),
+> system_call_exception() returns syscall_get_error() for a skipped system
+> call.  syscall_get_error() is 0 for any non-error value, so a success
+> value is replaced with 0: the value set by a tracer, or the val of a
+> SECCOMP_RET_USER_NOTIF response.  Among others, the seccomp_bpf
+> user_notification_* and TRACE_syscall.seccomp.syscall_faked selftests
+> fail.
 > 
-> The flag is not needed anymore.  Commit 05c033db7e9a ("entry, treewide:
-> Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
-> made syscall_enter_from_user_mode_randomize_stack() return false when
-> ptrace or seccomp skip the system call, and every in-kernel caller of
-> syscall_set_return_value() on the syscall entry path (SECCOMP_RET_ERRNO,
-> SECCOMP_RET_TRACE without a tracer, SECCOMP_RET_USER_NOTIF) also makes
-> it return false.  A system call with an invalid number, including
-> syscall(-1), still gets -ENOSYS.
+> Return the error from syscall_get_error() if there is one, and the value
+> in r3 otherwise.  The error path is unchanged, and a success value is
+> returned as it was before the conversion to GENERIC_ENTRY, when
+> system_call_exception() returned regs->gpr[3] for a skipped system call.
 > 
-> Remove the flag.
-> 
-Yeah it's not needed anymore.
-
-Reviewed-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
-> Fixes: 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for seccomp and ptrace")
+> Fixes: 05c033db7e9a ("entry, treewide: Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
 > Cc: stable@vger.kernel.org # v7.3
-> Suggested-by: Michal Suchánek <msuchanek@suse.de>
+> Suggested-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
 > Assisted-by: claude-opus-5-5
 > Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
 > ---
->  arch/powerpc/include/asm/syscall.h     | 6 ------
->  arch/powerpc/include/asm/thread_info.h | 1 -
->  arch/powerpc/kernel/syscall.c          | 4 +---
->  3 files changed, 1 insertion(+), 10 deletions(-)
+>  arch/powerpc/kernel/syscall.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
 > 
-> diff --git a/arch/powerpc/include/asm/syscall.h b/arch/powerpc/include/asm/syscall.h
-> index 32be22b995cc..4b3c52ed6e9d 100644
-> --- a/arch/powerpc/include/asm/syscall.h
-> +++ b/arch/powerpc/include/asm/syscall.h
-> @@ -98,12 +98,6 @@ static inline void syscall_set_return_value(struct task_struct *task,
->  			regs->gpr[3] = val;
->  		}
->  	}
-> -	/*
-> -	 * Mark that a return value has been explicitly set by seccomp or
-> -	 * ptrace so that system_call_exception() can skip the syscall
-> -	 * unconditionally, even when the user requested syscall(-1).
-> -	 */
-> -	set_thread_flag(TIF_SYSCALL_RET);
->  }
->  
->  static inline void syscall_get_arguments(struct task_struct *task,
-> diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
-> index 1e069a2e7ce8..0487e94d3416 100644
-> --- a/arch/powerpc/include/asm/thread_info.h
-> +++ b/arch/powerpc/include/asm/thread_info.h
-> @@ -120,7 +120,6 @@ void arch_setup_new_exec(void);
->  #endif
->  #define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
->  #define TIF_32BIT		20	/* 32 bit binary */
-> -#define TIF_SYSCALL_RET		21	/* syscall error value set */
->  
->  /* as above, but as bit values */
->  #define _TIF_SYSCALL_TRACE	(1<<TIF_SYSCALL_TRACE)
 > diff --git a/arch/powerpc/kernel/syscall.c b/arch/powerpc/kernel/syscall.c
-> index 8529827d697f..f7412556a9e8 100644
+> index f7412556a9e8..7b35b895b70c 100644
 > --- a/arch/powerpc/kernel/syscall.c
 > +++ b/arch/powerpc/kernel/syscall.c
-> @@ -18,9 +18,7 @@ notrace long system_call_exception(struct pt_regs *regs, unsigned long r0)
->  	long ret;
+> @@ -19,7 +19,14 @@ notrace long system_call_exception(struct pt_regs *regs, unsigned long r0)
 >  	syscall_fn f;
 >  
-> -	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0) ||
-> -			test_thread_flag(TIF_SYSCALL_RET))) {
-> -		clear_thread_flag(TIF_SYSCALL_RET);
-> +	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0))) {
->  		return syscall_get_error(current, regs);
+>  	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0))) {
+> -		return syscall_get_error(current, regs);
+> +		/*
+> +		 * The syscall was skipped by seccomp or ptrace. r3 (and CR0.SO
+> +		 * for "sc") already hold the return value, set either through
+> +		 * syscall_set_return_value() or directly by the tracer. Hand
+> +		 * it back in the form syscall_exit_prepare() expects: -errno
+> +		 * on failure, else the value in r3.
+> +		 */
+> +		return syscall_get_error(current, regs) ?: regs->gpr[3];
 >  	}
 >  
+>  	if (unlikely(r0 >= NR_syscalls)) {
 > -- 
 > 2.55.0
 > 
+
+Reviewed-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
 
