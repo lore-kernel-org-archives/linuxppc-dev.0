@@ -2,83 +2,83 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7AD60A6F56
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757E4606E611
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RpNOQa5B
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X2f9mjL8
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5gd1Hlcz3dWW;
-	Wed, 02 Dec 2026 03:19:25 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::329"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141965;
-	cv=none; b=J+/dXFoOVUZyVib+/mxcFpfZeGVySaWv2VVTjWTkiZgkfQZ7P2T6Wocyl0nZyXx/wjHUgOrABqkMi8iv1c4dkIFLjPTxL5n5LYfkVSdEo+0BCSKHCn26khPvLFXOgHJrXvKaqJu0tm+Nw8Oj8yAsfU6kmX3dss8iIjjByRMIYVqffuyFWOUQ6lJTLxnr0xfvkRHYCDudig+YUUrNU4hNg8+0E4VgnVtixrKV37llpbNF6WdlIAB9QaMOIAaDqG1p6c8vsGCmGu+cmfoCShGYi05yxKgjsXMohA/a0+mOH4USQoZR78lnDx7VM1wDM1XEdyHCGGQzcnUWyQ9A5LM3Zg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5gh1fwmz3f20;
+	Wed, 02 Dec 2026 03:19:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::330"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141968;
+	cv=none; b=cZ3E13GUJmnS4GOW1/KPXgOzHqbGDv6/jBMR2qvmRzi7bzPgeZozIV1cB5nHKRfM+fuXUP3G1pAdysr5JB+CShse6IVIZA+PVZIKm9qjIqiFByTsbwvj82Ps+n99MdMGl6HEOiJtsoF79vgznADFi8sKvQCqaU0VS8IN1IK8rTDh+PWvmYMfGh1f9lAls+OfAI2SKp4mfeWCiTpOggRR+EFeZkxDsGmHgm+c4uDqLewDK2Z2GfnXYf9XIwTBg4YKbg4VIybqPM06wGCNrpu+/PmLIFYQN4NPuR+luW+RI/itLR7KKySrw1k7Z2JKD8i6h/sn+By5C9/Racb+a3ISlw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796141965; c=relaxed/relaxed;
-	bh=us+uNRDL5wCdOcy9/6FCTZLX9sQIF8tvWGlp7dkMHtI=;
+	t=1796141968; c=relaxed/relaxed;
+	bh=4UqyECq+T9LBl/2FWiejHW4t62qAzL8wymJTznxKxtM=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=MDQlBNFMwReWzbo8ZMVHeXfyNF1CKgF2RA7tkxsYyrJ+vnCm6J9JMxaSjGqA3g7bTfyXSbbJj1eyfpsSzETbbKWzaH2Zu4hJLPvVQU9KfP1tZe4MOTcYs6R6/gKlvWNNa3LEmsmIIi/pwtz3NeVaWwLB+R9wEtk5pwZmGWvxNtS2MaFIs4fT809ukuohWvRwb4hf5CRHGxjwiKCEqL3JFigVD3xmylV3n5gSXhjA1+Gw2ckv7tPKGzwbxFpFMvS74NsLlH+WnYWzYHdZeCzGlw8WdGZBNMPBRnNDF1QSqPdG0/sWehtAx9bEKsHyCec31cMRrHpQi6q4iOg4lshx4w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk; dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RpNOQa5B; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org) smtp.mailfrom=thegoodpenguin.co.uk
+	 In-Reply-To:To:Cc; b=Wx4L1tmfwtX/iaCr7QesBM5NQWD2kor30Kcq9AVCxoBcuszT4kq1jWHrGZZuG3v6chh3VBQLDKKgLbt8diOTnGo9Cf35F5A+To3H3powMff/1aSKH4mNjhZuCMdxdc5+y05OIETrCOqJHrkWRJDM446EkgFa/0pW+xpu5YPvLhHEynoJxrbC+YlYrBwX/PLEPysMZVHvLa0U0K2pY3liPSlgjOJFMWnuFj5f0qHi9drCwuOXMbKtpX43I2CBIxOSKO1JzX43kUPuNIh+oo8M/9YdRFMg0B4GWUM/dyIFuyQYoXW8O5Ocsdnz/27KymzISVRiXnOxqRhMn8FuSrppWA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk; dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X2f9mjL8; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org) smtp.mailfrom=thegoodpenguin.co.uk
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RpNOQa5B;
+	dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X2f9mjL8;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=thegoodpenguin.co.uk (client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com [IPv6:2a00:1450:4864:20::329])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=thegoodpenguin.co.uk (client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com [IPv6:2a00:1450:4864:20::330])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5gc1MQTz3f1K
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:19:24 +1100 (AEDT)
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so58761895e9.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:19:24 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5gg1XmCz3f1x
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:19:27 +1100 (AEDT)
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso114696135e9.3
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:19:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141961; x=1796746761; darn=lists.ozlabs.org;
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141964; x=1796746764; darn=lists.ozlabs.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=us+uNRDL5wCdOcy9/6FCTZLX9sQIF8tvWGlp7dkMHtI=;
-        b=RpNOQa5BfyCPt8n7NaTvn3Xb1NP0Xb8grH0rz9TePQ/DXqmNRR0osgnvS6Bz9+kVGl
-         f+kfz3GiP6XUg0DZF4ato8F6sL8Nqymtzom83t0RH2+hyQp/3g3y66pWuMffnntsYOn2
-         /8hAVXDF3dKVxdi78Q5hv9hJuqf6/leCKEQgj7iml3TNslp2m6BvufnVuNYCjljtQp1Z
-         3t5Q+5Gy4YNQtpE/ibZLXrE5kWCyszfgetExOVMe00XiCg75yyf5UsU86QfuootOzwpw
-         89fca4W5cchW/pbY5wG9RXnX5bgao7XA44d+CVdguZtthl7yCp/ZO/BLPR8EMtVDeQfv
-         hrYQ==
+        bh=4UqyECq+T9LBl/2FWiejHW4t62qAzL8wymJTznxKxtM=;
+        b=X2f9mjL89n8iEn2/vhYA2Wt2Kw5LWg3xZZCHHZCBn1LPSJK1KgZCTTZgn6YzDiwmkr
+         v+7PpgJxj7d2TQ6B09uu7COgBLMm2CbGPmv2vKToBzwlbZMLUblpHLHp4qCOBJQ29KmV
+         gVuxae/ydjlDjzePhIl2rLOni5S6faWMrvh4tK47E+i7Zf6gh5EhzWO7FJUROtpEZSHX
+         tW0mV/4WzOz4439XSkihE9EaKf51JBsHLE3E9woTctF2EIYVqPYRv3iFTEEnys0d914j
+         vBkiM4r3bILo5JNw7zHG5moa/wsox4K2tuWl1AX0MXepo7l3zIOKIHH8jV9A5TlYrpWn
+         bqXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141961; x=1796746761;
+        d=1e100.net; s=20260707; t=1796141964; x=1796746764;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=us+uNRDL5wCdOcy9/6FCTZLX9sQIF8tvWGlp7dkMHtI=;
-        b=EF7064gI0KJr10KApZVd0xudmr/Ms0gKB+6m2CBaHKhgE5xfdEMziwPZKo4vsx4eWq
-         mgB5VLYliRsguyPZxnNgfKmZd3+OtkCfiqAYLnJla3xjmSS1bSyiRzz3JEfGBHQ99eZR
-         ZtOgMNuF0tSfYEgOmbHY6bs3ZTXTmxjIXgx4vD5Ltr3eZRopeaR8WTNmt9X9jn+EbxT4
-         Bfue6yYwL+Cz4405dssomJfnldfluqQWoPFVXVmcvbmEU+m3KFxS8nt+1q941J5xn0sG
-         qn3j1foPyhcu1+DHgPKcF0ooZM2c8+ELjXy8RO9kqAVrq6R9b6IWx1+4dPZkQWRfc76B
-         5Txg==
-X-Forwarded-Encrypted: i=1; AL+hErG41a1CpMElVOTkadeoQqzh/xCAXZDvBbBPt7GoR+14eaGcv+bR01B4HkTptnmb+fsHJoF2wH6UtRz9aik=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8xwmbeETJgpvMsPrdcLLeFE/9WRWVbvj+vAMVV+bhzcKY0AvLL
-	SYsno1mDce/M+kMHbtRRDq/mfWMvefdSC0k8TDm7nC4lWp+MsAgS9z9cAcXC1s7V03o=
-X-Gm-Gg: AZFdTZd565d02KKJ874jdlMkPCGP5fJPvfByXqwtDNeqYOkk3uFVcbZ/9KJtR4i+Hm2
-	3w7aNydn9UXdr6ljFCNtCRA2h7T84oHKARcKsJpj4TzKHAVOyrXLUd686XhUnv4vjS4VSCzVdb4
-	BbmsyU+1khCBxhps8CHlJo9Izs9yB9a5yZbEPJ1pfD/sc8wqBnLDIOEEeADxlzBh8DPxcvR3sAN
-	7oO2PterXXci6cTL3mKx/2s20V8PuMmG5VND85hM2gcfNPaeLeC5zyLgrnfu2fHm0OMkNIR3r6h
-	ZEwgWPZ37vpZmXSIekp6jisko8l/8Iqj+JuOzmnv0Hd0d0QHuoMJ6MHIbknA+8/iTj5/gq2klcx
-	vCIrHNrqIZuxFxOdxYuiJCtu68nvuFLjsPVh9nx9VJoEp0KcCJhAoeV0uiPe9XTvH3znIQcaUBS
-	TZXbKuMK1yHJFryNmv3r42HBJaaGC+E0ezdC1Su/zAR0zLlJ4KmrUeeYFn9hxsJg4tJ91NGyI/W
-	4F16GlCoIEcpaWmMUwyjB2TmOhQ0QWy6DRpSwm/IgJTS/4ReRIqrCb+HHitUR5k+ppZ3tlIqkHv
-	cJhn5ICiCYnuBiH2pPQlkieoX78xD+dp3mtgrwFW/hx+rFPV6lUWvImOLWJOBkIB5CzGccF8AG1
-	epX3C
-X-Received: by 2002:a05:600c:a55:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bb889234a7mr717195955e9.16.1796141961157;
-        Tue, 01 Dec 2026 08:19:21 -0800 (PST)
+        bh=4UqyECq+T9LBl/2FWiejHW4t62qAzL8wymJTznxKxtM=;
+        b=kEtmN4UAY47S6LEhAiguR6N+TNUR8+EtIAOF4SiizGzHCB8CAgYXxB/XLWnBCmbee1
+         66ZrzHlQgRMJ5hHrBrF5zkRHtTf69FbzeYKvD7Bm3fUiz9IRKnzni+oB90zIL6J+4nnk
+         Sb+o2wjXWMsdX2LUqUM7qG/H2G6dsB4wEPtbzUM/EyTD3YxUqZFaH2dyVR76e2cDVAVD
+         /rxg/wlc+i0LNa2vqSrdNe5snpp1nDN6YutYKczF6KNVnpuqT9DWIeTUqWJDfxz/lMX+
+         foWH247ySaqSqcQfMYnFjQcwedjRbTB6JiL1wxHTg4Go5aXFDOooKhSNEw7/byCDkhAR
+         qDHg==
+X-Forwarded-Encrypted: i=1; AL+hErFxgUG0M+vyOeL4Zlje1RWbiiWY1Buvjumxu4jDpVMft+GDuLfXf+X5pVYG5oLwikDLbR69zal4KyfTfX0=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9Nj4UyYUmuMVKpXIg7EHLneGZgd0K5Rkrd6ANj3JL/S9B6+OIH
+	yAAJ+wlSS2WBv13N4SnQ5as6PWr17LGIgI48KVApELAg2y6vP89gCj5EystL96dfyDw=
+X-Gm-Gg: AZFdTZdvZNCM7QdIuhaelpOg8eRKsi/pVIfybPcOhKLUATaeKSUYZCs/UXtulhuPzgK
+	v7/369XD81Xrg8Cq2RYx5KC930Ipk7uy7zYVzCqUhiTrP+RY0ewMQhYFpzUEPDZGRMp11JXXbi8
+	kBXO8ZkQEUY5qXT262S8H90RzIJqNQpIHM4yQIKEDnkV2bdtQNm+5CfYWXGs/4Rf8sqegrVRfdO
+	mIF+Op2XXuM1Nz2NH0bAEugB9eybNwEvDH4LJLIv+eYTfpYas/ecaatJMojbGWYbpXfyqDvtxRQ
+	3xtTmXEeyAMZzedSvAB+DvjzXgYDLvXMG6b9poTQIUjMr+Ia50YQO+6VCYKlMpPLZGGxYR4pR6c
+	zCQGKKOnlKnyMRirVpnBA3Yi3CAF5ZfDEeDoBPuXzzU9Afbu7i351z4Jdf5Za1L1c+LNu9npPxX
+	Wp1PnfTJGueDyws2x5eHfPhr3FOb4U8FYteMl6Jc8+6k1VyYjKuKl8rCD9R67N9idDCZoMGEnvj
+	zTbHSqMkhjUevM2oiKFn7dYCUUwZnsSVNOcW2vycgje6liS45EhTcdc53hFnSBGZ1tdiAulOowX
+	MI5ny5oSEwsmIEt9U1BjMtmasU3E4ihSTh2kw6ho92Fj22X1wzxSWvTx6VZlSY69Hqd7chfEB/M
+	5YrCl
+X-Received: by 2002:a05:600c:64c7:b0:4bb:68b9:f610 with SMTP id 5b1f17b1804b1-4bb887ffee2mr716199015e9.9.1796141964006;
+        Tue, 01 Dec 2026 08:19:24 -0800 (PST)
 Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:20 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:23 -0800 (PST)
 From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:53 +0000
-Subject: [PATCH v2 07/10] mtd: hyperbus: Unify list terminator for
- *_device_id lists
+Date: Tue, 01 Dec 2026 16:18:54 +0000
+Subject: [PATCH v2 08/10] mtd: maps: Unify list terminator for of_device_id
+ lists
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -94,7 +94,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-7-e3323514e85b@thegoodpenguin.co.uk>
+Message-Id: <20261201-acpi-mtd-v2-8-e3323514e85b@thegoodpenguin.co.uk>
 References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -155,11 +155,11 @@ Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=1460;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=2078;
  i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=m4A052apEymxSis13clmDn7Jj1hGXrqMi4JHQouIyd8=;
- b=8tUlL5Al2zzbY57ip2S6ezF8mA+cPqYjRqIGlLS6JHpoaQsr5nvToaJMZMzMFEkguDU2FjN5x
- 8V64vsqrRUQDZlvaznGfrfQK97Jfu7SeEi9IQIs27TgGB3t/T513NEs
+ bh=S4PruIDgOCDO87SqFCkzO+DoK6KLGMDPT5AWOnOfdqc=;
+ b=YXk4wEAU4TKN44xsQi4oWfKttOSO/SHiC54lStPgCJ5Y19ZL/aRgwDFirC+X8O7rNsfWwOa78
+ 1JVs/J0IqHtAnjSezCsU2TOuP/ANuKgy503/wQvVnuuy2zE1a49IJEo
 X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
  pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -177,36 +177,59 @@ these to the common style with other *_device_id arrays.
 Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/mtd/hyperbus/hbmc-am654.c | 2 +-
- drivers/mtd/hyperbus/rpc-if.c     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/mtd/maps/lantiq-flash.c      | 2 +-
+ drivers/mtd/maps/physmap-versatile.c | 4 ++--
+ drivers/mtd/maps/sun_uflash.c        | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mtd/hyperbus/hbmc-am654.c b/drivers/mtd/hyperbus/hbmc-am654.c
-index acbcc3b55d86..bac24d9ca02b 100644
---- a/drivers/mtd/hyperbus/hbmc-am654.c
-+++ b/drivers/mtd/hyperbus/hbmc-am654.c
-@@ -255,7 +255,7 @@ static const struct of_device_id am654_hbmc_dt_ids[] = {
- 	{
- 		.compatible = "ti,am654-hbmc",
+diff --git a/drivers/mtd/maps/lantiq-flash.c b/drivers/mtd/maps/lantiq-flash.c
+index 519126abb9a5..1ee15d50bd7f 100644
+--- a/drivers/mtd/maps/lantiq-flash.c
++++ b/drivers/mtd/maps/lantiq-flash.c
+@@ -177,7 +177,7 @@ static void ltq_mtd_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id ltq_mtd_match[] = {
+ 	{ .compatible = "lantiq,nor" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ltq_mtd_match);
+ 
+diff --git a/drivers/mtd/maps/physmap-versatile.c b/drivers/mtd/maps/physmap-versatile.c
+index 2e779111bf79..9d308c4f21e5 100644
+--- a/drivers/mtd/maps/physmap-versatile.c
++++ b/drivers/mtd/maps/physmap-versatile.c
+@@ -58,7 +58,7 @@ static const struct of_device_id syscon_match[] = {
+ 		.compatible = "arm,realview-pbx-syscon",
+ 		.data = (void *)REALVIEW_FLASHPROT,
  	},
--	{ /* end of table */ }
+-	{},
 +	{ }
  };
  
- MODULE_DEVICE_TABLE(of, am654_hbmc_dt_ids);
-diff --git a/drivers/mtd/hyperbus/rpc-if.c b/drivers/mtd/hyperbus/rpc-if.c
-index 9eacc9ec7382..a0917f407d7a 100644
---- a/drivers/mtd/hyperbus/rpc-if.c
-+++ b/drivers/mtd/hyperbus/rpc-if.c
-@@ -165,7 +165,7 @@ static void rpcif_hb_remove(struct platform_device *pdev)
+ /*
+@@ -77,7 +77,7 @@ static const struct of_device_id syscon_match[] = {
  
- static const struct platform_device_id rpc_if_hyperflash_id_table[] = {
- 	{ .name = "rpc-if-hyperflash" },
--	{ /* sentinel */ }
+ static const struct of_device_id ebi_match[] = {
+ 	{ .compatible = "arm,external-bus-interface"},
+-	{ },
 +	{ }
  };
- MODULE_DEVICE_TABLE(platform, rpc_if_hyperflash_id_table);
  
+ static int ap_flash_init(struct platform_device *pdev)
+diff --git a/drivers/mtd/maps/sun_uflash.c b/drivers/mtd/maps/sun_uflash.c
+index cac780cd23f9..2960cebdb0dd 100644
+--- a/drivers/mtd/maps/sun_uflash.c
++++ b/drivers/mtd/maps/sun_uflash.c
+@@ -138,7 +138,7 @@ static const struct of_device_id uflash_match[] = {
+ 	{
+ 		.name = UFLASH_OBPNAME,
+ 	},
+-	{},
++	{ }
+ };
+ 
+ MODULE_DEVICE_TABLE(of, uflash_match);
 
 -- 
 2.53.0
