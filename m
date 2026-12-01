@@ -1,95 +1,80 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD24C606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 20:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD8D606A33E
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 21:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEb5sBB4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRODYfvq
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfCY13Lbfz3dwr;
-	Wed, 02 Dec 2026 07:44:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::636" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796157845;
-	cv=pass; b=lQ+iNdkVwMuszqE6f72zZFBgR3IHp5pu2x3CwcLYEUMVXk9W2bU1nD11MOcz4TOId/pK/5w/19JgXCC0IIgEZf+9JTOg9qNEJQLjRhCAFLCrCoSocj3Xd/cXCelxL15fX8TdczEmAA40pxu99XQi2hd5jneRao1UCTyOUI501f72/sXgiHK3aj7lsgaHDd06Ogo1mOo76ZNA4ZHj4lLdsWYFfhQFE8kkXqygTOvXSxLVoaYyfukPX0WZanMr8WEdz9o4LXCq9AcYQ2B04z6liazzBSCcR5056U6CFAiWtxICHnuBiFdv1JvPumw8eYFDymwNGR2yYr2uGrK/vMS7Eg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfCy4202xz2xL4;
+	Wed, 02 Dec 2026 08:02:20 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip=172.234.252.31 arc.chain=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796152653;
+	cv=pass; b=lWJ8ACpxV88WkjLg7flSkMFH8aukBn1tnCJvwYTrt6LhoCFW+L/vGTDQDmk05JlK4jAYv4U6RwEBEkNyhlJfifyeBKnGIx0V7CDZj1aGCmfCoORVoQ2wGJPiYTkukBnuXYRaLixjznLEMccctYQmVHvl9AyYY+pqn58XSpRzXgTR0heOPOFT0WJs/NuIZlEG4zIsVSlAXekemGsDbdAn5pgTQnZFOp3okeer5qxwdQXsMOIQiKx+EnqE9zSTg04TsZU7HQYFz4Vdb0dxSPY9jBNugrAwIDy9iNrVyVrljPAvutEPp68B0O7hNOYuQXSPDeFgG6nrCS9eh0JepaGdow==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796157845; c=relaxed/relaxed;
-	bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=YmaRbgOzHhgh4DeQv1yvwmp2ikgpN5aRF8M1n9GRb1kr4t93N8z/+E5QfTy8AQLeJPEgpMVFigmjX1bXDsgOMej4jXyidrHp7g4hKHx1MPFFwO6jQNrx3urrIdnpwqvs4rDT4RKsZsS4SfE50JA8HtRYgw9GBtLogiH//2CnZSIgivDGG+o9r+Z7eZvSttMrqMlzc3LEvPz8YMsZEsv5beBQaXz3Eyre+5qaCox6DAsXnjnOn7cCY4JdcHGiK/xqO1/bnDdkDoDq6Ks8fyKqRA79RWjX7vrhdQj2AluFKzKl6UGkodGBWzPuWCs55SHe3pRVmAfyMbFgEVIaeX03BA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEb5sBB4; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::636; helo=mail-ej1-x636.google.com; envelope-from=shy828301@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796152653; c=relaxed/relaxed;
+	bh=bvdniZtPVra9DUVE0DZokuYRFGq8oqmjtzZoqCwTvb4=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc; b=kFtXymERNmeSjTRjHx+gj845J64XrRtff3uqI7yP48sCAm+0MKc3Bh8h8CG28iV0N+ij6b59el+vT1BCKeGoCjoLMdC0nRo/gfyHsbuie6QzGSmni8CZDx58FGS7t9JvXOeRRxoOP0QnlHBjGZ0DSyF4EHOgqPoAhKYZBPn7hB8rYOE/ZuO7EqY0nTvs4CSpRgnPl9ZOS9ogbk8rOGyej3E4TMiDrBGTQMm3jWguT4ZXMccpd1U1Eu8vKj2s2TGnU+dbozd3upDlTG09RgwucML0ICq9CSOt04eQm++2GsMwWsUwoCVuyykdSlrXL1t2GtW6JZDpk8P7aXyTaMfO0A==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRODYfvq; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEb5sBB4;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRODYfvq;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::636; helo=mail-ej1-x636.google.com; envelope-from=shy828301@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x636.google.com (mail-ej1-x636.google.com [IPv6:2a00:1450:4864:20::636])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfCXz3PW3z3dvs
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 07:44:02 +1100 (AEDT)
-Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1877801166b.3
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 12:44:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796157837; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qHkoU4350s3qhwqKrlr6d1AmAV0rkiVJRVAXNCt/TOoWitUJypnCN8NBgP1+50CV4R
-         5OzK8OiOJSgLIPMeahf9dsdhGpfhBZEPr0kBSJ8ppgKuwHgA3wo2hQatemmXw0hd3yT0
-         G8qIsy2N5wksqaAq2oRVXiOBtLTc1XC6YzER6DZY4PrGAuUS3DWzdGXKciCNjaGxChod
-         1SUoIxPnkdVbLKO0IqW+IAjUBNwPari2amOwBzUcqx/AEgY3m/4yqSgYTT15MQTZaz3K
-         UZTe9T2ZtGpZVqmfyXN+/McDagbqgbgivtL+C77geHq2l/dQ2ZGXz0weLDqwtvAqSh0F
-         lwtA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        fh=9L96V/uhGvRxyCE8Dpfx3mUaGou0XZpNRzj6nuh+yOo=;
-        b=JxW6SRJm7EaGKaZjx/n2qm6hJaZlaRBC4rowlkDnHuT7DosFw0EUijZUrkD3XkdNov
-         q9gEw06is0OQifl92EwVHTvImatIRmsk0WJH6mhdqB2rZgioifAQSculdtTT15HUe4I6
-         CS1LRxshfg0vZFrJwO25cS/SXbGjPzUIukOpR1khPOzP5zuwWgg6ojWUySCX2efNibRb
-         VIAWIyLKK0cKGvHwwfQwN9Ec+kQegWVcpKFfCJsK9h4DKrVeyUZwQDfwft2qXR9hru7h
-         jQ9lUk/KroZr1iigOlyq5LljyrLfzJHc1E/uYfoTI2Ypp8rrKcme9nD0SsHIXpSlAS0B
-         HrIQ==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796157837; x=1796762637; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        b=TEb5sBB4MH1OPo/ETamut5zJdiyjSBCEZtJUUVB8uAyh+bDdsn8BeDi5r+G2yHoMe8
-         1WzCHyThBx/ooKvxGDzd9+ot7Gwg3ynp4n8Gc3EBBAaPkGXNRKGH9IbRMiIeCJODYROj
-         cYHS+4etzhnSNxUkumJZCb6iHPai99osr/NSOHvh8aXYVMMY0abENqSEwaALG3q9ULOV
-         0f7kGs7P9RgBI3vaCEnXQ9wuGrNmmOgYGuksEk6kW+0NBPMZ2h65du8x+xlkOkRTLaYu
-         GnuYobBX46lUAcRenpuCQHToMN76E1a3m6f+qkxw8QXnRxjt+pV4WUeisLCKfwquQEPU
-         q8RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157837; x=1796762637;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        b=lAGlROZt+sNsj1EFQmB7NedxKH5QjXvSSupfPXaU6no+wGkg6o5HiSE5NHFBbKOqch
-         wMbHLbmOSrGXthNrGvXFx89UEbqknVR8Y507y/4jNwUGY0viuvD81WrL7IDyX2WzZFVk
-         89A3INIyw9vzAyIFcfVfO+nPhensft0FTMbCoZLroOWVFrEYTV4VE2DTReRbPsaBJ5Vl
-         3ZHqCrMYFbG5VK678AE+dUVG+DElaMIifCVoEMx6YYNqX3Dv8MpHgP0OVEI9sg7xrY53
-         4f9YkDqb2arBPaS+OzHF1jAp7xIngsz29jeA1sdPiVuJT5PyIyE5eWaPFnI3Qq+nZv3O
-         s5Uw==
-X-Forwarded-Encrypted: i=1; AL+hErHZ1Cxxx3bOpGQaHCQqbtWc1GRX0DKRTmrdMMKOO+uKhMYCNdk8/GUkxtEKONzRCH//I525R+AjxdKza4Q=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z99G8uWiQtJitIpv/I9VYZBD+DJ0/95eLqo84ORG2Mu0Q2fBjSN
-	lQ13I98PKh/avCNTf9p9/hxWSqyOlMQHE8kuBDORBsudlcOEs6fhqNoa9t0boimXa5CMFsvrcwg
-	KdxgHCc3INzlz0d6kTb03ptuAj0L4hGs=
-X-Gm-Gg: AZFdTZcI188p2NS0b98ulw+AtqufVOei7K41FvQQjNHZfTwlswyk6ShWVNjSPx4yOG3
-	alh71yHRWbvvyMtTeHlQ+ZsY9lNw9Iqsr4mWLX++I2YTjpW/jw0gMEoZ/c7wJc2udbkyOAgTGga
-	7mWXw2KmHkSdd184CFjWP/8fO0wXRJ1keT8wZ4ORspPFIjaMgWueLzmWzBHcoMNw8cs6S8k1UJq
-	h7P7+nfK721fzFbC910QZACFcMQko/+2l4hx4EiGVWBBJ09Nlv0RWwuKLMeqxeme4ofez2EnkdA
-	fcmHtT16WKzVbs+BrT7PBEcDhTFzlPNvoXT31O3/v3RiENxltG4yNsk6kHhuaR+4TboKUx8sjF1
-	crdcyp2RLUSvTiBrDkjdW0bHOX/4POQ0F
-X-Received: by 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id
- a640c23a62f3a-c513a8920damr2439665866b.31.1796157837046; Tue, 01 Dec 2026
- 12:43:57 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf9d86K0Pz3fGR
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 06:17:32 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4650443659;
+	Tue,  1 Dec 2026 19:17:30 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796152649;
+	b=iTskm7qByEz60+NsoAd5DtbR971D9vPuizuiRMCGhJDo9ZgRFf47f8lfBFu4jycU1fiV
+	 Pni9itQgAUvXIwvHxaKWBX3FWH3xHI85+ItsejSTYd22LcqfR117MvpVyjAJPXbwYjX42
+	 A3r/lkdbVtilWr39ulmzWRFNgpFOmTYscC1NArJ3CRT2GhDPaujsAtPS/0ATkCytMEvrR
+	 DfjD/u8x4wnZr/dC88i86ZJ5I+MJuHPIa5qHcHYPdUPY5tFgrZmvYInVl86LF85arKT/y
+	 1HrYLP5JJKdYCiOG4nvt6CyM7h9ncLhfdTcnQF+YrhmRPQ5fUvvRLxDFkl5ODah82NQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796152649;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bvdniZtPVra9DUVE0DZokuYRFGq8oqmjtzZoqCwTvb4=;
+	b=Vvi5+AvPvKkumh48vrAkhDUGFYnjQ6ujOiPeOmGH4l4Na6xSG8zZIrT6gurdMSjhRBun
+	 N8j3E8ad4h3jF+UWZ2Lc0z8aM0NNr5nXjHe/BzTAz90WLY+z1AhHAUTI+ADpVs2qnBQvA
+	 YtRvstqSmUaqqlT1z6zgke2NOioktjbEynEewgQvcfGDOgz2azjr1qtZf/gp/dMyC3fr/
+	 Ip4K9K3oYImvOI6rZ26wXhwBg1gUovKCJODfi9US83jIIzJBnVHnSzbBk0QWNw8jIYqmK
+	 RljQOQfE4z2OQ8N6rGzqRpyBpAdDqtFGTcnAR2dEsWTEFWHOSPDohtoBcRNCod+ys0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CF8341F00893;
+	Tue,  1 Dec 2026 19:17:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796152649;
+	bh=bvdniZtPVra9DUVE0DZokuYRFGq8oqmjtzZoqCwTvb4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IRODYfvqYoqc9DwMBtPYHtRpAI/flHundt71rI67PcF2Z4hXhY0EyseCbI2ielPln
+	 4stAIQSX6kzkRy7co3I2AkaVH1Gs9fW49KXoA7nGUj0lJ7NDFKQ/vw7r8SJ6KY4wSn
+	 M3fOCAkw2We0MVDcFcrEfBa1hwpzGbkom8WIfWPBMa/zI+oYF7gW9Va1H83jwY5XLT
+	 gMLoiFxuuu3P2NUjH/wuxTDdvv0QBXcHTnCp8Cpcnz7S9dUtmuLA+QwxN4gTNvXkPi
+	 7owkN7XHoowrwkBseNT9lcEuzwXnTAlIA48zXdFqNWbTf5x/jNuwIHzQZJ8oCguDs5
+	 AvVmTJAnWVT5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 60F8C4EF3F;
+	Tue,  1 Dec 2026 19:17:22 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 23:17:11 +0400
+Subject: [PATCH] ata: pata_macio: Do not disable the PCI device on suspend
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -103,251 +88,116 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
-From: Yang Shi <shy828301@gmail.com>
-Date: Tue, 1 Dec 2026 12:43:44 -0800
-X-Gm-Features: Aa3M54rvAtJCwguDo5WqltJPp70zbYB_NIvDhvBpVryQVkmYvCD0F2FPwgTnEgQ
-Message-ID: <CAHbLzkqTxentkVauiGVb=dJza9rQU9vVdzAJz12=9MZMyQrFog@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 52/54] arm64: count the mappings of the linear map
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
-	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-d104-v1-1-df4a9ef2b79d@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVpJ6WJq4gFOhgLpINIpHdXL
+ L/kf+8GocAkUGU3BDpZeF0STJ5BP7XLSIp9MqDG0qA2SnBT3mirqMXCWXIW0UHKt0ADX99V3fy
+ Wo5up3989xPgAnl4zNmwAAAA=
+X-Change-ID: 20261201-s2p-d104-ea2574e74227
+To: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Philipp Stanner <phasta@kernel.org>
+Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>, linux-pci@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152641; l=3033;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=j0ZGRiEgB7QV2nLkYBgbZHY9oHs+pcnsO4kzb0X0nKc=;
+ b=j+c3WdohuHnTtGPvPJVRIGRwr7lIqXdsbQGb7Y9oiD8Qcb1xePrCQsspBssVMGS8WarVacBub
+ yXurFcrRkPtCZ1uvDs+HZ7feOdkTCQcoq3USk2s0x+HFr06wfRfcbIe
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 3:23=E2=80=AFAM Mike Rapoport (Microsoft)
-<rppt@kernel.org> wrote:
->
-> The core keeps a counter of the direct map entries at every page table
-> level. A split moves an entry to the level below and counts a
-> direct_map_level2_splits or direct_map_level3_splits event in /proc/vmsta=
-t.
-> The counters start from what the architecture mapped.
->
-> arm64 never counts its linear map, so the core finds no large pages to ta=
-ke
-> a split from, and the split events stay at zero.
->
-> Count the linear map when it is created at boot and on memory hotplug, an=
-d
-> when memory is removed. map_mem() maps the kernel alias and the KFENCE po=
-ol
-> before it maps all of memory over them, so only the entries that were emp=
-ty
-> count. The split of the linear map at boot, when not all CPUs support
-> BBML3, bypasses the core, so count its splits as well.
->
-> Report the counters in /proc/meminfo.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Hi Mike,
+pata_macio_suspend() disables the PCI device with pci_disable_device(),
+and pata_macio_reset_hw() enables it again on resume with
+pcim_enable_device(). Since commit f748a07a0b64 ("PCI: Remove legacy
+pcim_release()") every pcim_enable_device() call adds a
+pcim_disable_device() devres action, so each suspend and resume leaves
+one more action behind. On unbind they all run, and every one after
+the first warns about disabling an already disabled device.
 
-I had been working on this a couple of months ago. Please refer to
-this patch: https://lore.kernel.org/linux-arm-kernel/20260609214205.1260279=
--1-yang@os.amperecomputing.com/
+The device is enabled with pcim_enable_device() in probe and stays
+managed until unbind, so the driver should not disable and enable it by
+hand. On suspend, clear only the bus master bit, which is all that
+pci_disable_device() did on this hardware, and set it again on resume
+without enabling the device.
 
-There are three tricky things for ARM64 if I remember correctly (my
-memory is a little vague):
-1. ARM64 supports CONT_PTE/CONT_PMD, we do prefer show the counters
-for them too.
-2. Memory hotunplug. The current memory hotunplug code doesn't handle
-CONT_PTE/CONT_PMD because it is unnecessary if we don't need to count
-the direct mapping entries.
-3. Locking. IIRC, x86 protects the counters update with pgd_lock.
-IIUC, ARM64 should need such a lock too.
+Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+I found this while checking the other drivers that call
+pcim_enable_device() again on resume, after the discussion of the t7xx
+fix:
+https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
 
-Anyway I don't think I'm going to have time to work on this. So please
-feel free to take the patch.
+Weidong Wang's patch for ata_pci_device_do_resume() fixes the same
+problem in libata core by switching resume to pci_enable_device():
+https://lore.kernel.org/all/20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu/
+Philipp replied there that a driver should either use only pcim_ and
+never undo it, or use only the pci_ functions. This patch takes the
+first way, so the device is no longer disabled on suspend.
 
-Thanks,
-Yang
+With the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix. Not triggered at runtime. Compile-tested only
+(powerpc pmac32_defconfig), not tested on hardware.
+---
+ drivers/ata/pata_macio.c | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
->
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
->  arch/arm64/mm/mmu.c      | 28 ++++++++++++++++++++++++++++
->  arch/arm64/mm/pageattr.c | 13 +++++++++++++
->  2 files changed, 41 insertions(+)
->
-> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-> index 40c5ac95f574..c415b81fb6f3 100644
-> --- a/arch/arm64/mm/mmu.c
-> +++ b/arch/arm64/mm/mmu.c
-> @@ -160,9 +160,19 @@ static void init_clear_pgtable(void *table)
->         dsb(ishst);
->  }
->
-> +static void linear_map_count(unsigned long addr, enum pgtable_level leve=
-l,
-> +                            long nr)
-> +{
-> +       if (__is_lm_address(addr))
-> +               direct_map_count_update(level, nr);
-> +}
-> +
->  static void init_pte(pte_t *ptep, unsigned long addr, unsigned long end,
->                      phys_addr_t phys, pgprot_t prot)
->  {
-> +       unsigned long start =3D addr;
-> +       long nr =3D 0;
-> +
->         do {
->                 pte_t old_pte =3D __ptep_get(ptep);
->
-> @@ -179,8 +189,12 @@ static void init_pte(pte_t *ptep, unsigned long addr=
-, unsigned long end,
->                 BUG_ON(!pgattr_change_is_safe(pte_val(old_pte),
->                                               pte_val(__ptep_get(ptep))))=
-;
->
-> +               if (pte_none(old_pte))
-> +                       nr++;
->                 phys +=3D PAGE_SIZE;
->         } while (ptep++, addr +=3D PAGE_SIZE, addr !=3D end);
-> +
-> +       linear_map_count(start, PGTABLE_LEVEL_PTE, nr);
->  }
->
->  static bool pte_range_has_valid_noncont(pte_t *ptep)
-> @@ -274,6 +288,9 @@ static int init_pmd(pmd_t *pmdp, unsigned long addr, =
-unsigned long end,
->                          */
->                         BUG_ON(!pgattr_change_is_safe(pmd_val(old_pmd),
->                                                       READ_ONCE(pmd_val(*=
-pmdp))));
-> +
-> +                       if (pmd_none(old_pmd))
-> +                               linear_map_count(addr, PGTABLE_LEVEL_PMD,=
- 1);
->                 } else {
->                         int ret;
->
-> @@ -410,6 +427,9 @@ static int alloc_init_pud(p4d_t *p4dp, unsigned long =
-addr, unsigned long end,
->                          */
->                         BUG_ON(!pgattr_change_is_safe(pud_val(old_pud),
->                                                       READ_ONCE(pud_val(*=
-pudp))));
-> +
-> +                       if (pud_none(old_pud))
-> +                               linear_map_count(addr, PGTABLE_LEVEL_PUD,=
- 1);
->                 } else {
->                         ret =3D alloc_init_cont_pmd(pudp, addr, next, phy=
-s, prot,
->                                                   pgtable_alloc, flags);
-> @@ -750,6 +770,7 @@ static int split_to_ptes_pud_entry(pud_t *pudp, unsig=
-ned long addr,
->                 return -ENOMEM;
->
->         split_pud(pudp, pud, pmdp, false);
-> +       direct_map_count_split(PGTABLE_LEVEL_PUD);
->
->         return 0;
->  }
-> @@ -771,6 +792,7 @@ static int split_to_ptes_pmd_entry(pmd_t *pmdp, unsig=
-ned long addr,
->         if (pmd_cont(pmd))
->                 split_contpmd(pmdp);
->         split_pmd(pmdp, pmd, ptep, false);
-> +       direct_map_count_split(PGTABLE_LEVEL_PMD);
->
->         /*
->          * We have split the pmd directly to ptes so there is no need to
-> @@ -1424,6 +1446,8 @@ static void unmap_hotplug_pte_range(pmd_t *pmdp, un=
-signed long addr,
->                         flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
->                         free_hotplug_page_range(pte_page(pte),
->                                                 PAGE_SIZE, altmap);
-> +               } else {
-> +                       direct_map_count_update(PGTABLE_LEVEL_PTE, -1);
->                 }
->                 /* unmap_hotplug_range() flushes TLB for !free_mapped */
->         } while (addr +=3D PAGE_SIZE, addr < end);
-> @@ -1458,6 +1482,8 @@ static void unmap_hotplug_pmd_range(pud_t *pudp, un=
-signed long addr,
->                                 flush_tlb_kernel_range(addr, addr + PAGE_=
-SIZE);
->                                 free_hotplug_page_range(pmd_page(pmd),
->                                                         PMD_SIZE, altmap)=
-;
-> +                       } else {
-> +                               direct_map_count_update(PGTABLE_LEVEL_PMD=
-, -1);
->                         }
->                         /* unmap_hotplug_range() flushes TLB for !free_ma=
-pped */
->                         continue;
-> @@ -1489,6 +1515,8 @@ static void unmap_hotplug_pud_range(p4d_t *p4dp, un=
-signed long addr,
->                                 flush_tlb_kernel_range(addr, addr + PAGE_=
-SIZE);
->                                 free_hotplug_page_range(pud_page(pud),
->                                                         PUD_SIZE, altmap)=
-;
-> +                       } else {
-> +                               direct_map_count_update(PGTABLE_LEVEL_PUD=
-, -1);
->                         }
->                         /* unmap_hotplug_range() flushes TLB for !free_ma=
-pped */
->                         continue;
-> diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
-> index a2f5266b77b2..5e6782ef4b6c 100644
-> --- a/arch/arm64/mm/pageattr.c
-> +++ b/arch/arm64/mm/pageattr.c
-> @@ -9,6 +9,7 @@
->  #include <linux/sched.h>
->  #include <linux/vmalloc.h>
->  #include <linux/pageattr.h>
-> +#include <linux/proc_fs.h>
->
->  #include <asm/cacheflush.h>
->  #include <asm/pgtable-prot.h>
-> @@ -16,6 +17,18 @@
->  #include <asm/tlbflush.h>
->  #include <asm/kfence.h>
->
-> +#ifdef CONFIG_PROC_FS
-> +void arch_report_meminfo(struct seq_file *m)
-> +{
-> +       unsigned long levels =3D BIT(PGTABLE_LEVEL_PTE) | BIT(PGTABLE_LEV=
-EL_PMD);
-> +
-> +       if (pud_sect_supported())
-> +               levels |=3D BIT(PGTABLE_LEVEL_PUD);
-> +
-> +       cpa_report_meminfo(m, levels);
-> +}
-> +#endif
-> +
->  void arch_cpa_decode_leaf(struct cpa_leaf *leaf)
->  {
->         enum pgtable_level level =3D leaf->level;
->
-> --
-> 2.53.0
->
->
+diff --git a/drivers/ata/pata_macio.c b/drivers/ata/pata_macio.c
+index a11a1eae2ae8..ba946a4116c3 100644
+--- a/drivers/ata/pata_macio.c
++++ b/drivers/ata/pata_macio.c
+@@ -788,16 +788,8 @@ static void pata_macio_reset_hw(struct pata_macio_priv *priv, int resume)
+ 
+ 	/* If resuming a PCI device, restore the config space here */
+ 	if (priv->pdev && resume) {
+-		int rc;
+-
+ 		pci_restore_state(priv->pdev);
+-		rc = pcim_enable_device(priv->pdev);
+-		if (rc)
+-			dev_err(&priv->pdev->dev,
+-				"Failed to enable device after resume (%d)\n",
+-				rc);
+-		else
+-			pci_set_master(priv->pdev);
++		pci_set_master(priv->pdev);
+ 	}
+ 
+ 	/* On Kauai, initialize the FCR. We don't perform a reset, doesn't really
+@@ -898,7 +890,7 @@ static int pata_macio_do_suspend(struct pata_macio_priv *priv, pm_message_t mesg
+ 	 */
+ 	if (priv->pdev) {
+ 		pci_save_state(priv->pdev);
+-		pci_disable_device(priv->pdev);
++		pci_clear_master(priv->pdev);
+ 	}
+ 
+ 	/* Disable the bus on older machines and the cell on kauai */
+
+---
+base-commit: d8f7cc53ae072fb64f98d95e1acb7221a5fd6eae
+change-id: 20261201-s2p-d104-ea2574e74227
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
 
