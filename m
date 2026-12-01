@@ -1,83 +1,59 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85665606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:05:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0D4606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g3KF+qmv
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L5ePPUVr
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5MZ4y4Rz3dVq;
-	Wed, 02 Dec 2026 03:05:30 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::429"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141130;
-	cv=none; b=TmUq5fdzsL9dWjHvEX/FAZ4fiAv8JoNYxaHnr8Cp7bVRcMQMxhkjt0mxjvJ0vnvNFmHlTE6JlPexQkcS9osTKzd3YgkOqRph4q/46Rodj+0R0KOQ/taqJAJiTVNKB2YXE+Ruc4z1/HTiX5FsxYXuT+8E2oc21kZnlrEyHK2z1vrAIUevnoe4ZjugeJE47AfnKKtyPOvw0RioUOH3aIklBmZZU1L7mzmaDdNXkRTvq2giDWoh8BuLmLyd36J0ljw8HfYqrapwIWkSm9k+Ur8wmtapfkFjE5CJ2e6pzZnFryRUdX4vJmIgr+POtVUnGtVOn4IlaYuTVFWMHV6p/G4Apg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5Rb3b8bz3dWP;
+	Wed, 02 Dec 2026 03:08:59 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141339;
+	cv=none; b=lnMofjfobW/z+HNllORVhv1m1ZCHXY5BsxGsyEL8wNnxZJ1PPfPC3n/RIpa2UtRmeWxZjfESzakZ08ktTm4ZDVr1SGsgxOdpOkSDS+vnSgkKrHB8r8lR0xb9LiucLljG7yLS6+9tjYMnZyPO6yaZbwWQ/wqzjBjOiwyXVZYXvWW3lnWVKh8ZrCSZBywn2lrQt5UkGUI42fr67Y9EnHi4gUV6rDzjleHwaLVU9B7/U0OlITYTekx2tdHwLx87F/CM1u2/4CLi0lqVsf48NemHuoQckZj9sYC2FI69lRkAE6ZvA33l6xlWAP3TI0lHqclxwmpE625S5AuTRYl1csyU3A==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796141130; c=relaxed/relaxed;
-	bh=zAVRT55nik5NprNX8KkdQOoowvqWgiJUqnN8FDBXnQQ=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=lGRhp6MXqPATlQS0T77g1I4UmDPIaGtdfwguexvwdm+crj90GPF18g2KY+YpBX48wkRpCH+KPBRr5yeITpz6deqoTjd3YGvE4KM7Y/7y8fcfaWEZAcMgGCloYBh1T/0w66WgKrftw+LkpGg9I+xXsawtgphydF294k0ekmkSOyyHk8WxJly2MK+KSmRAYjXPVAiGNQnjwmos9DFK+5deHUTXtp2mi4niNbE5/mFn7FW0ipyP1LiXzN+P0P2hGkof8BBIf3irfMzIXciwWVMcMcn9mVjMebJVmVDu1Lc0YFOrPIunsWby+bno7/NKdbF0in0PCce9Pe6LFXQbElK5Ow==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de; dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g3KF+qmv; dkim-atps=neutral; spf=temperror (client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org) smtp.mailfrom=lukasstockner.de
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de
+	t=1796141339; c=relaxed/relaxed;
+	bh=5c2Tu/bYXK1MM5Zq4zZRN8aLL+8OIi7+MPwofOdsY40=;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=NeoGw5S8vzGQmCqWvLVwtovHTQaDFV1iqn8ButeFKFoC30gSrhrWawadSet3SkirxBmr5PaODuIaN/l/a7/cFE5g4bTEDUiBHxzxvk0bvMhTnvNIyxnZn1lNdoKK4VJzr3oN912+cf01yT++ikP+paWjBtK90KLzAnRL0UJVb3TQo5hUNJg7PnPUi60T/EvrL6xSiFzL+Ufgz90YdMXrZYbIPU0zDOK/RcbWTK27ZdSvYXi1uiolXcqnepWLVxTqOPFWYr5ru2vRiAaOQomMLE5znd14YTzkt+EqbgQvgnHIuOxwtUMSUnTPOXlcwwDI0jG6SCQMxVWSP+qL0NOCPA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L5ePPUVr; dkim-atps=neutral; spf=pass (client-ip=220.197.31.2; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g3KF+qmv;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L5ePPUVr;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=temperror (SPF Temporary Error: DNS Timeout) smtp.mailfrom=lukasstockner.de (client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com [IPv6:2a00:1450:4864:20::429])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=220.197.31.2; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5MX2pZcz3dTL
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:05:06 +1100 (AEDT)
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1925036f8f.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:05:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lukasstockner-de.20260707.gappssmtp.com; s=20260707; t=1796141102; x=1796745902; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zAVRT55nik5NprNX8KkdQOoowvqWgiJUqnN8FDBXnQQ=;
-        b=g3KF+qmv4R3qBrAR7hsGdZiaWfjnG++19dXQ75Qu3OLq8Vwgkb22ClGstgxRXUOIp0
-         IYg0zytdKiiEdsvfn4bqfqri9POec5TR00WaHYd5n7j6xkxrd+JLgkH6A80jLrVfvxDM
-         1sk85WSM44oBO3ny//KjaEmrLeg9BMQqgBtWQ0QL8qMMEymo1r3KOyKEtJg4X00MrtTa
-         71UF6+aaMZSBgnCnHfgZdhoKVNXXr4gOBBMotrDK15GDRESnbvUuP5ETOIRknRxAW/nf
-         JipNoImogaUkKyI7X/W+vyW03KobnZcF5NGPEqK/Xv52kvF4Xyzx7CROH6xKf3FDQ+qb
-         B6DA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141102; x=1796745902;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zAVRT55nik5NprNX8KkdQOoowvqWgiJUqnN8FDBXnQQ=;
-        b=UyVjcOsKSgOoNCabhVnhkR1aMa47yD+A8flbcqD53jwJCJnHZWaEhyUC7Y9DY+VMZR
-         8DmrPfuRUr/eqx5yD0K2jGX+lsZFlsRMZA4mZiCCkG/jjUGVhtUGUst0y/o4qicgfBbi
-         zgloZCv6m5iy3mlAdO6buogLLnL4QFG9ChxXXTutTBRxdx8TC75TeOIyHEw26YbmpqIs
-         JRtYV1UrV9kAGtwgAhtFvj389DrahLBEFunSjB0bG9AX/q+SZbr9jk4A7F11z+vjAe4Y
-         Jz+QL3mgKJz9GEf5TjKjEfPkZn3381bYj06c3TV6kZ/tdkU4crvvhw63Ut7V3So6cUii
-         h5QQ==
-X-Forwarded-Encrypted: i=1; AL+hErEP4dHkcZgMP9OxKaO5KdI8XFGMJFdWcmLP+maG9T5wPb1+nNtSZXAabJqqHeZLYtWN2YE8ggEyKuqC4IY=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+Iy1uPXloQy9x0w2RjilSzoIg54zGKbynhf1MjBPrVUp1iav9R
-	vCM13h/HqSAt+tXEUxYqVI2sP6DPlzdAuJYL2ZYriCjHSKz1/qI1sZ/LfJM07zpFP7Q=
-X-Gm-Gg: AZFdTZfY5TyY4S0yds2v/2VFw2DBaoEASoXSMum1L90/mjIRY/+ZUriAEaVwt12ej0O
-	VoKMrHgGhW6qvp5ymbLamp5estwWVMPufdQDp/5v8O7WcjYmt8elIKx3GxB4J9GWxxWxdvJ2uhI
-	DGHRFKKy2lJ0r2uIFGZZfUar/Yxaf73B+2Ey4x0cL0MqhARYXFYrkO6MPtXH9maPMQt7aaeEHKy
-	mOvPoBxHA2MOb/lCX6NcqBRSws5E6Lsa/YgkqTNrH6xXa21jIEkou3zI4zmE3Psfi3sdO1O3ymt
-	5NT7TzQgv2vMcAWF90A7T5NrdDwwofFjkZxUkPCqArFSv7/wu0dnIcZooep2+RL3/y6eTIchrpP
-	OI+bPpj095HIN0d1S3/1ry59yW1I5IZuOr5siiAklrHBgQdQs81nVaY6UDQxXm1umdE3TI+5cao
-	WNgxVMGDgQClzhhwar0bZyFzJ/wuXbQF3AEkgUdfkH/Yn3VDcuvUF+mYCPZqhqFIaRhn/zXSPvo
-	uKD3lIb26xwRVBnUQ/sW9kDts0H28bAWbjBWolfZWWTgYdn80gjUz6GC5a5+anjNgzBOpgNnuiv
-	NhnCvSTyxCt07IJKN9/fwCfovLNCiqMOVR+N4G+RIlUFNRgDvsQ4biEc4Jt48VDnvyDr5irbN+F
-	sZ/kgYmAtMqJiWFrbzg4FBI2agoR6ccxdunXrqyaTpsy8TvY/UJeeG8isOs9lLfc=
-X-Received: by 2002:a05:6000:2383:b0:492:aff5:da4d with SMTP id ffacd0b85a97d-4aa545e244fmr99816461f8f.7.1796141102295;
-        Tue, 01 Dec 2026 08:05:02 -0800 (PST)
-Received: from ?IPV6:2003:fe:ff05:c900:ea9c:25ff:fe6d:4397? (p200300feff05c900ea9c25fffe6d4397.dip0.t-ipconnect.de. [2003:fe:ff05:c900:ea9c:25ff:fe6d:4397])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm60412749f8f.46.2026.12.01.08.05.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 08:05:01 -0800 (PST)
-Message-ID: <3585827c-eb4b-49ed-9a5f-317586d227aa@lukasstockner.de>
-Date: Tue, 1 Dec 2026 17:05:01 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5RV2KS8z3dVv
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:08:51 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=5c
+	2Tu/bYXK1MM5Zq4zZRN8aLL+8OIi7+MPwofOdsY40=; b=L5ePPUVrRaYOCEBvNs
+	x3QjaxcFkBHIEzIDQU7iXSB6KuUoMteQQjvhZYPJGpdgIve7Q+h1fQEzxYTl83li
+	EvWM5+kSea3C9b43SINUpsIvmFlzsIgJKvVnsjq1xmhhqe3vGiprnS7KxGtaI7cg
+	lWA6szAhKOm2fvEGiMU+3J4IY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wCnhiPG8A5rZp69Lg--.25970S2;
+	Wed, 02 Dec 2026 00:07:35 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	ego@linux.vnet.ibm.com
+Cc: linux-pm@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] cpufreq: powernv: Free the P-state reverse map on init failure and exit
+Date: Wed,  2 Dec 2026 00:07:33 +0800
+Message-Id: <20261201160733.3570549-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -91,97 +67,75 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] powerpc32/bpf: don't fold MOV into instructions that
- use dst_reg
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- Hari Bathini <hbathini@linux.ibm.com>, bpf@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org
-Cc: Naveen N Rao <naveen@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
-References: <20261122194205.218543-1-lukas@lukasstockner.de>
- <20261122194205.218543-5-lukas@lukasstockner.de>
- <d0ad1f7a-28b2-4c10-9c5e-57fe2df585ba@kernel.org>
-Content-Language: en-US
-From: Lukas Stockner <lukas@lukasstockner.de>
-In-Reply-To: <d0ad1f7a-28b2-4c10-9c5e-57fe2df585ba@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-CM-TRANSID:_____wCnhiPG8A5rZp69Lg--.25970S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7trWUCr43KF4UGrWkJryUtrb_yoW8CrWrpF
+	WDu3y5K3y8tas7ta1avF48uF98uF1ku343W34fKw1SvFnxCF92ga4kGFyjqrWYkrWkuF1S
+	y3Wrt347Gw4DGaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piGjg7UUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7gjMO2sO8MgS2wAA3F
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+init_powernv_pstates() allocates hash entries to build the P-state
+reverse map. These entries are leaked if allocation fails partway
+through initialization, if subsequent chip initialization or cpufreq
+driver registration fails, or when the module is unloaded.
 
-On 11/28/26 7:32 PM, Christophe Leroy (CS GROUP) wrote:
-> 
-> I think you should do that instead:
-> 
-> diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-> index bfdc50740da8..a2ec60f2f5da 100644
-> --- a/arch/powerpc/net/bpf_jit_comp32.c
-> +++ b/arch/powerpc/net/bpf_jit_comp32.c
-> @@ -355,6 +355,10 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
->              insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1) {
->              src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
->              src2_reg_h = src2_reg - 1;
-> +            if (src_reg == dst_reg) {
-> +                src_reg = src2_reg;
-> +                src_reg_h = src2_reg_h;
-> +            }
->              ctx->idx = addrs[i - 1] / 4;
->          }
+Add a helper to free the reverse map and call it on all relevant
+initialization failure paths and during module exit.
 
-Good point, that's actually all it takes to handle this correctly (assuming everything else
-correctly handles src_reg2 etc, more on that below).
+Fixes: 332f0a01f0dd ("powernv-cpufreq: Fix pstate_to_idx() to handle non-continguous pstates")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+---
+ drivers/cpufreq/powernv-cpufreq.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
->>
->> In particular, this also happens for zero-extension MOVs inserted by the
->> verifier, where "r2 = r1; w2 = w2" becomes just "w2 = w2", so the actual
->> assignment is skipped.
-> 
-> What is w2 ?
-> 
-> Are you talking about the zero extension added by commit 8ecf3c1dab1c ("powerpc/bpf/32: Fix failing test_bpf tests") ? Maybe I missed something in that commit which was after commit 19daf0aef84f.
-> 
-> Or you are just talking about the /* special mov32 for zext */ ? This one is normally skipped by insn[i - 1].imm != 1
-w2 here is notation for the lower half of r2, so "w2 = w2" is supposed to be the special zext mov32, yes.
-insn[i - 1].imm != 1 only checks the first instruction (always mov), the case that crashed for us
-was a regular mov (imm == 0) followed by a zext mov32.
+diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
+index 9dee341b407e..b32cccd27b5c 100644
+--- a/drivers/cpufreq/powernv-cpufreq.c
++++ b/drivers/cpufreq/powernv-cpufreq.c
+@@ -1108,6 +1108,18 @@ static inline void unregister_all_notifiers(void)
+ 	unregister_reboot_notifier(&powernv_cpufreq_reboot_nb);
+ }
+ 
++static void free_pstate_revmap(void)
++{
++	struct pstate_idx_revmap_data *entry;
++	struct hlist_node *tmp;
++	unsigned int bucket;
++
++	hash_for_each_safe(pstate_revmap, bucket, tmp, entry, hentry) {
++		hash_del(&entry->hentry);
++		kfree(entry);
++	}
++}
++
+ static int __init powernv_cpufreq_init(void)
+ {
+ 	int rc = 0;
+@@ -1142,6 +1154,7 @@ static int __init powernv_cpufreq_init(void)
+ cleanup:
+ 	clean_chip_info();
+ out:
++	free_pstate_revmap();
+ 	pr_info("Platform driver disabled. System does not support PState control\n");
+ 	return rc;
+ }
+@@ -1152,6 +1165,7 @@ static void __exit powernv_cpufreq_exit(void)
+ 	cpufreq_unregister_driver(&powernv_cpufreq_driver);
+ 	unregister_all_notifiers();
+ 	clean_chip_info();
++	free_pstate_revmap();
+ }
+ module_exit(powernv_cpufreq_exit);
+ 
+-- 
+2.25.1
 
-> 
-> What about that instead:
-> 
-> diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-> index bfdc50740da8..842498efa414 100644
-> --- a/arch/powerpc/net/bpf_jit_comp32.c
-> +++ b/arch/powerpc/net/bpf_jit_comp32.c
-> @@ -352,9 +352,14 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
->          if (i && (BPF_CLASS(code) == BPF_ALU64 || BPF_CLASS(code) == BPF_ALU) &&
->              (BPF_CLASS(prevcode) == BPF_ALU64 || BPF_CLASS(prevcode) == BPF_ALU) &&
->              BPF_OP(prevcode) == BPF_MOV && BPF_SRC(prevcode) == BPF_X &&
-> -            insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1) {
-> +            insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1 &&
-> +            !insn[i - 1].off) {
->              src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
->              src2_reg_h = src2_reg - 1;
-> +            if (src_reg == dst_reg) {
-> +                src_reg = src2_reg;
-> +                src_reg_h = src2_reg_h;
-> +            }
->              ctx->idx = addrs[i - 1] / 4;
->          }
-
-Looks good, but it also needs a bunch of extra fixes because some of the code below
-doesn't use src2_reg correctly. For the zext mov32 case, it only zeroes dst_reg_h,
-so if dst_reg != src2_reg due to folding, the actual move is dropped).
-
-The review bot above also flagged more cases (and a jump corner case), so I'll
-follow up with a v2 series that has all these fixes.
-
-Thanks for the review!
 
