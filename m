@@ -2,69 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B40F606A325
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:03:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DC7606A338
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:03:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ebBWc3j2
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nAKX+jt5
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf9K21M43z3fD7;
-	Wed, 02 Dec 2026 06:03:34 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796151814;
-	cv=none; b=Zkqfw5C5NPsc46S7coBzFGJAGwQamuaMs8EFIV2WWwtWdSKWCVCfPdZvPC1Be1738+CYHrbb3q2XfrmLAbOGdWNYz/Ju95yS4/Qsl1JhpAKBnvDjJUItpLRdYWI6Kb3I0YRREfh1RqGlfRIRqJcGJx8wiDep/1JE0aVbBR5wKRCs054bXnOYFlqIOYC+nrhTSpKitgnZrvpMN0R64YRGoRKEmpr66lh4tHeNLQx31NwPgW4o4+ynug0OUcFfbR5JaVwvZiMGg8xlv1PMJekfcfyfMicoFRdWkXJ/tGzKqIl9hID0stfXVgi3cZ7ectBM+y59MQxq3y8N3HI/LPhKrQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf9K53NwJz3fCs;
+	Wed, 02 Dec 2026 06:03:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796151817;
+	cv=none; b=nb7agffV4VPMfhfZI3nNpUXG0kSMXu3UDqCBTX9Qqk9pzUSHFOtVxUboAdbQlX4UEcw6YfrBhvKDnhSrrYHtgB0c/naQl46wXsdio9Ni97dv58NE8j60O63G04HNay0TVHSEX4Y5bgsgy+YHvukAOfVFzTaOT9l1G/IN2Pc7iO7jJGugjqW2ED6/JGFDWi6q7idvpjapfufyKQ2S4jDLbjOoeWymh6MTNSLaXEPhiIlw15j1KZtp+VlB6+uitdX7OzfOZVV74D73fJsPfPoxEDgOGrAsX5xXbI7O3jxUKKwHTzHLkb9gbsAsvPfeJdAygLp1Ifl7x0kJ/eHo7HVrMw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796151814; c=relaxed/relaxed;
-	bh=KpgO2VxHrudC75MXSmdmc65q/SJj84PqW4DQ/vKfI7w=;
+	t=1796151817; c=relaxed/relaxed;
+	bh=uNgkh+XZyx1cGGlgNT7Uw1yvOyT/xRvpUWXtWlYY+og=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=DGDRjNKSYhZVOXIYaSsncGr1BkOBkIFPBq7I4vd5Mc+zsYx3R5xG7/m9Oe6gX0QHtlxuQEvuXkbw/slMrCqwOr4MPULSpeGcPCHJnEBJM70rFVa1KffB1Uria0O/4Hcyq2QNEtPB0zXdqElb6XAQ1sz/Zc7lnC0dKwiDuuFv7NIrwTAse2JCYFbhBHai05ap2jlauFmm05Ukn5Rlb+W/dmQ+qvh4vhOooURzA17J7tpCTv6vX6U57qV2WEKOUfgRCrRndGzWQhLXfARpaO+fnQ4tysVAlNiKuKrKF3EN4l3ZoQvpkAnzHWsCOaEwaQ++NFS499OibRCmH6Yxb1l/fQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ebBWc3j2; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 MIME-Version; b=XS73dmNGQZhw7tLzZ9sV9DpXXEwb9IrMIq9BseqyszbNifsK5oGX6tbMuoIVyyt2pYH0FE1QwtXzW478DrgtV/pwrffLjXxYVfFhsFNGK/WEoZLpXSAXw9vH/ko1Lw00Om0NAc5PX+X9TUwp1vnQeRtBhOSTv0QDvBuekV0ucPLbPIvbDOLJtkTNEUXpAAbRVC247wOe+kIUnMRXZRjTHUS8nE4SnBYiLnSwawLeNORocDifaG8lJ0hqknKWi5h8jO+tlO/tBOonPTBxNUzgDD2zsQskrq1Ew/B7d/trFWFCpwjtNsvxJhxV9HoP7RxZy7Wxe4tFYA3vtbNbnsIWlQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nAKX+jt5; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ebBWc3j2;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nAKX+jt5;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf9K11mQrz3fCs
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 06:03:33 +1100 (AEDT)
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F60vE495701;
-	Tue, 1 Dec 2026 19:03:06 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf9K4230Pz3fL6
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 06:03:36 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6865862244;
+	Tue, 1 Dec 2026 19:03:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=KpgO2VxHrudC75MXS
-	mdmc65q/SJj84PqW4DQ/vKfI7w=; b=ebBWc3j2iDbaCUmisnGPZcyagb7uf+ewu
-	L6FdGy3bAtsbePulsRO+Z4AGekYZxT2Em+g8dTz8hMWk44bZgCXFw4Jhi33xChHB
-	01ozQbPmxtk1UNXSuAcBHArpGBADHcShAcl/iAZ/pGMDS3i6NFTnoTtpYs2dyR2P
-	ur+T8YfRrfQtUReRwcsZSA6beKFxQ9P1AivtR7fhRtljuDYDBgYF/BBNkDiVTLqB
-	eqwJFFF6MGdDrYvRKQwZHeGkzeSlnjI+9sTEUe9xY53oQ2/ZE5FSvEsvHePgw8jP
-	GqznCRig3X8SO4aV6kXF5TX8Hmd4phAnRBN2qrN6u+OXxLNcleMog==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt6bcd-1
+	:mime-version:references:subject:to; s=pp1; bh=uNgkh+XZyx1cGGlgN
+	T7Uw1yvOyT/xRvpUWXtWlYY+og=; b=nAKX+jt5aR3ymojNtyJ8XrXVCj64JHwMQ
+	gE1LVkk+vySyQOl/XuoPnP4KEiwtC88bvMUV2dSBkUj77/ZDBe2/SN3diMPZqB8I
+	nx4z92o6MAdIoKyUU9rahmyYw5GuKLKCdS2RawzQbMbJv0r/DSOB25j6q29HZNt9
+	0Sw2dmwl4xmwafnyrqZmV3YEcm3VCah3k06Wper4BM5rToXlUHJ/eNIxMUfUWuYL
+	vC0J511FRFrRrnkEKSJs2Bdr3DgTZDzqYUcDfoEexdeCC/Wwh1w3I2p5s+mCu01j
+	ecbLwoAU2K7bCnwLP3vbNG4RtcRZob/V4j/J1kGX4vuIhwsUd1kdg==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchnt8w-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 19:03:05 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1ItkwM1019358;
-	Tue, 1 Dec 2026 19:03:04 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvjpb9-1
+	Tue, 01 Dec 2026 19:03:14 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1IqMlq1655463;
+	Tue, 1 Dec 2026 19:03:13 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnj199-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 19:03:04 +0000 (GMT)
+	Tue, 01 Dec 2026 19:03:13 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1J32o926411580
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1J3BT815991338
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 19:03:03 GMT
+	Tue, 1 Dec 2026 19:03:11 GMT
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AE04D5804B;
-	Tue,  1 Dec 2026 19:03:02 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 3F96958063;
+	Tue,  1 Dec 2026 19:03:11 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5F9E458059;
-	Tue,  1 Dec 2026 19:02:59 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id F3E4358059;
+	Tue,  1 Dec 2026 19:03:07 +0000 (GMT)
 Received: from localhost.localdomain (unknown [9.67.162.22])
 	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 19:02:59 +0000 (GMT)
+	Tue,  1 Dec 2026 19:03:07 +0000 (GMT)
 From: Mingming Cao <mmc@linux.ibm.com>
 To: netdev@vger.kernel.org
 Cc: Mingming Cao <mmc@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au,
@@ -74,9 +74,9 @@ Cc: Mingming Cao <mmc@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au,
         pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
         davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
         bjking1@linux.ibm.com, shaik.abdulla1@ibm.com, willemb@google.com
-Subject: [PATCH net-next v9 07/13] ibmveth: Add the MQ RX buffer submit hypercall
-Date: Tue,  1 Dec 2026 11:02:10 -0800
-Message-Id: <20261201190216.62407-8-mmc@linux.ibm.com>
+Subject: [PATCH net-next v9 09/13] ibmveth: Keep RX statistics per queue
+Date: Tue,  1 Dec 2026 11:02:12 -0800
+Message-Id: <20261201190216.62407-10-mmc@linux.ibm.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261201190216.62407-1-mmc@linux.ibm.com>
 References: <20261201190216.62407-1-mmc@linux.ibm.com>
@@ -96,30 +96,29 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: c2qZyB0wzDvmM9XxH7_U1s4K10DSoh4y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX5JLMCVKlvZcj
- nLOjF6miMpPvSnAcC/3ClFbfmiYacMrWSW5BzdTsMkDBCxGrqtFwKdHRBJu1YdusNY1zN8GKdTR
- ptI6kCzsSxUr83rkVdkSfgO8b/HdZ6H8tPPrRJPqJQ3064+cZmrZn/ukx2kwwFIFeGXOX30yauX
- 2/Rp0QN0MdRDilnl5ss268z8muwId2Lchyuvb1sfzwzKqXzdxxIz/04uCfwoXrzzU8CqTPRt6f7
- qrSFRitdbqdngQ5Cob6ikTsHJd8j9O4iJMrRGYET1hIdLuHCQ6WUM47Hi4LADcQeeoEnSetUiP7
- aXvMpUh9QG77FTS1oas/zzTuamp3BPUkXHg1SU00lOew2j6YB22YSaaBq0+tG7usw33XlJahDuw
- p/SslS0ymZdCXDExpaDdA8G5MJC282M5jvfoX8N1pIeHZMDeCxYQSvAmBv3aDLHfG8Oe2KLEqhs
- hBC4CksoifVTmRY3gQg==
-X-Proofpoint-GUID: stJ5iTfmqhui6kXy_AYJ-j0ud7AdAi_D
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX5zxXV5v+mztg
- geuyvqv1HpNlIxQUQZauX4hXuAqPJH0F415G0cYqQG4Os4l/CZn9+HF+Q5+f+Um+Va8HOIL7GxO
- XlWUcAhMafT/IeBEmqv9ZFJAA75CivE=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0f19ea cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX3DJLYt/AlCuZ
+ Y5cssNZbXvq0vL6bZJWHYKgAX8O0wu5PTV8YmRnRc/JdGMQdes5z9O+XEipA4hppAlfG507khXc
+ hCEGqBuwOODg/QYQx9Psd5Hj4dlvE+7YBBgqPINwewKeIkiqxqgSyAyc0NAwmXHdvuk1QSs5AF5
+ /B1P1IO20ln++jC0RmAdGaww/BwdcDOgdi2jUtnsVVVvIJekpM9VCBfBXcy3j2BFDKUZSHDMlTT
+ ELT2sQPZ68sKpn5Fm2+xoWoL2BK6iINCZz1z0ZI8noJBFDW+AeHO56oOn8ls/KcBdtD9pSq4+xp
+ y5zs0UgM8Fj8VSS3QAUFh9pQ0ocb3gEPww+McIaLMWvfs7GF9rqNF9os5PY3wiV7qtkOFu9gCQ0
+ Q6162ac/3j4pGcBUSzUcQQNLjiuoxvf/kRLZXB0/9TVGDlgbx5+gxSR4Hv/fIBOXN6TdT+UPKiF
+ C6llc7/u5nQ4Lt0HIVQ==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0f19f2 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=xXrIT8pzxLrnwlQScOQA:9
- a=O8hF6Hzn-FEA:10
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=9VROxe93scjML9i0UTYA:9
+X-Proofpoint-ORIG-GUID: bf5znC_4UKCxQXz7AqCqkYbAF7OXjf4_
+X-Proofpoint-GUID: PEWEjYpdROjpbVWfn_sziYRUjb6NVPTp
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX76mRFAJvNtaE
+ bDI0R5/2ys8kJU7u7W+swT8mak8MJ9ypf4+K2GuaxzZLx2wEYg7r4ScRrvhHCteUbLCV+3uYRaM
+ pfGNS3941cTfdNde7N+BoH7ZEZMfNuU=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010074
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -130,291 +129,469 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 This is preparation for multi-queue (MQ) RX; nothing sets multi_queue
-yet, so single-queue behavior does not change.
+yet. Single-queue behavior is unchanged apart from the drop_monitor
+note below.
 
-With MQ, every RX queue, queue 0 included, posts buffers with
-H_ADD_LOGICAL_LAN_BUFFERS_QUEUE against its handle. It packs two
-buffer addresses per argument, so one call carries up to 12 buffers
-instead of 8.
+The RX counters live in the adapter and in netdev->stats. With MQ,
+each RX queue's NAPI poll can run on another CPU at the same time,
+and unlocked increments of shared counters would lose counts.
 
-Add ibmveth_add_logical_lan_buffers(), which picks the hcall for the
-adapter's mode, and pass the queue index to replenish.
-IBMVETH_MAX_RX_PER_HCALL becomes 12 and sizes the descriptor array;
-the legacy hcall keeps its limit of 8 as IBMVETH_MAX_RX_REGULAR, which
-probe now uses.
+Move them into per-queue counters, as an earlier patch did for TX,
+each written only by its queue's NAPI poll or with that NAPI
+disabled. ndo_get_stats64 and ethtool -S sum them, and ethtool -S
+keeps its keys.
 
-An unexpected H_FUNCTION (hcall not supported) from the MQ hcall
-schedules a reset. Unlike the legacy batch hcall, it cannot disappear
-after Live Partition Migration, since PowerVM blocks migration to a
-host without MQ. If H_FUNCTION comes back after the reopen, the reset
-leaves the device down.
-
-As with the single queue today, a queue whose refill posts no buffer
-gets no further interrupt.
+Nothing writes netdev->stats any more. drop_monitor's summary mode
+reads dev->stats.rx_dropped directly, so it no longer reports ibmveth
+RX drops; ip -s link still counts them.
 
 Signed-off-by: Mingming Cao <mmc@linux.ibm.com>
 ---
- drivers/net/ethernet/ibm/ibmveth.c | 131 ++++++++++++++++++++++++-----
- drivers/net/ethernet/ibm/ibmveth.h |  41 ++++++++-
- 2 files changed, 151 insertions(+), 21 deletions(-)
+ drivers/net/ethernet/ibm/ibmveth.c | 144 +++++++++++++++++++++--------
+ drivers/net/ethernet/ibm/ibmveth.h |  29 ++++--
+ 2 files changed, 126 insertions(+), 47 deletions(-)
 
 diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
-index 1a9499438930..cafbed3d1512 100644
+index fbaa964c6963..e36c25609c62 100644
 --- a/drivers/net/ethernet/ibm/ibmveth.c
 +++ b/drivers/net/ethernet/ibm/ibmveth.c
-@@ -634,11 +634,81 @@ static inline void ibmveth_flush_buffer(void *addr, unsigned long length)
- 		asm("dcbf %0,%1,1" :: "b" (addr), "r" (offset));
+@@ -77,12 +77,14 @@ MODULE_PARM_DESC(old_large_send,
+ /**
+  * enum ibmveth_stat_src - where an ethtool -S counter is stored
+  * @IBMVETH_STAT_ADAPTER: plain u64 in struct ibmveth_adapter
++ * @IBMVETH_STAT_RX_QSUM: per-queue u64, summed over rx_qstats[]
+  * @IBMVETH_STAT_TX_QSUM: per-queue u64, summed over tx_qstats[]
+  *
+  * Counters live per queue so that queues never share a field.
+  */
+ enum ibmveth_stat_src {
+ 	IBMVETH_STAT_ADAPTER,
++	IBMVETH_STAT_RX_QSUM,
+ 	IBMVETH_STAT_TX_QSUM,
+ };
+ 
+@@ -94,6 +96,7 @@ struct ibmveth_stat {
+ };
+ 
+ #define IBMVETH_STAT_OFF(stat) offsetof(struct ibmveth_adapter, stat)
++#define IBMVETH_RXQ_OFF(stat) offsetof(struct ibmveth_rx_queue_stats, stat)
+ #define IBMVETH_TXQ_OFF(stat) offsetof(struct ibmveth_tx_queue_stats, stat)
+ 
+ /* Single writer per counter; lockless readers use READ_ONCE(). */
+@@ -103,25 +106,27 @@ struct ibmveth_stat {
+ 
+ #define IBMVETH_ADAPTER_STAT(key, field) \
+ 	{ key, IBMVETH_STAT_ADAPTER, IBMVETH_STAT_OFF(field) }
++#define IBMVETH_RXQ_STAT(key, field) \
++	{ key, IBMVETH_STAT_RX_QSUM, IBMVETH_RXQ_OFF(field) }
+ #define IBMVETH_TXQ_STAT(key, field) \
+ 	{ key, IBMVETH_STAT_TX_QSUM, IBMVETH_TXQ_OFF(field) }
+ 
+ /* Key names and order are user-visible: append only. */
+ static struct ibmveth_stat ibmveth_stats[] = {
+-	IBMVETH_ADAPTER_STAT("replenish_task_cycles", replenish_task_cycles),
+-	IBMVETH_ADAPTER_STAT("replenish_no_mem", replenish_no_mem),
+-	IBMVETH_ADAPTER_STAT("replenish_add_buff_failure",
+-			     replenish_add_buff_failure),
+-	IBMVETH_ADAPTER_STAT("replenish_add_buff_success",
+-			     replenish_add_buff_success),
+-	IBMVETH_ADAPTER_STAT("rx_invalid_buffer", rx_invalid_buffer),
+-	IBMVETH_ADAPTER_STAT("rx_no_buffer", rx_no_buffer),
++	IBMVETH_RXQ_STAT("replenish_task_cycles", replenish_task_cycles),
++	IBMVETH_RXQ_STAT("replenish_no_mem", replenish_no_mem),
++	IBMVETH_RXQ_STAT("replenish_add_buff_failure",
++			 replenish_add_buff_failure),
++	IBMVETH_RXQ_STAT("replenish_add_buff_success",
++			 replenish_add_buff_success),
++	IBMVETH_RXQ_STAT("rx_invalid_buffer", invalid_buffers),
++	IBMVETH_RXQ_STAT("rx_no_buffer", no_buffer_drops),
+ 	IBMVETH_ADAPTER_STAT("tx_map_failed", tx_map_failed),
+ 	IBMVETH_TXQ_STAT("tx_send_failed", send_failures),
+ 	IBMVETH_ADAPTER_STAT("fw_enabled_ipv4_csum", fw_ipv4_csum_support),
+ 	IBMVETH_ADAPTER_STAT("fw_enabled_ipv6_csum", fw_ipv6_csum_support),
+ 	IBMVETH_TXQ_STAT("tx_large_packets", large_packets),
+-	IBMVETH_ADAPTER_STAT("rx_large_packets", rx_large_packets),
++	IBMVETH_RXQ_STAT("rx_large_packets", large_packets),
+ 	IBMVETH_ADAPTER_STAT("fw_enabled_large_send", fw_large_send_support),
+ };
+ 
+@@ -252,6 +257,33 @@ ibmveth_free_filter_list(struct ibmveth_adapter *adapter)
+ 	}
  }
  
 +/**
-+ * ibmveth_add_logical_lan_buffers - Add receive buffers to hypervisor
++ * ibmveth_alloc_rx_qstats - Allocate per-queue RX statistics
 + * @adapter: ibmveth adapter structure
-+ * @descs: array of buffer descriptors to add
-+ * @filled: number of valid descriptors in the array
-+ * @buff_size: size of each buffer (multi-queue mode only)
-+ * @queue_index: RX queue index
 + *
-+ * Return: hypervisor return code
++ * Return: 0 on success, -ENOMEM on failure
 + */
-+static long ibmveth_add_logical_lan_buffers(struct ibmveth_adapter *adapter,
-+					    union ibmveth_buf_desc *descs,
-+					    int filled,
-+					    unsigned long buff_size,
-+					    int queue_index)
++static int ibmveth_alloc_rx_qstats(struct ibmveth_adapter *adapter)
 +{
-+	struct vio_dev *vdev = adapter->vdev;
-+	long rc;
++	adapter->rx_qstats = kcalloc(IBMVETH_MAX_RX_QUEUES,
++				     sizeof(*adapter->rx_qstats),
++				     GFP_KERNEL);
++	if (!adapter->rx_qstats)
++		return -ENOMEM;
 +
-+	/*
-+	 * The MQ hcall takes six ioba words (12 packed addresses). The
-+	 * legacy hcall takes eight descriptors. The argument lists below
-+	 * are written out by hand; keep the defines matched to those lists.
-+	 */
-+	static_assert(IBMVETH_MAX_RX_PER_HCALL == 12);
-+	static_assert(IBMVETH_MAX_RX_REGULAR == 8);
++	return 0;
++}
 +
-+	if (adapter->multi_queue) {
-+		unsigned long buffersznum = (buff_size << 32) | filled;
-+		unsigned long ioba[IBMVETH_MAX_RX_PER_HCALL / 2] = {0};
-+		unsigned long handle = adapter->queue_handle[queue_index];
-+		int i;
++/**
++ * ibmveth_free_rx_qstats - Free per-queue RX statistics
++ * @adapter: ibmveth adapter structure
++ */
++static void ibmveth_free_rx_qstats(struct ibmveth_adapter *adapter)
++{
++	kfree(adapter->rx_qstats);
++	adapter->rx_qstats = NULL;
++}
 +
-+		/* Even descriptors go in the high 32 bits of an ioba word,
-+		 * odd ones in the low 32 bits.
-+		 */
-+		for (i = 0; i < filled && i < IBMVETH_MAX_RX_PER_HCALL; i++) {
-+			int pair_idx = i / 2;
-+			int is_high = (i % 2 == 0);
-+
-+			if (is_high)
-+				ioba[pair_idx] = (unsigned long)
-+					descs[i].fields.address << 32;
-+			else
-+				ioba[pair_idx] |= descs[i].fields.address;
-+		}
-+
-+		rc = h_add_logical_lan_buffers_queue(vdev->unit_address,
-+						     handle,
-+						     buffersznum,
-+						     ioba[0], ioba[1], ioba[2],
-+						     ioba[3], ioba[4], ioba[5]);
-+	} else if (filled == 1) {
-+		rc = h_add_logical_lan_buffer(vdev->unit_address,
-+					      descs[0].desc);
-+	} else {
-+		/* Legacy 8-desc hcall; rx_buffers_per_hcall never exceeds
-+		 * IBMVETH_MAX_RX_REGULAR outside multi-queue mode.
-+		 */
-+		rc = h_add_logical_lan_buffers(vdev->unit_address,
-+					       descs[0].desc, descs[1].desc,
-+					       descs[2].desc, descs[3].desc,
-+					       descs[4].desc, descs[5].desc,
-+					       descs[6].desc, descs[7].desc);
-+	}
-+
-+	return rc;
+ /**
+  * ibmveth_alloc_tx_qstats - Allocate per-queue TX statistics
+  * @adapter: ibmveth adapter structure
+@@ -703,6 +735,14 @@ static long ibmveth_add_logical_lan_buffers(struct ibmveth_adapter *adapter,
+ 	return rc;
+ }
+ 
++static void ibmveth_count_add_fail(struct ibmveth_rx_queue_stats *qstats,
++				   bool no_mem)
++{
++	if (no_mem)
++		IBMVETH_STAT_INC(qstats->replenish_no_mem);
++	IBMVETH_STAT_INC(qstats->replenish_add_buff_failure);
 +}
 +
  /* replenish the buffers for a pool.  note that we don't need to
   * skb_reserve these since they are used for incoming...
   */
- static void ibmveth_replenish_buffer_pool(struct ibmveth_adapter *adapter,
--					  struct ibmveth_buff_pool *pool)
-+					  struct ibmveth_buff_pool *pool,
-+					  int queue_index)
+@@ -710,6 +750,8 @@ static void ibmveth_replenish_buffer_pool(struct ibmveth_adapter *adapter,
+ 					  struct ibmveth_buff_pool *pool,
+ 					  int queue_index)
  {
++	struct ibmveth_rx_queue_stats *qstats =
++		&adapter->rx_qstats[queue_index];
  	union ibmveth_buf_desc descs[IBMVETH_MAX_RX_PER_HCALL] = {0};
  	u32 remaining = pool->size - atomic_read(&pool->available);
-@@ -724,24 +794,16 @@ static void ibmveth_replenish_buffer_pool(struct ibmveth_adapter *adapter,
- 		if (!filled)
- 			break;
+ 	u64 correlators[IBMVETH_MAX_RX_PER_HCALL] = {0};
+@@ -735,7 +777,7 @@ static void ibmveth_replenish_buffer_pool(struct ibmveth_adapter *adapter,
+ 		for (filled = 0; filled < min(remaining, batch); filled++) {
+ 			index = pool->free_map[free_index];
+ 			if (WARN_ON(index == IBM_VETH_INVALID_MAP)) {
+-				adapter->replenish_add_buff_failure++;
++				ibmveth_count_add_fail(qstats, false);
+ 				netdev_info(adapter->netdev,
+ 					    "Invalid map index %u, reset\n",
+ 					    index);
+@@ -749,8 +791,7 @@ static void ibmveth_replenish_buffer_pool(struct ibmveth_adapter *adapter,
+ 				skb = netdev_alloc_skb(adapter->netdev,
+ 						       pool->buff_size);
+ 				if (!skb) {
+-					adapter->replenish_no_mem++;
+-					adapter->replenish_add_buff_failure++;
++					ibmveth_count_add_fail(qstats, true);
+ 					break;
+ 				}
  
--		/* single buffer case*/
--		if (filled == 1)
--			lpar_rc = h_add_logical_lan_buffer(vdev->unit_address,
--							   descs[0].desc);
--		else
--			/* Multi-buffer hcall */
--			lpar_rc = h_add_logical_lan_buffers(vdev->unit_address,
--							    descs[0].desc,
--							    descs[1].desc,
--							    descs[2].desc,
--							    descs[3].desc,
--							    descs[4].desc,
--							    descs[5].desc,
--							    descs[6].desc,
--							    descs[7].desc);
-+		lpar_rc = ibmveth_add_logical_lan_buffers(adapter, descs,
-+							  filled,
-+							  pool->buff_size,
-+							  queue_index);
- 		if (lpar_rc != H_SUCCESS) {
- 			dev_warn_ratelimited(dev,
--					     "RX h_add_logical_lan failed: filled=%u, rc=%lu, batch=%u\n",
-+					     "RX %s failed: filled=%u, rc=%lu, batch=%u\n",
-+					     adapter->multi_queue ?
-+					     "h_add_logical_lan_buffers_queue" :
-+					     "h_add_logical_lan",
- 					     filled, lpar_rc, batch);
- 			goto hcall_failure;
+@@ -759,7 +800,7 @@ static void ibmveth_replenish_buffer_pool(struct ibmveth_adapter *adapter,
+ 							  DMA_FROM_DEVICE);
+ 				if (dma_mapping_error(dev, dma_addr)) {
+ 					dev_kfree_skb_any(skb);
+-					adapter->replenish_add_buff_failure++;
++					ibmveth_count_add_fail(qstats, false);
+ 					break;
+ 				}
+ 
+@@ -819,7 +860,7 @@ static void ibmveth_replenish_buffer_pool(struct ibmveth_adapter *adapter,
  		}
-@@ -782,6 +844,21 @@ hcall_failure:
+ 
+ 		buffers_added += filled;
+-		adapter->replenish_add_buff_success += filled;
++		IBMVETH_STAT_ADD(qstats->replenish_add_buff_success, filled);
+ 		remaining -= filled;
+ 
+ 		memset(&descs, 0, sizeof(descs));
+@@ -842,7 +883,7 @@ hcall_failure:
+ 				pool->skbuff[index] = NULL;
+ 			}
  		}
- 		adapter->replenish_add_buff_failure += filled;
+-		adapter->replenish_add_buff_failure += filled;
++		IBMVETH_STAT_ADD(qstats->replenish_add_buff_failure, filled);
  
-+		/* PowerVM blocks LPM to a host without MQ support once probe
-+		 * has enabled multi-queue mode, so unlike the legacy batch
-+		 * hcall below, this hcall cannot disappear across migration.
-+		 * Reset on an unexpected H_FUNCTION rather than sit without
-+		 * buffers, link up.
-+		 */
-+		if (lpar_rc == H_FUNCTION && adapter->multi_queue) {
-+			dev_err_ratelimited(dev,
-+					    "MQ buffer add H_FUNCTION (q=%d, batch=%u), reset\n",
-+					    queue_index, batch);
-+			WRITE_ONCE(adapter->mq_hfunc, true);
-+			schedule_work(&adapter->work);
-+			break;
-+		}
-+
- 		/*
- 		 * If multi rx buffers hcall is no longer supported by FW
- 		 * e.g. in the case of Live Partition Migration
-@@ -839,7 +916,8 @@ static void ibmveth_replenish_task(struct ibmveth_adapter *adapter,
+ 		/* PowerVM blocks LPM to a host without MQ support once probe
+ 		 * has enabled multi-queue mode, so unlike the legacy batch
+@@ -890,16 +931,18 @@ hcall_failure:
+  * because there was not a buffer in the buffer list capable of holding
+  * the frame.
+  */
+-static void ibmveth_update_rx_no_buffer(struct ibmveth_adapter *adapter)
++static void ibmveth_update_rx_no_buffer(struct ibmveth_adapter *adapter,
++					int queue_index)
+ {
+ 	__be64 *p;
  
- 		if (pool->active &&
- 		    (atomic_read(&pool->available) < pool->threshold))
--			ibmveth_replenish_buffer_pool(adapter, pool);
-+			ibmveth_replenish_buffer_pool(adapter, pool,
-+						      queue_index);
+ 	/* NULL after ibmveth_leak_rx_memory(). */
+-	if (!adapter->buffer_list_addr[0])
++	if (!adapter->buffer_list_addr[queue_index])
+ 		return;
+ 
+-	p = adapter->buffer_list_addr[0] + 4096 - 8;
+-	adapter->rx_no_buffer = be64_to_cpup(p);
++	p = adapter->buffer_list_addr[queue_index] + 4096 - 8;
++	WRITE_ONCE(adapter->rx_qstats[queue_index].no_buffer_drops,
++		   be64_to_cpu(READ_ONCE(*p)));
+ }
+ 
+ /* replenish routine */
+@@ -908,7 +951,7 @@ static void ibmveth_replenish_task(struct ibmveth_adapter *adapter,
+ {
+ 	int i;
+ 
+-	adapter->replenish_task_cycles++;
++	IBMVETH_STAT_INC(adapter->rx_qstats[queue_index].replenish_task_cycles);
+ 
+ 	for (i = (IBMVETH_NUM_BUFF_POOLS - 1); i >= 0; i--) {
+ 		struct ibmveth_buff_pool *pool =
+@@ -920,7 +963,7 @@ static void ibmveth_replenish_task(struct ibmveth_adapter *adapter,
+ 						      queue_index);
  	}
  
- 	ibmveth_update_rx_no_buffer(adapter);
-@@ -1543,6 +1621,8 @@ static int ibmveth_close(struct net_device *netdev)
- 	netif_tx_disable(netdev);
+-	ibmveth_update_rx_no_buffer(adapter);
++	ibmveth_update_rx_no_buffer(adapter, queue_index);
+ }
  
- 	ibmveth_cleanup_rx_interrupts(adapter);
-+	WRITE_ONCE(adapter->mq_hfunc, false);
-+	adapter->mq_hfunc_reopened = false;
+ /* empty and free ana buffer pool - also used to do cleanup in error paths */
+@@ -1608,6 +1651,7 @@ out:
+ static int ibmveth_close(struct net_device *netdev)
+ {
+ 	struct ibmveth_adapter *adapter = netdev_priv(netdev);
++	int i;
+ 
+ 	/* change_mtu, pool sysfs, set_csum and set_tso call close() and
+ 	 * open() directly. If that open() fails, IFF_UP stays set and
+@@ -1626,7 +1670,8 @@ static int ibmveth_close(struct net_device *netdev)
+ 	adapter->mq_hfunc_reopened = false;
  
  	ibmveth_free_all_queues(adapter);
- 	ibmveth_update_rx_no_buffer(adapter);
-@@ -1578,8 +1658,19 @@ static void ibmveth_reset(struct work_struct *w)
- 	rtnl_lock();
+-	ibmveth_update_rx_no_buffer(adapter);
++	for (i = 0; i < adapter->num_rx_queues; i++)
++		ibmveth_update_rx_no_buffer(adapter, i);
+ 	ibmveth_free_buffer_pools(adapter);
+ 	ibmveth_cleanup_rx_resources(adapter);
+ 	ibmveth_free_filter_list(adapter);
+@@ -1904,9 +1949,23 @@ static int ibmveth_set_features(struct net_device *dev,
+ }
  
- 	if (netif_running(netdev)) {
-+		bool hfunc = READ_ONCE(adapter->mq_hfunc);
-+		bool give_up = hfunc && adapter->mq_hfunc_reopened;
+ /*
+- * Sum every slot, not just the live queues, so shrinking the queue
+- * count cannot make a counter go backwards.
++ * The RX and TX sums below add every slot, not just the live queues,
++ * so shrinking either queue count cannot make a counter go backwards.
+  */
++static u64 ibmveth_sum_rx_qstat(struct ibmveth_adapter *adapter, size_t off)
++{
++	u64 total = 0;
++	int i;
 +
- 		dev_close(netdev);
--		dev_open(netdev, NULL);
-+		/* Firmware that returns MQ H_FUNCTION again after a reopen
-+		 * would do so on every reopen; leave the device down rather
-+		 * than close and reopen forever.
-+		 */
-+		if (give_up)
-+			netdev_err(netdev,
-+				   "MQ buffer add H_FUNCTION again after reset, leaving device down\n");
-+		else if (!dev_open(netdev, NULL))
-+			adapter->mq_hfunc_reopened = hfunc;
- 	}
++	for (i = 0; i < IBMVETH_MAX_RX_QUEUES; i++) {
++		const u8 *q = (const u8 *)&adapter->rx_qstats[i];
++
++		total += READ_ONCE(*(const u64 *)(q + off));
++	}
++
++	return total;
++}
++
+ static u64 ibmveth_sum_tx_qstat(struct ibmveth_adapter *adapter, size_t off)
+ {
+ 	u64 total = 0;
+@@ -1927,6 +1986,8 @@ static u64 ibmveth_ethtool_adapter_stat(struct ibmveth_adapter *adapter,
+ 	const struct ibmveth_stat *stat = &ibmveth_stats[index];
  
- 	rtnl_unlock();
-@@ -2846,7 +2937,7 @@ static int ibmveth_probe(struct vio_dev *dev, const struct vio_device_id *id)
+ 	switch (stat->src) {
++	case IBMVETH_STAT_RX_QSUM:
++		return ibmveth_sum_rx_qstat(adapter, stat->off);
+ 	case IBMVETH_STAT_TX_QSUM:
+ 		return ibmveth_sum_tx_qstat(adapter, stat->off);
+ 	case IBMVETH_STAT_ADAPTER:
+@@ -2380,12 +2441,12 @@ static bool ibmveth_poll_recycle_invalid(struct net_device *netdev,
+ {
+ 	int rc;
  
- 	if (ret == H_SUCCESS &&
- 	    (ret_attr & IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT)) {
--		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_PER_HCALL;
-+		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_REGULAR;
- 		netdev_dbg(netdev,
- 			   "RX Multi-buffer hcall supported by FW, batch set to %u\n",
- 			    adapter->rx_buffers_per_hcall);
-diff --git a/drivers/net/ethernet/ibm/ibmveth.h b/drivers/net/ethernet/ibm/ibmveth.h
-index 398d3a862503..dd89f108e726 100644
---- a/drivers/net/ethernet/ibm/ibmveth.h
-+++ b/drivers/net/ethernet/ibm/ibmveth.h
-@@ -100,6 +100,40 @@ h_register_logical_lan_queue(unsigned long unit_address,
+-	adapter->rx_invalid_buffer++;
++	IBMVETH_STAT_INC(adapter->rx_qstats[queue_index].invalid_buffers);
+ 	netdev_dbg(netdev, "recycling invalid buffer\n");
+ 	rc = ibmveth_rxq_harvest_buffer(adapter, queue_index, correlator,
+ 					true);
+ 	if (unlikely(rc))
+-		netdev->stats.rx_dropped++;
++		IBMVETH_STAT_INC(adapter->rx_qstats[queue_index].dropped);
  	return rc;
  }
  
-+/**
-+ * h_add_logical_lan_buffers_queue - Add buffers to an RX queue by handle
-+ * @unit_address: Device unit address
-+ * @queue_handle: Queue handle from h_register_logical_lan_queue() or
-+ *		  h_register_logical_lan_with_handle() (queue 0)
-+ * @buffersznum: Buffer size (upper 32 bits) | count (lower 32 bits)
-+ * @ioba12: Buffer addresses 1 and 2 packed ((addr1 << 32) | addr2)
-+ * @ioba34: Buffer addresses 3 and 4 packed
-+ * @ioba56: Buffer addresses 5 and 6 packed
-+ * @ioba78: Buffer addresses 7 and 8 packed
-+ * @ioba910: Buffer addresses 9 and 10 packed
-+ * @ioba1112: Buffer addresses 11 and 12 packed
-+ *
-+ * Return: hypervisor return code
-+ */
-+static inline long h_add_logical_lan_buffers_queue(unsigned long unit_address,
-+						   unsigned long queue_handle,
-+						   unsigned long buffersznum,
-+						   unsigned long ioba12,
-+						   unsigned long ioba34,
-+						   unsigned long ioba56,
-+						   unsigned long ioba78,
-+						   unsigned long ioba910,
-+						   unsigned long ioba1112)
-+{
-+	unsigned long retbuf[PLPAR_HCALL9_BUFSIZE];
-+
-+	return plpar_hcall9(H_ADD_LOGICAL_LAN_BUFFERS_QUEUE,
-+			    retbuf, unit_address,
-+			    queue_handle, buffersznum,
-+			    ioba12, ioba34, ioba56,
-+			    ioba78, ioba910, ioba1112);
-+}
-+
+@@ -2400,7 +2461,7 @@ static void ibmveth_poll_drop_bad_frame(struct net_device *netdev,
+ 			   "bad RX frame offset %u length %u (buffer %u) on queue %d, dropping\n",
+ 			   off, len, room, queue_index);
+ 	ibmveth_rxq_harvest_buffer(adapter, queue_index, correlator, true);
+-	netdev->stats.rx_dropped++;
++	IBMVETH_STAT_INC(adapter->rx_qstats[queue_index].dropped);
+ }
+ 
  /**
-  * h_register_logical_lan_with_handle - Register primary queue and get handle
-  * @unit_address: Device unit address
-@@ -194,7 +228,8 @@ static inline long h_illan_attributes(unsigned long unit_address,
- #define IBMVETH_DEFAULT_QUEUES 8U
- #define IBMVETH_MAX_RX_QUEUES 1U
- #define IBMVETH_DEFAULT_RX_QUEUES 1U
--#define IBMVETH_MAX_RX_PER_HCALL 8U
-+#define IBMVETH_MAX_RX_REGULAR 8U
-+#define IBMVETH_MAX_RX_PER_HCALL 12U
+@@ -2416,6 +2477,7 @@ static void ibmveth_poll_deliver_frame(struct napi_struct *napi,
+ 				       struct net_device *netdev,
+ 				       int queue_index, u64 correlator)
+ {
++	struct ibmveth_rx_queue_stats *rxs = &adapter->rx_qstats[queue_index];
+ 	int length = ibmveth_rxq_frame_length(adapter, queue_index);
+ 	int offset = ibmveth_rxq_frame_offset(adapter, queue_index);
+ 	int csum_good = ibmveth_rxq_csum_good(adapter, queue_index);
+@@ -2430,7 +2492,7 @@ static void ibmveth_poll_deliver_frame(struct napi_struct *napi,
+ 	skb = ibmveth_rxq_get_buffer(adapter, queue_index, correlator);
+ 	if (unlikely(!skb)) {
+ 		ibmveth_rxq_advance(adapter, queue_index);
+-		netdev->stats.rx_dropped++;
++		IBMVETH_STAT_INC(rxs->dropped);
+ 		return;
+ 	}
  
- static int pool_size[] = { 512, 1024 * 2, 1024 * 16, 1024 * 32, 1024 * 64 };
- static int pool_count[] = { 256, 512, 256, 256, 256 };
-@@ -267,6 +302,10 @@ struct ibmveth_adapter {
- 	bool is_active_trunk;
- 	/* Set by a successful ibmveth_open(), cleared by ibmveth_close(). */
- 	bool opened;
-+	/* MQ buffer add returned H_FUNCTION; cleared by ibmveth_close(). */
-+	bool mq_hfunc;
-+	/* ibmveth_reset() reopened after mq_hfunc; cleared by ibmveth_close(). */
-+	bool mq_hfunc_reopened;
- 	unsigned int rx_buffers_per_hcall;
+@@ -2468,7 +2530,7 @@ static void ibmveth_poll_deliver_frame(struct napi_struct *napi,
+ 						correlator, true);
+ 		if (unlikely(rc)) {
+ 			dev_kfree_skb_any(new_skb);
+-			netdev->stats.rx_dropped++;
++			IBMVETH_STAT_INC(rxs->dropped);
+ 			return;
+ 		}
+ 		skb = new_skb;
+@@ -2476,7 +2538,7 @@ static void ibmveth_poll_deliver_frame(struct napi_struct *napi,
+ 		rc = ibmveth_rxq_harvest_buffer(adapter, queue_index,
+ 						correlator, false);
+ 		if (unlikely(rc)) {
+-			netdev->stats.rx_dropped++;
++			IBMVETH_STAT_INC(rxs->dropped);
+ 			return;
+ 		}
+ 		skb_reserve(skb, offset);
+@@ -2499,7 +2561,7 @@ static void ibmveth_poll_deliver_frame(struct napi_struct *napi,
+ 	    lrg_pkt || iph_check == 0xffff) {
+ 		if (!ibmveth_rx_mss_helper(skb, mss, lrg_pkt))
+ 			csum_good = 0;
+-		adapter->rx_large_packets++;
++		IBMVETH_STAT_INC(rxs->large_packets);
+ 	}
  
+ 	if (csum_good) {
+@@ -2509,8 +2571,8 @@ static void ibmveth_poll_deliver_frame(struct napi_struct *napi,
+ 
+ 	napi_gro_receive(napi, skb);	/* send it up */
+ 
+-	netdev->stats.rx_packets++;
+-	netdev->stats.rx_bytes += length;
++	IBMVETH_STAT_INC(rxs->packets);
++	IBMVETH_STAT_ADD(rxs->bytes, length);
+ }
+ 
+ static int ibmveth_poll(struct napi_struct *napi, int budget)
+@@ -2780,8 +2842,7 @@ static netdev_features_t ibmveth_features_check(struct sk_buff *skb,
+  * @dev: network device
+  * @stats: rtnl link statistics storage
+  *
+- * Sums per-queue tx_qstats into the rtnl counters; RX still comes from
+- * dev->stats.
++ * Sums per-queue rx_qstats and tx_qstats into the rtnl counters.
+  * Walk the full allocated arrays (not the live queue count) so shrinking
+  * channels cannot make the totals go backwards.
+  */
+@@ -2791,9 +2852,11 @@ static void ibmveth_get_stats64(struct net_device *dev,
+ 	struct ibmveth_adapter *adapter = netdev_priv(dev);
+ 	int i;
+ 
+-	stats->rx_packets = READ_ONCE(dev->stats.rx_packets);
+-	stats->rx_bytes = READ_ONCE(dev->stats.rx_bytes);
+-	stats->rx_dropped = READ_ONCE(dev->stats.rx_dropped);
++	for (i = 0; i < IBMVETH_MAX_RX_QUEUES; i++) {
++		stats->rx_packets += READ_ONCE(adapter->rx_qstats[i].packets);
++		stats->rx_bytes += READ_ONCE(adapter->rx_qstats[i].bytes);
++		stats->rx_dropped += READ_ONCE(adapter->rx_qstats[i].dropped);
++	}
+ 
+ 	for (i = 0; i < IBMVETH_MAX_QUEUES; i++) {
+ 		stats->tx_packets += READ_ONCE(adapter->tx_qstats[i].packets);
+@@ -2971,7 +3034,8 @@ static int ibmveth_probe(struct vio_dev *dev, const struct vio_device_id *id)
+ 			kobject_uevent(kobj, KOBJ_ADD);
+ 	}
+ 
+-	if (ibmveth_alloc_tx_qstats(adapter)) {
++	if (ibmveth_alloc_rx_qstats(adapter) ||
++	    ibmveth_alloc_tx_qstats(adapter)) {
+ 		rc = -ENOMEM;
+ 		goto err_put_pools;
+ 	}
+@@ -3006,6 +3070,7 @@ static int ibmveth_probe(struct vio_dev *dev, const struct vio_device_id *id)
+ err_put_pools:
+ 	ibmveth_put_pool_kobjs(adapter);
+ 	ibmveth_free_tx_qstats(adapter);
++	ibmveth_free_rx_qstats(adapter);
+ 	free_netdev(netdev);
+ 	return rc;
+ }
+@@ -3022,6 +3087,7 @@ static void ibmveth_remove(struct vio_dev *dev)
+ 	unregister_netdev(netdev);
+ 
+ 	ibmveth_free_tx_qstats(adapter);
++	ibmveth_free_rx_qstats(adapter);
+ 
+ 	free_netdev(netdev);
+ 	dev_set_drvdata(&dev->dev, NULL);
+diff --git a/drivers/net/ethernet/ibm/ibmveth.h b/drivers/net/ethernet/ibm/ibmveth.h
+index dd89f108e726..d45f173edda2 100644
+--- a/drivers/net/ethernet/ibm/ibmveth.h
++++ b/drivers/net/ethernet/ibm/ibmveth.h
+@@ -238,6 +238,26 @@ static int pool_active[] = { 1, 1, 0, 0, 1};
+ 
+ #define IBM_VETH_INVALID_MAP ((u16)0xffff)
+ 
++/*
++ * Per-queue RX counters, written only from this queue's NAPI poll or
++ * with its NAPI disabled. Readers take no lock; 64-bit accesses do not
++ * tear on PPC64, so writers use IBMVETH_STAT_INC()/IBMVETH_STAT_ADD()
++ * and readers READ_ONCE().
++ */
++struct ibmveth_rx_queue_stats {
++	u64 packets;
++	u64 bytes;
++	u64 large_packets;
++	u64 invalid_buffers;
++	u64 dropped;
++	/* PHYP's drop count from the buffer-list page. */
++	u64 no_buffer_drops;
++	u64 replenish_task_cycles;
++	u64 replenish_no_mem;
++	u64 replenish_add_buff_failure;
++	u64 replenish_add_buff_success;
++} ____cacheline_aligned_in_smp;
++
+ /* Per-queue TX counters; serialized by the stack's per-queue TX lock. */
+ struct ibmveth_tx_queue_stats {
+ 	u64 packets;
+@@ -311,16 +331,9 @@ struct ibmveth_adapter {
  	u64 fw_ipv6_csum_support;
+ 	u64 fw_ipv4_csum_support;
+ 	u64 fw_large_send_support;
+-	/* adapter specific stats */
+-	u64 replenish_task_cycles;
+-	u64 replenish_no_mem;
+-	u64 replenish_add_buff_failure;
+-	u64 replenish_add_buff_success;
+-	u64 rx_invalid_buffer;
+-	u64 rx_no_buffer;
+ 	u64 tx_map_failed;
+-	u64 rx_large_packets;
+ 
++	struct ibmveth_rx_queue_stats *rx_qstats;
+ 	struct ibmveth_tx_queue_stats *tx_qstats;
+ 
+ 	/* Ethtool settings */
 -- 
 2.50.1 (Apple Git-155)
 
