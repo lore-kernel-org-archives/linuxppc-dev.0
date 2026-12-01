@@ -2,95 +2,82 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20192606A331
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94367606A325
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e301P9s4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NdqZRZTJ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf9td4nCjz3fJk;
-	Wed, 02 Dec 2026 06:29:13 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::530" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796153353;
-	cv=pass; b=XAYNCQiA7F3CJbgOlL8x7JuYcaHmfMg/8id7DwfmCGB2iuNoeEPZBoVnzGu42s5h5A/twos8aUeMMTAVZKz+ie9KkeeKAUOqj3FWNTPsmeU+M94DbSw89FyoqsbMKRPQMyDyW1Ey4D653huxY4jiMXFbRGw9c05dTr0wwcwRn0lGBVcdIRqn8QPKAlkx7WaaoY313FKwj2bzHVj8ItfkS2wE+RQf6JMemDN5vMJzfijSRvywANbFZZkoQiMsw0kyyrIaeUcTL5qIyfU2F9XseRkRs3hdScL5QpW8rUnKbL6Tv4/qqTIMrtjtb7alct+dDSnDBHOgA+jNuOpQ8z6aIg==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796153353; c=relaxed/relaxed;
-	bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=J4R8rbzoGoo5973mugQcyRtsQ5rzpehdV9VT6ApTHAkQwiXi7zfhwPmaPmpLfvznAuTTP0VfHnzOpNuGWu4w/aeiqVlH2N9lLEmWnn8rg6FZMb/vwPphiOoRqLw3e22IcisIDTjjsG0aGEMqYrzeArSVyl69uUZeIH/10E9Lg8jbui3v8ZSwVfYeFtg8nV8HbGQd467QYcZp1uJcVv/8Vfa2fNyLcPvtKJoRwGXhy3+PmWN8/H/J2OSyh40yGPlXUUMf2XEyPp9/6qbBMV9oKp2caVOwcxpBrpvI0U0EYaBhxqwwYPcW31ljJJ6moe9Q4J3OQ11wZktmi8P0eAivug==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e301P9s4; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com; envelope-from=surenb@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfB3R0zGjz3fGR;
+	Wed, 02 Dec 2026 06:36:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796153811;
+	cv=none; b=oPWHr+xpi0QGtYKf2FEPVbdEaoS7GDz8tu0DhN+7OftfJSD2TJIbJvd9vNDspL0W4Fo+UqZDC3J5GPOlKu7+5iLVGFDYbRMhzICMHGzJIg0noWsm0wAawFoSwZw+csu4A+YeEBSHOEsVoRyiRsefscSPiKC5+Cf7t8ls0XnfitOphrvasMnkD6DtTWrcGVLHO1YnaQ2jddZ3GbpFYgL8HB0n8uX9p+fKWb2rldWw0xOS+Pw7753hJT6zuuTZmPcbGsQiAuWNm7TfDJEgO8XQkx3+FosNfucbCSy7x96bM0J1qjYb9Ta0ZC+WGJXbzm0CEAafLxkmNZZUIZQAEj+gew==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796153811; c=relaxed/relaxed;
+	bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=AuSJTp+HmBVdc/Gg2Jw16OtcoWSKNSZpP319CLsoZV4CvDLc9S3yimJ9m1YESbmv5p/0oOOC0ftyO41ULUd5A1L0GoZlKc34fRISCXy4IislhcjnjaPrkxh9WcwiY5Ylnk85hkrgjmetn5zZ05B/wiZKW+fyefngJdDw0/q9+LMOIZZ7oin38vdZ+X36XU4hEmj3Bj7o1TMoji0KDhbpq/usNT/ktLE9Tu/baTS/O67y8VgiJAdIwhCupxtQtPM5btactas3ohSv4wS1kj2a0mlOhbJjG5qmO2FM2CZNMDDDU4NugV/Z8fyIKsST6MzGOIhH0Ux+OlQK/Txqb/D+6A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NdqZRZTJ; dkim-atps=neutral; spf=pass (client-ip=198.175.65.11; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e301P9s4;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NdqZRZTJ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com; envelope-from=surenb@google.com; receiver=lists.ozlabs.org)
-Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com [IPv6:2a00:1450:4864:20::530])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=198.175.65.11; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf9tc03vpz3fHg
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 06:29:11 +1100 (AEDT)
-Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so1260a12.1
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 11:29:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796153347; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oPXUDxIlAgFZeKL0ry1aezRQbTXrGwAainDKBD8ZACOKoggacvOLL73eh7lhoUSsUn
-         aPmQvH0YyWWO+eHTyAyx2mm4k0FoklikYPHG1bYG+IuSPLaIVKy62aP8Emytos9Ua/ax
-         TLG2AH2HMfO2Y72jozYINhQSkouTYf90Zn4Gv3JzoMYYzK5549z0G0pKQv+UbolErkEl
-         +UbFuSnlE+28D+98c6PQgDxKDs1+ioCWUvSJ6ReImoPwuE5KUHqDY+oEZ6OujTAXKIPH
-         uwdA3p1eZeW6H9lS2Vz3JFs8PjFSZMy3EvSOgrLMTaVlJFq1e5ZpNCfUn22QjPvHC4kl
-         0p/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-        fh=nv4hmVG0hTjXjBzcDAuxhpo5E0Z5QxMq5W6HI+Nms5Q=;
-        b=SWn1v4oJtDg5tEFr+yTlLiyjZdEJOzMNSM/XtY3fy4bDw2fNYFsNwomWkArR4UplRF
-         ZZpXz8V+z4J73SZXYkA3tQ2ljC2zm473Zc+rT5Q7PYX14EIuQEj9C/LGB3tuiOzhaaS2
-         o6oO1ZHccJlFFOGHRDvm0R2j+HcUqtm07KK5W+eeioAvZKto+OUxwP9U1766Heev93df
-         atVLvOZni8oVyzeEKcIKFeMlBi1JY3jCC5+vFqvvDYLKHw0a8GzK3xwDRrWB6SttDR8/
-         2Ejb+m2OjfhbMBQOcuMxVDPK4tq20xWnAjGEySp172y/O7dP6wREQHB1mM9uBdKFfrhm
-         R50g==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfB3N0T5Cz3fFx
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 06:36:46 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796153347; x=1796758147; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-        b=e301P9s4Iv6WQhqCqR0wvhLk2zSMZoOjoIAEv8RV2CwpMOOR5QX178zM9BqVGmzzip
-         jDzm1sfG7DszG1sq7wL1ejbX0oNKW4ROaxTJl/WurHFFXBhAUMziSMQ8vvxLjZb+nu7s
-         xiYr4NGYbFRqGyONoJ9YrE+7vleyC0iGXAeNRIb5cQizATXtB2jOw5c1L2YcjafmVm9R
-         SJmF4LynQ6VWyD1ZUKKfXgOV6BAqIJX5xLM2iTm3hucHRSK1Ayn0Q8hiKslRqSE1bEn3
-         4qO+PZYNC1xt1Vy6CVxS+LnKbyKZAP2yXIqXbTTev3swo8QrWhD0ouidjxqEuEbDtV7A
-         mPDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796153347; x=1796758147;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-        b=yZoq+acgS08zOnv0yy2DvS29VeSJUyQxqpYCVe+8uOYNm4101ohwCPosGSjo40lYfd
-         X1fOoYcFQAmIv+kvOcWlpDrPELYgZkejWv1yLKzJQFXG841x1gaP7dB9kwjdnyIMogfn
-         W2xq7HEC3huoRABGjON6JRIWWHVWSmcC/urqWO9kbLDRvA0/i2KBolDwFnAE57O7+Fnr
-         XTBXkP4MzJqHqKn8odCs1R+eox+tnJiTeX/3ASXIstLHXhcghfs9eILo8IMgUGB6uvJv
-         FaB4oGkialhSnlwDfn5Hg3S8VK/lAtDPFjH1rHgdlmU5tD2ccmNK+aIUzFvmoEUJv6Fi
-         ImtQ==
-X-Forwarded-Encrypted: i=1; AL+hErEF/iOFXECIHihS0AoHUilo4XoB7kmcgHU9EZ0F60eWYlm4ucgAFus5MqmeBcUiMTP6cmz4yXsewIzySnQ=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/iU+2JQ9NAyxRQwjzhQPY92qFgHv7Et0RcF0/81LPstCNEtLAD
-	2ARJCVGN0p+ImnacfPx+jKVj7omN331VFk/0AbMXIBcBEGVIMwhXpnrSRzLTlEiGe6F4Z7aM2g6
-	G5PeGfDn3BDaq7ZOqXwohJ3lgmsyl+1NSXIUegmiV
-X-Gm-Gg: AZFdTZcTTuQcc0km7OGWF5XQAeVQkqDOHYI4rU/6U89fHptWXDLvJJJwj3LeXvo8hxO
-	KWWr5hwMdmniceMLIbuF1FATS/LPwwn3oJc6fb8dddwY55BJtiAiU3KyOpgHzUtBhnKVBL5EZT4
-	/ZBC+jM+mJl8hSPxQBzKBXBOrgdMW7dOGtiVGPOi5KC32RN/TDceQK8qwFrxxJIcz5GVngGZmMm
-	zpXAUOCeJ54iuqxNsAvbGvviuZtDAXTkmLHLrZ4Bck4wIgp76gGk3KGgumlsUAFAomRACQz95X9
-	jTbCZXStXAZS6hEjLqO5PIln3Z6hdblxP0hPSuZaaMrZiKJ9dMys17Ny6gV7B1Vh2Xsk7p8E4Y8
-	/MTcRxmAq6kh6jyC61Ykoatho4XfKzyFX3xMl6JQsP3/ntl1zY9cIXXQKQvmfj4Q2HWOOj+HmGY
-	Q6hukNqQ/qVukmxrc7YhyJzJtgOHA=
-X-Received: by 2002:aa7:d841:0:b0:6b5:65ef:440e with SMTP id
- 4fb4d7f45d1cf-6ba6edd314dmr633772a12.12.1796153346015; Tue, 01 Dec 2026
- 11:29:06 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796153808; x=1827689808;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=;
+  b=NdqZRZTJG1XmwMjHQ3AbCANhsQDhcIcd33MZ7seU26WpZx08vVWuRqVQ
+   rcDq4iEy37xEPNJqWFRUc9JKNuz3Uudsg4oZ2QY1/7DVc/fJED6H9a+MY
+   Tdzt9kdHfmkBsTQ3TUJWVftf6M+tr9i6LjnxGpXW28wlrGYN9nhAIAh5c
+   ggO6vV8geFuhPY9UfKfweQjFxJi015fJMZK+XCSmStaqrWz1XWt73cO7D
+   8+20WaD+3U28fgPWP7LsI91Y/E5hO4WgscuGsuBOl5V12TnrHq2cOKdPL
+   qVwN6lQRTs+0s0KVZgS6RWKpZlnJx9/4wdBckfm2LjbMJpPGIVqi0n531
+   Q==;
+X-CSE-ConnectionGUID: jWxbz8RUROaWs+P8IiNdig==
+X-CSE-MsgGUID: Q41i9FVbRZmQvollOlFuQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4944741"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4944741"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:36:43 -0800
+X-CSE-ConnectionGUID: QfXIuWg7Rf6iB8D/7RLJSA==
+X-CSE-MsgGUID: DTDYLRjPShqxDi43RW7bOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13305407"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa002.jf.intel.com with ESMTP; 01 Dec 2026 11:36:37 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYTeT-00000001djR-38CQ;
+	Tue, 01 Dec 2026 19:36:33 +0000
+Date: Wed, 2 Dec 2026 03:36:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, rostedt@goodmis.org, mhiramat@kernel.org,
+	mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
+	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
+	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+	npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to
+ __always_inline
+Message-ID: <20261202033105.e8mULFe5-lkp@intel.com>
+References: <20261201042201.3199928-23-song@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,73 +91,85 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261129202203.1183277-1-surenb@google.com> <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
-In-Reply-To: <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 1 Dec 2026 11:28:50 -0800
-X-Gm-Features: Aa3M54rUQgmXSqlzzdQy3_By1AolAevrwMKQbYZJlwBZEBAnZOKt3EjOImQmDOc
-Message-ID: <CAJuCfpGoBMP_+KyNHmgKWFJnah2_vcE3qAMmoVo3ZGyCcCakwg@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] mm: separate the fallback to mmap_lock from VM_FAULT_RETRY
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: akpm@linux-foundation.org, willy@infradead.org, ljs@kernel.org, 
-	liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, jannh@google.com, 
-	ziy@nvidia.com, baolin.wang@linux.alibaba.com, nico.pache@linux.dev, 
-	ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
-	lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, 
-	muchun.song@linux.dev, osalvador@suse.de, dave.hansen@linux.intel.com, 
-	luto@kernel.org, peterz@infradead.org, linux@armlinux.org.uk, 
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
-	ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	agordeev@linux.ibm.com, gerald.schaefer@linux.ibm.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 3:08=E2=80=AFAM David Hildenbrand (Arm) <david@kerne=
-l.org> wrote:
->
-> On 11/29/26 21:22, Suren Baghdasaryan wrote:
-> > VM_FAULT_RETRY is returned from the page fault path for two different
-> > reasons.  Usually it means that the fault handler had to drop its lock,
-> > typically to wait for something, and the fault has to be handled again.
-> > With per-VMA locks it is also returned when the fault can not be handle=
-d
-> > under the per-VMA lock at all and has to be handled under mmap_lock. Th=
-e
-> > architecture fault handlers can not tell these two cases apart, so ever=
-y
-> > VM_FAULT_RETRY from a fault handled under the per-VMA lock results in a
-> > retry under mmap_lock.
->
-> I think having a separate return value makes sense.
->
-> just wondering, whether something like
->
-> VM_FAULT_NEED_MM_LOCK
->
-> would be clearer while we are at it.
+Hi Song,
 
-I'm open to suggestions, hence marked it as RFC. To be clear, this is
-not urgent or critical. I just wanted to post it early to get some
-feedback.
-Thanks!
+kernel test robot noticed the following build errors:
 
->
-> --
-> Cheers,
->
-> David
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Song-Liu/x86-paravirt-Mark-native-pv_ops-helpers-notrace/20261130-202140
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261201042201.3199928-23-song%40kernel.org
+patch subject: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
+config: powerpc-randconfig-1000-20261201 (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202033105.e8mULFe5-lkp@intel.com/
+
+All error/warnings (new ones prefixed by >>):
+
+   In file included from arch/powerpc/boot/../../../lib/decompress_unxz.c:242,
+                    from arch/powerpc/boot/decompress.c:37:
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:511:24: error: expected ';' before 'void'
+     511 | static __always_inline void rc_normalize(struct rc_dec *rc)
+         |                        ^~~~
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:530:24: error: expected ';' before 'int'
+     530 | static __always_inline int rc_bit(struct rc_dec *rc, uint16_t *prob)
+         |                        ^~~
+   In file included from <command-line>:
+>> include/linux/compiler_attributes.h:59:83: error: unknown type name 'notrace'
+      59 | #define __always_inline                 inline __attribute__((__always_inline__)) notrace
+         |                                                                                   ^~~~~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:8: note: in expansion of macro '__always_inline'
+     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
+         |        ^~~~~~~~~~~~~~~
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:33: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'rc_bittree'
+     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
+         |                                 ^~~~~~~~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:568:24: error: expected ';' before 'void'
+     568 | static __always_inline void rc_bittree_reverse(struct rc_dec *rc,
+         |                        ^~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c: In function 'lzma_literal':
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:626:26: warning: implicit declaration of function 'rc_bittree'; did you mean 'rc_bit'? [-Wimplicit-function-declaration]
+     626 |                 symbol = rc_bittree(&s->rc, probs, 0x100);
+         |                          ^~~~~~~~~~
+         |                          rc_bit
+
+
+vim +/notrace +59 include/linux/compiler_attributes.h
+
+    45	
+    46	/*
+    47	 * Note: users of __always_inline currently do not write "inline" themselves,
+    48	 * which seems to be required by gcc to apply the attribute according
+    49	 * to its docs (and also "warning: always_inline function might not be
+    50	 * inlinable [-Wattributes]" is emitted).
+    51	 *
+    52	 * The compiler still emits an out-of-line copy of an __always_inline function
+    53	 * when its address is taken or when it has external linkage. These functions
+    54	 * are often used by code that must not be traced, so mark them notrace.
+    55	 *
+    56	 *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
+    57	 * clang: mentioned
+    58	 */
+  > 59	#define __always_inline                 inline __attribute__((__always_inline__)) notrace
+    60	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
