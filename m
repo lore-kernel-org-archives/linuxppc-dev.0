@@ -2,77 +2,77 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD18606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 11:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7279B606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 11:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EExg58RL
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PIq22KS7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdzt02VbNz3cZy;
-	Tue, 01 Dec 2026 22:58:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::633"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796126280;
-	cv=none; b=VC2IWaJWhp0VMWUfOA3dIqzxJy4c0sNu526SMORNVbZUXKzk/koWpkWsIJfqt4+W9oGxkhLsV/jQcYlY1q5XzWO11jAoWDHhJSAP0On5DpEDk5pULiS8YjeIRAipLHJY9/Dw1tRWoQGwluxsSPn4GOx4ugwrjr/VqSNGVgO8Uhvxbv84W5ipVoOWzsh7k/lCf42j47KSsTHEqH6Med1RRFSdY9pcUmfGb2NDzQLMkUluO34S8ipCUFtHqC1bag37SA8CNPsLUHnsXtGidieCch6HdTzmfRa++cB9Ly1Nd+UHBPNO93LShgSFtKtEkqotOokWcqA+WHFl6WcKRasDdA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdzt45Tqfz3ccL;
+	Tue, 01 Dec 2026 22:58:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::635"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796126284;
+	cv=none; b=nPcK3kxFABXqLehy9QlWxv3tp2bkmKttVIJJ4XzCLqBWqHHxsHqhgqZh/rZmuDHaQHRrgLDi0ZJlQ702Zvti107ELwIAbLMcau0x8nRePN67IKPcVRdpLaNl8ypY8Y506QPXBmu2boSdyhYWhzgU3CXnLFsWoREWd4Xc+jfgrgh7ai1RFVChOw2TOmIetZvKtp83QVsbpleCFSEb8zh4jEVZXNenmQ98VjBIrmdVbgGdUPSGOz99I/Y1ObkNfqdP06g97AuW5JVgN0yvmaTsGfv3zTfOEMc7Xd0Hb93E4nZwRT8G6eD9XVByhvk3CPiNB8028TZWEl5cXvjCcOVPqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796126280; c=relaxed/relaxed;
-	bh=mjwA5oPGcASt5Z07nxOBWQUtB+T3AD9hc3horpgGfeY=;
+	t=1796126284; c=relaxed/relaxed;
+	bh=DJ1dVGAQU4uBRla9cOTXWCKGURUGc6yjdCv7Z+hKr1Q=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=k5IcGhKtIOWRaOM9LqkyfZbPJOX/kSI4ygx0IZDksYMbwMtsuaoRafxqMUjXIcrnLKB6mBIALVJ+zEVpSLmn/UBRDuXuPq0d84p/7TGCo541zOKJBSa7rlG5+ggnnFKFw6Borq53xifa++QZnxIg8N8dKKpyVq3cgTL1YQopq6YNIAKjPuP60Io+tl+K8XL9RNdBp5WW8LBzmp7l0Y9o6KQA92DGPRp9MFsb3fdL3uert4WQV3Kz1pVmx/V4Gg1PK183HerFb7rcCvxnVWIfzuLhKZNHN2Wtyb1nKEYPh/6B2L0z6dlbeGxUKZWFc0iEUAxxiPMHEKB6vMA8HwCp+Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com; dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EExg58RL; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::633; helo=mail-pl1-x633.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org) smtp.mailfrom=bytedance.com
+	 MIME-Version; b=AD/zfKlfH18eQJh4VAltgGjv5OGsGID5ILCez+5ik8GDNqP1rsk3EPuAYSe7DLsWpsazgOZkw3peycQYmjVbgVZuRMEYB2CgSHwuLX3RgxQlGLXEUbdsvbc1ItJcIo5MioBBQx6cDrXINiWB8ujfS2NkAGp4p+2t2mRj1dvUJ1wXXNBTizQuXeWRZn0saRDUQU0h7HDkVo5HcHGyR8xFPev4H/YoIgTe2PedF5Bg/1rKX9s3woBF+2Qa6Z1MgGK4rx7/N6lqJygAeZ/QoSNC77MnaFqq/xuoVfI4GlCUoIQhznOX/QLHn8+kA6+vQuzFdFba0DFULvx5amIgGNlGlg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com; dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PIq22KS7; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::635; helo=mail-pl1-x635.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org) smtp.mailfrom=bytedance.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EExg58RL;
+	dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PIq22KS7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bytedance.com (client-ip=2607:f8b0:4864:20::633; helo=mail-pl1-x633.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x633.google.com (mail-pl1-x633.google.com [IPv6:2607:f8b0:4864:20::633])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bytedance.com (client-ip=2607:f8b0:4864:20::635; helo=mail-pl1-x635.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x635.google.com (mail-pl1-x635.google.com [IPv6:2607:f8b0:4864:20::635])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdzsz4FS0z3cTt
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 22:57:59 +1100 (AEDT)
-Received: by mail-pl1-x633.google.com with SMTP id d9443c01a7336-2f0426a65e0so65902425ad.3
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 03:57:59 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdzt40B3Zz3cWy
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 22:58:03 +1100 (AEDT)
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f045b921caso66584085ad.3
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 03:58:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796126277; x=1796731077; darn=lists.ozlabs.org;
+        d=bytedance.com; s=google; t=1796126282; x=1796731082; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mjwA5oPGcASt5Z07nxOBWQUtB+T3AD9hc3horpgGfeY=;
-        b=EExg58RLHWia4nULPV8c/Z1Razf3nF28ZelF3Tq5/Rnr93iyGXqwnHtU9K+ZgYRK/k
-         TKhahTVcVP0QUQ1coLYxKDJkyX6TCwqNEUAn6q+JQJMqS1odpk1i5NbiX8pAjcZPjtyV
-         EObDX4m/xQw4pIHZX7kJcvMdaCk1bSc5347aAJI4qdITLsiA8aDtxnMS+CmB9vpEmHds
-         Uj1lBB20i5HYCcW8wQhr7XS5vMoNMxYStPlxxMj8SFS4QA8ObRB5qsd5gRr3hC3bwsM9
-         Ov0Ih1n5WPjaTjfp6uazgTcGrG/e20uvR6ZQeWLR2pwcc6q03Z6QBpOtEfSiWJB909KO
-         Lupg==
+        bh=DJ1dVGAQU4uBRla9cOTXWCKGURUGc6yjdCv7Z+hKr1Q=;
+        b=PIq22KS76+x5UWpB2I9XfiXzi2PwKRHwxz4Hvz8Tr7YUTu2dHFKFnF9gsQrj34dGft
+         sAUJQSteM34PvoRQ0dm3APx5AGM35pHoXbjsE5nihksbo6VKCrQjtU0qh50zreer8XrS
+         xmSfzE2Mwjtb01T/hU1Q8EnsEY2i53+B9rUTV6/rbxQLdY7BSC/xMooVjg+lTFwIpBIe
+         2Vt0QE498ayWg2iT7fH6oOy74BfdACJRyYOpCCo03mqGSWWfytclA0pfkPgOfuzhmU13
+         AEgB5Sb9cW1/IWcCPSnOWpMZQQD51+yzpvZgWH9nlUATIiF7qXPgjzHmELUijKbSBPAM
+         yg9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126277; x=1796731077;
+        d=1e100.net; s=20260707; t=1796126282; x=1796731082;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mjwA5oPGcASt5Z07nxOBWQUtB+T3AD9hc3horpgGfeY=;
-        b=BuJgxdczO0jnMz49LjWlP13CyaIaqT0ZhsG+j0De3KFQFcKd9Xi+Rxq0b8d9qEXHjU
-         Jgv/LTaz1kbnm9JycaaE4wyZIpSpPdaUFpmEzRDrVLFRcTF6b9dYX9IAJNAdOusz1azx
-         Hf4IS23gEe2XOjcnxZiLKt01/AzM6YwTOWx8++j6PN/DVeFE28u5pX/axsgFTGuqUWMh
-         yJBgSARvyXDu3dxX9Dr68HW/nMlShRZtP76DGuIg/ksgqimyA29FlUuiiQjPMnDW9Aod
-         FvGzYF7kxEBzdYvjsPx5YB/EYCgGCHhXFXJvJDXuLgwScpkx+MVokAzOwMghv/UbeaQa
-         xGsA==
-X-Forwarded-Encrypted: i=1; AL+hErEAkybgZKYTq4wS2kuDcORYzKaytaftdMEVzNd4yXlUxEqs6a1V/93IzlTpn6qnI7yhDEbmlMLGnSCT1FM=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8ahf6BS/jv9lWzXXzdSc9RExRAzAAF+6AQnKk2Z7MGhUzB/HFr
-	rTrywq7Ld8B9bUOkXxvrwKJI7wxMet/dObr8BbIi7XGfku4+Sa7UGHl9NJd6wknHmxc=
-X-Gm-Gg: AZFdTZd2opAwBS1ymn+Nr7hv7QgajAkVBo9VjAf+oFGF0NjRQC7wIIMiNewMoTgHQYJ
-	yEa/zSgJ7npEDZwx2X/iHApHBhy739E3vmvWYo816/XP4xDnrHOf9XGfzsw0CrsB4zkLHRRu1ME
-	HGNb9HoZHStywd52MmWVy0fe2Vkwh5NtPE3H+C8gh9/8a8gKeQDySZ1L9huhq+CGObLxoCs4E6W
-	7YX5jJNbumV4ZzflIsbmh4KpdYJ35VP6ihjZQOeKzcbkoClHZzAFBFMmoCd9TnkUT0zrW/VFT+p
-	iglfh2PnH7MCCkC/tUjIr9K5INgXV/fjA3UIOjQYNr8sH81iE56ql/zUu6yoVi5kXBJnm0hjPVE
-	hs0pcV3qjVRqQ/9+T8GYBD/GvNCbwtzhyQjp+nGJfA+GWddTCWlU4jkCHeWVkJZKyJ0UaUzjsPu
-	SQ48HrNa7b0DTXcajyW0TFFTrL1ZpCKEzvvqL4Cqve6xtsA3k/BjC8HhepE4yXcOW0yznby0xIx
-	3PEczAHnK9Q6KFj/9+KE+pyr0+Vs73s8P6/pj/HsSZPof2MDblMXqTrSD6KGSAIMZnnctuaypQI
-	m3Het7gXpOpozfl36xsXGrdjPq0nVNjAYZXKO44oLd+NvMAAppc=
-X-Received: by 2002:a17:902:e542:b0:2ed:12af:13ab with SMTP id d9443c01a7336-2f03f2570admr334896595ad.60.1796126277241;
-        Tue, 01 Dec 2026 03:57:57 -0800 (PST)
+        bh=DJ1dVGAQU4uBRla9cOTXWCKGURUGc6yjdCv7Z+hKr1Q=;
+        b=oytd+epuwCIipAa+fjpK0MEloLdtYTq6II/WcYoF71pHTmKDHlnvwcAovYiXQUKA8n
+         tRiT6UZmneK48W1KmMhlcQixBUtc38BVwO4aQSuIiVceqzwi97S0xoCyaR1xoLzdQ2gM
+         XdENj2WLMyV+7tLEP0O74ANZe5YwwHLgScBpMfY/N8hK7GHZBkLUHtOG7h2F+MohlF78
+         Y3PdWerdtIUTeKROKhnTapmRChiPL5kxiP/mBtmouW6ijOKkBDEnN9jK6ULBRVcred1K
+         WktBKBQMX484itjMvDdWXFH6N6Rd8KikiFES9gJVme50BfiCUEZ85euQ8TFAzctM2R5u
+         8Nrg==
+X-Forwarded-Encrypted: i=1; AL+hErF3En7c0+rOMujZAa48Ex0N09HXQ9HG3BuncI7m028E43taZ5zeQkZj4jHXuHYOwm67kSxHbe+0nJjZrc0=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z93G3ZjnQyttyoqqmh1X6Bp9Vk36jMyKbCBUrSQgboV8p5g8q/6
+	rOnTJnKVhHsxk+2uGRusJgMIsONXpeLcJS0Te2TXf/t5xblMIKp8mnkRqWf/q9PIvI4=
+X-Gm-Gg: AZFdTZc5SAVA6v+XPBN7zdxpQM5aktLFm6+4fQTZEk/yz6/5HGhltqTAmCrLSmNvIGC
+	PxIfFFuDZV+Gpi7/zNtOSHB2REyK4dZ1G0UlliTQxInWKrpPKhsaNCTNdcxO8Pj0Pytn0tDcq1c
+	eYVetZTIppR8glJgW77FjAH3Ht4fVbMuL0mpSPQizdIYajPxZ0A9xjlr68sgzIcVFwOJ3IOKhXI
+	ip3u8hEW3VxQBpwvOfbbVzCx9TaO/vN1I/dF2zK6SuoklvNUvkLVFksEE57gbYcSTBXXag4MfQB
+	U7aE96xF5OK5loGTmkSUwdutPoVC3XMpUOPcGpHePrITxPYfAT5mX39THwuA5xJnNZIQRX5RCPY
+	4+rXKBPnFAoHf0CS+TJzVPw8bqdOTENpki7rOMgzfLxE12IOD6QQDrdnSF5IHa2nFvIDOgkphjm
+	buQsOMmR7Bw7YRISkBw/r6jBgz4HpBnaP8mscoOsrXECCTkQDmG9kVv9RmT1lKxGgYXu11cDUoF
+	o4kiufCcmEf3brZMVqZipC08xQMUtYryAD9/ingJoEQ7fny45oaT0P3RnOVcrFgs7AAOoN6CsJm
+	x3yBpRUFIKJWU7c1R3eJJ03BDNY0O0pZWBGIdQ1P8inhHNMR45A=
+X-Received: by 2002:a17:902:e80b:b0:2eb:1dd7:3aa4 with SMTP id d9443c01a7336-2f03f181759mr404851605ad.34.1796126281658;
+        Tue, 01 Dec 2026 03:58:01 -0800 (PST)
 Received: from n232-176-004.byted.org ([36.110.163.103])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm145746915ad.69.2026.12.01.03.57.51
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm145746915ad.69.2026.12.01.03.57.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:57:56 -0800 (PST)
+        Tue, 01 Dec 2026 03:58:01 -0800 (PST)
 From: Muchun Song <songmuchun@bytedance.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Mike Rapoport <rppt@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	linux-mm@kvack.org,
 	linuxppc-dev@lists.ozlabs.org,
 	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH 2/7] mm/sparse-vmemmap: align page-table helpers with core MM
-Date: Tue,  1 Dec 2026 19:56:46 +0800
-Message-ID: <20261201115651.3400202-3-songmuchun@bytedance.com>
+Subject: [PATCH 3/7] mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
+Date: Tue,  1 Dec 2026 19:56:47 +0800
+Message-ID: <20261201115651.3400202-4-songmuchun@bytedance.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261201115651.3400202-1-songmuchun@bytedance.com>
 References: <20261201115651.3400202-1-songmuchun@bytedance.com>
@@ -111,198 +111,115 @@ Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Core MM page-table allocators take a parent entry and address and return
-the next-level entry. The sparse-vmemmap helpers instead return the entry
-they just populated, leaving the following helper to derive the next
-level.
+Generic vmemmap population rejects existing PTEs in optimized tail
+ranges, even when they already map the expected shared tail page.
+On PowerPC with 64 KiB pages, multiple sparsemem sections can share
+one vmemmap PTE, so successive section population may encounter an
+existing shared tail mapping.
 
-Make each intermediate helper take the entry it populates and return the
-next-level entry, matching the core MM convention. No functional change
-is intended.
+Allow an existing optimized PTE to be reused only when it maps the
+expected shared tail page, without acquiring another reference.
+This is needed before PowerPC radix can switch to the generic HVO
+vmemmap population path.
+
+Factor this handling into a separate helper to ease a later move of
+the generic vmemmap optimization code into a dedicated source file.
 
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 ---
- mm/sparse-vmemmap.c | 80 +++++++++++++++++++++------------------------
- 1 file changed, 37 insertions(+), 43 deletions(-)
+ mm/sparse-vmemmap.c | 48 +++++++++++++++++++++++++--------------------
+ 1 file changed, 27 insertions(+), 21 deletions(-)
 
 diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index 5224eb4d8cf0..4ac4c09b1bf8 100644
+index 4ac4c09b1bf8..6ec0cac8eab6 100644
 --- a/mm/sparse-vmemmap.c
 +++ b/mm/sparse-vmemmap.c
-@@ -282,10 +282,9 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
- 	return page_address(page);
+@@ -235,15 +235,14 @@ void __meminit section_vmemmap_optimization_disable(unsigned long start,
  }
+ #endif
  
--static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, int node,
+-static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
 -		struct vmem_altmap *altmap)
-+static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
-+		int node, struct vmem_altmap *altmap)
++static int __meminit vmemmap_optimizable_pte_populate(pte_t *pte,
++		unsigned long addr, int node)
  {
--	pte_t *pte = pte_offset_kernel(pmd, addr);
- 	unsigned long pfn = page_to_pfn((struct page *)addr);
- 	const unsigned int order = pfn_to_section_compound_order(pfn);
++	const unsigned long pfn = page_to_pfn((struct page *)addr);
++	const unsigned int order = pfn_to_section_compound_order(pfn);
++	pte_t entry = ptep_get(pte);
+ 	struct zone *zone;
+ 	struct page *page;
+-	const unsigned int order = pfn_to_section_compound_order(pfn);
+-
+-	if (!vmemmap_optimizable_pfn(pfn, order))
+-		return vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
  
-@@ -294,7 +293,7 @@ static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, in
- 		void *p = vmemmap_alloc_pte(pfn, node, altmap);
- 
- 		if (!p)
--			return NULL;
-+			return -ENOMEM;
- 
- 		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
- 		/* Map the shared tail page as read-only to catch illegal writes. */
-@@ -302,8 +301,8 @@ static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, in
- 			entry = pte_wrprotect(entry);
- 		set_pte_at(&init_mm, addr, pte, entry);
- 	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
+ 	/*
+ 	 * Before slab is available, vmemmap optimization is used for early
+@@ -257,7 +256,10 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
+ 	zone = slab_is_available() ? device_zone(node) : pfn_to_zone(pfn, node);
+ 	page = vmemmap_shared_tail_page(order, zone);
+ 	if (!page)
 -		return NULL;
--	return pte;
 +		return -ENOMEM;
++
++	if (!pte_none(entry))
++		return pte_page(entry) == page ? 0 : -EOPNOTSUPP;
+ 
+ 	/*
+ 	 * During early vmemmap population, the shared tail vmemmap backing
+@@ -277,31 +279,35 @@ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
+ 	 * vmemmap if another reference cannot be acquired.
+ 	 */
+ 	if (slab_is_available() && !try_get_page(page))
+-		return NULL;
++		return -EOVERFLOW;
++
++	/* Map the shared tail page as read-only to catch illegal writes. */
++	entry = pfn_pte(page_to_pfn(page), PAGE_KERNEL_RO);
++	set_pte_at(&init_mm, addr, pte, entry);
+ 
+-	return page_address(page);
 +	return 0;
  }
  
- static __ref void *vmemmap_pgtable_alloc(int node)
-@@ -319,26 +318,23 @@ static __ref void *vmemmap_pgtable_alloc(int node)
- 	return pgtable;
- }
- 
--static pmd_t * __meminit vmemmap_pmd_populate(pud_t *pud, unsigned long addr, int node)
-+static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int node)
+ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
+ 		int node, struct vmem_altmap *altmap)
  {
--	pmd_t *pmd = pmd_offset(pud, addr);
-+	if (slab_is_available())
-+		return pte_alloc_kernel(pmd, addr);
-+
- 	if (pmd_none(*pmd)) {
--		if (slab_is_available()) {
--			if (!pte_alloc_kernel(pmd, addr))
--				return NULL;
--		} else {
--			pte_t *pte = vmemmap_pgtable_alloc(node);
-+		pte_t *pte = vmemmap_pgtable_alloc(node);
+-	unsigned long pfn = page_to_pfn((struct page *)addr);
++	const unsigned long pfn = page_to_pfn((struct page *)addr);
+ 	const unsigned int order = pfn_to_section_compound_order(pfn);
++	pte_t entry;
++	void *vaddr;
  
--			kernel_pte_init(pte);
--			pmd_populate_kernel(&init_mm, pmd, pte);
--		}
-+		kernel_pte_init(pte);
-+		pmd_populate_kernel(&init_mm, pmd, pte);
- 	}
--	return pmd;
-+
-+	return pte_offset_kernel(pmd, addr);
- }
+-	if (pte_none(ptep_get(pte))) {
+-		pte_t entry;
+-		void *p = vmemmap_alloc_pte(pfn, node, altmap);
++	if (vmemmap_optimizable_pfn(pfn, order))
++		return vmemmap_optimizable_pte_populate(pte, addr, node);
  
--static pud_t * __meminit vmemmap_pud_populate(p4d_t *p4d, unsigned long addr, int node)
-+static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int node)
- {
--	pud_t *pud = pud_offset(p4d, addr);
- 	if (pud_none(*pud)) {
- 		pmd_t *pmd;
- 
-@@ -354,12 +350,12 @@ static pud_t * __meminit vmemmap_pud_populate(p4d_t *p4d, unsigned long addr, in
- 		smp_wmb(); /* See comment in pmd_install(). */
- 		pud_populate(&init_mm, pud, pmd);
- 	}
--	return pud;
-+
-+	return pmd_offset(pud, addr);
- }
- 
--static p4d_t * __meminit vmemmap_p4d_populate(pgd_t *pgd, unsigned long addr, int node)
-+static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int node)
- {
--	p4d_t *p4d = p4d_offset(pgd, addr);
- 	if (p4d_none(*p4d)) {
- 		pud_t *pud;
- 
-@@ -375,12 +371,12 @@ static p4d_t * __meminit vmemmap_p4d_populate(pgd_t *pgd, unsigned long addr, in
- 		smp_wmb(); /* See comment in pmd_install(). */
- 		p4d_populate_kernel(addr, p4d, pud);
- 	}
--	return p4d;
-+
-+	return pud_offset(p4d, addr);
- }
- 
--static pgd_t * __meminit vmemmap_pgd_populate(unsigned long addr, int node)
-+static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int node)
- {
--	pgd_t *pgd = pgd_offset_k(addr);
- 	if (pgd_none(*pgd)) {
- 		p4d_t *p4d;
- 
-@@ -395,7 +391,8 @@ static pgd_t * __meminit vmemmap_pgd_populate(unsigned long addr, int node)
- 		smp_wmb(); /* See comment in pmd_install(). */
- 		pgd_populate_kernel(addr, pgd, p4d);
- 	}
--	return pgd;
-+
-+	return p4d_offset(pgd, addr);
- }
- 
- int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
-@@ -408,21 +405,21 @@ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
- 	pte_t *pte;
- 
- 	for (unsigned long addr = start; addr < end; addr += PAGE_SIZE) {
--		pgd = vmemmap_pgd_populate(addr, node);
--		if (!pgd)
+-		if (!p)
 -			return -ENOMEM;
--		p4d = vmemmap_p4d_populate(pgd, addr, node);
-+		pgd = pgd_offset_k(addr);
-+		p4d = vmemmap_pgd_populate(pgd, addr, node);
- 		if (!p4d)
- 			return -ENOMEM;
--		pud = vmemmap_pud_populate(p4d, addr, node);
-+		pud = vmemmap_p4d_populate(p4d, addr, node);
- 		if (!pud)
- 			return -ENOMEM;
--		pmd = vmemmap_pmd_populate(pud, addr, node);
-+		pmd = vmemmap_pud_populate(pud, addr, node);
- 		if (!pmd)
- 			return -ENOMEM;
--		pte = vmemmap_pte_populate(pmd, addr, node, altmap);
-+		pte = vmemmap_pmd_populate(pmd, addr, node);
- 		if (!pte)
- 			return -ENOMEM;
-+		if (vmemmap_pte_populate(pte, addr, node, altmap))
-+			return -ENOMEM;
- 		vmemmap_verify(pte, node, addr, addr + PAGE_SIZE);
- 	}
++	if (!pte_none(ptep_get(pte)))
++		return 0;
  
-@@ -459,21 +456,18 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
- 		unsigned long pfn = page_to_pfn((struct page *)addr);
- 		const struct mem_section *ms = __pfn_to_section(pfn);
- 
--		next = pmd_addr_end(addr, end);
--
--		pgd = vmemmap_pgd_populate(addr, node);
--		if (!pgd)
--			return -ENOMEM;
--
--		p4d = vmemmap_p4d_populate(pgd, addr, node);
-+		pgd = pgd_offset_k(addr);
-+		p4d = vmemmap_pgd_populate(pgd, addr, node);
- 		if (!p4d)
- 			return -ENOMEM;
--
--		pud = vmemmap_pud_populate(p4d, addr, node);
-+		pud = vmemmap_p4d_populate(p4d, addr, node);
- 		if (!pud)
- 			return -ENOMEM;
-+		pmd = vmemmap_pud_populate(pud, addr, node);
-+		if (!pmd)
-+			return -ENOMEM;
- 
--		pmd = pmd_offset(pud, addr);
-+		next = pmd_addr_end(addr, end);
- 		if (pmd_none(pmdp_get(pmd)) && !section_vmemmap_optimizable(ms)) {
- 			void *p;
+-		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
+-		/* Map the shared tail page as read-only to catch illegal writes. */
+-		if (vmemmap_optimizable_pfn(pfn, order))
+-			entry = pte_wrprotect(entry);
+-		set_pte_at(&init_mm, addr, pte, entry);
+-	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
++	vaddr = vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
++	if (!vaddr)
+ 		return -ENOMEM;
++	entry = pfn_pte(PHYS_PFN(__pa(vaddr)), PAGE_KERNEL);
++	set_pte_at(&init_mm, addr, pte, entry);
++
+ 	return 0;
+ }
  
 -- 
 2.54.0
