@@ -1,105 +1,68 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDB2606A325
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 07:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E035606A325
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 09:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MRL7BMQM;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UxbBD+9n;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MRL7BMQM;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UxbBD+9n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f72j8zx1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdtW444MCz3cGb;
-	Tue, 01 Dec 2026 18:56:16 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a07:de40:b251:101:10:150:64:1"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796111776;
-	cv=none; b=P+uesuG0gJTW/mhhQfHJar8RyemtVGT56t87UpH2JxSNJod+6dxl8d45aN3gXW1mlbicQXF+ZlWX69N9iVktAEdQ0Moa9PdIibaJrMtc1P5IMcl/7KZxUzu321w1wSm1MNcuM6IsRM799BEzxBy0Aj8K6zfhk2iOKnvXlm3YIjLz4xJnRW+1ttecYWTkKteSZag3JALjYO0FOxqXlfoFacAoeszJHKApjyS+b4cJS1mcE8VFc5zLoAsGtidCY/wnooIqcNJZqga6AAHKkRpwtNdUKPBymuXawwGzqbgCCdzmElUG23Bcc2IVjPU5D5NuIF81ans6v+MXfP73GBXHEA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdw7t2Cykz3cHS;
+	Tue, 01 Dec 2026 20:09:46 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796116186;
+	cv=none; b=IrL29szaJVMKhh7G8TrMgLFvjiHbEJvuEN7lPXPiGPjvh3f3VzwqdQctrmttm1QQoKQPKURBBdnb5CiyyUxC0heA5qJjwcOHsQqEFdZ7U1rij2Rjd+5hWp0WnNMoPEQwMSB1T9s3GN0cblbh0VPS0oZypeLAorfL7OXxpZLuALFJI4Cq5SU5LE7MN4edXXLuJfkLLV+tUFH57Y2D2v8uTnjhXjXKnOXXWo/z11kNb+6RzgUIyBp/oIuvcUMU2qIkJpAtfernhKQ9mHi04si87bAGjYHgrvKtPdQi80t8U5cG+Rc74IsrzzASiCbH1G9zRPFyFEo1C3fINYUmCqhjDQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796111776; c=relaxed/relaxed;
-	bh=zLE/5wjOCuUcHrc6UsuCUBeuNna1B/GRGFKoHGzz620=;
-	h=Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=RrnRIBAg681z+uR+5kp+xcX0tiKBGAQ65SutlZEd07W0iQfzbjWRyG7c+st371TuIZP6PHqnpyexareNl9864J3d4V/s4lp24cOm12g2c8A0XjZqPabjXdvn4uM4z+Sc7PATCsXw/8pBR5tv3VHSGG97k55m0G5kOhPEp0eB05X6uk9fpcE0yGfp0ZHhJlvkDqMsxKbV+B4iRTM6VLTfr68m7v15bfT+mG55ewmeERMWbbZPfvPMFUqN3IdRDQ6TiyxWxdAtsmqJGLypzIH8eFVPb5OdgMXrA4GC8S+VoDhuYWfbJ1Or9lE2aiNjhgS8w38YNddSR1u76tQZdkP6GA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=suse.de; dkim=pass (1024-bit key; unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MRL7BMQM; dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UxbBD+9n; dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MRL7BMQM; dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UxbBD+9n; dkim-atps=neutral; spf=pass (client-ip=2a07:de40:b251:101:10:150:64:1; helo=smtp-out1.suse.de; envelope-from=tiwai@suse.de; receiver=lists.ozlabs.org) smtp.mailfrom=suse.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=suse.de
+	t=1796116186; c=relaxed/relaxed;
+	bh=++WCVuJnXNYhhDqbxZZZ/keKheQ2acOS0oQziX9Jrkw=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=DRNjWPR/8HyjEC/QY/xv562uLpNQcxpEvWAQdy7Fde7UGz6w4j6C7P+nLHmjAk1LbGYJ7gHMJYGef64M1wYgFx2ABOcWFoIneTMFBZXmTgiNCEdUVj4X1am395unO4r+/KhmTOyzZLLM9zUAqjWpXxwniz1cdRHJpetxXJqXV5ZIHcOFmE2FNax4ld8RnaJRR53wL3Sa1KR6G8+F5SFmmXvfCK9+smf+qnJQLD86JUnIIUkrxvqG+dLe3NEJZUUGbvXuckoK6UJ/oEqOS/Ep4dQGhKxR5wc0gLLkSX4KkFj+o4K5tWOsc8Jox6JxPW1lLn2OQ58KplXmUz1cLNCgmA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f72j8zx1; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=johan@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MRL7BMQM;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UxbBD+9n;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MRL7BMQM;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UxbBD+9n;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f72j8zx1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=suse.de (client-ip=2a07:de40:b251:101:10:150:64:1; helo=smtp-out1.suse.de; envelope-from=tiwai@suse.de; receiver=lists.ozlabs.org)
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [IPv6:2a07:de40:b251:101:10:150:64:1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=johan@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdtW35dpnz3cFq
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 18:56:15 +1100 (AEDT)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7FDBE2239F;
-	Tue,  1 Dec 2026 07:56:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111772; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zLE/5wjOCuUcHrc6UsuCUBeuNna1B/GRGFKoHGzz620=;
-	b=MRL7BMQM2LPSBjyYbxzwwW+QHjxCclSwtnLpMNGtYAQwwJNEb4iLqlE+eKc9dtFeMyCGWA
-	tV2FDJ9kGfEOb9fylkwJ7A57vLLaeuzk7rc4I/L9JNEmVi4bYSEumq6b1H9xebsaI0wCfx
-	rE5yl7hGxRPNtnftFUuo40Qr0ToHrYc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111772;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zLE/5wjOCuUcHrc6UsuCUBeuNna1B/GRGFKoHGzz620=;
-	b=UxbBD+9njPwZ7DTkZS3Y9eWDlVIc7lZsg3eRWffMq6ny2goU2qUTX4f+cJ5s3Lifr0rRp9
-	ho34f9ULNTEfd2CA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111772; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zLE/5wjOCuUcHrc6UsuCUBeuNna1B/GRGFKoHGzz620=;
-	b=MRL7BMQM2LPSBjyYbxzwwW+QHjxCclSwtnLpMNGtYAQwwJNEb4iLqlE+eKc9dtFeMyCGWA
-	tV2FDJ9kGfEOb9fylkwJ7A57vLLaeuzk7rc4I/L9JNEmVi4bYSEumq6b1H9xebsaI0wCfx
-	rE5yl7hGxRPNtnftFUuo40Qr0ToHrYc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111772;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zLE/5wjOCuUcHrc6UsuCUBeuNna1B/GRGFKoHGzz620=;
-	b=UxbBD+9njPwZ7DTkZS3Y9eWDlVIc7lZsg3eRWffMq6ny2goU2qUTX4f+cJ5s3Lifr0rRp9
-	ho34f9ULNTEfd2CA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2A138134E9;
-	Tue,  1 Dec 2026 07:56:12 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id B7PGAJx9DmtWMQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 07:56:12 +0000
-Date: Tue, 01 Dec 2026 08:56:11 +0100
-Message-ID: <8733sh1lk4.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Cc: johannes@sipsolutions.net,
-	perex@perex.cz,
-	tiwai@suse.de,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH v2] ALSA: aoa: Fix codec unregister handling
-In-Reply-To: <20261128085235.2984-1-sreekuttan2156239@gmail.com>
-References: <20261128081025.2878-1-sreekuttan2156239@gmail.com>
-	<20261128085235.2984-1-sreekuttan2156239@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdw7s3WMcz3cDt
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 20:09:45 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4B0FF43D22;
+	Tue,  1 Dec 2026 09:09:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3AA61F00898;
+	Tue,  1 Dec 2026 09:09:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796116180;
+	bh=++WCVuJnXNYhhDqbxZZZ/keKheQ2acOS0oQziX9Jrkw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f72j8zx1MyxeTZAxgtOqYdcdvmcKkTLltNqspTlGFylmNLW8sLozXeE9DdLj/FoH6
+	 gnyfLjno5O3OrY2UKrbmUBkqe41wCUhVamSNxGTo02eN5dYzn8hWFLOF5dVKPJ78OM
+	 3QCWJRUXqvTi1X+LaHeOIhbEcHVS4f3hm70JOhBFok6W7aFVmVCe/MxMB/khAj31xA
+	 RSQbEXdKtY48/1gYVtH/0+eKXinmKHmWo6cuU43YG7VJkbzV0coEJElVWDqwMu73w5
+	 3O6yQfjl12qEkzROOcLnabBuQBkK6cUd3GPNSdiL0HiPjF9NAAdd/iVAv3Jsh54jrO
+	 42bJXCSvvP4eQ==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xYJrm-00000003ue5-1MD1;
+	Tue, 01 Dec 2026 10:09:38 +0100
+Date: Tue, 1 Dec 2026 10:09:38 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Manuel <naranjo.manuel@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, linux-usb@vger.kernel.org,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 0/2] Remove obsolete AIRcable USB serial driver
+Message-ID: <aw6O0uxqk6jC4TK4@hovoldconsulting.com>
+References: <20261129100353.3055950-1-naranjo.manuel@gmail.com>
+ <aw1NUZlvl3cQdsfJ@hovoldconsulting.com>
+ <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -112,66 +75,28 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 09:52:35 +0100,
-Sreeraj S Kurup wrote:
-> 
-> Fix aoa_codec_unregister() to use the codec's own fabric pointer
-> when removing a codec.
-> 
-> Previously, the function checked the global fabric pointer instead
-> of codec->fabric. This could call the fabric's remove_codec()
-> callback for a codec that was never attached to the fabric.
-> 
-> The function also called module_put() unconditionally, even when
-> attach_codec_to_fabric() had not acquired a module reference.
-> This could cause an incorrect module reference count.
-> 
-> Use aoa_fabric_unlink_codec() to detach an attached codec. This
-> helper calls exit(), remove_codec(), and module_put() and clears
-> codec->fabric. These operations are now performed only when the
-> codec is actually attached to a fabric.
-> 
-> This also prevents releasing the module reference a second time
-> when codec initialization fails and the attach path has already
-> cleaned up.
-> 
-> Fixes: f3d9478b2ce4 ("[ALSA] snd-aoa: add snd-aoa")
-> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+On Mon, Nov 30, 2026 at 11:44:21AM +0100, Manuel wrote:
 
-Applied to for-next branch.  Thanks.
+> Because I was part of the company back then and it wasn't a sales success,
+> it was used pretty much by us and a few other people who were not really
+> Linux people.
+> 
+> I'm fine with it staying in the kernel as long as it doesn't create any
+> maintenance work for you.
 
+Ok, thanks for the details. I think we can keep it for now, but it's
+good to know this in case anything changes.
 
-Takashi
+Johan
 
