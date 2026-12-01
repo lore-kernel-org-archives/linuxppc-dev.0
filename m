@@ -2,49 +2,94 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55650606A329
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 17:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD19C606A320
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 18:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaA5SXQ4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz3RmlV4
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf7cX1wB8z3f8N;
-	Wed, 02 Dec 2026 04:46:52 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796147212;
-	cv=none; b=g7z41IRABnXHO+wpFRiR5N9ie9WA312J4R5w9llLlNUYnCNYP6hq4FXJLMvhwhyQDMN6Hey33ivGBDAsWdG77hp+KTHD6nxNMb8Y1IHCBogWvaPPF9pXDrNzjTT+vHfNWKBWYJMw6wf7FPmFH7bnTcz4giPtRLrUIRMeYS238ENFw8CLaD7ljtc+8GXGQaLSoRfAb04JbChHxvCdyS/PTAYXxAIaRu3q0dU6UcYWGLfQOA/cMsnJx6szlvdMODghpWNGMeqsfmWa4SP+/VVZBPeP5Dtup0mkdPkoTJ0cFhq4Wvu2QBsWeNsrOGiC9aK1mSz/No3Bp6dllQt49Et38A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf8G82H85z3f8B;
+	Wed, 02 Dec 2026 05:16:00 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::630"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796148960;
+	cv=none; b=OAUe24nHGHbAHN5ty389WKAE2DEgW+7kQblAY+nUY6C7HMay12wEIls3rA0F6TzQD9XJgmytGtluuw/r4xQYE8mqPHaNlmslvBOyVRQfggqmbEIgkJOJF/p2IX8UbQ7P6zAZe0qSTiXhdN6ZY1m8FFu6xRks6wXSe9IrB8hGrPcd/Pg1ltwkGekVDgYZxoJYPn5VpzomM+1EYW/M5gqFk34zz7ERo2an1bZawKbyjQd6y3gz1oPLaoZZx/B/RD3bsD32LugDYZWioKXVq54VlPwbapsEU62C2x2DIhtyHXnUDVEQY+rh2O7VbUOJ7YfkgMi01+3NbKE4KXZZ6gcuGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796147212; c=relaxed/relaxed;
-	bh=oifILLwtsLBUQheeZvSWDumFeZiTsleeoRXIDL8gAYM=;
-	h=Content-Type:MIME-Version:Message-Id:In-Reply-To:References:
-	 Subject:From:To:Cc:Date; b=KiinFhuL+7hCaUdP9iQBUuH10lHbJgAG9PrKOU4L0PaJ+snkLMkfBTIPNHP1uSVf+thcHND+LhTv68nXVyrzKzsp2Ef5vqXpmbAv2MKYNqOTT9iVuxT+NqCsvAAFbu69GRvX24eU+4hYytubFVBd+zkBDtGzo/c7WD5xuXpFnamg4ZTdCtqgze50k+hCvkUJwlp3sGqrldVbV6fsoVoX9tiNYsPWo8SCqYqqrtfCUM88gv7vfl0KXbYmjDS8Hs/f4QVrqfgZyFsQbnsVCruFANbvp6SSKvccBUTUNTxur+q1C3SIVMSwTh5c/Jd/DEpC9+6qwaOgE9eJn77oxzFVDQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaA5SXQ4; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=bot+bpf-ci@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796148960; c=relaxed/relaxed;
+	bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=NoHZsfXJyeqAepRaRQVkJ+SklZYW2/njHCumtsFs28dGHWYY+Z+FJjd8n0MsolvgDcs2+BvbfUTfFv6XhzJeUQRiASHTCByxOH279Y2hsdj35oGnuusMGV0G4CaFxlGpS9g2ZOBQ7o8Wj9ItXo+IvT1fBznE6sbt6XhFsjORKJQbtLZgzWSEgsYeCAoZSUv+hX4Dw+NjcvnxpOvIJDzer6o9ZIGTYV+Lh+sbAlOcWJlKS1UuwraugkL3+20uBEdNW7q7a/HPH9wjAfnDH4Hdov8Ol2W7EJTraTjsepnXO3CdD5xh0l0uQ7KMo/XGnm11JvzxA0Q3iB4zTihxbuDiFA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz3RmlV4; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaA5SXQ4;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz3RmlV4;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=bot+bpf-ci@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com [IPv6:2607:f8b0:4864:20::630])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf7cW0MK7z3dd4
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 04:46:51 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D36845565;
-	Tue,  1 Dec 2026 17:46:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EA511F0089C;
-	Tue,  1 Dec 2026 17:46:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147209;
-	bh=oifILLwtsLBUQheeZvSWDumFeZiTsleeoRXIDL8gAYM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=TaA5SXQ4kB+Bkeq7e8pAOy3CWYYjIQ/rkkCYtzVmjqI0jygbZwEHvWJcI1JtgSRn+
-	 lDbyoX16NbH1Dbytykdizv/lWlXJUnb1595fB8c0VgePSRoq5Tgwv/lKcESBTbkgjf
-	 zh8ujrJImpl8ydtwjYcd4JMh+K46X+ncjmTKDz/q2hLgF97gxGgIoN3RpnTi9sT5Ft
-	 i9rjfp/uV3my7uufmsZfqmKJs2ceBTz1nP33J2m6EVb+IiGBwecOsN30jVAcSbzaJO
-	 FC3YZgSERwZf30fVb3cD56f8JIwYg2agvyuKdlCpb32WhQHB7RvrP+klZObxG/L3K0
-	 iZyH5EuuyapLA==
-Content-Type: multipart/mixed; boundary="===============1789583603075104863=="
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf8G64wcVz3f7j
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 05:15:57 +1100 (AEDT)
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f066274caeso61222365ad.2
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 10:15:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796148955; x=1796753755; darn=lists.ozlabs.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
+        b=oz3RmlV4mbUv6O0Ay3Ra6TR0mA3oBcsPlasj2fR+7jc+psUIeI1S4d9F4TnESZo82e
+         w4HNPY6IKhaI+x0FYevpZyVu/Qn5Z889Nx27nVr35HmO8NWmj4mB0VP+5OrcPBk6Js/U
+         o69Yy9yDUQSludSFVT3xwpw6/do/0g0UO6msA0GsCw+ecS+0q9HuDX9Z55tkWIMRma3y
+         RjR/ju8g/GtWXZA51u1rB7bsLF0jB0VTUYTSxddxAVvLPfZOsb/PEdFvzIAtMccqIrKw
+         3/M5Jc2NHyt1anrXNG7M7hX7WK6qgolKOLC3U/6QDpDoLxsgkj+KKwGNV0WVrk9wS7cv
+         aZeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796148955; x=1796753755;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
+        b=Ln1J3OvPwvTm8I1zKwrZL6SivugidTleFKhWHhFvvITe+31kobapWacGJic5rqNRYt
+         SzxxqmP+6JVWNzuNZbA7++ceIXIP5Y7Hzq2ZpdfkE5OSjgg/pDsk/Ux2fjW6W3TpYjwG
+         vvVJ7Ck2/nuERfQaIeJMg2UK7mBBQzAwKlstsOgkOxmUMdFhg/ouxS/EbD1pEdUrfgu/
+         QZvdoVfEdIaqGosN1kRapcbXkl/+DkRTfibOBQt7/+Y14vikQqw5fday0lILOnbugKSQ
+         Nv/uRmKsbVn68sD0BL+4bVjOZLtwebfJGDx/nO/wVMuUjkp4O2MTbQodQBnbpoadOZAI
+         O8JQ==
+X-Forwarded-Encrypted: i=1; AL+hErHclG36RsO2rAO9y5jMUcZUKez65eKKOTISYIwYGLQfUCTQnHaM/2WbKlL+S5ShVGXiJMihvNEDy+Nrg7A=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9f67XeJUgi8lkL6inIQrma2PXpH2BQbHN/R1VwBrl4E9gW8eM2
+	KXUXBzibdWqV7Oo/kXc40EiK4TvJ92hA+yp+QwwuFnVNvPkvtCmQNsVi
+X-Gm-Gg: AZFdTZdqnRaY3WtPe8oyp/sZiXNCgtmr5gzyQWvufebyJanQFoFwTr1JvcFcUDdS+iy
+	/+JLLvOOaiV045BfeW4FTjTEQ8ninfyoo9/t/EqTagU1Wb4KJiCuEx3jYlcDSDyIY6o6nCZlGFH
+	vjNsZ0Xyzk5b9mxB66CNvOdV5pMRqlHZKIMMC1iL48CKudzQUPdm6GLCCwnqeiVOkzpZjET5Jpu
+	kDXY7G/OO99rVTciX0SD0A1KFSHWBYQua+VzyuEcTB5zxSbo0nAk96HhDMfHQUvyoUtvzoDotDa
+	AZHZ59yHSie34/Cxzuk7LrlS0tEeSj6J6n4JoyEu7aHWE7KTE6VvWOB6HFMQ8RoUOnMY4clchHe
+	xSPyHWswPRh+jgBnQ/V0Var/8EicwMpT+i0Nr17+YwPgNvAQXu020wM+gcwfHQvgx8tW0ZR0tg4
+	ib2S0DJO9PuxooiP4fHKhCIvlPXR14e/2lOLiUV2g/0KpsEM8nkmi0C5MHQCCMEIYz66maC5wxE
+	1Meef0H0bd8yF9Rbv7J4RheNCiYlGJUPWSuz8zqwUKLEzD9Mt+cLxDdPqYzVshrkIW66lbu6d6d
+	qT8D+ab3xmpvsqhw4Ack9cmsZaAKEBFW4lBF9FL494lC3TtNv3fS3/kTc44lA8P7l42ySHNYfcH
+	S
+X-Received: by 2002:a17:902:c40c:b0:2e9:a782:bb82 with SMTP id d9443c01a7336-2f03f1ec257mr421857325ad.54.1796148955147;
+        Tue, 01 Dec 2026 10:15:55 -0800 (PST)
+Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([122.161.48.149])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c6e50sm188026335ad.13.2026.12.01.10.15.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 10:15:54 -0800 (PST)
+Date: Tue, 1 Dec 2026 23:45:47 +0530
+From: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
+To: Renzo Davoli <renzo@cs.unibo.it>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Christophe Leroy <chleroy@kernel.org>, Ritesh Harjani <ritesh.list@gmail.com>, 
+	Michal =?utf-8?B?U3VjaMOhbmVr?= <msuchanek@suse.de>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	"Dmitry V . Levin" <ldv@strace.io>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	Andrew Morton <akpm@linux-foundation.org>, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] powerpc/syscall: Remove TIF_SYSCALL_RET
+Message-ID: <aw8Oo7pyPGECQFNl@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+References: <20261030084926.1068384-1-renzo@cs.unibo.it>
+ <20261030084926.1068384-2-renzo@cs.unibo.it>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -58,146 +103,102 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <1596cf168f1ad8603d53fa2d9bee7fdc55a46b2391939e37b384d1b908196e4d@mail.kernel.org>
-In-Reply-To: <20261201165313.413960-8-lukas@lukasstockner.de>
-References: <20261201165313.413960-8-lukas@lukasstockner.de>
-Subject: Re: [PATCH v2 7/7] powerpc32/bpf: don't fold MOV into jump targets
-From: bot+bpf-ci@kernel.org
-To: lukas@lukasstockner.de,hbathini@linux.ibm.com,chleroy@kernel.org,naveen@kernel.org,bpf@vger.kernel.org,linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com,mpe@ellerman.id.au,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,lukas@lukasstockner.de,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 17:46:47 +0000 (UTC)
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261030084926.1068384-2-renzo@cs.unibo.it>
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1789583603075104863==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri, Oct 30, 2026 at 09:49:24AM +0100, Renzo Davoli wrote:
+> Commit 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for
+> seccomp and ptrace") added TIF_SYSCALL_RET, set by
+> syscall_set_return_value(), so that system_call_exception() skips a
+> system call whose return value has already been set.
+> 
+> The flag is set with set_thread_flag(), i.e. on current rather than on
+> the task passed to syscall_set_return_value().  When the caller is a
+> tracer, as with PTRACE_SET_SYSCALL_INFO and op ==
+> PTRACE_SYSCALL_INFO_EXIT, the flag ends up on the tracer, and the next
+> system call of the tracer is silently not executed.  Setting it on the
+> right task would not be enough either: at a syscall-exit stop the flag
+> would then skip the next system call of the tracee.
+> 
+> The flag is not needed anymore.  Commit 05c033db7e9a ("entry, treewide:
+> Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
+> made syscall_enter_from_user_mode_randomize_stack() return false when
+> ptrace or seccomp skip the system call, and every in-kernel caller of
+> syscall_set_return_value() on the syscall entry path (SECCOMP_RET_ERRNO,
+> SECCOMP_RET_TRACE without a tracer, SECCOMP_RET_USER_NOTIF) also makes
+> it return false.  A system call with an invalid number, including
+> syscall(-1), still gets -ENOSYS.
+> 
+> Remove the flag.
+> 
+Yeah it's not needed anymore.
 
-> powerpc32/bpf: don't fold MOV into jump targets
-
-TL;DR:
-- ppc32 MOV folding may still miscompile jump targets for classic BPF (no
-  verifier env) and after verifier rewrites move jump_target
-- Possible wrong results or an out-of-bounds access
-
-> diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-> --- a/arch/powerpc/net/bpf_jit_comp32.c
-> +++ b/arch/powerpc/net/bpf_jit_comp32.c
-
-[ ... ]
-
-> @@ -368,7 +368,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
->  		    (BPF_CLASS(prevcode) == BPF_ALU64 || BPF_CLASS(prevcode) == BPF_ALU) &&
->  		    BPF_OP(prevcode) == BPF_MOV && BPF_SRC(prevcode) == BPF_X &&
->  		    insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1 &&
-> -		    insn[i - 1].off == 0) {
-> +		    insn[i - 1].off == 0 && !bpf_insn_is_jump_target(env, fp, i)) {
-
-[ ... ]
-
-> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-> --- a/kernel/bpf/core.c
-> +++ b/kernel/bpf/core.c
-
-[ ... ]
-
-> @@ -1984,6 +1984,15 @@ bool bpf_insn_is_indirect_target(const struct bpf_verifier_env *env, const struc
->  	return env->insn_aux_data[insn_idx].indirect_target;
+Reviewed-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+> Fixes: 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for seccomp and ptrace")
+> Cc: stable@vger.kernel.org # v7.3
+> Suggested-by: Michal Suchánek <msuchanek@suse.de>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
+> ---
+>  arch/powerpc/include/asm/syscall.h     | 6 ------
+>  arch/powerpc/include/asm/thread_info.h | 1 -
+>  arch/powerpc/kernel/syscall.c          | 4 +---
+>  3 files changed, 1 insertion(+), 10 deletions(-)
+> 
+> diff --git a/arch/powerpc/include/asm/syscall.h b/arch/powerpc/include/asm/syscall.h
+> index 32be22b995cc..4b3c52ed6e9d 100644
+> --- a/arch/powerpc/include/asm/syscall.h
+> +++ b/arch/powerpc/include/asm/syscall.h
+> @@ -98,12 +98,6 @@ static inline void syscall_set_return_value(struct task_struct *task,
+>  			regs->gpr[3] = val;
+>  		}
+>  	}
+> -	/*
+> -	 * Mark that a return value has been explicitly set by seccomp or
+> -	 * ptrace so that system_call_exception() can skip the syscall
+> -	 * unconditionally, even when the user requested syscall(-1).
+> -	 */
+> -	set_thread_flag(TIF_SYSCALL_RET);
 >  }
->
-> +bool bpf_insn_is_jump_target(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
-> +				 int insn_idx)
-> +{
-> +	if (!env)
-> +		return false;
-
-Without a verifier env this reports "not a jump target", so the ppc32 JIT
-keeps folding the MOV into the next ALU insn even when that insn is a
-branch target.  The NULL default is safe in bpf_insn_is_indirect_target()
-because programs without a verifier have no indirect jumps, but they do
-have direct jumps.
-
-bpf_prog_select_runtime() calls __bpf_prog_select_runtime(NULL, fp, err),
-which reaches bpf_int_jit_compile(NULL, fp).  This is the path for classic
-BPF (bpf_migrate_filter(): SO_ATTACH_FILTER, seccomp, bpf_prog_create()).
-bpf_convert_filter() emits:
-
-    case BPF_MISC | BPF_TXA:
-            *insn = BPF_MOV64_REG(BPF_REG_A, BPF_REG_X);
-
-so a classic filter such as:
-
-    jeq #0, L, 0
-    txa
- L: add #1
-    ret a
-
-becomes 'if A == 0 goto L; A = X; L: w0 += 1'.  The fold condition
-matches, and the taken branch computes X + 1 instead of A + 1.
-
-Can this path, reachable without privileges, still miscompile?  Should the
-NULL env case return true, or should the JIT compute branch targets itself
-from fp->insnsi?
-
-> +	insn_idx += prog->aux->subprog_start;
-> +	return env->insn_aux_data[insn_idx].jump_target;
-
-Is jump_target still valid at JIT time?  It is set once by
-mark_jump_target() in bpf_check_cfg(), but the rewrite passes later in
-bpf_check() move the instructions around.
-
-When a pass replaces an insn with a multi-insn patch through
-bpf_patch_list_add(), jumps to the old insn land on the first insn of the
-patch, while patch_list_adj_aux() copies the old aux data (including
-jump_target) to the last insn of the patch.  Only indirect_target and
-nospec are moved to the landing insn:
-
-    if (p->target != p->self) {
-            slot[p->target].indirect_target = last->indirect_target;
-            slot[p->target].nospec = last->nospec;
-
-PowerPC has bpf_jit_needs_zext() == true, so
-bpf_opt_subreg_zext_lo32_rnd_hi32() rewrites ALU32 insns whose upper half
-is live into [insn, BPF_ZEXT_REG(dst)] via bpf_patch_list_add().  After
-that, the ALU32 insn at the jump target has jump_target == 0 and the zext
-after it has jump_target == 1.
-
-For example:
-
-    if w3 > 15 goto L
-    w1 = w3                // MOV X, off 0
- L: w1 += 1                // ALU32, jump target
-    r1 <<= 3               // reads r1 as 64-bit, so zext is inserted after L
-
-bpf_insn_is_jump_target(env, fp, L) now returns false, so
-bpf_jit_build_body() still folds the MOV into the ADD, and the taken
-branch lands on the fused 'w1 = w3 + 1'.  Since w3 is unbounded here, the
-runtime value differs from what the verifier tracked, which could lead to
-an out-of-bounds access.
-
-Jumps inserted by rewrites also never call mark_jump_target().  The other
-users of bpf_is_jump_target() (verifier.c) run before any rewrite, so this
-is the first consumer after the rewrites.
-
-Would it be more robust to have the ppc32 JIT compute branch targets from
-fp->insnsi (as arm64 does with ctx.tb/find_tb()), or to have
-patch_list_adj_aux() move jump_target to p->target and mark the targets of
-inserted jumps?
-
-> +}
-
-[ ... ]
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46701268444
---===============1789583603075104863==--
+>  
+>  static inline void syscall_get_arguments(struct task_struct *task,
+> diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
+> index 1e069a2e7ce8..0487e94d3416 100644
+> --- a/arch/powerpc/include/asm/thread_info.h
+> +++ b/arch/powerpc/include/asm/thread_info.h
+> @@ -120,7 +120,6 @@ void arch_setup_new_exec(void);
+>  #endif
+>  #define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+>  #define TIF_32BIT		20	/* 32 bit binary */
+> -#define TIF_SYSCALL_RET		21	/* syscall error value set */
+>  
+>  /* as above, but as bit values */
+>  #define _TIF_SYSCALL_TRACE	(1<<TIF_SYSCALL_TRACE)
+> diff --git a/arch/powerpc/kernel/syscall.c b/arch/powerpc/kernel/syscall.c
+> index 8529827d697f..f7412556a9e8 100644
+> --- a/arch/powerpc/kernel/syscall.c
+> +++ b/arch/powerpc/kernel/syscall.c
+> @@ -18,9 +18,7 @@ notrace long system_call_exception(struct pt_regs *regs, unsigned long r0)
+>  	long ret;
+>  	syscall_fn f;
+>  
+> -	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0) ||
+> -			test_thread_flag(TIF_SYSCALL_RET))) {
+> -		clear_thread_flag(TIF_SYSCALL_RET);
+> +	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0))) {
+>  		return syscall_get_error(current, regs);
+>  	}
+>  
+> -- 
+> 2.55.0
+> 
 
