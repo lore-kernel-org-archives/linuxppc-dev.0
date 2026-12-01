@@ -1,83 +1,70 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94367606A325
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B10606A687
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:46:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NdqZRZTJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihdyvUB/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfB3R0zGjz3fGR;
-	Wed, 02 Dec 2026 06:36:51 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.11
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796153811;
-	cv=none; b=oPWHr+xpi0QGtYKf2FEPVbdEaoS7GDz8tu0DhN+7OftfJSD2TJIbJvd9vNDspL0W4Fo+UqZDC3J5GPOlKu7+5iLVGFDYbRMhzICMHGzJIg0noWsm0wAawFoSwZw+csu4A+YeEBSHOEsVoRyiRsefscSPiKC5+Cf7t8ls0XnfitOphrvasMnkD6DtTWrcGVLHO1YnaQ2jddZ3GbpFYgL8HB0n8uX9p+fKWb2rldWw0xOS+Pw7753hJT6zuuTZmPcbGsQiAuWNm7TfDJEgO8XQkx3+FosNfucbCSy7x96bM0J1qjYb9Ta0ZC+WGJXbzm0CEAafLxkmNZZUIZQAEj+gew==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfBG21WzXz3fKy;
+	Wed, 02 Dec 2026 06:46:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796154362;
+	cv=none; b=N33BDT9eBZWuMEcGkdQhtyWhbVXAbBrwUvOxWLVMdKd0dgLjA0hos6NslJ4cLRSJHiXp/pG0H3vkFcKVU04/jPu7AfpR+QN7Yvueiy3UwST0Bzzp/rfPAAFvhvAotC6oEov0jcifhjGwJBi3lg1tlq0acShNSqpo+Sx/PYLiWPvszqrXgRWqemwmvufEJffozFX9aoyEfyI/jU+Dv5FP4IUUOTY7QWSiNmzlY5UWchPYlRMDs7+0r2IAJ8e/ywWgBLKHKEvzT1lauz1y0IaOiDhd8eueqwCpz/2zcznRhlJRo1eZJjmPWIWxDqL6yebqOTxOHJIeV1Q5f7ItU5jwAg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796153811; c=relaxed/relaxed;
-	bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=;
+	t=1796154362; c=relaxed/relaxed;
+	bh=6wdXBE+RltHMdT+PJz161w8I7DBIuRjsF8P16qItBGQ=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=AuSJTp+HmBVdc/Gg2Jw16OtcoWSKNSZpP319CLsoZV4CvDLc9S3yimJ9m1YESbmv5p/0oOOC0ftyO41ULUd5A1L0GoZlKc34fRISCXy4IislhcjnjaPrkxh9WcwiY5Ylnk85hkrgjmetn5zZ05B/wiZKW+fyefngJdDw0/q9+LMOIZZ7oin38vdZ+X36XU4hEmj3Bj7o1TMoji0KDhbpq/usNT/ktLE9Tu/baTS/O67y8VgiJAdIwhCupxtQtPM5btactas3ohSv4wS1kj2a0mlOhbJjG5qmO2FM2CZNMDDDU4NugV/Z8fyIKsST6MzGOIhH0Ux+OlQK/Txqb/D+6A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NdqZRZTJ; dkim-atps=neutral; spf=pass (client-ip=198.175.65.11; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
+	 Content-Type:Content-Disposition:In-Reply-To; b=C5qADDgSAthz7LmF0XcN9OT7JW6VnoZl7jpnuuxGzdg4w9E43QK5B5bBm44NHP8Kkm99XKHwuOHLcpyMHx7uav5WX+HcOeZNGHXaTIMx8JXadNe32VGoldKpZhJFHWjfZ6GdysysUti35Uxsl4Ke5jSIc8gsaIX2+MaEANw+MMseEtnBpllH10O9VsDrwsO7VaIirA1K56i2FsPsgCzmHe3GBccMsRsQiZyZPNbFXG+dkMpnLbDe5gAPD3LkQPoq3GKgJMu6EtV73mOfMc8c2b3B4x/itK7xjwMQvuecddiLtJOKduTKODopqsiyU9wifw0SkgUioFeGqjmZD52tEw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihdyvUB/; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=srs0=an44=ju=paulmck-thinkpad-p17-gen-1.home=paulmck@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NdqZRZTJ;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihdyvUB/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=198.175.65.11; helo=mgamail.intel.com; envelope-from=lkp@intel.com; receiver=lists.ozlabs.org)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=srs0=an44=ju=paulmck-thinkpad-p17-gen-1.home=paulmck@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfB3N0T5Cz3fFx
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 06:36:46 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796153808; x=1827689808;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=;
-  b=NdqZRZTJG1XmwMjHQ3AbCANhsQDhcIcd33MZ7seU26WpZx08vVWuRqVQ
-   rcDq4iEy37xEPNJqWFRUc9JKNuz3Uudsg4oZ2QY1/7DVc/fJED6H9a+MY
-   Tdzt9kdHfmkBsTQ3TUJWVftf6M+tr9i6LjnxGpXW28wlrGYN9nhAIAh5c
-   ggO6vV8geFuhPY9UfKfweQjFxJi015fJMZK+XCSmStaqrWz1XWt73cO7D
-   8+20WaD+3U28fgPWP7LsI91Y/E5hO4WgscuGsuBOl5V12TnrHq2cOKdPL
-   qVwN6lQRTs+0s0KVZgS6RWKpZlnJx9/4wdBckfm2LjbMJpPGIVqi0n531
-   Q==;
-X-CSE-ConnectionGUID: jWxbz8RUROaWs+P8IiNdig==
-X-CSE-MsgGUID: Q41i9FVbRZmQvollOlFuQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4944741"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4944741"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:36:43 -0800
-X-CSE-ConnectionGUID: QfXIuWg7Rf6iB8D/7RLJSA==
-X-CSE-MsgGUID: DTDYLRjPShqxDi43RW7bOg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13305407"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 01 Dec 2026 11:36:37 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYTeT-00000001djR-38CQ;
-	Tue, 01 Dec 2026 19:36:33 +0000
-Date: Wed, 2 Dec 2026 03:36:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, rostedt@goodmis.org, mhiramat@kernel.org,
-	mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
-	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
-	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
-	npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
-	ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to
- __always_inline
-Message-ID: <20261202033105.e8mULFe5-lkp@intel.com>
-References: <20261201042201.3199928-23-song@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfBG140FXz3fKw
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 06:46:01 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4D294611CE;
+	Tue,  1 Dec 2026 19:45:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5E171F000C1;
+	Tue,  1 Dec 2026 19:45:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796154357;
+	bh=6wdXBE+RltHMdT+PJz161w8I7DBIuRjsF8P16qItBGQ=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=ihdyvUB/4Ec/XVNosMIMacM9Gwce/t15AZs3B9bp649bdpDgOEP4JmtrzfnVjzk8E
+	 v3Mc6JYzJtlGSmWFwAB/ChEYl8QWqAOR1xkOGOwG3PMDguxiRkB5EhxPcPS0iI3+Cp
+	 OfVCP/xEI7Irwe/phn/p183XaqNvOUDmcB5YKqustRsMlifSMlavymdz6aWk+iOIyu
+	 UVqPKHdE9WXDNTlZ+qOAgrj5LetTBzRtw3CgqHHcDr39w0uwpQdY3vj2ODnsFPwlrm
+	 afHEX9L8DjMvv9qsmQWfGr/RnQaLQRz3WuMQ9ygObdWq+hB4o8nBQve+q3g2+7I90O
+	 B7uJF1ugSb46Q==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 91973CE18FD; Tue,  1 Dec 2026 11:45:57 -0800 (PST)
+Date: Tue, 1 Dec 2026 11:45:57 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org,
+	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+	peterz@infradead.org, tglx@kernel.org, frederic@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 11/22] rcu: Mark the Tiny RCU rcu_is_watching() notrace
+Message-ID: <8ac715bd-da0d-40f6-9bd0-64ab9e35af1f@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-12-song@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -93,83 +80,45 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <20261201042201.3199928-12-song@kernel.org>
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Song,
+On Mon, Nov 30, 2026 at 08:21:50PM -0800, Song Liu wrote:
+> ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
+> taken the recursion lock. The Tree RCU version is a notrace function,
+> but the Tiny RCU version is a plain inline function. An out-of-line copy
+> of it is untraced only because inline implies notrace.
+> 
+> Mark it notrace explicitly. No functional change.
+> 
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
 
-kernel test robot noticed the following build errors:
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Song-Liu/x86-paravirt-Mark-native-pv_ops-helpers-notrace/20261130-202140
-base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
-patch link:    https://lore.kernel.org/r/20261201042201.3199928-23-song%40kernel.org
-patch subject: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
-config: powerpc-randconfig-1000-20261201 (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 12.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202033105.e8mULFe5-lkp@intel.com/
-
-All error/warnings (new ones prefixed by >>):
-
-   In file included from arch/powerpc/boot/../../../lib/decompress_unxz.c:242,
-                    from arch/powerpc/boot/decompress.c:37:
->> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:511:24: error: expected ';' before 'void'
-     511 | static __always_inline void rc_normalize(struct rc_dec *rc)
-         |                        ^~~~
->> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:530:24: error: expected ';' before 'int'
-     530 | static __always_inline int rc_bit(struct rc_dec *rc, uint16_t *prob)
-         |                        ^~~
-   In file included from <command-line>:
->> include/linux/compiler_attributes.h:59:83: error: unknown type name 'notrace'
-      59 | #define __always_inline                 inline __attribute__((__always_inline__)) notrace
-         |                                                                                   ^~~~~~~
-   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:8: note: in expansion of macro '__always_inline'
-     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
-         |        ^~~~~~~~~~~~~~~
->> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:33: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'rc_bittree'
-     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
-         |                                 ^~~~~~~~~~
-   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:568:24: error: expected ';' before 'void'
-     568 | static __always_inline void rc_bittree_reverse(struct rc_dec *rc,
-         |                        ^~~~
-   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c: In function 'lzma_literal':
->> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:626:26: warning: implicit declaration of function 'rc_bittree'; did you mean 'rc_bit'? [-Wimplicit-function-declaration]
-     626 |                 symbol = rc_bittree(&s->rc, probs, 0x100);
-         |                          ^~~~~~~~~~
-         |                          rc_bit
-
-
-vim +/notrace +59 include/linux/compiler_attributes.h
-
-    45	
-    46	/*
-    47	 * Note: users of __always_inline currently do not write "inline" themselves,
-    48	 * which seems to be required by gcc to apply the attribute according
-    49	 * to its docs (and also "warning: always_inline function might not be
-    50	 * inlinable [-Wattributes]" is emitted).
-    51	 *
-    52	 * The compiler still emits an out-of-line copy of an __always_inline function
-    53	 * when its address is taken or when it has external linkage. These functions
-    54	 * are often used by code that must not be traced, so mark them notrace.
-    55	 *
-    56	 *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
-    57	 * clang: mentioned
-    58	 */
-  > 59	#define __always_inline                 inline __attribute__((__always_inline__)) notrace
-    60	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> ---
+>  include/linux/rcutiny.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
+> index e56ded733b1b..38a3427de0c7 100644
+> --- a/include/linux/rcutiny.h
+> +++ b/include/linux/rcutiny.h
+> @@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
+>  void rcu_scheduler_starting(void);
+>  static inline void rcu_end_inkernel_boot(void) { }
+>  static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
+> -static inline bool rcu_is_watching(void) { return true; }
+> +static inline bool notrace rcu_is_watching(void) { return true; }
+>  static inline void rcu_momentary_eqs(void) { }
+>  
+>  /* Avoid RCU read-side critical sections leaking across. */
+> -- 
+> 2.53.1-Meta
+> 
 
