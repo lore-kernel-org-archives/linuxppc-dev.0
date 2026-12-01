@@ -1,104 +1,94 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95839606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 14:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB7E606A330
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 14:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLR7ni/r
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8Lf24OJ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf3LT2W1Xz3bmR;
-	Wed, 02 Dec 2026 01:34:25 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::434"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796135665;
-	cv=none; b=gtHsqvNSTLwD0Ylz0dTKk/Mfbs8Km9EIhzUqeCgTMRawY5OUQ6bHsvQoULRAQdMCJvXcYMLIiKGtRaT/laeVLqOxFqK2IBhzv9RMr8XCmLKQTyNlhAO05XhMX7Q5s13b7WcD6NlqGGoOIVQdr9CudeYNqd/d+wazkLwUzUT9X7H/901hAtysdkq0l5UarqJ+eQIEgMFJ0J1VtvccR0/TeYVkQRgx1+gk6wrHn5vby3Z4VvzXMTSwto/lVFD/6SMfEZNu3dOZR3nDbAKRHzW3+anhJaido/G5+RlPNzoIyU2dFj5Tfx5whux3nztBJof6U6aiQ66yf6xe2bD3gAFIVw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf3Lp4S1lz3br2;
+	Wed, 02 Dec 2026 01:34:42 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1229"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796135682;
+	cv=none; b=VLl4a9Hm48X5itzhCKnJDWyuVLnY6OqNeTf0iX/5QhmeSWWulYqjkSbX1Z53qOYzcsEPtbMVQNHERVqi3TU9suwi0nzuax4Kc39NDUQLHxp/RJ06rha2o4LnheCQ/zwH+PnZW163HwmgK8uXgGxu9m09+03ZmCAnQSNM1CtKPk1uKsF583IhmCx20/S8dEv2JNW00XBMyzhGbc79AHL+svCTPtSgz0se5p2TilWQuqlaNxe5jf2sKmJrhNaQT1bwyhfJNUA2yFBNv8LVJYotVPa+Hxhqd34DA/1Zk5XxaJ+adu/Tf6ZI8Pw+rdn21nfTYbhZDK/tM8DDiLLJIH0Iug==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796135665; c=relaxed/relaxed;
-	bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=kn6A63Wj/WPFufK39DTY2Hob4hmPlb4ES+sXEn/uaTjyAVfT87fPFWryaGMYOJbpDq4nOOkjscuMyszTxThCOmmi3i5m9MMm3l8rMx7OkBtj0JIltUp1qKgN3bidJ6W6Fh/jyZQbwTaH1LkRdoyluCbZazWJc7mR7fX5Tv7hGL3Ny7pMxN+PLYzmBhLQdWh0cULVrikT9S5q5/3MCy/kvgO5sJZJwLK5F4OgQAgKabqz/3ZgkwUgTqnBExy3/dhinq/2xoTCr+eIzlDwWI078qgzqT+ShU1bAHDV2LFDgRrpzecpq5nmIwp6pJdMA+r6bPfIU0ExzJ4YDDxFxfHBmw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLR7ni/r; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1796135682; c=relaxed/relaxed;
+	bh=fFmBtQEerznrBEGGzFgJb2iyTJehWoNQRms0rQnQDhw=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=U6HiOdiWGxkudZRIHUHdxaHAe4tlLqpTMtxrEd5m753sDqOq88piL2xT+A/g1RrL6JKns4w9aZm+v+vtLF67mVKpiaRzao7lR9eFwQ2QCEflHYrvDk4la+CRwW3ghPBhDaMAl/rrYdP3i4epJTEtSwOCy9JM5GZuFv1AS5PS1rIJe8BTAB19Iq+/SM5Gc0t50dHad9qTtOPx87l2fcrMBbSThkfE0fie+08vsyXC51sHrxtCHvQCccNl+IlCZCZlQX1qLT0xO1l2F6U6wL3MN3BclCRV7eN4ljE7SDLakEZVTbutv3WKu9zxixQQQfbPO12vHHGa9FvO+xeMj7KVQw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8Lf24OJ; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=sammiee5311@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLR7ni/r;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8Lf24OJ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com [IPv6:2a00:1450:4864:20::434])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=sammiee5311@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dl1-x1229.google.com (mail-dl1-x1229.google.com [IPv6:2607:f8b0:4864:20::1229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf3LR2qDcz3bhG
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 01:34:22 +1100 (AEDT)
-Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so9150643f8f.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 06:34:22 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf3Ln1jNhz3bmR
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 01:34:41 +1100 (AEDT)
+Received: by mail-dl1-x1229.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso1462714c88.0
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 06:34:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796135654; x=1796740454; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
-        b=JLR7ni/rhC50WJr+ZSBgAT93WDQeGA3aUMm0cXAmw5bMFsU72C5bZ63+MMN68a5TBq
-         lcw0kv25mJDbqVUIe917N1xw/DoQtofzvz1NQcOX5o3GDwtdlfU1gAIuhWvV9MTmXbqP
-         M7qxv3MS3pAPOhatabDoh2o+YXLdTapplAAD0BtP23RhetNaqy5r1BQlfM/BSsMaR+/b
-         32DtHjF24u2hml5M3m1B402WNldEqmAa81xwoBprcVm318MCMSX70pxFM5wqif1EsqjS
-         ZIIGSmQ7qEg0w0nZ3NgYObLDsOA4mEWxgllOCZ+EaUth6rfhHOVxTlCsjAQhT8SbRLNQ
-         V5sQ==
+        d=gmail.com; s=20260707; t=1796135678; x=1796740478; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fFmBtQEerznrBEGGzFgJb2iyTJehWoNQRms0rQnQDhw=;
+        b=E8Lf24OJ3NjbTB3XdnZNX5nVB6vNJ0oOgvocTAanSf19k0Rpg4YLIzV6hYC35pm61t
+         7+tmTmW5chKuJH05WxVP2UpzF31y/XrTpoElWulgeesRc12DKgYzTMedLr728OKd3AvA
+         0VdOyiwlWbNjzpR9xwb7CJotcEwj6ND/A9izX9RaAQd/yMH7sM0JaCH6WqoPi4OnPirC
+         lRcziSkEO0DVpY3xBtu8KaaLCC9XGQGwcruEm7zgAet3BAFWlRpYrrU76VfXR+6PHwKo
+         gfTyUmTeWuPJFUCwmnLeADKNISQxpUNJH5XGCjbO5Bknwyyde1fsI1Kue27ATFsBNj8Y
+         1Fgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135654; x=1796740454;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
-        b=QucCm77Eesk1XPwwa+6XrsEgi0NZWkiUyfoXKjQjRvh//F1F1VLOob6VytxQaMwjmX
-         Qh02f5mp5D1739F9ledgTOrAicGVFIyoW0X2wcZPdhVn60D7x8pHm4HRgqbOWI2VL4jn
-         ckD0ihnmJPMXi9LAA77jfGXSMGja1WT9zmCIPRzz4h0pBwYSYCkjNes1O8l3iVRCSB3I
-         VtiMJ9o4VatiHv9iYVMtn4AagKNabssMu0makpfcogHnYEw3HtMzkTOFp3hnNwLFdHMO
-         MDR85c7lkR/fR88RrVut78NqIlAcH/EE9ira74TLontCmCr58xz/+ppuAs8UUmZ80204
-         2DBw==
-X-Forwarded-Encrypted: i=1; AL+hErF+h30TUn86piz7hJ4zVdOHiRIXsBqjl91O9ByWwAbVhrHsTJ6KvEAGIyS/I8aoQEIITBBFKdpf0NCGFyE=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8Fa6HJ0gAaFvgv5n7TUP5fY4Bs7ngoBk147gbC51Sd+X2xWqv9
-	vKgaAXSjDbiBVurrUiGn7W+z49riF8N4yubJSUl3dJzm/eU4g2YPUYG8
-X-Gm-Gg: AZFdTZcBnPVfJkdsZz1h/6R0jZxhFV1Xrydeh9XFyEf4Fpi1wKvVB60DVhp0S6XFq6L
-	gAtkI+5r71srXuPbkxKVb7/wLvLBwGGmsg7j2KPaA4IpLF3YsGMoP1yUVQ5YVi5gXozOo+Vs5uo
-	R18f8u7e7pBY4GvDGyT9l+b9n6qQERct7NgUDnK7lh5kE3jZbPS3qUqWu8QN2vWIiTZWDNIqHrt
-	J1TnX923BcCx/qgO1PurgyKw0J+Fx0ADDpYs3ltWlRskK+onmfDDfnqwlNmI4yfjMHaV9jUAB6+
-	W1p3SivY+W9VGMWSJbBlde9f6ZOEoVsMsWkyIn0Mt97NEjwbvC67m9MRLkXa85972QlTStK3jn8
-	gVUtok8VqjmkVBXJUoML4AeKnSgtBkluNKbQoGNPi1WTDyxe/gp56o7LIyQrgwcAAub9iFv090M
-	bvf6Rr0+vngOT6ecjlIlAix02uh6f6Gd+P86Gf6Lc80QLOhE+9pNxbiWKyGnCiaH90jNIJyE8G5
-	0weEruIGN92dWV216p5hnUO/LpybTfg8q1qepc9OlauQKCZ5W4IIpyLQs9pLlrZR+Lo6lsijaBV
-	baZwQyEgi45y+7EDp0ePT/UcrfNfEHXbbyKUTAW5R/cBIOr8xole2bDfwA5TN4C79TOwc5OuCCG
-	TSW7Ne3gX7w==
-X-Received: by 2002:a05:600c:3e1a:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bb8881921cmr731408625e9.25.1796135653734;
-        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm164232855e9.1.2026.12.01.06.34.12
+        d=1e100.net; s=20260707; t=1796135678; x=1796740478;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fFmBtQEerznrBEGGzFgJb2iyTJehWoNQRms0rQnQDhw=;
+        b=uj2KQaEDdzR1xV0eM8hwB+BNnSO39gPdDCmplZ/Z+a2OM5YZJuspUUWuHvu70zNR7X
+         s6RkVyw3tlPZW0ws+gNsObJAbJBb9Ux7DppHB3a30e4afW04FGSiwzxI2eiLBqvAztwO
+         Z0S5hlFcuSETJBTgFhZzxMeHdBPZriHIdGLma77nW9Z8mhnm3QHksTinAiQzttaYH7Ud
+         cyJ5vyQHjN++fvA1VtzRolA7dXT0HT3dQAf4n3PpqTIBNXmIkxGAtBQccvklAe/hfgZ1
+         TG65jbQyJQ2jM/pxGazRh0evppbuZg4vU9MCtOOTQh4cwi+xeSxXjn/RHtxBV+dL/g7a
+         TZtQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLfjDECYkFmemL2uyhrsNzEQu8fzjDmhBBI0GWt06R/ZV0cdW8rRFUxjSEpy2axDNeKK8medGmpqrdJlQ=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+2dBlVNXceiRfrZ1ZUMAOk1exU27EaqTDBv9Of8yzqBFIr5COj
+	Q5l92mlLAkllV5HsxbVsudrPLfGwhccp1NhMfB098OeBW6lQlEwMfcBi
+X-Gm-Gg: AZFdTZcxQ+1hyFqsCNIyH2N8oVsOnSoMxAGSIlrgLZWKdq/oe1UQqdvediGTAj6Z1st
+	x0hyw8IDf5hkpAnit7aKmjRQVW8s+2CkywFwHmbxs46PhZXQQC0CIZPDLVGzgTgTR1DSYUTZ0D5
+	QOUcpwWFlDQbl1+XxQhaJMPWqzrHhA0xD6sA0T4GHgQcvkoIdQeQzPvahjrcKNp8efyB80+ggvd
+	c5WaL1JC+v3o3xJtEDoR+S+vyenxb+uKWy19VN635QERO6L74M5qQFE3BvyhZV13dCPjQr8BisO
+	q5CfPHxR53GzTQSAQ0m2K11Cc7HYeJKRKEXdBSma/KuI+9roV/ZdTIyUwIpnwTualgqgXvE5M2w
+	iwVV3O+Z5yfv7a2WA1c5TZT/njwdIOPdDXXcAOyT00nEUw4F51qrdjrIRYGKDfMx1JYug5Hd14y
+	I2Wf8Rl8c7bCBU9/naEDi413PiHEECFQNIn7Mpv+jj1CYQMW2mM4vsW5l9sHnmX+q9M9JgqdInR
+	AOg0RgotZ8RcmSGL0uxZrxH3294J1KsHfi+3z+B1JG44eoTunekdxysXdOwNg0U1UdiGKDo1aOZ
+	y3IqeYvbpUCOtsEWlSyGOPGVJZY6Fh0spyLRXwKuaY8KG5RLZfVbLI830ksUV8PUkHEn7CtHiRz
+	s8+UIGeeLpDCgclmnEfSmUqmfyFeSxxOdLKm5Yplo
+X-Received: by 2002:a05:7022:e886:b0:1ac:2f6d:e1c6 with SMTP id a92af1059eb24-1b5568a4f42mr49154497c88.6.1796135677783;
+        Tue, 01 Dec 2026 06:34:37 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm84738042c88.1.2026.12.01.06.34.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
-Date: Tue, 1 Dec 2026 14:34:11 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Nysal Jan K.A." <nysal@linux.ibm.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
- <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde
- <sshegde@linux.ibm.com>, Nathan Chancellor <nathan@kernel.org>, Nick
- Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>,
- Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
- Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <20261201143411.18a66710@pumpkin>
-In-Reply-To: <aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
-	<20261125174035.1412724-2-nysal@linux.ibm.com>
-	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
-	<aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Tue, 01 Dec 2026 06:34:37 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: shengjiu.wang@gmail.com,
+	broonie@kernel.org
+Cc: Xiubo.Lee@gmail.com,
+	festevam@gmail.com,
+	nicoleotsuka@gmail.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: [PATCH] ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
+Date: Tue,  1 Dec 2026 23:33:57 +0900
+Message-ID: <20261201143357.2034973-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -112,133 +102,72 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026 18:22:33 +0530
-"Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+The fsl_easrc_runtime_resume() sets firmware_loaded before it requests
+the firmware, and leaves it set when the request fails. The next resume
+then returns early without the firmware, and a down-sampling hw_params
+reads the NULL firmware_hdr.
 
-> On Mon, Nov 30, 2026 at 06:58:11PM +0100, Christophe Leroy (CS GROUP) wro=
-te:
-> >=20
-> >=20
-> > Le 25/11/2026 =C3=A0 18:40, Nysal Jan K.A. a =C3=A9crit=C2=A0: =20
-> > > +	exit_mb							\
-> > > +"2:     mr      %[t],%[r]\n"					\
-> > > +"       mr      %[r],%L[r]\n"					\
-> > > +"       mr      %L[r],%[t]\n"					\
-> > > +	: [r] "=3D&r" (r.full),					\
-> > > +	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
-> > > +	: [ptr] "r" (p),					\
-> > > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
-> > > +	  [n] "r" (new)						\
-> > > +	: "cc", "memory");					\ =20
-> >=20
-> > Why a memory clobber ? Is it to get a barrier ? Otherwise I see no dire=
-ct
-> > hidden memory modification in the sequence.
-> >  =20
->=20
-> Yes, to act like a compiler barrier. I see a similar clobber for other
-> cmpxchg implementations in this header file, so took the conservative pat=
-h.
+A failed resume is retried since commit eef1d74bf88f ("PM: runtime:
+Only set runtime_error on suspend callback failures"), so this now
+happens on an i.MX8MP board without the firmware file. The KernelCI
+kselftest-alsa runs on imx8mp-evk hit it in pcm-test:
 
-I think you need to use "=3DZ" for the memory operand (allows reg+reg but n=
-ot
-reg+constant).
-All the register swaps shouldn't be needed.
-(I suspect the compiler is only passing the low 64bits? and you are
-picking up the high bits from r+1 because that is how they get passed
-on a function call.)=20
-AFAICT lq and stq put the high bits into the even register and the low bits
-into the odd register (thus matching %L[xx]).
-But you may need to ensure both halves of a 128bit value are explicitly
-passed in (probably except for the __mode(PTI) ones).
+  Internal error: Oops: 0000000096000004 [#1]  SMP
+  pc : fsl_easrc_config_context+0x6ac/0xa70 [snd_soc_fsl_easrc]
+  Call trace:
+   fsl_easrc_config_context+0x6ac/0xa70 [snd_soc_fsl_easrc] (P)
+   fsl_easrc_hw_params+0xdc/0x1e0 [snd_soc_fsl_easrc]
 
-Since with:
-	register long r4 asm("r4"), r5 asm("r5");
-and
-	[r4] "=3D&r" (r4), "=3D&r" (r5)
-you can use %L[r4] to reference r5; the asm instructions can be the
-same with and without PTI.
-You just need to tweak the variable definitions and constraints (you
-need the extra one for the odd register containing the low data.
+Set the flag only once the firmware is loaded and the coefficients are
+written, so a failed resume is tried again in full.
 
-I'm also not sure it is worth the two scratch registers to avoid
-a conditional branch.
-You expect the compares to succeed, if not you are already on a slow
-path and a mispredect won't do any extra harm.
-The asm code might then be (I was going to try testing compiling it...):
-1:	lqarx	%[rslt],%[mem]
-	cmp	%L[rslt],%[old_lo]
-	bne-	2f:
-	cmp	%[rslt],%[old_hi]
-	bne-	2f
-	stqcx.	%[new],%[mem]
-	bne-	1b
-2:
-For non-PTI would need something like:
-	register u64 rslt_hi asm("r6"), rslt_lo("r7");
-with the matching:
-	[rslt] "=3D&r" (rslt_hi), "=3D&r" (rslt_lo)
-(instead of [rslt] "=3D&r" (rslt.full))
+Fixes: 955ac624058f ("ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers")
+Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
+---
+The crash shows in four kselftest-alsa runs on imx8mp-evk in the LAVA
+lab, for example https://lava.sirena.org.uk/scheduler/job/300907
+Each time one open of the EASRC PCM fails with -ENOENT and the next
+one crashes in hw_params. With this patch every open fails instead.
 
-David
+Built for arm64. Not tested on hardware.
 
->=20
-> >=20
-> > You get much better code if you leave the last three 'mr' to the compil=
-er,
-> > something like the following IIUC:
-> >=20
-> > diff --git a/arch/powerpc/include/asm/cmpxchg.h
-> > b/arch/powerpc/include/asm/cmpxchg.h
-> > index efd7261a4a53..1770d48a11b9 100644
-> > --- a/arch/powerpc/include/asm/cmpxchg.h
-> > +++ b/arch/powerpc/include/asm/cmpxchg.h
-> > @@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u1=
-28
-> > new)	\
-> >  "       stqcx.  %[t],0,%[ptr]\n"				\
-> >  "       bne-    1b\n"						\
-> >  	exit_mb							\
-> > -"2:     mr      %[t],%[r]\n"					\
-> > -"       mr      %[r],%L[r]\n"					\
-> > -"       mr      %L[r],%[t]\n"					\
-> > +"2:\n"								\
-> >  	: [r] "=3D&r" (r.full),					\
-> >  	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
-> >  	: [ptr] "r" (p),					\
-> > @@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u=
-128
-> > new)	\
-> >  	  [n] "r" (new)						\
-> >  	: "cc", "memory");					\
-> >  								\
-> > +	tmp.low =3D r.low;					\
-> > +	r.low =3D r.high;						\
-> > +	r.high =3D tmp.low;					\
-> > +								\
-> >  	return r.full;						\
-> >  }
-> >  #else
-> >=20
-> >  =20
->=20
-> I have something close to this in v2 that I'm working on. David suggested
-> something similar as well (to use arithmetic, I assume a shift left + or
-> operation to merge the low and high 64-bits). I'll test both and see what
-> works better. The swap in C does indeed produce better code when I did a =
-quick
-> check on godbolt. I'll do something similar for the fallback path as well.
->=20
-> --Nysal
+Prepared with Claude Code (Claude Opus 5.5).
+
+ sound/soc/fsl/fsl_easrc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
+index b7a429170794f..1765e46ba5a47 100644
+--- a/sound/soc/fsl/fsl_easrc.c
++++ b/sound/soc/fsl/fsl_easrc.c
+@@ -2386,7 +2386,6 @@ static int fsl_easrc_runtime_resume(struct device *dev)
+ 	scoped_guard(spinlock_irqsave, &easrc->lock) {
+ 		if (easrc_priv->firmware_loaded)
+ 			return 0;
+-		easrc_priv->firmware_loaded = 1;
+ 	}
+ 
+ 	ret = fsl_easrc_get_firmware(easrc);
+@@ -2435,6 +2434,9 @@ static int fsl_easrc_runtime_resume(struct device *dev)
+ 			goto disable_mem_clk;
+ 	}
+ 
++	scoped_guard(spinlock_irqsave, &easrc->lock)
++		easrc_priv->firmware_loaded = 1;
++
+ 	return 0;
+ disable_mem_clk:
+ 	clk_disable_unprepare(easrc->mem_clk);
+-- 
+2.43.0
 
 
