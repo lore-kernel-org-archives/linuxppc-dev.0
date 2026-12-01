@@ -1,84 +1,97 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24AE960A6F7F
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF63606A337
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnkU4I86
+	dkim=pass (2048-bit key) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X6Tye5jT
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5gv4WvTz3dX4;
-	Wed, 02 Dec 2026 03:19:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141979;
-	cv=none; b=bUpbJe0FgRmXweIFw3x7QQIH0Dz2EEsEdwGhB29vuF6aGCHDHGdKj7EWbKCoVYBaTC9DpPKYiK1KaOagc6kIRu+XQ84unFefs5WdvZQ6ZyRzX3uuQ6zVwHfP99LCZcaLto/9zKqsb5Hs6ScryOZI8F2lDB20U+ZnpuRsXe1+XBvy2qD+V5gfjNPrYPxY+K6Ei6k/b/TDgIKJeBTZIe+mohFG8QnFCMITCwXmqCjLozAwpOZbLhY64o809Jjuyh1lha6Wvt4uZV1+V7zq7ZXeJajKv9o2WTVaLlJgPeAhJvTeCvyTV8Wc8YzxMgdfAApfl0uFKTUWSwLuDB0T9vemVQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf6Qn1SJZz3bf2;
+	Wed, 02 Dec 2026 03:53:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::436"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796144001;
+	cv=none; b=h/JVUZSk5g5dCdUEvgym4QvlhYRCsg/vbIR36hDbf8xKl9adtyoK1K9xP2krLSj3m2qyhT9lawL8KLr4wStLwNMuOhoB6b4kT+zklyXtBE39fWdRzXz1QYmVE8bCOvChCVk/2vG3oLw+k0t6NqcTJNUPPpbYsE2+smzN8rGe7Y+KlKW7Lgz6RtQ9WIhVvT14p/rzeN5jq62G5xBrUZC7t4XnvTd33jtKxhKe0bGMtyYHp1b2CMs6RL4IDmd9xEzvHuP3WbrpkCHWXREkl2kMvPNZMeGVwRGxBu+7nKjIYvXZhkajoJFRFuLG5HQ5VBRiae15j/ehCQt+JnXXjHCdkg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796141979; c=relaxed/relaxed;
-	bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=INTBVL3DpW9MVRuT1BmUgdxX4m4VuLDp4uMZee9OAdlJh5fqU5yHfR0N/N2ZaR93Rcft7b1cFvch2Bkeie1y3vTFvLxHauoYF+Ea+F8cSOlL533xqxax/QCaKyG+l+yH4A2Y6YNam5eCE8hVeQgR7eUIizAiBCpguP0UmqdW7HM9k99j/M/BXP7kRwf1b2hNol0tR8/T4HHVsTD/uhU30NyCA/NFkjtixRNT//lCEWT589nMhgAlj7IR/f7mU7PFhta7i/wAWtlooBMvaR9BJq8f19AhUrDeVMykcLOblRwfSCnznPD9SDrOCqMKqfbUnALVOd8AFm3jS7p9m7Ya8g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk; dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnkU4I86; dkim-atps=neutral; spf=pass (client-ip=209.85.128.48; helo=mail-wm1-f48.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org) smtp.mailfrom=thegoodpenguin.co.uk
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
+	t=1796144001; c=relaxed/relaxed;
+	bh=3Rts9xMlV/I79tsAmx/LYiDpXcrHBQz49ckYW4v4Vs8=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=dCOQcWe6FaS4OnLlcwRGjp3YnOYfPD/RcMRigFQXUBqCdEXL9LNylqeEw5nGVViUolFwoR8Hnn2dp/KxzWSmBEN8xDe5dITWJ25IXuwmlHayCbq8hj9u4zKzbzXfUy6RYCUCS0gxHug0g0NRWT+usa+aphxPjo39n6E1uz4GpkqyMeOl53eTZcHNhUZZ1GtFcfXW6fTQZPJXbRuDNXD3z7DpUCV7Pc7l5PNU4+V1di57dtcqV3FXHWhTDjW6JMp5+ACspczU0tJ4ZmuwFZIFpZzmWReU0rdzcpUd9HS3/M/cjh+mhyOPCpEdt5zaXfXLYpDOr2oDGC3h0KSi8zeguA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de; dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X6Tye5jT; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org) smtp.mailfrom=lukasstockner.de
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnkU4I86;
+	dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X6Tye5jT;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=thegoodpenguin.co.uk (client-ip=209.85.128.48; helo=mail-wm1-f48.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org)
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=lukasstockner.de (client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com [IPv6:2a00:1450:4864:20::436])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5gt56wnz3f1x
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:19:38 +1100 (AEDT)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so107986645e9.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:19:38 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf6Ql3CVXz3bcf
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:53:19 +1100 (AEDT)
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso5559525f8f.1
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:53:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141970; x=1796746770; darn=lists.ozlabs.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=lukasstockner-de.20260707.gappssmtp.com; s=20260707; t=1796143996; x=1796748796; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-        b=mnkU4I86w0CR/nRpk4sXfK6jyuUt+jPPCaDFcsNybB352ad+k3ouyFRMry4hgcTJTx
-         gOFPEm+wsnAzuOntNwFU1elz+p7BuBXp+2KREJWh/V2nDiWtfGdB4VOTcBxt2w0G7VqL
-         wwzXo/yHqDCWSJi+0nLovFSsQPZxXLfyG+idZQb218PEXhRV/GPjcj48OnK3F/wLqw1F
-         VulgSn9is8nCAjuAeGMYhB/pmLDsL0+WLW0j6DZZemljL5n9LWSjZDs0u094KCDHcWgJ
-         X4KA44EietkpwaurjByplH30blfd1dLONTzn8DFBp2GfDynut7JiaZRu1EgaPxlmGqgn
-         6oqA==
+        bh=3Rts9xMlV/I79tsAmx/LYiDpXcrHBQz49ckYW4v4Vs8=;
+        b=X6Tye5jTInZEdSve2UHKfYTE4EVsG01+lToZALDc8yth4mrdq8NEsyaFKTQK3jSPmT
+         Lgqapu710bgOjo0jZvUaoT7bIp/YCaTt0yO1xgSwlQAQP4IAoGYQdfyjZSAp/ZEv8WLH
+         f5LkaWqTivW1NbHvzQ7qvZhgH9EMwkBB0XtWfYp+pH8I+59oIN9KzDRfoFDBbQxP3Slk
+         YgJKV6u9kN+H3sEdrAww5QYLC+Q881kiOLBk6mKi3EjWL75odzGOIRsvYdJDPgfL9rQH
+         Xy+wDdyX9TiFaS4OCt1qXQQcgOhR5s6FCQabS90Xojvttv9m8pphJQgkaeVEFlnzvXsV
+         ICZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141970; x=1796746770;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-        b=MZshbk880GtAwPKfH7wj/NroAOhwMfUHgAipdiEFz2V1PdvKyRGNj9EdnUeegfMaMk
-         CceHjQnY/O47WIIrdh7TgYsi1BEQEBqTUB+ZlVe3VbkQb+rekNBrc0T7wW/1cIwtOlpg
-         YB6ddW0HtzkmD5SvDLKq9XpjZenjKEJyPkoi/jfai7o2CbIQ0fyf51eEnbsxocPJ459R
-         VMWu1dJmTDN4TF7nUzcMudtY9G3xiAzs5IR3Az0hScqYMjSufmi3AcCSoH/5geNJpxh7
-         SKVlExygrUsDXx4hw06oNt63G3ibr5M3Xw/ZZfyRR2KYDEMqZd1jBdTSSI5esuV7UsWm
-         aJgg==
-X-Forwarded-Encrypted: i=1; AL+hErGmEWuz6gpZWpbOFCE3XHpRjdyeRUYL+KjLDvCih0PuLgWTwuId4mwjyxpr63FD0+g7pfGR+HVjo4v3XxI=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8d88QEGg/zAnbNffCHQjeBgRzs29aq22ZCfUfAvaExELiPNy+W
-	/1uiZbli+V2jE6AMAnJf/oeEwIVbd4jsfnvlr04hOuJh4Drr3Yu5SfWYiGb6dLsOTgg=
-X-Gm-Gg: AZFdTZca9K2u5phOhh/Rac2+VjL9gax+Lk7u7od3sdS9k5TGKQjnqCkAYtjAZjXRgau
-	kDXRj8BM6lb01azFIeB+KT7Osk+9WxQLXLSJymWI/1VK0yobiJeoBsDo0I1rb/Ta06ULW0zW9pw
-	Di96qQsLBq0S8eTHzghqmvj0I6nX1JeGN82fPHfA69NE2PiiS7ZeIXWIY09x9LKJrbXhQLcWT7W
-	mcOkPtlY4lz7sWRcxS5SId3YeZJovorWPO21/cfrOI3UY05BbhuF+O2hVpRpLltZF0Bopdy8OEj
-	IpgZTKrDgxkoy8iad41wjjHcaUBNP2aGNXeMMHKaAxUUzRj+JvJ6ZJk2yeaNTHm+Bx7xiT3GA0g
-	ItugMzGF//cEiCr8vY61NcK9+JyJBL9+SZ/l1ivbVVcgf7wEhmqEtkO3/0gtjiBdePb8s+bavVh
-	ivTjj/GM2ELq46QXjIFZYjQ5PxjS4dCRLXGaTqonaLtYMd8M2cw433r/PUJ5RONXWTfUvV3lIj8
-	xdkowh8Ck8szs4iflyha8nd51oHPT+ATHL00FBS3ryI/JQQLIT634PuL4EsVS8ETjmepecz+44c
-	aaCkZvxbDi9cMI+I0rANHyTJOl1E94frz8ZMQy4TAx/BqWaa+kShraSatszXOESx/T7bTsAyjjO
-	hSv2r
-X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr823239685e9.18.1796141969663;
-        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
-Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.26
+        d=1e100.net; s=20260707; t=1796143996; x=1796748796;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3Rts9xMlV/I79tsAmx/LYiDpXcrHBQz49ckYW4v4Vs8=;
+        b=jM9ZNdDsamQJ1PZZ5C3r6qMc7APn6/0GvyhdoqwcTfDTAKKPLgZWiqa8GkryqZKWXr
+         /TZcA6Ur+oLIXj41NijxvWmY3nasDPsxLy0XVj6H5gTVgxs1iqYrB5/1DalmLXNUV9uK
+         4pMIU91P4ORyBMJ24k6HSJ6h81O0P1nsEEp1UUyOzVdCi2f7ZQ1W9pEOegbsjpCxNjao
+         Xp7n9Q0pDFj+XYb3sPOPGzXn9m5iVsQaHw6YoNs+AHZ0ETUEU9FmappUM8fv58842I1A
+         P8+cakzWSbkvyfklhQLqvY2twa5RXd+G5O9TMFUEHr4iLO/u21n7BahJImdssoHt1a0m
+         b+wg==
+X-Forwarded-Encrypted: i=1; AL+hErHbHjYZsdS37WzjVBUMtE0Ozu9s0uIMJoT4gvvXU50nqDMqPsSEflBJrKz6/fdx+6X3C6XM5RoVdHpyz0U=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z89e8Xjk8RWz+A7Ea3ba4arWwmKRCr8DOjDRDb7BMrbaQkH9mZr
+	4bD7D+o0KnTyI30xYNF/x50/8qN/AegPl76zw8AXdauilSwKdt1n6TdQ/GVVUDzzVzc=
+X-Gm-Gg: AZFdTZf+2wBNY0QU4dZxyWIpiCXQrKbhi8/qy1h2lBxYUgQ4k1mMgvf7/rbVawuXN6+
+	2wRXmfqgZ3w+qnAdaRy+DSrTaTSW3C2gmYsmal7pIhR/gRgticP7GOoKo4nD1KJ+m6VRxKmQLHY
+	/XcazOX1sii085iVOKcSrUhGQMaCQ4XJiiWUHZ3T8fuluoFJGjdu8Q7KVfjvnVEth06QJ26G5o/
+	YX+B2ggTo7Yi1RnGmdDJ7U2b79bE/wZydRCkuP780YyDXdy0eBlb7hoWkj6ZgRDvCxFn8nP4OqT
+	MisOhY/1nKuP9vcjPhLMTWZM/bprqJpqB7gwMG3BipnHuvLrmlYDYtwhuJfO8kXavZVdTT33xVJ
+	w2rcggzid8iShcVEO21uxJPazFQxQtEDtyAjYgWl69kuMrhzjf/68Z25pHRNjO2xIgAeIBHtqrP
+	258o3kJyWPJkVhfkArI1uKs5FkSeN/HQlRPEMwCuP3QzPytZ23KaSlhGsEj35i89clBa9D0QpxJ
+	SVTxUsl5tkj5LO+RcVYloOb04IdZOFVFDaEwG1L94aFGGutvY53bt5UbkCd9A/95xJe2tHJmvyp
+	4241tRLpBjvV1LjooOc9dTVHhSlDpTi720wDOgdlL1r2DH3bu+PQ7HykAhcOQotqPLki4t7GK0H
+	Bx4rgicPb3vijuDc2c1tT
+X-Received: by 2002:a05:6000:230a:b0:4bc:9b4e:62a0 with SMTP id ffacd0b85a97d-4bf8359bdc9mr30213743f8f.32.1796143995791;
+        Tue, 01 Dec 2026 08:53:15 -0800 (PST)
+Received: from lukas-laptop (p200300feff05c900f3466834a17f39d0.dip0.t-ipconnect.de. [2003:fe:ff05:c900:f346:6834:a17f:39d0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm71207855f8f.1.2026.12.01.08.53.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
-From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:56 +0000
-Subject: [PATCH v2 10/10] mtd: parsers: Unify list terminator for
- of_device_id lists
+        Tue, 01 Dec 2026 08:53:15 -0800 (PST)
+From: Lukas Stockner <lukas@lukasstockner.de>
+To: Hari Bathini <hbathini@linux.ibm.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Naveen N Rao <naveen@kernel.org>,
+	bpf@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Lukas Stockner <lukas@lukasstockner.de>
+Subject: [PATCH v2 1/7] powerpc32/bpf: fix argument passing for subprograms
+Date: Tue,  1 Dec 2026 17:53:07 +0100
+Message-ID: <20261201165313.413960-2-lukas@lukasstockner.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201165313.413960-1-lukas@lukasstockner.de>
+References: <20261201165313.413960-1-lukas@lukasstockner.de>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -92,235 +105,71 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-10-e3323514e85b@thegoodpenguin.co.uk>
-References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
- Alexander Usyskin <alexander.usyskin@intel.com>, 
- Joern Engel <joern@lazybastard.org>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Kamal Dasu <kamal.dasu@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- William Zhang <william.zhang@broadcom.com>, 
- Anand Gore <anand.gore@broadcom.com>, 
- Kursad Oney <kursad.oney@broadcom.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
- Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
- Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Keguang Zhang <keguang.zhang@gmail.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Liang Yang <liang.yang@amlogic.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
- Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
- Shan-Chun Hung <schung@nuvoton.com>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
- Kyungmin Park <kyungmin.park@samsung.com>
-Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, 
- Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=5834;
- i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=n0V8FBFYc5sKRbF0OnKETX2XFrkFf+3q2kgMi+Qkznc=;
- b=gjf9m1s/t12cxail5VKgTOQpjQU+KocyWkLijXhvvfEEtmhwsnfIt1365r/+k1mevzG66zsAD
- YtR8KMmc2PoCDw300m+f033Riy+eKndWD3L3K4guvflvImOqwj3Ys6f
-X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
- pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unify the list terminator to have a single space between the brackets and
-no trailing comma. This change doesn't introduce any diffs between
-pre/post to the compiled binaries of the modified drivers and just aligns
-these to the common style with other *_device_id arrays.
+Main programs receive a single 32-bit pointer as the first argument,
+so the current prologue converts it to the 64-bit BPF_REG_1 by moving
+R3 to R4 and zeroing R3.
 
-Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+However, subprograms are called like helper functions, so there the first
+argument already is 64-bit - but the prologue still does its conversion,
+so the argument ends up with its halves swapped and the upper one zeroed.
+The same problem applies to the return value.
+
+In particular, in the common case where the first argument is a context
+pointer, the callee ends up with the upper (zeroed) 32 bits, which then
+triggers a kernel panic as soon as it's used.
+
+Therefore, make JIT emit the appropriate 64-bit prologue/epilogue for
+subprograms.
+
+Fixes: 51c66ad849a7 ("powerpc/bpf: Implement extended BPF on PPC32")
+Signed-off-by: Lukas Stockner <lukas@lukasstockner.de>
 ---
- drivers/mtd/parsers/afs.c               | 2 +-
- drivers/mtd/parsers/bcm47xxpart.c       | 2 +-
- drivers/mtd/parsers/bcm63xxpart.c       | 2 +-
- drivers/mtd/parsers/brcm_u-boot.c       | 2 +-
- drivers/mtd/parsers/parser_imagetag.c   | 2 +-
- drivers/mtd/parsers/parser_trx.c        | 2 +-
- drivers/mtd/parsers/qcomsmempart.c      | 2 +-
- drivers/mtd/parsers/redboot.c           | 2 +-
- drivers/mtd/parsers/scpart.c            | 2 +-
- drivers/mtd/parsers/tplink_safeloader.c | 2 +-
- 10 files changed, 10 insertions(+), 10 deletions(-)
+ arch/powerpc/net/bpf_jit_comp32.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mtd/parsers/afs.c b/drivers/mtd/parsers/afs.c
-index 7ab3d50f565e..eb6abf5330ca 100644
---- a/drivers/mtd/parsers/afs.c
-+++ b/drivers/mtd/parsers/afs.c
-@@ -386,7 +386,7 @@ static int parse_afs_partitions(struct mtd_info *mtd,
+diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
+index f5b9441cf46a..261ac0646b96 100644
+--- a/arch/powerpc/net/bpf_jit_comp32.c
++++ b/arch/powerpc/net/bpf_jit_comp32.c
+@@ -179,9 +179,11 @@ void bpf_jit_build_prologue(u32 *image, struct codegen_context *ctx)
+ 	if (ctx->seen & SEEN_TAILCALL)
+ 		EMIT(PPC_RAW_STW(_R4, _R1, bpf_jit_stack_offsetof(ctx, BPF_PPC_TC)));
  
- static const struct of_device_id mtd_parser_afs_of_match_table[] = {
- 	{ .compatible = "arm,arm-firmware-suite" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_afs_of_match_table);
+-	/* First arg comes in as a 32 bits pointer. */
+-	EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_1), _R3));
+-	EMIT(PPC_RAW_LI(bpf_to_ppc(BPF_REG_1) - 1, 0));
++	/* Programs receive the first arg as a 32 bits pointer, subprograms don't. */
++	if (!ctx->is_subprog) {
++		EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_1), _R3));
++		EMIT(PPC_RAW_LI(bpf_to_ppc(BPF_REG_1) - 1, 0));
++	}
  
-diff --git a/drivers/mtd/parsers/bcm47xxpart.c b/drivers/mtd/parsers/bcm47xxpart.c
-index a412c0e7bd4e..ee7c81894b9c 100644
---- a/drivers/mtd/parsers/bcm47xxpart.c
-+++ b/drivers/mtd/parsers/bcm47xxpart.c
-@@ -301,7 +301,7 @@ static int bcm47xxpart_parse(struct mtd_info *master,
+ 	/*
+ 	 * We need a stack frame, but we don't necessarily need to
+@@ -231,7 +233,13 @@ static void bpf_jit_emit_common_epilogue(u32 *image, struct codegen_context *ctx
  
- static const struct of_device_id bcm47xxpart_of_match_table[] = {
- 	{ .compatible = "brcm,bcm947xx-cfe-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, bcm47xxpart_of_match_table);
+ void bpf_jit_build_epilogue(u32 *image, u32 *fimage, struct codegen_context *ctx)
+ {
+-	EMIT(PPC_RAW_MR(_R3, bpf_to_ppc(BPF_REG_0)));
++	/* Programs return a 32-bit value, while subprograms return 64 bit. */
++	if (ctx->is_subprog) {
++		EMIT(PPC_RAW_MR(_R3, bpf_to_ppc(BPF_REG_0) - 1));
++		EMIT(PPC_RAW_MR(_R4, bpf_to_ppc(BPF_REG_0)));
++	} else {
++		EMIT(PPC_RAW_MR(_R3, bpf_to_ppc(BPF_REG_0)));
++	}
  
-diff --git a/drivers/mtd/parsers/bcm63xxpart.c b/drivers/mtd/parsers/bcm63xxpart.c
-index 6e7b1ae8f58f..78fbe8a681cb 100644
---- a/drivers/mtd/parsers/bcm63xxpart.c
-+++ b/drivers/mtd/parsers/bcm63xxpart.c
-@@ -153,7 +153,7 @@ static int bcm63xx_parse_cfe_partitions(struct mtd_info *master,
+ 	bpf_jit_emit_common_epilogue(image, ctx);
  
- static const struct of_device_id parse_bcm63xx_cfe_match_table[] = {
- 	{ .compatible = "brcm,bcm963xx-cfe-nor-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, parse_bcm63xx_cfe_match_table);
- 
-diff --git a/drivers/mtd/parsers/brcm_u-boot.c b/drivers/mtd/parsers/brcm_u-boot.c
-index cd78e432f1de..d48d8ed73ca0 100644
---- a/drivers/mtd/parsers/brcm_u-boot.c
-+++ b/drivers/mtd/parsers/brcm_u-boot.c
-@@ -70,7 +70,7 @@ static int brcm_u_boot_parse(struct mtd_info *mtd,
- 
- static const struct of_device_id brcm_u_boot_of_match_table[] = {
- 	{ .compatible = "brcm,u-boot" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, brcm_u_boot_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/parser_imagetag.c b/drivers/mtd/parsers/parser_imagetag.c
-index fab0949aabba..686ef88e3099 100644
---- a/drivers/mtd/parsers/parser_imagetag.c
-+++ b/drivers/mtd/parsers/parser_imagetag.c
-@@ -202,7 +202,7 @@ static int bcm963xx_parse_imagetag_partitions(struct mtd_info *master,
- 
- static const struct of_device_id parse_bcm963xx_imagetag_match_table[] = {
- 	{ .compatible = "brcm,bcm963xx-imagetag" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, parse_bcm963xx_imagetag_match_table);
- 
-diff --git a/drivers/mtd/parsers/parser_trx.c b/drivers/mtd/parsers/parser_trx.c
-index cf3bc9735238..db1129919084 100644
---- a/drivers/mtd/parsers/parser_trx.c
-+++ b/drivers/mtd/parsers/parser_trx.c
-@@ -120,7 +120,7 @@ static int parser_trx_parse(struct mtd_info *mtd,
- 
- static const struct of_device_id mtd_parser_trx_of_match_table[] = {
- 	{ .compatible = "brcm,trx" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_trx_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/qcomsmempart.c b/drivers/mtd/parsers/qcomsmempart.c
-index 1591aea48b28..d46555138978 100644
---- a/drivers/mtd/parsers/qcomsmempart.c
-+++ b/drivers/mtd/parsers/qcomsmempart.c
-@@ -180,7 +180,7 @@ static void parse_qcomsmem_cleanup(const struct mtd_partition *pparts,
- 
- static const struct of_device_id qcomsmem_of_match_table[] = {
- 	{ .compatible = "qcom,smem-part" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, qcomsmem_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/redboot.c b/drivers/mtd/parsers/redboot.c
-index 120b2eab21fc..f8d421a88748 100644
---- a/drivers/mtd/parsers/redboot.c
-+++ b/drivers/mtd/parsers/redboot.c
-@@ -312,7 +312,7 @@ static int parse_redboot_partitions(struct mtd_info *master,
- 
- static const struct of_device_id mtd_parser_redboot_of_match_table[] = {
- 	{ .compatible = "redboot-fis" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_redboot_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/scpart.c b/drivers/mtd/parsers/scpart.c
-index ad6e9d5c3daa..e0bed5ef04d8 100644
---- a/drivers/mtd/parsers/scpart.c
-+++ b/drivers/mtd/parsers/scpart.c
-@@ -229,7 +229,7 @@ static int scpart_parse(struct mtd_info *master,
- 
- static const struct of_device_id scpart_parser_of_match_table[] = {
- 	{ .compatible = "sercomm,sc-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, scpart_parser_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/tplink_safeloader.c b/drivers/mtd/parsers/tplink_safeloader.c
-index b770f41ef874..e9b25e236eb9 100644
---- a/drivers/mtd/parsers/tplink_safeloader.c
-+++ b/drivers/mtd/parsers/tplink_safeloader.c
-@@ -138,7 +138,7 @@ static void mtd_parser_tplink_safeloader_cleanup(const struct mtd_partition *ppa
- 
- static const struct of_device_id mtd_parser_tplink_safeloader_of_match_table[] = {
- 	{ .compatible = "tplink,safeloader-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_tplink_safeloader_of_match_table);
- 
-
 -- 
-2.53.0
+2.56.0
 
 
