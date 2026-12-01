@@ -2,78 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7870606A325
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:54:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE967606A327
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DvP6bMTz
+	dkim=pass (2048-bit key) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p6Df27PQ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf6Qt0L9Lz3f5G;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf6Qt6y5Fz3f7G;
 	Wed, 02 Dec 2026 03:53:26 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796144005;
-	cv=none; b=dSBfzPMMLAz0tnDB6kglb6CGwdXP3cFSqox+4abWZKxEp0s5Qk1f0gwJ81uaBb5VhcU9YBVu8ezaUmSDuTnRb5mi0rcB6GZoM0YbkjW9f84l3VrruvmsCb+JBaICLFyp+9QfxplfdyzY8xcBtikwd//EM/nXdfrItOaJ6NY8lQI+LSo8bdiWmBMYKkcWJjIxf4pD63/0pjZGr23e/t5Fbc4bfP+/lGUjzpzDEW095bEefGV434XvQ5NPkqKrzdCvhntWICiEtC9D+3AM3/TATw2kCdFCVYjiOg/bpqXipu+VdMTLjXS/12IYO9qFx0SqPlUbm+wX05VWPM++tp6YtA==
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::333"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796144006;
+	cv=none; b=ao4p08IsKS+nAn2xoqUxnh8uVe02auQLLteUvTWk7YsCkaSiZ19oyrSY1V9deoof7qxUINBk5oXWmX1avTJa1IWX5BD8XBICkPz/tM79xIXYiAwVYhL8rRxJ/dl68KNbU6TvYvQtK9AyQhbGjMpBkEVxXkEweVRQG2pgbomv1lPOj9vj4vX6MVePqrgxMkp7B11uECxe5+fmjUDcNHnTPAzCCR6+xB5y1c9srEzxC89EIC1qn2gRq6fZyEeDIP59EohRlg4V1iBKKfaharnPOxlJoMVLajzdmHecXtKoWR8ADdmTyew9c6ufJSXT09m9g3xFsGp2rD81uH1YOeTdPQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796144005; c=relaxed/relaxed;
-	bh=NgogK2S1K+rejOL14bWdtQ+n0zVV/tvTZrEWygMYVlI=;
+	t=1796144006; c=relaxed/relaxed;
+	bh=zrqSTPUROAnUHv+YEvsHuBuJbjUdkEiMhSkqWKMgPNY=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=NcYkuu4VuixS5bWaxuO7ZDv2j5LmbzC8ea8YlqsrGAqTmYQaZuNuDoaA67JrhaYAdXn/59dhffF2FIvle8abTVUmS4z8aUqpGOgUOB8rEQ0Oh1ASsr4L1GZiBjugADBGs8Mu3fYjmDnH46XlLiwzwbSqH4BRCV6KPLWe9N6GwJGkeQ6Dh7hruJRGBpp/0hRLbfCY1W4C+xL3NQUjHfQzsRig7Tk42atHp7deBsAg2Ot1Ky4TjoVTBmvInlg7KzTVVfTROPK0/zwIXBcfD+8HS98Ad4CtSbGWu1i/fE0u69Qz14CDJxW/c/7dKRAtoTCeV88UXN0/OT3F55NCy4NbyA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de; dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DvP6bMTz; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org) smtp.mailfrom=lukasstockner.de
+	 MIME-Version; b=KXSIXN9u41SeQ2Bb6pBvaVk+COSKuHRTs1dnkEpoYLtP5g3qkNmwi5XOzicUAimZS4R+uOmrdResj8U6LxuV+u9dXSKmccP+e8bsVO3WNjg0yS9cMNPNgZ+X2fP/vUdPMw4xv2fYEtYYxyfTwst32LNTPeqR3vhmnCJOJ6Qi2AQGf7rsntdDH1MpfYSBN64hmroUddpoRUg4U02gYXH2z/76nC4PRqgHtQT/Hddfy38Ng78TIGlCnchYNPP2vj0WccVnRjPgQ/LuILjkRQ80lKWyWGm+tlUAPMfslD8Q84wHfZs5FVJCLkyX8GWtyiTlHgZ9AvICtrRw0eIkJxrk1g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de; dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p6Df27PQ; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org) smtp.mailfrom=lukasstockner.de
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DvP6bMTz;
+	dkim=pass (2048-bit key; unprotected) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p6Df27PQ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=lukasstockner.de (client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com [IPv6:2a00:1450:4864:20::42a])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=lukasstockner.de (client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com; envelope-from=lukas@lukasstockner.de; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com [IPv6:2a00:1450:4864:20::333])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf6Qq5F5jz3f1c
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:53:23 +1100 (AEDT)
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso10744958f8f.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:53:23 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf6Qr5bTGz3f3s
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:53:24 +1100 (AEDT)
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso148033385e9.1
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:53:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lukasstockner-de.20260707.gappssmtp.com; s=20260707; t=1796144000; x=1796748800; darn=lists.ozlabs.org;
+        d=lukasstockner-de.20260707.gappssmtp.com; s=20260707; t=1796144001; x=1796748801; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NgogK2S1K+rejOL14bWdtQ+n0zVV/tvTZrEWygMYVlI=;
-        b=DvP6bMTzJhb3CGMCXP+Ek9ZnYsMin8Z6iwc575PoLe9hYT5i3I45/PKTtmYKhfK1k1
-         Lmh0KKNJaF5Y7eGdKh7iR8Tu6ngEVVnZztqCY1Mlge+qyTrcYC0hp9KvzXg6rFp0BdSo
-         j53g1O677RR6AAmg8yF4T9qGOSqYa8TaQMvG8I197weT7M73/cSi3v8ekRFkbL2DUH+X
-         Oxf11vo5lU9ymLXq1WXvfQrQCFlfY+w2s/j5tV7sp1JetJVkahrCWXKINqA9TNHREHtH
-         io+pHT2TeEiAbVRiYlRBHzRBQjdgueq0/fwZ1djmIajpL1xIHRk3xJDGKpK9E8wrxorR
-         5iGg==
+        bh=zrqSTPUROAnUHv+YEvsHuBuJbjUdkEiMhSkqWKMgPNY=;
+        b=p6Df27PQbnQXb2NTTiyspDNZu64DbN1JqdFDh6t9oBaXXTi0G45BupwtMAk0boNHLE
+         q9NS/2lkxdPC9YTTiGM15wR3SH994wvid4M2KV1sy7yMMLaIUO096fGRQjKCEbnd9nKX
+         9CS1XLh+mdpmsjRt133T383X8c9tT6bETV3Mh8ggOnl5mPiGU41lC8+zysWQZbCL90kZ
+         tfGztjM9yODL5CenznCj21PHY3Gme2gYv/vpeLJ074hJb0jhW6Uf6jJP+1AlsXBieLmL
+         jmOjaFL7ndMEETcs2U5nHXPzEhE4JJXHKqVbWOTBBrXSuC0FwdVA/i8n/78aEhD/rYEZ
+         ossw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144000; x=1796748800;
+        d=1e100.net; s=20260707; t=1796144001; x=1796748801;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NgogK2S1K+rejOL14bWdtQ+n0zVV/tvTZrEWygMYVlI=;
-        b=FpKDhF4n/JpDFn2OksBuP76TWqfaQcuVp/P5nCblsLDWTZ23GkMKGVwXOr85LaoSwo
-         Gjl2TvajHhvcyrGAVhRG4R2RTOxF1EzHUcOiQiig72ul6FLZrBPe1S8G1vbabYIrVt1f
-         XOM7fUV3JkzUBiqNQ5raWja7IZhfCgqq5CmziNmtKYlHGB9RSJnPygi3ynnxPyWJTrwx
-         Bt82CCI5a0W4OWwe4kpp9UNzecmO3qKLiphuCTTh4wfUAK4dso/Jagg9sUGG/CjdPZLS
-         /Uyz19YGkfXis2YEnJ/ImmUFca+QaoZNVd/4Ld3ySmzanSynDMVNeYZeDgFlcNqQoAUd
-         NCYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEaIEPGlGA/h9tnbTvYtEv0XVnj8DuyZrE9KA5gXuFaEhxqky3HqrH2CVH+kI0xv6eLH4XdmbyM4bgZaHM=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8nvR+kD0+eVTC/UVsf1Mlq1yPdeC2C7iQjo+nKH13j8MaJh38W
-	saAtIWQ6o43O8ZGvvvQduT61Uhm8LKGngwucGeMzAEc6Zeg785M+BMpsZ5Mo2MNyz38=
-X-Gm-Gg: AZFdTZemA9O4JWAsY50ulNKqH90u+3iU5Fd4VpKWRNlI0b0ohqQIN8w/59BS7EIwivF
-	gG+kgiMozhYSLnFCoGUyZuIsiv5GnG3PGCidamB+KPopDOflKlf/EQYPb8+FeFn0gP7yfJyzBcm
-	1J6Z/nikwqpWmB+x2PflKnUug+9LPtUsubvHlILjGquulhPIfuriHcCOXN15Jf/GoHdCdhlSY3V
-	Ia1b/S9oHO6nY2UKEu+3yrVgEFIDhb89uaAaPsVqGDDAn+eCgHl7IC3TvVRYl1E20Nf7029WeFf
-	/aZYYzUTimY6KLBR25NDwhM1xGOqieUmGPTHkowxX4uFrEwjr22nj4TBDvnlSRdRCaRZdHgNgFI
-	xEHvm7rhDzPT9eWLU/DNMa+7EcREKm01E+UVgIglac64roNucMw2r5mik9fqJGNqij0owYk8oOw
-	EqpWCASTfz7N+ZYxr1aznvmOZHbdlBH0srj1gqKPy4/VnNYZqjAAc5BfxWiVDAY4vB3KH1mkkaw
-	MA0N2f1kWYSpp5/8C7WbX5E5wclS8GbNHmXpCBgiw/+1L2fxLlgLaOGhxkAKagPvVuwiDhqscho
-	Cw97yTl5KEi3U84A9dpU2j+hHFJd1fk7+yZZhz/08LzLuGFU1oQrSo741acvB9N0W/6jVxFCDjk
-	KkXTGJT8wi0n+1k5NelZn
-X-Received: by 2002:a05:6000:4009:b0:4ab:7c3:101 with SMTP id ffacd0b85a97d-4abb514617emr75850575f8f.22.1796144000294;
-        Tue, 01 Dec 2026 08:53:20 -0800 (PST)
+        bh=zrqSTPUROAnUHv+YEvsHuBuJbjUdkEiMhSkqWKMgPNY=;
+        b=i53RB4zTzjU27DCNCsBbPMVuOAxAvzS/wMCEzY7VIhJkQ51JG1pCehw7arjbNf7wwV
+         tM3Fqb69nOvcIDyyr1Bi6gBayBDDqmVOO5qfUMPwiij995IwiN5o1NGZTPti9WEGH0pn
+         I+jS4M6yWKjZVTtcMC+eCo3jVi3E8c6QdfRf1C29PNQB/TEjV+C+UG/pFDW9a05FjmW4
+         btQ1k79+zV5xBB1JzWFpXwQGf2uYEkNIWsdTHyvTC2geVQ8KNS/vyXe0+OczdVjv2kw6
+         /fObfeqdORyeaq5lKl10x6EDWhDAaQNg8Mn/Seqed6irN2TepAbWXRRwIeiBsFUjvIO/
+         jR5Q==
+X-Forwarded-Encrypted: i=1; AL+hErGdtPP7rRqwGIHqLwFMdb2cJupnXmkd+ltVu8EQ0u15R8eutZKT7bjlCOB63aW1CP4zNo/Y2/KVRLCf+Rw=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/59GeQ5SQFTFHCBM7+Fkf77B9+oK5n+kjiMhH0o83nT5xeExlQ
+	2my9uQK+zz9V3VUqsavShYNGes/lJw3DxwzdCwKgX+VT2K6aQLMAJujNlqx2FpXB1qM=
+X-Gm-Gg: AZFdTZfu8xg2FAoykqHTOYm18p6uUvIfe0vdIiAg+wGeWUCS7FLgDqPgN0yXvtqArKb
+	1/6s7hD93iO9ocroFNgNbA8hnQ9emNsGfq2K7FEzyq7c02D8UZDA3NUPrYF9k2AGhtytDuxPr4I
+	bPLxv44VfOtEP5THAV12T7SFXWM7cVK7YkkbWoNZ8rDz3ICDgO4G05Wnnphe2DDPevogC2uzvnR
+	N5snHBfRF+h2Zm+0riWpf0tzor7aADgq+P1dhPJC8S6mJfasQslNJYAZ6v4nkx8+B1Woe305nA4
+	djAkOtMnvrfITgwHYdICpNpfNmXjfiNz+fuGVjPp1qPWEuh9i8NmNoku2nXLAL587o23GZ/IJ9S
+	Eg1+BnNslUBGYCkhnpL6eoqcfGBTAzwcFXuIIcGIOWihT38jRWbN2ls6G3av+PRMKw/2Wc+ARab
+	WuJA39zIZq3HIUiMUWGkdf5VNItAaWjfwYu16z24/F+jKAmVJ6vNKRPmECfV6dRdrh9nKFqLqR1
+	YU9ADEv6BQX2Y4q19dzZunHJQn8/8SvRDJFjAYGVuZbSwc8sHK+ijjE9EqMMIAeJAt+XqVDwND6
+	G3k370mPUC+IXCMubW4M3ty3y4ZKkgSr+UaXPUTUOew94J+2lqZedzV9EO6JQmM4XapKs9lG/0s
+	Rq5gRp5SB4l4SaMWRnPcw
+X-Received: by 2002:a05:600c:3ba3:b0:4bb:6118:4c9a with SMTP id 5b1f17b1804b1-4bb88819940mr878921315e9.30.1796144001115;
+        Tue, 01 Dec 2026 08:53:21 -0800 (PST)
 Received: from lukas-laptop (p200300feff05c900f3466834a17f39d0.dip0.t-ipconnect.de. [2003:fe:ff05:c900:f346:6834:a17f:39d0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm71207855f8f.1.2026.12.01.08.53.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm71207855f8f.1.2026.12.01.08.53.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:53:19 -0800 (PST)
+        Tue, 01 Dec 2026 08:53:20 -0800 (PST)
 From: Lukas Stockner <lukas@lukasstockner.de>
 To: Hari Bathini <hbathini@linux.ibm.com>,
 	Christophe Leroy <chleroy@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Lukas Stockner <lukas@lukasstockner.de>
-Subject: [PATCH v2 6/7] powerpc32/bpf: use src2_reg for all ALU operations
-Date: Tue,  1 Dec 2026 17:53:12 +0100
-Message-ID: <20261201165313.413960-7-lukas@lukasstockner.de>
+Subject: [PATCH v2 7/7] powerpc32/bpf: don't fold MOV into jump targets
+Date: Tue,  1 Dec 2026 17:53:13 +0100
+Message-ID: <20261201165313.413960-8-lukas@lukasstockner.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201165313.413960-1-lukas@lukasstockner.de>
 References: <20261201165313.413960-1-lukas@lukasstockner.de>
@@ -113,139 +113,145 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ALU operations in the PPC32 eBPF JIT are supposed to use src2_reg, not
-dst_reg, as the second source operand in order to work correctly when
-a MOV was folded into them.
+If a BPF program jumps to an ALU instruction that was combined with
+a preceding MOV, it will incorrectly execute both the MOV and the
+ALU operation.
 
-However, a few operations don't correctly do this yet, so fix them.
+Therefore, avoid 3-op folding if the second instruction is a jump
+target.
 
 Fixes: 19daf0aef84f ("powerpc/bpf/32: perform three operands ALU operations")
 Signed-off-by: Lukas Stockner <lukas@lukasstockner.de>
 ---
- arch/powerpc/net/bpf_jit_comp32.c | 32 ++++++++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 5 deletions(-)
+ arch/powerpc/net/bpf_jit.h        | 4 ++--
+ arch/powerpc/net/bpf_jit_comp.c   | 8 ++++----
+ arch/powerpc/net/bpf_jit_comp32.c | 6 +++---
+ arch/powerpc/net/bpf_jit_comp64.c | 5 +++--
+ include/linux/bpf.h               | 2 ++
+ kernel/bpf/core.c                 | 9 +++++++++
+ 6 files changed, 23 insertions(+), 11 deletions(-)
 
+diff --git a/arch/powerpc/net/bpf_jit.h b/arch/powerpc/net/bpf_jit.h
+index 4da8bde92e1e..fea87cc88b85 100644
+--- a/arch/powerpc/net/bpf_jit.h
++++ b/arch/powerpc/net/bpf_jit.h
+@@ -224,8 +224,8 @@ static inline void bpf_clear_seen_register(struct codegen_context *ctx, int i)
+ 
+ void bpf_jit_init_reg_mapping(struct codegen_context *ctx);
+ int bpf_jit_emit_func_call_rel(u32 *image, u32 *fimage, struct codegen_context *ctx, u64 func);
+-int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct codegen_context *ctx,
+-		       u32 *addrs, int pass, bool extra_pass);
++int bpf_jit_build_body(struct bpf_verifier_env *env, struct bpf_prog *fp, u32 *image, u32 *fimage,
++		       struct codegen_context *ctx, u32 *addrs, int pass, bool extra_pass);
+ void bpf_jit_build_prologue(u32 *image, struct codegen_context *ctx);
+ void bpf_jit_build_epilogue(u32 *image, u32 *fimage, struct codegen_context *ctx);
+ void bpf_jit_build_fentry_stubs(u32 *image, u32 *fimage, struct codegen_context *ctx);
+diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
+index ce2966c52ac5..01151a78f2b2 100644
+--- a/arch/powerpc/net/bpf_jit_comp.c
++++ b/arch/powerpc/net/bpf_jit_comp.c
+@@ -289,7 +289,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	}
+ 
+ 	/* Scouting faux-generate pass 0 */
+-	if (bpf_jit_build_body(fp, NULL, NULL, &cgctx, addrs, 0, false))
++	if (bpf_jit_build_body(env, fp, NULL, NULL, &cgctx, addrs, 0, false))
+ 		/* We hit something illegal or unsupported. */
+ 		goto out_err;
+ 
+@@ -303,7 +303,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	if (cgctx.seen & SEEN_TAILCALL || !is_offset_in_branch_range((long)cgctx.idx * 4)) {
+ 		cgctx.idx = 0;
+ 		cgctx.alt_exit_addr = 0;
+-		if (bpf_jit_build_body(fp, NULL, NULL, &cgctx, addrs, 0, false))
++		if (bpf_jit_build_body(env, fp, NULL, NULL, &cgctx, addrs, 0, false))
+ 			goto out_err;
+ 	}
+ 
+@@ -344,8 +344,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 		cgctx.exentry_idx = 0;
+ 		cgctx.alt_exit_addr = 0;
+ 		bpf_jit_build_prologue(code_base, &cgctx);
+-		if (bpf_jit_build_body(fp, code_base, fcode_base, &cgctx, addrs, pass,
+-				       extra_pass)) {
++		if (bpf_jit_build_body(env, fp, code_base, fcode_base, &cgctx, addrs,
++				       pass, extra_pass)) {
+ 			bpf_arch_text_copy(&fhdr->size, &hdr->size, sizeof(hdr->size));
+ 			bpf_jit_binary_pack_free(fhdr, hdr);
+ 			goto out_err;
 diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-index 2c3d94c94ed7..83457b21d0a8 100644
+index 83457b21d0a8..ec2d5ce2f70a 100644
 --- a/arch/powerpc/net/bpf_jit_comp32.c
 +++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -495,7 +495,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			} else if (imm > 0 && is_power_of_2(imm)) {
- 				imm = ilog2(imm);
- 				EMIT(PPC_RAW_RLWINM(dst_reg_h, src2_reg_h, imm, 0, 31 - imm));
--				EMIT(PPC_RAW_RLWIMI(dst_reg_h, dst_reg, imm, 32 - imm, 31));
-+				EMIT(PPC_RAW_RLWIMI(dst_reg_h, src2_reg, imm, 32 - imm, 31));
- 				EMIT(PPC_RAW_SLWI(dst_reg, src2_reg, imm));
- 			} else {
- 				bpf_set_seen_register(ctx, tmp_reg);
-@@ -603,6 +603,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 				EMIT(PPC_RAW_SUBFZE(dst_reg_h, src2_reg_h));
- 				imm = -imm;
- 				src2_reg = dst_reg;
-+				src2_reg_h = dst_reg_h;
- 			}
- 			if (imm == 1) {
- 				EMIT(PPC_RAW_MR(dst_reg, src2_reg));
-@@ -635,6 +636,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 		case BPF_ALU64 | BPF_AND | BPF_K: /* dst = dst & imm */
- 			if (imm >= 0)
- 				EMIT(PPC_RAW_LI(dst_reg_h, 0));
-+			else if (dst_reg_h != src2_reg_h)
-+				EMIT(PPC_RAW_MR(dst_reg_h, src2_reg_h));
- 			fallthrough;
- 		case BPF_ALU | BPF_AND | BPF_K: /* (u32) dst = dst & imm */
- 			if (!IMM_H(imm)) {
-@@ -660,6 +663,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			/* Sign-extended */
- 			if (imm < 0)
- 				EMIT(PPC_RAW_LI(dst_reg_h, -1));
-+			else if (dst_reg_h != src2_reg_h)
-+				EMIT(PPC_RAW_MR(dst_reg_h, src2_reg_h));
- 			fallthrough;
- 		case BPF_ALU | BPF_OR | BPF_K:/* dst = (u32) dst | (u32) imm */
- 			if (IMM_L(imm)) {
-@@ -668,6 +673,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			}
- 			if (IMM_H(imm))
- 				EMIT(PPC_RAW_ORIS(dst_reg, src2_reg, IMM_H(imm)));
-+			else if (dst_reg != src2_reg)
-+				EMIT(PPC_RAW_MR(dst_reg, src2_reg));
- 			break;
- 		case BPF_ALU64 | BPF_XOR | BPF_X: /* dst ^= src */
- 			if (dst_reg == src_reg) {
-@@ -687,6 +694,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 		case BPF_ALU64 | BPF_XOR | BPF_K: /* dst ^= imm */
- 			if (imm < 0)
- 				EMIT(PPC_RAW_NOR(dst_reg_h, src2_reg_h, src2_reg_h));
-+			else if (dst_reg_h != src2_reg_h)
-+				EMIT(PPC_RAW_MR(dst_reg_h, src2_reg_h));
- 			fallthrough;
- 		case BPF_ALU | BPF_XOR | BPF_K: /* (u32) dst ^= (u32) imm */
- 			if (IMM_L(imm)) {
-@@ -695,6 +704,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			}
- 			if (IMM_H(imm))
- 				EMIT(PPC_RAW_XORIS(dst_reg, src2_reg, IMM_H(imm)));
-+			else if (dst_reg != src2_reg)
-+				EMIT(PPC_RAW_MR(dst_reg, src2_reg));
- 			break;
- 		case BPF_ALU | BPF_LSH | BPF_X: /* (u32) dst <<= (u32) src */
- 			EMIT(PPC_RAW_SLW(dst_reg, src2_reg, src_reg));
-@@ -720,7 +731,10 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			if (imm < 0)
- 				return -EINVAL;
- 			if (!imm) {
--				EMIT(PPC_RAW_MR(dst_reg, src2_reg));
-+				if (dst_reg != src2_reg)
-+					EMIT(PPC_RAW_MR(dst_reg, src2_reg));
-+				if (dst_reg_h != src2_reg_h)
-+					EMIT(PPC_RAW_MR(dst_reg_h, src2_reg_h));
- 			} else if (imm < 32) {
- 				EMIT(PPC_RAW_RLWINM(dst_reg_h, src2_reg_h, imm, 0, 31 - imm));
- 				EMIT(PPC_RAW_RLWIMI(dst_reg_h, src2_reg, imm, 32 - imm, 31));
-@@ -742,7 +756,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			EMIT(PPC_RAW_SRW(dst_reg, src2_reg, src_reg));
- 			EMIT(PPC_RAW_ADDI(tmp_reg, src_reg, 32));
- 			EMIT(PPC_RAW_SLW(_R0, src2_reg_h, _R0));
--			EMIT(PPC_RAW_SRW(tmp_reg, dst_reg_h, tmp_reg));
-+			EMIT(PPC_RAW_SRW(tmp_reg, src2_reg_h, tmp_reg));
- 			EMIT(PPC_RAW_OR(dst_reg, dst_reg, _R0));
- 			EMIT(PPC_RAW_SRW(dst_reg_h, src2_reg_h, src_reg));
- 			EMIT(PPC_RAW_OR(dst_reg, dst_reg, tmp_reg));
-@@ -834,8 +848,11 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			break;
- 		case BPF_ALU | BPF_MOV | BPF_X: /* (u32) dst = src */
- 			/* special mov32 for zext */
--			if (imm == 1)
-+			if (imm == 1) {
-+				if (dst_reg != src2_reg)
-+					EMIT(PPC_RAW_MR(dst_reg, src2_reg));
- 				EMIT(PPC_RAW_LI(dst_reg_h, 0));
-+			}
- 			else if (off == 8)
- 				EMIT(PPC_RAW_EXTSB(dst_reg, src_reg));
- 			else if (off == 16)
-@@ -858,6 +875,9 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 		case BPF_ALU64 | BPF_END | BPF_FROM_LE:
- 			switch (imm) {
- 			case 16:
-+				/* Copy lower half if needed. */
-+				if (dst_reg != src2_reg)
-+					EMIT(PPC_RAW_MR(dst_reg, src2_reg));
- 				/* Copy 16 bits to upper part */
- 				EMIT(PPC_RAW_RLWIMI(dst_reg, src2_reg, 16, 0, 15));
- 				/* Rotate 8 bits right & mask */
-@@ -901,7 +921,9 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 				break;
- 			case 32:
- 			case 64:
--				/* nop */
-+				/* nop, just move if needed */
-+				if (dst_reg != src2_reg)
-+					EMIT(PPC_RAW_MR(dst_reg, src2_reg));
- 				break;
- 			}
- 			break;
+@@ -334,8 +334,8 @@ static int bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32 o
+ }
+ 
+ /* Assemble the body code between the prologue & epilogue */
+-int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct codegen_context *ctx,
+-		       u32 *addrs, int pass, bool extra_pass)
++int bpf_jit_build_body(struct bpf_verifier_env *env, struct bpf_prog *fp, u32 *image, u32 *fimage,
++		       struct codegen_context *ctx, u32 *addrs, int pass, bool extra_pass)
+ {
+ 	const struct bpf_insn *insn = fp->insnsi;
+ 	int flen = fp->len;
+@@ -368,7 +368,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 		    (BPF_CLASS(prevcode) == BPF_ALU64 || BPF_CLASS(prevcode) == BPF_ALU) &&
+ 		    BPF_OP(prevcode) == BPF_MOV && BPF_SRC(prevcode) == BPF_X &&
+ 		    insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1 &&
+-		    insn[i - 1].off == 0) {
++		    insn[i - 1].off == 0 && !bpf_insn_is_jump_target(env, fp, i)) {
+ 			src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
+ 			src2_reg_h = src2_reg - 1;
+ 			if (BPF_SRC(code) == BPF_X && insn[i].src_reg == insn[i - 1].dst_reg) {
+diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
+index c1e86fe0bd79..d7edb2723f42 100644
+--- a/arch/powerpc/net/bpf_jit_comp64.c
++++ b/arch/powerpc/net/bpf_jit_comp64.c
+@@ -964,8 +964,9 @@ static int emit_atomic_ld_st(const struct bpf_insn insn, struct codegen_context
+ }
+ 
+ /* Assemble the body code between the prologue & epilogue */
+-int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct codegen_context *ctx,
+-		       u32 *addrs, int pass, bool extra_pass)
++int bpf_jit_build_body(struct bpf_verifier_env *env __always_unused, struct bpf_prog *fp,
++		       u32 *image, u32 *fimage, struct codegen_context *ctx, u32 *addrs, int pass,
++		       bool extra_pass)
+ {
+ 	enum stf_barrier_type stf_barrier = stf_barrier_type_get();
+ 	bool sync_emitted, ori31_emitted;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 1dd9db16f324..c1a7a0be3a9c 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1697,6 +1697,8 @@ void bpf_jit_uncharge_modmem(u32 size);
+ bool bpf_prog_has_trampoline(const struct bpf_prog *prog);
+ bool bpf_insn_is_indirect_target(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
+ 				 int insn_idx);
++bool bpf_insn_is_jump_target(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
++				 int insn_idx);
+ u16 bpf_out_stack_arg_cnt(const struct bpf_verifier_env *env, const struct bpf_prog *prog);
+ #else
+ static inline int bpf_trampoline_link_prog(struct bpf_tramp_node *node,
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 0bfd23a41401..27c200f43dd5 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -1662,6 +1662,15 @@ bool bpf_insn_is_indirect_target(const struct bpf_verifier_env *env, const struc
+ 	return env->insn_aux_data[insn_idx].indirect_target;
+ }
+ 
++bool bpf_insn_is_jump_target(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
++				 int insn_idx)
++{
++	if (!env)
++		return false;
++	insn_idx += prog->aux->subprog_start;
++	return env->insn_aux_data[insn_idx].jump_target;
++}
++
+ u16 bpf_out_stack_arg_cnt(const struct bpf_verifier_env *env, const struct bpf_prog *prog)
+ {
+ 	const struct bpf_subprog_info *sub;
 -- 
 2.56.0
 
