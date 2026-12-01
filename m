@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9859606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 04:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BC8606A320
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 04:25:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2OV2oiy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtPYVG9g
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdnqy4NQpz3bgd;
-	Tue, 01 Dec 2026 15:25:34 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdnrL4XTlz3bjW;
+	Tue, 01 Dec 2026 15:25:54 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796099134;
-	cv=none; b=iKzkFUeuD96R/+dMRQF485abrlwdYHJrHK3pdGFE6WxheqPZeBWDnHFJ3M1G/mIe1oPigLeWx9LGelNwcBqJ+RFFl7CnhDqsxbN4tFnoR0b4KbTD1W+tcZutUnrZ1fBWgkWOMQIBfF5yWesLT1NOdVaSiai4Lb1bfkGYA6VibkGXBcOIADHh50AlYbCt9mW814ykqaLf+Hl9bytpf7AuYhCDxm8ZGdStKPoAfr3NnXU/SsD0EoUrVNkdqq3OHsm5oo2CNPunACtUYunq8zxyNwfu8tsJFr98oVs4bRA3a6bgA9LV+UhBuaoXmn5AwAHlAHVUubq3exx1uyqSxMsblA==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796099154;
+	cv=none; b=A4wkXpRr1MFwVezDfXfdQiKMt8b0JwzX0h2aJSsimQW8hY4HWZiOh87XBGNcXCZJwlr3CUKMXo27iYRLeQ8/IjJYWYpRwXqNxGNbaP2axBrJE/HXVz/FvX9OimfE6rbr2tNf6Ca/N2+OJ4aKMKPULoyzrGuGiHu2gCTumRBSIhGDsxplrmMzGLdeX0Bx/DAX+Znmdbtav2eeDl60wevepXRBSDWgDTT1LSC4E2b3bK0GnvWm8FEr+t6BuRUwfPeK7kSk4Bkv7rG64nREuMoa5Os1cxSkd1U5/jRCST/VKZtwI26M1dx8IHppXDN83eVncsuE5axs1I0F4kxtr56j+w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796099134; c=relaxed/relaxed;
-	bh=rxVfbzJ22bFavhMwa3T+/dNizAgPDE9q+u5vIj+aSn0=;
+	t=1796099154; c=relaxed/relaxed;
+	bh=omNodo3OqaII5cJsQOJ4BFSEOZn25YNScoYmPNtWZ0o=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=TWEVa0xJWDqS3NCwdPMLX3FJqTghUJJ5h+r25+J+iDO8aikYvSITO4Uupoe8pA4LcK/PMeGlRjHGMy2kIO0HjOYcPo6l/oRHndD/mVNHaPNgTa63AZe9OD4dhaQkXMN8RUWa/Mc9coK2Nj3wladZ5dh+ADrQSR6bFynaao9MpA6+SUUATkyL0HlJMbdKZbStgnihdnpOIJJ9Y5CxHs0/Fyuvr7YjPJUVAeu8wFFztS40KgUUivfdty76dgtpAZ82UxFGphPjtz9vtAUbGZs0+u/YElNSDzLMXuZTKpEOOzQ8q5bpr77RO/dvu17M8h+utbB57hE7TfFv59mMSIxtBg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2OV2oiy; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=MSvIK4x6fmc2Z42LFkAvKfNdKXBiASu75XM5qrqCjcTEgcNI4WjFtNpltON4nDBoV6YmaIXFAHzNbtdOFC0XTb8qhiO/B4NhJ/LId+46Jqp1sPHwXFQFJRYwMsX1eKis1Tr5XqF7LS6dGu56maMibmPUT1LDzUyP3pNnpwN8N27LTrM4ETwqNuQjyL10UYEh6jMgz5NbSBVI033HL4UqpAebF6k5x8GjaYbs5k/Guhkme96Wzckl8eBarf9S9eq+a7xfpa447j9u9SAV0c6I6IhE3n5Vlr7O6l0UXCexm5enoCxgLjjYjqQEuVHaKiki2vJHDoiZ1xfK8Pbf1KPgNA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtPYVG9g; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2OV2oiy;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtPYVG9g;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org)
 Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdnqy0JYtz3bfR
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 15:25:34 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdnrL02Gnz3bfR
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 15:25:53 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1C4E4618D3;
-	Tue,  1 Dec 2026 04:25:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99EDD1F0089F;
-	Tue,  1 Dec 2026 04:25:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 217F8618D3;
+	Tue,  1 Dec 2026 04:25:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A7E31F00934;
+	Tue,  1 Dec 2026 04:25:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099131;
-	bh=rxVfbzJ22bFavhMwa3T+/dNizAgPDE9q+u5vIj+aSn0=;
+	s=k20260515; t=1796099151;
+	bh=omNodo3OqaII5cJsQOJ4BFSEOZn25YNScoYmPNtWZ0o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i2OV2oiyvhx2yucg4Lio5yrQJqnIKp8pCyma0Yt2t6rVXxkFhzF6b64UAXtW12Umu
-	 tB/B7DqG/yUYZ3WmZG0uf/e5objIUcRzMkO5CYPCR47JVErzSKnbE38h68hjvI/f5G
-	 eeobvqUJpnU+kQx7XCI68DHw8Mxo+VHGYbn0arTcuX++0Ih29aCVsL+PwQNgBI/2td
-	 5ywNhtHbJ7ZjM7z45COY689WKtePISkciD48l5ZLhHbWYHON0peAQPCv7Smg3AtHwE
-	 4vG3ESWRTzFfA6k8XwoyIeW0bwky0Qo5wK6wwE2C7uv1a+y7O24KxkCBIhKbKAkoFR
-	 fmEMHvDa9Rwmg==
+	b=mtPYVG9g915nwnxvZdfY5ZFQ+BbM0bZ1zvfjGc+R0mXfq3guIZc/QfOSJwCN1pGyF
+	 LRaC3cPpBgYheBygx1ycj51+Tu/ov2qIln8J6RO564R346rP/zdyWIUtCCeujaaWpf
+	 H8clpyJpOE6ijuifJ5LPPEcd/SY5O/GpRSGXfXwZGpUKwTZhRNrhK3O5s7BNidDRua
+	 5CSZAVFTXz5cOn6AVIb3IIUatmFyxkzOCHi6bSTFDpC63qdyijrxRX2T+viEDrHV7O
+	 jm9E6A+nRKeet5FRB2x7lYSoudeX8CWc08l7xDdQ666yYvG5zHlBveZ/sYuHQOgxNY
+	 QYdap94GetlCg==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -76,9 +76,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 11/22] rcu: Mark the Tiny RCU rcu_is_watching() notrace
-Date: Mon, 30 Nov 2026 20:21:50 -0800
-Message-ID: <20261201042201.3199928-12-song@kernel.org>
+Subject: [PATCH v3 12/22] tracing: Mark the tracing_gen_ctx helpers notrace
+Date: Mon, 30 Nov 2026 20:21:51 -0800
+Message-ID: <20261201042201.3199928-13-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -103,32 +103,50 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
-taken the recursion lock. The Tree RCU version is a notrace function,
-but the Tiny RCU version is a plain inline function. An out-of-line copy
-of it is untraced only because inline implies notrace.
+tracing_gen_ctx(), tracing_gen_ctx_flags() and tracing_gen_ctx_dec()
+are called by ftrace callbacks before they take any recursion
+protection, for example function_test_events_call() in
+kernel/trace/trace_events.c, which is built with -pg when
+CONFIG_FUNCTION_SELF_TRACING=y. They are plain inline functions, so an
+out-of-line copy is untraced only because inline implies notrace.
 
-Mark it notrace explicitly. No functional change.
+Mark them notrace explicitly. No functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/rcutiny.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/trace_events.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
-index e56ded733b1b..38a3427de0c7 100644
---- a/include/linux/rcutiny.h
-+++ b/include/linux/rcutiny.h
-@@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
- void rcu_scheduler_starting(void);
- static inline void rcu_end_inkernel_boot(void) { }
- static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
--static inline bool rcu_is_watching(void) { return true; }
-+static inline bool notrace rcu_is_watching(void) { return true; }
- static inline void rcu_momentary_eqs(void) { }
+diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+index 7a0aa23825de..6ff256b6655c 100644
+--- a/include/linux/trace_events.h
++++ b/include/linux/trace_events.h
+@@ -197,13 +197,13 @@ enum trace_flag_type {
+ 	TRACE_FLAG_BH_OFF		= 0x80,
+ };
  
- /* Avoid RCU read-side critical sections leaking across. */
+-static inline unsigned int tracing_gen_ctx_flags(unsigned long irqflags)
++static inline unsigned int notrace tracing_gen_ctx_flags(unsigned long irqflags)
+ {
+ 	unsigned int irq_status = irqs_disabled_flags(irqflags) ?
+ 		TRACE_FLAG_IRQS_OFF : 0;
+ 	return tracing_gen_ctx_irq_test(irq_status);
+ }
+-static inline unsigned int tracing_gen_ctx(void)
++static inline unsigned int notrace tracing_gen_ctx(void)
+ {
+ 	unsigned long irqflags;
+ 
+@@ -211,7 +211,7 @@ static inline unsigned int tracing_gen_ctx(void)
+ 	return tracing_gen_ctx_flags(irqflags);
+ }
+ 
+-static inline unsigned int tracing_gen_ctx_dec(void)
++static inline unsigned int notrace tracing_gen_ctx_dec(void)
+ {
+ 	unsigned int trace_ctx;
+ 
 -- 
 2.53.1-Meta
 
