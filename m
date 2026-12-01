@@ -2,83 +2,83 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A6A60A263A
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24AE960A6F7F
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  1 Dec 2026 16:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EtABe5aM
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnkU4I86
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5gl0sZXz3f46;
-	Wed, 02 Dec 2026 03:19:31 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::331"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141971;
-	cv=none; b=fm/yPdzgVI4IS29SHtx6OjGN6FLIUNjhRsFyIh7Z2mR+1zAyLJUX6/y304BAMR/ASplf+2DCYjlYf+yz5aiICYnxm9ZuLtPT1A3T92mKgF+H8mbcABZp3qbGKesT9zUbG0560EAYAZ0jPpmXERWLg/MU5bgXLVITKSXFPZhV7gBrRtQmGrVDVIFy4oe711G/u53SrYuFFENJ5b/XkbfRqfTyb+qif2woSHNbdqThMafrARQCttUiLu1Oze6becaR3ipczUDcjOtYzuM1boiEkPEjS+hnIkcDuw7ieqHbHs4yxEvE+LwmdbuaVTpNQe6Poyh+GAphK07KLJWSE5Tbaw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf5gv4WvTz3dX4;
+	Wed, 02 Dec 2026 03:19:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796141979;
+	cv=none; b=bUpbJe0FgRmXweIFw3x7QQIH0Dz2EEsEdwGhB29vuF6aGCHDHGdKj7EWbKCoVYBaTC9DpPKYiK1KaOagc6kIRu+XQ84unFefs5WdvZQ6ZyRzX3uuQ6zVwHfP99LCZcaLto/9zKqsb5Hs6ScryOZI8F2lDB20U+ZnpuRsXe1+XBvy2qD+V5gfjNPrYPxY+K6Ei6k/b/TDgIKJeBTZIe+mohFG8QnFCMITCwXmqCjLozAwpOZbLhY64o809Jjuyh1lha6Wvt4uZV1+V7zq7ZXeJajKv9o2WTVaLlJgPeAhJvTeCvyTV8Wc8YzxMgdfAApfl0uFKTUWSwLuDB0T9vemVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796141971; c=relaxed/relaxed;
-	bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
+	t=1796141979; c=relaxed/relaxed;
+	bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=lFaG1+xqYUOCu3iBAsYVN5yXQWQpj/cSUUT2uhhdQwW5VvT40qMve6J9GwlzYWDBrsXZ8iYLqPhnHFuGkiOK0NkfbZvgqmkn9WVsILnId8wMYRMCBQOfCEYfVLrBjB6TztiQQj/te30WBlhIzE2Br6Sd4vB+cwnp+puVTkv2X6YOOrZVBnTDXRRsSm6RFhcBFHgFhd5BoamhIwB+fxXNrrAJc7rxDXp80d0hL31OEXHSLk7xoIwTvZcMNRszzeRCdxIADEKW+TSXx7lbwR+qsoKnCJM6FWMoJiQLNw/DKT/Lv1M3HaGgMahLS6glJF5yl7DZpDZoTOdDewJ14RhS/Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk; dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EtABe5aM; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::331; helo=mail-wm1-x331.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org) smtp.mailfrom=thegoodpenguin.co.uk
+	 In-Reply-To:To:Cc; b=INTBVL3DpW9MVRuT1BmUgdxX4m4VuLDp4uMZee9OAdlJh5fqU5yHfR0N/N2ZaR93Rcft7b1cFvch2Bkeie1y3vTFvLxHauoYF+Ea+F8cSOlL533xqxax/QCaKyG+l+yH4A2Y6YNam5eCE8hVeQgR7eUIizAiBCpguP0UmqdW7HM9k99j/M/BXP7kRwf1b2hNol0tR8/T4HHVsTD/uhU30NyCA/NFkjtixRNT//lCEWT589nMhgAlj7IR/f7mU7PFhta7i/wAWtlooBMvaR9BJq8f19AhUrDeVMykcLOblRwfSCnznPD9SDrOCqMKqfbUnALVOd8AFm3jS7p9m7Ya8g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk; dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnkU4I86; dkim-atps=neutral; spf=pass (client-ip=209.85.128.48; helo=mail-wm1-f48.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org) smtp.mailfrom=thegoodpenguin.co.uk
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EtABe5aM;
+	dkim=pass (2048-bit key; unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnkU4I86;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=thegoodpenguin.co.uk (client-ip=2a00:1450:4864:20::331; helo=mail-wm1-x331.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x331.google.com (mail-wm1-x331.google.com [IPv6:2a00:1450:4864:20::331])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=thegoodpenguin.co.uk (client-ip=209.85.128.48; helo=mail-wm1-f48.google.com; envelope-from=pzalewski@thegoodpenguin.co.uk; receiver=lists.ozlabs.org)
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5gk1LhTz3f1x
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:19:30 +1100 (AEDT)
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso111320785e9.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:19:29 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf5gt56wnz3f1x
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 03:19:38 +1100 (AEDT)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so107986645e9.2
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 08:19:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141967; x=1796746767; darn=lists.ozlabs.org;
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141970; x=1796746770; darn=lists.ozlabs.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
-        b=EtABe5aMRqE6FrGvdEkjnKFwKy8ZtGIJ68IIZ2/HAAriYBbK1lYvQehLqfU889AUun
-         PJupANltDm+z9Scx9LhfRuRZZeNOVzSw4F0x8aRpx4sQrzOfdIwtXNUgA4lLgmn0OiHX
-         0A+8ZU3735ENTD8rkB+CU1VtUYxON+LytnOzyXx2ID0Ft8mNWpj4YTT54Bs7HD5bZ5K9
-         +xrlNMYPF0NsP+Sd2y9lwV8WostYdUoDrlNqMZL8e4v8a36y6GxDRreadsjnwtAmx+Qs
-         LNg09zvS6qcATogLXOUyfZLxkWDcouZGUqoDJm/yx813Vwy0ck9wEIJa91HDtMJJcHGP
-         Cl/w==
+        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
+        b=mnkU4I86w0CR/nRpk4sXfK6jyuUt+jPPCaDFcsNybB352ad+k3ouyFRMry4hgcTJTx
+         gOFPEm+wsnAzuOntNwFU1elz+p7BuBXp+2KREJWh/V2nDiWtfGdB4VOTcBxt2w0G7VqL
+         wwzXo/yHqDCWSJi+0nLovFSsQPZxXLfyG+idZQb218PEXhRV/GPjcj48OnK3F/wLqw1F
+         VulgSn9is8nCAjuAeGMYhB/pmLDsL0+WLW0j6DZZemljL5n9LWSjZDs0u094KCDHcWgJ
+         X4KA44EietkpwaurjByplH30blfd1dLONTzn8DFBp2GfDynut7JiaZRu1EgaPxlmGqgn
+         6oqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141967; x=1796746767;
+        d=1e100.net; s=20260707; t=1796141970; x=1796746770;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
-        b=T3oZamMq/rhlilT7qQzaaip2Yk5gjT1lyDHQosEL+Bpbh3NLzE4FDf0VOS07OT12XS
-         gQ+ohUR8vG8OkClmfQxWN5/zIQ8d0ZxhUDyRsBEh18+kPRazKjQj2/N2/TRFNBTtZnZ4
-         xqb7L0k9P0NhbVnoRkRhuaRRLT7MOvHyPGTNhWlribe2EgC8jZWcPmqRaslaUB8oWjKw
-         C9UgULHtmXRzDAwAYEDe57XS+rzsaIEDvXGRF5bzB8J+sY8acicWDp1jb0Uzf9BmYMkJ
-         AFNabEsUwbd7Gx3o3zp23J+pIqW3DWadMBn8dMER5EHyWO+6Gmc/U0WFX+rtENmiool8
-         12dQ==
-X-Forwarded-Encrypted: i=1; AL+hErE2DImLlwANjAY1eJAK1a04sk76XNhTln0YLyqTNuB8ra1AWeVi/mC6xz/JwlqM4uOJ9yhEFQhbU1SRBjk=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+CVzcYisgIGz1BUvrG75+2Bnz06ITTsB7Uy+VbqM6PcKj8rLgo
-	F+xXVY5CBjl+YXBaZtJPuf1ODtypGOW9gHqF7Z+T8tNW08O/9ED3wcw8sluFWv6aRyk=
-X-Gm-Gg: AZFdTZfE3hXkAyvMYLuTMhJrV1K/XPSgEJnIBkKFPK5VCR9SE2SAL6wX7rNYieCHNLS
-	EBlVE4IfQU6Gg8xYlzd6/SF+YBYRoRyIc3O9aILNwpP5pgyuIIrn8e+HgaVAoquJvfDLvioD4aN
-	M++zaNj0m1RFsgfouP5kX5ahVFcZZXCk1EZztuIyCIrPnY7QHKEhGFJ3UybfBPSbGYL0GFXLDXa
-	H8UfLpl4sP3hkAqTUmCyuIGh0amHlOzB1tpj0yN7nW3r1x8IUZ+EUbTKAsHIa3lrsmAzzHCZLJq
-	yq+3/Xhoj3Y1fJjXFmo6M+aEQpSBtdjXo8chYl8WRtc8BrHtBKwN4/2ylsX73UM2KXxLBPhx8yn
-	8lWg0AETGAi8veCEjsF04trqMI3/Lsr8KWZxgpbITajiDfAZFQ6j9rCoS0V3mru+mD5MTUFFF6m
-	WpYJl4e4ru/YDszwGDWUqz2prpKPqTxn/Yi3ZuvjkTewZ9JTfhDEKiFOcYGAnXdnCvF7wsk3cGi
-	u2EA/iTVGR7rKu8WwGpS7NPkLSkdzr3y9egxouooUEyPwjoqGCvt7AWq9p2VH11w7qzLZhz+MXg
-	dq9hc0dBVUMtXGmuCn9dwoE6Wsf9v693uyXfGg5KorBwS0EMVvJJ4UfBl8YjTo/v61kUABKsl8K
-	ZWL9EAOuTieGJzoDfpULjBvxOKA==
-X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr694764765e9.4.1796141966796;
-        Tue, 01 Dec 2026 08:19:26 -0800 (PST)
+        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
+        b=MZshbk880GtAwPKfH7wj/NroAOhwMfUHgAipdiEFz2V1PdvKyRGNj9EdnUeegfMaMk
+         CceHjQnY/O47WIIrdh7TgYsi1BEQEBqTUB+ZlVe3VbkQb+rekNBrc0T7wW/1cIwtOlpg
+         YB6ddW0HtzkmD5SvDLKq9XpjZenjKEJyPkoi/jfai7o2CbIQ0fyf51eEnbsxocPJ459R
+         VMWu1dJmTDN4TF7nUzcMudtY9G3xiAzs5IR3Az0hScqYMjSufmi3AcCSoH/5geNJpxh7
+         SKVlExygrUsDXx4hw06oNt63G3ibr5M3Xw/ZZfyRR2KYDEMqZd1jBdTSSI5esuV7UsWm
+         aJgg==
+X-Forwarded-Encrypted: i=1; AL+hErGmEWuz6gpZWpbOFCE3XHpRjdyeRUYL+KjLDvCih0PuLgWTwuId4mwjyxpr63FD0+g7pfGR+HVjo4v3XxI=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z8d88QEGg/zAnbNffCHQjeBgRzs29aq22ZCfUfAvaExELiPNy+W
+	/1uiZbli+V2jE6AMAnJf/oeEwIVbd4jsfnvlr04hOuJh4Drr3Yu5SfWYiGb6dLsOTgg=
+X-Gm-Gg: AZFdTZca9K2u5phOhh/Rac2+VjL9gax+Lk7u7od3sdS9k5TGKQjnqCkAYtjAZjXRgau
+	kDXRj8BM6lb01azFIeB+KT7Osk+9WxQLXLSJymWI/1VK0yobiJeoBsDo0I1rb/Ta06ULW0zW9pw
+	Di96qQsLBq0S8eTHzghqmvj0I6nX1JeGN82fPHfA69NE2PiiS7ZeIXWIY09x9LKJrbXhQLcWT7W
+	mcOkPtlY4lz7sWRcxS5SId3YeZJovorWPO21/cfrOI3UY05BbhuF+O2hVpRpLltZF0Bopdy8OEj
+	IpgZTKrDgxkoy8iad41wjjHcaUBNP2aGNXeMMHKaAxUUzRj+JvJ6ZJk2yeaNTHm+Bx7xiT3GA0g
+	ItugMzGF//cEiCr8vY61NcK9+JyJBL9+SZ/l1ivbVVcgf7wEhmqEtkO3/0gtjiBdePb8s+bavVh
+	ivTjj/GM2ELq46QXjIFZYjQ5PxjS4dCRLXGaTqonaLtYMd8M2cw433r/PUJ5RONXWTfUvV3lIj8
+	xdkowh8Ck8szs4iflyha8nd51oHPT+ATHL00FBS3ryI/JQQLIT634PuL4EsVS8ETjmepecz+44c
+	aaCkZvxbDi9cMI+I0rANHyTJOl1E94frz8ZMQy4TAx/BqWaa+kShraSatszXOESx/T7bTsAyjjO
+	hSv2r
+X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr823239685e9.18.1796141969663;
+        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
 Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.24
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:26 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
 From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:55 +0000
-Subject: [PATCH v2 09/10] mtd: nand: Unify list terminator for *_device_id
- lists
+Date: Tue, 01 Dec 2026 16:18:56 +0000
+Subject: [PATCH v2 10/10] mtd: parsers: Unify list terminator for
+ of_device_id lists
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -94,7 +94,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-9-e3323514e85b@thegoodpenguin.co.uk>
+Message-Id: <20261201-acpi-mtd-v2-10-e3323514e85b@thegoodpenguin.co.uk>
 References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -155,11 +155,11 @@ Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=3617;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=5834;
  i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=L57desKnq4SweqpLVEYKz76WqgUpkqaspEqOMVMB2qw=;
- b=V/NYWXNyWWrDM04ATJ61U/zz4SqMZwNUtsgEq7tuOYglSL1CDPrJo84kJwA0q6e/O8w11/xkq
- ySVhgPIryBaAlZj+sUKejxwAbM4XYgF/mIoA1Xd0sNzzCJyGHaaqxaw
+ bh=n0V8FBFYc5sKRbF0OnKETX2XFrkFf+3q2kgMi+Qkznc=;
+ b=gjf9m1s/t12cxail5VKgTOQpjQU+KocyWkLijXhvvfEEtmhwsnfIt1365r/+k1mevzG66zsAD
+ YtR8KMmc2PoCDw300m+f033Riy+eKndWD3L3K4guvflvImOqwj3Ys6f
 X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
  pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -177,101 +177,148 @@ these to the common style with other *_device_id arrays.
 Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/mtd/nand/ecc-mtk.c                 | 2 +-
- drivers/mtd/nand/ecc-mxic.c                | 2 +-
- drivers/mtd/nand/ecc-realtek.c             | 2 +-
- drivers/mtd/nand/onenand/onenand_omap2.c   | 2 +-
- drivers/mtd/nand/onenand/onenand_samsung.c | 3 ++-
- drivers/mtd/nand/spi/core.c                | 4 ++--
- 6 files changed, 8 insertions(+), 7 deletions(-)
+ drivers/mtd/parsers/afs.c               | 2 +-
+ drivers/mtd/parsers/bcm47xxpart.c       | 2 +-
+ drivers/mtd/parsers/bcm63xxpart.c       | 2 +-
+ drivers/mtd/parsers/brcm_u-boot.c       | 2 +-
+ drivers/mtd/parsers/parser_imagetag.c   | 2 +-
+ drivers/mtd/parsers/parser_trx.c        | 2 +-
+ drivers/mtd/parsers/qcomsmempart.c      | 2 +-
+ drivers/mtd/parsers/redboot.c           | 2 +-
+ drivers/mtd/parsers/scpart.c            | 2 +-
+ drivers/mtd/parsers/tplink_safeloader.c | 2 +-
+ 10 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/mtd/nand/ecc-mtk.c b/drivers/mtd/nand/ecc-mtk.c
-index a3a285170fcd..854f513c4952 100644
---- a/drivers/mtd/nand/ecc-mtk.c
-+++ b/drivers/mtd/nand/ecc-mtk.c
-@@ -530,7 +530,7 @@ static const struct of_device_id mtk_ecc_dt_match[] = {
- 		.compatible = "mediatek,mt7986-ecc",
- 		.data = &mtk_ecc_caps_mt7986,
- 	},
+diff --git a/drivers/mtd/parsers/afs.c b/drivers/mtd/parsers/afs.c
+index 7ab3d50f565e..eb6abf5330ca 100644
+--- a/drivers/mtd/parsers/afs.c
++++ b/drivers/mtd/parsers/afs.c
+@@ -386,7 +386,7 @@ static int parse_afs_partitions(struct mtd_info *mtd,
+ 
+ static const struct of_device_id mtd_parser_afs_of_match_table[] = {
+ 	{ .compatible = "arm,arm-firmware-suite" },
 -	{},
 +	{ }
  };
+ MODULE_DEVICE_TABLE(of, mtd_parser_afs_of_match_table);
  
- static int mtk_ecc_probe(struct platform_device *pdev)
-diff --git a/drivers/mtd/nand/ecc-mxic.c b/drivers/mtd/nand/ecc-mxic.c
-index 41ee49419798..30434ec8f6a0 100644
---- a/drivers/mtd/nand/ecc-mxic.c
-+++ b/drivers/mtd/nand/ecc-mxic.c
-@@ -859,7 +859,7 @@ static const struct of_device_id mxic_ecc_of_ids[] = {
- 	{
- 		.compatible = "mxicy,nand-ecc-engine-rev3",
- 	},
--	{ /* sentinel */ },
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mxic_ecc_of_ids);
+diff --git a/drivers/mtd/parsers/bcm47xxpart.c b/drivers/mtd/parsers/bcm47xxpart.c
+index a412c0e7bd4e..ee7c81894b9c 100644
+--- a/drivers/mtd/parsers/bcm47xxpart.c
++++ b/drivers/mtd/parsers/bcm47xxpart.c
+@@ -301,7 +301,7 @@ static int bcm47xxpart_parse(struct mtd_info *master,
  
-diff --git a/drivers/mtd/nand/ecc-realtek.c b/drivers/mtd/nand/ecc-realtek.c
-index fb573c7f2280..a59b6ecbdd19 100644
---- a/drivers/mtd/nand/ecc-realtek.c
-+++ b/drivers/mtd/nand/ecc-realtek.c
-@@ -448,7 +448,7 @@ static const struct of_device_id rtl_ecc_of_ids[] = {
- 	{
- 		.compatible = "realtek,rtl9301-ecc",
- 	},
--	{ /* sentinel */ },
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, rtl_ecc_of_ids);
- 
-diff --git a/drivers/mtd/nand/onenand/onenand_omap2.c b/drivers/mtd/nand/onenand/onenand_omap2.c
-index 4c1379343fbd..9efde604e0eb 100644
---- a/drivers/mtd/nand/onenand/onenand_omap2.c
-+++ b/drivers/mtd/nand/onenand/onenand_omap2.c
-@@ -587,7 +587,7 @@ static void omap2_onenand_remove(struct platform_device *pdev)
- 
- static const struct of_device_id omap2_onenand_id_table[] = {
- 	{ .compatible = "ti,omap2-onenand", },
+ static const struct of_device_id bcm47xxpart_of_match_table[] = {
+ 	{ .compatible = "brcm,bcm947xx-cfe-partitions" },
 -	{},
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, omap2_onenand_id_table);
+ MODULE_DEVICE_TABLE(of, bcm47xxpart_of_match_table);
  
-diff --git a/drivers/mtd/nand/onenand/onenand_samsung.c b/drivers/mtd/nand/onenand/onenand_samsung.c
-index 8c2d3866a6d6..bf516130130e 100644
---- a/drivers/mtd/nand/onenand/onenand_samsung.c
-+++ b/drivers/mtd/nand/onenand/onenand_samsung.c
-@@ -984,7 +984,8 @@ static const struct platform_device_id s3c_onenand_driver_ids[] = {
- 	}, {
- 		.name		= "s5pc110-onenand",
- 		.driver_data	= TYPE_S5PC110,
--	}, { },
-+	},
+diff --git a/drivers/mtd/parsers/bcm63xxpart.c b/drivers/mtd/parsers/bcm63xxpart.c
+index 6e7b1ae8f58f..78fbe8a681cb 100644
+--- a/drivers/mtd/parsers/bcm63xxpart.c
++++ b/drivers/mtd/parsers/bcm63xxpart.c
+@@ -153,7 +153,7 @@ static int bcm63xx_parse_cfe_partitions(struct mtd_info *master,
+ 
+ static const struct of_device_id parse_bcm63xx_cfe_match_table[] = {
+ 	{ .compatible = "brcm,bcm963xx-cfe-nor-partitions" },
+-	{},
 +	{ }
  };
- MODULE_DEVICE_TABLE(platform, s3c_onenand_driver_ids);
+ MODULE_DEVICE_TABLE(of, parse_bcm63xx_cfe_match_table);
  
-diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
-index 22756832eacf..75a012770f63 100644
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -2104,14 +2104,14 @@ static int spinand_remove(struct spi_mem *mem)
+diff --git a/drivers/mtd/parsers/brcm_u-boot.c b/drivers/mtd/parsers/brcm_u-boot.c
+index cd78e432f1de..d48d8ed73ca0 100644
+--- a/drivers/mtd/parsers/brcm_u-boot.c
++++ b/drivers/mtd/parsers/brcm_u-boot.c
+@@ -70,7 +70,7 @@ static int brcm_u_boot_parse(struct mtd_info *mtd,
  
- static const struct spi_device_id spinand_ids[] = {
- 	{ .name = "spi-nand" },
--	{ /* sentinel */ },
+ static const struct of_device_id brcm_u_boot_of_match_table[] = {
+ 	{ .compatible = "brcm,u-boot" },
+-	{},
 +	{ }
  };
- MODULE_DEVICE_TABLE(spi, spinand_ids);
+ MODULE_DEVICE_TABLE(of, brcm_u_boot_of_match_table);
  
- #ifdef CONFIG_OF
- static const struct of_device_id spinand_of_ids[] = {
- 	{ .compatible = "spi-nand" },
--	{ /* sentinel */ },
+diff --git a/drivers/mtd/parsers/parser_imagetag.c b/drivers/mtd/parsers/parser_imagetag.c
+index fab0949aabba..686ef88e3099 100644
+--- a/drivers/mtd/parsers/parser_imagetag.c
++++ b/drivers/mtd/parsers/parser_imagetag.c
+@@ -202,7 +202,7 @@ static int bcm963xx_parse_imagetag_partitions(struct mtd_info *master,
+ 
+ static const struct of_device_id parse_bcm963xx_imagetag_match_table[] = {
+ 	{ .compatible = "brcm,bcm963xx-imagetag" },
+-	{},
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, spinand_of_ids);
- #endif
+ MODULE_DEVICE_TABLE(of, parse_bcm963xx_imagetag_match_table);
+ 
+diff --git a/drivers/mtd/parsers/parser_trx.c b/drivers/mtd/parsers/parser_trx.c
+index cf3bc9735238..db1129919084 100644
+--- a/drivers/mtd/parsers/parser_trx.c
++++ b/drivers/mtd/parsers/parser_trx.c
+@@ -120,7 +120,7 @@ static int parser_trx_parse(struct mtd_info *mtd,
+ 
+ static const struct of_device_id mtd_parser_trx_of_match_table[] = {
+ 	{ .compatible = "brcm,trx" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mtd_parser_trx_of_match_table);
+ 
+diff --git a/drivers/mtd/parsers/qcomsmempart.c b/drivers/mtd/parsers/qcomsmempart.c
+index 1591aea48b28..d46555138978 100644
+--- a/drivers/mtd/parsers/qcomsmempart.c
++++ b/drivers/mtd/parsers/qcomsmempart.c
+@@ -180,7 +180,7 @@ static void parse_qcomsmem_cleanup(const struct mtd_partition *pparts,
+ 
+ static const struct of_device_id qcomsmem_of_match_table[] = {
+ 	{ .compatible = "qcom,smem-part" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, qcomsmem_of_match_table);
+ 
+diff --git a/drivers/mtd/parsers/redboot.c b/drivers/mtd/parsers/redboot.c
+index 120b2eab21fc..f8d421a88748 100644
+--- a/drivers/mtd/parsers/redboot.c
++++ b/drivers/mtd/parsers/redboot.c
+@@ -312,7 +312,7 @@ static int parse_redboot_partitions(struct mtd_info *master,
+ 
+ static const struct of_device_id mtd_parser_redboot_of_match_table[] = {
+ 	{ .compatible = "redboot-fis" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mtd_parser_redboot_of_match_table);
+ 
+diff --git a/drivers/mtd/parsers/scpart.c b/drivers/mtd/parsers/scpart.c
+index ad6e9d5c3daa..e0bed5ef04d8 100644
+--- a/drivers/mtd/parsers/scpart.c
++++ b/drivers/mtd/parsers/scpart.c
+@@ -229,7 +229,7 @@ static int scpart_parse(struct mtd_info *master,
+ 
+ static const struct of_device_id scpart_parser_of_match_table[] = {
+ 	{ .compatible = "sercomm,sc-partitions" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, scpart_parser_of_match_table);
+ 
+diff --git a/drivers/mtd/parsers/tplink_safeloader.c b/drivers/mtd/parsers/tplink_safeloader.c
+index b770f41ef874..e9b25e236eb9 100644
+--- a/drivers/mtd/parsers/tplink_safeloader.c
++++ b/drivers/mtd/parsers/tplink_safeloader.c
+@@ -138,7 +138,7 @@ static void mtd_parser_tplink_safeloader_cleanup(const struct mtd_partition *ppa
+ 
+ static const struct of_device_id mtd_parser_tplink_safeloader_of_match_table[] = {
+ 	{ .compatible = "tplink,safeloader-partitions" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mtd_parser_tplink_safeloader_of_match_table);
+ 
 
 -- 
 2.53.0
