@@ -1,70 +1,97 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC24606A322
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 21:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F56606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 22:56:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KgazlE9L
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=QrCUmVWa
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfrj95dSWz3bf8;
-	Thu, 03 Dec 2026 08:38:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796247501;
-	cv=none; b=eHF3EaMKecWZYxk+1+pEKFz9w9CQVJbiDpPTCuYTm7AYhx87fVc3FH/7o5h2xVt7I3XSsz3kJJS8ipLH1JBC8OtAddIw+wFITTvEZ+bic7XN13HJ469qNrhWUzlDmWw4KSJvLxlwUGWV5l06GjvO2nFZH6zLL0fpmN5BeYI1ZtbLVfLGWUAvXhT+vnLDbSkw0pRNovUdUo+tsvBVKguHmtNVldP3H+5o0mlPOUO2EUBAU6Wp9+9wSpV4WaA5a7xdeHVnoal+r/rJ5ivq5wOKpm4zHfM5NLW2t7BSUMv5H2VJ8v9ZxFEij1W011g2lAH+GLH32nUO7qqy7amaVh8b+Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jftR55Yy5z3blc;
+	Thu, 03 Dec 2026 09:56:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::b134"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796252177;
+	cv=none; b=D2dhdRSAblLfPGr0wjRaE3+1G+lfDnaIEYEuF1Ao5VZwf6MWr/L0zh+KM335yrkVmG96+O7f7kPPGH7IZpgmmy1ZsRVMdKzCDPUCo4d5oVEXY5ST40/e5Vjefiz+b3Y4hLCBXqBvovrJRIo0uNnr2jncVOtQJhJ7PAyHX4XksQfmyA+UJ7NILjiNLJh8x4R5Veg+yGupxuQgd21WsBwdwUnP0tzRSsOqK8bmOM+827nw1Gmr419oHbouAZ2C0bXFNrCPZ2Y789JgAghaLSOP6oo+sYLL04+W44YWJvJr5HgHZSDzXLdzALUv1e6ahsSNdqvY7iFC5JiZNtz9+i74sA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796247501; c=relaxed/relaxed;
-	bh=Dc7j5hvR/J/lYyh0+k/jPQI/TWXVDXN9cLuCDYv6G2I=;
-	h=Date:From:To:Cc:Subject:Message-Id:In-Reply-To:References:
-	 Mime-Version:Content-Type; b=G0ZnSkISyK3uZ+R66sntNULztd6/W7l6CjXhz4vzyWQjHUvcX5Di16P3IA6itYNycJepc6oTQ2ujLatKDKEorBcRNYpd88r6OByaLI4oNGpKa75FsN3QNhewpCfIiqffMhX7XGEvidFIPn/o25tKyv/kAwghAqB6yVDqFIO/NlQ1RqFrkFoDlg3ptSJCqyqNAuhufyTYHYf6r19MpOKQpGcLmlZGj/8La24DfzngO4WA4t4OLwYNyChdnWfpEtikkyl7E0hUmP8DBJDnAfW5oCqKlMfJV+RqkhxrakC+PVUe6cA7o413Lo+cXOr5AjTnPygiTpKDtTL6rPnhw5aRDA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org; dkim=pass (1024-bit key; unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KgazlE9L; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=akpm@linux-foundation.org; receiver=lists.ozlabs.org) smtp.mailfrom=linux-foundation.org
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+	t=1796252177; c=relaxed/relaxed;
+	bh=/85p30848/VBe9qaSE3porSQs+1JAVo3dAvGxLNxhxI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition; b=jAj2OqA5I2OFLFzZkGC8UYWPcrTZg88hdzS7/Wo3ilCzRjsy6UpxlUP1M/b6NB8O7WfghisFNUFHI7GgBzCJhykVciG90ieg34d0NKZapIkaWKeNzakLm3doegud6dcvx7O9himetW6H42HwM/pGTVeKUm/gMSPfMM2LGS87892dnBk0V9iEFW4v6xDsTfOLhlZHMaTkQ43noS+INyf9O6jIgDQgWriE0RkDwrBpTLdeBXQdOwHBwA0qG5a+nNbWqxJp2kAnP3ihYGXs76tBA0Afr4bWTZjAH1NdhRnZLbeUanzu8AXS/MLmGINy/wiDTUtTT5FDqj+WsXScjAYIFg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name; dkim=pass (1024-bit key; unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=QrCUmVWa; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::b134; helo=mail-yx1-xb134.google.com; envelope-from=chris@chrisdown.name; receiver=lists.ozlabs.org) smtp.mailfrom=chrisdown.name
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KgazlE9L;
+	dkim=pass (1024-bit key; unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=QrCUmVWa;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux-foundation.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=akpm@linux-foundation.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=chrisdown.name (client-ip=2607:f8b0:4864:20::b134; helo=mail-yx1-xb134.google.com; envelope-from=chris@chrisdown.name; receiver=lists.ozlabs.org)
+Received: from mail-yx1-xb134.google.com (mail-yx1-xb134.google.com [IPv6:2607:f8b0:4864:20::b134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfrj7538hz3bf4
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 08:38:18 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8FD3541461;
-	Wed,  2 Dec 2026 21:38:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4121F000C1;
-	Wed,  2 Dec 2026 21:38:15 +0000 (UTC)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jftR46Lkkz3bkd
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 09:56:16 +1100 (AEDT)
+Received: by mail-yx1-xb134.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so16084704d50.2
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 14:56:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796247496;
-	bh=Dc7j5hvR/J/lYyh0+k/jPQI/TWXVDXN9cLuCDYv6G2I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KgazlE9LhSQc9usiy7fVa2wtOUvyAm8LDQEBG5oHivAXOtpimGLkB4reWC/Hv93+r
-	 vga+gCk2+ysR1CAU4WtKtpI0fb0xRfpIc0iVXQ81hybIz/260csyUHImaImLjoEZ1+
-	 fULA/a5PaOvn6Bt5ICzeWjx414wWbTHQmIRAreJw=
-Date: Wed, 2 Dec 2026 13:38:15 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Wen Jiang <jiangwenxiaomi@gmail.com>
-Cc: Barry Song <baohua@kernel.org>, "David Hildenbrand (Arm)"
- <david@kernel.org>, catalin.marinas@arm.com, will@kernel.org,
- urezki@gmail.com, linux-mm@kvack.org, dev.jain@arm.com,
- ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org,
- leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org,
- maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- ajd@linux.ibm.com, jiangwen6@xiaomi.com,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches
- for vmap() if possible
-Message-Id: <20261202133815.8e89255e321f272c2b2c4146@linux-foundation.org>
-In-Reply-To: <CAHKocdEXb+UfSi7r+HAy+PJa+8ApmFjkK4f8f9Dh9fhYssiE4Q@mail.gmail.com>
-References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
-	<20261107134953.748622-10-jiangwenxiaomi@gmail.com>
-	<949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
-	<CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
-	<cc385674-f679-44ff-9ade-de6f4d8094b5@kernel.org>
-	<CAGsJ_4wuVMASQ=Ns2tsCj4O_Nq487+-MqV7b6AgEyxmxsUM9RA@mail.gmail.com>
-	<CAHKocdEXb+UfSi7r+HAy+PJa+8ApmFjkK4f8f9Dh9fhYssiE4Q@mail.gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=chrisdown.name; s=google; t=1796252174; x=1796856974; darn=lists.ozlabs.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/85p30848/VBe9qaSE3porSQs+1JAVo3dAvGxLNxhxI=;
+        b=QrCUmVWaPdpXE086YZgRt4RvRygBMbsdhGTVVjpdhmlLV6YXwx3ohivxU+ipXZuvfH
+         ygzNEhff9XnACK+wz/bsiD/p6LoRVudY6srosZakkd/DGArH0V9nAb68OqJg5g9DMYvw
+         VoNg78b3zEy5aih9pbGpodZ+Lasld0Dw7yyJw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796252174; x=1796856974;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/85p30848/VBe9qaSE3porSQs+1JAVo3dAvGxLNxhxI=;
+        b=cYTHXhQs+CHRKCPBKlTOPNHV5GpveJbk1phbi9/khBp/RKRmvnYiBNfG9kz5V1psUS
+         RUXzOK59kvx7hn2nHpNnqWDvoONPsldheKmQxMV8FMiCJeYNjMZDEuC4cPaVaIo04dij
+         7IgEtXDPvFFJBc5lnEB4XVsCSB3Tu3TzMMpHf5q5xIwTq+7u3SUO6KYUzdsqtUypH1GC
+         6GgASMCDyqR3Zoz/CMMnGLA9w+YH+VJm+EJWXsazr6VMKLQ1vZPmTSfhccoMfhimP3tt
+         uK/4gOUp6hSP5ee+IPImgIRLS0U9GEvZrBvEpi/1t9fVEPWbRVoIRGR1GUHUyUS3SRij
+         iQuA==
+X-Forwarded-Encrypted: i=1; AL+hErFYzUiENspV372Ypk5sUrwNwG7OoGtxf6GJ52yI5+FdF7OPuV9oKa4hCLTQtAaj9G6yGiTBy0AI0Gs+Z4E=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+z/qhfr90hLWarqfIacTdJaInbSL2aJsUVk14Zy9p6f53JypkU
+	KvsLsOqbZXcgLgmVq0p51rgxrXaE7aRzU1WxRE2yBHzOso+U2ZI6fwFrAoZPPOBi33A=
+X-Gm-Gg: AZFdTZftkxosVmBDZNaYyMM4CF6LQqP4geNNCt5lBSZLxX7QtiUnGDb0IxX3z6rtJzl
+	lq6Id66kg8PPWiI92K5uKfjabQJG+o5pOLtaYzdRy00rOtT8vBschv0bN7zAGvLc82sDm1WA3PR
+	1aH/eDvne2x0T7BDOclEzPnTm1aFdcHxCkGhpJFVrxDE8iLqYp7//Ha9SNlcsWqIzXzb1IPjxSQ
+	Emyi6lCeYXw00a+ZxPrfxFzyE9i0ifSgWNmglrmbX/mWGflkezmVX4oSY7orYdQZgPldg5e8Omw
+	2i7zqI4qeFZHRoJBZ0aU//yU3gC0bifgrqltNCZk/orYj1MUwYlre3VWOhIWPLyumKWnoMuLY4Y
+	9E/p+v+yGh9C5+11C6pTZutmMMHJ+0SQn24JSDRemlafim4SB+49uuJJwjMF+5KU+BN1uZ//0c3
+	ypdlXif6D/ImCxSp7DB4cb9lY7m5CgVO9VAX15IYp54YeB1OenTgc3Tbs0puwmQD4OE8arzTObc
+	iyg3Ho11d0ZXlEkFY85a3QmXwlGEzXBTNFxlYTQQC7rcQnuJTvSBvGk7lVjFE2KiBiujn+yYZ8P
+	rXi2g3s0+8cXr2onr0cOhHihsA99ir8Y3A2Z3W1pDkIQ1u4nuCaK2IM7F009Wo67hGXOuXWKEEu
+	3n6Ty44nxLoiVV9w2HeCGozAoTvzia9RN1NnVbqJi7Ef1FBHJ9ZVBe8YJwbljbgPFm9BKqemU9F
+	GjwszPWJQIzHqhzrQpAlPw/qEB3Dy+0dfH1nQ4N/4eU3VfRwXXtSXpSMOSj2h6mUOtiLk9rHjT8
+	oD7CD5OeJthj5n6DDMhkPg=
+X-Received: by 2002:a05:690c:c9b:b0:8b5:1085:bb81 with SMTP id 00721157ae682-8b5204981bemr172651927b3.51.1796252174258;
+        Wed, 02 Dec 2026 14:56:14 -0800 (PST)
+Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202b085bsm167093037b3.16.2026.12.02.14.56.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 14:56:12 -0800 (PST)
+Date: Wed, 02 Dec 2026 14:56:10 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Muchun Song <songmuchun@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+	Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 3/7] mm/sparse-vmemmap: introduce
+	vmemmap_optimizable_pte_populate
+In-Reply-To: <20261201115651.3400202-4-songmuchun@bytedance.com>
+References: <20261201115651.3400202-1-songmuchun@bytedance.com>
+	<20261201115651.3400202-4-songmuchun@bytedance.com>
+Message-ID: <axCiCut6xqnljRq7@chrisdown.name>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -77,66 +104,32 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 18:23:00 +0800 Wen Jiang <jiangwenxiaomi@gmail.com> wrote:
+Hi Muchun,
 
-> On Wed, 2 Dec 2026 at 17:45, Barry Song <baohua@kernel.org> wrote:
-> >
-> > On Wed, Dec 2, 2026 at 5:36 PM David Hildenbrand (Arm) <david@kernel.org> wrote:
-> > [...]
-> >
-> > > >
-> > > > Hi David,
-> > > >
-> > > > Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on the
-> > > > area until the mapping is complete, so show_busy_info() skips it the
-> > > > same way vread_iter() does, and clear_vm_uninitialized_flag() orders
-> > > > the stores to area->pages and area->nr_pages before the flag is
-> > > > cleared. So this race is covered as well.
-> > >
-> > > Is this patch already upstream or could we still add Fixes and decide on stable?
-> >
-> > It's still in mm-new/mm-unstable, so I think it's perfectly fine to
-> > add a Fixes tag?
+Muchun Song writes:
+>+	if (!pte_none(entry))
+>+		return pte_page(entry) == page ? 0 : -EOPNOTSUPP;
 
-On Wed, 2 Dec 2026 10:13:34 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+Not a big deal, but the old code warned when it found a populated PTE in
+the shared tail range, and now a PTE pointing at some other page fails
+silently. vmemmap_populate_basepages() turns every error into -ENOMEM, so
+all one sees is a failed hot-add with no real direction on why that
+happened.
 
-> Apparently this thing here fixes an issue:
-> 
-> When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
-> called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
-> cause a NULL pointer dereference in show_numa_info():
+Maybe keep a WARN_ON_ONCE() for a PTE that points at another page?
 
-/proc/vmallocinfo is mode 0400.
+Thanks,
 
-And I am told that the vmap(VM_MAP_PUT_PAGES) callsites are also
-privileged:
-
-- i915 GVT setup: Host administrator creates a virtual GPU; this
-  calls shmem_pin_map().
-
-- i915 selftests: Must be built and enabled through driver/module
-  setup; normally administrator controlled.  These also call
-  shmem_pin_map().
-
-- I/O-iterator KUnit test: Runs at boot or module load when
-  configured; administrator controlled.
-
-> Yes, the tag would be
-> 
-> Fixes: b944afc9d64d ("mm: add a VM_MAP_PUT_PAGES flag for vmap")
-> 
-> David, do you think it should also have Cc: stable?
-
-The patch needs some dental work to make it apply to mainline and given
-the above I'd say we skip cc:stable?
+Chris
 
