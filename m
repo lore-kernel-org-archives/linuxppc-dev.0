@@ -1,62 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064F3606A32A
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D83606A330
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dY96vHdu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfhPf4y28z308H;
-	Thu, 03 Dec 2026 02:24:22 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.9
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796225062;
-	cv=none; b=d556vGU8Z0tOuVf7kQRe0Oh+l2peLbHtmxUbE4OQMjHuciogC5E5JOqPALfY6R6bZZbUsiLMOd0v2YEIN6Zbz58wxh1L54SJvzU6abil5yLiCtmWqwP1m0Bryxl8+1ZUzibU557zfDJRM4HKXe032fQRAT9t85h4dJDv4HAiZNxAlkIhf5RuN57QeN2zRrmsqoF2ZD3yZ+NJ4ajBptvp89GKY/RVQ7imUoiMHWMM0/GpC2kl7MZGS/olYwj/boPtVqkYsJ9eHOscFb8xEWIYIOlwJiFF0ikR2JMNZzSOb2C9Xi3G8ZYenTgItqMlE/3bkotD3EKRSfoM95Y4YZ1ABw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfjLc6wQlz2yMl;
+	Thu, 03 Dec 2026 03:06:48 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796227608;
+	cv=none; b=gt0k9HqX7ShlN8J9PMS8cNX3HZ1vJ6S2rxwwGRisYnXvT4UmjvwZQjbACt+8FWEU1eLYRUFJoiU7WbbHutmLA6rnijteVIAWKJWmRIvsZr+6c040dszXVji6B2EMnal9aD8ro29u8RAMuZwP4VOaN5cBw0nC8MlDcm+hb/w1uu2515jzXqx2u0oCK9lHF7xlGrM8r3m8U1uTGhPWmZ9aNnA6l0bF0N4n7j3rDvLdsKMyZsD+FgJazUsuSfeO3/zkNb4NkO3RIfMO40xAiVO8Gq5Bqy+caWYEr/q1lUts0rtZLf4rSTCzL6F+RbMpbQLezdFb+8ltmi/Cl525h9KIwg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796225062; c=relaxed/relaxed;
-	bh=JzLE/LlLoGJP0lgVwHDpmBYHYAwKcula9f2ro/NVemc=;
+	t=1796227608; c=relaxed/relaxed;
+	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=EeZxPByDVTYarcK0Z7nFK6L6EZplzPxeFKNmATrfxfZ9cNF27wAVwE8hgn7TDSip1wnXzpVpeX82jdR+FcIq0ib4VDXJgJ0M+0SBriDH594fh7Yzkr3v3l72ioPtlkjTkyVkb34Dv2BWH3tcyNaWCPsI+WV29yrC5tUADyG5Ff9cqSk8Cr2TU8nIEV3PDBovg/Jz7K+a3xqnaFSOOTe5/6p07Yt7p84z6Oi9y6SKGar8zioqOZPKZLdR9wLkusM4c7n08IEXlZvsCPu7/REyQHVr9jv3Xk3oJKWj62TYKT7iGpydx/tmZrJXFMk5F70ezEGIfC6UrKF0aY3fDZF3pg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dY96vHdu; dkim-atps=neutral; spf=pass (client-ip=198.175.65.9; helo=mgamail.intel.com; envelope-from=dave.hansen@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
+	 In-Reply-To:Content-Type; b=IkBbtwWEizL6Ri/umPmRZnTMT84w+A/UbdnCO+tMsE80pqoYtvQ61LHZBsquwZIF99Dp3qo3tcMg//CzOOnjXu50evMFXjCXHVnOjPrwKy8mCOUzyZBgBkUN8VqyTNpLZKQoxqlG4xD2amoumDa3XjPbtdjmD6CUBZNXaCpiywuYdwLYWM7KM5H//QHnoRaaVp+giGLOGNup0ORmTAhEjfZhbTenNvNEA5/N0uWZvLIrhuUazg0uJ4Xzy6+wiPvvpew9sp5BOCX9gCsvyjGAGMtVEVeNawTtSOM5KJgeoem9xXDbfrotqH5WDFeE1jDlMTfeOWPOmV2RbJvEQtlZEw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dY96vHdu;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=198.175.65.9; helo=mgamail.intel.com; envelope-from=dave.hansen@intel.com; receiver=lists.ozlabs.org)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfhPc3B3Gz2yqs
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 02:24:18 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796225061; x=1827761061;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=JzLE/LlLoGJP0lgVwHDpmBYHYAwKcula9f2ro/NVemc=;
-  b=dY96vHduQ+WeFCE5/Bd/t99/wOjxnDVVlnvsIwKchdxG8rixsRk9qBO0
-   pCapc8Z6FF7zwHU5wFYm0yboSaBQ/UbIF1v+aS4F2HX/mUgnYiOX554Vy
-   4wo4n79NJNmzgNLiXAmfa9zBnA8tQrMRBc0+3CG+vqa2y3S66/4NmuqGA
-   ADF6g2JHz+RXjv1xaQUOLZBx3n4z+WvbfeOWavgcHWLkcnq8a5OiXyU4s
-   RUv11oxpKcnFaaEfddV4cdUXQAjPyNMT5sgz5Fc6a/jY+yYSKMZdzcqkU
-   4J28juEoX1EAPXRQ7hn3xIquq6JjV8iM4Fp7M4/BUEb/PfT1O5AIAqdH+
-   A==;
-X-CSE-ConnectionGUID: 9PdSrk6IQM2GEyuJEfSS/g==
-X-CSE-MsgGUID: wrQfRksmRf+6nk7lmxUG9Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5063354"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5063354"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:24:15 -0800
-X-CSE-ConnectionGUID: Urh1vsWMR4ehlCTxBZ/S+g==
-X-CSE-MsgGUID: FMxBo6RRQaCNELAbOXtxjw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13353228"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:24:14 -0800
-Message-ID: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
-Date: Wed, 2 Dec 2026 07:24:13 -0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfjLb5yd2z2yDc
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:06:47 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9FE3B61285;
+	Wed,  2 Dec 2026 16:06:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6484F1F00896;
+	Wed,  2 Dec 2026 16:06:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796227604;
+	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hWp/7PUFtg6BHZ65SUbT4bOKeDRyd/1EcMeHjUJg6VPgjn4Sg/dRY1CuOlgbnWzpm
+	 NaXUUtBvtUHoHwDKR3wdPeRNvA7csSf+FQGStIaPpzIv+PYPOIOzOjM9E8AF4dVykS
+	 E6ejfL2h5yDVTLdeYIE0L2DndozTpD6pxA7FKjj6F3kE44G2FhUriUUKwrFaeFCEyg
+	 rMoDIV/0ZqOrjDeGdrJE8PCWzvd9QmpHSF/Owp0X0IXx1AHt7yU2c+QtSdrqdGwNsT
+	 ZByJh8k2bXq+2dDxM8mJNqHgJ6igcfhDA3diHYA+z3XaZEYr8T4v9PWJ2vP3oRKF/N
+	 hfYkYin5eVRlA==
+Message-ID: <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
+Date: Wed, 2 Dec 2026 17:06:30 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -73,7 +62,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
  current->mm is NULL
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+To: Dave Hansen <dave.hansen@intel.com>,
  James Houghton <jthoughton@google.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
@@ -104,54 +93,12 @@ Cc: Sean Christopherson <seanjc@google.com>,
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
 References: <20261202023920.595207-1-jthoughton@google.com>
  <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+ <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
@@ -159,22 +106,41 @@ X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
-> Also about the masked user access path, the principle of that path is to
-> be branch-less, the whole purpose was the remove the test/branch from
-> access_ok(). With your new check it is not anymore branch-less
 
-Branches themselves are OK. The problem branches are around access
-checks because they potentially allow transient execution paths to skip
-the checking.
 
-In this case, the new check forces a return before any accesses happen
-or any bounds checks are done. If the new check was incorrectly
-speculated, we'd just have transient execution doing what the
-*architectural* path is allowed to do today.
+Le 02/12/2026 à 16:24, Dave Hansen a écrit :
+> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+>> Also about the masked user access path, the principle of that path is to
+>> be branch-less, the whole purpose was the remove the test/branch from
+>> access_ok(). With your new check it is not anymore branch-less
+> 
+> Branches themselves are OK. The problem branches are around access
+> checks because they potentially allow transient execution paths to skip
+> the checking.
+> 
+> In this case, the new check forces a return before any accesses happen
+> or any bounds checks are done. If the new check was incorrectly
+> speculated, we'd just have transient execution doing what the
+> *architectural* path is allowed to do today.
+> 
+> I _think_ that's OK, at least from a spectre v1 perspective. But it
+> could definitely use some more eyeballs on it.
 
-I _think_ that's OK, at least from a spectre v1 perspective. But it
-could definitely use some more eyeballs on it.
+Thanks for the explanation.
 
-I do agree with you about the code size concerns.
+> 
+> I do agree with you about the code size concerns.
+> 
+
+Behind the code size, my worry is that for a simple get_user() with is 
+more or less a simple memory read, we end up with 3 memory reads because 
+we first need to read paca->__current, then paca->__current->mm
+
+Other point, is current->mm == NULL the only problematic situation ? No 
+risk to have ->mm not NULL yet not the right one ? Isn't it this that 
+had to be fixed by commit 2520694e6048 ("KVM: Reject user accesses to 
+guest memory if current->mm != kvm->mm") ?
+
+Christophe
+
 
