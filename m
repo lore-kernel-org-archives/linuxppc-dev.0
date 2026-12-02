@@ -2,57 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4842606A322
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C903B606A323
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWteNeJF
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bv3rnLNc
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jffJf41gSz2yDc;
-	Thu, 03 Dec 2026 00:49:54 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796219394;
-	cv=none; b=aHHwIE0patdR51EMVthwyiJ3TZ6OhRfcfYcx51+sXorYKyuAB6SgleKYBmoyFTkYgD1FS4R0Rgr3GvlBEiYDMcU2+QrkzXZ60GqjbNf1FBHUw6XvBh6wbkbhwRKi+zoKLOtGxs/RoziuL52lwGVjx8jtCYI7dBgYcMW4PzF04c6Qb1rfPRcfpnuKfCWS8XdqAWEaZnLDpkUPTDh42MSkiS70PVCPiDpNW0cDJhovymlmTNsIdSBAQw+mJcDP7Lh3fjDHNhEITfYMZbeG9632yvYt2gZa4VdQMR7sYncWPjKsHdPBMDfzLETsqz9tvjkvT9ACatI8FUd+M3LlrgmbLQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jffR419W6z2yMl;
+	Thu, 03 Dec 2026 00:55:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:8b0:10b:1236::1"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796219728;
+	cv=none; b=atmJUPd5z/GkS4s1IRz9AJ/8FhDfO5my7SGop9mlCVIq0AIVJk/2oD1ThOObU31rv//0cyKkZ0Sfwo6WoV/+WmyZSCYJ1BzG8aApGIrYT2pU/Vzw8XzptiBprehWBIPqJkYj+hlsr/SJkBeOQ6cV9J/fIXDw8waMJ+4J7Kcrq11cKygpYWuKiu9Fm6WCtvRVEyOOuDArQ/HE7nEI7eKi9Mux2QHkouiUnx28RFKiYQByMpyZOU4YpT9zNr5lUNHBCdmDp7H7mkf0RJCaH4Fg2ayQeuT/cYSoCZi0wBnfLicKA/3FZPZI8HWATkaVX0o3T0fkEaeGA8P7adAml7Sq6w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796219394; c=relaxed/relaxed;
-	bh=aUDIGNso2AzPXD0hnaPTP0bw6YoOYESG1ChshDKC6Z4=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=Lyy1tmEKLIFKmlIHQ2yl2dieMeSkWCouj5tVraEnhLcsjwQNMwvsqqWdLpBh56B6r/tXZjrXuMkM6heg/xiGbKE/X2729UYVCE7IeXj0twkJabQkFiDSmOi7y4QbYyHvzhjuqMk4vb2/N4rqan1Y0NYkbceGJqdogteV71kBzkms+3BTCSR6TFT+1Ok9qyihIclXEtvnLAkKuxDocIZTpXidxSQTh+WrDLwwzA0JEuQUE3kaPSE3xj2F7ksOCxxgBUUVq/WcELdAnwZvCKIDPxYOymfyQ0NWdr4U29D8aMfBd9h8nnhMZAYQKXpEIxC6ETLkE/1jd1f1EYM7nO3FMA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWteNeJF; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796219728; c=relaxed/relaxed;
+	bh=D/8pkoOwCDsRx1rMQiVkKBPHQ7nmWFDXof2gw5rd9M4=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=N45NCECJUqoT4eNtquSf8BXjCUPr3XNyuf5RWik4AIfRjN54R4CSQyhcXHdLkXmJ8Vov/67MUXnfscHC8pl36UqA1X9bESzcv/gAsa5j28MOHDZIy035OMteDPB9n50cdfZ30IpcqKIgq/mhoW7HeKzGae5zNZSVOhb03w0i9pwObMkrt+bA5uKLGKF+PYF5oyb8AgS0VgVfkzVvzVZtJfV1T1Yluari7EfBnh5iGR5rjj6Wh69V7ktJQ6f7Up+N6RIlsTvMqYsEWyG+ivMZQ16h59Rv7EiK3/WMgA6fworSDJNdqGJF+8dx3b1dd4zgsrK+hF01kqDSQMx9WtkEUw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=infradead.org; dkim=pass (2048-bit key; secure) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bv3rnLNc; dkim-atps=neutral; spf=pass (client-ip=2001:8b0:10b:1236::1; helo=casper.infradead.org; envelope-from=peterz@infradead.org; receiver=lists.ozlabs.org) smtp.mailfrom=infradead.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWteNeJF;
+	dkim=pass (2048-bit key; secure) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bv3rnLNc;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=infradead.org (client-ip=2001:8b0:10b:1236::1; helo=casper.infradead.org; envelope-from=peterz@infradead.org; receiver=lists.ozlabs.org)
+Received: from casper.infradead.org (casper.infradead.org [IPv6:2001:8b0:10b:1236::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jffJd5d5yz2yDD
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 00:49:53 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D1EF1627EE;
-	Wed,  2 Dec 2026 13:49:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8731F0089A;
-	Wed,  2 Dec 2026 13:49:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219390;
-	bh=aUDIGNso2AzPXD0hnaPTP0bw6YoOYESG1ChshDKC6Z4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mWteNeJF9xG2NcazAgecb3e7s5fHqsROj6oLwlrTCA4uvBUuPmYOGVQ3HurJ8yICU
-	 0s4dbaEYBXQPUCE0Hl07I7wJffs782hRD8UwHCKL9n1gEadvOq7p89v7MeG8OWst1B
-	 0ZMsntMvQxATYG1u4kx4a7ZvjKvqcr63Qdz9nng3yEgbNYKUWYZrUnOq7B9UC75sUA
-	 jiNpQTLzjTWJTCkg2/ZezYM4AoKDYsjM+5q0tBkfgpQIP1YrF9z+hKrjUF3gesxexH
-	 Jw3ZvrgD+ltrVxGZocOE69qSFxlyr9Tnq+7+mFyG/RZxFJdDFsE3/lI6uHn9nv6DUe
-	 zrUJITAWr5UOQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: song@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Date: Wed, 02 Dec 2026 22:49:41 +0900
-Message-ID: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jffQy27Tzz2yDc
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 00:55:21 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=D/8pkoOwCDsRx1rMQiVkKBPHQ7nmWFDXof2gw5rd9M4=; b=bv3rnLNc4+rdr9XdBJrPXuZWZB
+	PYOa2wsVBonwirnCaGfTETqkaVaMlOi4DYLVYrCbu7iw2Zom68aCvVv0i4YM+gztrfFRDlpdCjdx5
+	by3JTuBgW+k4cIVd8otMjokMnMK6NeGvLZt+8CTIAu+nt5keal0mvci3t2Nio4TTIYnrr00Lkh0zs
+	dBIXu4N8eU2x+FXwC3WngwhDq+dUpLrZeR5j/gN223LtV7nJU/ONmen197/JXfsmgosW5R9f6+p8j
+	O3rKpaWLV2OqqYMvoQXXt3ZBCQ4vrnBegK0XGJvQdDk52h/2z8zNpniPqZIpGCV8Bv1yNGyKJmqoI
+	5IoV/eiA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYknh-0000000GRtr-17EA;
+	Wed, 02 Dec 2026 13:55:13 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id B3EF6300428; Wed, 02 Dec 2026 14:55:12 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:55:12 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com,
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers notrace
+Message-ID: <20261202135512.GB677025@noisy.programming.kicks-ass.net>
 References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-2-song@kernel.org>
+ <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+ <20261201093642.57ab2300@gandalf.local.home>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -66,69 +78,54 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201093642.57ab2300@gandalf.local.home>
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Song,
+On Tue, Dec 01, 2026 at 09:36:42AM -0500, Steven Rostedt wrote:
+> On Tue, 1 Dec 2026 08:43:53 +0100
+> Peter Zijlstra <peterz@infradead.org> wrote:
+> 
+> > On Mon, Nov 30, 2026 at 08:21:40PM -0800, Song Liu wrote:
+> > > The native implementations of several pv_ops are static inline functions
+> > > in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL the
+> > > compiler emits an out-of-line copy of each one, and pv_ops calls go to
+> > > that copy. Today these copies are not traced only because the inline
+> > > macro implies notrace.
+> > > 
+> > > Some callers of these helpers must not be traced:
+> > > restore_processor_state() is notrace and runs during resume,
+> > > __switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
+> > > and arch/x86/kernel/tsc.c, which call several of them, are built
+> > > without -pg.
+> > > 
+> > > Mark these helpers notrace explicitly, like native_write_msr() and
+> > > native_write_msr_safe() already are, so they stay untraced if inline no
+> > > longer implies notrace. No functional change.  
+> > 
+> > I must say.. I hate this with a passion. This is unmaintainable garbage.
+> 
+> Can you elaborate more? What exactly do you hate? It's not much different
+> than the noinstr code. That is, basically everything that should be noinstr
+> should also be notrace. notrace may have a little bigger scope than noinstr
+> but not by much.
+> 
+> Note, if you really want something inlined, use "__always_inline" which
+> will never be traced. But "inline" itself is leaving it up to the compiler
+> to decide. Like noinstr, this means if you really do not want something
+> traced, you need to use __always_inline or explicitly state notrace.
 
-On Mon, 30 Nov 2026 20:21:39 -0800
-Song Liu <song@kernel.org> wrote:
+noinstr is validated by objtool. Nothing tells me if notrace is correct
+or not.
 
-> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
-> functions"), every function marked inline is also notrace. When the
-> compiler does not inline such a function, the out-of-line copy cannot
-> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
-> be livepatched. This series moves notrace from inline to
-> __always_inline, so these copies become traceable. __always_inline
-> functions, which are mostly low-level helpers, stay untraced.
+This patch adds a gazillion non-obvious notrace annotations that *will*
+get lost/broken/etc. as code changes.
 
-I have fundamental concerns regarding making standard inline functions
-traceable - specifically, the issue of recursion within the function tracer
-and the function graph tracer.
-
-In my view, ftrace operates on the following assumption: it is always
-safe to call a standard `static inline` helper function from within a
-function marked `notrace` (or from within the ftrace recursion-
-protection path in code compiled for instrumentation).
-If the `notrace` designation were removed from an inline function, that
-function - should it be generated as standalone code rather than being
-inlined - would become subject to tracing. This could trigger recursion
-within ftrace or fgraph. If this occurs before the recursion-protection
-flag is set, it could even lead to infinite recursion.
-
-In v3, there are still some problems here:
-
-- Patch 12 marks tracing_gen_ctx() and tracing_gen_ctx_flags() notrace,
-  but arch_local_save_flags() and arch_irqs_disabled_flags() that they
-  call remain plain static inline on arm, csky, loongarch, mips, and
-  parisc.
-- trace_test_and_set_recursion() reads current_thread_info() before
-  setting current->trace_recursion, yet current_thread_info() in
-  arch/microblaze/include/asm/thread_info.h is still plain static inline.
-- Patch 14 marks is_kernel_text() notrace for core_kernel_text() (called
-  by the MIPS function graph tracer), but in_gate_area_no_mm() that it
-  calls remains plain static inline.
-
-More importantly, there is a structural maintainability problem.
-It is impossible to know in advance whether a `static inline` helper
-function will actually be inlined or generated as standalone code.
-Unlike `noinstr` on x86, there is no compile-time check tool
-(such as objtool) detecting - across different architectures -
-calls from a function marked `notrace` to a function that is
-traceable.
-
-So, I am opposed to making global semantic changes before such tools
-are in place.
-
-Thank you,
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
+There is no correctness guarantee anywhere near here.
 
