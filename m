@@ -1,51 +1,62 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04910606A6A0
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 15:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064F3606A32A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dY96vHdu
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfgzX63Kmz2yRM;
-	Thu, 03 Dec 2026 02:05:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796223912;
-	cv=none; b=DN2CGdtL3rGqyajI5snr2ziPJWfOgqLP9b6xq/sZBe1oksMQ/EaVpe/hOUuUJ/9SlPD2YPs1WKUo7sLAxM7j1TZetTT4N7qkQwCP6UwyrwTNarOHwMACNjRpN9Vfzqk44PG9l9MCpbtd2pdJT3YBGo+pQOT6W02ZZxjt2IeBVb5+QtAfPesYQhjiMLjae87P7IxfjEvujF6l/MkgatfgjoRbQIaJ0sq69f5B16jkgcrSfVkIdHA+0wodircJPPq16+R+O95rgyEueDCmseBnNVIhjk1Z+Bu3b1dqiZuIly6w6sFzlT04S7kULprMqxt93RKCeMrcafKY1AJ78djhoA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfhPf4y28z308H;
+	Thu, 03 Dec 2026 02:24:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796225062;
+	cv=none; b=d556vGU8Z0tOuVf7kQRe0Oh+l2peLbHtmxUbE4OQMjHuciogC5E5JOqPALfY6R6bZZbUsiLMOd0v2YEIN6Zbz58wxh1L54SJvzU6abil5yLiCtmWqwP1m0Bryxl8+1ZUzibU557zfDJRM4HKXe032fQRAT9t85h4dJDv4HAiZNxAlkIhf5RuN57QeN2zRrmsqoF2ZD3yZ+NJ4ajBptvp89GKY/RVQ7imUoiMHWMM0/GpC2kl7MZGS/olYwj/boPtVqkYsJ9eHOscFb8xEWIYIOlwJiFF0ikR2JMNZzSOb2C9Xi3G8ZYenTgItqMlE/3bkotD3EKRSfoM95Y4YZ1ABw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796223912; c=relaxed/relaxed;
-	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
+	t=1796225062; c=relaxed/relaxed;
+	bh=JzLE/LlLoGJP0lgVwHDpmBYHYAwKcula9f2ro/NVemc=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=PJEwGhqYRT/GZaR2q85P8GXen75jkHUZK4fDIvuDvfK2b3voQUwJrWFnalQhrR4WRo6px/B2yhKInY5aOWB821Ob3vZKLsJ2UFrDaG/dXRk1Y7JuivjYeEkffCYRe3mPHrVnH0e1dmJhl5HHP8OnEmjJsDRq+4cRj6OvmJLOEXphORwi0BdVhcMonWN7VTm+xeonjjXvUCaWknnrz0HIRmU3oxfJGMTP0xQBBEvVUO0nT0hwgWV6z8YU1r6ig5EARF4Bhr+mlPmVH2ZG7rGao3fKIiK9lrO8xro6TWB1Mvq0eulIDdmNi1MbrjG+YaySCMllzdWwmvnDufhaa/il5A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	 In-Reply-To:Content-Type; b=EeZxPByDVTYarcK0Z7nFK6L6EZplzPxeFKNmATrfxfZ9cNF27wAVwE8hgn7TDSip1wnXzpVpeX82jdR+FcIq0ib4VDXJgJ0M+0SBriDH594fh7Yzkr3v3l72ioPtlkjTkyVkb34Dv2BWH3tcyNaWCPsI+WV29yrC5tUADyG5Ff9cqSk8Cr2TU8nIEV3PDBovg/Jz7K+a3xqnaFSOOTe5/6p07Yt7p84z6Oi9y6SKGar8zioqOZPKZLdR9wLkusM4c7n08IEXlZvsCPu7/REyQHVr9jv3Xk3oJKWj62TYKT7iGpydx/tmZrJXFMk5F70ezEGIfC6UrKF0aY3fDZF3pg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dY96vHdu; dkim-atps=neutral; spf=pass (client-ip=198.175.65.9; helo=mgamail.intel.com; envelope-from=dave.hansen@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dY96vHdu;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=198.175.65.9; helo=mgamail.intel.com; envelope-from=dave.hansen@intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfgzW6lp2z2yR1
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 02:05:11 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 40B9E40DDC;
-	Wed,  2 Dec 2026 15:05:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3500E1F00893;
-	Wed,  2 Dec 2026 15:04:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223908;
-	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ONb3FUWH1jNxbULVFXZZD0cPgZkB3i5SuLU4tuJbXOyZcyGtTCoZxH7B3oMko7XN3
-	 qVbnU0GaRJCRZh9JPXaB9meD1FskBdu83q5U1pqdw6wCqOMVEo9lrBOW9ieXNXO5Me
-	 L50d2useofWwNM86rgRBj7jRlLkJMgLDZZI98gTCCXMPsHIfyP8iB/einvP189GH2o
-	 jtPthSWxZ3ehqd+kgh2un8Yg8syyakoEQedxofMv5nXULF0scZ1ZtcCne3yHstdEU+
-	 f4Ijph3l981X+zKFqK8tHVX7s2n72xWHAtI9mdnEsES5a0BjQCxvNi7cRqDHQqcK6B
-	 C9CH8qfeFPP+g==
-Message-ID: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
-Date: Wed, 2 Dec 2026 16:04:50 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfhPc3B3Gz2yqs
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 02:24:18 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796225061; x=1827761061;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=JzLE/LlLoGJP0lgVwHDpmBYHYAwKcula9f2ro/NVemc=;
+  b=dY96vHduQ+WeFCE5/Bd/t99/wOjxnDVVlnvsIwKchdxG8rixsRk9qBO0
+   pCapc8Z6FF7zwHU5wFYm0yboSaBQ/UbIF1v+aS4F2HX/mUgnYiOX554Vy
+   4wo4n79NJNmzgNLiXAmfa9zBnA8tQrMRBc0+3CG+vqa2y3S66/4NmuqGA
+   ADF6g2JHz+RXjv1xaQUOLZBx3n4z+WvbfeOWavgcHWLkcnq8a5OiXyU4s
+   RUv11oxpKcnFaaEfddV4cdUXQAjPyNMT5sgz5Fc6a/jY+yYSKMZdzcqkU
+   4J28juEoX1EAPXRQ7hn3xIquq6JjV8iM4Fp7M4/BUEb/PfT1O5AIAqdH+
+   A==;
+X-CSE-ConnectionGUID: 9PdSrk6IQM2GEyuJEfSS/g==
+X-CSE-MsgGUID: wrQfRksmRf+6nk7lmxUG9Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5063354"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5063354"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:24:15 -0800
+X-CSE-ConnectionGUID: Urh1vsWMR4ehlCTxBZ/S+g==
+X-CSE-MsgGUID: FMxBo6RRQaCNELAbOXtxjw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13353228"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:24:14 -0800
+Message-ID: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+Date: Wed, 2 Dec 2026 07:24:13 -0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -62,7 +73,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
  current->mm is NULL
-To: James Houghton <jthoughton@google.com>,
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ James Houghton <jthoughton@google.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
 Cc: Sean Christopherson <seanjc@google.com>,
@@ -91,11 +103,55 @@ Cc: Sean Christopherson <seanjc@google.com>,
  linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
 References: <20261202023920.595207-1-jthoughton@google.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+ <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
@@ -103,90 +159,22 @@ X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi James,
+On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+> Also about the masked user access path, the principle of that path is to
+> be branch-less, the whole purpose was the remove the test/branch from
+> access_ok(). With your new check it is not anymore branch-less
 
-Le 02/12/2026 à 03:39, James Houghton a écrit :
-> Hi everyone,
-> 
-> This series comes out of a set of bugs that were found in KVM where the
-> kernel can sometimes write to a random process's user memory[1]. Sean's
-> KVM fixes for those have since been merged, e.g. commit 2520694e6048
-> ("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
-> They are still required with this series, as they also handle the case
-> where the VM is destroyed from another process, which this series can't
-> detect.
-> 
-> We hit one of the KVM bugs in production, and it was challenging to
-> debug. This series makes such bugs, where the kernel is doing uaccess
-> without an mm, much more obvious.
-> 
-> The beginning of this series includes fixes for similar bugs found
-> through static analysis with Claude Opus 5.5.
-> 
-> The main change in v2 is where the new check lives. Following Arnd's
-> suggestion[2], it is now in access_ok() itself, plus the masked user
-> access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
-> accessors, instead of in each generic copy helper. This covers more
-> (e.g. get_user(), put_user() and clear_user() on most architectures),
-> and makes most new user access code get the check automatically. See
-> "Changes in v2" below for the full list.
+Branches themselves are OK. The problem branches are around access
+checks because they potentially allow transient execution paths to skip
+the checking.
 
-I'm a bit concerned with this change. It impacts hot pathes. All has 
-been done to get access_ok() as light as possible over the years, and 
-nowadays we are on the way of removing __get_user() with the argument 
-that access_ok() is so light that there is almost no difference between 
-get_user() and __get_user(). It looks like your series goes in the 
-opposite direction.
+In this case, the new check forces a return before any accesses happen
+or any bounds checks are done. If the new check was incorrectly
+speculated, we'd just have transient execution doing what the
+*architectural* path is allowed to do today.
 
-Also about the masked user access path, the principle of that path is to 
-be branch-less, the whole purpose was the remove the test/branch from 
-access_ok(). With your new check it is not anymore branch-less
+I _think_ that's OK, at least from a spectre v1 perspective. But it
+could definitely use some more eyeballs on it.
 
-For a very simple function like:
-
-long mytest(long *ptr);
-long mytest(long *ptr)
-{
-	long val;
-
-	if (get_user(val, ptr))
-		return 0;
-
-	return val;
-}
-
-Without your patch it is:
-
-00000000000030b0 <mytest>:
-     30b0:	39 20 ff ff 	li      r9,-1
-     30b4:	79 29 04 80 	clrldi  r9,r9,18
-     30b8:	7c 23 48 40 	cmpld   r3,r9
-     30bc:	41 c1 00 14 	bgt-    30d0 <mytest+0x20>
-     30c0:	e8 63 00 00 	ld      r3,0(r3)
-     30c4:	4e 80 00 20 	blr
-
-     30d0:	38 60 00 00 	li      r3,0
-     30d4:	4e 80 00 20 	blr
-
-With your patch it adds two memory reads to read paca->__current->mm:
-
-00000000000030e0 <mytest>:
-     30e0:	e9 2d 06 58 	ld      r9,1624(r13)
-     30e4:	e9 29 04 b0 	ld      r9,1200(r9)
-     30e8:	2c 29 00 00 	cmpdi   r9,0
-     30ec:	41 c2 00 24 	beq-    3110 <mytest+0x30>
-
-     30f0:	39 20 ff ff 	li      r9,-1
-     30f4:	79 29 04 80 	clrldi  r9,r9,18
-     30f8:	7c 23 48 40 	cmpld   r3,r9
-     30fc:	41 c1 00 18 	bgt-    3114 <mytest+0x34>
-     3100:	e8 63 00 00 	ld      r3,0(r3)
-     3104:	4e 80 00 20 	blr
-
-     3110:	0f e0 00 00 	twui    r0,0
-
-     3114:	38 60 00 00 	li      r3,0
-     3118:	4e 80 00 20 	blr
-
-
+I do agree with you about the code size concerns.
 
