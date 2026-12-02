@@ -1,61 +1,70 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B01E606A322
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 21:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC24606A322
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 21:38:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV9RBQGL
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KgazlE9L
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfrQ02x4vz3cZk;
-	Thu, 03 Dec 2026 08:25:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796246712;
-	cv=none; b=Ku9hLhH6lmxDP/28Slyeu4gcxH6x8bwTdoZM1l1E6WXpF4oKVwnmIzm1NZRQHIlFuzJy+2aSdljgP4m7Ad69zW4b664QpBgnJ5is/wNJQIpID0yfNe9hwkgP9QiL60mCrA6DCfPYijhFGg9kxXuV1TJst2gbna6ueVC+ADgIIOHmwx2uFO/gBgaBNIYtD6p6ZurPfUTHNqsaSRmTq2TTmmkjhqbjE9PzQKXY+Hx2+ApqArwJozVY9+k8xXn7VfCBCYS5KLiR86tdPVmThtgKKYhtHz4xSWCmR+EzaTdoqZeu47kNHZ4lU+oZ/YpMzKsCR/iNkGun1G9XBZpUKDscAg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfrj95dSWz3bf8;
+	Thu, 03 Dec 2026 08:38:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796247501;
+	cv=none; b=eHF3EaMKecWZYxk+1+pEKFz9w9CQVJbiDpPTCuYTm7AYhx87fVc3FH/7o5h2xVt7I3XSsz3kJJS8ipLH1JBC8OtAddIw+wFITTvEZ+bic7XN13HJ469qNrhWUzlDmWw4KSJvLxlwUGWV5l06GjvO2nFZH6zLL0fpmN5BeYI1ZtbLVfLGWUAvXhT+vnLDbSkw0pRNovUdUo+tsvBVKguHmtNVldP3H+5o0mlPOUO2EUBAU6Wp9+9wSpV4WaA5a7xdeHVnoal+r/rJ5ivq5wOKpm4zHfM5NLW2t7BSUMv5H2VJ8v9ZxFEij1W011g2lAH+GLH32nUO7qqy7amaVh8b+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796246712; c=relaxed/relaxed;
-	bh=alO9JJyw6dx3mssD+j71jMxTtDAJ/clmTDc0CJxeC/c=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=AkIilJvI4KjYH84//zY8CrwCokfv8jgNkIS7TxHGJorInPhbMWc0jIjHBAJ7PhODqEAEWIgaheZGaI1/OWaj0QLY7XFCuAvYTr+n4RA7W0yRhE2KMha3MFhwulMOqeoJoUodSqiIOACptj/9NxzALYF8Uhe0cAZZuS7BDAvcpFFysCaDwVMXrYJUyDJqEEIE27haqqVEB+l21wBUFYdW67Vi7np2RCED4WRsJ1YqlYZHdQy3Lg8FCcXvIH0QAK7Bh0QGD+JZHq8uLs0DaH3ZywdUhFbh4Asoc5FXyAD0Th/r5dNWEo2M3V8UXlY9N59fzaUWwGBMG8A0Xsptd+Ayvg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV9RBQGL; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jpoimboe@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796247501; c=relaxed/relaxed;
+	bh=Dc7j5hvR/J/lYyh0+k/jPQI/TWXVDXN9cLuCDYv6G2I=;
+	h=Date:From:To:Cc:Subject:Message-Id:In-Reply-To:References:
+	 Mime-Version:Content-Type; b=G0ZnSkISyK3uZ+R66sntNULztd6/W7l6CjXhz4vzyWQjHUvcX5Di16P3IA6itYNycJepc6oTQ2ujLatKDKEorBcRNYpd88r6OByaLI4oNGpKa75FsN3QNhewpCfIiqffMhX7XGEvidFIPn/o25tKyv/kAwghAqB6yVDqFIO/NlQ1RqFrkFoDlg3ptSJCqyqNAuhufyTYHYf6r19MpOKQpGcLmlZGj/8La24DfzngO4WA4t4OLwYNyChdnWfpEtikkyl7E0hUmP8DBJDnAfW5oCqKlMfJV+RqkhxrakC+PVUe6cA7o413Lo+cXOr5AjTnPygiTpKDtTL6rPnhw5aRDA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org; dkim=pass (1024-bit key; unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KgazlE9L; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=akpm@linux-foundation.org; receiver=lists.ozlabs.org) smtp.mailfrom=linux-foundation.org
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV9RBQGL;
+	dkim=pass (1024-bit key; unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KgazlE9L;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jpoimboe@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux-foundation.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=akpm@linux-foundation.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfrPz3pLyz3cZT
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 08:25:11 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfrj7538hz3bf4
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 08:38:18 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 16A5E40A3A;
-	Wed,  2 Dec 2026 21:25:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4AC01F000C1;
-	Wed,  2 Dec 2026 21:25:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796246708;
-	bh=alO9JJyw6dx3mssD+j71jMxTtDAJ/clmTDc0CJxeC/c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SV9RBQGLXcaHaLlgMlMe1eA2jWBjSSnARTsAUThJit4Hxbh8ev1U/f/9UMlXySiTi
-	 wVNr5TNCv6Hi2zydxqquHRdtgn4p/n0ZF1gSPhq+qkIC+I1NfCekfDQ2sao90/PIaY
-	 psinN+wNebCP6AW5MwEdlz0/nNTGMsUrSRXp/o36yoZRX4kTr+12tpoSRvzWXqZJpw
-	 VvsvVg5bKl+ggTHU8nRRCNJQc59aBs1FcP7WFw4CAgMwIOV5IWG1awj6S0LZLhgjxF
-	 aQO59idQYg7dlyZ/Y92IGtL2OwTowo8OcyJg4+OG0f/N0sN3sgzf8raPBIVvwVr9Tc
-	 XvJ+uBJS2kc0Q==
-Date: Wed, 2 Dec 2026 13:25:06 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Shivang Upadhyay <shivangu@linux.ibm.com>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
-	ritesh.list@gmail.com, sshegde@linux.ibm.com, peterz@infradead.org, ardb@kernel.org, 
-	will@kernel.org, sv@linux.ibm.com, joe.lawrence@redhat.com, song@kernel.org, 
-	mingo@kernel.org, mbenes@suse.cz
-Subject: Re: [PATCH v3 00/11] objtool/powerpc: Fix up feature section
- alternatives at build time
-Message-ID: <axCJHIhmBcbdlVFH@jpoimboe>
-References: <20261202074059.899491-1-shivangu@linux.ibm.com>
+	by sea.source.kernel.org (Postfix) with ESMTP id 8FD3541461;
+	Wed,  2 Dec 2026 21:38:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4121F000C1;
+	Wed,  2 Dec 2026 21:38:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796247496;
+	bh=Dc7j5hvR/J/lYyh0+k/jPQI/TWXVDXN9cLuCDYv6G2I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KgazlE9LhSQc9usiy7fVa2wtOUvyAm8LDQEBG5oHivAXOtpimGLkB4reWC/Hv93+r
+	 vga+gCk2+ysR1CAU4WtKtpI0fb0xRfpIc0iVXQ81hybIz/260csyUHImaImLjoEZ1+
+	 fULA/a5PaOvn6Bt5ICzeWjx414wWbTHQmIRAreJw=
+Date: Wed, 2 Dec 2026 13:38:15 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Wen Jiang <jiangwenxiaomi@gmail.com>
+Cc: Barry Song <baohua@kernel.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, catalin.marinas@arm.com, will@kernel.org,
+ urezki@gmail.com, linux-mm@kvack.org, dev.jain@arm.com,
+ ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org,
+ leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org,
+ maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+ ajd@linux.ibm.com, jiangwen6@xiaomi.com,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches
+ for vmap() if possible
+Message-Id: <20261202133815.8e89255e321f272c2b2c4146@linux-foundation.org>
+In-Reply-To: <CAHKocdEXb+UfSi7r+HAy+PJa+8ApmFjkK4f8f9Dh9fhYssiE4Q@mail.gmail.com>
+References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
+	<20261107134953.748622-10-jiangwenxiaomi@gmail.com>
+	<949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
+	<CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
+	<cc385674-f679-44ff-9ade-de6f4d8094b5@kernel.org>
+	<CAGsJ_4wuVMASQ=Ns2tsCj4O_Nq487+-MqV7b6AgEyxmxsUM9RA@mail.gmail.com>
+	<CAHKocdEXb+UfSi7r+HAy+PJa+8ApmFjkK4f8f9Dh9fhYssiE4Q@mail.gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,67 +77,66 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202074059.899491-1-shivangu@linux.ibm.com>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 01:10:47PM +0530, Shivang Upadhyay wrote:
-> The replacement code of a powerpc feature section (BEGIN_FTR_SECTION /
-> FTR_SECTION_ELSE / ALT_FTR_SECTION_END macros) is emitted into a __ftr_alt_*
-> section.  At boot, apply_feature_fixups() copies the replacement code over it.
-> Since the copy lands at a different address than the one it was linked for, the
-> PC-relative branches in it have to be translated, which is currently done at
-> runtime by patch_feature_section().
+On Wed, 2 Dec 2026 18:23:00 +0800 Wen Jiang <jiangwenxiaomi@gmail.com> wrote:
+
+> On Wed, 2 Dec 2026 at 17:45, Barry Song <baohua@kernel.org> wrote:
+> >
+> > On Wed, Dec 2, 2026 at 5:36 PM David Hildenbrand (Arm) <david@kernel.org> wrote:
+> > [...]
+> >
+> > > >
+> > > > Hi David,
+> > > >
+> > > > Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on the
+> > > > area until the mapping is complete, so show_busy_info() skips it the
+> > > > same way vread_iter() does, and clear_vm_uninitialized_flag() orders
+> > > > the stores to area->pages and area->nr_pages before the flag is
+> > > > cleared. So this race is covered as well.
+> > >
+> > > Is this patch already upstream or could we still add Fixes and decide on stable?
+> >
+> > It's still in mm-new/mm-unstable, so I think it's perfectly fine to
+> > add a Fixes tag?
+
+On Wed, 2 Dec 2026 10:13:34 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+
+> Apparently this thing here fixes an issue:
 > 
-> This has two drawbacks:
+> When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
+> called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
+> cause a NULL pointer dereference in show_numa_info():
+
+/proc/vmallocinfo is mode 0400.
+
+And I am told that the vmap(VM_MAP_PUT_PAGES) callsites are also
+privileged:
+
+- i915 GVT setup: Host administrator creates a virtual GPU; this
+  calls shmem_pin_map().
+
+- i915 selftests: Must be built and enabled through driver/module
+  setup; normally administrator controlled.  These also call
+  shmem_pin_map().
+
+- I/O-iterator KUnit test: Runs at boot or module load when
+  configured; administrator controlled.
+
+> Yes, the tag would be
 > 
->  - __ftr_alt_* sections are allocatable but not executable, so the
->    linker cannot insert branch stubs for them.  They therefore have to
->    be placed close to .text, and every branch in them must reach its
->    target directly.  This can break the build as the kernel grows.
-
-Is this a real issue or is it theoretical?
-
->  - The branches are translated on every boot, although everything
->    needed to do it is known at link time.
-
-x86 also does something similar for its alternatives, I'm not sure
-that's much of a drawback though.
-
-Presumably objtool-on-vmlinux adds some slowness to the build.
-
-> This series moves the translation to build time.  After vmlinux is
-> linked, objtool is run on it with the new --alt-fixup option.  It parses
-> the __ftr_fixup, __mmu_ftr_fixup and __fw_ftr_fixup tables, and for each
-> PC-relative relocation in the replacement code, asks the arch to rewrite
-> the instruction so that it is valid at the place it will be copied to.
-> With that, the __ftr_alt_* sections are marked executable and moved out
-> of .text into their own output section, so the linker can insert stubs
-> where needed.
+> Fixes: b944afc9d64d ("mm: add a VM_MAP_PUT_PAGES flag for vmap")
 > 
-> Objtool does not process modules or the VDSO, so the runtime translation
-> is kept for those and only skipped for the core kernel.
+> David, do you think it should also have Cc: stable?
 
-So now there are two translation methods of instead of one?
-
-Is there any reason why objtool coudn't be run on linked vDSO and
-modules as well?
-
-> Previously, Nicholas Piggin proposed a build-time solution using a custom
-> powerpc tool [1].  The approach here builds on that idea, but uses
-> objtool's existing ELF parsing and instruction patching infrastructure
-> instead of a separate tool.
-
-I notice that last approach was almost 10 years ago, just wondering if
-this is a real problem that people are hitting.
-
--- 
-Josh
+The patch needs some dental work to make it apply to mainline and given
+the above I'd say we skip cc:stable?
 
