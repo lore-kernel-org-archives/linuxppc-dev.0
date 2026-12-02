@@ -1,96 +1,97 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A47606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BA6606A32A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M+Kjl0su
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZFkAVy3y
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfjzH5KcPz3bSy;
-	Thu, 03 Dec 2026 03:35:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::831" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796229307;
-	cv=pass; b=HbtB7j7ffLgv9WnC6Ch7eIbUvpEc3oy+QMinJqlkzjvi+ITZO0WQm9ZPlX6l8WJYZ6QW5lg9JCZMgWcY970uo71aAHF5NHj9c+7qo2eWW9RRjnAANl7+ziJjcOeSVgTA3kXF++CZZ7AEgRdQnJQJ4qzejVPtA2NDbaxmMn3XwptTrBYGMaSFOS4XUf6B41TakffzuQP5zrE9MHM++YGU2LpGaEeAA1w5F3PBCRf6Jd/eR0MMDcuc2gdjHrIMeMwfoK4IT0wo8uXI88QqF796ql1E4kqM91+sL1y2Eb1pwa9cVTr4UzNI02saTuPo4QT8CcWY6OjtbuB5xHmw35pfZw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfk6W1dJvz3bV6;
+	Thu, 03 Dec 2026 03:41:23 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::634" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796229683;
+	cv=pass; b=M5VedO0iSREV/IociSGo/u4XYLB9k3u5AKtnXkqCbPtr0O1ih0J7xChT+e4vgmhEfTTco65qcc4lgxkK7RnU5fPc3lZxnes7k/B/eFD8MGIzmJWPu9XTPpLBAzMc7EEPhmU7gao2hcDn1GCRpRzZ7r7v83OfgxtY1ZpwvInQ0m1HxycAe/gy6vEmsnBOs+AIies03A2lHauvgWKz2tdL+iy39/ln7K3eLP0hFFUAHTR669sqCpaffyAx2hYwoWyeYULF51PU0f+FUt50SD7bZD7tE5SI6NgYsiuLVxyx+iADjS061tE2yw5DDBH+OvJ+FFIY9unREMflBViqk97/wg==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796229307; c=relaxed/relaxed;
-	bh=+j+RWs/iCou086J/9q+9FttrSIlG1Nc8dwgXnulpmqs=;
+	t=1796229683; c=relaxed/relaxed;
+	bh=VkB/j9IY+KR8BTJRYWghtN0EmM7CnZaMkFclM35z97E=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=YQGqlXRu9TCDr4NRULTqg/xBlj/w1+rcx+GkCn5Z0sVmNGa1NOiyGjAqyQ1Z7+Sw8ebBkuqa/VgsIbRGmFZcisczOtSCUF6zYuSK+qgCTZu7Q0FJiut9VirS9qpQzUF3KkY5YZx/w09GtUyhKGqO/GYenzGbgzGIJbVLgiI6RP1ehbG3F6XjRV2A+kl7UV8+DZRxXd+5XDxskE0o/Ei6Ly2E6rnS7gQ3OKqpVps/VBo30EnwS2pCQVk3oicfGtnWXevE7zAZF48BlkPikYzoiWl1HCeDjspCYfXivcn1hjZ2x3Vuf8trd135uCSFxzG5uCvfHVMnn+egB5pYP3HoLw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M+Kjl0su; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::831; helo=mail-qt1-x831.google.com; envelope-from=surenb@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
+	 To:Cc:Content-Type; b=U2Exsc35axcLOS3dg4gRNMUoGQJdCvACMiqEkDIw9RYET36oVJEoi1VnU+a9oeILAWinBPuFbKZ42WOkbrs7UaoPJUx/jDQAvbd3/+xLbA+3foW0l8I8H5A5D1MujctYYtLxBHgErXN/wLQo13M1CkTkHt2D1l/B9GA5R9Fk7HONQq+J4rZLxMDD2MmWlfcTyjbtX/H5I5ThFOT3ZN8T0/9g88sfv52Lf8UJcHx+0Hg3/d/Agx0hkJjOSNQHtTJuoGTTxei0NWRTYCwdBIAr3suxmVVYfJHBKO9ahoVLAUTHED7zJm4tOijeNk6vgFIHqPe3R13no10qXt/TwrEfNQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZFkAVy3y; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com; envelope-from=jthoughton@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M+Kjl0su;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZFkAVy3y;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::831; helo=mail-qt1-x831.google.com; envelope-from=surenb@google.com; receiver=lists.ozlabs.org)
-Received: from mail-qt1-x831.google.com (mail-qt1-x831.google.com [IPv6:2607:f8b0:4864:20::831])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com; envelope-from=jthoughton@google.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com [IPv6:2a00:1450:4864:20::634])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfjzG4yTSz30WT
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:35:06 +1100 (AEDT)
-Received: by mail-qt1-x831.google.com with SMTP id d75a77b69052e-55c7445cf85so275121cf.1
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 08:35:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229303; cv=none;
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfk6T61mHz3bSK
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:41:21 +1100 (AEDT)
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2265530366b.3
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 08:41:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796229678; cv=none;
         d=google.com; s=arc-20260327;
-        b=EDWs0/9uF3Uiw+zvCtDbJ/H1cXaTdXVmc84Bn42QaqQjMaHMSHxw9uwdqwmrGOL0jr
-         0lwEYGQdPCDU7YzU9rFMLP4F6q14E1vZsULKb8+hgYhVXf/bxgt9ymkVwSSV3i9RAPc3
-         1hsfhP/TCETovdAsky2x+jY8IoOEx0nHzrNq8AL7mJeu7zo8jHi0Ub5Df0w8/8LjDwwa
-         Z+pQuqIUnTjBCoqEJXP2PgV0RxOe+MSbbGjfJVtXW7sW1KrqVxMA9dn1RTe6Eej/I+nN
-         TMzG8jrw/yuVvyDPMvZOn2uf6FMwUWFWYBXr5EBdonH5tTW2L8DCnrdVfNtjjau+RlnC
-         rM7A==
+        b=g6vdbevRIZILFFGxiNmEfWOBrvKEJeGcn+p5CilZhIqJKizh4yYNPBoKaXommSnSyk
+         xnafvHjCh7omFL359k9GGkxgg7o5TpluZ4OJ+uMcoNqkK/1qV6xCRWOy/p725J0i1eLV
+         LgM6H7tT3svbKFgQZee6YLuyNGC65cA6M5iHeHNYXITT6hQyXKb4CbOdgHHBUnWer9XZ
+         4csbGgnr/aBQSwnJnxhk5K0de+ZXukV4quKQK43BqT6HCcw+vnqMRQ8gDdMipj8vx0EP
+         y0Gkz8VWMbL7oR+4fX/+bYCS36ZooDVMGWzEvUW0jM8uGTR1Ef5ELdXQXSrB0GL6mOlF
+         avRQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=+j+RWs/iCou086J/9q+9FttrSIlG1Nc8dwgXnulpmqs=;
-        fh=PARdRxKnmRjovnyZaiZfKvL9btmYeLkGYy0J7dQes74=;
-        b=UD1yJ7sTjlLBpWnw7qoqS89Q9nwPxvz2dxzrN7JUPDmaWGSXFLfQZZC6VYyYawGA47
-         W0nKHbWCpfXp+BaMLberuOIEAvCCX78I7ZJ8bbpPSxKicxPUACqhUg4mwbciqzuCKsmS
-         mkXp2agKH3f7JBbCuxjhzaZ6rbSseQAqn50HdGDitGJNeEHXwGVHGDTkI9dUMz4yoeo/
-         zOoZhY4RnT5WHiO92pMJLeez+s28eOUk4i8fEBiKtKtOU08IYaHBtJLbt/023IN6kM8N
-         wEq7+DCvO5zz4GfofvxQFPXYdlnzq+hyMdhtPCCVWFIBZ3pgraMiabQlPu6m2Zdhl2Y1
-         CPPw==;
+        bh=VkB/j9IY+KR8BTJRYWghtN0EmM7CnZaMkFclM35z97E=;
+        fh=vdK+o9MAn05eQSyyumTwdYFnpcefcaV7AW8etQKu+/w=;
+        b=JX5t58pFWuUkpTAVPXGejW8D8DZvEFbS5k0OYH57RZ/OeLDUqje8yX9cqihZ4f5TF+
+         7DBwcCH8hv8CYQiTDOjgzgJ1+npev+7RHGFjBAIPEPgBaAhTWoEvEsNkcei3xP9ar7Xx
+         vJ/K1qUiogxA1ZJhYLG1begCtvNUgzHlZE0PGsB6AFSkYhgUfG2uSd5cg+6DEpUQYajb
+         ZUZcp7s71fUjdR7LYqL+KDbF20E/mIc7dx9MIBUudPTDfo4efKSxsq1jfXJeChHdb8Y5
+         okvFIER0VpV6GP7DjwNJtBICLKgzIHt1gT3zEu1RCSQ6hS2JSff6aDz07EVedKQHfI06
+         JDdA==;
         darn=lists.ozlabs.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796229303; x=1796834103; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1796229678; x=1796834478; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+j+RWs/iCou086J/9q+9FttrSIlG1Nc8dwgXnulpmqs=;
-        b=M+Kjl0suQh4YwnyzOGETbqeLSBvmWw2p5RKNHNaknky/YSMLzADxHa0jI8P3jUUvV2
-         oIw3zaqroCE/O4YcOIcNk7OeOnmj/lq/egP/wug+BHO7wIeYID3gzC2BsLYombqdXys9
-         X9hzEG/7uZXI0PEux6JsWa/I0XQVPxJFTBq7zABGlCPp8BeaKMWX3CwVGc4II4zxFBK1
-         QkxCP7RCCBoaU00CV2LkYqnW8C2glrK1YWER5noyskZoJCpefOKxVxlrFPTAyd3ZCpJW
-         BCRJ9Ggc0qbtqAO61BzDqrIlVVguKW/MaVJC0Z+pU/kjoKPnk+n7vEW+JEPKb8p0Pzhm
-         Dqng==
+        bh=VkB/j9IY+KR8BTJRYWghtN0EmM7CnZaMkFclM35z97E=;
+        b=ZFkAVy3yyFDEU7/9sQgjCi+Xb3o+1TtzSdzvLvlJ7JOwQUmE/higVe1GpQJkj0csq5
+         VCAgz7GetHJpPUHVl7b2/il/Cvo0hBzeJMzqWCrSDaVyB3vssVWiPgpKuFrxdK/+azyj
+         gl68ZBTP/LZlk/GtvKKrjwoE+KQBBHOLk+tBxbNTmlZkmLySpIR9K0tWB2weC8wOel/S
+         Bd0VncQQuiF99tBZs2nhjms7nqImooTEBuDFp6P6dRixsrNqprYmn77zaYIrsmR8jXxp
+         j11qcxIQQZ2dcg3ZuMAa6DeRYZVmKaBfVFhs56SdTqLim2zgy6iDqQwI1GB9TFZfX+Jp
+         5Hig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229303; x=1796834103;
+        d=1e100.net; s=20260707; t=1796229678; x=1796834478;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+j+RWs/iCou086J/9q+9FttrSIlG1Nc8dwgXnulpmqs=;
-        b=bYjn81QdSFbd//JdAY54Zq8k9qiZFOszGRoCDE0SZs4PX+XSeNk7L2yMwHSHKCiXkS
-         nCaapEIu2D4hWLBYDbLabN0PnJAsncchRpEitxEv3Lz+DMN2XIVNI7L6PG5ENqBfBZMf
-         EYoQ32SQ6bCP3oLgnHgqdF+srlX4xSzTTVNXlFjPB6Z81MBAWU4UoWfQPbprLt7jGryW
-         oG1kgadFmJEwmzHLRC2eSpefQPWABZi0wJ26LNCDZfCcPWWjkOEg3sllpIPsUu/MfFIj
-         I8ZHUdD1Gsap7n7pNCRAgLN0QTnv3sGVqMTfDF7WRDWWSbYdB8ObRrZzoeCcSnKD6/48
-         zAGg==
-X-Forwarded-Encrypted: i=1; AL+hErG6jKeY1MUPb1engTYoiYwCz0mE5e3WNfAO9YPrJY62NeIEkWSGiuLWrc6E+5CdtG2UWP7txn8YrQvQ5lo=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8v+9KLfr0IU6KL0L3kOcABRPimH9Gzp5NrQfPwC3P87xyMHMvu
-	cE92Uq0Npw4O5oSTPAArG//rK2LCwiLT65dsEVnD/3rWygBg91tKFUcYq7dc1wju9R/fUj6hMKC
-	gdiHPzVp2a91o4rKbLn90KiegjRMjkKjOIAtJ4/xt
-X-Gm-Gg: AZFdTZfw4q7OHrydgBwArUFQdxl3NjtN3rhVeVZlFuPGkIQhraJk+uW2xN2oPcRL20M
-	GHTLmumBgyCr2AqbhxqGKQsZD5VGFEY9gyzMP9vHM/CuXWBL62hKtKGvFcPHvj6jA3hyof59Mhl
-	dVH5GUSoPuG5q39/pCJmwVNxt7UU/zwU5a6pEenkCFvmoe9+F0KXoOtWTtIRnrG4get5+MgwkDg
-	YHg8y4fcguz2D0FmYeLOMfh2g5uKAja8GmzNPfZqk9DTFJFAqKVI65KNpaYdi9srG9QFnuOwSXr
-	bV0Qnfcg6gRJCcLVot8owa3Rlwpe8VyzjDBw+HrP3vbrq4YYBbzQLmbbjj3xAIS/XLU23kzF8Vk
-	bkcHF4EFabHAOa9pnZfu29UTiKktrDMF6+f7aLcehTD6qHBzYfnzttUEFb6lAEmMoaTSLH7YHNt
-	NuIDe2EJBgeKRS8cjT4kwdV4urtKGc2UtIfXvGa1pZHnkB1a1L
-X-Received: by 2002:a05:622a:4111:b0:530:e335:4ef with SMTP id
- d75a77b69052e-55e16b02d8bmr20244811cf.2.1796229301873; Wed, 02 Dec 2026
- 08:35:01 -0800 (PST)
+        bh=VkB/j9IY+KR8BTJRYWghtN0EmM7CnZaMkFclM35z97E=;
+        b=gMMmEtAbj+UcwezhQHUHc5+Pgx31weUEt2cNI85yd+TvytYSWy+JGOko3sxYM0YTBY
+         BOXDJGooFQS7XGxg/LqJNLqrybiwNJbyr+pe0hnuarJUKKHjz3M/OEcT509ZhUi598K5
+         NdaIDitgM9+JmO1wU1bIJsXWW7ovG8TxqeEXxsWAybVJ5WuvIphHk2BlPRBpzS37oM6E
+         F5t1udWUFeWTCGOcFGHfhoVLEw1Gmw6FAPruBxq+34gG4FKuMBDTUpeaClXk8B2AzR0L
+         raHNLTOiF8fxtv/H5B0bOijewfg0m9KiDxwRsREuo+JU6lJf2CS7Bp2CwF5EvoV1ujfh
+         8kBA==
+X-Forwarded-Encrypted: i=1; AL+hErHutem2b8yejINEQygJR4C6i4xORagzLLUqxC9uw2GpjttA/Pwh3axkFBFohyyYZwMlI4cef2uNuh1b7KE=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/zNyZCnJwpYEC/MzTC98wVgWEwTu6aDrT00+muKUKSS0LqtaeW
+	LUuS+xSsFe7v7MBzrMlCUFRZ3N62wbvxm28UMxa+Lyc8BU9DMnPcXTJTGFPbbjG2E6xyWi6Y4RE
+	/F13zzrYQWTqTnx2v5KGtIvKyoBY7aqWlx5AsJD4F
+X-Gm-Gg: AZFdTZcFyb/klO55G+G+5wEGmzNL7Zl73Q7GrIEbrtvWgurNKuuJ5DTEmsX+uQUnsbL
+	FyY+WoSxdqHLlSwg06t+K7EZt9UaToE/toTCKpvspdUPyefoAe56SvknZvlo6C0MZLY4qrmpWUe
+	ePhBPTParvzV/GulljBO7xLniBmDqHgcJaduab5S+KgXbC2eTCaD3AoNo14ACld3/ftkmHy2tUT
+	l/EZJvdoUulakBJvdlJ5cJj/1eFLQPk2pLr49nqYe6EmWq+NBxQiS8ZZTQw9Lhlkh11qr7JX/py
+	L3xVIGfhM/kEGKO1xWAlCrT4xOcFPq+SFOrWCtzXhsvQg1ExICJNmHeeEcf8Rm/8YItTg6XhYM0
+	7Rsz/stftbs9dyLFyFEtzpTLyHJWfVj/bCgyRm7Dd6eMMGukoupgmesvLW654EoFgpG8PUmaE7Z
+	Z2bAVpVctvWiHJVUJXb9sD8UxUMz3S2S3m+r8Z0+ZZwyDbKpcaxglVAehwooccqdZ4hJVhnDPRS
+	4yawUYr
+X-Received: by 2002:a17:906:2b0c:b0:c51:22b1:e797 with SMTP id
+ a640c23a62f3a-c513a5e20f4mr2738356966b.10.1796229677262; Wed, 02 Dec 2026
+ 08:41:17 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,299 +105,78 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261116071325.263682-1-hao.ge@linux.dev> <20261116071325.263682-7-hao.ge@linux.dev>
- <CAJuCfpEZ15zhoBsHuO1CD2JpYOQ5SrjOaZ_RkR=y8Gne557qMQ@mail.gmail.com> <a6e5f5e3-5d77-4fee-9287-cf37de34f1a6@linux.dev>
-In-Reply-To: <a6e5f5e3-5d77-4fee-9287-cf37de34f1a6@linux.dev>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Wed, 2 Dec 2026 08:34:50 -0800
-X-Gm-Features: Aa3M54p9vEDzI4XeeQofI5khjgDi7oVEs1Q2patjfgCd7M_l7q7XyT7f3mQaJx0
-Message-ID: <CAJuCfpHt2SKhvRB--eT8-b4o+_dnqvGjgbrkDv6n+rscB0iacA@mail.gmail.com>
-Subject: Re: [PATCH v5 06/11] mm/vmalloc: undo what vmap_page_range() mapped
- on failure
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Alexander Potapenko <glider@google.com>, 
-	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>, 
-	Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, linux-mm@kvack.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-7-jthoughton@google.com> <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+ <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
+In-Reply-To: <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
+From: James Houghton <jthoughton@google.com>
+Date: Wed, 2 Dec 2026 11:40:39 -0500
+X-Gm-Features: Aa3M54qH3Ajv-WFQHf57TkKQIP6_G21Svxuu-7JqNiv_3bwvOqZ9hx-qfTPH_MA
+Message-ID: <CADrL8HXNem+4wdiWfbMURp=wLwRaocEwX0PHNEo3ajgPzBkbew@mail.gmail.com>
+Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in
+ tracing helpers
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Sean Christopherson <seanjc@google.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"David Hildenbrand (Red Hat)" <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	"schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, io-uring@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 12:36=E2=80=AFAM Hao Ge <hao.ge@linux.dev> wrote:
+On Wed, Dec 2, 2026 at 8:02=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wrote:
 >
-> Hi Suren
->
-> On 2026/11/21 06:29, Suren Baghdasaryan wrote:
-> > On Mon, Nov 16, 2026 at 7:14=E2=80=AFAM Hao Ge <hao.ge@linux.dev> wrote=
-:
-> >>
-> >> ioremap and arch setup code map their ranges with vmap_page_range().
-> >> When the walk fails half way, or the KMSAN metadata fails after the
-> >> walk, the ptes installed so far stay behind. The caller frees the
-> >> vm_area on the error path, so the next mapping that lands on the same
-> >> range trips the BUG() in vmap_pte_range().
-> >>
-> >> vmap_range_noflush() now takes a mapped_end argument that the walk
-> >> levels advance as they install, and vmap_pte_range() BUG()s before
-> >> it installs over a pte that is already set. The ptes below mapped_end
-> >> are therefore all ours, while a pte above it can only have been put
-> >> there by somebody else, for example when the caller's range overlaps
-> >> an existing mapping. On a walk failure the undo is limited to
-> >> [addr, mapped_end), going further would clear ptes that are not
-> >> ours. If the walk completed and only the KMSAN metadata failed, the
-> >> whole range was installed by this call and all of it is undone.
-> >>
-> >> All callers are sleepable, the teardown passes can_resched =3D true.
-> >>
-> >> Signed-off-by: Hao Ge <hao.ge@linux.dev>
-> >> ---
-> >>  mm/vmalloc.c | 52 +++++++++++++++++++++++++++++++++++++++------------=
--
-> >>  1 file changed, 39 insertions(+), 13 deletions(-)
-> >>
-> >> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> >> index d99d7710e1ba..5c1eacc2a0ac 100644
-> >> --- a/mm/vmalloc.c
-> >> +++ b/mm/vmalloc.c
-> >> @@ -117,7 +117,8 @@ static __always_inline unsigned long vmap_set_ptes=
-(pte_t *ptep,
-> >>
-> >>  static int vmap_pte_range(pmd_t *pmd, unsigned long addr, unsigned lo=
-ng end,
-> >>                         phys_addr_t phys_addr, pgprot_t prot,
-> >> -                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask)
-> >> +                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask,
-> >> +                       unsigned long *mapped_end)
-> >>  {
-> >>         pte_t *pte;
-> >>         u64 pfn;
-> >> @@ -143,6 +144,7 @@ static int vmap_pte_range(pmd_t *pmd, unsigned lon=
-g addr, unsigned long end,
-> >>
-> >>                 size =3D vmap_set_ptes(pte, addr, end, pfn, prot, max_=
-page_shift);
-> >>                 nr_pages =3D PFN_DOWN(size);
-> >> +               *mapped_end =3D addr + size;
-> >>         } while (pte +=3D nr_pages, pfn +=3D nr_pages, addr +=3D size,=
- addr !=3D end);
-> >>
-> >>         lazy_mmu_mode_disable();
-> >> @@ -188,7 +190,8 @@ static int vmap_try_huge_pmd(pmd_t *pmd, unsigned =
-long addr, unsigned long end,
-> >>
-> >>  static int vmap_pmd_range(pud_t *pud, unsigned long addr, unsigned lo=
-ng end,
-> >>                         phys_addr_t phys_addr, pgprot_t prot,
-> >> -                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask)
-> >> +                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask,
-> >> +                       unsigned long *mapped_end)
-> >>  {
-> >>         pmd_t *pmd;
-> >>         unsigned long next;
-> >> @@ -203,10 +206,12 @@ static int vmap_pmd_range(pud_t *pud, unsigned l=
-ong addr, unsigned long end,
-> >>                 if (vmap_try_huge_pmd(pmd, addr, next, phys_addr, prot=
-,
-> >>                                         max_page_shift)) {
-> >>                         *mask |=3D PGTBL_PMD_MODIFIED;
-> >> +                       *mapped_end =3D next;
-> >>                         continue;
-> >>                 }
-> >>
-> >> -               err =3D vmap_pte_range(pmd, addr, next, phys_addr, pro=
-t, max_page_shift, mask);
-> >> +               err =3D vmap_pte_range(pmd, addr, next, phys_addr, pro=
-t,
-> >> +                                    max_page_shift, mask, mapped_end)=
-;
-> >>                 if (err)
-> >>                         break;
-> >>         } while (pmd++, phys_addr +=3D (next - addr), addr =3D next, a=
-ddr !=3D end);
-> >> @@ -245,7 +250,8 @@ static int vmap_try_huge_pud(pud_t *pud, unsigned =
-long addr, unsigned long end,
-> >>
-> >>  static int vmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned lo=
-ng end,
-> >>                         phys_addr_t phys_addr, pgprot_t prot,
-> >> -                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask)
-> >> +                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask,
-> >> +                       unsigned long *mapped_end)
-> >>  {
-> >>         pud_t *pud;
-> >>         unsigned long next;
-> >> @@ -260,10 +266,12 @@ static int vmap_pud_range(p4d_t *p4d, unsigned l=
-ong addr, unsigned long end,
-> >>                 if (vmap_try_huge_pud(pud, addr, next, phys_addr, prot=
-,
-> >>                                         max_page_shift)) {
-> >>                         *mask |=3D PGTBL_PUD_MODIFIED;
-> >> +                       *mapped_end =3D next;
-> >>                         continue;
-> >>                 }
-> >>
-> >> -               err =3D vmap_pmd_range(pud, addr, next, phys_addr, pro=
-t, max_page_shift, mask);
-> >> +               err =3D vmap_pmd_range(pud, addr, next, phys_addr, pro=
-t,
-> >> +                                    max_page_shift, mask, mapped_end)=
-;
-> >>                 if (err)
-> >>                         break;
-> >>         } while (pud++, phys_addr +=3D (next - addr), addr =3D next, a=
-ddr !=3D end);
-> >> @@ -302,7 +310,8 @@ static int vmap_try_huge_p4d(p4d_t *p4d, unsigned =
-long addr, unsigned long end,
-> >>
-> >>  static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned lo=
-ng end,
-> >>                         phys_addr_t phys_addr, pgprot_t prot,
-> >> -                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask)
-> >> +                       unsigned int max_page_shift, pgtbl_mod_mask *m=
-ask,
-> >> +                       unsigned long *mapped_end)
-> >>  {
-> >>         p4d_t *p4d;
-> >>         unsigned long next;
-> >> @@ -317,10 +326,12 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned l=
-ong addr, unsigned long end,
-> >>                 if (vmap_try_huge_p4d(p4d, addr, next, phys_addr, prot=
-,
-> >>                                         max_page_shift)) {
-> >>                         *mask |=3D PGTBL_P4D_MODIFIED;
-> >> +                       *mapped_end =3D next;
-> >>                         continue;
-> >>                 }
-> >>
-> >> -               err =3D vmap_pud_range(p4d, addr, next, phys_addr, pro=
-t, max_page_shift, mask);
-> >> +               err =3D vmap_pud_range(p4d, addr, next, phys_addr, pro=
-t,
-> >> +                                    max_page_shift, mask, mapped_end)=
-;
-> >>                 if (err)
-> >>                         break;
-> >>         } while (p4d++, phys_addr +=3D (next - addr), addr =3D next, a=
-ddr !=3D end);
-> >> @@ -329,7 +340,7 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned lon=
-g addr, unsigned long end,
-> >>
-> >>  static int vmap_range_noflush(unsigned long addr, unsigned long end,
-> >>                         phys_addr_t phys_addr, pgprot_t prot,
-> >> -                       unsigned int max_page_shift)
-> >> +                       unsigned int max_page_shift, unsigned long *ma=
-pped_end)
-> >>  {
-> >>         pgd_t *pgd;
-> >>         unsigned long start;
-> >> @@ -346,11 +357,12 @@ static int vmap_range_noflush(unsigned long addr=
-, unsigned long end,
-> >>         BUG_ON(addr >=3D end);
-> >>
-> >>         start =3D addr;
-> >> +       *mapped_end =3D addr;
-> >>         pgd =3D pgd_offset_k(addr);
-> >>         do {
-> >>                 next =3D pgd_addr_end(addr, end);
-> >>                 err =3D vmap_p4d_range(pgd, addr, next, phys_addr, pro=
-t,
-> >> -                                       max_page_shift, &mask);
-> >> +                                       max_page_shift, &mask, mapped_=
-end);
-> >>                 if (err)
-> >>                         break;
-> >>         } while (pgd++, phys_addr +=3D (next - addr), addr =3D next, a=
-ddr !=3D end);
-> >> @@ -364,18 +376,32 @@ static int vmap_range_noflush(unsigned long addr=
-, unsigned long end,
-> >>  int vmap_page_range(unsigned long addr, unsigned long end,
-> >>                     phys_addr_t phys_addr, pgprot_t prot)
-> >>  {
-> >> +       unsigned long mapped_end =3D addr;
-> >>         int err;
-> >>
-> >>         if (WARN_ON_ONCE(!PAGE_ALIGNED(addr) || !PAGE_ALIGNED(end)))
-> >>                 return -EINVAL;
-> >>
-> >>         err =3D vmap_range_noflush(addr, end, phys_addr, pgprot_nx(pro=
-t),
-> >> -                                ioremap_max_page_shift);
-> >> -       if (!err)
-> >> +                                ioremap_max_page_shift, &mapped_end);
-> >> +       if (err) {
-> >> +               /* Undo the part the walk installed before it failed. =
-*/
-> >> +               if (mapped_end > addr)
-> >> +                       __vunmap_range_noflush(addr, mapped_end, true)=
-;
-> >> +       } else {
-> >>                 err =3D kmsan_ioremap_page_range(addr, end, phys_addr,=
- prot,
-> >>                                                ioremap_max_page_shift)=
-;
-> >> -       if (!err)
-> >> -               flush_cache_vmap(addr, end);
-> >> +               if (err) {
-> >> +                       /*
-> >> +                        * Only the KMSAN metadata failed, the walk ma=
-pped
-> >> +                        * the whole range. Undo it all. The callers a=
-re
-> >> +                        * ioremap and arch setup code, always sleepab=
-le.
-> >> +                        */
-> >> +                       __vunmap_range_noflush(addr, end, true);
-> >> +               } else {
-> >> +                       flush_cache_vmap(addr, end);
+> On Wed, Dec 2, 2026, at 05:07, Alexei Starovoitov wrote:
+> > On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com>=
+ wrote:
+> >> +    /*
+> >> +     * Tracing programs may run in any context, including kernel thre=
+ads
+> >> +     * and exiting tasks, which have no user memory to read. That's n=
+ot a
+> >> +     * kernel bug, so fail before the user copy helpers warn about it=
+.
+> >> +     */
+> >> +    if (unlikely(!current->mm))
+> >> +            ret =3D -EFAULT;
+> >> +    else
+> >> +            ret =3D copy_from_user_nofault(dst, unsafe_ptr, size);
 > >
-> > This again skips TLB flushing after __vunmap_range_noflush(). I'm not
-> > sure that's ok even if there was no explicit access.
+> > The nofault helpers exist for callers that run in any context.
+> > v1 had the check inside the helpers. That was the right place.
+> > Nack to v2.
 >
-> I haven't forgotten this issue; I've been reviewing relevant materials re=
-cently.
-> I think I can answer this now.
->
-> You're right, calling __vunmap_range_noflush() unconditionally like this =
-is unsafe.
-> A translation table entry may be cached in the TLB as the result of a spe=
-culative
-> access, so we cannot tell that the range is not in the TLB,
->
-> I'm still polishing v6. Thanks for spotting this one, you saved me from p=
-lanting another
-> landmine!
+> Looking through it all again, I agree with this now, as it simplifies
+> the rules. If {copy_from,strncpy_from,strnlen}_user_nofault()
+> silently fail on !current->mm, a couple of patches in this series
+> are no longer needed, and James has checked the remaining users
+> for correctness.
 
-My pleasure. Looking forward to v6.
+Thanks Alexei, Arnd. I'm happy to go back to how v1 did it (so we can
+drop patches 6-8). Here's a WIP of v3 if you want to take a look [1].
 
->
-> Thanks
-> Best Regards
-> Hao
->
-> >
-> >> +               }
-> >> +       }
-> >>
-> >>         return err;
-> >>  }
-> >> --
-> >> 2.25.1
-> >>
+[1] https://github.com/48ca/linux uaccess-v3-wip
 
