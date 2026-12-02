@@ -2,96 +2,90 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C89606A33F
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31A7606A68E
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hL56+Lt4
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfk9T3rcrz3bV6;
-	Thu, 03 Dec 2026 03:43:57 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::62e" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796229837;
-	cv=pass; b=VdEFPhhXG7IUHOctxPLk0GOAKqxUa3y015aC90ioyHwg3VBgD/EBomxdfvbPnQZPR3lYwuJGuG5QQjsGGHAEwA3O8cFXVLa5iNfp8+IA532arYVd5BMIj7R5Svo3W/DZ6cIZobfIyk/VXUSb82uUF9lypXC6jh24x3IeUzB5KS6Js8Jo8ipJBqKgqA8+VYoW3TLTJn68NxPS+7g4uplmA2GudEilClxZtxSxx1IPXONI5S1HBltNQnR/GKhypLYIhrTo/mjk0CFSkcSs2AFw+VvT+v0tXUHkFrNpfnBMPDilJjJkKPIwyBkklygAVTNa6qo7JEGCws4jP60/KnjslQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796229837; c=relaxed/relaxed;
-	bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=hc4k5U2enDRx5HY3UCkiWnvJB/f8OBQDh0lIQOJVq/Sv9P5AwxQ6qsbYshgrSI/1CxV6QrqlPv64FBQ3WqN8EsZ8ZIFpgbLayLOky3VBw+j46wu5nrd5FgvqTPUbHd0kVjXfA//IPXsrCEtCoRKmVu+EdlSSgXvhDCPJhUsG62pvb6cD1bwUIq8gA55HYTHucYpuAIYFYJ3ol0QN3VIIhKCU75ykvgk6fhQVhrQ2l5smRIP91EHeFojzflVkJ9Zy1B3fp9ibqbYQMcTfs5+qDtw7/Z3ihjIImKfMAFzP9SFWeHqoZDbxJFMotgm62ryOYa4vMMWYjuc+F+wWTTPkwA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hL56+Lt4; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::62e; helo=mail-ej1-x62e.google.com; envelope-from=jthoughton@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfkFk3Xp4z3bbf;
+	Thu, 03 Dec 2026 03:47:38 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796230058;
+	cv=none; b=SBq0TY7Kovd34CqCkmEtgILs+id0v68XmvSMNMHZ9rQDuRIsJBqpYP4rrZENb2cZflosyREtpQhV/F5e32WJ93505z9RKVPIdvALSsCoQDjBul3sBg2Cj+19Db3pMVLTPqW9wi8GIp1w4kxBrQGxCKn/B1E7WQ9P7XcXNcKcjoFi+j+6RA7F5Jc98VNb4HJD91y+6+Jdp2of7i1ApYLjAgSoLV0E8vpO1L1dHbliUAat7tsx5014UKfRj4F/p48AJOZLivtdFVJmJg1/gm1JkSpHdkRp/Hekvow9C1yg/f6ATEefYudjTVJtXury3/6VAPlaWDR5AQuEHa9bZoV82g==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796230058; c=relaxed/relaxed;
+	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
+	h=Date:From:To:Cc:Subject:Message-Id:In-Reply-To:References:
+	 Mime-Version:Content-Type; b=WqZVq0fn6G59VGCnWuc0knec7WD6/70aY0qu9y/iXQODPCOAi2fAwWACfqEnRo4qqGq9ZJLOINnernnmBWlw0z3Vr0i+2ZVhyI3we/CBnpc1d2Q+44mMG4RqtAsozuZStRIGzg7NiueFHYoa9gzNKkStGWK0OXtBrm6v5ZkRfdogLBa6gBskAHgbEv54nIunrPZ7ywQIEp6DTeA9yX38078ZV1VVgMt6peguqc3WjkowXlrFh8WgcAb+Hk5ax/lYLq1AP1ipo53BCXeB6bKAZ7asxaezZqaiLua63Ue0uCEQ0Tz2qyVPWCEqmOv7RCkmDuLpag+fzWPvR8IwEeWyTw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org; dkim=pass (1024-bit key; unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=akpm@linux-foundation.org; receiver=lists.ozlabs.org) smtp.mailfrom=linux-foundation.org
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hL56+Lt4;
+	dkim=pass (1024-bit key; unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2a00:1450:4864:20::62e; helo=mail-ej1-x62e.google.com; envelope-from=jthoughton@google.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x62e.google.com (mail-ej1-x62e.google.com [IPv6:2a00:1450:4864:20::62e])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux-foundation.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=akpm@linux-foundation.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfk9S51c3z3bSy
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:43:56 +1100 (AEDT)
-Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2266011966b.3
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 08:43:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229833; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OPMPUV91vu+CY+JIwWGjL4h2cyPttqYqCikMQz4YQtg99iGd+wTXxSK6PRLBvFec4s
-         Sj0+mNzZpV4vbjr140lqSgxpZIAgVqarVxQyIEpbDztHxMnM/FtTa6HYdf41DVWC+8tA
-         2Qk/AR8rTxET6RDxQT1EmBXXHD0QBQB6lIESpsnn4uCGPf1bWvApcpL46Mrc0McvPadh
-         UnJyV+Jo5dfRjkC410b/MbkOIaGb882YOv/bBJraNAUnlwW7xrzGKA7v3EKKf9rfzDAe
-         +OUljrFaznmIbtKoXml+uyzex8xCqZFjVenEh/VKUrINWqe/cV1NGzI8h6Fc63w48az7
-         FeKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-        fh=OEE3CkevxdOwPpXyvsNY3Rsg+evpixleEhj+YyoJLeM=;
-        b=s9ENBXjzVQ+DjhVMfGI6QA8mfkpxVRBGYMKSHiUOX5Jb9Ni2vDB5BgkH2xGc/fhycF
-         fU1EYVsrGQxVcGh5HfuAvcmHJpMEoBh/2eOSqD0C9nQ8UMIeaftbmfXfV7p1iSzG+QvN
-         cnKDQ6PrM8v5ZiKki1l7TMyNgaqz2Q8xjayp88Sc5FKXGyfA0rHzAti676sWWwQDE6Wt
-         arb5aljaTyJ5wK1D4PyIxZiw6CtEDqcAroGsjQCxDUo37xrbbppl4j2jaVcTSKzINcNQ
-         d2IxtgOyttdySyc8if9bKmDlI+tiQUrrG/d1/BlPg+bTWe8UXWrsTb+ivMu2dmmIPGH+
-         lUyw==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfkFh6QmWz3bV6;
+	Thu, 03 Dec 2026 03:47:36 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AAD3B62914;
+	Wed,  2 Dec 2026 16:47:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A281F0093B;
+	Wed,  2 Dec 2026 16:47:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796229833; x=1796834633; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-        b=hL56+Lt4WSrA/rD0pRgcXJq5AsLU/5NKVtg56MCfQdARDoI6b3CgZett2Wgsmcyue8
-         hxpMfcKncb3VW5JDdWAT4F3DCgz/wuMNe9S7I6/aLqo/Pa74Ixj8ZU3Jghccj574ceuz
-         KCMdiQ0vx9Uf0zblNYLdjQlEI+UX32J/NGvFUvT0TdKoYa7XTp/NTGIdJTWkTvyRHLBM
-         nzTE9XdlZNZaDMIB6zLzkFWgmAcV1jp3+L4YDDJg/NIHy+aZDHOWmJq89EO5x1vw9a+9
-         qaovD00NeTe8FpNXgCXWeR+s20uRjat1lO2vKCDR1TL7vI6reomoqkX4fZMwU7QzniXd
-         4WeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229833; x=1796834633;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-        b=dzGfWZ8oDXrPZgw/QKb8kvB+JelFh93ahJfAeojUBIe9QBjl8kZuif1EKp8/syvKXk
-         EXluLzR1vJeQZDZK4nQgANWTj0wcZD+E4szCfwBeDLIwdZmf2VFtgWSgusDsU9sCnDLs
-         7u/Q7LawPNs5hLIL8jJ4QIxw3eOJxqKxNq/pM/5ecGOZJCTicc2tXR9Qb1mdgWwYfk2k
-         +zHDiCRMWeDtk2F0vO9DGm6DsjhwqBO6Nl76/xUNSJngjFaWG1bzRd6uZRyRxCQpkO34
-         QSbHj2DRCCXeoiWLa7w+bHG6NnnUsIFjFpdhbsuBhbugQy+wV+DmYqQkcQZ9OPNyJKHd
-         QvBw==
-X-Forwarded-Encrypted: i=1; AL+hErHE4L0Nbr/R97I7YZPGCVhaQe6hTSsfxt0HcAQ5GVuZVOXHMkgIieYo01OeS57j+ZVWxGcZNev3uEeSGq8=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+y00V7qebfJh1JjoNw+pHjhg5esl4p53uiZWrEBHTUuCGhIcDf
-	+5wWvAGWnPXqzX1hIsXixlp5x7hdKl1kBhSTnZB+UULp25Oarcb1JelFE8f3/oYg3NzZ1dd1BmJ
-	EUhv0am05w+npjw7UOBdQMR8bhl7xyYMuQd6L/rXE
-X-Gm-Gg: AZFdTZe5K7xjreXWPgLm9/JyH4jKwUDUyQwQZDb/oWKzzsToSO2Bj+Yirr5yQG+is3Z
-	Xry3ToM1fShe/gLsue82raApSrgcRPiH7hcBWXYD3elAPuq+mABkNaxq/j7mGvWEDpTI/6ID0vR
-	C9VHAdFzIYzsKlJcWO3pwDm2Z2Zit/9NL1HQMqSW4o2c4kpKcM8z9IM035OQzuXrx7W6dbU3/0X
-	ZQFyzRgEtJLr9iOOZ0tNyY6mGdhvS/pV6R0a7qBBy4MH1ZPvUjsosL2CRLIk/uz0CRmhg+DsuM0
-	jNqvQRtK4cPSXm2rohkAnQk22rhn8/6znAPbvE6ynhQIVjx+9Ey18UauMH5+sWdG5cM5IBIH9Rx
-	DqDPtyJ+w7wcgLWxCjKVnbOCVOzjtITeJfxxWPesEwq0/Nedisquc8Y3xkQ9orT04XRIQN3OZHp
-	dEyUxqo13bkojiDXoCd76xgcp2m/1KyBJU96ktZIf40aTwWM88N9x8Iv25yJMwiMp0pTa6NIX0V
-	ze/1QHf
-X-Received: by 2002:a17:907:4d0:b0:c51:f6:216a with SMTP id
- a640c23a62f3a-c513aaa8eebmr2651987166b.37.1796229832652; Wed, 02 Dec 2026
- 08:43:52 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1796230053;
+	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=sE7W745CVgPwUJstspQs7qODnN50kFcj+rjTLBAUGIDQZIdYhVrbKPqnF+n8nAji4
+	 /xQpEFQMaWPRnqpHh2aXk6c1oID5+qgU86XKV37QsYZtqdu4Z+3yVfG/tBdxpi/hfr
+	 f4u5Yr+bBjy30Bv8tZ5Ochlwv0wjTmZISXJzBLKg=
+Date: Wed, 2 Dec 2026 08:47:30 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, Juergen Gross <jgross@suse.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Oleksandr Tyshchenko
+ <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang
+ Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+ <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang
+ <jasowangio@gmail.com>, Eugenio =?UTF-8?B?UMOpcmV6?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen
+ <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+ <bp@alien8.de>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara
+ <jack@suse.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej
+ =?UTF-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, Joel Stanley
+ <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen
+ <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, Bjorn
+ Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, Sumit
+ Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran
+ <richardcochran@gmail.com>, David Woodhouse <dwmw2@infradead.org>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org,
+ linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-sgx@vger.kernel.org,
+ selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org,
+ linux-mm@kvack.org
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+Message-Id: <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
+In-Reply-To: <axAEv-44Uw5tOsBE@gremlin>
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+	<20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+	<CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	<axAEv-44Uw5tOsBE@gremlin>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,95 +98,53 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-8-jthoughton@google.com> <20261202083259.6a20484c@gandalf.local.home>
-In-Reply-To: <20261202083259.6a20484c@gandalf.local.home>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 11:43:15 -0500
-X-Gm-Features: Aa3M54oUhvU1418s_h0NkGLyoe9wE-NiCxtOMeC4Ks4BoZGFIIGqNqv-nmQ3RAA
-Message-ID: <CADrL8HWgLMrWAVF9R+7g1HhRLW63H2fybQBtvJaCXVQDdaYBdQ@mail.gmail.com>
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 8:33=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org>=
- wrote:
->
-> On Wed,  2 Dec 2026 02:39:14 +0000
-> James Houghton <jthoughton@google.com> wrote:
->
-> >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> > -             if ((unsigned long)str_val < TASK_SIZE)
-> > -                     ret =3D strncpy_from_user_nofault(str_field, (con=
-st void __user *)str_val, STR_VAR_LEN_MAX);
-> > -             else
-> > +             if ((unsigned long)str_val < TASK_SIZE) {
-> > +                     /*
-> > +                      * Synthetic events may fire in any context, incl=
-uding
-> > +                      * kernel threads, which have no user memory to r=
-ead.
-> > +                      */
-> > +                     if (unlikely(!current->mm))
-> > +                             ret =3D -EFAULT;
-> > +                     else
-> > +                             ret =3D strncpy_from_user_nofault(str_fie=
-ld,
-> > +                                             (const void __user *)str_=
-val,
-> > +                                             STR_VAR_LEN_MAX);
-> > +             } else
-> >  #endif
->
-> Instead of adding all these crazy checks, and then we need to play
-> whack-a-mole when we add a new one that triggers the warning, can't you a=
-dd
-> a helper function for this?
->
->         strncpy_from_user_trace_nofault()?
->
-> Where it can be used by places that do not care if there's an current->mm=
- or not.
->
-> If you are reading user space for tracing purposes, it may be done from a
-> kernel thread too, and that's not a bug. It should simply return -EFAULT.
+On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-Hi Steve,
+> On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
+> > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+> > >
+> > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
+> > > policy and status files.
+> > >
+> > > The policy file only sets VMA flags and operations. The status file remaps
+> > > a single page, so use the PFN remap mmap action to do so.
+> > >
+> > > Acked-by: Paul Moore <paul@paul-moore.com>
+> > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > > ---
+> > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+> > >  1 file changed, 11 insertions(+), 13 deletions(-)
+> >
+> > Similar to the vma_flags_t patch, I didn't see this get picked up so I
+> > just merged it into the selinux/dev branch.  If you are merging this
+> > via another route let me know so I can drop it.
+> 
+> Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
+> you can keep this in your tree?
+> 
+> Andrew?
 
-Thanks for the feedback! Yes adding strncpy_from_user_trace_nofault()
-would be much better, but I think I'm going to drop this patch anyway
-given the feedback on got on patch 6[1].
+Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
+and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
+merged into selinux/dev".
 
-[1] https://lore.kernel.org/kvm/a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fa=
-stmail.com/
+- assumes that the patches weren't dependent on other things in that
+  series
+
+- assumes that Paul doesn't lose the patch ;) Not a very trusting
+  soul, sorry.
+
+Traditionally when this happens I hang on to the mm.git copy until broonie
+says "duplicate!", just to make sure it's safe.  I'll come up with a
+less disruptive way of doing this check-it-didnt-get-lost thing.
 
