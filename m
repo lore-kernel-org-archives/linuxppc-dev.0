@@ -1,37 +1,55 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA37606A325
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 03:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2D3606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 03:49:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UQ64JEa2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfN791DBTz3cfK;
-	Wed, 02 Dec 2026 14:10:45 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796181045;
-	cv=none; b=SCA9+5uh7LB+2VGzwpkv6GkKssKr6nKiYijNpeOx37SGNiPFCmiUXLbOMH4WIQ7F+9hJ+WOH9ZYk/SFa1PKRF9HNlD8V/N4JMQl0e42dBaLH8jZVFx8hWZrl82bj/0HTkoegHRVQnFjQ+GzgJORaaHx+ATk7rfxF9Y01m3Mvr5OTGh+782X5ePN8NWjdTp2vAxt8VEaG3hVC/x2e/KX4icrF76WWbgzf2et0w9bR0YZaCGYtzx9NTDAhDcXXUyecyJnlBhoyekPYISFq2JCSRpqH4JcubX8zsjo16rO7f9n5hll2hQrahvMWaL+tdb7YOd4IQ4HqKZg5QucsUYL5gg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfNzk16D4z2y7W;
+	Wed, 02 Dec 2026 14:49:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796183362;
+	cv=none; b=KdJ9GuNw41aF1RKm8ww/GJa+FU/aWK6kIy2qpe6wMsif3XKCZ3wU/xiiSuaroob6Hw8PJNCQrqpTHksOXljnp1G0EVtucUi/bKV4UCU02UbZs9oSR2mjCTTQQq+GK1D0DC+uW/Aw6u7KSaEADnwH4kmKgxu005rFQimbi1ZULv65bGfek3OLk7KZprQck9vkrCkMFoZDuz/25UyR6sARR3xY1s94WVFU2ZPfiq7SZixQ6QaIZoejD1aved+502H5ZxkPJYAtbIMQVnFCcdYrZujmjm+PnbI4Sp+5+PRKytQyUYrFcA+7nwHcYejjAeb8/bBxZinaSgl3rL8ki8Bbbw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796181045; c=relaxed/relaxed;
-	bh=d9efCsGdOY7050JpzyMiDuSmR8fgewMruUBPpp7sNj4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=AwKhSsf7kBJGVha/aUc0rVzzxqXwPMPKI9sqG7sL72EH9kodp31uftBxqsc9WB/LKs0P8G9lXhaAodaQKkk4QpXxzXg1hlLWpFeW9TNVjhS5O7wWxrVACf6d2609GX/PrGnIRtnMUsDvfZa07dIkuRX8kTS2ScvlLTF/j1C8zi3uZ7am1ow/65JEyGalHvXjxZ+MC+82dq3o4MxsH4TBIWSQx5nsNbW9S7WTOVxpDueSdvHfSMl8Y3huXFcZ+8F6WIBnNeM93Xtz7ZiUtF4J5ix83pxdWgQKpcz9nwBICBcDEjOIehOV6oKqIYEHjVXHYZ7qbi+EDmlIpZsDa3W8mA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn; spf=pass (client-ip=162.243.164.118; helo=zg8tmtyylji0my4xnjqumte4.icoremail.net; envelope-from=xuhx@hust.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=hust.edu.cn
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=hust.edu.cn (client-ip=162.243.164.118; helo=zg8tmtyylji0my4xnjqumte4.icoremail.net; envelope-from=xuhx@hust.edu.cn; receiver=lists.ozlabs.org)
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfN7704pSz3cdD
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 14:10:40 +1100 (AEDT)
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMDGDM7Oiw9roWE4AA--.7537S2;
-	Wed, 02 Dec 2026 11:09:02 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wA32zwhiw9rhI04AA--.32988S7;
-	Wed, 02 Dec 2026 11:08:56 +0800 (CST)
-From: Hanxiang Xu <xuhx@hust.edu.cn>
-To: Johannes Berg <johannes@sipsolutions.net>, Takashi Iwai <tiwai@suse.com>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: aoa: i2sbus: serialize codec_list and pcm check-and-free sequences
-Date: Tue, 02 Dec 2026 10:35:00 +0800
-Message-ID: <20261202103500.6-1-xuhx@hust.edu.cn>
+	t=1796183362; c=relaxed/relaxed;
+	bh=b2FsAz9ela2w4ehJ24QTTcdDzjGiKYDfRxCWp0nSTbE=;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=MdzW+dLv+858Qzycs5Za+aFlj3mTpYzlxMaGZ2ZDesnZGym32bohn4hTEPxeMmRDUW5yRgQ55MRzdaiaBCQaUxl8GEI7ygTyJ2YP1zCBy3ETlC8T1v+lV+g+IreZUVNWKqYu5AKhHvtxrLLweNxoYGeERnn54VFYdWJ/NrJFVDhAXSY3OLhVai3EfSyUC5SSGHzdCvpq58Vosn8C3bG+bZ8D8ac4HeDOChT9I2VVMQrPW6MYKhGeEUs8P8CWfBSAjHIllUc1oUSDl3hiHyNDt1ZDwAMb2lnKFkzYbOxJ09ZsJfE3UQyojPLFnMtmnDzPYtNdqgA/o2uNd4t9kl+5Zg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UQ64JEa2; dkim-atps=neutral; spf=pass (client-ip=220.197.31.5; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UQ64JEa2;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=220.197.31.5; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfNzf4Y4jz2xMt
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 14:49:15 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=b2
+	FsAz9ela2w4ehJ24QTTcdDzjGiKYDfRxCWp0nSTbE=; b=UQ64JEa2/O/ovu7xqT
+	EnoRUlABLZXuwd4E/N2SuqRHvNvE3i+bmguadRdiMnhXqoCtcgexhgBKpiG6Vl8l
+	w54+K3tduIjYWkU9/JFLoqJoq7s0jKHZCO2sRiqrLIYSDzZIki+iNPLaB8pqFDAw
+	WuJ16OLAVQp9JI3f/7wUhW7xU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3X9_8lA9rLM0kMg--.39310S2;
+	Wed, 02 Dec 2026 11:48:13 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: chleroy@kernel.org,
+	richard.genoud@bootlin.com,
+	claudiu.manoil@nxp.com,
+	oss@buserror.net,
+	roy.pledge@nxp.com
+Cc: linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] soc: fsl: qbman: Free the FQ table when workqueue allocation fails
+Date: Wed,  2 Dec 2026 11:48:11 +0800
+Message-Id: <20261202034811.3988411-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -45,105 +63,83 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMDGDM7Oiw9roWE4AA--.7537S2
-Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxuF13JrWfWr1UKry5Ar43ZFb_yoW5XrWrp3
-	9Yga45JryDJ3WxZ3Z3XF1Uuan5Wry8J3WUW347G3Z8Kr48CrW8Was0y34jyFn3CrW0ka1q
-	va4YqFWxJr45uaDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Cb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4
-	CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8C
-	rVC2j2WlYx0EF7xvrVAajcxG14v26r4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx
-	0Ec7CjxVAajcxG14v26r4UJVWxJr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
-	MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v2
-	0xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI
-	0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07bcwZcUUUUU=
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+X-CM-TRANSID:_____wD3X9_8lA9rLM0kMg--.39310S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KrW5Gr1xtF4ruF4DJFy5Jwb_yoW8ZrWUpF
+	WFvryYyry5tF1rCry7tr4vyF15GayfAryv9a97ua4Fvw18A3srJF43tFyjvFn2qrW8GF13
+	tFWjyr95u3W5GwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_qXHDUUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7R0DcWsPlP0O5AAA3l
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i2sbus_detach_codec() manipulates dev->codec_list without any lock
-and ends in an unlocked check-then-free:
-"if (list_empty(&dev->codec_list) && dev->pcm)
-snd_device_free(dev->pcm->card, dev->pcm)".  The callers hold device
-locks that do not serialize against each other: codec drivers detach
-from i2c driver context (each holding its own i2c client lock) while
-bus removal runs from soundbus/macio context, and a bus can host two
-codecs (MAX_CODECS_PER_BUS).  Two concurrent codec detaches therefore
-both pass the dev->pcm check before either clears it and both run
-snd_device_free() on the same pcm, double-freeing it (the second call
-also walks card->devices while the first is freeing the snd_device
-wrapper).
+fsl_qman_probe() allocates the FQ table. If workqueue allocation
+fails, the probe returns without freeing the table, resulting in
+a memory leak.
 
-Serialize attach/detach with a mutex and claim dev->pcm before
-calling snd_device_free() so a concurrent detach cannot re-enter the
-free.
+Introduce qman_free_fq_table() and call it on the workqueue
+allocation failure path.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Fixes: c535e923bb97 ("soc/fsl: Introduce DPAA 1.x QMan device driver")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- sound/aoa/soundbus/i2sbus/pcm.c | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ drivers/soc/fsl/qbman/qman.c      | 7 +++++++
+ drivers/soc/fsl/qbman/qman_ccsr.c | 4 +++-
+ drivers/soc/fsl/qbman/qman_priv.h | 1 +
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/sound/aoa/soundbus/i2sbus/pcm.c b/sound/aoa/soundbus/i2sbus/pcm.c
-index 63004ece94f9333eaacdeb9ed2fb7298743d2e45..3fbc34a247988d7a0de7edb7dcd16b266880653d 100644
-@@ -862,6 +862,8 @@
- 	struct i2sbus_dev *i2sdev = soundbus_dev_to_i2sbus_dev(dev);
- 	struct codec_info_item *cii;
- 
-+	guard(mutex)(&i2sbus_pcm_mutex);
-+
- 	if (!dev->pcmname || dev->pcmid == -1) {
- 		printk(KERN_ERR "i2sbus: pcm name and id must be set!\n");
- 		return -EINVAL;
-@@ -1018,10 +1020,18 @@ static void i2sbus_private_free(struct snd_pcm *pcm)
- 	return err;
+diff --git a/drivers/soc/fsl/qbman/qman.c b/drivers/soc/fsl/qbman/qman.c
+index 9ddafcb18f1c..10c9fd9f98c1 100644
+--- a/drivers/soc/fsl/qbman/qman.c
++++ b/drivers/soc/fsl/qbman/qman.c
+@@ -1116,6 +1116,13 @@ int qman_alloc_fq_table(u32 _num_fqids)
+ 	return 0;
  }
  
-+/*
-+ * codec attach/detach (i2c driver context) and bus removal
-+ * (soundbus/macio context) hold different device locks; serialize the
-+ * codec_list and dev->pcm sequences between them.
-+ */
-+static DEFINE_MUTEX(i2sbus_pcm_mutex);
-+
- void i2sbus_detach_codec(struct soundbus_dev *dev, void *data)
- {
- 	struct codec_info_item *cii = NULL, *i;
- 
-+	guard(mutex)(&i2sbus_pcm_mutex);
- 	list_for_each_entry(i, &dev->codec_list, list) {
- 		if (i->codec_data == data) {
- 			cii = i;
-@@ -1035,7 +1045,13 @@ void i2sbus_detach_codec(struct soundbus_dev *dev, void *data)
- 	}
- 	/* no more codecs, but still a pcm? */
- 	if (list_empty(&dev->codec_list) && dev->pcm) {
-+		struct snd_pcm *pcm = dev->pcm;
-+		struct snd_card *card = pcm->card;
-+
-+		/* claim before freeing: a concurrent detach_codec() must not
-+		 * re-enter snd_device_free() on the same pcm */
-+		dev->pcm = NULL;
- 		/* the actual cleanup is done by the callback above! */
--		snd_device_free(dev->pcm->card, dev->pcm);
--	}
--}
-+		snd_device_free(card, pcm);
-+	}
++void qman_free_fq_table(void)
++{
++	vfree(fq_table);
++	fq_table = NULL;
++	num_fqids = 0;
 +}
++
+ static struct qman_fq *idx_to_fq(u32 idx)
+ {
+ 	struct qman_fq *fq;
+diff --git a/drivers/soc/fsl/qbman/qman_ccsr.c b/drivers/soc/fsl/qbman/qman_ccsr.c
+index aa5348f4902f..f9f333c63c8c 100644
+--- a/drivers/soc/fsl/qbman/qman_ccsr.c
++++ b/drivers/soc/fsl/qbman/qman_ccsr.c
+@@ -861,8 +861,10 @@ static int fsl_qman_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	ret = qman_wq_alloc();
+-	if (ret)
++	if (ret) {
++		qman_free_fq_table();
+ 		return ret;
++	}
+ 
+ 	__qman_probed = 1;
+ 
+diff --git a/drivers/soc/fsl/qbman/qman_priv.h b/drivers/soc/fsl/qbman/qman_priv.h
+index fd1cf543fb81..a3283bcef1ac 100644
+--- a/drivers/soc/fsl/qbman/qman_priv.h
++++ b/drivers/soc/fsl/qbman/qman_priv.h
+@@ -216,6 +216,7 @@ const struct qm_portal_config *qman_destroy_affine_portal(void);
+ int qman_query_fq(struct qman_fq *fq, struct qm_fqd *fqd);
+ 
+ int qman_alloc_fq_table(u32 num_fqids);
++void qman_free_fq_table(void);
+ 
+ /*   QMan s/w corenet portal, low-level i/face	 */
+ 
 -- 
-2.43.0
+2.25.1
 
 
