@@ -2,84 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41149606A322
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 11:46:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0783606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:04:10 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfbYg6Psqz2xPb;
-	Wed, 02 Dec 2026 22:45:59 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796211959;
-	cv=none; b=D2B/7Mm/eUgGTgQ1D37n+fs3Nq6+LrvY7Et9lcQSNJMU1Lcu+ToqtD7F7Fs8eDfmGb1F0THsuz1fSQjVq41YQBG2WpfNwArb2tZHU3iSi08Ap8nltQ/+qsgkezi8rdNtPf0pqOGvGNUiPyxDK0HFaTCcCkoxDlKals39CQjO+rikxbUQYFTMzGAvS44Dl5MbA18QyEUqyJY2UblpLQ/CzSBiIwfqGrPHUPA2mEnyhYx6VIl2Ul+66Kg9nicdGmnSeBc9uvjwGfPi3ulg6/3GNN3URnA1f3ZQNYfI3ZaJPkTpm2+pELhR1h6Xo7mAj2CcaAxffNbBtsF6uq7bE5TwOw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfbyd4sZwz2xQK;
+	Wed, 02 Dec 2026 23:04:09 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=144.76.133.104
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796213049;
+	cv=none; b=eKl5tjQjRyAlZFv0kfkMsqHLoa7C7+6zHCMIIWq9P04CgG/mb70uSXnbiEQswYcpqJlpiw1Og0G/SpXVcMMYx0SycZM+GhQsQ3uS1SqiF9n2uVuXOCfRfOVIs8ggad8D0xNx6BnSirsXX8LIq5Rc08uUVRDGKkvG6ffLvQOftF7rgn626K/0k5brBJjw0sCxymS7XSSVRmr9FdT5D5j05jB29fFmG/a1NMkgOZNJejTVjttDGtcHq6OydPjAu9hawfPNEXZPKiXzf34bP1eoAOVXuolQa7ta0GvHL+9MWEr60H7RbbTZjLj5wQex0huInEeAPdT2ncR46SNyM8gcjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796211959; c=relaxed/relaxed;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=LJ79XJ4M82cJ08J/JwAp/SNFkQd2vK3jIXuGxjqaQ78NRirfP2BniNHXcvxAqhHDf12qkkj5F3vCSMnIoE0gasuxuywMaZxIBkYD1s6XBhW/T70JYOw1vkPIY0IK8c3OZCctz3pF04bdKdcQaM4lZHbnO8qUs6uDZEbwOMjXwF1aUbyXgtJeQ9bqkC18RgfyutdxZdi0Wt7+Jefc+qGvUOoprn8UCBv2PEJyA3jRQCwn9+aX1WgUYB6+o9dkxbOLb6NOhFDNnQjRwQ0DflKRABJqKdIu8FPwieXJGGXFpV6Ki2kvZRm/O8ZJ4RrU79442V4P8Hd+4yORzevfH9S5Bw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ljs@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ljs@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+	t=1796213049; c=relaxed/relaxed;
+	bh=N4pmg3fJPYulsepP9p4vkvihHW7AnDoXvkDG7hUsOxI=;
+	h=Message-Id:From:Date:Subject:To:Cc; b=HnxNryY1pODxkozva/5ijygHUqWyUniQ3qg8gvCjiitEklc6nJYDyGgFOmOrS2ZEt+dULdc00yZA75617CK1MuRDZsynYpvr5x2OCrlDGQQq/FCoFo3fJy0L7eWEMXTVLWcf3nNSs+DGj7mJ945uxC3OITFy/97siEbgKHXWyvhmU9/m/Ye3IN0s+LJu0ykfKFXS+PZIwfsfsmKEKyQ/0dScdIBaAwv+/Cqjq3Hk+apBu/DLYYF22npbNVMfG/vqfs6XnZyUFvvUO83IIGH9CaxfpVhZhBXF0uUjvhJEYhzRmlET3bJ8fyaNFOlfMCCjoPGAUqHdY0Cyg2p4LWd7Fg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de; spf=pass (client-ip=144.76.133.104; helo=mailout3.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org) smtp.mailfrom=wunner.de
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wunner.de (client-ip=144.76.133.104; helo=mailout3.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org)
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfbYf74n5z2xNC;
-	Wed, 02 Dec 2026 22:45:58 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 767CF6277C;
-	Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FB61F00896;
-	Wed,  2 Dec 2026 11:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211956;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fkfWhxQP0yio8lCunj1VLXR76A2hmLCicueloO37EzysdCZEjHhdgXcFuFlD/qwDJ
-	 GkCR/+RgjJS0Sw8QX4uvwN9jwYmDGL4hKXnKfmDPCSYlqawYF+2XBW3U/MzvPvJxCo
-	 hJYCQuDR4+LwlKWIdFpFaxgRX82Nklmuj26/wTZW8DF1IEvy53ldipB0QuXXLDzPlJ
-	 7+9oVS7tSmHqMuf2D/mL2WWlgNIecEYTxR8OMYh7CnuVxyFYaBPNlALODHdiyHqKNb
-	 4fY/1lRdJ8iM/9Cs14xbFrfil1NAymzT54Ee0EHFvbn0L+xAMJH1N/iJVA9oJxzuNU
-	 AVT9VC5FZAS0w==
-Date: Wed, 2 Dec 2026 11:45:40 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axAEv-44Uw5tOsBE@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfbyc3Fg4z2xPb
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 23:04:05 +1100 (AEDT)
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 28694EB6;
+	Wed, 02 Dec 2026 13:04:00 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 098BE6029BC3; Wed,  2 Dec 2026 13:04:00 +0100 (CET)
+Message-Id: <b52d25c02c4268d2f832b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de>
+From: Lukas Wunner <lukas@wunner.de>
+Date: Wed, 2 Dec 2026 13:04:00 +0100
+Subject: [PATCH] PCI/DPC: Document spec update on Surprise Down errors
+To: Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org
+Cc: Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Yazen Ghannam <yazen.ghannam@amd.com>, Sathyanarayanan Kuppuswamy <sathyanarayanan.kuppuswamy@linux.intel.com>, Keith Busch <kbusch@kernel.org>, Maciej Grochowski <Maciej.Grochowski@sony.com>, Sizhe Liu <liusizhe5@huawei.com>, Yicong Yang <yangyicong@hisilicon.com>, Sourabh Jain <sourabhjain@linux.ibm.com>, Oliver OHalloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -92,42 +56,68 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> >
-> > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > policy and status files.
-> >
-> > The policy file only sets VMA flags and operations. The status file remaps
-> > a single page, so use the PFN remap mmap action to do so.
-> >
-> > Acked-by: Paul Moore <paul@paul-moore.com>
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > ---
-> >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> >  1 file changed, 11 insertions(+), 13 deletions(-)
->
-> Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> just merged it into the selinux/dev branch.  If you are merging this
-> via another route let me know so I can drop it.
+When PCIe r1.1 introduced hotplug support in 2005, sec 3.2.1 was amended
+to state that a transition from DL_Active to DL_Inactive must not cause a
+Surprise Down error on hotplug ports capable of surprise removal.
 
-Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-you can keep this in your tree?
+But when PCIe r3.1 introduced DPC support in 2014, sec 6.7.6 was added
+which states that:
 
-Andrew?
+   "Async removal may result in a transition from DL_Active to DL_Down in
+    the Downstream Port. This transition may result in a Surprise Down
+    error."
 
---
-Cheers, Lorenzo
+I raised this contradiction with our representative at the PCISIG Protocol
+Working Group.  He noted that DL_Down is likewise nonsensical because it
+is a Status Output, not a State (sec 3.2).  The PWG recently approved the
+following new language for sec 6.7.6 as erratum B157, which will appear in
+the next revision, either r7.1.1 or r7.2:
+
+   "Async removal may result in a transition from DL_Active to DL_Inactive
+    in the Downstream Port.  Error handling for this transition is defined
+    in Section 3.2.1."
+
+Commit 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+changed the DPC driver to handle Surprise Down errors per the old language
+in sec 6.7.6.  This was needed for AMD Epyc systems.  No Intel system is
+affected.
+
+Document the spec update in the code comment introduced by the commit to
+make it clear that the old spec language should not be followed by new
+hardware implementations.
+
+The functionality introduced by the commit might still be useful beyond
+systems which adhere to the legacy behavior of sec 6.7.6:  Sec 3.2.1 does
+allow Surprise Down errors on non-surprise-capable hotplug ports.  pciehp
+binds to such ports and handles removal on Surprise Down.  It makes sense
+for the DPC driver not to interfere with pciehp in such cases.
+
+Fixes: 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+Signed-off-by: Lukas Wunner <lukas@wunner.de>
+Cc: stable@vger.kernel.org # v6.9+
+---
+ drivers/pci/pcie/dpc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index e030811..5538dde 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -374,8 +374,10 @@ static irqreturn_t dpc_handler(int irq, void *context)
+ 	struct pci_dev *pdev = context;
+ 
+ 	/*
+-	 * According to PCIe r6.0 sec 6.7.6, errors are an expected side effect
+-	 * of async removal and should be ignored by software.
++	 * From PCIe r3.1 to r7.1, sec 6.7.6 allowed Surprise Down errors as
++	 * a side effect of async removal which should be ignored by software.
++	 * Newer revisions point to sec 3.2.1 instead, whereby Surprise Down
++	 * errors are blocked on hotplug ports capable of surprise removal.
+ 	 */
+ 	if (dpc_is_surprise_removal(pdev)) {
+ 		dpc_handle_surprise_removal(pdev);
+-- 
+2.53.0
+
 
