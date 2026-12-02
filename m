@@ -1,51 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D83606A330
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581A8606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfjLc6wQlz2yMl;
-	Thu, 03 Dec 2026 03:06:48 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796227608;
-	cv=none; b=gt0k9HqX7ShlN8J9PMS8cNX3HZ1vJ6S2rxwwGRisYnXvT4UmjvwZQjbACt+8FWEU1eLYRUFJoiU7WbbHutmLA6rnijteVIAWKJWmRIvsZr+6c040dszXVji6B2EMnal9aD8ro29u8RAMuZwP4VOaN5cBw0nC8MlDcm+hb/w1uu2515jzXqx2u0oCK9lHF7xlGrM8r3m8U1uTGhPWmZ9aNnA6l0bF0N4n7j3rDvLdsKMyZsD+FgJazUsuSfeO3/zkNb4NkO3RIfMO40xAiVO8Gq5Bqy+caWYEr/q1lUts0rtZLf4rSTCzL6F+RbMpbQLezdFb+8ltmi/Cl525h9KIwg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfjRL0PH9z2xmV;
+	Thu, 03 Dec 2026 03:10:54 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796227853;
+	cv=none; b=RoC/iAvcuNO4MTGgi+7VVy79hAOmi5V8hAtiXHDjvuAydS4usCx22bxM6C7k9RlmUTEi2NVyzg7lv3kDwHpd+vXFfKLK5wLrZTsWHbXhW9VHQBTKf0H7Sw7D3+jzsgLE83WZLOrHl3eqSBbDSlwF2K549wMuic7226J7Aq/5PWqfDlo5BP1MQDk7DGUFkgf7dOPsN11laA1Djl/3/FfnL9Fgw8Vey1v7rmRD/BQ4mHBztw35yOwvX8KbwmiojPZ+QPrjEyPrExY2Z3PDEtl6S8sk5SLPpAu138Tbbc0RU98Co3zbxn6ZeVm8rXXp6qsfMwsOjFrvbjvLWrVkq4qyJA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796227608; c=relaxed/relaxed;
-	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
+	t=1796227853; c=relaxed/relaxed;
+	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=IkBbtwWEizL6Ri/umPmRZnTMT84w+A/UbdnCO+tMsE80pqoYtvQ61LHZBsquwZIF99Dp3qo3tcMg//CzOOnjXu50evMFXjCXHVnOjPrwKy8mCOUzyZBgBkUN8VqyTNpLZKQoxqlG4xD2amoumDa3XjPbtdjmD6CUBZNXaCpiywuYdwLYWM7KM5H//QHnoRaaVp+giGLOGNup0ORmTAhEjfZhbTenNvNEA5/N0uWZvLIrhuUazg0uJ4Xzy6+wiPvvpew9sp5BOCX9gCsvyjGAGMtVEVeNawTtSOM5KJgeoem9xXDbfrotqH5WDFeE1jDlMTfeOWPOmV2RbJvEQtlZEw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:Content-Type; b=hf4jgp4mes8b7Vc8s9omP7InB2ye0d1FNoZb5+pl4K7rUSpd9A2+uY8vJvZzxqdBXC0k090wr06oXbEBxu5BPFLTVYZ8zaOuH443d0fsEdnL4a46FUe7SEl8V6p1kvMU8ukxI8TNSGtzunkLECdwyy5hVeT9OoLKyN4Yt/ruJEgO51OMY9e6kSms/9CNo3Suz/C5cxh1v8uxuqTrYJi81LrjqBXu28ek/MXXyHQc6rpIhY5T52VztT5C7dIvwpej0A5AOKtbRCbqZukd+QaqHbjLCCIj3Fi9xxiQaE/Cqz8EDov+8Dz/N5PN4VQU1n9LkmZHfWMZc7IoUGFseXiyDQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfjLb5yd2z2yDc
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:06:47 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfjRK20fKz2xlk
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:10:53 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FE3B61285;
-	Wed,  2 Dec 2026 16:06:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6484F1F00896;
-	Wed,  2 Dec 2026 16:06:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B758A4137F;
+	Wed,  2 Dec 2026 16:10:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049141F00893;
+	Wed,  2 Dec 2026 16:10:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227604;
-	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
+	s=k20260515; t=1796227850;
+	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hWp/7PUFtg6BHZ65SUbT4bOKeDRyd/1EcMeHjUJg6VPgjn4Sg/dRY1CuOlgbnWzpm
-	 NaXUUtBvtUHoHwDKR3wdPeRNvA7csSf+FQGStIaPpzIv+PYPOIOzOjM9E8AF4dVykS
-	 E6ejfL2h5yDVTLdeYIE0L2DndozTpD6pxA7FKjj6F3kE44G2FhUriUUKwrFaeFCEyg
-	 rMoDIV/0ZqOrjDeGdrJE8PCWzvd9QmpHSF/Owp0X0IXx1AHt7yU2c+QtSdrqdGwNsT
-	 ZByJh8k2bXq+2dDxM8mJNqHgJ6igcfhDA3diHYA+z3XaZEYr8T4v9PWJ2vP3oRKF/N
-	 hfYkYin5eVRlA==
-Message-ID: <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
-Date: Wed, 2 Dec 2026 17:06:30 +0100
+	b=AakGL98xGF+w8QmFS+Vzqx3f1MWVJL7/57i5OwfJf3AOEUtKo3uB4YRNHaDJzcr2J
+	 aOGIpEvGWh86ARzXOuyPgqqKS11Mf6KMZekxzTxaGn/fOdq0Q+Ih/rTrnG47Am4wBX
+	 0eneGi739ZCMEW8U8Cb+z5Bvlr0Mq11UO42YO1OGOw4WlEQf2J1wzHohwuIoPQIWBM
+	 ZXFsKCcsCcnKszguiL+TXSHsVsUwKKGI8X6NVlCy86hkx+fbfOIbuDhsQxk9bosUEY
+	 bZpqMH+qaNAW/N8BrJloLyNf/9ORZlsi0usjazJFLukdFUIENgofy0Y7vfha68ryWg
+	 imS2TwC4/Yaiw==
+Message-ID: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
+Date: Wed, 2 Dec 2026 17:10:38 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,10 +60,9 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-To: Dave Hansen <dave.hansen@intel.com>,
- James Houghton <jthoughton@google.com>,
+Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
+ accesses without an mm
+To: James Houghton <jthoughton@google.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
 Cc: Sean Christopherson <seanjc@google.com>,
@@ -92,11 +91,10 @@ Cc: Sean Christopherson <seanjc@google.com>,
  linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
 References: <20261202023920.595207-1-jthoughton@google.com>
- <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
- <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+ <20261202023920.595207-13-jthoughton@google.com>
 Content-Language: fr-FR
 From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+In-Reply-To: <20261202023920.595207-13-jthoughton@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -108,39 +106,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-Le 02/12/2026 à 16:24, Dave Hansen a écrit :
-> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
->> Also about the masked user access path, the principle of that path is to
->> be branch-less, the whole purpose was the remove the test/branch from
->> access_ok(). With your new check it is not anymore branch-less
+Le 02/12/2026 à 03:39, James Houghton a écrit :
+> __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
+> access_ok(): they rely on the caller having called it earlier. That
+> earlier check may have happened in a different context, e.g. KVM checks
+> a guest's memory slots when they are set up, and then accesses them
+> through __copy_{from,to}_user() from whichever task happens to run the
+> vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
+> these accesses.
 > 
-> Branches themselves are OK. The problem branches are around access
-> checks because they potentially allow transient execution paths to skip
-> the checking.
-> 
-> In this case, the new check forces a return before any accesses happen
-> or any bounds checks are done. If the new check was incorrectly
-> speculated, we'd just have transient execution doing what the
-> *architectural* path is allowed to do today.
-> 
-> I _think_ that's OK, at least from a spectre v1 perspective. But it
-> could definitely use some more eyeballs on it.
-
-Thanks for the explanation.
-
-> 
-> I do agree with you about the code size concerns.
+> Add uaccess_should_fail(), which combines the NULL current->mm check
+> with the existing should_fail_usercopy() fault injection, and use it in
+> place of should_fail_usercopy() in __copy_{from,to}_user() and
+> __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
+> should_fail_usercopy(), so only add the NULL mm check there, rather than
+> start injecting failures that some of its callers don't expect, e.g.
+> __wp_page_copy_user() warns if the copy fails twice.
 > 
 
-Behind the code size, my worry is that for a simple get_user() with is 
-more or less a simple memory read, we end up with 3 memory reads because 
-we first need to read paca->__current, then paca->__current->mm
-
-Other point, is current->mm == NULL the only problematic situation ? No 
-risk to have ->mm not NULL yet not the right one ? Isn't it this that 
-had to be fixed by commit 2520694e6048 ("KVM: Reject user accesses to 
-guest memory if current->mm != kvm->mm") ?
+Instead, shouldn't we try to get rid of this unchecked user accesses 
+completely ? Linus started already to try and get rid of __get_user() 
+and __put_user() completely. Shouldn't we continue in that direction ?
 
 Christophe
-
 
