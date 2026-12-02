@@ -2,84 +2,81 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5C8606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01483606A323
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rRIzwRtm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jt+XQtU7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfl0Y5VKHz3bqV;
-	Thu, 03 Dec 2026 04:21:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796232077;
-	cv=none; b=nn7aesuBypRBIJn4/wkxdQGDiL1FKsnfrjUIXHuc2ypOOuhSN06CZh8Vtasu6yXSRwUfC67Hpn4qOuvZo4zNdHsJgoeFM3y5uzF91l2azQ4IxTF8oPe1TGMjePzyA07AcoBuZAPazOLXryeJ5x7dJ7hHnvMiUQuw133JrHts7Ij4vRkdNxi4BZd9MwqT2pYHPx2D3xF9zUE1ZF9WnEjEMNurkQ1znNHbi9WERO6bMVTE50sve8vY6Z/vm8Np4XPKjrNIATMJAYc4l0D75z35BoFR9k+m6mpkVXYqj0YCQHri4XlywH50cJ6JnYvBaHIacUVCVIo0GXNVeyfIrOyulA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796232077; c=relaxed/relaxed;
-	bh=DPsB3VrtJ9qw4lADE5XIucdEhXonC/XYc5RDZoTF9DI=;
-	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=ODsCVQ8pzj3IEJHWoK4s2bWVO363rP3FVzk1XMy0+CL7fHQkjG2b86XMeKDYkQR62igGXt2e1cquNmLa0SPIKD56g0/qHCbIqCrVoZ/zcwl6MEPCELwr68aMuKyC+baDK8+4pfobFS/wLb004vMSySt0rbkv/Y/6rZvNYmbYCZ9Gs3Wt/gEpJbbxv7JBCsfb2SHQU7pp5pCrxzTVUTcgViIWVxQAhtl3OhZbYJz7764Cxe/cSZMC58dK1EJ4VHZ3yCAgbULuKt/0Z21c1IL6phJFqQa4b+JgO/dWyQAiEjtBDp2Dj0JgNPuracJDxfJOFO4eAlg6G9XHd949tcIZEw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rRIzwRtm; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=atrajeev@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfl9X4sHqz3bpn;
+	Thu, 03 Dec 2026 04:29:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25" arc.chain=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796232544;
+	cv=pass; b=iO5+2MvacGIcYBL5ej7SslkBh/aYvhHr7KOKeCIS7IsYjoO4Fjto/jSbzv0fH00NKrJClSyigefxaO2qopI37x37AkD1ijAV01POlyV0ajYd/GzIX7XQ7pXzfglHzbIoP2wTk4gez56HYGje2nq4aTxeBndmaXyXG7mJ92wqalJzU3W1zu4nN9UctTdhrnMbF+/TrXbE3QuSvPE3bwqcKiF4DX0B7dQsj93a2Zk8I7L2ck0hudWJ5rsgr3trs+Un/goXVuGxSRwgIBAyilnwKm0uQfRvb5Xq0cTcK5n7vCfxPvdthmjQVpKxXWyWP058mrUQ/MfnOR5OnlffbVem4A==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796232544; c=relaxed/relaxed;
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
+	 In-Reply-To:To:Cc; b=ESxyLTv+hAFabR/MB6w3Nu+qwVVBRxjPPcGk8mFgWklNir7a7+UfEO59FCsrlmTuOPqotfRgjtjrw40uN9hvT36eVWg4tcyDhSAUiv9ZHGoeSKwU1wjT+vG0LpL9cwekU3KtEzJUnydstFXHZLxOhiYM9z7qxZVa1sjs041eDB+NV8taJ5KvO2+l5bwDKkV0+FPQZWMqqc+NiS2PrcadTajU3lmgYB8+206xNuTu2uTnmLF4ok2kooVXz5fzwLpEc7sOdActCZzI3ULSaonbg3W4umO5o6WYBzs4NJK4uHt8zqUBtKVhv4jkWL8XTKRUEIfwsDcyMRAV90ZKm2+M4Q==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jt+XQtU7; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=devnull+davemarq.linux.ibm.com@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rRIzwRtm;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jt+XQtU7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=atrajeev@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=devnull+davemarq.linux.ibm.com@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfl0X5z0Qz3bqD
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 04:21:16 +1100 (AEDT)
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2H4kGR3988990;
-	Wed, 2 Dec 2026 17:21:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=DPsB3VrtJ9qw4lADE
-	5XIucdEhXonC/XYc5RDZoTF9DI=; b=rRIzwRtmKWHuG8mjY9+yi8R4cZphT4gCs
-	5N+CsfgTc1l6z95jZi9lM4SuXTmWFymkm3Y6eK0HVF340+mYdeh2NOe1HP7YtbtZ
-	R360NtMXppyIzdCZ3G9CgzNbIye41fcp68D+8F11IpLHmB4W4EX0oa5sLSLRxmiu
-	uHRgTMQXpy0dfbnvBHqvmZI7bxOqCeDp4A/oueeNWB7w3vPijDkvG44kCjFxH+ED
-	ev7CNcZAWU9uNe4OPidwrPIUcVxE2Tyb51Ed/Vk2if51WS9e+lhbX7QB+tCH5mOK
-	yndcNnlu/HyVzmlHKf4Xl3HUrHBUgOF47dfkvjacafrr9RFnS/ngQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchtvy3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 17:21:07 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2H4G8w343374;
-	Wed, 2 Dec 2026 17:21:07 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv4enk-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 17:21:07 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2HL0Eu52691258
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 17:21:00 GMT
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 64FDE2004B;
-	Wed,  2 Dec 2026 17:21:00 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 410DD20040;
-	Wed,  2 Dec 2026 17:20:56 +0000 (GMT)
-Received: from localhost.localdomain (unknown [9.39.21.253])
-	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 17:20:56 +0000 (GMT)
-From: Athira Rajeev <atrajeev@linux.ibm.com>
-To: acme@kernel.org, jolsa@kernel.org, adrian.hunter@intel.com,
-        james.clark@linaro.org, tmricht@linux.ibm.com, maddy@linux.ibm.com,
-        irogers@google.com, namhyung@kernel.org, bradley.morgan@linux.dev
-Cc: linux-perf-users@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        atrajeev@linux.ibm.com, hbathini@linux.vnet.ibm.com,
-        tejas05@linux.ibm.com, tshah@linux.ibm.com,
-        Narendra Nalli <narnalli@in.ibm.com>,
-        Vijay Puliyala <vpuliyal@in.ibm.com>, sashiko-bot@kernel.org
-Subject: [PATCH V3 2/2] perf disasm powerpc: handle Power10 prefixed instruction continuation lines
-Date: Wed,  2 Dec 2026 22:50:48 +0530
-Message-Id: <20261202172048.99786-2-atrajeev@linux.ibm.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261202172048.99786-1-atrajeev@linux.ibm.com>
-References: <20261202172048.99786-1-atrajeev@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfl9W3Zfrz3bpH
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 04:29:03 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9EB01414E7;
+	Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796232540;
+	b=woy+nWO6evGUJrGSzXSl54plivnimLosd2C/NPh9nb0zi2iCNoVMX4ClqjuKDNnhHTZA
+	 lQOToWtW8/slTz/4HlTyalOeDdqFKyrxbQVf7VsC9pMqIjjLjlZ9CP8NedAQnIcc6ZUWv
+	 JlkIOO9QxOqVz6gvSpPlgFtWbbus4N7Cc73h2QF0hYX1YNhx5fq63lxZKex0y42PunlRe
+	 KMc4nPZW2tlyHc1ThwFEVkj/Z+xbi4CKQLYgftQcFj6iHtbO8/8pTsWRAR8cJ88Ga7vvY
+	 dB+Mfib5KUfDuKSYgHE+gQFMKVKK51fYeVWru40Q0UAZ/PeC97kHCWdGrmwuMLx+zKQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796232540;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	b=x80zau6aA17naRi8ujqUxBgvH7UJX0yZcFf6DZudHotBKafbY3ugVVCs6m5fh7q+nsWM
+	 ir0aYUlZos7y21beeDX5m9t5GoW9DbghzGLwsVYEwHLxzGkIuJixzK7C6m0GkrTcCctuY
+	 aWPquk9b3NY2iBHfy/RcS2cySfARWLUs6dVRxUMPwuQzbKsMzIcywkCe1YJObA0RLW79w
+	 xDg+PK4Ik4FdUB0bdGOTcX0vxF47c9i/kR0sfoZBLEh9moPFU7xyu5loHQ6V/MEi8tH90
+	 uiGfb47qLw8JLEAQCjn0GiIxbiezCTbn3ImBaswbn4wMScezZZj/VNQDokMxPU4omag==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 798F21F0089A;
+	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232540;
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jt+XQtU7tEfq2OkrfOou9n2BLj/OfmjyeslkXLq+F5Br7NmDOJLt4qBMzELCce8dQ
+	 Kx3DUvGFcYzh7yki0yncV4LqMNA0WtOHKjeqqJn94meqNusZtZKznVQeln0T7KRphv
+	 kdRl01mjRiv2gKDu+wjaJeiiN6eF36u8FJwzWs8n1hzqrkUfw5ytRY6euIOxlGW8eR
+	 9V2qsiiaasNCO9dqULFzXGUAqalGjEP5vB79Yy+cR5Qb5Lz03Bmo4scYAW/l/BtGR+
+	 b/32hFKgg+rUsuLYUrH14JjzFcKJBZQlCbMcRrahVYOWlHEO0kVTavH32mfIw/jxCt
+	 FZD+oUlFPkXkw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06E584F55F;
+	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
+From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
+Date: Wed, 02 Dec 2026 11:28:58 -0600
+Subject: [PATCH v21 04/13] scsi: ibmvfc: fix stale rc and IRQ mapping leak
+ in ibmvfc_register_channel()
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -93,218 +90,96 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2OCBTYWx0ZWRfX+OsRYHK0/cBc
- aMxPQ3SLjTU71NegR4bAmhLKGNOxtiqr20Lv7g3gwp6V3AUOa93fLVC3LTEnJzsDmHivIbyoJH8
- XrEX+i64Gd8Ky8rm3HCWGAk1uvcRIGuoOHfKEseG9JPMEISH8RQLGHIRrTs2Wc3YJAEwuKR57Vh
- B6bjtp6eHs8rmgePTmUD5BBfCUEBD1Vv50ojL3MncgqdcvvAWItGmZAyXou2gnfi8SNM2sIb9GS
- bvroStEh26rtSG6OLu79Yo3vYn47LmNypOPKN1x+o+2eG3DwkJ3N2zrku299ZnbWh7Pabs+D6y0
- X/Xb4lKkt/z4T3dwkw+n/grxS3RPzP81LQ+23kcNrspPSTFq+2s2KU/tC+cZiVUOkQ19IuECFGK
- VQas623wDFVh5Rd/XkBgCZc+Z9WhDHiooIY8v3DFdl5Wnl8i5wKbAyoa6KfPHCZF/UKGPeBheZD
- ItA4KILmgNdzC01CjRA==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b105384 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
- a=VRQZmECyoGWey3ygjYwA:9
-X-Proofpoint-ORIG-GUID: fCfrF66tvRLj2uFJqlPvP6eb1A7QJiR9
-X-Proofpoint-GUID: Zx7MatgOrDJUbgf1Wu_EiQiB_bff9Rj4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2OCBTYWx0ZWRfX9+3Y3GhxiniJ
- 95YV5GMHcGd/VBp6EvC2LQgEFM2rHvpdxp7D6HWSTBBGJ3sZ77/s/y5l9P7RlM56iUKiVzApeXN
- xVrZfrxDdEbcQtb38Sd4Bc04HPPrRXQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020068
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-ibmvfc-fpin-support-v21-4-f678de2c7bb4@linux.ibm.com>
+References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Tyrel Datwyler <tyreld@linux.ibm.com>, 
+ Brian King <brking@linux.vnet.ibm.com>, Brian King <brking@linux.ibm.com>
+Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=1968;
+ i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
+ bh=sTJyPHJfs/bQRnn+2XyQ7Vx6ZuZqFlLSLwCrzeGUCTM=;
+ b=q0AmAoGB6EAH3RThnLRneR7evmnXmvJfdshrxdYw3yvf4HsdOcg+w1kbHdznYFt0vnSYiAQSh
+ p/2DJ/O2+iEB6g8w+JxmvdyuAUefkQvi2H9ow2FdgVOFSI3SX3duLv+
+X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
+ pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
+X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
+ auth_id=689
+X-Original-From: Dave Marquardt <davemarq@linux.ibm.com>
+Reply-To: davemarq@linux.ibm.com
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Power10 introduces prefixed instructions that are 8 bytes wide.  objdump
-emits these as two lines: the first carries both the raw bytes and the
-mnemonic, while the second carries only the raw bytes of the second word
-with no mnemonic:
+From: Dave Marquardt <davemarq@linux.ibm.com>
 
-  1020900c:  0b 00 10 06  pla  r31,757280  # 102c1e2c <func>
-  10209010:  20 8e e0 3b
+The default: case of the protocol switch in ibmvfc_register_channel()
+jumps to irq_failed without setting rc, leaving a stale value from
+h_reg_sub_crq() (0 or H_CLOSED) that the caller sees as success even
+though the sub-CRQ was just freed. The mapping created by
+irq_create_mapping() is also never disposed, leaving scrq->irq non-zero.
 
-disasm_line__parse_powerpc() calls disasm_line__parse() on the mnemonic
-portion of the line.  disasm_line__parse() returns -1 when the name
-string is empty, which causes disasm_line__new() to return NULL, which
-causes symbol__parse_objdump_line() to return -1, which immediately
-breaks the objdump output parsing loop in symbol__disassemble_objdump().
+Set rc = -EINVAL in the default: case. Introduce an irq_mapping_failed:
+label that calls irq_dispose_mapping() and clears scrq->irq before
+falling through to irq_failed, and jump to it from both the default:
+case and the request_irq() failure path, eliminating the duplicate
+inline dispose/clear in the latter.
 
-The result is that annotation of any function containing a prefixed
-instruction stops at the continuation word and all subsequent
-instructions in the function are lost.
-
-Fix this by treating an empty mnemonic (after the 11-byte raw hex prefix)
-as a valid case in disasm_line__parse_powerpc(): skip the call to
-disasm_line__parse(), set the instruction name to an empty heap-allocated
-string, and point operands at the empty end of the line so printing
-callbacks can safely render "%s".
-
-In check_ppc_insn(), skip decoding raw_insn when dl->ins.name is empty
-and dl->ops.raw is non-NULL (indicating an objdump continuation line
-rather than a raw disassembly line), so the 32-bit suffix word is not
-misclassified as a standalone instruction.  Also free the previous
-empty dl->ins.name when check_ppc_insn() replaces it in raw mode.
-
-Fixes: 4c3f09e35ca9 ("perf annotate: Return errors from disasm_line__parse_powerpc()")
-Reported-by: Narendra Nalli <narnalli@in.ibm.com>
-Reported-by: Vijay Puliyala <vpuliyal@in.ibm.com>
-Reported-by: sashiko-bot@kernel.org
-Signed-off-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Fixes: eb85f1d76aac ("scsi: ibmvfc: Add protocol field to ibmvfc_channels")
+Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
 ---
-Changelog:
-V2 -> V3:
-Addressed review comments from Sashiko:
-- Avoid out-of-bounds read past dl->al.line when strlen(name_raw_insn) < RAW_BYTES.
-- Skip opcode classification in check_ppc_insn() for objdump continuation
-  lines (where dl->ins.name is empty and dl->ops.raw != NULL).
-- Include <stdlib.h> in annotate-powerpc.c, check strdup() return values,
-  and free old dl->ins.name across all replacement branches.
-- Add Fixes: tag.
+ drivers/scsi/ibmvscsi/ibmvfc-core.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-V1 -> V2:
-Addressed review comment from Sashiko.
-Set the operand value and also free the instruction name
-before picking from opcode value
-
-
- .../util/annotate-arch/annotate-powerpc.c     | 37 +++++++++++++++++--
- tools/perf/util/disasm.c                      | 26 ++++++++++++-
- 2 files changed, 57 insertions(+), 6 deletions(-)
-
-diff --git a/tools/perf/util/annotate-arch/annotate-powerpc.c b/tools/perf/util/annotate-arch/annotate-powerpc.c
-index 00b93296fc94..c4cb19f99849 100644
---- a/tools/perf/util/annotate-arch/annotate-powerpc.c
-+++ b/tools/perf/util/annotate-arch/annotate-powerpc.c
-@@ -1,4 +1,5 @@
- // SPDX-License-Identifier: GPL-2.0
-+#include <stdlib.h>
- #include <string.h>
- #include <linux/compiler.h>
- #include <linux/kernel.h>
-@@ -289,6 +290,13 @@ const struct ins_ops *check_ppc_insn(struct disasm_line *dl)
- 	};
- 	char name_insn[32];
- 
-+	/*
-+	 * An empty instruction name with non-NULL raw operands comes from
-+	 * an objdump Power10 prefixed instruction continuation word; do not decode it.
-+	 */
-+	if (!strlen(dl->ins.name) && dl->ops.raw)
-+		return NULL;
-+
- 	/*
- 	 * Instructions with opcode 32 to 63 are memory
- 	 * instructions in powerpc
-@@ -299,16 +307,28 @@ const struct ins_ops *check_ppc_insn(struct disasm_line *dl)
- 		 * opcode to be used in insn-stat
- 		 */
- 		if (!strlen(dl->ins.name)) {
-+			char *name;
-+
- 			sprintf(name_insn, "%d", opcode);
--			dl->ins.name = strdup(name_insn);
-+			name = strdup(name_insn);
-+			if (name) {
-+				free((void *)dl->ins.name);
-+				dl->ins.name = name;
-+			}
- 		}
- 		return &load_store_ops;
- 	} else if (opcode == 31) {
- 		/* Check for memory instructions with opcode 31 */
- 		ret = bsearch(&mem_insns_31_opcode, ins_array, ARRAY_SIZE(ins_array), sizeof(ins_array[0]), cmp_offset);
- 		if (ret) {
--			if (!strlen(dl->ins.name))
--				dl->ins.name = strdup(ret->name);
-+			if (!strlen(dl->ins.name)) {
-+				char *name = strdup(ret->name);
-+
-+				if (name) {
-+					free((void *)dl->ins.name);
-+					dl->ins.name = name;
-+				}
-+			}
- 			return &load_store_ops;
- 		} else {
- 			mem_insns_31_opcode.value = PPC_22_30(raw_insn);
-@@ -324,8 +344,17 @@ const struct ins_ops *check_ppc_insn(struct disasm_line *dl)
- 		mem_insns_31_opcode.value = opcode;
- 		ret = bsearch(&mem_insns_31_opcode, arithmetic_two_ops, ARRAY_SIZE(arithmetic_two_ops),
- 				sizeof(arithmetic_two_ops[0]), cmp_offset);
--		if (ret != NULL)
-+		if (ret != NULL) {
-+			if (!strlen(dl->ins.name)) {
-+				char *name = strdup(ret->name);
-+
-+				if (name) {
-+					free((void *)dl->ins.name);
-+					dl->ins.name = name;
-+				}
-+			}
- 			return &arithmetic_ops;
-+		}
+diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+index 65829c3d2eea..77c685f6f959 100644
+--- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
++++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+@@ -6429,16 +6429,15 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 	default:
+ 		dev_err(dev, "Unknown channel protocol (%d)\n",
+ 			channels->protocol);
+-		goto irq_failed;
++		rc = -EINVAL;
++		goto irq_mapping_failed;
  	}
  
- 	return NULL;
-diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
-index 169fc5acbfc5..724e819f9320 100644
---- a/tools/perf/util/disasm.c
-+++ b/tools/perf/util/disasm.c
-@@ -898,7 +898,7 @@ static int disasm_line__parse_powerpc(struct disasm_line *dl, struct annotate_ar
- 	const char **namep = &dl->ins.name;
- 	char **rawp = &dl->ops.raw;
- 	char *tmp_raw_insn, *name_raw_insn = skip_spaces(line);
--	char *name = skip_spaces(name_raw_insn + RAW_BYTES);
-+	char *name;
- 	int disasm = 0;
- 	int ret = 0;
+ 	rc = request_irq(scrq->irq, scrq->handler, 0, scrq->name, scrq);
  
-@@ -909,7 +909,29 @@ static int disasm_line__parse_powerpc(struct disasm_line *dl, struct annotate_ar
- 		return -1;
+ 	if (rc) {
+ 		dev_err(dev, "Couldn't register sub-crq[%d] irq\n", index);
+-		irq_dispose_mapping(scrq->irq);
+-		scrq->irq = 0;
+-		goto irq_failed;
++		goto irq_mapping_failed;
+ 	}
  
- 	if (disasm) {
--		ret = disasm_line__parse(name, namep, rawp);
-+		if (strlen(name_raw_insn) < RAW_BYTES)
-+			return -1;
-+
-+		name = skip_spaces(name_raw_insn + RAW_BYTES);
-+		if (name[0] != '\0') {
-+			ret = disasm_line__parse(name, namep, rawp);
-+		} else {
-+			/*
-+			 * Power10 prefixed instructions are 8 bytes and objdump emits
-+			 * the second word on its own line with raw bytes but no
-+			 * mnemonic, e.g.:
-+			 *   1020900c:  0b 00 10 06  pla  r31,757280
-+			 *   10209010:  20 8e e0 3b
-+			 *
-+			 * Treat a missing mnemonic as an empty instruction name with
-+			 * empty operands rather than a parse failure, so that parsing
-+			 * continues past it.
-+			 */
-+			*namep = strdup("");
-+			if (*namep == NULL)
-+				return -1;
-+			*rawp = name;	/* the '\0' at the end of dl->al.line */
-+		}
- 	} else {
- 		/*
- 		 * The name is freed in disasm_line__free() and may be replaced
+ 	scrq->hwq_id = index;
+@@ -6446,6 +6445,9 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 	LEAVE;
+ 	return 0;
+ 
++irq_mapping_failed:
++	irq_dispose_mapping(scrq->irq);
++	scrq->irq = 0;
+ irq_failed:
+ 	do {
+ 		hcall_rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address, scrq->cookie);
+
 -- 
-2.52.0
+2.56.1
+
 
 
