@@ -2,59 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93727606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 18:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27952606A335
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 18:07:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fG1L/QxG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E8JFAxQd
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jflvt2FkZz3cPw;
-	Thu, 03 Dec 2026 05:02:18 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::e4"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796234538;
-	cv=none; b=TakoInmwDlt+Zb4lp7QmccMvVQCXMKO6+NldMRLuw1SNyyhFjhgt3uhvd1bAu7fFnYjRdVUyTE4DK2oJEMEAxY5HFYVP7biq1OmtueXTg+VcPFS24DF9YlEzoN2Cw/ntI7v8KRrH/JRLLUZXMuYUVxIj3stxrIYYBOjmdLRt2pRZ+Bg7vqKMcKHpH8jGj22mDWZ7rQ6wJ9TO7y1nT0Kd1yP1ZQJGbRar0rngjz6c00bWMOTAK06bYnIZVYNGzaJK0rrzHieAAIJhQuMkzM70byFXqapmj1jkw2siuXJ9EibNCbCabpTjJ+j5yPOZG8GKS/xGcXwQgBcMY61e6HBtFg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfm1p39G1z3cSk;
+	Thu, 03 Dec 2026 05:07:26 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.12
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796234846;
+	cv=none; b=MQ+9EY8/0F2sRKNOHMmm95JTrc4X64MJyR7y1VM181T8IUMOfGVaU4KXkjamLLsx+BaGQn5dMu5OtjmEQid1alXQtQMPOJy6ZtLr78EL8/C33oiKcdzKAa9I2zNOYmkmicdD9/svMBrVZakxTR1yhThJ+YRRULpAIpTOY4Om1cRax+Pn15idmmeqqyNIilV7s3ag6oAlEts0qvgaAM6bwH9Eb1CiFHxWMRxMuXtgBcBqlrOT8vm+NtTGmsZsmzNRQ4HR1kYlc1TNk6ZgnCyiFlCxA/8C4GFyU2ke7CMMhuaay6umWZnEQ9LBy51DHPB7wPGQjCnRJ3UWSp/tXAPkAw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796234538; c=relaxed/relaxed;
-	bh=1TnfL6gH1wqK4BJQqw+3nE1QE7bAZ4jlFPoMzIxtvhc=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type; b=gm3QCRTCRur8aiBmKUqRUphRI6S0Ji8MrtE4H17auX1njsc/JKCQ0aFyuP3FcXb7hmfFsZoRxRxvgw6rP9qkdhHRoa4YkyVGsQFFOVrkWay/h+adxZt+XaPxmO40V0AvqBPoj4foe2MKA0K92AAmBsdnjvgFgW01lomaeK4eaYx4zIkGK6VV17ziu8PYoPVlIIYOSo+PQaoLlN15InugOYibr6cr98Q+HYYMgpJQrvyM28SUdMCpEeHrIMpowcRJCdR5o/uh7pLwPwjJqfHBtT9CTK55/nMuHlcVHgDvR8WVpGi+pGTZF3VTddWrt0InIRba1TeqivRTjVayDBjP5Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fG1L/QxG; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::e4; helo=mta0.migadu.com; envelope-from=bradley.morgan@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	t=1796234846; c=relaxed/relaxed;
+	bh=R287TYc8Y6gjKs4BCvi0mC/KkbSowa7HJqI3Whu3Lo4=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=QH2TX+NGkZ/Y6r19jwLF02fA9grywkruFwp8MuMWu7rRrxRdupskK7m+NuH+vbDSqZ0IEjJ1xXmcZlWB5x/616V09wXDgmfVKvQVd9sNJJ6CGB53rbrOKKi34K2pKaA6pMdAuj1SiC7t9qpoi8U6sMH8c5N6nPqOrsDoYBu9TT3sltJkJVZdIYorhy193atb8KpiyMXLnRPkuUbpe5bF+cEw88H8WX/OVPhYGSSL5TvqK0xMoa207ub7M28mam4YFpO9N2wUNyy5zfjwX1Y77RrsIafnwUWLuGKUc68hJ6aV1h6a5dw+j1TVdz6qVo+023rzGP3YtFEIJzt6zAiJ6Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E8JFAxQd; dkim-atps=neutral; spf=pass (client-ip=198.175.65.12; helo=mgamail.intel.com; envelope-from=dave.hansen@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fG1L/QxG;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E8JFAxQd;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::e4; helo=mta0.migadu.com; envelope-from=bradley.morgan@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-228.mta0.migadu.com [IPv6:2001:41d0:1004:224b::e4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=198.175.65.12; helo=mgamail.intel.com; envelope-from=dave.hansen@intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jflvn1zpsz3cPt
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 05:02:10 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=t9/9U8x+v1nBhRs2iwsonn4XDzO0hZkmQL4skXf8Gho=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796234511; v=1; x=1796839311;
- b=fG1L/QxGQULULWn0R4cVWxolA6DHH7gHWdL8UqF5xqkujz6jfmldMM/9MCijNIYeyxuJOO+k
- +i+0oSKGnS3rYpKB4yhOPQATcDGFBMLBFYgKK1Qf7WBsFILwqB9zhNxDk2ckNRYlqig7FcIf4AL
- zQW+QxCJQoca7qyKNdIhB1zo=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id bde6d26c22a00421;
-	Wed, 02 Dec 2026 18:01:51 +0000
-X-Mizu-Trace-ID: bde6d26c22a00421
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 02 Dec 2026 18:01:48 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Athira Rajeev <atrajeev@linux.ibm.com>, acme@kernel.org, jolsa@kernel.org,
- adrian.hunter@intel.com, james.clark@linaro.org, tmricht@linux.ibm.com,
- maddy@linux.ibm.com, irogers@google.com, namhyung@kernel.org
-CC: linux-perf-users@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- atrajeev@linux.ibm.com, hbathini@linux.vnet.ibm.com, tejas05@linux.ibm.com,
- tshah@linux.ibm.com, sashiko-bot@kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_V3_1/2=5D_perf_disasm_powerpc=3A_Don=27t?=
- =?US-ASCII?Q?_use_a_string_literal_as_the_instruction_name?=
-In-Reply-To: <20261202172048.99786-1-atrajeev@linux.ibm.com>
-References: <20261202172048.99786-1-atrajeev@linux.ibm.com>
-Message-ID: <7318031F-6A73-47F6-93D6-0E3DBC2F15E4@linux.dev>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfm1l6gpJz3cPw
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 05:07:21 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796234845; x=1827770845;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=R287TYc8Y6gjKs4BCvi0mC/KkbSowa7HJqI3Whu3Lo4=;
+  b=E8JFAxQdHmVv+UBTapDT2mZC59xNTf4loTFjnbavh4JViqiZ3cuX1MD5
+   qha3IrSBuwA4Eo8/EKE3SfKxc+eOfkrKENUo8PJnuLcRFLU/6ksHtCy4w
+   8nDp8IkfTs8O+zWZBbsPilP5rfhtWGneEner26YKC8CGcRC4Bp35+02tM
+   Q9CcBJG2thjk8yUe2sdv3Qu4+5tVuSDP10cq/JA4T3YnG9QE2tOTT0L0z
+   GcnvLtY686YRFzA1W0eqHr51glsDM2/pS0Y5m771nVhyI6HA3rBWJJ1gY
+   JJpTEm+HrAZLE/1wLNT7FDrApkB8m7TOUEteE/24enrb6ueqHSTBbPEuD
+   g==;
+X-CSE-ConnectionGUID: UxGakq9mR4KlShwNX0bm/A==
+X-CSE-MsgGUID: VSvtigs2Teqk6Qz5oYBdaQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5084806"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5084806"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:19 -0800
+X-CSE-ConnectionGUID: 5zjY3jUxSP+tlFqp02t/1A==
+X-CSE-MsgGUID: 4byRZC1GSP2noiDT0gxxAQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13561923"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:15 -0800
+Message-ID: <e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
+Date: Wed, 2 Dec 2026 10:07:13 -0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,89 +70,122 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+To: David Laight <david.laight.linux@gmail.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ James Houghton <jthoughton@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
+ Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
+ Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+ <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+ <20261202174146.2a41aabb@pumpkin>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261202174146.2a41aabb@pumpkin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2 December 2026 17:20:47 GMT, Athira Rajeev <atrajeev@linux.ibm.com>
-wrote:
->When the disassembler isn't used, disasm_line__parse_powerpc() sets the
->instruction name to the string literal "".  That name is owned by the
->disasm_line: disasm_line__free() does zfree(&dl->ins.name), and
->check_ppc_insn() replaces it with a strdup()ed name when the raw
->instruction is a memory or arithmetic one.
->
->For instructions that check_ppc_insn() doesn't name, the literal is
->passed to free(), which makes glibc abort with "free(): invalid
->pointer".
->
->Use a heap allocated empty string instead, so the name is always
->something that can be freed.  This also allows check_ppc_insn() to free
->the previous name before replacing it, which is done in a follow up
->patch to avoid leaking it.  Also free *namep if strndup() fails during
->raw instruction parsing to avoid leaking it on error.
->
->Fixes: 06dd4c5a561c ("perf annotate: Add disasm_line__parse() to parse raw instruction for powerpc")
->Reported-by: sashiko-bot@kernel.org
+On 12/2/26 09:41, David Laight wrote:
+> On Wed, 2 Dec 2026 07:24:13 -0800 Dave Hansen <dave.hansen@intel.com> wrote:
+>> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+>>> Also about the masked user access path, the principle of that path is to
+>>> be branch-less, the whole purpose was the remove the test/branch from
+>>> access_ok(). With your new check it is not anymore branch-less  
+>> Branches themselves are OK.
+> Sort of - unless they get mispredicted.
 
-Cheers, the whole series gets
+My point is that misprediction alone not the problem. You have to pair
+misprediction with an attacker-influenced access. You can put all the
+branches in the world in to a path, as long as the attacker's actual
+access is neutered.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Look at _inline_copy_from_user(). It's full of branches. But, it's safe
+because all of the paths to raw_copy_from_user() (the potentially
+exploitable access) have mitigations.
 
-Tested-by: Bradley Morgan <bradley.morgan@linux.dev> # Power10
+All of the paths that lead to "goto fail" are safe because they skip
+raw_copy_from_user().
 
-
->Signed-off-by: Athira Rajeev <atrajeev@linux.ibm.com>
->---
->Changelog:
->V3 : Free *namep (dl->ins.name) if strndup() fails to avoid leaking
->     it on error (reported by Sashiko).
->V2 : Use strdup("") instead of string literal "" in
->     disasm_line__parse_powerpc() so disasm_line__free() does not
->     trigger an invalid free() (reported by Sashiko).
->
-> tools/perf/util/disasm.c | 17 +++++++++++++----
-> 1 file changed, 13 insertions(+), 4 deletions(-)
->
->diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
->index 5b9bc94be55e..169fc5acbfc5 100644
->--- a/tools/perf/util/disasm.c
->+++ b/tools/perf/util/disasm.c
->@@ -908,14 +908,23 @@ static int disasm_line__parse_powerpc(struct disasm_line *dl, struct annotate_ar
-> 	if (name_raw_insn[0] == '\0')
-> 		return -1;
-> 
->-	if (disasm)
->+	if (disasm) {
-> 		ret = disasm_line__parse(name, namep, rawp);
->-	else
->-		*namep = "";
->+	} else {
->+		/*
->+		 * The name is freed in disasm_line__free() and may be replaced
->+		 * by check_ppc_insn(), so it must be heap allocated.
->+		 */
->+		*namep = strdup("");
->+		if (*namep == NULL)
->+			return -1;
->+	}
-> 
-> 	tmp_raw_insn = strndup(name_raw_insn, 11);
->-	if (tmp_raw_insn == NULL)
->+	if (tmp_raw_insn == NULL) {
->+		zfree(namep);
-> 		return -1;
->+	}
-> 
-> 	remove_spaces(tmp_raw_insn);
-> 
->
-
---- Thanks!
+The can_do_masked_user_access() path is safe because it masks the
+address (mitigation #1). The else{} side of that check is also safe. It
+has one path leading to "goto fail" which doesn't do
+raw_copy_from_user(). The other path has a speculation barrier in it,
+which makes *that* path safe from bad speculation too (mitigation #2).
 
