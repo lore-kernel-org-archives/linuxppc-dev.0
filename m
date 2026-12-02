@@ -2,104 +2,94 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FD2606A323
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 10:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52DD606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 10:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ufiupPD/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BRUB3wov
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=loViINi0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfYZP5J8Vz2xQK;
-	Wed, 02 Dec 2026 21:16:29 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=202.12.124.139
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796206589;
-	cv=none; b=UE6u3bQ9JJ9/gvWYIJDkYdRJ54aTSkFtTp4z/xbYaCZhgXr4G4XAdjmEJECrXW1kYgTEWydc6Ip1Dgqw6EQJHiAz6PeJmyZ5YZSyYaDx8dH2uNdNxIHZpMa9oBFnyP4c7Xq8poj838TgCPZpmjzxlQxQn+5QyATHZ3Ppdm+SNQ4lA8t2+vhce2iSjcK3UJtqkxGNVjajeqx64mAw3rq07rwZW/krhxKVQ2zjYI6bHp9bEcPjfe5ltcvFrTCAWiOenXvbon8uqb4xvwX/EBgw3XT/yEEFPRghtpWpi0S46i2oHHEA6hhVrtpi5VZITmXapDiTCzxrZQig77d5GdhG9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796206589; c=relaxed/relaxed;
-	bh=3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=;
-	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type; b=imvUjHGl+hMW31jmAmJ9DbWZa+X8F2Stc5Uul+ObfTt8GqMbyv78Vu10N8YhpP9/SZXfmvIlude665HcGp7pLjMlw5V5OLbyTNL/YWd82a1VzDRVY37mnJKEV0O80761xccaj+Bto5HE0PvUq1LA15RZDRy7GY8s92O8VAP0nXkpwMCHvrfXkgXCc54adjCzkWSKlsduAttkJzTeqUzSQRTzySUNM+5Yhmli67wQl+h+rGcLpbD51BpeGFcWCG2zJqF/D6xq5IyM+Ytl7CTTxM9L4fBr5DRrqZvXY0ooPUK/EL1PMH2wXPAWNpKygqO0UkHG2tJjrdRLP7LIV+vycA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de; dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ufiupPD/; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BRUB3wov; dkim-atps=neutral; spf=pass (client-ip=202.12.124.139; helo=flow-b4-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org) smtp.mailfrom=arndb.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfYkH2BQjz2xPb;
+	Wed, 02 Dec 2026 21:23:19 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::42c" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796206999;
+	cv=pass; b=e1srCtZ2G1wn2NSebENPKQvMQbFbay6J046YMBJam8pElFf/omhwiuMwqx8rdhKXqxWfcrO0DMdg4KDB6q/Ns4qTtlOB6hlGk4Napc1eCx5Y6l5WjUBQDMK9W+XOiLa8M9BpJdNFnRkFaX6V4ofguEi9XIi/gefNq1nSoMuqOeplzwIu7kvi/7eE+6Wm9I66mZXbBwBslXdrYrP5IcqHEMuEzj52s19kIQ5aY4whgmIu2sILyW1nq5m6AR/ihSG+dqqJ0xHqXPVJThGUSf4foGpDRPVQXRUyldPt6JHC29rXkmppmktuyCsDYmC94uZgSVewqWDekWLwngI9lvEz9A==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796206999; c=relaxed/relaxed;
+	bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=bs2hgFrEJkG7ehWNAvKYmEOvp8AGJJByzr8RaqqMkLLGAOeZZlTy4auYQbxaMiuiOmfhVIhTU76bKqbTLy/i9kh0iZpFQ19sID+R2YtTW+BgkLU0IjSrGr4sOxWzx67QTyiFqsHa4dplvAFtIQyPdfsmklvMxNV3sskm9yH3ky5vSpcdJVSxLmaX/MMKT1BHp8uYpw7bg3ozkCs8usaaoo3o99MfY4dT3LRoAhmhPaed5SpMV/dtpxjAoawlOb/RhayKZ1EJRiRvbn3T2vqxR069szO/dpv1T+ttkNl5d95KFwhIpP3+gK4sNuhramCyAhqqYeIQKTURgywMXTSNLg==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=loViINi0; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com; envelope-from=jiangwenxiaomi@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ufiupPD/;
-	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BRUB3wov;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=loViINi0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arndb.de (client-ip=202.12.124.139; helo=flow-b4-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org)
-Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com; envelope-from=jiangwenxiaomi@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com [IPv6:2a00:1450:4864:20::42c])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfYZN4vTrz2xPb
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 21:16:28 +1100 (AEDT)
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 84FDA13002E2
-	for <linuxppc-dev@lists.ozlabs.org>; Wed,  2 Dec 2026 05:08:11 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:08:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206069;
-	 x=1796213269; bh=3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=; b=
-	ufiupPD/PIwTKZYC/vTOIlMCWnTmiVKuAxznBGnGTQ6Ju5SRDVNRgGujK89PohwH
-	4Y4peNunHpRW1kHO4iXlI8BAPqnOhbLgkyRnZWJyL6C4emcjTEjOhQZwX2nqrrB5
-	a5PsT2TMiX1AJvgq0JOQMc99QPNv/j6dji+8lFdyMt0JzLMwwlyDMpkQ2ssnW7j8
-	Eog9kt3YIieRdc++uIqO7Td1R/GoGiIfBkEBghMhbW5gd8966S016sfiJl+WtyCL
-	85NIQmwkCvfYhKNURvCVqVsEchf3xcPmkhvv4dvxgTOyL23G6L0UywGcV+kDxum0
-	29AX3tGGHfyOB7rRW2qq8w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206069; x=
-	1796213269; bh=3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=; b=B
-	RUB3wovSTwTkzIY/nmyWXHhCNmX4x1guHguJKhVzIcf/VGSqFTtwY+SFVnlCHoWp
-	d5DdyKo3M+uicBMfjlkeoXvuRhHxGg9zKIx3XNv/3z2Rltbs4DugEpOo7i8ZQrMr
-	0XFbhgVDxfd6mSii+1Vr9O9Sn2qdWCx1gaNeloFFW9op3nBhtu2P1s2lBEgN+Vcj
-	dAnXGeoeQMgi1NC77kcqGATbrAQKgQzWCsok3iFjWxhpS+j1YX4HVV04QKKanOV+
-	/PtDlwLbcS7hZFn5QvmTLCmUjoz8yu1Q8GG9uib65AqfB1/sp0W7jreniklx2jTS
-	SowwkNVLSj0bezVhKlrzw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796206069; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
-	s=fm3:rsa-sha256:SxzY4GsJj7cn3GaJLccJYyPc4TxCZ74L8gdI9ZT+5M2P0wY
-	LSwxJoix15Vi8WMnHAXuniPT9CFMtxpYWdFq6qDXZ6gXkpfYhtXQ0lrbZqGY+FG9
-	XeT5qd/C0RNr7gFvSBHo3iSuSfZs7SZSYW1gykt0yAXQk1xEvWxWzph1DS7lpKHc
-	uJ4od37KpaoRqQtd31q2SBdpxa3Kkg/KNU19YHTjR2y0QBCa2SXxKpNApZ+O9IFT
-	KHaFiBdp2Rgjd5at8ysYHYsNS2vAhhWGEp91lDuVVmuXdFiUSVnbeaPlCsGBx2P/
-	kUee+jtC+Z5lGJPlJVrIB+2104xHNZZ1WNTMWeQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IrEa/rMu3zW+fazznf2cAbTTI5UTtQXhHlK158Qgkbo=:3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=;
-X-ME-Sender: <xms:5e0Pa6tVeW5EueID8T8df-MbsGcCUMl2Kt2sOHdwWhKbJk3PIwwaXA>
-    <xme:5e0Pa6Tv0ytqElBzrM4SMyfM1FPlR5E3aPgLnbjjLVesknxmX2GlLtIceL5tS1u-h
-    THobG3D3jicao826WfMatk_HGTSVMFU2_fQ2fOOgqd6hk1W30MsHyw>
-X-ME-Proxy-Cause: dmFkZTEYd0YxtX+XzWSG/nf2C/xtTavKBc5TOn2icdIiV0z/ldfiGQ433GetUo5YDCxgmh
-    iAt+PHFJqYaDUarR6bi2pFusmrJk0QGENGBIshIjCbi1vou8RcBxFFjtHa6uDSEp6kDK1Z
-    YbNKsJb1GsjuXz954jeTyQN8iGVpH9YBvuUGJspWf4DpFjYlnZ5KZNl/PliS0Yd/qMJyIu
-    KyISoU4I0pf09wvLKnlZhJAjMZtXcucthzO7s1/jaa73/I5JAXtyIgt480yYl6+64ZPCF/
-    xGSJ4ifCKjc2pFs3Cbubjt4FrymaTWwuTYRp+SZ2hwyjwnekolnNdQ/n8vTYOFq/4cRNk8
-    oAI/c7BfiOxqcFPR9aP7KH/auS+ft4yTdo77TxyVOo5TabXn6wX6gq0/WwFljco6eG3AcB
-    MiNWsZgEsR7yREfYY5VU0zyav/QBLgzRKergDEc75MvWOk5FPne2j2DTEaQ9ZcyJCbbICb
-    +oU+cpeRC/zlZY/2EwDev0O9XKMEdVqie5zRi4Wa5RAAO4JanvePTGI/yb23egFi9f+S39
-    uftsdG/Eq6G+c0KUCKW92MoHWDJpMRD9rBKgwxj4+rfg4j2uqgRrgm3icE5gCsQI1Naoqz
-    49qwsvTqO3orOTgeWPyprIcG23VuaH79yKaldamaZh0q8JH+sfFbpfH+fRew
-X-ME-Proxy: <xmx:7O0Pa4ZUhnR_To_CloARW1hacqWptfYueK00ChQkrSY_wDs_HS6DSQ>
-    <xmx:7O0PaxqRHkTB7KtFWpRmpz-FRaUUK5DRt4nljP13xj_ybd3Pbfy5Cg>
-    <xmx:7O0Pa8EbImbTXNucGHi6TXiQv15nPcKTa5yah0hYqY4HYq1Wo7vZNQ>
-    <xmx:7O0Paz1h9qJkwKEBfjmnYcOtuWupRP-jbe9iuiFR2wfEOsehMeCfLA>
-    <xmx:9e0Pa9IjZppd6lAdGpfH7eS9ex9zWS1QJaVReJq0AEZBtiGTAnTrofKW>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E1DE232A009E; Wed,  2 Dec 2026 05:07:33 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfYkG0lmxz2xLf
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 21:23:16 +1100 (AEDT)
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so8590855f8f.3
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 02:23:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796206993; cv=none;
+        d=google.com; s=arc-20260327;
+        b=A+9NHa83uBBI0F4vCOxwfQVsXsxQ1yTWd4g/Aaaq/M2XlEIfNQtW5xhpvWKRfpzSL+
+         LQ5GsXc+AFB9/MQYLEe5uRil7jUVNgGqSlN+JSlkdYhclsW9NL8XwWnNF3QbkC5yqGbI
+         N9ftu8bqvfV3RR7stJAEtHepIVfSVdYCJ/mQSGjIn1M5sSu0BRHldvLT2chT9sP/Lidv
+         1yT+RG8tp4JlqivuOnn4uHZ5AimTzH5IQefmfnji0txmw59ghUQYQIxnHiGEeOocXSEc
+         5XqCSt8XXLhIUdo+3DilpR8SKJQpkjX88yyAoEH1dz1YSdK/2odAvkzaaWZ58GR7tZyD
+         BrYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
+        fh=alQdpc+j8cD2eoc2bWwsrEYNqiucsWTg1nfS2wpgWhw=;
+        b=ACzwZ4Eh06iwnjrYykIXUp/Y/IxnkqsXFDTjN7TVI9oEo/Crn9Vy4C82FrU3oGYiMR
+         avN2aTprvu2DuoWbjlgVDqIPtAWcGjf16taVvh4MaTE3qBlQPDfNa9w+Jj7xozjDAt86
+         oy0LUfd5suL/WxSUZK3g/mo1Fhm8X0fnIqSAWHd6F2ilz3oFwHOhjXoCME+KzSMiWzQB
+         zJNm4WWUrg5LfVYkFV3sDJlUyf5T+/MiKS+qyp0vxRicb2qFuuyYq1czgqetzPC8r6ss
+         +RFRtJR3HTELR8dn+6VB0a5UoqUmQuzkRuT5MRpKMflIi3WwdR7EMnD298CjzAVMwhwx
+         q6AQ==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206993; x=1796811793; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
+        b=loViINi0xQzMcwGdta9wCc+ls2MOkmsUTr1AG71t4pBpqvyw735cbeO69kvz5OpS3t
+         L49osSh7Z/gp1jLCMinPgbNCZQzKv5VaEVT4cdN+9oJ/gAQjytgqHj4jhZzXsCYaaWU0
+         dgfktWK3EMlp7Jq9lvy+l6EoNKWM7a5zJdwyfRggjXUzjrHYfAhKM/cIIM89atpc8E/K
+         mHDSvRucrpCyunjayceFdIyHkjLiZ31vB24LNodObx5yaPjrzvFAvmAL6GW5q9KR/MBT
+         RsS2ye/cPY7c3Rt8GqtIFB2zCRXymlrvY/IQQj+t5HQIzXeWI0e7D+uESLTux65m9xx/
+         Y0jQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206993; x=1796811793;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s52JY8noihu9kLg+s4+TJDVZoCTse9gc/JkSA5S0/2Q=;
+        b=k1mG21QjLxYM3JSgtuLbe3DcwvDi2wKHMkA0qyjRDt/5e8b1YM2WOFkXqnFmlDnzs6
+         w/DxZ1L1wyZJ09OMXtJoM6AYo9u0lWNVQUFLPcyKqzhhiCCspbD2jy8k6HSVgff1lP5V
+         FnICc9xSbeeIMPw9tbEOezQYLfJkCmZ5+hSvyPnRIUw6wONJAMn7QeE35rfIrpUJt2Ys
+         gMq/XkhKfNDzFqqrSKmiv7EgVFcJymvGe2GEUBV9ImWUa2DDsQRN46K83vICk9NRGpuG
+         yIAwLi23NgrVBZ/RpgWQ6FL378WSYSDtgEtUruD4D74wFoaKQiAXimGVej/LdWsB8X+U
+         vZeQ==
+X-Forwarded-Encrypted: i=1; AL+hErF0wnPc+wJ7hNEdgHrY1Y7WojhkURnWipOxVKJ1LqGNgkPFlgu3eN0i32VHCfx/Ug7cczcLUVQ0Yyq9bsM=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z8k38B0SthiqoY0FbKEoZJnt4Y7+RF4mnToFFXBZRglss2zrrsd
+	nmjLaNwTKB1T0h++s1uixQ1neGrfRQ/JulbuUJQnHzaY0BQg4dyhF41qu1OmD8bp1/q7DQ4pj9P
+	mEChNTpQcmhY3hHDAgi6euuwlq/sgjhI=
+X-Gm-Gg: AZFdTZdiJgvVIgSZzfGFyIclEP5IpA+rNAvp4vy2eGbkvgH0IPXxt5DmSMXrq0sMIn3
+	s91iLYhUG+oY2akPBEHu6zcskcehr4e5wgVisozmP4Sm8JvT40Q66Xm0ZqJ2+WpP/Smp3Bfmlhd
+	meId3KghKGL3ysOAxfgyoj4o1LIzRDrf8YJJ3UlXeFfGVBXMkxgKQuhuFTsX1VL0FikWG4z2qq1
+	eL2n+1SXX7DvA0VkNyGaUwq2yurf6vnDf2bzq/H1qF8SbGNwSczy97wCGhKEp2SCmVxHkGtyAyS
+	Xsw6Ded14D+qvqMpuVBV6RHXgbu0Gt9l2k8RTaKWUZEoQSAvFg5NWWM4I7tiBW8+v6DknQP52Zf
+	BINL/oZsOPl+wm0mZRN4yF0n2ckKSkx3qFrbqmLVD8Empcp2FGZ6PrkXSe5U=
+X-Received: by 2002:a05:6000:41cb:b0:4ba:a47a:f21d with SMTP id
+ ffacd0b85a97d-4baa47af4fbmr44278669f8f.1.1796206993464; Wed, 02 Dec 2026
+ 02:23:13 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -113,99 +103,62 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AELQ_VKHK5iw
-Date: Wed, 02 Dec 2026 11:07:13 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <ee548774-35a4-4460-a2e2-39defd363e5e@app.fastmail.com>
-In-Reply-To: <20261202023920.595207-2-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-2-jthoughton@google.com>
-Subject: Re: [PATCH v2 01/12] xtensa, nios2: Don't use __copy_{from,to}_user() in
- __{get,put}_user()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
+ <20261107134953.748622-10-jiangwenxiaomi@gmail.com> <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
+ <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
+ <cc385674-f679-44ff-9ade-de6f4d8094b5@kernel.org> <CAGsJ_4wuVMASQ=Ns2tsCj4O_Nq487+-MqV7b6AgEyxmxsUM9RA@mail.gmail.com>
+In-Reply-To: <CAGsJ_4wuVMASQ=Ns2tsCj4O_Nq487+-MqV7b6AgEyxmxsUM9RA@mail.gmail.com>
+From: Wen Jiang <jiangwenxiaomi@gmail.com>
+Date: Wed, 2 Dec 2026 18:23:00 +0800
+X-Gm-Features: Aa3M54oW9ETZHWU6G3O0A4CA_DDAT14kK5WNIroS5nztAcEj5RKT11Pahwhv7HQ
+Message-ID: <CAHKocdEXb+UfSi7r+HAy+PJa+8ApmFjkK4f8f9Dh9fhYssiE4Q@mail.gmail.com>
+Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
+ vmap() if possible
+To: Barry Song <baohua@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, akpm@linux-foundation.org, catalin.marinas@arm.com, 
+	will@kernel.org, urezki@gmail.com, linux-mm@kvack.org, dev.jain@arm.com, 
+	ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org, 
+	leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org, 
+	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, ajd@linux.ibm.com, 
+	jiangwen6@xiaomi.com, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026, at 03:39, James Houghton wrote:
-> Architectures that don't define __get_kernel_nofault() or
-> arch_get_kernel_nofault() use the generic fallback in
-> include/linux/uaccess.h, which accesses *kernel* addresses with
-> __get_user() and __put_user(). That relies on __get_user() and
-> __put_user() being raw accessors, i.e. plain fixup-protected loads and
-> stores with no extra checks that only make sense for user memory.
+On Wed, 2 Dec 2026 at 17:45, Barry Song <baohua@kernel.org> wrote:
 >
-> xtensa and nios2 use this fallback, but don't quite meet that: on
-> xtensa, 8-byte __get_user() and __put_user() are implemented with
-> __copy_from_user() and __copy_to_user(), and on nios2, __put_user() of
-> any size other than 1, 2 or 4 bytes (i.e. 8-byte puts) uses
-> __copy_to_user(). __copy_{from,to}_user() do more than a plain copy: they
-> inject failures with CONFIG_FAULT_INJECTION_USERCOPY, check the kernel
-> object size with CONFIG_HARDENED_USERCOPY, and, with a later patch in
-> this series, refuse and warn on user accesses when current->mm is NULL.
+> On Wed, Dec 2, 2026 at 5:36=E2=80=AFPM David Hildenbrand (Arm) <david@ker=
+nel.org> wrote:
+> [...]
 >
-> As neither architecture selects HAVE_EFFICIENT_UNALIGNED_ACCESS,
-> copy_from_kernel_nofault() and copy_to_kernel_nofault() use 8-byte
-> accesses when both pointers are 8-byte aligned, so kernel nofault
-> accesses (used e.g. by d_path() and print_worker_info()) end up in
-> __copy_{from,to}_user() on kernel addresses. With the NULL mm check,
-> copy_from_kernel_nofault() would then fail on valid kernel memory when
-> called from kernel threads.
+> > >
+> > > Hi David,
+> > >
+> > > Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on th=
+e
+> > > area until the mapping is complete, so show_busy_info() skips it the
+> > > same way vread_iter() does, and clear_vm_uninitialized_flag() orders
+> > > the stores to area->pages and area->nr_pages before the flag is
+> > > cleared. So this race is covered as well.
+> >
+> > Is this patch already upstream or could we still add Fixes and decide o=
+n stable?
 >
-> Use raw_copy_{from,to}_user() instead, as asm-generic's
-> __get_user_fn()/__put_user_fn() do, and as nios2 already does for 8-byte
-> gets (__get_user_8()). This only drops the extra checks and KASAN/KCSAN
-> instrumentation for 8-byte accesses, making them consistent with the 1,
-> 2 and 4-byte cases, which are plain inline asm.
->
-> The fallback itself is fine and is still needed: it's used by alpha,
-> arc, csky, hexagon, microblaze, nios2, openrisc, sh, sparc and xtensa.
-> Of those, only xtensa and nios2 have __get_user()/__put_user() that
-> aren't raw. The others use either asm-generic's, which call
-> raw_copy_{from,to}_user(), or inline asm for all sizes. The remaining
-> architectures (arm, arm64, loongarch, m68k, mips, parisc, powerpc,
-> riscv, s390, um and x86) define their own __get_kernel_nofault() or
-> arch_get_kernel_nofault(), which don't use __get_user()/__put_user() or
-> __copy_{from,to}_user().
->
-> Signed-off-by: James Houghton <jthoughton@google.com>
+> It's still in mm-new/mm-unstable, so I think it's perfectly fine to
+> add a Fixes tag?
 
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Yes, the tag would be
+
+Fixes: b944afc9d64d ("mm: add a VM_MAP_PUT_PAGES flag for vmap")
+
+David, do you think it should also have Cc: stable?
+
+Thanks,
+Wen
 
