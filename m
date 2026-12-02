@@ -1,102 +1,133 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21381606A323
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 04:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC4B606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 04:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XSbucVbS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YbbgwLf3
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=MnP4iN0T;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5s3A7GTO
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfPtV5fvjz3cBP;
-	Wed, 02 Dec 2026 15:29:54 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796185794;
-	cv=none; b=OW+WSXySY47l61ryft2pIPICtnW91p6vbNEXTHBV2CniBGzF5fJ8NN4y++AJs1A4uq5fs7WXLKA0EsX6fuHQrtVr2eWuV6DS4lv0XuvKZ83dZVczXz1cOWhp5TGRlMxJ3ny34rUO9lDdUhZ0BYmjXnSgtQihlgeSbjYERqiqwQoM/Livq/qVFL1YkuG7aZkO668uiz97tW6k9Hg6UOLyJYLeZNtxSyEERDZm1m1WiAh95hxsFVCRpMThm1OQqrzxITPdowQkovpLnxO30tV81lIX5MI1WdYOtb9ver9tLqll64EDtHnpdGLe8KuWpWFuh2nkzAe/5iwFhPvIw2Tk3Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfQV34Q5bz2xQK;
+	Wed, 02 Dec 2026 15:57:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=202.12.124.157
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796187435;
+	cv=none; b=aHatU//eICw9VKb1rSt9kxTrW3qnStneOElhrxCk3pzfPTZ4HZb8F46nUyQK498nJes/jCGYqdxvKzTZ2euz2uqCbCE+Awa2zkA3xX81+bIrdm/fOBj79GjQGMGtMFKBt/qXwXrchQb2+SXb1Uylna1C3/SuqZtFpuGSyrB82OoYfkxH35UOayRZkEbeyXJi05pHOwngIkVqBaiJhNHqmE4+xPvy+DdJbrk7QiGEQ7xZPXU5f4NRFOsrGC0s1+B5LM3m/wts/u7ztNwJB8mHhjgk+ANub8QXQGQkIirX+uQIZFH/HMmvX6XwD4TLVI830dOQzyXb7mkycOFrR9S75Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796185794; c=relaxed/relaxed;
-	bh=QTMGxHIMwrbE7SOAulefsOSDuo9Cz8RqAMp4WjEqfl8=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=QUxSkWv4GWZfxDqCkFnj+Er2BnY9F8161pQl7lOZBq5R5gRM3/eW4zg8oUGnBCmI7H7w/Ie3+8nrLuSbGMR69BwDh5uspfMptgW/Nv5qZIyM5oUhJ1FMObHQHKCfishxGVMxLIwARobZWt4NrVKf91vWcGaJ5wu7YPG/KoS/XoFLptXsiANqp8B9dDaTkpq8/f1r2eH4+Fi7bH6s3E3xeDkPPtEC5w5lcl1rSfXn0/+tEJbE5Kmag1vqCMzWOnvZWKwYlwYEcSilClWhXWSL6DZeV9HAc+7BJ0WrPapFQB8hcHMTNjaVtudeQG/aePk8GPhmVta6Ep3bZuoWV1Wcyw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com; dkim=pass (2048-bit key; unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XSbucVbS; dkim=pass (2048-bit key; unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YbbgwLf3; dkim-atps=neutral; spf=pass (client-ip=205.220.168.131; helo=mx0a-0031df01.pphosted.com; envelope-from=zhongqiu.han@oss.qualcomm.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+	t=1796187435; c=relaxed/relaxed;
+	bh=rbFXT5t0LDU699iyLKxCtH15pUlx7hl+N3VCb7b7RTA=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=jyDIbR8VznDMHSOpwVjwvpXUddrjkNVxucHUBiPBc9/egNBFw/9QiAsK/xJfohM5NSUzjIAprcJTA8SDPQPIEzkG6S/G/EFSiUajABTfqszJqMC8lXFUHoKu2KijrUKS+TwMhZuGlZzZ52m9bxkdz2yFl360MowKmi6eRwTxTIZi6ynrMRjU2uqnRg6z4on2hAmvW7dLhjF8/Ahdbgh1kOXgnrCGhkmK83AsyRmlJp/eRZN8jI+KinKpLtIHUbt9mRbHS7jPpxZ9mhPPJdO7hX0i2JDcaLTs62FlhzM2oZNyYZjoJAhw7vJh552v4Syrf6JLrmn6v8DHEkXZ2DY73Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=flapping.org; dkim=pass (2048-bit key; unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=MnP4iN0T; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5s3A7GTO; dkim-atps=neutral; spf=pass (client-ip=202.12.124.157; helo=fhigh-b6-smtp.messagingengine.com; envelope-from=tomo@flapping.org; receiver=lists.ozlabs.org) smtp.mailfrom=flapping.org
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=flapping.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XSbucVbS;
-	dkim=pass (2048-bit key; unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YbbgwLf3;
+	dkim=pass (2048-bit key; unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=MnP4iN0T;
+	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5s3A7GTO;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=oss.qualcomm.com (client-ip=205.220.168.131; helo=mx0a-0031df01.pphosted.com; envelope-from=zhongqiu.han@oss.qualcomm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flapping.org (client-ip=202.12.124.157; helo=fhigh-b6-smtp.messagingengine.com; envelope-from=tomo@flapping.org; receiver=lists.ozlabs.org)
+X-Greylist: delayed 434 seconds by postgrey-1.37 at boromir; Wed, 02 Dec 2026 15:57:13 AEDT
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfPtS4YrRz3cB0
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 15:29:51 +1100 (AEDT)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22u5EG327211
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 2 Dec 2026 04:29:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	QTMGxHIMwrbE7SOAulefsOSDuo9Cz8RqAMp4WjEqfl8=; b=XSbucVbSuEJsEoxb
-	THaR5enqd+9yOxMu1caelHfea1YlgXguNOkKHiolOSyCBG0CwnSJrk0xbUCj8/DE
-	EtQ17Z0BPxJm/4cgpy2/dfuIsnh/kLHHzrNlHcTDPBVouGsdSAh91hpSdWuiSlFw
-	Mhv5oT6cWElz4hduBAcyD8EHy8lCd1y6t3y1PM1IOzCeI3gLR8TUNGK40IVU+qqH
-	YIgWoWwwtAeocrtDPpftLjERHlYJlDz86k7YaFkOsWzdbvRabpX6bveweP06pY9G
-	OVMhP+aWVocNoCbb4Bcz8HNAJGAWTDkbCxNasNG8xUTw9DREY1y/Wlkt2se8D9JC
-	maYNvA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4ky9qq2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 04:29:48 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so6139834a91.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 20:29:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796185787; x=1796790587; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QTMGxHIMwrbE7SOAulefsOSDuo9Cz8RqAMp4WjEqfl8=;
-        b=YbbgwLf3zdoAM9fqNZUanz5cvfm3Udb7W88QA5Btl6GQmiEWPPbdVEKp0OJOiee2hO
-         HST9rsTM/FhFMFqIb+SoKh8NVY65V2CzfFaO/Gn8AtrqG1LgfyYnTdSQusXvJ4cLaALu
-         XgB0vUMCIKruljD+QiYkzbO4Z48P5PlYpDSUNOcG5+/tTtizzqe0Kf0sw4ys/kGfYFhH
-         RA75Qy4V6lONwUyEkqUXcIVpRw953S5I8CEf5WREbLcKRRt0PuTlDYUi71uIg5fVqc+Q
-         wVXRC2A7DM2O/98Afu6hHzeR4If5MECvvR/l4QhR1+N9W86BPv8bZYMUn3gRjqvFFSnU
-         EUHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185787; x=1796790587;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QTMGxHIMwrbE7SOAulefsOSDuo9Cz8RqAMp4WjEqfl8=;
-        b=LVgjqxiUsnhTURSUGAyAb9SS/RZ97ve2reN9gPsrUZIHcI9VD7bsd2hb1Adu0dsifS
-         Fqh5BvOoN55deFWUhf7eAMJ6K/d9R3Lz+IrlhDONJkY/CMB18CL1CQ8SzN9IS0+s7t56
-         SIiEAoAvq+YlkwluBi3Ott/J/jBDkDFj4yJRF9GJB80KvmvSWw0TZDwOqORxseRQ9KMD
-         VBsT0WIVghT1eYqm8gPdv1RbU7KbfgEtXCnf9JQ7Jjr9StRHSgnHhl5k4fTdzRq9D7us
-         gmOuyAAX2LImGZDOZ9n6364keKUtt4WYEoOWFIHE2tvnFh/Ea3+8ng2QaiVStcRObI3L
-         KO3A==
-X-Forwarded-Encrypted: i=1; AL+hErFPYkPBiVXPkmzOSpYl3jbsF6Uja4pbkHbP1GCFYQn73WVCHsaaby1PJqOn0Qa4IrdJ7ZDeRAv80Apr1NE=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8+Ed2E0CLj9fY1I1OJ3AAuLonb6Bwwri6UTehIh4tPRuCVNuTw
-	9uWLmylqNQnvMsGOa9jVC+5Lelds0yG5c9q/Nfjd48Z7o3g9LatGSG6a1RpyxK987SGDeP1O/h6
-	9C4yQbQFYzFkbC5s0AVx7S9YyPlyl5Y1Bu4bvdpABQgmkCCefBn5JUzbVorpZxboHQtRy
-X-Gm-Gg: AZFdTZd6ZhE3yhjZb//W7Jb4tpdc5w8bKDc7danuvXGnDck6xQHdzLZyhZaUhHAazN2
-	XWYwnou95tqV2RMsr8XeX7sMuPB1YD5q7CN1UDS9fQiJnsh6Ls7DxU6qPX+9hQkctBiy2GEUcCK
-	1crjOWeJU2OjC3RgS/BhcbiHAlH+IX7VsutirZixm49501joWixqf+/VFRayWky4niwgydEJc5A
-	Ezfw6kbS52x7iqx/PUUQvBpO0SGyvejH7YU8lxNUb0ExcTpoPEQ3MZglWgSRi7cEpLj5x87WqD/
-	Qrh3MdL7QUof2UrlYZazXGs9Nyg5Bp0KNGVTmUnfU9gXOZAPgkU8BLXEt/tbC9fBLPCJjBYoZUW
-	ncYSpJFZMVwAK+3dkgrvcQm+MaEdVL79o5r0ckt35ul4QY8ZjIPgLwZPKlh84EhHMusLSTcSkdU
-	XkF8NwynuPIilm0/xrQiQkDBjuyfnO5esslqCDaWLQdu0=
-X-Received: by 2002:a17:90b:52:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3b4f457a24amr26555696a91.9.1796185787252;
-        Tue, 01 Dec 2026 20:29:47 -0800 (PST)
-X-Received: by 2002:a17:90b:52:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3b4f457a24amr26555669a91.9.1796185786722;
-        Tue, 01 Dec 2026 20:29:46 -0800 (PST)
-Received: from [10.133.33.245] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b420e1307csm59683803a91.7.2026.12.01.20.29.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 20:29:46 -0800 (PST)
-Message-ID: <d547d712-4c74-4748-910c-cee20699040d@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 12:29:41 +0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfQV15kJCz2xGw
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 15:57:13 +1100 (AEDT)
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 936127A00D3
+	for <linuxppc-dev@lists.ozlabs.org>; Tue,  1 Dec 2026 23:49:56 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Tue, 01 Dec 2026 23:49:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm2; t=1796186994; x=1796273394; bh=rbFXT5t0LDU699iyLKxCt
+	H15pUlx7hl+N3VCb7b7RTA=; b=MnP4iN0TMQ96GoOtMrRZMv+abV+/eOX4Ryk16
+	UW/IQtNluMATy3qPdkc4tDoLiGhGBNFbsQ6gr8PZgEG6WWQDYE9FaTUYU5U2vThr
+	GBXsM6Q3Lho5+lBSZ6yZXwMmVEhqqMoAnI/PtN7MaU+xlCU7QqdgIqXf+WpEGU5R
+	EfimVnVVojwdW+6pttsbiJrSHBaqHujFnY5nHLqMq8+av+/UYTtnFlBAfP9GGSdS
+	Ai7k/NTxuq0AMRQUruLT5gwFIaEP7Sf37BHGkVllDG3sTHjrr/v58YkO/w85cJtf
+	AZwR5jutIUuPQq1mLa5E/0dEH3ULBK/DZN6Ss1JWARPULEuTw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796186994; x=1796273394; bh=rbFXT5t0LDU699iyLKxCtH15pUlx7hl+N3V
+	Cb7b7RTA=; b=5s3A7GTOC3DBFzYcJf122q+bm5OIXZ1e5gNOc033STDZATy5RVT
+	MAcm4Oc5MabNsat4xtLezZTcpFd0Ayt0teFuWQ9EqrnAso7VFjBxrDQxx1zpg0TW
+	ttEbDwQ99uurAHaTgJJJtSoQRIPvsApNCOM3SYhl6iZop2feb/jbUm0jhmVVjyx+
+	mh9HSWLIR222K+B9EK0zO1bu4zKZV6rPlK6lRFepwfhC8aFSI6oysJwcE+VLnfts
+	z7HKtRZH0HgXtTYWcX7KSPgw92o3wCB4p6aUTwCFQFUD3RHx1A1Anl6Ae+a/2YU0
+	yh5KmjNBONKwAoOO7Hsxcxz2sGJKszbEhsQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796186994; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
+	s=fm2:rsa-sha256:nKLSbgcFNqfzcEmsA2l0UL1siybfxzfUOZqzApv5pkCz2kr
+	9SA6IypO9f4rntzh/PcOx8qT99o0vYm6FCmnkmlhpsPj+wpU22hQ3u+PmL09D6uh
+	6MORhiUBezPiQtotOfDIhOMyDzZLIRTPO9W4mZon/P5iZ1kbp79Rz/h+za/oRAdN
+	LrYKba5TOMr7PG/U/HAU9pem5MsmZB/M0ahfTSbPUqaNd8LvotoGr4kPealHPjTi
+	9HcE94m/UnLYgpk1YDktdcVEUuiKMmCjw+M/VWrVPkWu5AtuzA3a9644k7/avX6f
+	98vDuHL8PQX5sfeDdOOEnNtVtz19woRe3DqGAgw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:d0bqbQVujxAU1gRJE9xmr7KIqO44/04ra8sc77cX8r0=:+e3N8PJCCBNqCUMH/VBCiQO9bgWciCO5u7dWmCq2siw=;
+X-ME-Sender: <xms:caMPa_3tOdlVGficKw_xNUHTkVpOMF7ZQKotQkxLfU8e4-AEKZFzFA>
+    <xme:caMPa98hmnVeCVkQ-SeSq9mpr_Y9znhThNvfQ-kFv2PFsSAOobFl46mLfbyDWU4vc
+    fxcNAiq8_EkBD4jYvRC45uwh6LEb2tePoyUqSLr2YrCUmJ4qlJIGIc_>
+X-ME-Received: <xmr:caMPa9PMen9_Ub_mfHslNgSGnFwJyRk5W1kIonuPo2OWL_14jfX0S9qsuW1OvQ6G_KoNHdQhdA23vEsBUpI>
+X-ME-Proxy-Cause: dmFkZTFahoMMV8IcBu3choQ+suFmfbp7yZd6guthAB5DgcTcHx7dA3Rz2Pl4ljWdTg+MBv
+    W1aQ0KjjeHr8u8VVxf0O0dFiGbcsJhD0EEqBr2rp9Yuw5ly79NZyaxMGByCbl/kB9GRMa7
+    UNDQcCj/H68q0pvqf5DWDwmWNU/IhzzHpsvjk3v0gguvtAPdgdoXdkNB3wkV0/Lbz9mkr0
+    f7Fji3gKEjSm8cD+rXilx7IoxTCic/ETXH3OnkQEfHhmb6ad08nt1JpX0aVGqP6xCanQBN
+    2MMCU2G9f+nIEAF6u55S+Ah8i7lkIWS8Gq88FvRCG1tcieRTpGpNT35SuE9ulkuS1KyWX+
+    0ywrA57HRUmt95lu9KHWTysw0f0BiTEyXogpPFNzkgpgQ2uh2OMS3yiEP9Xm76iyUPswY9
+    f1Gb745E/lkL+qf/tigxxjaRov+oQ6P6We7PNEJuhXxq3KIdYeJEEXbQW0RiBBedLZD/eo
+    MRtldjqGYrATxTB6bj3KNlY2cpYn/aOmmy6E1d/SiB/3upyrsLPN9BsOmdHJxUa07QXIii
+    4apUa4DTfLtFJkxav6+7GVQeybtUCiefExse5f0KkFHQiOIRNQ1lXLclYAfFmR/Ai7g8sb
+    wi+m/r4TRO13CtZT3C0HiywXBCvNCw1NgP4kEg0kB6e6uXs64DhZB4+5zUdw
+X-ME-Proxy: <xmx:caMPaxB_g0-0vBojbNVtsF67-e9J7oDksETENDE8PTQYyEALG9bgnA>
+    <xmx:caMPa_NObTg66UAoV9SdOBbv3ZVAz87JYPY5GjLaUMuyaEP5uoPqqg>
+    <xmx:caMPa3Y1VxCPlZ7ip85JKYavDcBDcwkzjtYFGtcjYmULqhyBfHUTeg>
+    <xmx:caMPa-OCQgrIKjbGYm42p0ne2_sb8QFzBYhyR2ne2n7J0Fn1BHGoLw>
+    <xmx:cqMPa7OUmbzOiSJRXU-OjOHRUG85X7CPt_G0IaPZMtMX8bUsAHbtfIRt>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 23:49:48 -0500 (EST)
+From: FUJITA Tomonori <tomo@flapping.org>
+To: ojeda@kernel.org
+Cc: a.hindborg@kernel.org,
+	acourbot@nvidia.com,
+	aliceryhl@google.com,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	chleroy@kernel.org,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	gary@garyguo.net,
+	linkmauve@linkmauve.fr,
+	linuxppc-dev@lists.ozlabs.org,
+	lossin@kernel.org,
+	maddy@linux.ibm.com,
+	mkchauras@gmail.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	tamird@kernel.org,
+	tmgross@umich.edu,
+	work@onurozkan.dev,
+	rust-for-linux@vger.kernel.org,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v1] rust: bug: use the WARN_ON() helper on powerpc
+Date: Wed,  2 Dec 2026 13:49:15 +0900
+Message-ID: <20261202044915.1463133-1-tomo@flapping.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -110,131 +141,89 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq: powernv: Free the P-state reverse map on init
- failure and exit
-To: Haoxiang Li <haoxiang_li2024@163.com>, rafael@kernel.org,
-        viresh.kumar@linaro.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
-        npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
-        sshegde@linux.ibm.com, ego@linux.vnet.ibm.com
-Cc: linux-pm@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261201160733.3570549-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261201160733.3570549-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=O8ysLx9W c=1 sm=1 tr=0 ts=6b0f9ebc cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=Byx-y9mGAAAA:8 a=u4qEaS1aASXs1O_aDccA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAxNyBTYWx0ZWRfX+XB1K5NilptP
- BRvQSKl4VGNrSSTw//e03AKbnWK+7Tdqjnd+R6w3s54Biz86aai+ORof3LKEfAXgtzpecbRqbah
- UAyAbwyb8RlR3eHBVEhc7FYMUcwVRo4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAxNyBTYWx0ZWRfX7ClwIL6+bwjP
- 4GKj+eFR/d7PBBJYgkD1Q+kNb8crhWWxzhjq048rEE2K0rbgUfSUQCFATn4FWUrPXAHFv6H3Lcd
- KSg3GQ11PjI9FS8jTom1XxOr0Z8BbEJ/EvRiyrvklPIG9QRhzJT+Pp+P8TxOTNsI83INKyaf6MX
- HnR6OnQ4K3iLN0nbcX/d1NJiAgLmItftpEBDJy6MExmXFgLI+lfX/M+kXYKt1sNVQVMOJosR8pf
- cDHA1UhWNERsWhjrMNcoo8V9MYLZRREaeKFsnBdf7W8WoxGx3eqsFkeT9hFWpmurjPBMNq5OXz1
- qMcdF08Mnbo0lzrVCZLpjdeRyfckRP3FnFYiwyB15nsKG+dqO6co7upHSGvOU1othQPzqnp8Bgs
- pquzndfSRgLEbArRzOkUPIZf59Mwx9+0Ekx7/aIByNls1HHheW73UFbInCprb3+HLvpPJK2WEdI
- f3VSurGKRX822QE0Kow==
-X-Proofpoint-ORIG-GUID: n3C-JcaiwVYYoVuU6WOhNNRn4vUcRiwo
-X-Proofpoint-GUID: n3C-JcaiwVYYoVuU6WOhNNRn4vUcRiwo
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020017
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/2026 12:07 AM, Haoxiang Li wrote:
-> init_powernv_pstates() allocates hash entries to build the P-state
-> reverse map. These entries are leaked if allocation fails partway
-> through initialization, if subsequent chip initialization or cpufreq
-> driver registration fails, or when the module is unloaded.
-> 
-> Add a helper to free the reverse map and call it on all relevant
-> initialization failure paths and during module exit.
-> 
-> Fixes: 332f0a01f0dd ("powernv-cpufreq: Fix pstate_to_idx() to handle non-continguous pstates")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 
+Commit 73b741adb264 ("rust: Add PowerPC support") allows CONFIG_RUST=y
+on powerpc. But powerpc does not define ARCH_WARN_ASM and
+ARCH_WARN_REACHABLE, which warn_on! needs, so the build fails:
 
-The leak fix itself looks correct to me.
+  error: no rules expected `ARCH_WARN_ASM`
+     --> rust/kernel/generated_arch_warn_asm.rs:1:28
 
-This is a pre-existing UAF: work_fn(powernv_cpufreq_work_fn()) sends
-throttle_check() via an async IPI (wait=0), which can run after
-clean_chip_info() frees chips[]. d0a72efac89d added cancel_work_sync(),
-but that does not wait for the IPI, so the fix is incomplete.
+Until commit 59cf3a5bda61 ("rust: sync: add SRCU abstraction") added
+a user in the kernel crate, only binder used warn_on!, so the default
+build worked. Now every powerpc build with CONFIG_RUST=y fails.
 
-It seems that this patch slightly widens it: a late IPI that races with
-free_pstate_revmap() can now also touch a freed revmap entry. It might
-make sense to fix the IPI issue first (maybe using wait=1, though that
-needs to be checked) and put it before this patch.
+Use the WARN_ON() helper on powerpc, as LoongArch and ARM already do.
 
-Please consider if we can fix it first (maybe using wait=1, need to
-check) as patch 1/2 with this patch as 2/2.
+Fixes: 73b741adb264 ("rust: Add PowerPC support")
+Cc: stable@vger.kernel.org
+Reported-by: Link Mauve <linkmauve@linkmauve.fr>
+Closes: https://lore.kernel.org/all/as08wgiYOGOx5Jzo@desktop/
+Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+---
+A patch that adds ARCH_WARN_ASM for powerpc was posted [1], but
+it has not been merged yet. This patch makes the build work until then.
 
+[1] https://lore.kernel.org/all/20260922054311.906816-1-mkchauras@gmail.com/
 
-> ---
->   drivers/cpufreq/powernv-cpufreq.c | 14 ++++++++++++++
->   1 file changed, 14 insertions(+)
-> 
-> diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
-> index 9dee341b407e..b32cccd27b5c 100644
-> --- a/drivers/cpufreq/powernv-cpufreq.c
-> +++ b/drivers/cpufreq/powernv-cpufreq.c
-> @@ -1108,6 +1108,18 @@ static inline void unregister_all_notifiers(void)
->   	unregister_reboot_notifier(&powernv_cpufreq_reboot_nb);
->   }
->   
-> +static void free_pstate_revmap(void)
-> +{
-> +	struct pstate_idx_revmap_data *entry;
-> +	struct hlist_node *tmp;
-> +	unsigned int bucket;
-> +
-> +	hash_for_each_safe(pstate_revmap, bucket, tmp, entry, hentry) {
-> +		hash_del(&entry->hentry);
-> +		kfree(entry);
-> +	}
-> +}
-> +
->   static int __init powernv_cpufreq_init(void)
->   {
->   	int rc = 0;
-> @@ -1142,6 +1154,7 @@ static int __init powernv_cpufreq_init(void)
->   cleanup:
->   	clean_chip_info();
->   out:
-> +	free_pstate_revmap();
->   	pr_info("Platform driver disabled. System does not support PState control\n");
->   	return rc;
->   }
-> @@ -1152,6 +1165,7 @@ static void __exit powernv_cpufreq_exit(void)
->   	cpufreq_unregister_driver(&powernv_cpufreq_driver);
->   	unregister_all_notifiers();
->   	clean_chip_info();
-> +	free_pstate_revmap();
->   }
->   module_exit(powernv_cpufreq_exit);
->   
+ rust/kernel/bug.rs | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
+diff --git a/rust/kernel/bug.rs b/rust/kernel/bug.rs
+index 3b40b0bd37b5..4e4e370237f7 100644
+--- a/rust/kernel/bug.rs
++++ b/rust/kernel/bug.rs
+@@ -9,7 +9,13 @@
+ #[macro_export]
+ #[doc(hidden)]
+ #[cfg(not(testlib))]
+-#[cfg(all(CONFIG_BUG, not(CONFIG_UML), not(CONFIG_LOONGARCH), not(CONFIG_ARM)))]
++#[cfg(all(
++    CONFIG_BUG,
++    not(CONFIG_UML),
++    not(CONFIG_LOONGARCH),
++    not(CONFIG_ARM),
++    not(CONFIG_PPC)
++))]
+ #[cfg(CONFIG_DEBUG_BUGVERBOSE)]
+ macro_rules! warn_flags {
+     ($file:expr, $flags:expr) => {
+@@ -49,7 +55,13 @@ macro_rules! warn_flags {
+ #[macro_export]
+ #[doc(hidden)]
+ #[cfg(not(testlib))]
+-#[cfg(all(CONFIG_BUG, not(CONFIG_UML), not(CONFIG_LOONGARCH), not(CONFIG_ARM)))]
++#[cfg(all(
++    CONFIG_BUG,
++    not(CONFIG_UML),
++    not(CONFIG_LOONGARCH),
++    not(CONFIG_ARM),
++    not(CONFIG_PPC)
++))]
+ #[cfg(not(CONFIG_DEBUG_BUGVERBOSE))]
+ macro_rules! warn_flags {
+     ($file:expr, $flags:expr) => {
+@@ -106,7 +118,7 @@ macro_rules! warn_flags {
+ #[macro_export]
+ #[doc(hidden)]
+ #[cfg(not(testlib))]
+-#[cfg(all(CONFIG_BUG, any(CONFIG_LOONGARCH, CONFIG_ARM)))]
++#[cfg(all(CONFIG_BUG, any(CONFIG_LOONGARCH, CONFIG_ARM, CONFIG_PPC)))]
+ macro_rules! warn_flags {
+     ($file:expr, $flags:expr) => {
+         if false {
 
+base-commit: 82d8023ec40420ed61d7a96a173ef862741f1753
 -- 
-Thx and BRs,
-Zhongqiu Han
+2.43.0
+
 
