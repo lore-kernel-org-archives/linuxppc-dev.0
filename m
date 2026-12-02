@@ -2,50 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581A8606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2393606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m6AJ5OXm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfjRL0PH9z2xmV;
-	Thu, 03 Dec 2026 03:10:54 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796227853;
-	cv=none; b=RoC/iAvcuNO4MTGgi+7VVy79hAOmi5V8hAtiXHDjvuAydS4usCx22bxM6C7k9RlmUTEi2NVyzg7lv3kDwHpd+vXFfKLK5wLrZTsWHbXhW9VHQBTKf0H7Sw7D3+jzsgLE83WZLOrHl3eqSBbDSlwF2K549wMuic7226J7Aq/5PWqfDlo5BP1MQDk7DGUFkgf7dOPsN11laA1Djl/3/FfnL9Fgw8Vey1v7rmRD/BQ4mHBztw35yOwvX8KbwmiojPZ+QPrjEyPrExY2Z3PDEtl6S8sk5SLPpAu138Tbbc0RU98Co3zbxn6ZeVm8rXXp6qsfMwsOjFrvbjvLWrVkq4qyJA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfjcw3FD7z30WT;
+	Thu, 03 Dec 2026 03:19:12 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.7
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796228352;
+	cv=none; b=hVEbr57Nn+1Vm/+ajTYUzZrUaENBsHaEKw4Ctuzr3HD/sI8WIErYalzRPc9VjmhQ4B9pH6c4KIVfbws9sU6hgL8TxE/WtZTeCYkv3e5g73C4X+8lbzfBvpUD4Qem38nQtJXtMYq/A0Ch5RS//jsu/UUwllV9DkiVfyVChXJU7hAb/WOcQqqaHfBV/7oOja6K59IEmioKWot48LxBBqgJIU1DkmFAqQGKWPjfLiqqlE7o9LYNQwgvueQVlO75hy0L/q2Oe9nJBvaGqq53m6HLNRf9e9MFnhQAdHtgkUngAEs8hw5lA/T+VsRIOUwJyIRvm++I7tWHDzoAya2anWhTVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796227853; c=relaxed/relaxed;
-	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
+	t=1796228352; c=relaxed/relaxed;
+	bh=82Z5WQJ6i13NDUwm2kNzIbAIFbYy+jrQywfSIkQ/chs=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=hf4jgp4mes8b7Vc8s9omP7InB2ye0d1FNoZb5+pl4K7rUSpd9A2+uY8vJvZzxqdBXC0k090wr06oXbEBxu5BPFLTVYZ8zaOuH443d0fsEdnL4a46FUe7SEl8V6p1kvMU8ukxI8TNSGtzunkLECdwyy5hVeT9OoLKyN4Yt/ruJEgO51OMY9e6kSms/9CNo3Suz/C5cxh1v8uxuqTrYJi81LrjqBXu28ek/MXXyHQc6rpIhY5T52VztT5C7dIvwpej0A5AOKtbRCbqZukd+QaqHbjLCCIj3Fi9xxiQaE/Cqz8EDov+8Dz/N5PN4VQU1n9LkmZHfWMZc7IoUGFseXiyDQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	 In-Reply-To:Content-Type; b=ideL5IvOA9zlbiBAC2wD1e+/v2ytmqXG/RLtEe90qUq3vZO7sTKemt9umci8x6fNSVqip9ws3/SCs59uaXFnksYL4Qe8AEv3vajI82QIiePTAV5w1mWscgpAtoSK+lRJGMix35lIqSKogdbDwfEhYSkraWRmW8dGYO47+OFrnv7hGgRQ3Y20CxK4EOifSwPBI8gTGY/pINpfHQ0PNNsvyk18n59Xe83knT7+6NkW5zz4ytVTikIKKtnyzxbZFTCnRnG3GP62OuRcJd801cvddT5XZxLoxSBl06P6SrgnYXUe8VGo3CsqgsWbmLlkzqNcUjEUHEkSNcjqpLrBAgWRiw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m6AJ5OXm; dkim-atps=neutral; spf=pass (client-ip=192.198.163.7; helo=mgamail.intel.com; envelope-from=sathyanarayanan.kuppuswamy@linux.intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m6AJ5OXm;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.intel.com (client-ip=192.198.163.7; helo=mgamail.intel.com; envelope-from=sathyanarayanan.kuppuswamy@linux.intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfjRK20fKz2xlk
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:10:53 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B758A4137F;
-	Wed,  2 Dec 2026 16:10:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049141F00893;
-	Wed,  2 Dec 2026 16:10:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227850;
-	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AakGL98xGF+w8QmFS+Vzqx3f1MWVJL7/57i5OwfJf3AOEUtKo3uB4YRNHaDJzcr2J
-	 aOGIpEvGWh86ARzXOuyPgqqKS11Mf6KMZekxzTxaGn/fOdq0Q+Ih/rTrnG47Am4wBX
-	 0eneGi739ZCMEW8U8Cb+z5Bvlr0Mq11UO42YO1OGOw4WlEQf2J1wzHohwuIoPQIWBM
-	 ZXFsKCcsCcnKszguiL+TXSHsVsUwKKGI8X6NVlCy86hkx+fbfOIbuDhsQxk9bosUEY
-	 bZpqMH+qaNAW/N8BrJloLyNf/9ORZlsi0usjazJFLukdFUIENgofy0Y7vfha68ryWg
-	 imS2TwC4/Yaiw==
-Message-ID: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-Date: Wed, 2 Dec 2026 17:10:38 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfjct26Yhz30WS
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 03:19:08 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796228351; x=1827764351;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=82Z5WQJ6i13NDUwm2kNzIbAIFbYy+jrQywfSIkQ/chs=;
+  b=m6AJ5OXmpUoCVO0M5Tabvwha55fu2YyiG+MY6bLm+TWE23cCrE8nC0z9
+   xYg3kfPPI2s+lteDpoGrhcoZsLEdMqrjWW15n5gu5cIN9XEHeia5Z8Dl9
+   CbyLmZdXFm+yMPXE1i5dGJQWFZxDuMHzthlsJTT0j0GHlns2w/5O0Nm0g
+   tmLmdBGgB5ylsXU36m+uPt4+j6tO2zL1uF/n1c4sVV48Z5tPs/f3VuN/H
+   U2U26pu9qN+1XxW/8LOi2U/Qiy42fIx1FNQEREjprQd+yszyhjoubnCe6
+   swRya8Zjl+Rrfci4SvrN7ordpXnyhcYP9WymOAx7puQhp9b0MjSZm/1sr
+   g==;
+X-CSE-ConnectionGUID: UQ5v8a/CSQ+INzk8DuqM3w==
+X-CSE-MsgGUID: tVVCkwa5SqquijaZPoizeA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5004700"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5004700"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:19:06 -0800
+X-CSE-ConnectionGUID: B/EaEWZKTsGBsa3Zuu9Iqw==
+X-CSE-MsgGUID: fr9fsISkTvi96obPtXLCOw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13389129"
+Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:19:05 -0800
+Message-ID: <dd2d5f0d-5a18-4077-bd18-669dfec5815c@linux.intel.com>
+Date: Wed, 2 Dec 2026 08:19:04 -0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,73 +71,99 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
- accesses without an mm
-To: James Houghton <jthoughton@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
- Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
- Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-13-jthoughton@google.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261202023920.595207-13-jthoughton@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+Subject: Re: [PATCH] PCI/DPC: Document spec update on Surprise Down errors
+To: Lukas Wunner <lukas@wunner.de>, Bjorn Helgaas <helgaas@kernel.org>,
+ linux-pci@vger.kernel.org
+Cc: Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>,
+ Yazen Ghannam <yazen.ghannam@amd.com>, Keith Busch <kbusch@kernel.org>,
+ Maciej Grochowski <Maciej.Grochowski@sony.com>,
+ Sizhe Liu <liusizhe5@huawei.com>, Yicong Yang <yangyicong@hisilicon.com>,
+ Sourabh Jain <sourabhjain@linux.ibm.com>, Oliver OHalloran
+ <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org
+References: <b52d25c02c4268d2f832b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de>
+Content-Language: en-US
+From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+In-Reply-To: <b52d25c02c4268d2f832b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-Le 02/12/2026 à 03:39, James Houghton a écrit :
-> __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-> access_ok(): they rely on the caller having called it earlier. That
-> earlier check may have happened in a different context, e.g. KVM checks
-> a guest's memory slots when they are set up, and then accesses them
-> through __copy_{from,to}_user() from whichever task happens to run the
-> vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-> these accesses.
+On 12/2/26 04:04, Lukas Wunner wrote:
+> When PCIe r1.1 introduced hotplug support in 2005, sec 3.2.1 was amended
+> to state that a transition from DL_Active to DL_Inactive must not cause a
+> Surprise Down error on hotplug ports capable of surprise removal.
 > 
-> Add uaccess_should_fail(), which combines the NULL current->mm check
-> with the existing should_fail_usercopy() fault injection, and use it in
-> place of should_fail_usercopy() in __copy_{from,to}_user() and
-> __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-> should_fail_usercopy(), so only add the NULL mm check there, rather than
-> start injecting failures that some of its callers don't expect, e.g.
-> __wp_page_copy_user() warns if the copy fails twice.
+> But when PCIe r3.1 introduced DPC support in 2014, sec 6.7.6 was added
+> which states that:
 > 
+>    "Async removal may result in a transition from DL_Active to DL_Down in
+>     the Downstream Port. This transition may result in a Surprise Down
+>     error."
+> 
+> I raised this contradiction with our representative at the PCISIG Protocol
+> Working Group.  He noted that DL_Down is likewise nonsensical because it
+> is a Status Output, not a State (sec 3.2).  The PWG recently approved the
+> following new language for sec 6.7.6 as erratum B157, which will appear in
+> the next revision, either r7.1.1 or r7.2:
+> 
+>    "Async removal may result in a transition from DL_Active to DL_Inactive
+>     in the Downstream Port.  Error handling for this transition is defined
+>     in Section 3.2.1."
+> 
+> Commit 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+> changed the DPC driver to handle Surprise Down errors per the old language
+> in sec 6.7.6.  This was needed for AMD Epyc systems.  No Intel system is
+> affected.
+> 
+> Document the spec update in the code comment introduced by the commit to
+> make it clear that the old spec language should not be followed by new
+> hardware implementations.
+> 
+> The functionality introduced by the commit might still be useful beyond
+> systems which adhere to the legacy behavior of sec 6.7.6:  Sec 3.2.1 does
+> allow Surprise Down errors on non-surprise-capable hotplug ports.  pciehp
+> binds to such ports and handles removal on Surprise Down.  It makes sense
+> for the DPC driver not to interfere with pciehp in such cases.
+> 
+> Fixes: 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+> Signed-off-by: Lukas Wunner <lukas@wunner.de>
+> Cc: stable@vger.kernel.org # v6.9+
+> ---
 
-Instead, shouldn't we try to get rid of this unchecked user accesses 
-completely ? Linus started already to try and get rid of __get_user() 
-and __put_user() completely. Shouldn't we continue in that direction ?
+Reviewed-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
 
-Christophe
+
+>  drivers/pci/pcie/dpc.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+> index e030811..5538dde 100644
+> --- a/drivers/pci/pcie/dpc.c
+> +++ b/drivers/pci/pcie/dpc.c
+> @@ -374,8 +374,10 @@ static irqreturn_t dpc_handler(int irq, void *context)
+>  	struct pci_dev *pdev = context;
+>  
+>  	/*
+> -	 * According to PCIe r6.0 sec 6.7.6, errors are an expected side effect
+> -	 * of async removal and should be ignored by software.
+> +	 * From PCIe r3.1 to r7.1, sec 6.7.6 allowed Surprise Down errors as
+> +	 * a side effect of async removal which should be ignored by software.
+> +	 * Newer revisions point to sec 3.2.1 instead, whereby Surprise Down
+> +	 * errors are blocked on hotplug ports capable of surprise removal.
+>  	 */
+>  	if (dpc_is_surprise_removal(pdev)) {
+>  		dpc_handle_surprise_removal(pdev);
+
+-- 
+Sathyanarayanan Kuppuswamy
+Linux Kernel Developer
+
 
