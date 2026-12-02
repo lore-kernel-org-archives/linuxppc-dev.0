@@ -2,68 +2,68 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EBC606B7FD
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9332606C3FB
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  2 Dec 2026 02:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IbpwecRA
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KA8lyM/f
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfMRF5NS9z2yMl;
-	Wed, 02 Dec 2026 13:39:37 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::547"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796179177;
-	cv=none; b=Y8psCtpe4AqFkWfBLc+qY2MrKEy/YyVU0u5fyYFubaO3j8wm8b3G9xhhcPzKe7HU3SL42d1ivYVYugIEJk0e2Hr/ZPe4hsmbA3DCqOMnJdr8Xg1wfnFkeFY7yFhwUn32lkhjRciRXPDqr6pEmv3rnlI+pDGOy5rHy7bVXTkouzk1E3fJJZWP07AuMYT2rFRWg/vT5qLB7ZFtX5blxELk5/bkzUmcqW5dJa3U0DhWMu5vdqhG3FYiaAgMxCpNMM7azoVeVwq1Zw4G4tr5w1SQ/MElS4Os4t3cIQ3SEapDMgBK6O8Hkws/ZsJgov//wrg438BJ11Ww/aobahzj5AsZeA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfMRH0Xs4z3fBf;
+	Wed, 02 Dec 2026 13:39:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::647"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796179179;
+	cv=none; b=ZC5WrFgc3tHJ+Ek9lVWrlBskOPY1q8NJbOuhOh2624bWBIsLGPuU8ZM10qorCOp74BbowE63fH8E4wMn+ZyaRn7ataYTlN8rCZHOUZvxA6lTD3HeES+y4rlP2aacr+mkapzbpeuHbePQm+nTFKLh0tmKotr4kouwyc9p5Mv7xzN6P/ADoArEWnFmPlswvoDIzlQTnb0gPv0FkL+CCR9hfrdC4e6LHLgsgQFYIN1aeuk+5B8P5r3Nxubbu31STl5POpiuG0+QZErJrP3Hf/4T/DA+Tc77fxqnV+838iHHp3AZrF97COrGoZ4fdZUQA5T9DR6qF/f5LaeMpH24zHEz+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796179177; c=relaxed/relaxed;
-	bh=3uXIVrX8BEny3n8isWbyFCZpXQoSk0AEcS3T7yrtU/0=;
+	t=1796179179; c=relaxed/relaxed;
+	bh=vGR2T8bmQigorWaWi0H/3t/L8Ok3QHm5tkAKSaLx8/0=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=F39dM/TSJQzFtZEnABZVbwWZypWinMGrdY8hlppqlgEAk/3l1ZD6uMshhjDlgOXt9OUp7gI/PXFqxA4krUPyClIlYLnPAmKD5x8J/rclSyx+Jj6QXN9rwDkJ6psUlO/l3C3Yv+L5XL2UL7rIZZp8qBye2fQzSwjV/ML0kBqBIiJ7otRfHexVwZqdeQPyDTeR1kSrp+rrdMZx7/7fGGFYs5+QmFwkCFLp3WhGPZkidR3zfgq84IfRSlj8AJ0HY6ql5sVSdLAilmO1pjW9ZGNujVVP8GA93OZ9PjE9mQ02wN29YlLOFBqNZJPawNNGaaYR2abH8tRlV4gYwARFqRAUog==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IbpwecRA; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::547; helo=mail-pg1-x547.google.com; envelope-from=35oqpawokdi00ay5bxya54x55x2v.t532z4be66t-uvc2z9a9.5g2rs9.58x@flex--jthoughton.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--jthoughton.bounces.google.com
+	 To:Cc:Content-Type; b=oIndpbroQJSjd2A3Sc6+afQWMhCow2M2YItBXtGbLOlL7efXdFAATOhW5ca9O9ZDNwtNWjJrsRlJ2Tr1VFxrQ1DDn/1wNVqxDOC18m38UPQyaCwzpDTbyT7gKGhsgyinH++hchevc/4S+aokVB8IVv3m9b/kXU9avjmBobGkqw4AEIXllb07tsNqezp+e+/1+6CRf7dupP/Qg9L7pc2s531X0mJTol2qi7UJQGGxKGA/cQNAHWyCMYv4LWgChdPPQtPQZez5U9fEx0ewtBqPIDX1WKumdXUzw+gSWRdLmPLxiGA/K/dxjn0kxLbOGT7XctZwxlUiCTWvQNcTjdQf7g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KA8lyM/f; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::647; helo=mail-pl1-x647.google.com; envelope-from=354qpawokdi41bz6cyzb65y66y3w.u64305cf77u-vwd30aba.6h3sta.69y@flex--jthoughton.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IbpwecRA;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KA8lyM/f;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--jthoughton.bounces.google.com (client-ip=2607:f8b0:4864:20::547; helo=mail-pg1-x547.google.com; envelope-from=35oqpawokdi00ay5bxya54x55x2v.t532z4be66t-uvc2z9a9.5g2rs9.58x@flex--jthoughton.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-pg1-x547.google.com (mail-pg1-x547.google.com [IPv6:2607:f8b0:4864:20::547])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--jthoughton.bounces.google.com (client-ip=2607:f8b0:4864:20::647; helo=mail-pl1-x647.google.com; envelope-from=354qpawokdi41bz6cyzb65y66y3w.u64305cf77u-vwd30aba.6h3sta.69y@flex--jthoughton.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x647.google.com (mail-pl1-x647.google.com [IPv6:2607:f8b0:4864:20::647])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfMRF04DYz3fBf
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 13:39:36 +1100 (AEDT)
-Received: by mail-pg1-x547.google.com with SMTP id 41be03b00d2f7-cdb96533adfso7670264a12.3
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 18:39:36 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfMRG38Rrz3fF2
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 13:39:38 +1100 (AEDT)
+Received: by mail-pl1-x647.google.com with SMTP id d9443c01a7336-2f04561ee04so72632095ad.1
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 01 Dec 2026 18:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179175; x=1796783975; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1796179176; x=1796783976; darn=lists.ozlabs.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3uXIVrX8BEny3n8isWbyFCZpXQoSk0AEcS3T7yrtU/0=;
-        b=IbpwecRAPgCOTPwLG+MwoZdls1hq00G/bH2CeansgGYvc2964+BrFk4wWmA8HiPb5R
-         jci422RljPxqrbQhKmNiGnI4C5F0gJVLZgldk/RHk89A/YN5A95/DhChHDoXToGU3Ini
-         b6tLIBAT/XZ1oSecUUUE31bTFOS0UvLfIq3h8vNQ+fzgbpPynuRU1Qc2EoUXe1dHcadD
-         VOqhp5RaBeBfKBCZwQb1qlskhdFLvZUOEabG7hpTKsFItN9lOm5mxRiG0TErBU5v87VX
-         cABbKiNmqjiE3+vBdYjaRGoQ+3KzaRuy/8jgBa/ZTgvJ6PccOUzUx18zXsLjr6Rsp4bU
-         7BQw==
+        bh=vGR2T8bmQigorWaWi0H/3t/L8Ok3QHm5tkAKSaLx8/0=;
+        b=KA8lyM/fXr/+qS+NU5LDi6ZgM2aIiNfRZLW8L9zRhwYAsnmFCecYbvJ2t4r4Pvu3Ov
+         0PrrLa/JOVZN0178/OUJCX4tvUuesHXFUp3FBglTYBrTM8P/qtFO0pxjXsz5CgYDL0Ci
+         nVQhZTkbr2Hzq+eZNBFb7q02jF61ridgPVAStlGgZbFy4qQolWOHneUBvaerxQG0Ss8F
+         s0Bdgfdk3lfIIQma8Qi3GUsA9ZMF3+Zh1Z4q/sMgouBmNS2J03L045/E7Gbqsn4hQOWa
+         NslIYR5WPgItnNzg3Cdp37I3E/2RYeFyXj2D123R+1LRoY0yUvrAvJYeiqnTBflN3dBa
+         4DjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179175; x=1796783975;
+        d=1e100.net; s=20260707; t=1796179176; x=1796783976;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3uXIVrX8BEny3n8isWbyFCZpXQoSk0AEcS3T7yrtU/0=;
-        b=aJSFrt4wCil67C5P0PK2VW/znBiEhqexJoEegC0RBbJ5S78uCjMrF/A8DqudAcmrvX
-         Sdr1J7huyJRaDQfXSTrN6qiisMiQv1jmdZchiNpWss2fA35Lzg52/ibMsEXAagUIZtOi
-         90lcDfdqXkeMif+n5SC5Y2whSwD9EQy7er4bDIiuYemhvd/fz9y442bzAF9f2XOQ0CeX
-         86/4/c5jtDn0nxosp1Wy0pUBA+iHtmqF66Sl6VmqOdqdp5jYpCIX/lxEg7bKs0O99mOE
-         EKslj7+Bd+DA0YZ3TH4Tc3CWaIakbgJVsIZZoIxENONtYq9LRbXVZmkbUIytWqNJQujQ
-         YG4g==
-X-Forwarded-Encrypted: i=1; AL+hErHDwGUQ4FeZTQGjIRkL3FwEHeKwj0YY/ty19RhE4gtl6QWvAh5OV6JAr0po0SB1ctROXUPG9rrRdpp4w4I=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z85Rt5tKoElXWm923mW71NN+A65h9UHZGTB3xAmhyrBbkSgGHal
-	uLu8yw4R2yQXuh1wB5E7hed9pmI1J48RtbiTsmi6d9I9d8EOzjklcesto39C4WqXUN/ZX2KIQZ5
-	l13W+VhQqv9dWFNOuJZE1hw==
-X-Received: from pfgs41.prod.google.com ([2002:a05:6a00:17a9:b0:888:e7c7:5580])
+        bh=vGR2T8bmQigorWaWi0H/3t/L8Ok3QHm5tkAKSaLx8/0=;
+        b=iHDXDH+bzveiC47lTSEX9Gkfd5hAa+pb+v502m/FCA8+kzbaLJt28pHRzhU33Imezv
+         QkmLk0tLGjBjLJUOeWnoTSpsCZI7ObIyFZvWjWVPerwO2NrfCp7XT6pqOzadEdAfFhlP
+         layik8C8QRIhNJ4LSmw9UPRIWqBry5q9spG0dp6WccG0UOq5udfyP9UzBUWqEvDExRDp
+         vOV3LjamP4kmT69uXg4N2Kmw5VD43b687ohBvkJpEGZf3ARgLUfbbERUTz/3Pv6X4IGp
+         3ROaZ/+v9GWMPX3dNHDP7V0v95H04DnZkJXFWZE58tZV0PudbG1PmaW59AsfbdmHug3P
+         q1gg==
+X-Forwarded-Encrypted: i=1; AL+hErHfnYq4tqvLJbadpCpjJQjo9vKwn3Zwd9LVhDQrVTbrSUiKORspptrGsQ8p35f3mDWox7GXe/DzuU3jv30=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9FHXJTomVgQNMmr0wk3WCSxFpTjzawqgkr+fVvEnh9qB6/9JyF
+	0JMGRISIuTTCbbNSIDKgOTSqIKt5e1UCzS/cXTqRZxc+GfvdPXlh9tz5tnK30lua8az1tBrG2Q9
+	GqXvTj2VdC61SzVOiZ2Tv0w==
+X-Received: from plpw13.prod.google.com ([2002:a17:902:9a8d:b0:2f1:6dde:ca73])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:32a0:b0:3e2:90da:9594 with SMTP id adf61e73a8af0-4014a37929emr39892245637.9.1796179174354;
- Tue, 01 Dec 2026 18:39:34 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:13 +0000
+ 2002:a17:903:2b0f:b0:2ef:d9b8:463 with SMTP id d9443c01a7336-2f03f186250mr409981955ad.35.1796179175681;
+ Tue, 01 Dec 2026 18:39:35 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:14 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -80,8 +80,8 @@ X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-7-jthoughton@google.com>
-Subject: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing helpers
+Message-ID: <20261202023920.595207-8-jthoughton@google.com>
+Subject: [PATCH v2 07/12] tracing: Don't read user memory without an mm
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -116,156 +116,129 @@ X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-BPF tracing programs run in whatever context the function, tracepoint
-or event they are attached to happens to run in, including kernel
-threads and tasks that have already gone through exit_mm(). There is no
-user memory to access there, so the helpers that access the current
-task's user memory without faulting should simply fail:
-bpf_probe_read_user{,_str}(), bpf_probe_write_user(),
-bpf_probe_read_user{,_str}_dynptr(), and the user string arguments
-("%s" or "%pus") of the bpf_bprintf_prepare() users, e.g.
-bpf_trace_printk() and bpf_snprintf().
+Probe events (kprobe, eprobe and fprobe events) fetching user memory,
+event filters on user space strings (filter_pred_pchar_user()) and
+synthetic events with user space string fields can fire in any context,
+including kernel threads and tasks that have already gone through
+exit_mm(). There is no user memory to access there, so these accesses
+should simply fail.
 
 They currently call the user nofault helpers regardless. Without an mm,
 those don't reliably fail: the user half of the address space belongs
-to whatever mm happens to be lazily loaded, if any, so the program may
-read another task's memory. (On x86, copy_from_user_nofault() already
-refuses this, as nmi_uaccess_okay() returns false when current->mm is
-not the loaded mm, but strncpy_from_user_nofault() doesn't.)
+to whatever mm happens to be lazily loaded, if any, so the event may
+record another task's memory.
 
-Check for a NULL current->mm in these helpers, and fail as if the access
-had faulted. bpf_probe_write_user() already refuses to run in kernel
-threads and exiting tasks; also refuse it without an mm, which covers
-PID 1 and usermode helpers before they exec, as these don't have
-PF_KTHREAD set.
+Check for a NULL current->mm before these accesses, and fail as if the
+access had faulted.
 
-A NULL mm here isn't a kernel bug, as the program doesn't choose the
-context it runs in, so this also keeps these helpers from triggering the
+A NULL mm here isn't a kernel bug, as these events don't choose the
+context they fire in, so this also keeps them from triggering the
 warning that a later patch in this series adds to the uaccess helpers.
 
-These helpers have read user memory without checking for an mm since
-they were added: bpf_probe_read_user{,_str}() in
-commit 6ae08ae3dea2 ("bpf: Add probe_read_{user, kernel} and
-probe_read_{user, kernel}_str helpers"), the user string arguments of
-bpf_trace_printk() (since moved to bpf_bprintf_prepare()) in
-commit b2a5212fb634 ("bpf: Restrict bpf_trace_printk()'s %s usage and
-add %pks, %pus specifier"), and the user dynptr kfuncs in
-commit a498ee7576de ("bpf: Implement dynptr copy kfuncs").
-bpf_probe_write_user() only became reachable without an mm with
-commit 753550eb0ce1 ("fork: Explicitly set PF_KTHREAD"), which stopped
-init and usermode helpers from inheriting PF_KTHREAD.
+Each of these has read user memory without checking for an mm since it
+was added: user memory fetches in probe events in commit e65f7ae7f4da
+("tracing/probe: Support user-space dereference") and commit
+88903c464321 ("tracing/probe: Add ustring type for user-space string"),
+user space strings in event filters in commit 77360f9bbc7e ("tracing:
+Add test for user space strings when filtering on string pointers"),
+and user space strings in synthetic events in commit 0934ae9977c2
+("tracing: Fix reading strings from synthetic events").
 
-Fixes: 6ae08ae3dea2 ("bpf: Add probe_read_{user, kernel} and probe_read_{user, kernel}_str helpers")
-Fixes: b2a5212fb634 ("bpf: Restrict bpf_trace_printk()'s %s usage and add %pks, %pus specifier")
-Fixes: 753550eb0ce1 ("fork: Explicitly set PF_KTHREAD")
-Fixes: a498ee7576de ("bpf: Implement dynptr copy kfuncs")
+Fixes: e65f7ae7f4da ("tracing/probe: Support user-space dereference")
+Fixes: 88903c464321 ("tracing/probe: Add ustring type for user-space string")
+Fixes: 77360f9bbc7e ("tracing: Add test for user space strings when filtering on string pointers")
+Fixes: 0934ae9977c2 ("tracing: Fix reading strings from synthetic events")
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- kernel/bpf/helpers.c     | 17 +++++++++++++++--
- kernel/trace/bpf_trace.c | 24 +++++++++++++++++++++---
- 2 files changed, 36 insertions(+), 5 deletions(-)
+ kernel/trace/trace_events_filter.c |  8 ++++++++
+ kernel/trace/trace_events_synth.c  | 15 ++++++++++++---
+ kernel/trace/trace_probe_kernel.h  | 16 +++++++++++++++-
+ 3 files changed, 35 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 35f59fe203d8..64973cb04736 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -784,6 +784,19 @@ const struct bpf_func_proto bpf_this_cpu_ptr_proto = {
- 	.arg1_type	= ARG_PTR_TO_PERCPU_BTF_ID,
- };
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index b3ac2519a62d..2161c78e0223 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -832,6 +832,14 @@ static __always_inline char *test_ustring(char *str)
+ 	ubuf = this_cpu_ptr(ustring_per_cpu);
+ 	kstr = ubuf->buffer;
  
-+static int bpf_trace_copy_user_string(char *buf, void __user *user_ptr,
-+				      size_t bufsz)
-+{
 +	/*
-+	 * BPF programs may run in any context, including kernel threads and
-+	 * exiting tasks, which have no user memory to read. That's not a
-+	 * kernel bug, so fail before the user copy helpers warn about it.
++	 * Events may fire in any context, including kernel threads and exiting
++	 * tasks, which have no user memory to read. That's not a kernel bug,
++	 * so fail before the user copy helpers warn about it.
 +	 */
 +	if (unlikely(!current->mm))
-+		return -EFAULT;
-+	return strncpy_from_user_nofault(buf, user_ptr, bufsz);
-+}
++		return NULL;
 +
- static int bpf_trace_copy_string(char *buf, void *unsafe_ptr, char fmt_ptype,
- 		size_t bufsz)
- {
-@@ -795,13 +808,13 @@ static int bpf_trace_copy_string(char *buf, void *unsafe_ptr, char fmt_ptype,
- 	case 's':
+ 	/* user space address? */
+ 	ustr = (char __user *)str;
+ 	if (strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE) < 0)
+diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
+index e2870212e58d..d40d0c30db54 100644
+--- a/kernel/trace/trace_events_synth.c
++++ b/kernel/trace/trace_events_synth.c
+@@ -449,9 +449,18 @@ static unsigned int trace_string(struct synth_trace_event *entry,
+ 		str_field = (char *)&entry->fields[*n_u64].as_u64;
+ 
  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
- 		if ((unsigned long)unsafe_ptr < TASK_SIZE)
--			return strncpy_from_user_nofault(buf, user_ptr, bufsz);
-+			return bpf_trace_copy_user_string(buf, user_ptr, bufsz);
- 		fallthrough;
+-		if ((unsigned long)str_val < TASK_SIZE)
+-			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
+-		else
++		if ((unsigned long)str_val < TASK_SIZE) {
++			/*
++			 * Synthetic events may fire in any context, including
++			 * kernel threads, which have no user memory to read.
++			 */
++			if (unlikely(!current->mm))
++				ret = -EFAULT;
++			else
++				ret = strncpy_from_user_nofault(str_field,
++						(const void __user *)str_val,
++						STR_VAR_LEN_MAX);
++		} else
  #endif
- 	case 'k':
- 		return strncpy_from_kernel_nofault(buf, unsafe_ptr, bufsz);
- 	case 'u':
--		return strncpy_from_user_nofault(buf, user_ptr, bufsz);
-+		return bpf_trace_copy_user_string(buf, user_ptr, bufsz);
- 	}
+ 			ret = strncpy_from_kernel_nofault(str_field, str_val, STR_VAR_LEN_MAX);
  
- 	return -EINVAL;
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 0279169a37af..f073d3c7e016 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -204,7 +204,15 @@ bpf_probe_read_user_common(void *dst, u32 size, const void __user *unsafe_ptr)
+diff --git a/kernel/trace/trace_probe_kernel.h b/kernel/trace/trace_probe_kernel.h
+index 4eb4acfa09ba..b8ff2a275f92 100644
+--- a/kernel/trace/trace_probe_kernel.h
++++ b/kernel/trace/trace_probe_kernel.h
+@@ -14,6 +14,13 @@ fetch_store_strlen_user(unsigned long addr)
  {
- 	int ret;
+ 	const void __user *uaddr = (__force const void __user *)addr;
  
--	ret = copy_from_user_nofault(dst, unsafe_ptr, size);
 +	/*
-+	 * Tracing programs may run in any context, including kernel threads
-+	 * and exiting tasks, which have no user memory to read. That's not a
-+	 * kernel bug, so fail before the user copy helpers warn about it.
++	 * Probes may fire in any context, including kernel threads and exiting
++	 * tasks, which have no user memory to read. That's not a kernel bug,
++	 * so fail (like a fault would) before the user copy helpers warn.
 +	 */
 +	if (unlikely(!current->mm))
-+		ret = -EFAULT;
-+	else
-+		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
- 	if (unlikely(ret < 0))
- 		memset(dst, 0, size);
- 	return ret;
-@@ -241,7 +249,11 @@ bpf_probe_read_user_str_common(void *dst, u32 size,
- 	 * and keys a hash map with it, then semantically identical strings can
- 	 * occupy multiple entries in the map.
- 	 */
--	ret = strncpy_from_user_nofault(dst, unsafe_ptr, size);
-+	/* No user memory without an mm, see bpf_probe_read_user_common(). */
-+	if (unlikely(!current->mm))
-+		ret = -EFAULT;
-+	else
-+		ret = strncpy_from_user_nofault(dst, unsafe_ptr, size);
- 	if (unlikely(ret < 0))
- 		memset(dst, 0, size);
- 	return ret;
-@@ -368,7 +380,7 @@ BPF_CALL_3(bpf_probe_write_user, void __user *, unsafe_ptr, const void *, src,
- 	 * required to prevent the use of temporary mm.
- 	 */
- 
--	if (unlikely(in_interrupt() ||
-+	if (unlikely(in_interrupt() || !current->mm ||
- 		     current->flags & (PF_KTHREAD | PF_EXITING)))
- 		return -EPERM;
- 	if (unlikely(!nmi_uaccess_okay()))
-@@ -3585,6 +3597,9 @@ static __always_inline int __bpf_dynptr_copy(const struct bpf_dynptr *dptr, u64
- static __always_inline int copy_user_data_nofault(void *dst, const void *unsafe_src,
- 						  u32 size, struct task_struct *tsk)
- {
-+	/* No user memory without an mm, see bpf_probe_read_user_common(). */
-+	if (unlikely(!current->mm))
-+		return -EFAULT;
- 	return copy_from_user_nofault(dst, (const void __user *)unsafe_src, size);
++		return 0;
+ 	return strnlen_user_nofault(uaddr, MAX_STRING_SIZE);
  }
  
-@@ -3617,6 +3632,9 @@ static __always_inline int copy_kernel_data_nofault(void *dst, const void *unsaf
- static __always_inline int copy_user_str_nofault(void *dst, const void *unsafe_src,
- 						 u32 size, struct task_struct *tsk)
+@@ -61,7 +68,11 @@ fetch_store_string_user(unsigned long addr, void *dest, void *base)
+ 
+ 	__dest = get_loc_data(dest, base);
+ 
+-	ret = strncpy_from_user_nofault(__dest, uaddr, maxlen);
++	/* No user memory without an mm, see fetch_store_strlen_user(). */
++	if (unlikely(!current->mm))
++		ret = -EFAULT;
++	else
++		ret = strncpy_from_user_nofault(__dest, uaddr, maxlen);
+ 	set_data_loc(ret, dest, __dest, base);
+ 
+ 	return ret;
+@@ -103,6 +114,9 @@ probe_mem_read_user(void *dest, void *src, size_t size)
  {
-+	/* No user memory without an mm, see bpf_probe_read_user_common(). */
+ 	const void __user *uaddr =  (__force const void __user *)src;
+ 
++	/* No user memory without an mm, see fetch_store_strlen_user(). */
 +	if (unlikely(!current->mm))
 +		return -EFAULT;
- 	return strncpy_from_user_nofault(dst, (const void __user *)unsafe_src, size);
+ 	return copy_from_user_nofault(dest, uaddr, size);
  }
  
 -- 
