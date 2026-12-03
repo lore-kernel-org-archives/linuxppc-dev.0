@@ -2,45 +2,45 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B207606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AA8606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PWcFdL90
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cHtDdnIe
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jg8ST5Qp2z2xsW;
-	Thu, 03 Dec 2026 20:28:25 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::33"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796290105;
-	cv=none; b=fijcmWjaBEQ+lJzWpDl9ypEVjXczP7KsK4v0cIYn0Dc29F549e4WyHdbJA2yDLV/3nmkdlQtNm/nu4XqsRdregzCV+jcZnwbJENn/LbwCjAxqClYKJPPCCBacuEmX/hqjx1Ing/1Jjq7IqhjJS7UNEj2culgVQza+fejU4+zXiN7PkSPpzg8NB1hp9cIKyqbBIDpY0ClicUwybNAPIfhl1sgfJbxk+MkmBBYAstBUI7Q1XQ9kBiJH4kvNJ8tUeTjX4t7/y+9vwPQSULmdC+D3PPnyb9l8G28roEKO5YMukWySq3xOuz9ZMdkbLBXgO73zJ3zo/qGsLESSjuK49hKOg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jg8Sd0nw0z2xwd;
+	Thu, 03 Dec 2026 20:28:33 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::91"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796290113;
+	cv=none; b=azAdqm5FuoJvSJM30kwARBntib4NlzT9CWm1TcioAPo8NmsYqriXIuCsoiTIokcNRlhr9cQLjSS4ogO9G06DDoAXYR138rB7kaSZvkuiKI4ynIx0i9nZVIqyx7YRk1+TgNrK81RMYZhg4IawEUbBRjLWlDApUzMW3H1gMR4N1Wjlio9QKz8hdyeZnxLRMvn9OWjf7gMKR44g020qRI3oC/1BPtneTZnpzgNLla74bFYNBoLRyCdu8oszeU2+18+/D8+Zk2aCLZvBO+BpFuRuhdem6VhAceEZBvtRWF/Zhpx37y5rI6UpiqXKRYwFOM+Mc+1U4Lc3kCcaC12MLbDbbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796290105; c=relaxed/relaxed;
-	bh=QBE9tVogzCHY6Gnkecz3fAM8G85tlH+gMP8PI0ZbTxI=;
+	t=1796290113; c=relaxed/relaxed;
+	bh=c6z9y/Uu495dUH4Seu/yH7OVZUElTKrEJittW0MbP94=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=OiZ7wy0rIeG39Hgz/vR3ChHVtqEU6Cnzg/vklJnWGin4Vk1rhH5L+CncbRzLBYzXK6EJAWmCAnDI3iSbZ0+Nb+lbywTfkurg9VjH/lEtDrFZ6yRMfs6OERn15lVi9ICLUXL18zgwK1+GS74A6tEZfVXIrGVA758G536H1USCUtVSIoRUzLK6t20VX4P1syMMXet9ftudZk6ue7+POWtkJKAhjVpki4VGDoQZaUYWYlG024nYJsBWdxcVeQLQhoU01jPZjD4UmAhJ9UBWhiOv37pXdkCKlAWq4W/uW3VZ10mNrHZHIKgK6QHwy3P/smQ2UbHldMKp18CkjkDpmi/b/g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PWcFdL90; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::33; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+	 MIME-Version; b=mtdLXLWt1/BFG3bRIdx9idcR7P6jc9RBmGM7n2mFEVHmyFhKXugXQ2LxZnYDcNnUrVX/z105rF4XIKlcVXa/NZc6k5bokG7n3uv7qglk0rgdHlFppXe+23au2zhUjxGdMplAiv0aslVBojvZ1k/P8lGsKjpylWAH1fmGo9xtVL99c9of4ip17cvalD/8Gy9MydOEgh3dvta+CLKSYZ4B6j+igQrHOVSs3pwJIVAfphjjO7giSswamFsMtrLzWm32Koy684X/i/uoP6IgH3aOi06HwBH2fB/cI3Mu2QNLVyWQiPtpj9O34ArQIcs/GExToeYXF2uJkDVLuajpbUU8qg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cHtDdnIe; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::91; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PWcFdL90;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cHtDdnIe;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::33; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta1.migadu.com (out-51.mta1.migadu.com [IPv6:2001:41d0:203:375::33])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::91; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta0.migadu.com (out-145.mta0.migadu.com [IPv6:2001:41d0:1004:224b::91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg8SS5s1cz2xGr
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:28:24 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg8Sc1RWqz2xwP
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:28:31 +1100 (AEDT)
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=xUnXIdFpVLe+8UNXXbmSiIFQ7IyBhOzyfrFH0dC+05c=;
+DKIM-Signature: a=rsa-sha256; bh=zCB383SIU49NkQWBJhHsyh4y4zp9ly+oRh9MGFOI39E=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290086; v=1; x=1796894886;
- b=PWcFdL90UyOL3NhU8O81JnXs0jSWB64HlRoms6cOQMLIq6nGhZ7XE7nUw0mh+OsspxS7ADOP
- RnWzgiJspS5l4TspmnkDFSghhYnz4/W7A4iJKl7CVRKjc69Qz1mLb3Qi6QD5H181IQtpAAV3qsf
- gpcl9WaFsj13/ybFegwSVnMs=
+ t=1796290093; v=1; x=1796894893;
+ b=cHtDdnIeKxl/x/+dhbdoU/xNr2SyfXvYFN1zXKgb0ybo/l1lCX5Aifg91up2NK+flvSmEAw1
+ TOwSVw3kcn51bqBnw/O/8UnfLQKe8FOB7DHCEKZwaaOuVwg+D7+EZmuPno7axMNThVZHEQPAubi
+ BABU1Bp3lwCIKPJIqQ8ucilw=
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 0fabaf45938aa5d0;
-	Thu, 03 Dec 2026 09:28:04 +0000
-X-Mizu-Trace-ID: 0fabaf45938aa5d0
+Received: by smtp.migadu.com with ESMTPS id 6551159961790406;
+	Thu, 03 Dec 2026 09:28:13 +0000
+X-Mizu-Trace-ID: 6551159961790406
 X-Migadu-Flow: FLOW_OUT
 From: Hao Ge <hao.ge@linux.dev>
 To: Suren Baghdasaryan <surenb@google.com>,
@@ -65,9 +65,9 @@ Cc: linuxppc-dev@lists.ozlabs.org,
 	linux-mm@kvack.org,
 	Hao Ge <hao.ge@linux.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 03/10] mm/vmalloc: fix a typo in the __vunmap_range_noflush() comment
-Date: Thu,  3 Dec 2026 17:27:21 +0800
-Message-Id: <20261203092728.157806-4-hao.ge@linux.dev>
+Subject: [PATCH v6 04/10] mm/kmsan: fix the metadata cache flush ordering
+Date: Thu,  3 Dec 2026 17:27:22 +0800
+Message-Id: <20261203092728.157806-5-hao.ge@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261203092728.157806-1-hao.ge@linux.dev>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
@@ -93,33 +93,93 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The comment asks the caller to call flush_cache_vmap() before calling
-this function. flush_cache_vunmap() is meant here, the old comment that
-commit 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range") replaced
-said flush_cache_vunmap(), and Documentation/core-api/cachetlb.rst and
-vunmap_range() both use flush_cache_vunmap() before the page tables are
-torn down.
+kmsan_vunmap_range_noflush(), kmsan_iounmap_page_range() and the
+error cleanup of kmsan_ioremap_page_range() all call
+flush_cache_vmap() after the page tables were cleared.
+Documentation/core-api/cachetlb.rst is explicit about the order.
 
-Fixes: 4ad0ae8c64ac ("mm/vmalloc: remove unmap_kernel_range")
+    6) void flush_cache_vmap(unsigned long start, unsigned long end)
+       void flush_cache_vunmap(unsigned long start, unsigned long end)
+
+       The first of these two routines is invoked after vmap_range()
+       has installed the page table entries.  The second is invoked
+       before vunmap_range() deletes the page table entries.
+
+Switch the teardown paths to flush_cache_vunmap() before clearing
+the PTEs, and before the metadata pages are freed: a dirty cache line of
+a freed page may be written back after the page has been handed out to
+somebody else. The iounmap side does the flush inside
+kmsan_iounmap_pages(). The successful install path of
+kmsan_ioremap_page_range() keeps its flush_cache_vmap(), as it runs
+after the install.
+
+Fixes: b073d7f8aee4 ("mm: kmsan: maintain KMSAN metadata for page operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hao Ge <hao.ge@linux.dev>
 ---
- mm/vmalloc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/kmsan/hooks.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 1fe81a7e617b..1580b2c72727 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -506,7 +506,7 @@ static void vunmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
-  * vunmap_range_noflush is similar to vunmap_range, but does not
-  * flush caches or TLBs.
-  *
-- * The caller is responsible for calling flush_cache_vmap() before calling
-+ * The caller is responsible for calling flush_cache_vunmap() before calling
-  * this function, and flush_tlb_kernel_range after it has returned
-  * successfully (and before the addresses are expected to cause a page fault
-  * or be re-mapped for something else, if TLB flushes are being delayed or
+diff --git a/mm/kmsan/hooks.c b/mm/kmsan/hooks.c
+index 69008b085658..f2d6a598ad3c 100644
+--- a/mm/kmsan/hooks.c
++++ b/mm/kmsan/hooks.c
+@@ -139,12 +139,12 @@ static unsigned long vmalloc_origin(unsigned long addr)
+ void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end,
+ 				bool can_resched)
+ {
++	flush_cache_vunmap(vmalloc_shadow(start), vmalloc_shadow(end));
++	flush_cache_vunmap(vmalloc_origin(start), vmalloc_origin(end));
+ 	__vunmap_range_noflush(vmalloc_shadow(start), vmalloc_shadow(end),
+ 			       can_resched);
+ 	__vunmap_range_noflush(vmalloc_origin(start), vmalloc_origin(end),
+ 			       can_resched);
+-	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+-	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+ }
+ 
+ #define KMSAN_IOREMAP_META_ORDER 1
+@@ -162,6 +162,10 @@ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
+ 	nr = (end - start) / PAGE_SIZE;
+ 	v_shadow = shadow_start;
+ 	v_origin = origin_start;
++
++	flush_cache_vunmap(shadow_start, shadow_end);
++	flush_cache_vunmap(origin_start, origin_end);
++
+ 	for (int i = 0; i < nr;
+ 	     i++, v_shadow += PAGE_SIZE, v_origin += PAGE_SIZE) {
+ 		shadow = kmsan_vmalloc_to_page_or_null((void *)v_shadow);
+@@ -171,6 +175,7 @@ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
+ 		if (origin)
+ 			__free_pages(origin, KMSAN_IOREMAP_META_ORDER);
+ 	}
++
+ 	/* ioremap metadata mappings are always GFP_KERNEL, so resched is safe. */
+ 	__vunmap_range_noflush(shadow_start, shadow_end, true);
+ 	__vunmap_range_noflush(origin_start, origin_end, true);
+@@ -235,9 +240,10 @@ int kmsan_ioremap_page_range(unsigned long start, unsigned long end,
+ 
+ 		if (mapped_end > start)
+ 			kmsan_iounmap_pages(start, mapped_end);
++	} else {
++		flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
++		flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+ 	}
+-	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+-	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+ 	kmsan_leave_runtime();
+ 	return err;
+ }
+@@ -249,8 +255,6 @@ void kmsan_iounmap_page_range(unsigned long start, unsigned long end)
+ 
+ 	kmsan_enter_runtime();
+ 	kmsan_iounmap_pages(start, end);
+-	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+-	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+ 	kmsan_leave_runtime();
+ }
+ 
 -- 
 2.25.1
 
