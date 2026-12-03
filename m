@@ -1,51 +1,105 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40094606A322
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 19:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677D1606A699
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 19:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgPST6xcZz2xlY;
-	Fri, 04 Dec 2026 06:14:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796325257;
-	cv=none; b=HLqqrmo/ZIPsg/vDHfB6cOseQa0tIML0Q54boCHsseuZurAeKvo59nsooqMGHzW7sspf57T6FZxhUX5Nv7ARfG6kf2zIUHh9jWUvYsMzRM+eW+b06vkIpECJblpw1o5QG5oriUXIDXKDovwcdUo/hhYN9HLfmOvRV0sRemwnUq9SXTs145baurUZhmH7zn6nyJcA7qDwC3BO5rKSvc7WO2zNAhzzy6YWYXBInPFeY+uv198Zgm5IJAVib5VVjqgDlX6BKAmChQm0m/gI4eKwbHgpLif5DFs2sq1PKQkQp7b5qepPGESF0+JRSvlJJsZp/tKS+E55jFWQhyehyYBtug==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgPfd3stNz2xlY;
+	Fri, 04 Dec 2026 06:23:05 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=96.67.55.147
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796325785;
+	cv=none; b=GyCAzL4yrnphscK9kVDgrJPzxjmpueetj9HGbPx1I4QJH3O6Q/BU02iBucWQVnHfkZw8b2d4Y+gpOd+RdSCvEAnvV54xi72mkaeNSTIUGt2NrtcSxQmjlPqmNEm9NpTHGloQp5fIKphOM8UY4TIdsd3aTM5QFR08gvrjXUmy4mLxCodsi62XlJALAlr7EpoNWl3vt6knrc2uW6dXODoQjrhmvraIUV+wE3d+6Fs8Lu/Lkc9Hd8dCMh5ns95i+zuM7g5Dg4vBJMTMKakydYif03av6n7orECNLVzoSIo839thp1XGCJqf7NQVJS6TW/6ztGudHBO0mS0gNaWlt4IRpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796325257; c=relaxed/relaxed;
-	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=PmJ4JRHIli5vQUPpSPyt3RN+r2V2OZT1N/VoW9FUgvFG5jc3Mk2q0hSIbQIHXV0Bz6s7FXZw4PkvFcT0y4jcpjUUj5lbIKzbCodZ3K7+kikOD1DVO1AvqXRcmhvjr77K/6Wg/XCXu5FtsM4pS6rR60yGkrEYyD6Ed9X8PLvafZDGw5Az2IIsJ6L986oq5h04gH3rPetGK/Ph6zqvQlMv7ja4ephY0k3zoc3ZqSl9U0ho6WhE7ws1Asxk+b35Fs9KDwsbQeNdQRCW4icGrB/0Y5UTKURqfCcLdFeNQtA7Cm+Trw4SdK+hg8/TU9ngauZoG6YG6R0GGyST3LEuP4VBYg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796325785; c=relaxed/relaxed;
+	bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=;
+	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:MIME-Version; b=TaEHFB0axro0aR8tUGstHSiKQ0bjB7YhwqYxkqYaLgDse/XRtmAyVbZphW7sY86lGbZVv5TdiHDJPEMbTQLSsXADp9VrDPE4xX+i2GlN6p+ISm7DuSz7dv9CMUAx30I0eq3gSwSbfLa4OhcFwPO/arQA9pa8qWVU+2kS9VkFqfshOq8qRuod+RIXif1adZKCYPxRIUi7wY2t0sLqxyJH/k2zG1RlKOyhMnPuk7iwqJJSZkEH+oX/yM5osavC8FY1dqhwudP1usPCIQJCP8010f1wJ6x7jdKCfvXq0bCKxOXhV6sBUxhDxw2I0fDmjutsKJ3dbgPOiHl+PT/wHBrRGA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com; dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf; dkim-atps=neutral; spf=pass (client-ip=96.67.55.147; helo=shelob.surriel.com; envelope-from=riel@surriel.com; receiver=lists.ozlabs.org) smtp.mailfrom=surriel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ;
+	dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=surriel.com (client-ip=96.67.55.147; helo=shelob.surriel.com; envelope-from=riel@surriel.com; receiver=lists.ozlabs.org)
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgPSS6lnVz2xf8
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 06:14:16 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A70334345E;
-	Thu,  3 Dec 2026 19:14:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1901F000C2;
-	Thu,  3 Dec 2026 19:14:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325254;
-	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mMFQyhvJrD1rqUiNPYOr5o6pcozHjgl216hHWsdCWVrYdD0+y7LXc9WiHbbah1Tm3
-	 ieSKPhx4dGCHHZLS0unWxpTGK8NmrTnTKIN/gOKx/7z1XELXmXZCJ2R1GpJ+0R+gU7
-	 qyIhIg8IV0gEjQhC1dzWyLk3cq3YXyoBR86R3C0s7SF98AQiOILWaYkZfBF5DHo9jb
-	 oVvkDVWslkjape9rO6ybDgvb7HYyPIcPFuJPLi0NaO+MqI9I1MZ+RXLVHvP45zAjdc
-	 aV2oM3uc12ClQoDLR0jzesdRYGmw7UcYNpScnc3U443Tp/xMhrXWu5y5Q5tACL9y0D
-	 SjPU9VYt3FJoA==
-Message-ID: <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
-Date: Thu, 3 Dec 2026 20:14:07 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgPfc3mb8z2xf8
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 06:23:04 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=; b=MZRCUi
+	dfowAEwmYu7Y3pbfDLTS3oWxbQzthVcgIOrMra2IyRFlXjYgczzebWwt4ipyqY7fZzOo7Dipg+3NK
+	5rtnO7JjA/dA5oh/x/DjhuNqWA7dnlCcOerXp5xGV78tS6qe2S1azdEycyHw4rLuFo8jdAzMlnfKY
+	U9PWgj1vm+FV1aePXE9iBrfKHWghG08tmaXcgwbSynfagic9G3XkYglSRRgDPfUbNtx5xvj8n3BSy
+	bJ+l55rK+pcYm3nLpE9+z+LvmMogCaVgMs6Aigw2+k46MfY/ToP/d94mDZ+TfvnCB05blP60BK7Qk
+	o/6yWjz85jAXsW4V+C4pe/dfpQVA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZCNO-00000002Ii3-0YJ0;
+	Thu, 03 Dec 2026 19:21:54 +0000
+Message-ID: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags
+ from internal state
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 14:21:53 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,119 +113,44 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
- QMan and BMan
-To: Vladimir Oltean <vladimir.oltean@nxp.com>,
- Anthony Pighin <anthony.pighin@nokia.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>,
- Camelia Alexandra Groza <camelia.groza@nxp.com>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- lkml <linux-kernel@vger.kernel.org>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
- <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> struct cpa_data has a mixture of flags stored in the flags field and
+> in
+> several bitfields, such as .force_split and .force_flush_all.
+>=20
+> The use of plain flags and bitfields for caller-requested behaviour
+> and
+> internal state management is inconsistent: .force_split is a caller
+> request, while the other bitfields are managed internally by CPA
+> functions.
+>=20
+> The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
+> a TLB
+> flush is required, while the other flags express the desired
+> behaviour.
+>=20
+> Keep caller requests in cpa_data.flags and move internal bookkeeping
+> to
+> cpa_data.state. Replace the bitfields with CPA_ flags.
+>=20
+They could probably be a smaller data type and get
+packed into the same unsigned long, but for cpa_data
+it really doesn't matter, so ...
+
+> No functional change intended.
+>=20
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>=20
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
 
-Le 03/12/2026 à 18:01, Vladimir Oltean a écrit :
-> Hi Anthony,
-> 
-> On Thu, Dec 03, 2026 at 06:41:07PM +0200, Madalin Bucur wrote:
->>> -----Original Message-----
->>> From: Anthony Pighin <anthony.pighin@nokia.com>
->> <snip>
->>> Subject: [PATCH] soc: fsl: qbman: flush the private memory before enabling
->>> QMan and BMan
->>>
->>> QMan and BMan do not snoop the CPU caches when accessing their private
->>> memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual
->>> describes
->>> these as non-coherent regions owned by QMan and BMan, and says that
->>> BMan
->>> starts writing its free list as soon as FBPR_AR[SIZE] is set.
->>>
->>> On arm64 the driver never cleans the FBPR area from the CPU caches, so
->>> stale dirty lines remain there. A line written back after BMan has
->>> stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
->>> zero-address buffers and loses the link to the next one, truncating the
->>> pool. A frame received into such a buffer crashes the DPAA Ethernet
->>> driver (x4 is phys_to_virt(0)):
->>>
->>>    Unable to handle kernel paging request at virtual address ffff4bcd800000f8
->>>    Internal error: Oops: 96000005 [#1] PREEMPT SMP
->>>    pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
->>>    lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
->>>    x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
->>>    Call trace:
->>>     rx_default_dqrr+0x30c/0x530 [fsl_dpa]
->>>     __poll_portal_fast+0x190/0x1b0
->>>     qman_p_poll_dqrr+0x1c/0x30
->>>     dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
->>>    PHYS_OFFSET: 0xffffb43280000000
->>>
->>> Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
->>> setup")
->>> started zeroing FQD and PFDR through a cacheable mapping and flushed it
->>> because QMan's accesses are non-coherent, but only on PPC. On arm64,
->>> memunmap() leaves the dirty lines in place, so QMan is also exposed.
->>>
->>> This was reproduced on an LS1043A by dirtying a line over a record that
->>> BMan had just written, letting it be written back and acquiring the
->>> buffers again. Groups of eight zero-address buffers came back and the
->>> pool chain was cut short.
->>>
->>> Clean and invalidate the private memory to the point of coherency before
->>> handing it to QMan or BMan, on arm64 as well as PPC.
->>>
->>> Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on
->>> ARM")
->>> Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
->>> setup")
-
-
->>> +/*
->>> + * QMan and BMan access their private memory without snooping the CPU
->>> + * caches, so no line of it may be held in a cache once the hardware is
->>> + * given the region.
->>> + */
->>> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
->>> +{
->>> +#if defined(CONFIG_PPC)
->>> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
->>> +#elif defined(CONFIG_ARM64)
->>> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
-> 
-> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
-> is what we need, not necessarily invalidate (there are no subsequent reads).
-> 
-> Note that we already have this distinction in the existing dpaa_flush()
-> and dpaa_invalidate() macros. These are only implemented for PPC, however.
-> I am not requesting you to reuse these macros on arm64, because that
-> would create a larger change than the minimal fix for the issue.
-> But once cache maintenance operations are also implemented on arm64,
-> dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
-> dpaa_invalidate(). And while on PPC they map to the same primitives
-> (hence the latter being mapped to the former), on arm64 they don't.
-
-On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range() 
-instead ?
-
-Christophe
-
+--=20
+All Rights Reversed.
 
