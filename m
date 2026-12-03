@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA31A606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 15:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4766E606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 15:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0oMTkE
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgJnM3Rgpz2xLs;
-	Fri, 04 Dec 2026 02:43:35 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgJnc040Vz2xLs;
+	Fri, 04 Dec 2026 02:43:48 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=96.67.55.147
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796312615;
-	cv=none; b=g8GbExDRGpkcyBtTkxxAlUMpcYVmfr0YJPxPfDxYtkxmZM8r53OE6HDZqM01C/pi3mDV4t4mq2fb6w97CTc1K+ANzHBqswqTsONwzjv0cm6gVHPlPaSm3TdnUVlc/U+Rej77G91yeI8ZdvRCBG2TKBDbF9nP/rAAK16OdggQG9mXfb69Z5/tLsHOmxA86fU4/UKX/V3TAp+HBitFNR/+uq7dBZN0N5Fya0BWx7sjzFZL0YOj/76Ms5yDBq+yhq/FaBDC40CMM06X0PWOC7zKjWmFrnPPXfQWenQQh/NFgl1FIKm0dd2GORzAwZM3i/K2+Jd0+zZL9dEPZm3DJmwJqQ==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796312627;
+	cv=none; b=W9/v4O52wwUXfrAmZRe9k+6TuqJY8DIHV1VvSYbSKYYC+LmB06b60ySDHnQ2rr35y1tPw3wniOhhuXuckdgj7woE0JH+AYzESXgMcofuJTp+oh5AnRxjmQmxRSWemTOaxobaS4CWP+3Crse1PEqTT/Jq0U+ywOsZ71WqJlr/ImebGFQNFywJjRZPSGJZgiNyw6Wy7kU83uwsr7sbXQ3PN/uv7SGXl9UeR7RkC7IdM+j/LSlSWY6+Gl3X8SetfRKQs93D35JiJaVu2gDlk0Yg0GAkp/fUaVy4o29ntGWkZkUzowXfrrijMkwoe6nFZWJYp+o4IFho3q/8uqsEhu+S5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796312615; c=relaxed/relaxed;
-	bh=4NDGpWVlQuYBs+NkBYV2ysM1OJOQuerFR5/EC/jd2Fw=;
+	t=1796312627; c=relaxed/relaxed;
+	bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=;
 	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=WsC3wn5fsol1sQhG7bZE/cIT1xV11DK/9tCY0CmX1vXhs3ZAtVaEY+j3XNzO+rbkBj3m1/MMMsuhBTxkno3+oNX3lEnX5WDB/q6HZiVZrpKHClGoI8VnJhi4L4C9eVFHJH1V9FO6/CBrv3W7+sF0ndEa1GqgN4h7/ODcjuZQxYDkF0BmXsyJuUckvgIi1HcMHPiszeHwaPLiKgOn0kOWhu/0UeO9PYpFMTRjksGdMQpxDxYXEbs2sjx3mB72pO0SA/yo0XvMOHspfTHeo/ara1XTYIs8bFvVC8PIR/oiiEOhYc0I6ollj5ViifpGBqA+NnY0pXTvhL7NqRi9cCdC8Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com; dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0oMTkE; dkim-atps=neutral; spf=pass (client-ip=96.67.55.147; helo=shelob.surriel.com; envelope-from=riel@surriel.com; receiver=lists.ozlabs.org) smtp.mailfrom=surriel.com
+	 Content-Type:MIME-Version; b=ZboVOm4QzONFWpuh7yME2ECweKCmY28pfIKG/GfZAQd8ePjuW9dgsD9oIRlF1TwiYSoXGwlQs7eZT3fqfRKiJbMtmVSUCOEa7lYEkJ9cd56pFHWIxOatB5MP3j+aH/9FV0B01u9dx+x0F/THQmpmFrXdFaGS3Yg5Be3tSnMSE/T/ejnpQNzG1q2gvGc3NxKAFlo7Fw8cmd+sH3tHa9aEg7Q/4XPklBg3ENhyWtHkZ2qeYALbKHK4b6Pcl7qn7wofxWJZ1agCrD+kJ1k9ihogT6Y3lXuvcD08Cj+wn011hL7W+0ggW3JylrGu1xzg3w1yMN8MtBQwZA/ff5Vyahqwaw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com; dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C; dkim-atps=neutral; spf=pass (client-ip=96.67.55.147; helo=shelob.surriel.com; envelope-from=riel@surriel.com; receiver=lists.ozlabs.org) smtp.mailfrom=surriel.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0oMTkE;
+	dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=surriel.com (client-ip=96.67.55.147; helo=shelob.surriel.com; envelope-from=riel@surriel.com; receiver=lists.ozlabs.org)
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgJnK4Hltz2xLm
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 02:43:31 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgJnb2rCRz2xLm
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 02:43:47 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=4NDGpWVlQuYBs+NkBYV2ysM1OJOQuerFR5/EC/jd2Fw=; b=fQ0oMT
-	kEwNgHoZONOkTxWdE4z85khDs0Y+af50ShgNO8Le5s3RJ5HMZY/WaNItm6ftoAleigu/e7XpHY0Mr
-	ER5y7xOlAZVcYnNLEuZGtw+2vwRISWEXtPWqwg+lPTmBGgfKEQBbNpPkWEk8B1YDtZ+Qe4vF968yC
-	AfwCrX2RkDzSlrebLjTGsyikZd2HEnAxOoMMWLRhCT7GxeUPxS9EPeekAQ/f3b+aLfxZsq83HOS14
-	rUXLTjdq85tmiN8ySqI9nq/tvZ6zBIveZPhJfiTabr/rRS1pOf+i0AhZ3yN9q0tBQ7L9QJ/JLpjHT
-	IsY193OcDogP/+YJ3agyvRrf/dGA==;
+	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
+	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
+	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
+	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
+	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
+	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZ8x6-00000002DV5-42cz;
-	Thu, 03 Dec 2026 15:42:32 +0000
-Message-ID: <6f3d0bcde741d73ae63dcb5eda432185ec91dff6.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 06/54] x86/mm/pat: don't count kernel image
- splits as direct map splits
+	id 1xZ8xd-00000002DVm-3LRG;
+	Thu, 03 Dec 2026 15:43:05 +0000
+Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
+ WARN() in __cpa_process_fault()
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -69,10 +69,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:42:32 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-6-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 10:43:05 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-6-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -121,28 +121,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> The DirectMap lines of /proc/meminfo count only the direct map. The
-> kernel
-> image mapping is never added to them.
+> WARN() prints its message at the warning level, so the KERN_WARNING
+> in the
+> format string is redundant.
 >=20
-> CPA counts a split if virt_addr_valid() accepts the address and its
-> pfn is
-> mapped in the direct map. On 64-bit virt_addr_valid() accepts the
-> kernel
-> image mapping too, and its pfns are in the direct map, so the splits
-> of the
-> kernel image mapping are counted as well.
+> Drop it.
 >=20
-> Such splits can happen when mark_rodata_ro() updates the protections
-> of the
-> kernel image.
->=20
-> Each split of the kernel image mapping moves 2M from DirectMap2M to
-> DirectMap4k, although the direct map does not change.
->=20
-> Count splits and collapses only for addresses in the direct map.
->=20
-> Fixes: 8eb5779f6b9c ("x86, mm: use pfn_range_is_mapped() with CPA")
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
 Reviewed-by: Rik van Riel <riel@surriel.com>
