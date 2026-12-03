@@ -1,58 +1,85 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B189C606A322
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 06:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E16606A322
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 06:46:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzGo0tey
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jzBvUGjR
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jg4mW1JVkz2xL4;
-	Thu, 03 Dec 2026 17:42:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796280123;
-	cv=none; b=XEj8AnlR1GYG4o5FMUI9aVXuAxemoiQMEi0DszzjqWLZdhGTuk4vNx8nryzmKrWSwQD9W26XCh/mu/FjYksqnysgJ0zu9Cjb3AqpQC3dzPOVciJG5pg+QGHNmTxKCYn691HqS039jewlfQPoa0v+oxGA4kUio1wMfQNiwAhAsjRnD4Ic9NXv9hwEcrJtW5JUC2dPRCgszRD3X424aIHBI+hI801boR62m4oiU6dI+v+sLASk3iO+nSAbDuqI8uDDONCenxqbYTp3lfCcN2cQOS45QeQAsR4PDbtcIrelDaEaUTA870uTSsSIImA+dKsD0+5U6YgfBU8hKlrh4rjOgw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jg4sR3yMWz2xL4;
+	Thu, 03 Dec 2026 17:46:19 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796280379;
+	cv=none; b=mxRao/KVS8JIpvueUj3NKPtwT8ON4p+DM9FkSxvyoov0+KpnJuZyunjAHJZQSw3ExWVzmKDyivHk41MSoEhfa7AGLQiDXvlUtX92dhlYtLJRtFbp+0EKuBoSpeAdkOMwrWdHwITZU0GGmbBDoF9ccwtMSF5zxMXkuvCQMbB6VYjOSSeo72UPXhNXBKRka0Y9IXz8c1JIriDy5SPk3+dVErOMChyAjx3JdsQL+9ZuAdpHiaOKOwIspyhc1jAxIYLCr4fBpBvqAuCRzHFcepkqah3Uh1W5mGIVJYg8TLa7vZUSCe0AajcBigMtGlTaQLHV5CbqxhaDH+oGfXnZLN74jg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796280123; c=relaxed/relaxed;
-	bh=Gc9K21NLGpNHpQvg8ghxEr0IMIK29YcPJ2MyIRcSlj4=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=Zl3fF/aOA4EzuCe45uUbeFh/dj6YU4A5tLJxllbX9NIzRcAmx8Dp0SJw8048WjeU0nnuUXKgW9eBLANPxmIxS2+3m8ZtzeKmFLnNqtSTHr0f/XwpBB0P77pKlQtW0mMR1BFSITPRZ2E0biUimX3hMjTIhrG8raCiuTHEP1VhJb0OJzQlwQ5cwDgwkOaVTX1P+ZkFCM3lSBOf1d0+42+mB/+BTqwIGo32PAV0rDhmgW2G9mQn6bG2mHerhhuhkhTZ3zdbMjXYRhxwCmxH2KXW+JXR8B7DOXKjTDDtMPu0y6BCCb9OkN/35ES83Tqwn9s+W8uY3Il8B78XHqmuUliY5g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzGo0tey; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796280379; c=relaxed/relaxed;
+	bh=XjVMcA8cpcoZDrzhguijPI7oshSQ9srmGcNv9XWYVoQ=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=TM9a6RnwRIa71Hz4HsbTu+v0b5/T2yFaU/gm/hl/25yu3YDHSugJIe9C7eM53Yyvq7YP05Dc7rpNI/9WodNLBNPtoqkZsMYa7BM7eLRLb6LtrK4TjFRggp+fFmELOrh7hY2iTYBbEZVOb5S8LTcExCHJpFDdhpyrCXhfTdGLAOM8svEPt3xhb+5GRwI0KemDNnuGQ+PtSqvGKDjzDvpZi5SLGpSutm5iq/9cogNZ94HwG5VYdJJKg/hfPpoglRVPgEI1mP6WxRUS19H6GnY37SFsLpiW4p39PrEfCccuqBc6HtHr3aU15B+tOnidE2SkxpEkFOkuUfDmS92u0n/3GA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jzBvUGjR; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzGo0tey;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jzBvUGjR;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg4mV16Rbz2xHX
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 17:42:02 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 753D9456B5
-	for <linuxppc-dev@lists.ozlabs.org>; Thu,  3 Dec 2026 06:41:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2011F0089C
-	for <linuxppc-dev@lists.ozlabs.org>; Thu,  3 Dec 2026 06:41:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280119;
-	bh=Gc9K21NLGpNHpQvg8ghxEr0IMIK29YcPJ2MyIRcSlj4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=AzGo0teykz4qz+AkljG7mg091pTO72xOwCqYZGW2cQohUkp5MU86DHr4jLLZnJm6f
-	 tnSJsYp4s1pSQbFLysABHqqPq6wNXeT26L4uPTBoqB6ObaPyncRW1LwVf2S4NYXFYK
-	 BSv/uOsF3nihZ8+j/WNpRhRiPgbXNnb7Q73zlB7jWPQ+3TPwVki8rTP79FtlLmhhUU
-	 YXYJymVcT4wCHYmi2xuGyuGjIrSCT8sn7KZsZ7c2+alKkMoC34f3jujjU1wN3g9P/5
-	 xw/9wt9DBVfk18c4t0BfueD13mj0CBETYvHRGNYTtsH1JSusaEWWsyBgfmJtiai1mt
-	 nZI4iFkan0Bkw==
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93f20b304c0so1247596885a.3
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 02 Dec 2026 22:41:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHTCms3vKMyagjyLPPDKZam8485NFXRxMw56pmeJ9z9Oiibx6YuyBohsqYAeRyqwigSbHRvLpVI15fDODM=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z9CGz6UAXKC+cKowvbn+XDz68Sr6HiUHEeHJPTNfeigMCeJjpqj
-	ILPq3ap5syszY4NJAJrYVquSL/mgD7cWGDW+6S93vI7G5wjse8MvQSK/4UqqyHn4OL78zscFI74
-	OTHLEZqA36m/Ky/pagjjKrhesK45iYdk=
-X-Received: by 2002:a05:620a:72c6:20b0:949:bbc8:4965 with SMTP id
- af79cd13be357-949bbc851b7mr5448041485a.60.1796280118513; Wed, 02 Dec 2026
- 22:41:58 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg4sQ44Fdz2xKQ
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 17:46:18 +1100 (AEDT)
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B335TFn630240;
+	Thu, 3 Dec 2026 06:46:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:to; s=pp1; bh=XjVMcA8cpcoZDrzhguijP
+	I7oshSQ9srmGcNv9XWYVoQ=; b=jzBvUGjRWekjeyH1oVyPHHrMUy0UFN8RZqCo7
+	nK49baedLKPpdxGHUWe6KY7nSy+AWF7KC2kiL1Zl12jtZ9m5S1k+y2XUFijrrOUL
+	kYKI1/Owyg2lFVSku7YX610p15/1EBCr20GWCHSn8gN5xCrGUh6muQ3xuHP7qsjD
+	9ZzxbH2a9pIYS7vwnZE80p8Txsy3bK23qdxtJ8nyGxeZB+G1YY4UXB9UPC6+K+D9
+	+xtNZl6QcNWTNJ40AW2QaRssGPu9CrEmH+Q6CYpoGI9ebFA8BkYNLTPeZpzCe8Wn
+	Wy36YHqu/zeRUXGsAOvOpKLMt/+vynPlTS7kNO6V9LETcot8A==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmtdjag-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 06:46:14 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B334Z0k4012955;
+	Thu, 3 Dec 2026 06:46:13 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnrb01-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 06:46:13 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B36kCSZ23396976
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 06:46:12 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6A4A35805D;
+	Thu,  3 Dec 2026 06:46:12 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 760A158058;
+	Thu,  3 Dec 2026 06:46:09 +0000 (GMT)
+Received: from linux.ibm.com (unknown [9.126.150.29])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with SMTP;
+	Thu,  3 Dec 2026 06:46:09 +0000 (GMT)
+Date: Thu, 3 Dec 2026 12:16:07 +0530
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: Brian Johannesmeyer <bjohannesmeyer@gmail.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Revert "scripts/faddr2line: Combine three readelf calls
+ into one"
+Message-ID: <axEQL1m8J67r2YcO@linux.ibm.com>
+Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
+References: <20260905012449.3872882-2-srikar@linux.ibm.com>
+ <aqhDm60zSZIazrnC@jpoimboe>
+ <aqiqScJg8Ey5QnKl@linux.ibm.com>
+ <axDyXQcsAIA7O7v9@jpoimboe>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -66,94 +93,85 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com> <20261202225643.0004cfb1@pumpkin>
-In-Reply-To: <20261202225643.0004cfb1@pumpkin>
-From: Song Liu <song@kernel.org>
-Date: Wed, 2 Dec 2026 22:41:45 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW4xRuQBwV6vJB3NJ9j16nkzzAQUhCc_YPVWF9GGgmD=VQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qw8-Bp7v8ylApu1SOGFbXPrqcjRkX3pylXqS_2-pWG_dmnqxr70LRv-Jo
-Message-ID: <CAPhsuW4xRuQBwV6vJB3NJ9j16nkzzAQUhCc_YPVWF9GGgmD=VQ@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: David Laight <david.laight.linux@gmail.com>
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, rostedt@goodmis.org, mark.rutland@arm.com, 
-	peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, 
-	paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, 
-	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
-	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	ojeda@kernel.org, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <axDyXQcsAIA7O7v9@jpoimboe>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: AGZ2jfbOiJ_rodqxFZWG1uO43x30EQSr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNiBTYWx0ZWRfX5EJYJTqYkB2J
+ 0oG3jzxDsrIGg3Zqiw+y+dOdaXSBHXpbI/+YfJTYaxSkTd5xlLs2N84BuEX4V26LIs5t6mj7n6K
+ XT1ZFz4NviCMQUfV46NVU6MkLXI2tjeMciL4Dy8f75LVquSXRxRWAqRbZHF2XUaN4KyZCFDPZdh
+ ocUZMDRbzlnkALgvKjyMTSGPVl8TSyuoAH+T7eXeFPrZgclhfDFItzQ4WB9ruI16vBMWhnJ5sam
+ ZV2DYp4S3vqlrVqIVnN7k8mkGysld98lWU0GndVNxRgEC6jbtNbIBv7VYxpKKUmzG6a2/R3o5Qn
+ yKdc1mCYhQSShzfgm6e0VQdzedm0Lo+lGyaKsn5dTLiu5QXH9HJlrEOxLNcbbbiF6qI4LtoECRR
+ 4waPm0TtIKWqlfIcX2hO2F4MnqECAGY7Mv4hvcdiXkphSph9tCrqPjl6t92dq4uXd2acVpQemWw
+ SsqqCXMSccnAVihWPTg==
+X-Proofpoint-GUID: XYkNXsvevegf1QTp_cnRM-VuGTOHlXkP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNiBTYWx0ZWRfXxHmvxUXmR16x
+ iRbTJhrc+9wwvQx6bD2+JRByx1PS38X8WnuvzNqzHGEwUD/Ps51pY4XQZoQ0AfTQ5HfnXAB9HT+
+ zwMKxRCc+M+86IPxKMyOFEKMs+DZH7s=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b111036 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=HkoA1gvM_uc6Z5P5ou0A:9 a=wPNLvfGTeEIA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_01,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030026
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
+* Josh Poimboeuf <jpoimboe@kernel.org> [2026-12-02 20:49:52]:
 
-On Wed, Dec 2, 2026 at 3:56=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed, 2 Dec 2026 11:12:09 -0800
-> Song Liu <song@kernel.org> wrote:
-[...]
-> > To clarify, the motivation is not to trace functions marked with
-> > "inline". We observed the issue when we want to livepatch a
-> > function marked with "inline". If the function is actually inlined
-> > by the compiler, we will livepatch the callers of it, which works
-> > as-is. However, if the compiler decides not to inline this function,
-> > we need extra work for the livepatch (basically apply a bunch of
-> > s/inline/__always_inline/). This is not too difficult or too much
-> > work. However, I still don't think "inline" means "if not inlined,
-> > still not traceable/livepatchable".
->
-> Well, the compiler can inline some (but not all) calls to a static
-> function and also inline calls to a non-static function.
-> So unless you force everything either noinline or always_inline
-> you'll always get multiple copies.
-> Not to mention the 'constprop' alternatives it can generate when one
-> argument is constant.
+> > As you can see, the last executed line line is
+> > 
+> > ELF_SECHEADERS=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/,$p' "$tmpfile" | sed -n '/Symbol table .* contains [0-9]* entries:/q;p')
+> > which it self is called from run_readelf
+> > 
+> > since sed -o errexit is set in the script, sed returns an non-zero error
+> > and that causes the script to exit if the line is not found.
+> 
+> Hm... since it's a silent failure it really seems like a pipefail.
+> 
+> Can you run "echo $" immediately after the script to get the exit code?
 
-Yes, it is possible that a function can be inlined at some call sites,
-but not at other callsites. This is very confusing for tracing. But
-this is not an issue for livepatch at all. The binary diff algorithm,
-used by kpatch-build and klp-build, can easily figure out which
-functions need patching. For example, we have func_a called by
-func_b and func_c, and it is inlined in func_b, but not in func_c.
-When we livepatch func_a, the algorithm knows we need to
-patch both func_a and func_b.
+echo $? returned 141 which meant the script failed due to SIGPIPE.
 
-With current code, if func_a is NOT marked as "inline", this
-livepatch works fine.  However, if func_a is marked as "inline",
-the not inlined version func_a is not ftraceable, and thus not
-livepatch-able. This is the issue we want to address in this set.
+> And then after that, change the ELF_SECHEADERS line to:
+> 
+> ELF_SECHEADERS=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/,$p' "$tmpfile" | sed -n '/Symbol table .* contains [0-9]* entries:/q;p'; echo "PIPESTATUS=${PIPESTATUS[*]} SHELLOPTS=$SHELLOPTS" >&2)
+> 
 
-IOW, with current code, the following livepatch works:
+faddr2line output with this change.
 
-static int func_a() { ... } /* we livepatch func_a */
-int func_b() { func_a(); } /* inlined by compiler */
-int func_c() { func_a(); } /* NOT inlined by compiler */
+./scripts/faddr2line build/master/vmlinux __switch_to+0xfc/0x190 ; echo $?
+braceexpand:hashall:interactive-comments:pipefail
+PIPESTATUS=141 0
++SHELLOPTS=braceexpand:hashall:interactive-comments:nounset:pipefail
+__switch_to+0xfc/0x190:
+__switch_to at arch/powerpc/kernel/process.c:1351
 
-But the following livepatch does NOT work:
 
-static int inline func_a() { ... } /* we livepatch func_a */
-int func_b() { func_a(); } /* inlined by compiler */
-int func_c() { func_a(); } /* NOT inlined by compiler */
+Then I looked at why faddr2line is showing pipefail but not on my shell.
+So apparently I have a BASH_ENV pointing to a file that has set -o pipefail.
 
-The compiler makes the same inlining decisions for both
-cases, but the "inline" annotation makes out of line func_a
-not livepatch-able, because "inline" includes "notrace" at
-the moment.
+Once I unset BASH_ENV, faddr2line works again.
 
-Does this make sense?
+> and then run again and see what is shown for PIPESTATUS and SHELLOPTS.
+> 
+> -- 
+> Josh
 
-Thanks,
-Song
+-- 
+Thanks and Regards
+Srikar Dronamraju
 
