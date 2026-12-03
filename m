@@ -2,95 +2,83 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED9D606A322
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 14:22:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3309B606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 14:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUDavRdK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQrur7T
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgGzk2QKCz2xLF;
-	Fri, 04 Dec 2026 01:22:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgH9L61lNz2xLF;
+	Fri, 04 Dec 2026 01:30:46 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796307746;
-	cv=none; b=V0xUPNXgTf8GesOmZ7AMSFFrlPN4+HSD20QUPxZWVMG0ffslXCkgSynScEV3AbuUhCT2MbgZLT5TNCDg+hQw3K+Q6Qf3kf+FvwPzVHFtoRLzhko0HqqX4L+JQDGXT1PizzBUw1/FW1pSnTAdL3mkzdNr/Ybg8IOraahB/ZAqRXG6keJ9EeP8YB8/HpQQbH/XrLzEhpqO5HqVd6UG06Djrp5WpB6dVXyO+eiToEZ/urpHQ4kQqUSxNpHYvVggEm2dQL6PIx4yYVq/uMiefrMFUCCdqKnBlEk+1UurFTXdRbq2euCseUE3jVOXSnTCr5nW1wVboMAXFwvzpYlXyDb+TA==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796308246;
+	cv=none; b=eljv63C+KsOiSvtbwfiogilk+vJxVL/9oekdoMWlahW8+8x0wzNIT5N/Wv+XvS5b+VnL2lAX1/U1lLZgkBTg8QD82dIqIHitUdv9YBXQabKglrS+mU0CXrNt4Wef67qkqHFNl6jSb12lemIQ6G7rd1aNpyuAKRw/aBN8jqh8c9HqWqN+UhX2UHIFtsWXJBlauBcvZGeB8voR5IoUrH0lxm7ZewP+ZP6Gy0vaRK8GHFM9MvOuebViOkmiIU0oE0syUDneP5gpyjqOdl9gy9CRvX1ixutguNZiUNsoQMUBrg2G/hrbwco4/zFzSV4QPIiUtdl48z/ui9LRYTOwAksloA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796307746; c=relaxed/relaxed;
-	bh=yEU1lfl6KrHU049Hk+SPDs9T5gXGuA6VdF118whOtkw=;
+	t=1796308246; c=relaxed/relaxed;
+	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=P8xMCEpYfOFjDsgVUmk+9GcVMDHS+JO/RZV8u1IzNraWXz8+dVWl1tZgpPz4CtP9CMdijoRfzivKPF2sGnqNWoKzj37Z66DB14ltkF+eB3B2U2BgxkL8qSXZm6ee2AaJ/ECwYct4RB1jfmOLEXBfIDtp9xLZ52J3EuKY09ANvPfwfpeRxjAUZ6xF7xhBps4WzLSrGPPU8Q2gTYrrnmz89e3b99VXWuZIxPqvjA7eBhHV62E+kE2zBLDVelA7FraTsf56Y6ORU14PTf2RBnd/fY4VwUVS7AQpbN/54hMLDLwT5GUBtX/OgqIZRk5acmU3Hjy3kQWWY1bo5eCusOc0gA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUDavRdK; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=harry@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 Content-Type:Content-Disposition:In-Reply-To; b=djFuVfl942EfxFj0wiYjtoFctUsPbbz/Y6DmICN1lYbsHq+yAPDcnDxolvfq7J9khNNH9U/bUchv6StNmVnL6BL55lAW1FIox33CZ9RS8eX0ex86ZK/SH6pQW5kHRpGzNIgLb/Or3T/VMDnPxDeU+z66584egxHJfpzTXO09nyTg2gHsto/7GoODk+NK1qRzXcXIiKTJpH+RtgEo3ydfCHCGsyIznCN2fcypoaN/17sVsqzuaAV1iyXAI7zyTX+Wt9rnnQ9VRcJRD/ckyNvgF8nVrdY4aLAoakzL8UY6J9PrKp51S6trqCe+/VhmPmitrQXb92bad2gkRrCgqyPthg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQrur7T; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUDavRdK;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQrur7T;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=harry@kernel.org; receiver=lists.ozlabs.org)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgGzj4LwMz2xL4
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 01:22:25 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgH9K67yBz2xL4
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 01:30:45 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E020D4369F;
-	Thu,  3 Dec 2026 14:22:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F5521F00893;
-	Thu,  3 Dec 2026 14:22:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C7EB44988;
+	Thu,  3 Dec 2026 14:30:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6621F00893;
+	Thu,  3 Dec 2026 14:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307742;
-	bh=yEU1lfl6KrHU049Hk+SPDs9T5gXGuA6VdF118whOtkw=;
+	s=k20260515; t=1796308243;
+	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nUDavRdKohh20T9ylgZbeJcsnbDm62XSOUv+i0AJNYSzodj894BgW+3l+vmzuBhf9
-	 7ddJnzxAQzHdPwzP4zT5zjcxnHjiQpe63l4/b4hP8do6I3B2mjYEOUvfrZnRFDkeLm
-	 mJUlOHcyrzaNFZldBqBU3lloxQGHy9/Jy9vV0FobbgzjEHisSuuzbTMcDBcAqwrMvN
-	 fkgFH0mUma34BeNPktSwjm1HR/e5DJWrObdgJyNYfwbGmCBGhLkYbp6eN76i4lRDIC
-	 kjWJrVJXsrN7baYhynZLxx/Dgjq+J+mfRZ4D0uNqtf2xvKrzMCbgjeTqq1q1kwtGfT
-	 KPbst79UBWB7Q==
-Date: Thu, 3 Dec 2026 14:22:20 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
-	cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
- for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-Message-ID: <axF6WzWBZpoTnpXA@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <awu1LR649K_1PMrJ@chrisdown.name>
+	b=NiQrur7ThAApmq+vySzZX3s2Wlc0jaSeT27ToY8sug1nS4bx0ihy9294bkFkEPkgy
+	 CmrqlhFwFmcvBb64eFrUGIXvUCZSnHzytf23FwPUFYDWsoJetzVQBT9r485+hVuKtl
+	 8Saay1kuPhlNfbVag0tgF0q2LigX96NVq5f9HTtenvrGPgkBXb3cwyZ2oH+C25TiYu
+	 JVYdPgBhjKvXY1jqe8BWwdpfFfD2q2oFn0xU/aVAmQZ2lai3qoer4M6j7pHWnL1cze
+	 Cc1EkyZG9nxtPAwma1ACbPeen8crbEiiVEsDJD86EWPpF1t4LxLHkgNMR1wxNxIaSq
+	 aPrepM1P2DhDw==
+Date: Thu, 3 Dec 2026 16:30:28 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <axF9BESVLl_aMnLm@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -106,60 +94,116 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awu1LR649K_1PMrJ@chrisdown.name>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <20261203104925.77590A0b-hca@linux.ibm.com>
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 09:16:29PM -0800, Chris Down wrote:
-> Hi Harry,
-
-Hi Chris,
-
-> Harry Yoo (Meta) writes:
-> >While I tried to make sure the sweep is exhaustive, there can be a
-> >missing conversion. However that is not a correctness problem:
-> >the objects are just no longer charged to memcgs. Patch 13 adds
-> >VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
-> >missing conversion.
+On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> > inittext section writable").
+> > 
+> > Remove it.
+> > 
+> > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> > ---
+> >  arch/s390/include/asm/set_memory.h | 1 -
+> >  1 file changed, 1 deletion(-)
 > 
-> This series looks good, thank you. But in terms of documentation, I
-> think we are a little bit light on where the SLAB_MAY_ACCOUNT
-> requirement is written down. Right now it's only written next to
-> SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
-> adding __GFP_ACCOUNT won't see it.
-
-Good point!
-
-> Could you also perhaps put it in
-> the __GFP_ACCOUNT comment in gfp_types.h and in
-> Documentation/core-api/memory-allocation.rst, which both still describe
-> __GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
-> also still says that only KMALLOC_NORMAL objects are skipped, so that
-> could be fixed in patch 14 as well.
-
-Ack, I'll adjust the docs part.
-
-> I wouldn't block on that, but it would be good to improve this. I've
-> looked through these and am happy with them, and have tested where
-> possible so you can add:
+> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+> set_memory_rwnx().
 > 
-> Reviewed-by: Chris Down <chris@chrisdown.name>
+> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+> architectures). Collapsing calls doesn't seem to be the worst idea.
 
-(Assuming this is for all patches 1-14)
+I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+added on x86 and maybe others as well.
 
-> For patches 1, 13 and 14:
+Since the rework is going to be slow, I can take it from here and post
+a more general patch that updates other architectures too.
+ 
+> Something like the below maybe?
 > 
-> Tested-by: Chris Down <chris@chrisdown.name>
-> 
-> Chris
+> diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
+> index b453dd2d6a8e..580d81324e82 100644
+> --- a/arch/s390/include/asm/set_memory.h
+> +++ b/arch/s390/include/asm/set_memory.h
+> @@ -23,6 +23,7 @@ enum {
+>  int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
+>  
+>  #define set_memory_rox set_memory_rox
+> +#define set_memory_rwnx set_memory_rwnx
+>  
+>  /*
+>   * Generate two variants of each set_memory() function:
+> diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+> index 27c32fbabfec..0bbdb63a406d 100644
+> --- a/include/linux/set_memory.h
+> +++ b/include/linux/set_memory.h
+> @@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
+>  }
+>  #endif
+>  
+> +#ifndef set_memory_rwnx
+> +/**
+> + * set_memory_rwnx - make a kernel mapping writable and non-executable
+> + * @addr: page aligned start of the kernel virtual address range
+> + * @numpages: number of pages in the range
+> + *
+> + * The mapping is made non-executable before it is made writable so that it is
+> + * never writable and executable at the same time. A failure may leave the range
+> + * non-executable but not writable.
 
-Thanks a lot for reviewing and testing, Chris!
+Heh, it is never writable and executable at the same time indeed, but a
+failure in the middle of set_memory_nx() just leaves the old permissions :/
+
+> + *
+> + * Flushes the TLB for the range.
+> + *
+> + * Return: 0 on success, negative error code on failure.
+> + */
+> +static inline int set_memory_rwnx(unsigned long addr, int numpages)
+> +{
+> +	int ret = set_memory_nx(addr, numpages);
+> +
+> +	if (ret)
+> +		return ret;
+> +	return set_memory_rw(addr, numpages);
+> +}
+> +#endif
+> +
+>  #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
+>  /**
+>   * set_direct_map_invalid_noflush - remove pages from the direct map
+> diff --git a/mm/execmem.c b/mm/execmem.c
+> index 349cadd87486..16d795097878 100644
+> --- a/mm/execmem.c
+> +++ b/mm/execmem.c
+> @@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
+>  {
+>  	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
+>  	unsigned long addr = (unsigned long)ptr;
+> -	int ret;
+>  
+> -	ret = set_memory_nx(addr, nr);
+> -	if (ret)
+> -		return ret;
+> -
+> -	return set_memory_rw(addr, nr);
+> +	return set_memory_rwnx(addr, nr);
+
+And this is lovely :)
+
+>  }
+>  
+>  int execmem_restore_rox(void *ptr, size_t size)
 
 -- 
-Cheers,
-Harry / Hyeonggon
+Sincerely yours,
+Mike.
 
