@@ -2,45 +2,45 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740A3606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9928606A335
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 09:28:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BBIeFYWW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9X75ZmY
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jg8Sp64QLz2y2J;
-	Thu, 03 Dec 2026 20:28:42 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jg8Sw5Cc4z2y2b;
+	Thu, 03 Dec 2026 20:28:48 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::58"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796290122;
-	cv=none; b=Ad7qx+7jWqPESTu7ddJPjeSyjwy7I85cHQs7US6qADHdn2UzNZWmQ89eZIk0tqXIGZLuOSW5NMA5PfpwOvMkGO8mwovT79B5yIR/4lOeTGFSDs9NXVavthNixOVKrnoHsO7tyhgi9KHox6ZRSf4p1RK1mCo3uShkqZifsRUT5TsY2wwghKlL4rLeC1Og6S7KqOh3e5C+kyg10eLIg35pIwX4Do7YHmQnAVnqyM9vdFTfMax+xJ1ED7N66LA46zkgcs0OOVroRr3q6F02CEOqQ89SAZahJIWBTeDvBDkfJGZ365lDhjZtw2HWD6G7tYXsXvfpASaSLuxdncQ1lNJL1g==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796290128;
+	cv=none; b=fEmpgQ5gzEebwFJtCFtZKp3SclcpYQ8/qXhdDImqFDkWdF6Z5nzbEeh+8q5QGpRqVZMB/jl9CFDg83xiJA/opLwEphy890V+NpG/T9Ua6S1Cy2A3Xay/E2TLUXFKZj3F5zb2q43wdQSMKsPY3GzfxXY/yLhOjW9o6g9AmfLYJF5T+mat7UGu78ML5zx7UI63ka1/BmyNjwuXGaE6v9xpRs+Reek9i7PY0twEWVipMiCi5q8uT99YiuZFhGeY0+skHjrIG48pj0sgdcK5H8E4VZJGJ9QO2djE9XJiYpkdTz4WWLYZNWHZw83Wr/CSPxcIPwpJQtBfNTjTMLDYBeK64w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796290122; c=relaxed/relaxed;
-	bh=M+evWG/63QBE6R7XD6hiSfccW7TvajfNYVTQFXmJ7Ls=;
+	t=1796290128; c=relaxed/relaxed;
+	bh=T64Qoko/SmxZbo6gM/E3hYhZtfznQ5XGhyRKNzP97hE=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=Q9RLh75AWmNFnxOd8kKszop9vROA6AZNJlfZtC0VTC12900hucrlZgGaBmQe7nlvwSQkKCHyGiX2F8Oy5ydHrc6nQ5M+75s+dqYV9d2gn7gjzrfMCnm2F/glfQhpu5kap9iiYTODgkN2XBc9FAEubykNwRHUof7eaqR0vT3vVjQp9usqjcq0RHRML+vs5d81v/vJ2v1eOZSVI1m3na59wpQ6w48zNPArPeSW8N8SkawtzSl6AClQ8r2xFeDpYq3KYXQRUwgwgmSb6xKBviKdmQvpoRRX+b+jFiFLEN/DAdFQKEm+mcb/v6p43gCAlLteM87IvIL2K95ugrmARvMl4w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BBIeFYWW; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::58; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+	 MIME-Version; b=Zk3du4CzBGHBAqQLBvKxu1B2DyFeVmeSMPIUu1Du6yFgQLQdO5lVCkP72f9JkC64iD9SL7Gc36cyKGOxcuV1DiJRtR0YbvDhbIPGOPWljf8xtE7dwB/YIg89aszPNTx7yo2xp9yg5sCeFCuvJJ+81Pv70BQomtWyLhC7aBCLHzW0Flsd+ohbEY00cYst0u4DqaOIIZvcl5QtQUjtaLkKtP6fkzGpr7QuaAYOGljjCsIUFjPJGtPJDsXeO7elh4oPI6w7RsrpYONU+4sr19J1MkQPxQVI13hXCvRD+BO6S7iOny5qL8v35dvHid+othEo6L6mG2o5sBahQpY8QxqJPg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9X75ZmY; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::58; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BBIeFYWW;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9X75ZmY;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::58; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
 Received: from mta1.migadu.com (out-88.mta1.migadu.com [IPv6:2001:41d0:203:375::58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg8Sn6MmGz2xwP
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:28:41 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg8Sv5mDsz2xwP
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:28:47 +1100 (AEDT)
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=6Mi+0u23xsVdSjBq24HtTXMEXqisINadv1/CQaRj6S8=;
+DKIM-Signature: a=rsa-sha256; bh=E7OhTm7+Z76f3ypxlo80iohrpAYudRRwS77EKZz3fpE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290103; v=1; x=1796894903;
- b=BBIeFYWWUCW2hIyrUamSpK2jc7+vt0Ld+tHRIboAmTLdfS5JWiRZqOQBKhG8ZJly21XoSxYD
- PY349KCFK8+zWmB60HD9+VVDN2G86ODubnqtsipZSruiilDhy4CAdct7oKd/la2z0MNpb/ygnsn
- 3jsS7+0A1iZnrt4bVhkH2Fqg=
+ t=1796290111; v=1; x=1796894911;
+ b=d9X75ZmYQ9Sdt45f3F4L913frr4YKnAVDz4xc8HvRhg4XrUKQZzIg3h6dqbO/StVfqeNG5mr
+ pVzlXjJyLE3YffI4bGJm3HV8Lgc8ToOnHAHtz7ANWg0tSf6C9qy/ZzcYAW1M3WCnYpOfnRbs15K
+ izKNn/HZ0tgmMvDWhdVB8xLQ=
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id d7f22b47149df17d;
-	Thu, 03 Dec 2026 09:28:23 +0000
-X-Mizu-Trace-ID: d7f22b47149df17d
+Received: by smtp.migadu.com with ESMTPS id cb6ccd09c432507a;
+	Thu, 03 Dec 2026 09:28:31 +0000
+X-Mizu-Trace-ID: cb6ccd09c432507a
 X-Migadu-Flow: FLOW_OUT
 From: Hao Ge <hao.ge@linux.dev>
 To: Suren Baghdasaryan <surenb@google.com>,
@@ -63,10 +63,11 @@ To: Suren Baghdasaryan <surenb@google.com>,
 Cc: linuxppc-dev@lists.ozlabs.org,
 	kasan-dev@googlegroups.com,
 	linux-mm@kvack.org,
-	Hao Ge <hao.ge@linux.dev>
-Subject: [PATCH v6 05/10] mm/vmalloc: reject an unaligned range in vmap_page_range()
-Date: Thu,  3 Dec 2026 17:27:23 +0800
-Message-Id: <20261203092728.157806-6-hao.ge@linux.dev>
+	Hao Ge <hao.ge@linux.dev>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v6 06/10] mm/vmalloc: reject an unaligned range in __vunmap_range_noflush()
+Date: Thu,  3 Dec 2026 17:27:24 +0800
+Message-Id: <20261203092728.157806-7-hao.ge@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261203092728.157806-1-hao.ge@linux.dev>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
@@ -92,57 +93,47 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-commit a739e6b557af ("mm: vmalloc: WARN_ON if mapping size is not
-PAGE_SIZE aligned") put the check in vmap_pte_range(), which is too
-late, because the upper levels may already have installed page tables
-for a range that is rejected anyway.
+The PTE loop stops only at addr == end. An unaligned end is never
+reached, so the loop keeps clearing past the range. An unaligned
+start clears the page below the range first. Both are caller bugs,
+and the damage is hard to attribute afterwards.
 
-The pte loop maps whole pages and stops only when addr lands exactly
-on end. An unaligned end lets addr jump over it and the loop keeps
-mapping past the range. An unaligned start maps the page below the
-range and usually misses end too. Such a range is never a legitimate
-request.
+vmap only installs page aligned mappings, so an unaligned unmap
+request is never a legitimate teardown. Warn and bail out at the
+entry of __vunmap_range_noflush(), before any PTE is cleared.
 
-vmap_range_noflush() has a single caller, vmap_page_range(). Warn on
-addr and end there and bail out with -EINVAL before any page table is
-installed, and drop the check from vmap_pte_range().
+The adjacent BUG_ON(addr >= end) is converted to the same
+WARN_ON_ONCE() + return, since an empty range is a caller bug too.
 
-Suggested-by: Suren Baghdasaryan <surenb@google.com>
-Suggested-by: Dev Jain <dev.jain@arm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-178439@kernel.org/
 Reviewed-by: Dev Jain <dev.jain@arm.com>
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Signed-off-by: Hao Ge <hao.ge@linux.dev>
 ---
- mm/vmalloc.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ mm/vmalloc.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 1580b2c72727..081c672f63ee 100644
+index 081c672f63ee..dcf3ddc0c6c0 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -125,9 +125,6 @@ static int vmap_pte_range(pmd_t *pmd, unsigned long addr, unsigned long end,
- 	unsigned long size;
- 	unsigned int nr_pages;
+@@ -524,7 +524,13 @@ void __vunmap_range_noflush(unsigned long start, unsigned long end,
+ 	unsigned long addr = start;
+ 	pgtbl_mod_mask mask = 0;
  
--	if (WARN_ON_ONCE(!PAGE_ALIGNED(end - addr)))
--		return -EINVAL;
--
- 	pfn = phys_addr >> PAGE_SHIFT;
- 	pte = pte_alloc_kernel_track(pmd, addr, mask);
- 	if (!pte)
-@@ -369,6 +366,11 @@ int vmap_page_range(unsigned long addr, unsigned long end,
- {
- 	int err;
- 
+-	BUG_ON(addr >= end);
++	if (WARN_ON_ONCE(addr >= end))
++		return;
 +	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
-+		return -EINVAL;
++		return;
 +	if (WARN_ON_ONCE(!PAGE_ALIGNED(end)))
-+		return -EINVAL;
++		return;
 +
- 	err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
- 				 ioremap_max_page_shift);
- 	flush_cache_vmap(addr, end);
+ 	pgd = pgd_offset_k(addr);
+ 	do {
+ 		next = pgd_addr_end(addr, end);
 -- 
 2.25.1
 
