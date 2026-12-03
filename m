@@ -2,46 +2,46 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3B7606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 13:41:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AF7606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 13:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eBwi/Z2Q
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f9qEItyV
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgG4V0F9Cz2y7p;
-	Fri, 04 Dec 2026 00:41:30 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgG4X2dNBz2y8m;
+	Fri, 04 Dec 2026 00:41:32 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796305289;
-	cv=none; b=PmTsZ9QKVRg4a7ri6HajNuLdTPKQPZtOqbegaTmhXyu+yA7X2K9s4r9zieQqrA/KY2gMvaaYR4GflcWgrIG1929PrSRx5SwoK8x9sXKW0pNydv908y809ulWqmOc3RnwcnFpeqeqNW4xi/QnczxQ+lmP50RZMlrVWFyIRxumJCYrN27uCNGOsS5BPQcRvsI5zwq4QygGBp/6MhDmIzs6gm75cyB8TCQpit7EX/fKm4Xc3Kbd+SPNzhDkTYhlVNdvyzBiWxrQM59GWCUA3LlA6y1hZpRTYz87A9+bTdLNlmxDB7dVPt/5aJd+ejogNXEATgEYuBxusqzcHV0lkitiOA==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796305292;
+	cv=none; b=JdYBsGxyVX+8C8NBJes2QWpAOMePkQMOJBEubJVilCmzfsQ5hn+D0ZGpg0xy1sNFH6F41kDcNJ5aOOQeEk+DbKIATNX2ujQbaNPZHsaLmTkZGtW6jqEh/jFejcpsR1J16Y8R2jba91ScQGLZpRhSRqlIg9GvaUWBncW2NgjbyRqntMM6D43DWEOHc419S1/MKrOZavZvR9ahpFOHsdEgiWkyszoKVFMFMWsma6rgxHjz+viiOrY7GOdH6GgAC+Fc9BZgtJnSor6XCz4wRnHcCUFW623o7xA1KJRfnW25TC1yuTWh2dxLGgA1XftiiSHJpoOnxFfu03Rnt5kQRC9lVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796305289; c=relaxed/relaxed;
-	bh=BlN/4gij2X9tAcvOVvX6eWbBBx9fHEeL/t/6Du/LMvU=;
+	t=1796305292; c=relaxed/relaxed;
+	bh=3mOw/nSAfQiZ1BYw1V51eE+Zkq1IJUjBL4DvAzDQr8E=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=SpnFH/NNAyi0uJpR48agK5fohVOA+davhe4N8Rk8ADM9XL4HUmQrmzHilmw2Fzv/XjA8PWwEYTzi5DY4J5cgs2C9JN3HgVUkFL5AayHQEqMw+c2xqjH1yTCwMg803aKZHNaB+53s48uwv5jXHzpO2p6RNu/nDI5gTiZw/bs2OYq33G3gJryl/M4ho0CAsfjfkmWKfL+yFc9DifuBjJCqgk/yQZSTPH9GsHMYVG5oAUwr1exK/YNd8wHDk5t57GOmzp+lRbIhgkEg5Unw9cAR+812ZbRJA1xb2a379naArq73kiYEaoVPsf6AYeHgZoTHuiIAC7pWnFyhELa4ZlEziA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com; dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eBwi/Z2Q; dkim-atps=neutral; spf=pass (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=ahmed.tiba@arm.com; receiver=lists.ozlabs.org) smtp.mailfrom=arm.com
+	 In-Reply-To:To:Cc; b=nw3cM4nfvHIyx31XQUL+NDLaarFcpgHyMbdfJLnRiN0jL/XeYWS3MKsVYD3iboVcnayxhAnjKHbwU2x19gyVuH26r4OmbcRE9ay+PThMrAyaDRI+mzVQoe5lGpWkiGve7yg58+qI2httNw53PshuB4hyQWC6Dg+XhkbNAFZaHB/Chbhveb2xVA2qvWB14RZY9nEtRLOK/wL3IEBO+nXsjiMTlxhRy2xMxv10Gn5MsX9CjFNja8gR2/OyBWPE4nEh7GPNo/GWANnHqDxQeLS336dqHWk0xymMd8zjm/odLe5biAMzOx0OOvRmHBEg0pRnGc5oHAX4tl1bXeMiHr5M2g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com; dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f9qEItyV; dkim-atps=neutral; spf=pass (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=ahmed.tiba@arm.com; receiver=lists.ozlabs.org) smtp.mailfrom=arm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eBwi/Z2Q;
+	dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f9qEItyV;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arm.com (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=ahmed.tiba@arm.com; receiver=lists.ozlabs.org)
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgG4S2QV6z2y2L
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 00:41:28 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgG4W4z2Rz2y2L
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 00:41:31 +1100 (AEDT)
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6122F176C;
-	Thu,  3 Dec 2026 05:40:53 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 396DE176A;
+	Thu,  3 Dec 2026 05:41:28 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7FACE3F86F;
-	Thu,  3 Dec 2026 05:40:49 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6CDFF3F7D8;
+	Thu,  3 Dec 2026 05:41:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305256; bh=ap5nRuRr84Cwwd6zes0V/QO/SwWymeeqixETAOdcabY=;
+	t=1796305291; bh=Zg5CroJ1hTJ74NQKSNoiVmjyuCYXqlICjJ12uwHqakw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=eBwi/Z2QVbqA8JG5FqT7oqfQLIiE/vEINJuFNApkyX5q+9KE95+YIkRDr3Ddal+vj
-	 D4Rf/DA+eCuknbMrOeylPR5S1ZfwO7tDb1wd36kXTfaBEzxd7R3/F4Zzq5d1UE8MM3
-	 699wiw/hyaKsn48Z5Eh71cEuB/hVp+/ctYVhtFGA=
+	b=f9qEItyVJAMTk1e12TcxZi1Z7RLvnF237ljSRawbEKdhCpMNkheeeGITzBjhnBMsF
+	 ZUc7QUqxGNa3BW5Daq49Eg+Luol22gaXlvUtKXEelO9s1niR/oUqDF4w39q3oTElmY
+	 Hs1TtSzUFHzPQkr1/pmIXUeHLGQWTrn6VBcETjYY=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:10 +0000
-Subject: [PATCH v8 05/22] ACPI: APEI: GHES: apply read-acknowledge masks
- directly
+Date: Thu, 03 Dec 2026 13:40:15 +0000
+Subject: [PATCH v8 10/22] ACPI: APEI: GHES: keep task work valid through
+ error reporting
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -57,7 +57,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -86,11 +86,11 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
  sashiko-bot@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1188;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1621;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=ap5nRuRr84Cwwd6zes0V/QO/SwWymeeqixETAOdcabY=;
- b=4WGTjzpfGNvyCU4E+M8RuVYjaW7W1k+F1mfDfTYiwtuQ/FVDmANVER0AhE4fWOd8RL75m/4MD
- yWcKn5WDNzODdks+U2XQWCUryM5NFBCMF1ldBKpiU8TJdwDRf594HV3
+ bh=Zg5CroJ1hTJ74NQKSNoiVmjyuCYXqlICjJ12uwHqakw=;
+ b=fNmePew8BAOJEttq2N0TchRCtjfqf5pOJ+qGzRCdiHA6BJWRfxZ1pJSeFmAMwnfk33/tAvnfM
+ VmVhTYaCJJ/CqX3b6kuc6EmZDCYOCZ/m27s/pGOyVyVuOWtShQOOFQ5
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -100,36 +100,47 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-apei_read() and apei_write() operate on the value described by the Generic
-Address Structure and already account for its bit offset. Shifting the
-GHESv2 Read Ack Preserve and Write masks by that offset a second time can
-modify the wrong bits and fail to acknowledge an error source.
+memory_failure_cb() returns its task-work allocation to
+ghes_estatus_pool before handling the result from memory_failure(). When
+memory_failure() returns an unhandled error, the diagnostic path reads
+twcb->pfn after the allocation has been returned to the pool and may have
+been reused.
 
-Apply the firmware-provided masks directly to the value returned by
-apei_read().
+Keep the task-work allocation valid until result handling and diagnostic
+reporting have completed. Return it to the pool through a common cleanup
+path after its final use.
 
+Fixes: c1f1fda14137 ("ACPI: APEI: handle synchronous exceptions in task work")
 Reported-by: sashiko-bot@kernel.org
-Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.kernel.org
+Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/acpi/apei/ghes.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index dd3a698990e2..6344bfc15a50 100644
+index b48b1f56a429..94f539f5d676 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
-@@ -260,8 +260,8 @@ static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
- 	if (rc)
- 		return;
+@@ -521,14 +521,15 @@ static void memory_failure_cb(struct callback_head *twork)
+ 	int ret;
  
--	val &= gv2->read_ack_preserve << gv2->read_ack_register.bit_offset;
--	val |= gv2->read_ack_write    << gv2->read_ack_register.bit_offset;
-+	val &= gv2->read_ack_preserve;
-+	val |= gv2->read_ack_write;
+ 	ret = memory_failure(twcb->pfn, twcb->flags);
+-	gen_pool_free(ghes_estatus_pool, (unsigned long)twcb, sizeof(*twcb));
+-
+ 	if (!ret || ret == -EHWPOISON || ret == -EOPNOTSUPP)
+-		return;
++		goto out;
  
- 	apei_write(val, &gv2->read_ack_register);
+ 	pr_err("%#llx: Sending SIGBUS to %s:%d due to hardware memory corruption\n",
+ 			twcb->pfn, current->comm, task_pid_nr(current));
+ 	force_sig(SIGBUS);
++
++out:
++	gen_pool_free(ghes_estatus_pool, (unsigned long)twcb, sizeof(*twcb));
  }
+ 
+ static bool ghes_do_memory_failure(u64 physical_addr, int flags)
 
 -- 
 2.43.0
