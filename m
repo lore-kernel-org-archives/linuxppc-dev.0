@@ -2,88 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323A4606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 07:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABC2606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 07:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=m/aZ6t8N
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iLEccxae
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jg5Kb660Fz2xL4;
-	Thu, 03 Dec 2026 18:07:15 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jg5VR6jKZz2xL4;
+	Thu, 03 Dec 2026 18:14:55 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796281635;
-	cv=none; b=kZSO25GR6wPY7SWAjSHeaqPVHXL3TuZBH2RikH0GBzGyIW5zHVd3gRi/qhmmwPQN26Mp8bWFVj+XPwzpcMeG7RhZyLEheIO26fw9pdg0fedpvujHomy4nDaxRcmt0GR3PyKMb76DVkhMbwb9PcZK9M1Cxm/goNOYarrgpCDHiRo4tMoizpRmp+YJBUnrVq1MFa5Gm73Rz3oOnAZcMvRFYopoT98Rv/bx0rVV3oR6JU8/Emtb4mbp0DLmBKFw6DQ8i2w+2CUXEbo1S+2g1+ht3BROxW4EwZX403trnWvnKWwkM975eSzaJVCkP/1YHJtPEnYYjc2z0P0BiXOS8iULRw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796282095;
+	cv=none; b=oIlfVmvP0ScWx+3M//QkNlqID6ABcUCc8E0mByiQ0/WbnDM3izz6650nNwStfO9RwfLzY6gccPk3aADZGWc4uSaR6ADEjMCkO+sVT3lV0OM9fAMs6Ubq4d2usC96rkXempEuh6zV8KRynZ3WW8ZAPe0jZMqeiQXorH1NSQEFntDETkoAbFaeYQbuKbzmmf/AIduArLPHRmHouF6Vp/bnlAEerolb3+ZDsVe5HWG7HU1VW9DzfBzWEbMKf3bp5ZvfdUdr/RTL83j039l1NTOH24/yDcUvp2cvm1DQNzdi0tyejekYrqYm5ugAkNioWDvvTvhZUu2VmW6tDS9hS6s6vw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796281635; c=relaxed/relaxed;
-	bh=J3Mv+QXhOLLylNtFts7KLcPzmUuKCyE80xLYykRjO4o=;
-	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=Hhto7X+jIZ8SNqrgRw5wBD8qIC2Bn/zj9doCtQ7FD+GMOnEU5imtJLyvqDSs1wm5rdwn7qndpANP90VTMkihmtL3XOPNT+eXH5uoBfBA0vqdj4Kdcs1Swsj1hJuuNNLv1cXDPnI+mm501RSow4zEbG8du2Ve3XXuJzS6Kop0+bUQv/0kb6jCBzSEyVrYZkMf8jOjrUEm0Wg+W8wLhMnuamxNiHbuIxh/FIBgP9T1ykqa4+TtBWO5qK1zo81+W5OxQegV+aqvPQh23MF3mcytQYEC9EkDXD4l/mdn14sXp8nZ4k7lin1IHKxtA/SId1fOTM/7TuNO6ohfE1ZDZvTlIQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=m/aZ6t8N; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	t=1796282095; c=relaxed/relaxed;
+	bh=ICNHEYrXno1eqCPbnYcl4KtoX2Gs0n46JH481oDqfvk=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=owS71dtgGaWvljcnzEe4KAycOHmjS65URn9jrUIpd3eexsvHSuCAZy/6x/Bgywl6nolxIY/mOpB7YfIVAJRlbFrQZ/K/3YI5Wmth0Vp4X64MvqDSXFc5wgIBWa95u6A7gbUIW4cycAXxkqaR3d9KYS+Acu3oAWg0O3yjp5NhPRFbwAjgOnANjHxv8JFt4RVuhV2AnZjEAwAxSG8bq8J+jyEaLtX16uX86z+uB+/nR9eqr/rw+giGkRBN06ZiUOzhPa0Rf49s1PtRi2lAUIJWll8GXD1i5s3KoZv/VwW84avz6zAD4LVGJCvBa1XJgz+ZUq/JmVAD7Q+3pDwEVxQFOw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iLEccxae; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=m/aZ6t8N;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iLEccxae;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com; receiver=lists.ozlabs.org)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org)
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg5KZ62WLz2xKQ
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 18:07:14 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg5VR0Kctz2xKQ
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 18:14:54 +1100 (AEDT)
 Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374oWU2699830;
-	Thu, 3 Dec 2026 07:06:53 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374pt52699877;
+	Thu, 3 Dec 2026 07:14:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=J3Mv+Q
-	XhOLLylNtFts7KLcPzmUuKCyE80xLYykRjO4o=; b=m/aZ6t8NYN1432E6vxnUlS
-	+OTy27qRPp4IfRBnQJXhx4Mp4rVcAYjcN/RQDg18uU/rLJf1Dy4v57y404OYr63l
-	c/3n84XezyCjnuHZ3WBRJ5LTbH9yDvp7NbDDRn4MgQy9eW5W9HG1XVJPTfqUmmH9
-	SANdiZUeIYhK/jhCZyzG5dM4yQKDXTeqFNe9XmYm2sfcGaEQQaNIYcsAHCCcTQGT
-	OpfaTEl9fSSXoTOywPOH1p8+0D2A7Cl7qSKW8VuhcXjIdFBcxgdTflVzCmv3wSQH
-	ouDlxpnUQE/Q9lvcyh1nRvLmjcbKGLbpJ9bnBY1N8J08dr366crF4xwtD9pKGHxg
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uun8q-1
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=ICNHEYrXno1eqCPbnYcl4KtoX2Gs0n
+	46JH481oDqfvk=; b=iLEccxae6qBEcIDk+KVBJ+hIMgJUy1yVpkKCnGp3Zzb4lu
+	4SSK3C5TPs/+RqPsJQ0QMLf8HksyUL/1OFySJyxCRN3jT2FlMAFtOUWxU8pCMWf0
+	K+ab0a15GyCzKDNbUGhnQcjwK7e4BuXQ5QcagDQupvLnjtboAnFb6udJQASMfBEt
+	v3ZMpLsipLg25uHqvRshc0mEXpsLpkKL0n/sUQEE2a8wGLIk1LvzV2ZSgZPFE+73
+	O+PhTHfB+jko3KnagJjfNbsiF5T5T3n1Qt9LW6L+AhImjyiR/tfobnUrKmnyKnPB
+	MCRB0RQ6YPB/9EyIS9r58iWU2UTp3amLFBNVaoJw==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uup5w-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 07:06:53 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36nJ4x1233314;
-	Thu, 3 Dec 2026 07:06:52 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv6rrq-1
+	Thu, 03 Dec 2026 07:14:41 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36nL5D055327;
+	Thu, 3 Dec 2026 07:14:41 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnre9f-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 07:06:52 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B376oKs12321380
+	Thu, 03 Dec 2026 07:14:41 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B37EePR8716906
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 07:06:51 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E085958064;
-	Thu,  3 Dec 2026 07:06:50 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D9CD058057;
-	Thu,  3 Dec 2026 07:06:44 +0000 (GMT)
-Received: from shivang.upadyay (unknown [9.123.11.24])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 07:06:44 +0000 (GMT)
-Message-ID: <3c3f8c66080fbd98257ecbde0dc9162dbabfd48a.camel@linux.ibm.com>
-Subject: Re: [PATCH v3 00/11] objtool/powerpc: Fix up feature section
- alternatives at build time
-From: Shivang Upadhyay <shivangu@linux.ibm.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        peterz@infradead.org, ardb@kernel.org, will@kernel.org,
-        sv@linux.ibm.com, joe.lawrence@redhat.com, song@kernel.org,
-        mingo@kernel.org, mbenes@suse.cz
-Date: Thu, 03 Dec 2026 12:36:43 +0530
-In-Reply-To: <axCJHIhmBcbdlVFH@jpoimboe>
-References: <20261202074059.899491-1-shivangu@linux.ibm.com>
-	 <axCJHIhmBcbdlVFH@jpoimboe>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	Thu, 3 Dec 2026 07:14:40 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 54D0858068;
+	Thu,  3 Dec 2026 07:14:40 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 808585803F;
+	Thu,  3 Dec 2026 07:14:36 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.123.6.5])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 07:14:36 +0000 (GMT)
+Date: Thu, 3 Dec 2026 12:44:30 +0530
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, atrajeev@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] powerpc/trace: Print hcall names instead of opcode
+Message-ID: <axEWa4pHBS6NvVzQ@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+References: <20261201114918.480380-1-gautam@linux.ibm.com>
+ <f416b460-df8f-4b83-8caa-b80e9ded5e03@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -97,26 +89,29 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f416b460-df8f-4b83-8caa-b80e9ded5e03@linux.ibm.com>
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b11150d cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=Df79qlCRRTV8DTToyTYA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: ctQ9YHl--Xy8M4w5EgntY90n-AKtchUy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX06blfY7glx2g
- 1ZAdHQt/HD2j+kk+tWCvL2sR2k253FFha3FB6hHK1j05CvkRUgjrRwWR0yfIdUBqgkqrLGY4TVC
- yJZ9G47K7b8h8Pqz0qEMUrxKaSPoZ+o=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX03BJfYMOb33z
- G/94JLJeBsmLSnoWC9hyLWmFgW+KJWck0pUKjFrYFosBW2YvpzAazwx25EBTCwO+uszaVu5cMcZ
- xN6u+Jp86sKpsO85ZLykS6gBj9vTFyHLiD3vNikRrwKesj7YXz56Z4FiEynjGaU0oMBCEX7Hiwd
- 9FNRZmXYJNdGIDGUBzMnMSTjmBros7SEh7LtkFPHKINJ8mERTQ0ckhQW6VCLRqdOVkG6H2mR+rC
- MrL31S+lhh5Qn6ifGkkjGKlS37PwKWpBkXnGmuoi/pcb8Fx3JOEO+pC+dPYFB4igXncXJTwv5EY
- x1PjZF5dAvKqWxz9vVlrfK8UdO+FoWF+pHF7LLIMVxPf3iSfzh0ZEQh8HMF41xg9aCUYegV7AWQ
- 0ewyIGlVLC3Z9dokj2EtBZVooh2B+ciEx2q+TL23ixuJKBSENzeYFe4ZyU3EosTRyBcHcD4GtPb
- fsJsF4kWt33aF/h4G6Q==
-X-Proofpoint-ORIG-GUID: LPMGT2knAdEbkJyjrfUQVFrOFPuHf2_S
+X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b1116e2 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=xYx919XtWxNKsK2Orz4A:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: QkYR_kmVvDtZommY3hzUe5V6HlES1f2K
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX2pj1KBUBNNpL
+ 6cIyIlUknHAwZlI8sNeSps2pRrz75Ip+qr+Yk10/7l8lm4/HSnHbw0O6bynMXh67U0Y/Oc7xtwF
+ N2F98YaQNhghKF1MjOiZJDYMaulPzOQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX+Y8Os4pockY/
+ ySRXvlQZSdqtuYn6EvlQPzkkwjwt/9iApFXMRLSDQLijrKWF7pqOe5xkSGwzMaVzhRNLyj0ZLrD
+ EzDCqH0lzT6sAbbNbdi4yZwjgREpHhe5sZw515GyhYC4Progf7/98fBx8TttxEnN2v3B1xZGRvJ
+ d5x/+x+u4wo9EmiPETibiSzwR9Qogi8goukTI9sOoc9jxzLp4wVoRcqhx8XzSdmju3ICmhOXZyD
+ 3ZqzzHTWSvgMn4v4jRPcFZYrM5oQulSFKXJm386hmG0A5ediZSolnOR4/HkRyK+HjpvPjAbgW6b
+ ekTip8tQf66WI0t9762vpjewZEKmumWLw7/JHd9+iGq+c6FfvRrTuhDXsc/2A2kAT28k2dgoE4v
+ o+4TrZwuCH4Iu8W456/LlMpO/TQ2SgFe281+3iuoofT25PkViODlOb63y4hiDmxS41K2QUSbM3F
+ WV8yOcd2mOc46Vf8TPg==
+X-Proofpoint-ORIG-GUID: u01Wyt-IIUjGQHh4MylgB4xUcLKyFxss
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
@@ -125,101 +120,52 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030028
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2026-12-02 at 13:25 -0800, Josh Poimboeuf wrote:
-> On Wed, Dec 02, 2026 at 01:10:47PM +0530, Shivang Upadhyay wrote:
-> > The replacement code of a powerpc feature section
-> > (BEGIN_FTR_SECTION /
-> > FTR_SECTION_ELSE / ALT_FTR_SECTION_END macros) is emitted into a
-> > __ftr_alt_*
-> > section.=C2=A0 At boot, apply_feature_fixups() copies the replacement
-> > code over it.
-> > Since the copy lands at a different address than the one it was
-> > linked for, the
-> > PC-relative branches in it have to be translated, which is
-> > currently done at
-> > runtime by patch_feature_section().
-> >=20
-> > This has two drawbacks:
-> >=20
-> > =C2=A0- __ftr_alt_* sections are allocatable but not executable, so the
-> > =C2=A0=C2=A0 linker cannot insert branch stubs for them.=C2=A0 They the=
-refore have
-> > to
-> > =C2=A0=C2=A0 be placed close to .text, and every branch in them must re=
-ach
-> > its
-> > =C2=A0=C2=A0 target directly.=C2=A0 This can break the build as the ker=
-nel grows.
->=20
-> Is this a real issue or is it theoretical?
-Hi Josh,
+On Wed, Dec 02, 2026 at 12:21:14PM +0530, Shrikanth Hegde wrote:
+> Hi Gautam,
+> 
+> On 12/1/26 5:19 PM, Gautam Menghani wrote:
+> > The tracepoints for hcall entry/exit currently dump the numeric opcode,
+> > which is hard to decipher.
+> > 
+> >   # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+> >   # perf script | head -n 2
+> >   qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=1136
+> >   qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=1148
+> > 
+> > Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
+> > and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+> > 
+> >   # perf script | head -n 2
+> >   swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=H_RTAS
+> >   swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=H_RTAS retval=0
+> > 
+> > Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+> > ---
+> >   .../powerpc/include/asm/hcall_trace_symbols.h | 205 ++++++++++++++++++
+> >   arch/powerpc/include/asm/trace.h              |   9 +-
+> >   arch/powerpc/kvm/trace_hv.h                   | 139 +-----------
+> >   3 files changed, 214 insertions(+), 139 deletions(-)
+> >   create mode 100644 arch/powerpc/include/asm/hcall_trace_symbols.h
+> > 
+> > diff --git a/arch/powerpc/include/asm/hcall_trace_symbols.h b/arch/powerpc/include/asm/hcall_trace_symbols.h
+> 
+> Since there is no short names here, is below better and less error prone?
+> 
+> #define HCALL_SYMBOL(name)	{ name, #name }
+> 
+> #define HCALL_TRACE_SYMBOLS					\
+> 	HCALL_SYMBOL(H_REMOVE),					\
+> 	HCALL_SYMBOL(H_ENTER),					\
+> ...
 
-  I haven't hit this myself, but Nick and Sathvika ran into it while
-working on alt features. I believe the failing case was conditional
-branches (bc, R_PPC_REL14), which can only reach =C2=B132KB. On ppc64le the
-sections are aligned to the page size, commonly 64KB, so a branch from
-an alt section can easily end up out of range of its target, specially
-when alt section adds length to top of head section.
+Yes right, will send a v2.
 
->=20
-> > =C2=A0- The branches are translated on every boot, although everything
-> > =C2=A0=C2=A0 needed to do it is known at link time.
->=20
-> x86 also does something similar for its alternatives, I'm not sure
-> that's much of a drawback though.
->=20
-> Presumably objtool-on-vmlinux adds some slowness to the build.
->=20
-Not much, There are not many instructions to patch.
-
- time ./tools/objtool/objtool --link --alt-fixup ./vmlinux.unstripped=20
-
- real    0m0.901s
- user    0m0.582s
- sys     0m0.309s
-
-> > This series moves the translation to build time.=C2=A0 After vmlinux is
-> > linked, objtool is run on it with the new --alt-fixup option.=C2=A0 It
-> > parses
-> > the __ftr_fixup, __mmu_ftr_fixup and __fw_ftr_fixup tables, and for
-> > each
-> > PC-relative relocation in the replacement code, asks the arch to
-> > rewrite
-> > the instruction so that it is valid at the place it will be copied
-> > to.
-> > With that, the __ftr_alt_* sections are marked executable and moved
-> > out
-> > of .text into their own output section, so the linker can insert
-> > stubs
-> > where needed.
-> >=20
-> > Objtool does not process modules or the VDSO, so the runtime
-> > translation
-> > is kept for those and only skipped for the core kernel.
->=20
-> So now there are two translation methods of instead of one?
->=20
-> Is there any reason why objtool coudn't be run on linked vDSO and
-> modules as well?
->=20
-It should not be hard to achieve. Currently I could not find any
-example for alt feature implemented for VDSO or modules, to test.
-
-~Shivang.
-> > Previously, Nicholas Piggin proposed a build-time solution using a
-> > custom
-> > powerpc tool [1].=C2=A0 The approach here builds on that idea, but uses
-> > objtool's existing ELF parsing and instruction patching
-> > infrastructure
-> > instead of a separate tool.
->=20
-> I notice that last approach was almost 10 years ago, just wondering
-> if
-> this is a real problem that people are hitting.
+Thanks.
 
