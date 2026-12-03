@@ -2,52 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03037606A322
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 12:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67555606A322
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 13:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=uFcCcoIk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgF5k4zbCz2xqt;
-	Thu, 03 Dec 2026 23:57:30 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=113.46.200.227
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796302650;
-	cv=none; b=FXOlXABauqhdr77+GNUJMi+kskWFo4xsDtJ3yjlPftDBy98meUWJy3xnAFmHKCusC5BX32BuSZvj4XbKN0xLrbPmaHWsiVUFrSwB20FT0DY9durMnA+BJ1YsqnFKf2VBuiDH5XSOfi3WMeVcAAL+JRbdstBkf0oCRYeQiBFvW2h/EbiVT9y6/wb0ZWTAG6oV0dUi2jiAOWKPA1vxzdsrpEOAayrSe3XOmEdAurvL3eGf/hP/g+lnJWHdCcCPGgBRMR51PuVbzCNt1Y6TG8oke476nfCCdiFucbFPxt0KIoWqKlIs6DvqNot1H+2aZ25w7ZZZu315u9DP3VFBIyeDOw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgF9r0ztdz2xr2;
+	Fri, 04 Dec 2026 00:01:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::90"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796302864;
+	cv=none; b=KPkLPy+7xxW+dsnVNi1iulmxOME0ClryADO8I+i8lX9TXYebM3VYcHZYJJItfTR307Fjg4xMUoygxtt3AbZkSOUOOQHcQw9qkcVgRNwL61+IeWJfEHGiTnxAH86Xyjw8YFC2RaoIKZXpfIfXqoQqXqkVG9MC+Mdz579PGp5IyMv0EQdD+D6hDWRrkj80iZ3RCwkK1LLuRHNp8sN9/R5d0etnT1gHtSpU6TV16GARJx6BAbjVB9LEZVip3AUJF/gYz2JfCY86qURtYXFVLN6YfV14gEZjXm+BEoCFySz3FjSwPpXn/RU9cFJsJ+7tccUoxKdLvhyhtHY5ANY5+tx9FA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796302650; c=relaxed/relaxed;
-	bh=Mq2HwViqxZhpirH+Z9r3+ImcGITytXUmPpW44inmdio=;
-	h=Message-ID:Date:MIME-Version:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type; b=AOFF5qpTOCEKoxa4oGqM8Bt/Hoa1sC4LZXzOYgMxdQpz+0h9ujBpj+9OjNb0uFqnXHY6Cu4sQyG9+fajiguXaI649kzV012JG8E01PR4iUdd50qNHGsC/fxiHbaCxQ8UNmRS/ZVmORgUOyqnB5KXIdPZDjJbvddP3pAQwGzY+Cz0Gjbs/Ck01/DFJnLMa9MkVSXoJBhchXsNvedLYHSslXtTqjr5kPGx8oN/wvr4h3SyccAGtLuV7m8d+/X6RynhDa81uf0u5gu42TaErdNy6U88W6JoKWkcwNveSknNGTrKFrokyyZDBVuSCGrF3sZXJklO1uc2wiIoSQXGLT0KRw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com; dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=uFcCcoIk; dkim-atps=neutral; spf=pass (client-ip=113.46.200.227; helo=canpmsgout12.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org) smtp.mailfrom=huawei.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+	t=1796302864; c=relaxed/relaxed;
+	bh=1zav2tsWK1RACeeqoPAbRdFHzAX6xygqCU7XNF2amJ0=;
+	h=Message-ID:Date:MIME-Version:Subject:From:To:Cc:References:
+	 In-Reply-To:Content-Type; b=mdgPNfwkADgNDUdLoq+xYHPpYAx84nZ3pY7IR1gghTTTqVDu8cv3fSxUBSvuEYUo9QcybGj/wtycvkg+SB7H+xVUt3dr8nUtEfF30zDmfChmyEPOulapJbekN2iMHWaHgjZJk0EwNDsp4IR7i+MJhkRdpz1zuhL8MhO/ZLs8VrGd3clI/wfvwcMAky9fy3r58bhObLFW5YhY/ImPAwU5UsD1jbHs0r6+T+P9pumcYZxe3k/eBOJdsuCtsbbp/g057l4hcyr+ecuyvd3L/2uMvSBaqd16YQ2iGABgbXF2jZgF/mawa7Mhk071vOkKEv4+2F/DCUVnhvN0oORhSyChjQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::90; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=uFcCcoIk;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=huawei.com (client-ip=113.46.200.227; helo=canpmsgout12.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org)
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::90; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta1.migadu.com (out-144.mta1.migadu.com [IPv6:2001:41d0:203:375::90])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgF5f5rYDz2xWt
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 23:57:24 +1100 (AEDT)
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=Mq2HwViqxZhpirH+Z9r3+ImcGITytXUmPpW44inmdio=;
-	b=uFcCcoIk8zvwEgGfKsj8JgMyD5Z717MREAIZpjXTH6KV8pArnmagZSAQvtRRl75bJ1it6MSoj
-	m71s8q1OoV/aBdYFHqh/qN+tbfKGfv11jZgX+kc9DMunJiFROGURkyAk23+vRGunzxdhPnX3uy9
-	p9axxqviSk4tDazL5AhThUQ=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jgF4W4V4jznTbP;
-	Thu,  3 Dec 2026 20:56:27 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id DF3924055B;
-	Thu,  3 Dec 2026 20:57:11 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 20:57:09 +0800
-Message-ID: <a9d9624e-b8b7-46aa-a815-fce009f99f4a@huawei.com>
-Date: Thu, 3 Dec 2026 20:57:08 +0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgF9m4VWJz2xqt
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 00:00:59 +1100 (AEDT)
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+DKIM-Signature: a=rsa-sha256; bh=6ENR+qaBLcyKyLk3r5eej1yBKZWOpXYvpn4gACI5ujM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796302840; v=1; x=1796907640;
+ b=W6u2S+Rnvt90XxQ1dBfXyV+h15sNvmGboc2075RKt+9V56fJDrZGVpIKKwcwfhgRVqXSMLJs
+ M18I1OIwbeEM++WJvvq8BOPsKGlAtY2mDmSOZZD8IDns+GCIwrzgxlpU2O+927aErf3Q75ylvO9
+ 5etKF94m82AHyL/oHlzyARmQ=
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+Received: by smtp.migadu.com with ESMTPS id 936803bbff5e718a;
+	Thu, 03 Dec 2026 13:00:36 +0000
+X-Mizu-Trace-ID: 936803bbff5e718a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <72aa22d6-9212-4778-9657-c52bdca3f159@linux.dev>
+Date: Thu, 3 Dec 2026 21:00:25 +0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -62,331 +58,285 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-To: Wandun <chenwandun1@gmail.com>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
-	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@red54.com>,
-	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
-	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
- <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
- <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
- <daf856ba-9a50-4979-b4a4-449b767dde14@gmail.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <daf856ba-9a50-4979-b4a4-449b767dde14@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [PATCH v5 02/11] mm/kmsan: undo the shadow mapping when the
+ origin mapping fails
+From: Hao Ge <hao.ge@linux.dev>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
+ Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kasan-dev@googlegroups.com, linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261116071325.263682-1-hao.ge@linux.dev>
+ <20261116071325.263682-3-hao.ge@linux.dev>
+ <CAJuCfpHOZS6mp_no3wKmU3-S4HKspnbriUw8Mwtxf3nmw0-pfw@mail.gmail.com>
+ <CAJuCfpFv=sCeib+SDWJNW6oqbNnhT+m3YjnfKh8jNkquzuYORg@mail.gmail.com>
+ <793d63ff-c48b-431d-8a2a-4044feb45721@linux.dev>
+ <81b05a10-1b20-4132-8cc6-c71b88f21414@linux.dev>
+ <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
+Content-Language: en-US
+In-Reply-To: <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemk200008.china.huawei.com (7.202.194.74)
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Suren
 
-
-在 2026/12/3 20:07, Wandun 写道:
+On 2026/11/25 16:20, Hao Ge wrote:
+> Hi Suren
 > 
 > 
-> On 12/3/26 19:12, Jinjie Ruan wrote:
+> On 2026/11/23 18:15, Hao Ge wrote:
 >>
->> Hi Wandun,
 >>
->> 在 2026/12/3 17:48, Wandun Chen 写道:
->>> On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
->>>> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
->>>> initrd by hand, and arm64 and RISC-V also build the device tree for the
->>>> kexec kernel and place it as a segment.  Add helpers for them so that
->>>> every architecture keeps its own placement policy, which the caller
->>>> puts into the kexec_buf:
->>>>
->>>> - kexec_prepare_elf_core_header() builds the header once per image and
->>>>   returns the number of memory ranges, which x86 needs to size its
->>>>   crash hotplug reservation.
->>>>
->>>> - kexec_add_elf_core_header() places the prepared header as a segment.
->>>>   The caller provides the kexec_buf with its placement policy and the
->>>>   size to reserve: x86 and powerpc put their crash hotplug reservation
->>>>   there, the other architectures the header size.
->>>>
->>>> - kexec_add_initrd() places the initrd from the image.
->>>>
->>>> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->>>>   it and places it.
->>>>
->>>> Cc: Andrew Morton <akpm@linux-foundation.org>
->>>> Cc: Baoquan He <baoquan.he@linux.dev>
->>>> Cc: Mike Rapoport <rppt@kernel.org>
->>>> Suggested-by: Mike Rapoport <rppt@kernel.org>
->>>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->>>> ---
->>>>  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->>>>  include/linux/kexec.h |  6 +++++
->>>>  include/linux/of.h    |  4 +++
->>>>  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->>>>  4 files changed, 105 insertions(+)
->>>>
->>>> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
->>>> index bb4e0d9bfd38..a6f07c33fc40 100644
->>>> --- a/drivers/of/kexec.c
->>>> +++ b/drivers/of/kexec.c
->>>> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->>>>  
->>>>  	return fdt;
->>>>  }
->>>> +
->>>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
->>>> +		     unsigned long initrd_load_addr, const char *cmdline,
->>>> +		     void **fdt)
->>>> +{
->>>> +	void *new_fdt;
->>>> +	int ret;
->>>> +
->>>> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
->>>> +					       image->initrd_buf_len,
->>>> +					       cmdline, 0);
->>>> +	if (!new_fdt) {
->>>> +		pr_err("Preparing for new dtb failed\n");
->>>> +		return -EINVAL;
->>>> +	}
->>>> +
->>>> +	fdt_pack(new_fdt);
->>>> +
->>>> +	kbuf->buffer = new_fdt;
->>>> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
->>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->>>> +
->>>> +	ret = kexec_add_buffer(kbuf);
->>>> +	if (ret) {
->>>> +		kvfree(new_fdt);
->>>> +		return ret;
->>>> +	}
->>>> +
->>>> +	*fdt = new_fdt;
->>>> +
->>>> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->>>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
->>>> +
->>>> +	return 0;
->>>> +}
->>>> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
->>>> index bac11e940e74..491046a90ffa 100644
->>>> --- a/include/linux/kexec.h
->>>> +++ b/include/linux/kexec.h
->>>> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
->>>>  
->>>>  extern int kexec_add_buffer(struct kexec_buf *kbuf);
->>>>  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
->>>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
->>>> +#ifdef CONFIG_CRASH_DUMP
->>>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
->>>> +				  unsigned long *nr_ranges);
->>>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
->>>> +#endif
->>>>  
->>>>  #ifndef arch_kexec_apply_relocations_add
->>>>  /*
->>>> diff --git a/include/linux/of.h b/include/linux/of.h
->>>> index 44d83133a65a..5934097e7a21 100644
->>>> --- a/include/linux/of.h
->>>> +++ b/include/linux/of.h
->>>> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
->>>>  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
->>>>  
->>>>  struct kimage;
->>>> +struct kexec_buf;
->>>>  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->>>>  				   unsigned long initrd_load_addr,
->>>>  				   unsigned long initrd_len,
->>>>  				   const char *cmdline, size_t extra_fdt_size);
->>>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
->>>> +		     unsigned long initrd_load_addr, const char *cmdline,
->>>> +		     void **fdt);
->>>>  #else /* CONFIG_OF */
->>>>  
->>>>  static inline void of_core_init(void)
->>>> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
->>>> index 1f128c6e6fa3..66f389346c2b 100644
->>>> --- a/kernel/kexec_file.c
->>>> +++ b/kernel/kexec_file.c
->>>> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
->>>>  	image->elf_headers_sz = 0;
->>>>  }
->>>>  
->>>> +#ifdef CONFIG_CRASH_DUMP
->>>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
->>>> +				  unsigned long *nr_ranges)
->>>> +{
->>>> +	int ret;
->>>> +
->>>> +	/*
->>>> +	 * The header does not depend on where the segments are placed, so
->>>> +	 * the loaders' placement retries can reuse the same build.
->>>> +	 */
->>>> +	if (image->elf_headers)
->>>> +		return 0;
+>> On 2026/11/23 16:12, Hao Ge wrote:
+>>> Hi Suren
 >>>
->>> The header is now built only at the first attempt and reused afterwards,
->>> if new memory is hotplugged after that build, the reused header would miss
->>> the newly added memory and the resulting vmcore would not cover it, is that
->>> right?
->>
->> The header is built once per image when calling kexec_file_load(). The
->> arm64/LoongArch retries only try another segment placement,
->> they never change the memory map, so rebuilding the header on every
->> retry repeats the same work.
->>
->> A hotplug that happens after the image is loaded is a separate path.
->> On x86, RISC-V and Powerpc, crash_handle_hotplug_event() will update
->> the elfcorehdr in place using crash_prepare_headers() directly, so the
->> vmcore still covers the new memory.
->>
->> On arm64 and LoongArch that support does not exist yet and the header
->> has always been a load-time snapshot; this change does not alter that.
-> 
-> Consider the case where load_other_segments() runs more than once: if
-> the first attempt fails, the elf header has already been built and
-> stored in image->elf_headers. If a memory hotplug happens at that point,
-> the next retry still reuses the old header. Before this patch, each retry
-> freed the previously built header and rebuilt it from scratch, so a later
-> retry would have picked up the new memory map. So there is a small behavior
-> change here, is that right?
-
-That is right in principle, but it is not a guarantee in either version.
-
-  attempt 1: [build H]...[place: fail]
-                 :
-                 : hotplug A: the per-attempt rebuild would see the new
-                 : memory, the single build does not
-                 :
-  attempt 2: [reuse H | rebuild H]...[place: ok] -> return
-                          ^                      ^
-                          hotplug B              hotplug C
-
-  A: only arm64 and LoongArch retry, and neither supports crash hotplug,
-     so their elfcorehdr is a load-time snapshot.
-  B: there is no rebuild point after the last build, both versions miss
-     it.
-  C: both versions miss it on the architectures without crash hotplug;
-     on X86, RISC-V and Powerpc the next hotplug event rebuilds the
-     elfcorehdr in place.
-
-Refreshing the header for hotplug that happens after it is built is what
-crash hotplug feature is for; the arm64 and LoongArch support for it is
-a separate effort (the ARM64 support will be submitted after the rework,
-refer to the following gitHub link).
-
-And the per-attempt rebuild never gave them that guarantee.
-
-The free-and-rebuild per attempt is what this series removes and Mike
-suggested in v7: the header now has a single build and is released once
-in kimage_file_post_load_cleanup(). And x86 has no retry loop and also
-always built it once.
-
-"Building the headers once and only placing them in the loop removes the
-leak instead of fixing it"
-
-v7:
-https://lore.kernel.org/all/179430504583.425130.15302016434972990362.b4-review@b4/
-Link: https://github.com/ruanjinjie-eng/linux/commits/arm64_crash_hotplug/
-
-Thanks,
-Jinjie
-
-> 
-> 
-> Thanks,
-> Wandun
-> 
->>
->> Best regards,
->> Jinjie
->>
->>>
->>> Thanks,
->>> Wandun
->>>> +
->>>> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
->>>> +				    &image->elf_headers_sz, nr_ranges);
->>>> +	if (ret)
->>>> +		pr_err("Preparing elf core header failed\n");
->>>> +
->>>> +	return ret;
->>>> +}
->>>> +
->>>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
->>>> +{
->>>> +	int ret;
->>>> +
->>>> +	kbuf->buffer = image->elf_headers;
->>>> +	kbuf->bufsz = image->elf_headers_sz;
->>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->>>> +
->>>> +	ret = kexec_add_buffer(kbuf);
->>>> +	if (ret)
->>>> +		return ret;
->>>> +
->>>> +	image->elf_load_addr = kbuf->mem;
->>>> +
->>>> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->>>> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
->>>> +
->>>> +	return 0;
->>>> +}
->>>> +#endif /* CONFIG_CRASH_DUMP */
->>>> +
->>>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
->>>> +{
->>>> +	int ret;
->>>> +
->>>> +	kbuf->buffer = image->initrd_buf;
->>>> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
->>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->>>> +
->>>> +	ret = kexec_add_buffer(kbuf);
->>>> +	if (ret)
->>>> +		return ret;
->>>> +
->>>> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->>>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
->>>> +
->>>> +	return 0;
->>>> +}
->>>> +
->>>>  /*
->>>>   * Free up memory used by kernel, initrd, and command line. This is temporary
->>>>   * memory allocation which is not needed any more after these buffers have
->>>> -- 
->>>> 2.34.1
+>>> On 2026/11/21 05:49, Suren Baghdasaryan wrote:
+>>>> On Fri, Nov 20, 2026 at 9:14 PM Suren Baghdasaryan <surenb@google.com> wrote:
+>>>>>
+>>>>> On Mon, Nov 16, 2026 at 7:13 AM Hao Ge <hao.ge@linux.dev> wrote:
+>>>>>>
+>>>>>> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
+>>>>>> the origin pages. If the second mapping fails, the first one is left
+>>>>>> mapped, and the callers do not roll it back. The next vmap of the
+>>>>>> same metadata range hits the stale PTEs again and fails with a
+>>>>>> WARN_ON() and -EBUSY in vmap_pages_pte_range().
+>>>>>>
+>>>>>> Undo the shadow mapping on that error path, the same way
+>>>>>> kmsan_ioremap_page_range() cleans up after a partial failure.
+>>>>>> __vunmap_range_noflush() only clears the PTEs; nothing has touched
+>>>>>> the shadow mapping, so no TLB flush is needed.
 >>>>
+>>>> After a second thought, kmsan_ioremap_page_range() does not skip TLB
+>>>> flushing. __vunmap_range_noflush() comment at
+>>>> https://elixir.bootlin.com/linux/v7.4-rc1/source/mm/vmalloc.c#L497
+>>>> says:
+>>>>
+>>>> The caller is responsible for calling flush_cache_vmap() before
+>>>> calling this function, and flush_tlb_kernel_range after it has
+>>>> returned successfully ...". There are no mentions of guarantees that
+>>>> mapped PTEs require explicit access to be cached. Please double-check
+>>>> if this is safe.
 >>>
+>>> That's a subtle detail. I've looked up the relevant documentation.
+>>> You are right, and my "no TLB flush is needed" was wrong.
+>>>
+>>> The Arm "Learn the architecture" AArch64 memory management guide says it
+>>> in "TLBs and Changing translations":
+>>>
+>>> https://support.arm.com/documentation/101811/0106/TLBs-and-Changing-translations
+>>>
+>>> If you change a translation table entry, or the controls that affect how entries
+>>> are interpreted, then you need to invalidate the affected entries in the TLB. If
+>>> you do not invalidate those entries, then the processor might continue to use the
+>>> old translation.
+>>>
+>>> The undo changes the shadow PTEs, so the TLB has to be invalidated.
+>>>
+>>> I also checked the Arm Architecture Reference Manual:
+>>> https://support.arm.com/documentation/ddi0487/md/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-16-Translation-Lookaside-Buffers
+>>> rule R SQBCS:
+>>>
+>>> If a stage of translation is enabled for a translation regime that is not out-of-context,
+>>> any translation table entry for that stage that does not cause a Translation fault,
+>>> an Address size fault, or an Access flag fault is permitted to be cached in a TLB or
+>>> intermediate TLB caching structure as the result of an explicit or speculative access.
+>>>
+>>> So it may already be cached by speculative access even if there was no explicit access.
+>>>
+>>> For the kernel side,  Documentation/core-api/cachetlb.rst
+>>> https://elixir.bootlin.com/linux/v7.4-rc1/source/Documentation/core-api/cachetlb.rst
+>>> says that The "TLB" is abstracted under Linux as something the cpu uses to cache
+>>> virtual-->physical address translations obtained from the software page tables.
+>>> Meaning that if the software page tables change, it is possible for stale translations
+>>> to exist in this "TLB" cache. Therefore when software page table changes occur, the kernel will
+>>> invoke one of the following flush methods _after_ the page table changes occur:
+>>>
+>>> The condition there is the page table change, not whether the range was accessed.
+>>>
+>>> Likewise, I believe flush_cache_vmap() is also required.
+>>> The sequence in cachetlb.rst is
+>>> flush_cache_range()
+>>> change_range_of_page_tables()
+>>> flush_tlb_range()
+>>> so the cache flush has to happen before the unmap.
+>>> This is exactly the contract that the __vunmap_range_noflush() comment you quoted spells out,
+>>> the caller is responsible for calling flush_cache_vmap() before the call and flush_tlb_kernel_range()
+>>> after it.
+>>>
+>>> The code will do:
+>>>
+>>> --- a/mm/kmsan/shadow.c
+>>> +++ b/mm/kmsan/shadow.c
+>>> @@ -258,6 +258,13 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+>>>                                             o_pages, page_shift);
+>>>         kmsan_leave_runtime();
+>>>         if (mapped) {
+>>> +               /* Undo the shadow mapping set up above. */
+>>> +               flush_cache_vmap(shadow_start, shadow_end);
 >>
+>> Sorry, this should be flush_cache_vunmap.
+>>
+>>> +               kmsan_enter_runtime();
+>>> +               __vunmap_range_noflush(shadow_start, shadow_end,
+>>> +                                      gfpflags_allow_blocking(gfp_mask));
+>>> +               kmsan_leave_runtime();
+>>> +               flush_tlb_kernel_range(shadow_start, shadow_end);
+>>>                 err = mapped;
+>>>                 goto ret;
+>>>         }
+>>>
+>>> Thanks a lot for catching this, I learned quite a bit about the TLB
+>>> along the way. 
+>>>
 > 
+> Let's revisit this. Unless I'm missing something, the unmap counterpart,
+> kmsan_vunmap_range_noflush(), appears to be missing its TLB flush.
+> 
+> Taking vmalloc as the example:
+> 
+> vmalloc
+>     __vmalloc_area_node()
+>         vmap_pages_range()
+>             vmap_pages_range_noflush()
+>                 kmsan_vmap_pages_range_noflush()
+> 		    installs the shadow/origin and flushes
+> 		    their TLB at the tail /* flushed */
+> 
+> vfree
+>     remove_vm_area
+>         free_unmap_vmap_area
+>             vunmap_range_noflush /*shadow/origin PTEs cleared,
+> 				   no TLB flush */
+>             free_vmap_area_noflush() /* area -> lazy list
+> 
+>     ... later, when the lazy list is settled: 
+>     __purge_vmap_area_lazy
+>         flush_tlb_kernel_range(start, end);
+>         /* no shadow/origin tlb flush */
+> 
+> So unlike the normal paths, KMSAN performs the TLB flush when the range
+> is reused and re-mapped, rather than flushing it immediately after unmap.
+> 
+> I'm not sure this is safe. Reading the documentation, this should not be safe,
+> perhaps I have misinterpreted the documentation.
+> If this was intentional, maybe a TLB flush is not required here, but if so I would
+> expect it in the purge instead, together with the main range. After all, vmalloc is
+> frequently called, and lazy TLB flushing is an existing optimization for vmalloc.
 
+Update this point. While the logic is shown here, this change is not present in v6.
+I originally expected this to be relatively straightforward, so I've spent the past
+few days working on it. The code change is not large.
+
+However, I've noticed one subtle detail about the x86 TLB.
+
+static void init_flush_tlb_info(struct flush_tlb_info *info,
+				struct mm_struct *mm,
+				unsigned long start, unsigned long end,
+				unsigned int stride_shift, bool freed_tables,
+				u64 new_tlb_gen)
+{
+	/*
+	 * If the number of flushes is so large that a full flush
+	 * would be faster, do a full flush.
+	 */
+	if ((end - start) >> stride_shift > tlb_single_page_flush_ceiling) {
+		start	= 0;
+		end	= TLB_FLUSH_ALL;
+	}
+
+	info->start		= start;
+	info->end		= end;
+	info->mm		= mm;
+	info->stride_shift	= stride_shift;
+	info->freed_tables	= freed_tables;
+	info->new_tlb_gen	= new_tlb_gen;
+	info->initiating_cpu	= smp_processor_id();
+	info->trim_cpumask	= 0;
+}
+
+On x86, when we call flush_tlb_kernel_range, a full TLB flush will be performed
+if the range exceeds tlb_single_page_flush_ceiling (which defaults to 33).
+
+void kmsan_flush_tlb_range(unsigned long start, unsigned long end)
+{
+
+	flush_tlb_kernel_range(vmalloc_shadow(start), vmalloc_shadow(end));
+	flush_tlb_kernel_range(vmalloc_origin(start), vmalloc_origin(end));
+}
+
+@@ -2447,6 +2448,7 @@ static bool __purge_vmap_area_lazy(unsigned long start, unsigned long end,
+
+        if (nr_purge_nodes > 0) {
+                flush_tlb_kernel_range(start, end);
+		kmsan_flush_tlb_range(start, end);
+
+If the lazy region being purged actually exceeds 33 pages, we will end up issuing three consecutive
+full TLB flushes, two of which are unnecessary. I still need to think about how to optimize this,
+so I will defer this part for now.
+
+That said, it has been a really good learning process for me.
+
+Thanks
+Best Regards
+Hao
+
+> 
+> Would you mind taking a look at this concern, or letting me know who I could ask?
+> This would be a good opportunity for me to brush up on my TLB knowledge, and I would
+> greatly appreciate your input.
+> 
+> Thanks
+> Best Regards
+> Hao
+> 
+>>> Thanks
+>>> Best Regards
+>>> Hao
+>>>>
+>>>>>>
+>>>>>> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
+>>>>>> Cc: stable@vger.kernel.org
+>>>>>> Suggested-by: Suren Baghdasaryan <surenb@google.com>
+>>>>>> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+>>>>>
+>>>>> Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+>>>>>
+>>>>>> ---
+>>>>>>  mm/kmsan/shadow.c | 5 +++++
+>>>>>>  1 file changed, 5 insertions(+)
+>>>>>>
+>>>>>> diff --git a/mm/kmsan/shadow.c b/mm/kmsan/shadow.c
+>>>>>> index 0c88d89bf0d6..212449db34a1 100644
+>>>>>> --- a/mm/kmsan/shadow.c
+>>>>>> +++ b/mm/kmsan/shadow.c
+>>>>>> @@ -258,6 +258,11 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+>>>>>>                                             o_pages, page_shift);
+>>>>>>         kmsan_leave_runtime();
+>>>>>>         if (mapped) {
+>>>>>> +               /* Undo the shadow mapping set up above. */
+>>>>>> +               kmsan_enter_runtime();
+>>>>>> +               __vunmap_range_noflush(shadow_start, shadow_end,
+>>>>>> +                                      gfpflags_allow_blocking(gfp_mask));
+>>>>>> +               kmsan_leave_runtime();
+>>>>>>                 err = mapped;
+>>>>>>                 goto ret;
+>>>>>>         }
+>>>>>> --
+>>>>>> 2.25.1
+>>>>>>
 
