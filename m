@@ -2,45 +2,45 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E81606A322
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 09:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E069606A334
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 09:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ff/vWzlP
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F+5U1amZ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jg8TW0s5hz2xL4;
-	Thu, 03 Dec 2026 20:29:19 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::cb"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796290159;
-	cv=none; b=ml75i6hk6YbNIoygSKJidka3+JvidQdOlCH7rVye1uAbVcgqgHKFAk9AZGXYwWOlmMJH671IOHQ73D88u+0blRmeWGIFHVeuXXCLr6Bt7exF6Xiru4pL5SWIqXx6kyhZEyf4JOoqv/wAmsp6ehxgusuxAJgRikDtdKzBHUiZCtZ3QL05NxTAdvJVTlqQUbbAd/O15IZ3vOvVh8VH6jyUo23C2a18z/m91uJFLaRQz8igwYyCj8K4bRAShe6q7nuXseW4/zmIGTfWJrc2EESpyIQRXIMQdAAdelbYZTY+QZjCSZy4J1ANzB245JRWk/Vrz0uwTh2Z7OymCuoOUBWbpA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jg8Td0LSPz2yDD;
+	Thu, 03 Dec 2026 20:29:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::ce"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796290165;
+	cv=none; b=mNvczKvhGiMsJwFgy/KyAb+Z9g/P6kehdelFEswGbreN6Fm+mNtgmknTzOrBY/U2OmCHIhoMb1boXhIeKx1eui+ToX6jMJ5uFLZMeMybcVR1Bdh5J7sGvR2fbQx1rOiXn6rhrlFidUUPEg7wit7VUpDmaRplwLGPvqJt2i2NPQq10rR7WBQQZ+D85wK1VsVU2uo5/vWx5WucbGARskB2MFXe9b5ylN94KtHE4faezJOX8nvU+D3JXr4twyxZxL0KkdVOW8Dq3CpwC/GzbnMCJmO4v1m++tS9ezSidGq264qgPyHT+YMydwz+HXk/v+vKnlvFI1f62/ofUPVL3VtIrg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796290159; c=relaxed/relaxed;
-	bh=d8GPmNrrbDyVAn3i8pP3Irq5ZXZX7zbqtdgKc3xpyyA=;
+	t=1796290165; c=relaxed/relaxed;
+	bh=xXtS8nqPI8bMiiZsI5aMJRhf4Xi82nV2lL/o/RcncNM=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=ouUf/NMcJdkKofRQSR/aqnBmDd/feLSrpoN5YU16/OJGDiFRQKUD+ymdl3EFcFP6U4GbbVLa46NRVY1FFSDU8w2JFptd7hx/U4DDLyG2SDCS2SRYUjf9hMsHBreBOgDJ/sDwVcBaucAre9GH4SEUjKgqEJ+lnR+ausx95rdOyloUpDaOV59Rp2LwvudO0iOwWwLBy8RmXtMWuvV9bE3MtjI/+V/z3F3vJYHZSTWptEprjA5z/3NneRFF8hDzKwA8/K9xeX+T80MxHrC91xjpjsyyvWihXLYLvgPDM+GZ7udJ2McKZ0CSrqxUMLAYDZijXME5DZTxzgLcOrQDwi9U1w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ff/vWzlP; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::cb; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+	 MIME-Version; b=MN6OI7zZsSTBBDAYpIl+O7TbFcYhgS5ZGSgPFCX33B8UM/8jU6Z9PrhBuq35kWqn3Bql9+2nCvyaXT85HHrChay+m65iLn5/shGs16XebY89iQWzsTIaeXfWPpKgx9/3JZ+v4k3UtE0U9ejyE7aKDy6/C4LCMmYA6/UwUpkAb+VFUTRsWcwoj+4CTeKSLA/7uWquz162Mtuv7wY0Jp45lqDccResuH4rqFLNddkbbbvaajGR38oOTTY4+tDhp3wBqfRrIjkGA886RVIh5yWiTbg7pa7ijCRH7IenVvrXznVcTSXrRTR6S/UA/IQZCJm/Yyqgd5AeZmSBoXK3198B9g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F+5U1amZ; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::ce; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ff/vWzlP;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F+5U1amZ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::cb; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-203.mta0.migadu.com [IPv6:2001:41d0:1004:224b::cb])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::ce; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta0.migadu.com (out-206.mta0.migadu.com [IPv6:2001:41d0:1004:224b::ce])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg8TT6fxxz2xNT
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:29:17 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg8Tc0Yw0z2xNT
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:29:23 +1100 (AEDT)
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=kV3VwCyfCvJMLMAaZdOv60N3vXq9IpfkDxA+THuP2XI=;
+DKIM-Signature: a=rsa-sha256; bh=5qs+zHZlkyqRDMqx7SNWEDLyLXIGQ6DciwEgGF1OF3Y=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290139; v=1; x=1796894939;
- b=Ff/vWzlPRHPBKF/mxdwHi0iu0Ee/Sf7neeIJNGzj1CEfImyVxI3470V/3bnjPf/BwD9wYeNb
- vgxS6JTDKDYw4SKYJmiVZyJ6vtOhNznyevEkn/Z8DvFr48miPnG4vUOrC2p80/b8bJN7UczB6le
- Z9L1Tf/JJFUvaSn/s+DNtjW0=
+ t=1796290145; v=1; x=1796894945;
+ b=F+5U1amZa2jsQ5rxrizFWQK92rJRN1mRvh3qfFu0upO+O0zqm7TAG50SE86Ku5UupiILsDXi
+ faNMn8ZbwQnTf3oo0I5F2nGByjcoa6NuhuMcoJm7RczuLHIyfZlIYgsgdtxxpLa5H28qzFb5xWi
+ XDybLdOaw9SjsJ1ekDEi/vTI=
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 0a5f493f40565407;
-	Thu, 03 Dec 2026 09:28:59 +0000
-X-Mizu-Trace-ID: 0a5f493f40565407
+Received: by smtp.migadu.com with ESMTPS id 092ff95cf74e0d8c;
+	Thu, 03 Dec 2026 09:29:05 +0000
+X-Mizu-Trace-ID: 092ff95cf74e0d8c
 X-Migadu-Flow: FLOW_OUT
 From: Hao Ge <hao.ge@linux.dev>
 To: Suren Baghdasaryan <surenb@google.com>,
@@ -64,9 +64,9 @@ Cc: linuxppc-dev@lists.ozlabs.org,
 	kasan-dev@googlegroups.com,
 	linux-mm@kvack.org,
 	Hao Ge <hao.ge@linux.dev>
-Subject: [PATCH v6 09/10] powerpc: drop redundant unmaps of failed vmap mappings
-Date: Thu,  3 Dec 2026 17:27:27 +0800
-Message-Id: <20261203092728.157806-10-hao.ge@linux.dev>
+Subject: [PATCH v6 10/10] mm/percpu: stop unmapping the CPU that failed to map
+Date: Thu,  3 Dec 2026 17:27:28 +0800
+Message-Id: <20261203092728.157806-11-hao.ge@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261203092728.157806-1-hao.ge@linux.dev>
 References: <20261203092728.157806-1-hao.ge@linux.dev>
@@ -92,50 +92,35 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vmap_page_range() and ioremap_page_range() clear the PTEs they
-installed when they fail, so the vunmap_range() in remap_isa_base()
-and ioremap_phb() has nothing left to remove.
+__pcpu_map_pages() clears the PTEs it installed when it fails, so
+pcpu_map_pages() only has to tear down the CPUs it mapped before
+the failing one.
 
 Reviewed-by: Suren Baghdasaryan <surenb@google.com>
 Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Signed-off-by: Hao Ge <hao.ge@linux.dev>
 ---
- arch/powerpc/kernel/isa-bridge.c | 5 ++---
- arch/powerpc/kernel/pci_64.c     | 4 +---
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ mm/percpu-vm.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/arch/powerpc/kernel/isa-bridge.c b/arch/powerpc/kernel/isa-bridge.c
-index 5c064485197a..93029d85e6ea 100644
---- a/arch/powerpc/kernel/isa-bridge.c
-+++ b/arch/powerpc/kernel/isa-bridge.c
-@@ -46,9 +46,8 @@ static void remap_isa_base(phys_addr_t pa, unsigned long size)
- 	WARN_ON_ONCE(size & ~PAGE_MASK);
- 
- 	if (slab_is_available()) {
--		if (vmap_page_range(ISA_IO_BASE, ISA_IO_BASE + size, pa,
--				    pgprot_noncached(PAGE_KERNEL)))
--			vunmap_range(ISA_IO_BASE, ISA_IO_BASE + size);
-+		vmap_page_range(ISA_IO_BASE, ISA_IO_BASE + size, pa,
-+				pgprot_noncached(PAGE_KERNEL));
- 	} else {
- 		early_ioremap_range(ISA_IO_BASE, pa, size,
- 				pgprot_noncached(PAGE_KERNEL));
-diff --git a/arch/powerpc/kernel/pci_64.c b/arch/powerpc/kernel/pci_64.c
-index e27342ef128b..f74269636d5e 100644
---- a/arch/powerpc/kernel/pci_64.c
-+++ b/arch/powerpc/kernel/pci_64.c
-@@ -139,10 +139,8 @@ void __iomem *ioremap_phb(phys_addr_t paddr, unsigned long size)
- 
- 	addr = (unsigned long)area->addr;
- 	if (ioremap_page_range(addr, addr + size, paddr,
--			pgprot_noncached(PAGE_KERNEL))) {
--		vunmap_range(addr, addr + size);
-+			pgprot_noncached(PAGE_KERNEL)))
- 		return NULL;
--	}
- 
- 	return (void __iomem *)addr;
- }
+diff --git a/mm/percpu-vm.c b/mm/percpu-vm.c
+index 509d8901835c..59d3a336a6bd 100644
+--- a/mm/percpu-vm.c
++++ b/mm/percpu-vm.c
+@@ -252,10 +252,11 @@ static int pcpu_map_pages(struct pcpu_chunk *chunk, struct page **pages,
+ 	return 0;
+ err:
+ 	for_each_possible_cpu(tcpu) {
+-		__pcpu_unmap_pages(pcpu_chunk_addr(chunk, tcpu, page_start),
+-				   page_end - page_start);
++		/* The failing CPU's partial mapping undoes itself */
+ 		if (tcpu == cpu)
+ 			break;
++		__pcpu_unmap_pages(pcpu_chunk_addr(chunk, tcpu, page_start),
++				   page_end - page_start);
+ 	}
+ 	pcpu_post_unmap_tlb_flush(chunk, page_start, page_end);
+ 	return err;
 -- 
 2.25.1
 
