@@ -1,62 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF147606A322
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 19:01:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40094606A322
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 19:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GK90ZJtn
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgP9J42nkz2xlY;
-	Fri, 04 Dec 2026 06:01:08 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796324468;
-	cv=none; b=iuoob+pN++FOlM9zU8HrsrS28btu+eh0L3trW0lhhGkE4hAWP68TPY0F6sw4E44vR2FO1vIOz8Zu2vseDMFMWhwd/MIrQPDvukl7MIZMBUn99Ld+EJr5PJdBYTSaseipGa2PqF8gf7UDBLlkiOePjFtMmU6i6fUQcMvP+IjVpnrkJeI89Efr8hN1PxECe6w43eJLPQlmaObNrMUXd5JB0udzrN76iSrDF4zeLQta/+7WSypGOXaoNiGHclnssyFRIvJorVGET/7E5VXqcErBqthcWZrdILugMdyaQRcjEq6C2lP/3Rw4NxgdJEblUG1kbi7O2Wp18RCov6SgSFZz8g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgPST6xcZz2xlY;
+	Fri, 04 Dec 2026 06:14:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796325257;
+	cv=none; b=HLqqrmo/ZIPsg/vDHfB6cOseQa0tIML0Q54boCHsseuZurAeKvo59nsooqMGHzW7sspf57T6FZxhUX5Nv7ARfG6kf2zIUHh9jWUvYsMzRM+eW+b06vkIpECJblpw1o5QG5oriUXIDXKDovwcdUo/hhYN9HLfmOvRV0sRemwnUq9SXTs145baurUZhmH7zn6nyJcA7qDwC3BO5rKSvc7WO2zNAhzzy6YWYXBInPFeY+uv198Zgm5IJAVib5VVjqgDlX6BKAmChQm0m/gI4eKwbHgpLif5DFs2sq1PKQkQp7b5qepPGESF0+JRSvlJJsZp/tKS+E55jFWQhyehyYBtug==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796324468; c=relaxed/relaxed;
-	bh=tn1RjEY6SnisUAUH9qRUtNZ1U8aD0u1WLvPyEgJ/i3s=;
+	t=1796325257; c=relaxed/relaxed;
+	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=PnYaqdMgUJKuyrpTI+HypnYGx7Vz3yO3fQiFgvo+uc8PA1s8VTVbbRW/8z2Kpb5NR+fPp8U18aj35fURuWDPAmaweGnkIlmzKvefv5+uQC6lmn90oxF+eiKNvNkxRZxtKoxeXL9TG8B4gF2Vyl02P2Z/5dCutHLIirb73Pcf2c9QGwGnLrkn6x8xQY0ajm+J/ZVa/isQbFZpfnMAO19TJUiS0hw24C1hv61P5g4AFS/Dbzx2f4Gl+Gga/uGxbhPZIz7/OpLse3uoBdgHUdVYtw1uanPGuJKQl7aO2QHyhlzjehfMt+e0VmhCELsdMpWtAtI1YLPniKV1SCgDQv74jQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GK90ZJtn; dkim-atps=neutral; spf=pass (client-ip=198.175.65.15; helo=mgamail.intel.com; envelope-from=sathyanarayanan.kuppuswamy@linux.intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+	 In-Reply-To:Content-Type; b=PmJ4JRHIli5vQUPpSPyt3RN+r2V2OZT1N/VoW9FUgvFG5jc3Mk2q0hSIbQIHXV0Bz6s7FXZw4PkvFcT0y4jcpjUUj5lbIKzbCodZ3K7+kikOD1DVO1AvqXRcmhvjr77K/6Wg/XCXu5FtsM4pS6rR60yGkrEYyD6Ed9X8PLvafZDGw5Az2IIsJ6L986oq5h04gH3rPetGK/Ph6zqvQlMv7ja4ephY0k3zoc3ZqSl9U0ho6WhE7ws1Asxk+b35Fs9KDwsbQeNdQRCW4icGrB/0Y5UTKURqfCcLdFeNQtA7Cm+Trw4SdK+hg8/TU9ngauZoG6YG6R0GGyST3LEuP4VBYg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GK90ZJtn;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.intel.com (client-ip=198.175.65.15; helo=mgamail.intel.com; envelope-from=sathyanarayanan.kuppuswamy@linux.intel.com; receiver=lists.ozlabs.org)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgP9F4f5Fz2xf8
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 06:01:04 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796324466; x=1827860466;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=tn1RjEY6SnisUAUH9qRUtNZ1U8aD0u1WLvPyEgJ/i3s=;
-  b=GK90ZJtnyhOmOJVT7h00hL3t2DD5+9dhmjAJsVoCqz5bpvkY8D+u6dmc
-   V/V6ww1pwzgXDvNkXh4rntLrDusl6AmPTOshVFkmdivP/bqOtW5ipO+sV
-   wU1E+5rVEKrtMn+2L0SI0NliMbbZFjyZapAlIiXTP41VYjQyviOfQ5viQ
-   ButNyhYsQes3JIZfYOv4riJJZOTjLjwupBrN1Q1bjbAldDizUQUENlFJv
-   sNmq4l1Mqx/BV16aHQfFLDqI99WoditNsvDaLRLNv//YgJhK6luJJ96BZ
-   gPG7xqxdnf5ym/mpaN7qW3pCR+1zihtQhaRsavnXtHBAKYe3WYYHIjmn6
-   Q==;
-X-CSE-ConnectionGUID: o78pPhgtScWSEK7NLrZV2Q==
-X-CSE-MsgGUID: q88UPczAQwi6yuti+IwJGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5294118"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5294118"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 11:01:01 -0800
-X-CSE-ConnectionGUID: D0W0STg0TcynIHQIcV8JHg==
-X-CSE-MsgGUID: 9JJfSK1lRQS2QR/SrDAK7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13925176"
-Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 11:01:01 -0800
-Message-ID: <baa5733f-ceaf-4478-ae28-41b78ff93f34@linux.intel.com>
-Date: Thu, 3 Dec 2026 11:01:00 -0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgPSS6lnVz2xf8
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 06:14:16 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A70334345E;
+	Thu,  3 Dec 2026 19:14:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1901F000C2;
+	Thu,  3 Dec 2026 19:14:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796325254;
+	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mMFQyhvJrD1rqUiNPYOr5o6pcozHjgl216hHWsdCWVrYdD0+y7LXc9WiHbbah1Tm3
+	 ieSKPhx4dGCHHZLS0unWxpTGK8NmrTnTKIN/gOKx/7z1XELXmXZCJ2R1GpJ+0R+gU7
+	 qyIhIg8IV0gEjQhC1dzWyLk3cq3YXyoBR86R3C0s7SF98AQiOILWaYkZfBF5DHo9jb
+	 oVvkDVWslkjape9rO6ybDgvb7HYyPIcPFuJPLi0NaO+MqI9I1MZ+RXLVHvP45zAjdc
+	 aV2oM3uc12ClQoDLR0jzesdRYGmw7UcYNpScnc3U443Tp/xMhrXWu5y5Q5tACL9y0D
+	 SjPU9VYt3FJoA==
+Message-ID: <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
+Date: Thu, 3 Dec 2026 20:14:07 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -71,139 +60,118 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI/DPC: Use DPC if platform grants DPC control but not
- AER control
-To: Mario Limonciello <mario.limonciello@amd.com>,
- Sourabh Jain <sourabhjain@linux.ibm.com>,
- Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org
-References: <20261203-superm1-pci-dpc-v1-1-6e5dcd5b5fe9@amd.com>
-Content-Language: en-US
-From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-In-Reply-To: <20261203-superm1-pci-dpc-v1-1-6e5dcd5b5fe9@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+ QMan and BMan
+To: Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Anthony Pighin <anthony.pighin@nokia.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>,
+ Camelia Alexandra Groza <camelia.groza@nxp.com>,
+ "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ lkml <linux-kernel@vger.kernel.org>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+ <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+ <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On 12/3/26 10:49, Mario Limonciello wrote:
-> PCIe r7.0, sec 6.2.11, "Implementation Note: Determination of DPC Control",
-> recommends that operating systems link control of DPC to control of AER.
-> Accordingly, since commit eed85ff4c0da ("PCI/DPC: Enable DPC only if AER
-> is available"), the DPC driver only binds to a Port if the OS controls AER
-> or the user specified "pcie_ports=dpc-native".
-> 
-> At the time, Linux did not negotiate DPC control with the platform at all.
-> Commit ac1c8e35a326 ("PCI/DPC: Add Error Disconnect Recover (EDR)
-> support") added a request for DPC control via _OSC, independent of AER
-> control, and recorded the result in host->native_dpc.  But it didn't
-> update portdrv or the DPC driver to use host->native_dpc, so if the
-> platform grants DPC control while retaining AER control, we own DPC but
-> never use it.  Nobody enables DPC, and errors below the Port are not
-> contained.
-> 
-> Some platforms grant DPC control without AER control and have no HEST or
-> other firmware-first error handling, e.g.:
-> 
->   acpi PNP0A08:00: _OSC: platform does not support [SHPCHotplug AER]
->   acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME PCIeCapability LTR DPC]
->   acpi PNP0A08:00: OS native features: SHPCHotplug- PCIeHotplug+ PME+ AER- DPC+ LTR+
-> 
-> Treat a platform grant of DPC control like "pcie_ports=dpc-native" and use
-> DPC if host->native_dpc is set, even if the OS doesn't control AER.
 
 
-pci/next already does this with two commits from this series:
-
-  https://lore.kernel.org/r/20261118181718.3907441-1-sathyanarayanan.kuppuswamy@linux.intel.com/
-
-  db6bf75c52c3 ("PCI/DPC: Reinstate support for AER-incapable ports")
-  removes the pcie_aer_is_native() check from dpc_probe().
-
-  b7e91bf93854 ("PCI/portdrv: Bind DPC service based on
-  host_bridge->native_dpc") binds the DPC service based only on
-  host->native_dpc. "pcie_ports=native" and "pcie_ports=dpc-native"
-  are already folded into the _OSC mask, so they are reflected in
-  native_dpc.
-
-So on pci/next, a platform that reports "AER- DPC+" should already get
-the DPC service.
-
-Can you test your use case it with pci/next kernel?
-
+Le 03/12/2026 à 18:01, Vladimir Oltean a écrit :
+> Hi Anthony,
 > 
-> When handling a DPC event, the DPC driver reads and clears AER status in the
-> DPC Port.  That's the same thing we already do in the EDR path, where
-> firmware has retained control of both AER and DPC, so it's not a new
-> intrusion on firmware-owned AER registers.
-> 
-> This has no effect on non-ACPI systems, where native_aer and native_dpc are
-> both initialized from the same default.
-> 
-> Fixes: ac1c8e35a326 ("PCI/DPC: Add Error Disconnect Recover (EDR) support")
-> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> ---
->  drivers/pci/pcie/dpc.c     | 4 +++-
->  drivers/pci/pcie/portdrv.c | 6 +++---
->  2 files changed, 6 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-> index 2b779bd1d861b..8218e57ca861d 100644
-> --- a/drivers/pci/pcie/dpc.c
-> +++ b/drivers/pci/pcie/dpc.c
-> @@ -473,11 +473,13 @@ static void dpc_disable(struct pcie_device *dev)
->  static int dpc_probe(struct pcie_device *dev)
->  {
->  	struct pci_dev *pdev = dev->port;
-> +	struct pci_host_bridge *host = pci_find_host_bridge(pdev->bus);
->  	struct device *device = &dev->device;
->  	int status;
->  	u16 cap;
->  
-> -	if (!pcie_aer_is_native(pdev) && !pcie_ports_dpc_native)
-> +	if (!pcie_aer_is_native(pdev) && !host->native_dpc &&
-> +	    !pcie_ports_dpc_native)
->  		return -ENOTSUPP;
->  
->  	status = devm_request_threaded_irq(device, dev->irq, dpc_irq,
-> diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-> index 32fc623dd4108..ffd695f8aff9a 100644
-> --- a/drivers/pci/pcie/portdrv.c
-> +++ b/drivers/pci/pcie/portdrv.c
-> @@ -259,12 +259,12 @@ static int get_port_device_capability(struct pci_dev *dev)
->  	}
->  
->  	/*
-> -	 * With dpc-native, allow Linux to use DPC even if it doesn't have
-> -	 * permission to use AER.
-> +	 * Use DPC if we control AER, if the platform granted us control of
-> +	 * DPC, or if the user specified "pcie_ports=dpc-native".
->  	 */
->  	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
->  	    pci_aer_available() &&
-> -	    (pcie_ports_dpc_native || host->native_aer))
-> +	    (pcie_ports_dpc_native || host->native_aer || host->native_dpc))
->  		services |= PCIE_PORT_SERVICE_DPC;
->  
->  	/* Enable bandwidth control if more than one speed is supported. */
-> 
-> ---
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> change-id: 20261203-superm1-pci-dpc-515ab9d3f25c
-> 
-> Best regards,
-> --  
-> Mario Limonciello <mario.limonciello@amd.com>
+> On Thu, Dec 03, 2026 at 06:41:07PM +0200, Madalin Bucur wrote:
+>>> -----Original Message-----
+>>> From: Anthony Pighin <anthony.pighin@nokia.com>
+>> <snip>
+>>> Subject: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+>>> QMan and BMan
+>>>
+>>> QMan and BMan do not snoop the CPU caches when accessing their private
+>>> memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual
+>>> describes
+>>> these as non-coherent regions owned by QMan and BMan, and says that
+>>> BMan
+>>> starts writing its free list as soon as FBPR_AR[SIZE] is set.
+>>>
+>>> On arm64 the driver never cleans the FBPR area from the CPU caches, so
+>>> stale dirty lines remain there. A line written back after BMan has
+>>> stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
+>>> zero-address buffers and loses the link to the next one, truncating the
+>>> pool. A frame received into such a buffer crashes the DPAA Ethernet
+>>> driver (x4 is phys_to_virt(0)):
+>>>
+>>>    Unable to handle kernel paging request at virtual address ffff4bcd800000f8
+>>>    Internal error: Oops: 96000005 [#1] PREEMPT SMP
+>>>    pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+>>>    lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
+>>>    x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
+>>>    Call trace:
+>>>     rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+>>>     __poll_portal_fast+0x190/0x1b0
+>>>     qman_p_poll_dqrr+0x1c/0x30
+>>>     dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
+>>>    PHYS_OFFSET: 0xffffb43280000000
+>>>
+>>> Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
+>>> setup")
+>>> started zeroing FQD and PFDR through a cacheable mapping and flushed it
+>>> because QMan's accesses are non-coherent, but only on PPC. On arm64,
+>>> memunmap() leaves the dirty lines in place, so QMan is also exposed.
+>>>
+>>> This was reproduced on an LS1043A by dirtying a line over a record that
+>>> BMan had just written, letting it be written back and acquiring the
+>>> buffers again. Groups of eight zero-address buffers came back and the
+>>> pool chain was cut short.
+>>>
+>>> Clean and invalidate the private memory to the point of coherency before
+>>> handing it to QMan or BMan, on arm64 as well as PPC.
+>>>
+>>> Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on
+>>> ARM")
+>>> Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
+>>> setup")
 
--- 
-Sathyanarayanan Kuppuswamy
-Linux Kernel Developer
+
+>>> +/*
+>>> + * QMan and BMan access their private memory without snooping the CPU
+>>> + * caches, so no line of it may be held in a cache once the hardware is
+>>> + * given the region.
+>>> + */
+>>> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
+>>> +{
+>>> +#if defined(CONFIG_PPC)
+>>> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
+>>> +#elif defined(CONFIG_ARM64)
+>>> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
+> 
+> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
+> is what we need, not necessarily invalidate (there are no subsequent reads).
+> 
+> Note that we already have this distinction in the existing dpaa_flush()
+> and dpaa_invalidate() macros. These are only implemented for PPC, however.
+> I am not requesting you to reuse these macros on arm64, because that
+> would create a larger change than the minimal fix for the issue.
+> But once cache maintenance operations are also implemented on arm64,
+> dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
+> dpaa_invalidate(). And while on PPC they map to the same primitives
+> (hence the latter being mapped to the former), on arm64 they don't.
+
+On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range() 
+instead ?
+
+Christophe
 
 
