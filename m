@@ -2,42 +2,42 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F40606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 15:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E33A606A322
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 15:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MIplv8So
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QKLWNDis
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgJkr1sykz2xQs;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgJkr4nzkz2y2L;
 	Fri, 04 Dec 2026 02:41:24 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796312484;
-	cv=none; b=Cm0SqkKu/2tn/Ov5f2MgRO9yd/B4221To3/Fe/nzfmCOxc6K1302kkO0W23L/jgNkRPiiwZ5cthRQm6CKNeDfp0OMDYnhTkAOFaosWuTycyCtodDbXZKx8E0Bmf5tUd2RFSai5BeRhaDFW8o0De/uAqd97ipikUpIXvABCB1CtCWslxZbMzOpYK3t4Njm/ItCWCJKNJFM/ps+o7Cgji6hAmPmdNGvlH4saNC5hMAqYqluCgboqZ1kUrnLQ1EwkStS48X+WSfnj5FMA99cL4RAurosfx2gpc80RYEAf1HVyzOpWiUuw3Wa5bsHK431YJuhIYaxQo7ooJLJXnTR68CQA==
+	cv=none; b=ddXANmmuWvLVnzwsHExK4v97/o1a9UZ/JOsU4dMeb7hwGXZICsRRMjIsOGibFcYqwHxFsP1Ovx8WwEMlQ9v7cQVA1KYSNMaWI3Lx/9jswBF1O/8xmvf9yTSGk6jVwo8O2AMTGkMWdCsHwpdzDH+tEQAEvcP2+BcJJi0BkKo0zTkNnsuWs/9oeafo1PehH0ZQxK79gRN80rUJdz9DQMT/jdEUddwhmI7xO1NyEiMg7Vcbk3c5CSLs6nNb71zT/R6kYPPDTewuKTuJUB5ohKd0T5tT4K0dldCkeV/TrHRQhP5KMuXkmGNz2j/lfIcCx1yBv1XlX39ctT6bD0LAh4p6rA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1796312484; c=relaxed/relaxed;
-	bh=I6XlN/tsE23bn9nixqL0DGiogsbi1MEnSviRuo7E1go=;
+	bh=w2njnTU/pCtE4Ie7toZR1y3DM7wXD1cPRU1TJYgqYd8=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=Y9gCwCjE4zczNaBkUnQCTf1iRG7uJyeoAY2ttcrFVt321BzOaBGipPnMdE/soTjOC1fYKdyCWf6JsN4HJNQ7JkiixV1FTG8ELrqcsxTxaMZ1Lhg97oVrnlPh18AIorLoiEZALZWvF6EtwKIrYKwxIck99MaS7ZvX8c8zPSm0NM90K1tj5uIjuC1Qyy5epWAs+/x9u4niaSyRPNfL2I8I07jhneaY8hfslfuQyX8szVN6DNTy/Aw+fSXqCi2/uZblMeZIknvHBvScWHhyf7vdWBf7iS0pncsQfE7kpF/V30iEOp5rhj7FEtQdQCex9Ei9NX7zK4h2Cs/XMFL/fNGD7Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MIplv8So; dkim-atps=neutral; spf=pass (client-ip=220.197.31.3; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+	 MIME-Version; b=ZxJ7BR+59RcH/B7/vQcIpaHPnzACAXqHmOu3DZLpJGunZirxJ4QcQM1Oszm7NHv8pu5IkFTM0YqlRh2a9nttxs8w7aOkz5mHIPs2ZjIwzIrrLUAiK/6u/mXydGfWVKCkLidoVqyl01pKhssqV3K9rzdbYZmR7mLNLEInzwKy12CBP54ElkGm90pVof1mrnMZj7bMRVBBRjKLhuyQ24qiQgPhh7EXdoUNN1g3BfPH2csMPSLWDTshe1enEXou+gF4xvL0ZejNQD60fjSVNwfpdUVaZfUFQKmkxOnZ7l+kMWjBtNQrnEnGF2u5vNk/jM3WCZ4oAl9zhivT1VzisHK3ow==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QKLWNDis; dkim-atps=neutral; spf=pass (client-ip=220.197.31.4; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MIplv8So;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QKLWNDis;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=220.197.31.3; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=220.197.31.4; helo=m16.mail.163.com; envelope-from=haoxiang_li2024@163.com; receiver=lists.ozlabs.org)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgJkm0QSKz2xLF
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 02:41:19 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgJkm0MW9z2xKx
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 02:41:16 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=I6
-	XlN/tsE23bn9nixqL0DGiogsbi1MEnSviRuo7E1go=; b=MIplv8SoUMg7QuSZ1H
-	7/QqFArwNjNYWiVlcKHiSdxOondTnlDuRNqnHGhUNH7cLduo95wYlam//ufUcoaW
-	GBDcu57UU6fNVo9o4mB/m2aARI2SKE2JroDdgRfFWlEzc4NpYO4sUQkZ4oC6a2wP
-	TUiXN+7mLlXVVSamsub038/Zc=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=w2
+	njnTU/pCtE4Ie7toZR1y3DM7wXD1cPRU1TJYgqYd8=; b=QKLWNDisKSQEVuGopd
+	GPPdkEBYJbHrddqmzAekAelCIM4vFdxUj2HbDENqQXFm1U63yIr3IoOZAmRp8Lsy
+	sH5SEDBfAoFRzvd0yWwtOTwfygR2u0M+lZz/cO2SXNmrnEIaOoqABcrcWvchJyAn
+	dNzX+Rrvq9/8sOXHqU90R4fEs=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3XxxJjRFr8hCIMA--.39451S4;
-	Thu, 03 Dec 2026 23:39:56 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3XxxJjRFr8hCIMA--.39451S3;
+	Thu, 03 Dec 2026 23:39:55 +0800 (CST)
 From: Haoxiang Li <haoxiang_li2024@163.com>
 To: zhongqiu.han@oss.qualcomm.com,
 	rafael@kernel.org,
@@ -53,9 +53,9 @@ To: zhongqiu.han@oss.qualcomm.com,
 Cc: linux-pm@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH v2 2/2] cpufreq: powernv: Free the P-state reverse map on init failure and exit
-Date: Thu,  3 Dec 2026 23:39:43 +0800
-Message-Id: <20261203153943.1001030-3-haoxiang_li2024@163.com>
+Subject: [PATCH v2 1/2] cpufreq: powernv: Fix use-after-free in throttle check
+Date: Thu,  3 Dec 2026 23:39:42 +0800
+Message-Id: <20261203153943.1001030-2-haoxiang_li2024@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261203153943.1001030-1-haoxiang_li2024@163.com>
 References: <20261203153943.1001030-1-haoxiang_li2024@163.com>
@@ -73,73 +73,47 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3XxxJjRFr8hCIMA--.39451S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7trWUCr43KF4UGrWkXFW7XFb_yoW8CrWrpF
-	Wku3y5Kay8tas7ta1aqF48uFy5uF1ku343G34fKw1SvFnxCFySga4kGFyjqrWYkrs5uF1S
-	y3Wrtw17Gw4DGw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEqg4DUUUUU=
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7QyVBGsRjUxNVwAA3R
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-CM-TRANSID:_____wD3XxxJjRFr8hCIMA--.39451S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7XF48KF1rCF4xCr4Dtw1rtFb_yoW8Jr1UpF
+	W5ZrW5C3y8tF4Dt3Z0qa1kWa4Ykrn8ArW7GF1kJw1Syr98AFn2ga45Gr1UJrn8Ars3AF12
+	vF1jv347JFZ8CrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pMoGHUUUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7guUA2sRjUtQ0wAA3N
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-init_powernv_pstates() allocates hash entries to build the P-state
-reverse map. These entries are leaked if allocation fails partway
-through initialization, if subsequent chip initialization or cpufreq
-driver registration fails, or when the module is unloaded.
+powernv_cpufreq_work_fn() invokes powernv_cpufreq_throttle_check()
+through an asynchronous IPI. The callback may still be pending or
+running after cancel_work_sync() returns in clean_chip_info(), allowing
+it to access chips after they have been freed.
 
-Add a helper to free the reverse map and call it on all relevant
-initialization failure paths and during module exit.
+Make the IPI synchronous so that the throttle check completes before
+the work function returns. This ensures that cancel_work_sync() also
+waits for the IPI callback to finish before freeing chips.
 
-Fixes: 332f0a01f0dd ("powernv-cpufreq: Fix pstate_to_idx() to handle non-continguous pstates")
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+Fixes: 86622cb8c57a ("cpufreq: powernv: Free 'chips' on module exit")
 ---
- drivers/cpufreq/powernv-cpufreq.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/cpufreq/powernv-cpufreq.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
-index 42ff23e14095..7015beec3f9d 100644
+index 9dee341b407e..42ff23e14095 100644
 --- a/drivers/cpufreq/powernv-cpufreq.c
 +++ b/drivers/cpufreq/powernv-cpufreq.c
-@@ -1108,6 +1108,18 @@ static inline void unregister_all_notifiers(void)
- 	unregister_reboot_notifier(&powernv_cpufreq_reboot_nb);
- }
+@@ -920,7 +920,7 @@ static void powernv_cpufreq_work_fn(struct work_struct *work)
+ 	cpus_read_lock();
+ 	cpumask_and(&mask, &chip->mask, cpu_online_mask);
+ 	smp_call_function_any(&mask,
+-			      powernv_cpufreq_throttle_check, NULL, 0);
++			      powernv_cpufreq_throttle_check, NULL, 1);
  
-+static void free_pstate_revmap(void)
-+{
-+	struct pstate_idx_revmap_data *entry;
-+	struct hlist_node *tmp;
-+	unsigned int bucket;
-+
-+	hash_for_each_safe(pstate_revmap, bucket, tmp, entry, hentry) {
-+		hash_del(&entry->hentry);
-+		kfree(entry);
-+	}
-+}
-+
- static int __init powernv_cpufreq_init(void)
- {
- 	int rc = 0;
-@@ -1142,6 +1154,7 @@ static int __init powernv_cpufreq_init(void)
- cleanup:
- 	clean_chip_info();
- out:
-+	free_pstate_revmap();
- 	pr_info("Platform driver disabled. System does not support PState control\n");
- 	return rc;
- }
-@@ -1152,6 +1165,7 @@ static void __exit powernv_cpufreq_exit(void)
- 	cpufreq_unregister_driver(&powernv_cpufreq_driver);
- 	unregister_all_notifiers();
- 	clean_chip_info();
-+	free_pstate_revmap();
- }
- module_exit(powernv_cpufreq_exit);
- 
+ 	if (!chip->restore)
+ 		goto out;
 -- 
 2.25.1
 
