@@ -1,73 +1,105 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AC0606A322
-	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 04:55:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A223606A330
+	for <linuxppc-dev@archiver.kernel.org>; Thu,  3 Dec 2026 05:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com.au header.i=@yahoo.com.au header.a=rsa-sha256 header.s=s2048 header.b=XWsSyOI2
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jg2Q33BM3z2xL4;
-	Thu, 03 Dec 2026 15:55:55 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=34.2.94.17
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796273755;
-	cv=none; b=X9ssu90axfeSeD0P/Ki29ZO0vqKutdKwN/XXJg7yjlXL13O3EV5TnvZhBmxWINy3Cw1XsZBR2BSVAqn/i0E2Xt9Lc6Gw4rNT0Wq6pe6Z63kOeTTzWyF2CKJz4kjcFAHiBjPw5WXYbQGdCyIqUI/vhgl32disYoYcI33+NVPmOF/okw8u8n1s2ZAQVHWxKlGVxsJE1tKAK1bp2iDJiUfO6m9tYQ4J5yIG0UajpbWP3GCOVVwkZACd1MbXOa+gP2QDvN31968dVHog0oLz7H//39kPM5xdeu3klkwypjMkmlfgA7cg7XKbEh3OFscr5mfDAKZnN/GBLmd1cmrNtCKQZg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jg3B06DWJz2xL4;
+	Thu, 03 Dec 2026 16:30:32 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=96.67.55.147
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796275832;
+	cv=none; b=XauA+vUBPyVhyhQqCZaUmCtAapc/BmMUW+NyNZ6i8uwz7TPLG+3UqCej/KQ4MTiyNntUJ1N/av38+LLbe64tyQVjwPF+mp+fH3nMAH8RQQUQc79LruXIAK7W9JMmjrPoKVbAUbQKLzhf1MFbYt68sskzEf79jcWfiDL3g3V2PiAtcpuvduBfKgBxI9ho3/kT8MhzaGuqMxkTL/cpEoDu6uSikojDtzjRBcIJGTX7FvJefH8a+FX2CFNEXGn6+7RXGUIye97+SRUvezubV1kKPk9lYq2+KMLJ9QSW1a4pA6npZKNBhVXgqyo+bL6XsFyZrMKTvyzYZDbf0mP1vGv8zQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796273755; c=relaxed/relaxed;
-	bh=q5XRYHSsq+9nQK1SoxWk6kziHaO6BVWHBJaQJ5fttU0=;
-	h=Message-ID:Date:MIME-Version:From:Subject:To:References:
-	 In-Reply-To:Content-Type; b=P1YLr1BfofqI7sHVLXuaqVDr8edK3xynpdv9iAOZUQcZIiXTzLyXT4iOTKsR0t5boOzLaQMlf7c9IoqJjjbdmMTKGfc8gl/TZ82pkilqcnNBrue2DT5Ynu2oaYfMaV0IbXBAQQQpWeo0gZpmiXfAZ1v+odYkxe/zcd32JCQki7t6O0CY8gc9CN78g5HazIocRnVunEqyJoGz5ByKrjFT2JWCM8SY8Bf9w/kiSi6ndJ53b/mGCmawZVBlA6G4tzOkv0XvAHEuG/o93WSmU6jOS8CzAar6iVrqblLGa5vHMztkR7fwzbMAX0hVSd/amWxkTnQNfIKmMIaHlVcH6u4QLQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com.au; dkim=pass (2048-bit key; unprotected) header.d=yahoo.com.au header.i=@yahoo.com.au header.a=rsa-sha256 header.s=s2048 header.b=XWsSyOI2; dkim-atps=neutral; spf=pass (client-ip=34.2.94.17; helo=sonic.asd.mail.yahoo.com; envelope-from=hypexed@yahoo.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=yahoo.com.au
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com.au
+	t=1796275832; c=relaxed/relaxed;
+	bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=;
+	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:MIME-Version; b=Ry8USGTKlRzXO3lnuSjmH8QmzDcgWuKkI6/ck8DbdrUfWKLvdGY6EA38+m7wlJHOa40Sq971RYlxNaZY+H3ZpiigdssM3ULsNdL+51afN87vu+pJczqzfNQQdjpYZySLU12O3dD201qhOWvS7oSVTw8krCwXMt9He6c1bHdfnvcq5r14TBKWGnywbAQl71l6VJ1VhNZpqfIgnEu9GOv0wrxpB79ra9ZmrRic1Sd7B/RLpoCJqJww4cl39vUXQAlqP69bgYU8ZzW7vdprvj7NcjVUleGILmV5fKQ1orHYZLGpInKqaTJWCco4qEXoGBVWzGdARbmYRFT/M2l2Vv9mag==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com; dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/; dkim-atps=neutral; spf=pass (client-ip=96.67.55.147; helo=shelob.surriel.com; envelope-from=riel@surriel.com; receiver=lists.ozlabs.org) smtp.mailfrom=surriel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=yahoo.com.au header.i=@yahoo.com.au header.a=rsa-sha256 header.s=s2048 header.b=XWsSyOI2;
+	dkim=pass (2048-bit key; unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=yahoo.com.au (client-ip=34.2.94.17; helo=sonic.asd.mail.yahoo.com; envelope-from=hypexed@yahoo.com.au; receiver=lists.ozlabs.org)
-Received: from sonic.asd.mail.yahoo.com (sonic-asse2-0018.asd.mail.yahoo.com [34.2.94.17])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=surriel.com (client-ip=96.67.55.147; helo=shelob.surriel.com; envelope-from=riel@surriel.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 1660 seconds by postgrey-1.37 at boromir; Thu, 03 Dec 2026 16:30:29 AEDT
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg2Q23bc9z2xKQ
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 15:55:53 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com.au; s=s2048; t=1796273750; bh=q5XRYHSsq+9nQK1SoxWk6kziHaO6BVWHBJaQJ5fttU0=; h=Date:From:Subject:To:References:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=XWsSyOI2KqoeITt2zyP5Z8iad5GrJWceVPvvbZOr6ab6z98cs3VymVG8QnLJrRwidw8iDnYXGU5st5DCXocwwJuJotffZxjuYOS8jcdzrCE/M0u5JTlb6NgTAWMMTfyxGGLcxNaoRjSVYjrKml3DTdMgf977pzaC0TzmR40fU+tQ1Da15C7XOOnGog3+A++3ywJF52YleCqWubgF5hbjFB55zR8yduRUxzxdsv9mvWCZN8bqJ+eyMyacgSDiiGGA2+lHjG1aTXupQS4GNQmPwH6VJwmv1KBO7HKGmFc/x/YcgurWVkfXXayDxTK1Pduk/Q7vrAHa6Dx8UfAhp1yEog==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796273750; bh=jiIeQAjif1jB/Jt3Fc/ikjY1ky2o7B8zLkbQ2wEA/lQ=; h=X-Sonic-MF:Date:From:Subject:To:From:Subject; b=eEXRXm3neQPZ72jymMi1wdtbry5GhLEb+EnsEQblFHZtx0HmIuOq6IAYi7zZ2+Lm0Pg6wFABymhwkOdUbOgQbhgMMyEvAkaiADffjmW9nvDubJlhC+EEPRnNdDmcJRSsjNQj3NE6m41g18MPLu6cKHoJ4Sdo/mEQpCDzc9k9AwPUTmnGhP+mHLgzVvKpzsyRnsHv2DamWivbxeTmTRdeooJU/viZDHKvBadGvBclIlQzhFn7Fe45qv0M+KKwDBDlVxyMkzA8fc78KEGDuccMMjla5AAhEbGKdf1e+Bj2tfCoZoAmc8/hhpdd/wD9W8wBHaIkK0C+nqYQoz6GUMpslA==
-X-YMail-OSG: TZ1hUUoVM1lnWMeS5sv6Et1TgkUPleugPGgv3WJLmvIzmBQviIQwUc3QNuKlmRd
- 2TNHp80yH1.woRHGRBoCWk0I8hUmzC6A4aL2tsjfQlYlf.wu2xUaEW2Ou.W4M1GhsJzGNcaFgorv
- v13jYfeISA.SCBCHfh4BU.KqmdNpgdjzvS9pyBEWjUWrlS4p0vTrd9.eaNOOzlBA6CsgoDC0mGbl
- gx7EWJvIpUJhyZQDADui0BvZnwtEHE.44y64MXCNYTRJwtociIbxAtSFz8dn_KW7drSjK4KhpAbo
- _.tBVSzoVGsnMCAfrSl_9PtUdT4fmGL72em2lacxK9lZIVQZKXqhRlJohujp4KMckkXbKGvRwOqb
- 8Hj3hxF8DOUI9lgWb_2BjQp1oCRBlpKgJoGpvvbbgUOYo6BfnffJ0nwaGgevjdYS2V.wrDYNvYvQ
- U1enH7HqfHgeNI2TOhX4uqYxdMKTqpL0mT8bF5m_VfmPv9GrhYrh1.TZfhXKGNo9bXtOBfi7bRf1
- .6ZnUQqRzoB9.KyoNgxHSqx82tLdvMPAYlnrZBcg8Tgce0P.oXPGqm9llgtTJkPRzOV3EjgEzHWp
- nKqyoejbzuSfGUhSVkI2dJbsSwK03U1hqBhf9acsU_L.3oSTMoyd81EnrmC2TwhjeqcPt4MBmYP.
- HQl8ApOJ4G40WBO6gRIcukyN6N1dhqQb5vpNy7r0oJZfl33iwdXriyaYJ.viyMKZiKosBnA74z3y
- _fQK5gplsWtcc4PmGBkV15ec0Vm1st4ZrhqZafb_Wgao_C2oHTnYfwjPO45KpvMLcIYDO18hvE2K
- rKyg1VhPynYcPtpvyBN0fUahO7_w4kFyCQOS00SYWAMvIxBa0CxEIQ1rsaRB4LYvfmchqZsbpvUO
- Gu3e3XCVwGxGlbBwKSxcyUYAwyL0kjWrPYmto0c4MD_iiHQKF5.i3yq8WNtweORLrYLC2iBWqvAq
- TJtLOYYDOMWxtb6dQYK91RgqAwJsKu9bKyCEHwXLR.fuYuqR_faEajY8T9hxdgoyi06SomNAd0Cn
- ShtSs1k78LhU9V_POFk0jV6lBbQSjxfrnHiPkrqJZcnd9VoCChLPq8dhN2epDu8hpFF55FvFDCVW
- VLWnRMuJSpqSjJCA3aA5ERHr47goksNebEn.xAId40aWd4TFbUpw5_yh_xUpmk5KJ7szIiNC0TU5
- 2brIEvDhDHjTBdPct_P3mnAOohE538LZqUKB1BwMw7gv9kX3Z2t.1K00hXJLZ3GVyXt07IwzMMuF
- efBK4G4nv.IqCfdLA.G1IMrQ_TypM0aYO_zqpKGPBEP0MuzSq3_bVLGy192v.fSLAZvAXJLYLKIt
- kK9O2OdwE9mcI3x_IVPoa9LpEe2ha2OTAj8OJQKAdxD5lYoi8HE4qJMk_IbOHllQqgHUrmN3bQjd
- 5DoCiFvYhgaFy_0KuKgKBlTyXSwQ1UWt9AI8vLM1GP84fQAhlV3G0gzTIHmgdo1pZJHbinYazrJ5
- EGWxG5uN4bvYZga9n.ZFWE.y_9K5QV7qMM98z7lTSJlPKb0hoe6NnsPvSPvx8zVwAblY9KPYedC2
- 80wKv47uOPX0qzNkCviZ_gsrkxv42hOssRrWZek724QlBtHQU32N1K3FP95OepDLzWTGT7o4bacR
- XgMeDjgbZtSJxCsRWAQJ2iDVm_PHKr5EJSr9nRWW9zDRh3ll_u1ib1XEP24gnVScAW734ZkwbnKF
- wJjHz_ML8a0vOd5REE5.lD0uaOPmZagN_oYm3D9jWmIBBNQ_4FHkAcyvcumb8flEyIqa8TBnhITd
- N_O3a6xHrkuSM.g5GN4CLxdDgICWB.bKgRhEUU3Ddf267FZlSIPuSukz7n2nyLNU0DyY4xVm7C6U
- vA9leA3Km_rH3hYhQJSUePSGnwjmd6vqzw42_u_97SkOByTmT.CKxQC_TP.juFeHGZj_yB4OlWsM
- Ee9ep9JHAS_jVr29qR1q1LzWMIGdeJJigJwRt_ewe3jisCUywNENsAw_VjvhJG23MKILl.t4Ceiq
- _GtAsZGWDLTIoiIIbkODgRPgjz1hbPVnlzw--
-X-Sonic-MF: <hypexed@yahoo.com.au>
-X-Sonic-ID: 286fa042-24f3-48b5-a7db-bebceb8cbed9
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-asse2-prod-sonicconsumer-svc-103 with HTTP; Thu, 3 Dec 2026 04:55:50 +0000
-Received: from dip102.lsn.gq1.yahoo.com ([67.195.161.111])
-          by hello (SMTP) with SMTP ID 882309c2c5d05cabe4bca3dd865b09e6
-          for <linuxppc-dev@lists.ozlabs.org>;
-          Thu, 03 Dec 2026 04:55:49 +0000 (UTC)
-Message-ID: <bf144ae4-76f5-489a-ba38-a383c084bea0@yahoo.com.au>
-Date: Thu, 3 Dec 2026 15:55:46 +1100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jg39x36hJz2xKQ
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 16:30:29 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=nFEdqK
+	q/uS8/sYETDDN2ezngW7e7QkXhl6aBHWgCAuHDUN0Ptm8/iCfubd1lo8xvIDIqyuDK0VRlp+rqXXK
+	K1WS3Qhwi3Zr/c1yDOyo0Qu9sigi5AdYWiVZ1QHFvFeO6H00QFvnx0T2M0glwXWQ0EGOm4RTncvb+
+	keHqkPSVol9fwhbfMjZ7ZBA+V9JcjGsukRmQo53tWiRT60uFbd3Gve223wXzmJFv+u28xaR659rhf
+	hs5Kwdxv8EmUqVD0ylzaX/jPhJxMiit0a6ebLQRHrHZ/XGNMZ0wFZxU2+JeRXy6RhJFzP3xQZ8b5n
+	TPu7Tg5mtQwWtGxA5OkcrHjZYKxg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYzO7-000000022Cg-0ckN;
+	Thu, 03 Dec 2026 05:29:47 +0000
+Message-ID: <07ae47c3edf6e76e9adad8316ec36e36fb587686.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 02/54] riscv: test for Svnapot in pte_napot()
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 00:29:46 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,120 +113,41 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Damien Stewart <hypexed@yahoo.com.au>
-Subject: Re: [PREEMPT] Kernel panic - not syncing: stack-protector: Kernel
- stack is corrupted
-To: linuxppc-dev@lists.ozlabs.org
-References: <D0ECD6B8-7F15-48C8-87A4-DFE5F35A42D8@xenosoft.de>
- <EEB13352-2FD9-4169-B709-FF7822AA591F@xenosoft.de>
- <298e965b-6de2-43b6-a6c0-e844b115438b@linux.ibm.com>
- <51d298fc-6af2-380a-6ae1-05c0e674cc14@xenosoft.de>
-Content-Language: en-US
-In-Reply-To: <51d298fc-6af2-380a-6ae1-05c0e674cc14@xenosoft.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27159 mail.core.serving.mcws.prd.acl:role.token.mcws.jsmtp.yahoo
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello everyone.
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> pte_napot() tests only bit 63 and relies on its callers to check that
+> the
+> CPU supports Svnapot.
+>=20
+> On T-Head CPUs bit 63 is not the NAPOT bit: it is set in the non-
+> cached I/O
+> mappings (_PAGE_IO_THEAD).
+>=20
+> pte_pfn() checks has_svnapot() before pte_napot(), but
+> pte_leaf_size() does
+> not. With CONFIG_RISCV_ISA_SVNAPOT=3Dy on T-Head, a page of an I/O
+> mapping
+> looks like a NAPOT block and pte_leaf_size() derives its size from
+> the
+> alignment of its PFN. perf then reports a bogus page size for
+> addresses in
+> I/O mappings.
+>=20
+> Check has_svnapot() in pte_napot() so that its callers don't have to,
+> and
+> drop the check that became redundant in pte_pfn().
+>=20
+> Fixes: e0fe5ab4192c ("riscv: Fix pte_leaf_size() for NAPOT")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-On 26/11/26 4:32 pm, Christian Zigotzky wrote:
-> It occurs sporadically during workloads. Disabling tracing did not 
-> solve the issue.
->
-> Log: 
-> https://github.com/user-attachments/files/35445406/Nemo_kernel_preempt_with_stack_issue.log 
->
->
-> Link to the bug report: https://github.com/chzigotzky/kernels/issues/22
+Acked-by: Rik van Riel <riel@surriel.com>
 
-I'm also gathering data on this and finding the bug to be very stubborn. 
-I have a Debia/sid install which I booted with a 7.3.0 kernel build and 
-it showed up immediately. Then a few boots later disappeared. I also 
-have Debian based Mint install which I tested and produced the error 
-from same kernel. From this I collected logs. However, the kernel is 
-unwilling to give any stack trace and just stops dead with a function 
-offset. I have a serial terminal attached I can collect logs from so it 
-may need extra debug options enabled in config. Don't know why it gives 
-barely any info since a panic is usually considered a major show 
-stopper. Also stopping dead like that isn't helpful when it needs 
-advanced debugging tools to extract the info live from dead kernel memory.
-
-Linux version 7.3.0-powerpc64-smp (testuser@build02) 
-(powerpc-linux-gnu-gcc (Debian 9.3.0-22) 9.3.0, GNU ld (GNU Binutils for 
-Debian) 2.44) # SMP PREEMPT
-
-I have found it can panic on boot, panic in use like editing inside a 
-browser, or panic on shutdown.
-
-
-In my case it has happened in: srcu_gp_start_if_needed+0x510/0x514
-
-Some ASM near crash site:
-
-c00000000014a508 <srcu_gp_start_if_needed>:
-c00000000014a508:    3c 4c 02 0e     addis   r2,r12,526
-c00000000014a50c:    38 42 95 f8     addi    r2,r2,-27144
-c00000000014a510:    7c 08 02 a6     mflr    r0
-c00000000014a514:    4b ef 78 f5     bl      c000000000041e08 <_mcount>
-
-...
-
-c00000000014a6e8:    e9 21 00 48     ld   r9,72(r1)
-c00000000014a6ec:    e9 4a 08 70     ld      r10,2160(r10)
-c00000000014a6f0:    7d 29 52 79     xor.    r9,r9,r10
-c00000000014a6f4:    39 40 00 00     li      r10,0
-c00000000014a6f8:    40 82 03 18     bne     c00000000014aa10 
-<srcu_gp_start_if_needed+0x508>
-
-...
-
-c00000000014aa04:    60 00 00 00     nop
-c00000000014aa08:    40 92 ff 24     bne     cr4,c00000000014a92c 
-<srcu_gp_start_if_needed+0x424>
-c00000000014aa0c:    4b ff ff 50     b       c00000000014a95c 
-<srcu_gp_start_if_needed+0x454>
-c00000000014aa10:    fa e1 00 58     std     r23,88(r1)
-c00000000014aa14:    49 77 50 11     bl      c0000000018bfa24 
-<__stack_chk_fail+0x8>
-c00000000014aa18:    60 00 00 00     nop
-c00000000014aa1c <call_srcu>:
-
-
-That 0x510 offset should correspond to C00000000014AA18 
-after __stack_chk_fail call. Which would be return address. I can see 
-the routine at c00000000014a6f8 above is branching to c00000000014aa10 
-when the stack canary fails.
-
-
-In the source tree from function here:
-
-https://github.com/torvalds/linux/blob/v7.3/kernel/rcu/srcutree.c#L1284
-
-
-Would also help if some small code could be written that causes 
-the srcu_gp_start_if_needed function to always fail with a stress test.
-
-
-Now, I also found this article on a stack crash from same function. So 
-this looks like an old issue. Possibly due to compiler clobbering over 
-r13 and the paca, which I recently found out what it was, due to 
-compiler optimising away and effectively killing the canary.
-
-https://www.joelfernandes.org/blog/2023-04-25/ppc-stack-guards.html
-
-
-
--- 
-My regards,
-
-Damien Stewart.
-
+--=20
+All Rights Reversed.
 
