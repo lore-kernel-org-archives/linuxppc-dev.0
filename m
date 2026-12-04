@@ -2,78 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9D3606A322
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 22:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBF3606A322
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 23:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBtoMHBF
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MOvpBcRM
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jh6KJ2Cvqz2yLY;
-	Sat, 05 Dec 2026 09:55:32 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1029"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796424932;
-	cv=none; b=ggd1zX6XhSMaACiOnjSM400G30k5wCM/fdzvSU26HUEswyNjNxsU94BaDQWZeXYSv0fAwl0lIjffOy7wn/080JsXRxpmGirGrCzb7H3cVE99t61p/zzgB7o/MRFcIx2FMViE5F9cHm2rqYnJHzwPD4iYY13tQJsBX61PxeTxfLXWot8o7wFOQEzFidj7EX8cfih4p1BMg/R3+792zEzD0deB7aN92/jm1APX8VGTIdEkCUcxlEnUOYEyx33WirdT5uk6h5tOL8UIhSOTbdKRHMb+xobcKE8bH5oeW7HdRUbVR31ZqWIbS4iygCcAcPLcKeJRQ111j+Vkg6WtFTbmUg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh6rp234qz2yQJ;
+	Sat, 05 Dec 2026 10:19:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::631"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796426362;
+	cv=none; b=FJw81GrMS/dnzZhqNtCEgVCTr3VURTOaZajxaYl7UgN9j5qp+OCqdvEDm753wIS4S/DYy/dtZCPo7ZjFhoDM/J6NXhBVfgY25z+f7NdCOeombzVobgM8VaHetNNazgnxlwuEP5Yk7VTuUGWr+10/Q0KpIp0fRwKODa7hqWAFCh2CNkjzki4eQhCPxMNmfqKrpkbYoL+kv3CECKSSLeigxzgRJdKjNdfGMn/f8rc8Nr4CMLxLS096JcQMY+ZZjmirf0+Nth0g7UFqOZG1Sk+Hxy2ayyViVlRlWkLGxcuhH/eOj/C23Khu7HIxfFeqVjFClHNLNdaibbdKb4XoHmlvZw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796424932; c=relaxed/relaxed;
-	bh=krQKpAi/jDShCPPaxL0op5W7RGGznvwsahnf3GqPjME=;
+	t=1796426362; c=relaxed/relaxed;
+	bh=BU9jcQblcKB2wLI25o/UXrd5D8l9ELFkIu4EJD24G3A=;
 	h=Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:
-	 References:In-Reply-To; b=hT540JDZsuxGUZzGx0aNEH69zBZPqinR0ze82K7I/8boInOwky16yPLkrShcba20BIFtdcW+FLfqklzSgsYMqDKmw+/9yuYaF8zletgUfkrExBZm4orxyQY+613EHrQl9G42BIfBffxRbPWiBz3mF1jX12cHRtAYQlKedm7gyPXTQCZt1Lw7y2jG/6ffRlA7ktoU25l/sAeRcs1VskA5RVILMRZp6xZgBdwT28XMVm+XAxP+0n8S14lxuS1L9/ynkCfi1ZVGNe8ZERmDEZBm8JdJymp1WbAbzwO9LacTA8jC+kpeMPcef3Ms3TZnJPnxrj8x7fxC/Ae5PfVSM+Qugg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBtoMHBF; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1029; helo=mail-pj1-x1029.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
+	 References:In-Reply-To; b=WObbbbC1kCTxod9GBw1Ej7p9dMcT/gYiySfJeljxVWaxpWAcBHojWHK6UhTgS7kJxBYG7T3xdIC2p8pO1i9rGu0NrJcds1bfVlkeA4zt4i7Fp8Ynl/PkEkkLAzLAe3STgw7N6Eo2PbYZKWWJ9ag+REQjHwCr5RtmstlEmR1DUybqBdc7OiHSnHD5hrtXtLBN7TrTEnlbr1Pgti/FXV4e9NhxsHjp+aTOP08XXPxV1MiVnA/52LcOIHyZNCvuAeLPMI4bl6xVgc4tvpQvFQYSIukU7MjZmcC870KkFoNMNKeGOs8D+phGXd779XzPfR4pwy/oESdk2sr0HhxI1ipQJA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MOvpBcRM; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBtoMHBF;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MOvpBcRM;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::1029; helo=mail-pj1-x1029.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x1029.google.com (mail-pj1-x1029.google.com [IPv6:2607:f8b0:4864:20::1029])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x631.google.com (mail-pl1-x631.google.com [IPv6:2607:f8b0:4864:20::631])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh6KH4H8fz2yHD
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 09:55:31 +1100 (AEDT)
-Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3b402824d07so889151a91.1
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 14:55:31 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh6rn02gRz2xKQ
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 10:19:20 +1100 (AEDT)
+Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f0621eec70so11243615ad.2
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 15:19:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796424929; x=1797029729; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1796426358; x=1797031158; darn=lists.ozlabs.org;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=krQKpAi/jDShCPPaxL0op5W7RGGznvwsahnf3GqPjME=;
-        b=mBtoMHBFbZwM6UBnVY1Cbqn0HYxUMC+akEfer4cZYE9ZX6pFjWW7Lp/hcn77YEXskm
-         4ig9JUzBDFlY/XkCN6vmBu+/by0DETexR9Ht4JyexRSf+IeQw/tT7RbhiuUT2yAf0gIy
-         gqqETCfgKLnIbJpnkG8P7UeJP4SZDfL1uTAxR1+vdfGG5vAfYP0aSNFOycR8C4c5YSdC
-         PWNMwAnH9Wpt7U+Bt6kAmaJWvyDgZUxbMh02PVCiLJza0x639BBtNgncIC7/ctoSoIZf
-         laByj6Sfhj3PskFqSh0DC1q1L8MOnKetVJBtcMJWc6Q/lmg79eRIFdGR+i++J49y1pKU
-         QKYQ==
+        bh=BU9jcQblcKB2wLI25o/UXrd5D8l9ELFkIu4EJD24G3A=;
+        b=MOvpBcRM7n8iBTnFO0ddxPiCS26eWrcwX9ukhk/s1I9zyaC5p/sSehF29Ur7TL1xRt
+         Dk2e4nPKpdNVZBWLTCOjg9XVznZgdDZG8VZZVk655Jse+HnvvH2e/j8+exHrK2Lde2nt
+         9Qvvi8JJ7C8Skqx6ciphIrXMPsr/fQjFEA6RlBYYJWIE6Zuyqlfg8YUscxntS87VIFdM
+         /MofwPhQN/t9AEZn4Mheb+dFZiYvLBPUsQLnMEUquQYyrw8+varqX6+fFS8uML3zGUPX
+         eoPoITjulEleofNr98ry5vu3oxn/kdsd/MY3i9zi0pT1CarXSF77Te070d3p+C5bibQq
+         1yTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424929; x=1797029729;
+        d=1e100.net; s=20260707; t=1796426358; x=1797031158;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=krQKpAi/jDShCPPaxL0op5W7RGGznvwsahnf3GqPjME=;
-        b=dswD4DvC4ExX4Z+CARvQ8U+1J3BEehDkDsoq73CA6b7vADXrbL3oALMwKwmNSbGVlE
-         fJAiyh75G65UqIIqUmTqPSw6FgexwO+4UWhKj2VYrfi0mwnaHFPgFW9d4cRBdKQDONyj
-         LM0CXsUtjxyquDHdMmOxGBFmY9WpNjHXfbbBPWVV/2CJd77lDopJD20fEneCQ0yRrIjz
-         bzLvo1MoYssjb57xrNsKWkMdK3pInc57kR0GbpuXs97mkOzRabePprckAYLZD4Uh+NrJ
-         3rioSZVykLLS3eKJTx1tjnb/LRWcW8pZ1jd+yfYWnSVrLhYIFOmBa53+74IAh6wIE5yO
-         VqtQ==
-X-Forwarded-Encrypted: i=1; AL+hErHV3DBVL2FVGII2gviGA3Bo4ZnfNwNl0HMn/sh4MNlV+dMM8Gv5m3vv30twvX9VCdCmg834chXGIWY3uoc=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGhbl0VZHqtWY6feAEJ8kQ3h/uBgoPbKm/4uf1hnq9Dgu8Ahn3D
-	A1nfAgpbeV3yuKjtGX6BUE756RqivYxoVo8sTDnu6sDB7uBjOGOzkYtFzJYUpOxOrQ==
-X-Gm-Gg: AZFdTZdPPdmkz+lWc5Sxihf0zunC4HkdudhsVG52ubCzmLi9qlpsL9gZAMt1JAUfh3H
-	j+SbI0qFGDoJ2wW+t/5YdEHFMoXxX+f5NNkTXMWoj5SkewwK4WhljlLDS87k48zUHaMf86wI12d
-	4c1urR+4pZdcABcnnfbY2BtO13JFy1EQ4lJQXh5ayaDKytaSO9kFwActJ7JgEZZu+erdWsJQjCl
-	xefjcUrh5bhGNgdFnKSMLxGWb6hAT6NOtsWcrulHvgUpoEDxDD7ks//US+Zu80SjQ71v00tHY5X
-	447ICu8vzPqkUQrtBKq/Hmgl5GcEXRndJ+kx8MEV5HmfBSfATTBE7Z+h5mYymDStVicSZfB1VH7
-	wkG2Dnwfs4zc927DUOQWY0/QHuRDRm/iw0RzQdk1OH3Ez+ySGcZ4rePh4PtpxwFcTJNAaTEUOZF
-	+UY2oJfD2nR77DfsSZL2WDnZDDDmw8zVs6u98i1WzpwiFFbIiNd8rmpfJ9yrA4G2srAmRo0OvNn
-	yeUTxzBLYeiS7K+4Ragp5dym4Y7Ac8yLcdzqPhz/E7+JPVTgA/8pIxcMrVVqQ31YXYC2zInhkSR
-	BcTgJVqwdC16y3a1ujfQkL9DDfmoxse3oTMQfPsRUf3UODA7D16J+y77BGuj2mz/
-X-Received: by 2002:a17:90b:184d:b0:3ab:4f1:4f76 with SMTP id 98e67ed59e1d1-3b5e06628dcmr3246630a91.24.1796424928808;
-        Fri, 04 Dec 2026 14:55:28 -0800 (PST)
+        bh=BU9jcQblcKB2wLI25o/UXrd5D8l9ELFkIu4EJD24G3A=;
+        b=0njRM0r4HKPcQueOp3eTCy0cX2RvKkJTKU7I12b7NSW2jOCmA+gzR9qUaegUHD98cH
+         sGt7Ntjw+ep+QiGvVVVOrLHtlYYxUq0EAOUUnDj482tFQ3ze5Axti+KwHMgmCPf0fmAi
+         bLxkmSaKBhE0oGt8vKUHYYaWhORZWkZfsyf6StZlyfs09l30p9WLPpKhLBsi3J6GoTPb
+         oHLMyZhkUtZ9dhtL4YSvQSWxbw23+3yb4cBoJ9I2IIUrIvJHl+JzqZxqn32COFabC8qY
+         r8U2FbiaJzkHrt3icS56XNDZUkj0o1VQZsddpQgERECPGoChzIspNl0XzhIorfBVm5UE
+         4pHg==
+X-Forwarded-Encrypted: i=1; AL+hErGi25CKKVN+A7AYcBWVBrAXUYHxlw9btSf4/B1EI/0j4UDcR3IrFDXw0Ccuj7947JYr9x6A3B1xwq+YpCk=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHdhEcmu3LfSKXEcM2Ak+QX86xR+f4ThjDkFyKyZem8uA9yCJRR
+	tEazj6XZTxaavoagjydHtEzNjA+qALWFLG3sx2BERgbt5jt9DQxrlnidIcWit/mkSA==
+X-Gm-Gg: AZFdTZdCzqfNLzG5byPXwE0oECJwRLMAilnKFXNq6Gg0+G8o9DMLbVx4anBoesd00q2
+	TvrzsvMrpjilvGuShPJ2Iq50x7dF7W0PfuO6CUH7hXOZ2XFpiLeMWkBbhvOU/LfMFL+J2gH0h08
+	Ap1NPUS7FKs9HQ6JP56XDisfEisW8Vq09JECZBz9xtRd0DQkIk8CorqvQ4jGqRvMgBAo7GwqQ+9
+	DEVYRKBByBl2eNOyX/oB2lU8zfT9yKwQhHB9hc2WpC1XIpZFoXxQauLCkQ2R2HRSKEn7DevxDS8
+	/DSuyyqF26LX4pePY10RY9+N/5uGPhk6MlqJBMsaHaoRX/GnYnDv9GvfeSeahnIBO752NVibMRZ
+	59m8gDazoUIOSixaD9fBUZJHVhVutnJ6uJRGt5bChUmtRNH0eeUY4+hn+vdt9r4cVwnbuB1CygX
+	VXn6gRx4jRjUIrB7F2fjD+9H6v5dWYdfoHBJhbxAaIf2b7kjBJl/F8QrZDDjwvGoQDxAXu3IFyi
+	ip0yQGwni+M8LsdIhis0Y3BkrN5eyCR3HksMn2UBAxQt3FrKHT5EUR3JZZ5EOADhvkdjRQGPJ8N
+	K+K/FGJ07CEvH6DZtyj92TF29W3e0bDsIBgbX0BRdkPjw+EZURXnG4iHI/7HEWdr
+X-Received: by 2002:a17:903:9cf:b0:2ef:dc24:c71f with SMTP id d9443c01a7336-2f1ba22acfcmr32820355ad.56.1796426357407;
+        Fri, 04 Dec 2026 15:19:17 -0800 (PST)
 Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc56313sm5863919a91.14.2026.12.04.14.55.27
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm19387825ad.46.2026.12.04.15.19.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 14:55:28 -0800 (PST)
+        Fri, 04 Dec 2026 15:19:16 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -89,8 +89,8 @@ X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 14:55:27 -0800
-Message-Id: <DNCBHMQP8E1H.3A7UOW2KCJZAB@google.com>
+Date: Fri, 04 Dec 2026 15:19:16 -0800
+Message-Id: <DNCBZV1ZN5K6.1MC04V06PFBJV@google.com>
 Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
  <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
  <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
@@ -103,43 +103,90 @@ Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
  Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
  "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
  <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
+Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
+ capability registers
 From: "David Matlack" <dmatlack@google.com>
 To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
 X-Mailer: aerc 0.21.0
 References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
- <axKpQb6kjwNRIn2w@wunner.de>
-In-Reply-To: <axKpQb6kjwNRIn2w@wunner.de>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+ <20261106004218.604799-3-dmatlack@google.com> <axKvTxQBpof4aS5u@wunner.de>
+In-Reply-To: <axKvTxQBpof4aS5u@wunner.de>
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 4, 2026 at 3:51 AM PST, Lukas Wunner wrote:
-> On Fri, Dec 04, 2026 at 12:43:10PM +0100, Lukas Wunner wrote:
->> On Fri, Nov 06, 2026 at 12:42:02AM +0000, David Matlack wrote:
->> > Allocate the DPC capability's save buffer in pci_dpc_init() rather tha=
-n
->> > in dpc_probe(), and report an allocation failure, which dpc_probe()
->> > ignored.
->>=20
->> Good catch, could you amend dpc_probe() to handle the allocation failure=
-?
+On Fri Dec 4, 2026 at 4:17 AM PST, Lukas Wunner wrote:
+> On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
+>> Embed the bitmap in struct pci_dev rather than allocating it. Every
+>> device needs one during enumeration, so allocating it separately saves
+>> nothing and only adds a failure path that every caller has to tolerate.
+>> The values remain the one allocation, since their number is not known
+>> until enumeration is complete.
 >
-> Oh I realize now, the failure mode is that save/restore of the
-> DPC Extended Capability isn't performed.  I guess that's all we
-> can do.
->
-> In patch [02/17] of this series, you're writing that this happens
-> silently, but I don't think that's true.  The user does get a splat
-> when kzalloc() fails in _pci_add_cap_save_buffer().  So they know
-> that something went awry and that they'll have to live with reduced
-> functionality.
+> Pardon for being dense, but I don't understand the last sentence
+> in that paragraph at all.
 
-Good point, this is actually not silent. I'll fix that up in the next
-version.
+Oof, that sentence is terrible :)
+
+I meant to say that the memory that holds the saved capability register
+values in the store is still dynamically allocated, since the amount of
+memory needed isn't known until pci_init_capabilities().
+
+>> +++ b/include/linux/pci.h
+>> @@ -334,6 +334,35 @@ struct pci_vpd {
+>>  	u8		cap;
+>>  };
+>> =20
+>> +/*
+>> + * Reservations are tracked for the largest configuration space a devic=
+e can
+>> + * have, since quirks can still change pci_dev.cfg_size after the devic=
+e has
+>> + * been enumerated.
+>> + */
+>> +#define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
+> [...]
+>> +	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
+>> +};
+>> +
+>>  struct irq_affinity;
+>>  struct pcie_bwctrl_data;
+>>  struct pcie_link_state;
+>> @@ -521,6 +550,7 @@ struct pci_dev {
+>>  	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors=
+ */
+>>  	u32		saved_config_space[16]; /* Config space saved at suspend time */
+>>  	struct hlist_head saved_cap_space;
+>> +	struct pci_saved_caps saved_caps; /* Saved capability registers */
+>
+> A few thoughts:
+>
+> * The first 64 bytes of config space (the Type 0 or Type 1 Configuration
+>   Space Header) are already stored in saved_config_space[].
+>   Yet saved_caps allocates bits for those dwords.  It would be nice
+>   to replace saved_config_space[] with the new store for consistency
+>   and to avoid wasting those bits in saved_caps.
+
+Agreed, I'll do that in v3. And I'll keep it embedded so that it's
+guaranteed to exist like today.
+
+Since the store will no longer hold only capability registers, I'll also
+rename it, e.g.  to struct pci_saved_config and saved-config.c.
+
+> * Conventional PCI and PCI-X Mode 1 devices only have 256 bytes of
+>   config space.  Can we somehow avoid allocating the extra
+>   (4096 - 256) / 4 =3D 960 bits =3D 120 bytes?  Or do you think that's
+>   not worth it?  If you think it's not worth it, maybe document that
+>   design decision in the commit message?
+
+Yes, I think we can. Looking at it again, the comment above is wrong:
+the quirks that change cfg_size are all early or header fixups, which run
+before pci_init_capabilities(). So in v3 I'll allocate the bitmap there,
+sized by cfg_size, instead of embedding it in struct pci_dev. If the
+allocation fails, the device just ends up with no saved capability
+state, the same as when allocating the values fails today, and the
+header is still saved since it stays embedded.
 
