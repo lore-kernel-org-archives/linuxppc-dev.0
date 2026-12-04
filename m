@@ -1,85 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A391F606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC778606A322
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZKoUrKN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAp4akAQ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgnBg049xz3blF;
-	Fri, 04 Dec 2026 21:03:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::235"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796378618;
-	cv=none; b=V7fGg+xLBHCEOQlyzMpiTAm17ytN3iCDyMh8VdR4pte/N+EkTz9f4Crm2Ws2Zj0d6/0L0Rh8Ep78IU4VUPGJHVw10bQdul1UF04SwsFZbKU09ZFSf0VnVcQSU2OntoVbJMiNmOBV5bGC32vrmMz7x3BOhXKq69DzaZFyKVO1b3j/wcjFKAad65btnqK17VBLW/OrtpSKApzDSZxxZg8C45tazWPJVeQZbKGBldcS817E4JSvj0SySBuW8DjH6VBQqgSNH5WSa4EdX9OLJaDR7+5K65cElh2lku6iWFScGs77nzFYRh9WC7rA5WQCblQi3MBt6J0Xz54VHCTINA8fMg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgnlM0tg5z2y2J;
+	Fri, 04 Dec 2026 21:28:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796380111;
+	cv=none; b=mRvyVs+Z+C8e1n4ija2O2jU6/3JYTzi1mXAFBkDJ8WHnmr8wnDvncekRPhZmIwIK2+TGGvgbJok10r48puvjMPdpD17gmabeiArKUpXBmcFQYEs1qcSBgmRzwGYAWB/rrYuv7J8YSspru19M3a9d7e/TsdRaT1enTDkL1SoWr5FC9uP12brsOxh3a65RKmz9kGOJzEUZkGYpX9L6R2L/Fe10vFImRy6CzNr8iV8TsJS3mHHRzyT8mM3ydJad54laVrTBTmvEAh2NgGCFTthEIGSajqy7f0dPd7oZ1KizXOhwEpLMKb71+Soywe42lyXVO0z77wcLU4ByfJi2mS3GKA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796378618; c=relaxed/relaxed;
-	bh=dRytX3F5tAzuXH2gsqH5nJKv4e1kapdlvBn371p6lp0=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=a3XwRcxj33r+uxzuLYzERgY6C6R6wouef82z9nZTvMk2w1j/ePFM+rvl1oqyIK3p8i0YoZajTp0J6HFV24pU03Buj1vhYnt4uVDNFaeUBEcbusGJq+mZjsfFqn9nc9cQbRmFyvpiGYkXmHtrxIBvBpkj0194opXJlnBz3lpIg+8RKBRt2GcpgxYQhTDYzQ/MesF/AHAAbqHCpx5THNGjtgG3r+1Uxo4G8XiQVyF1icncTNjUO3CGc1tDwkQKIRBbvW67CJpBiSb9kIRbGDppYk0HaPP0o+86QPNgc2Xjm72BUcDcggPNqueedXWicDsbwIWml5orxqHUF2YYve94pA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZKoUrKN; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::235; helo=mail-oi1-x235.google.com; envelope-from=james.hilliard1@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796380111; c=relaxed/relaxed;
+	bh=QM44hBicAR+v5JbpMFl1pCsFDD8oesK2FTR+lG4xIHQ=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=UcD+mWIzzMzn+wVy1eucV7IokEZk0UWfML3xEhJXkUyr8X/O9Jcjj+krqcoQj91fE9tx1J6rt0mt2HWgzwmF0vfbVPT8vwHKnzdBZieohBUq40cNtKKRQVhbFP5bAHRmf4CL+dEf0YuN2uSu192C+UcazXJsDk7QQSy13gv8FKuZIgPYvGVZ3PBi0ykQz1iWZZ7O7ROoSUDp4+YLKOuxw0aOFOkdYx/lT4mcX7S34AS4TOcRSge3zAkYCDtkKmoQGQLD/YPTXvG0iMApyZWJuj3i43fYxUd1E9+kxwsP8m6sWUtuEMFD3c+xupQuyaHVGW39/V613Ur1rdmDJDcBAg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAp4akAQ; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZKoUrKN;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAp4akAQ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::235; helo=mail-oi1-x235.google.com; envelope-from=james.hilliard1@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-oi1-x235.google.com (mail-oi1-x235.google.com [IPv6:2607:f8b0:4864:20::235])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgnBf0ltmz3bjg
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 21:03:37 +1100 (AEDT)
-Received: by mail-oi1-x235.google.com with SMTP id 5614622812f47-4c5d8c7f326so341173b6e.1
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 02:03:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378615; x=1796983415; darn=lists.ozlabs.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dRytX3F5tAzuXH2gsqH5nJKv4e1kapdlvBn371p6lp0=;
-        b=oZKoUrKNLQSRb+LezayLxSMqlb5gjtW0lvnZrzr+h/bY4hp70Zm/v7dMM64nh7Tnz/
-         fuFIqva4A1KHho5RhwFPkZxvt/psyJydpdwQpHclUVlQWTGDEH4s38tmlqs8qPV2R4MY
-         YZAogV0tCwbVm5UlOEHP4CPip3oZ7qSJLo1jJ6R3z6ZbsFfXxLRn2nEgYL2DVruBJSBh
-         TdVHIqn9dzn8TSuRtI+n+xscmYkl+8SotxligVNCsbTRtjggUkJGBFr0VkwFt8VVnZS5
-         EYBFziQQig7syZVty4Kd+EDQKnzX8LiU9GWS9NtQ2836aLgLZgvmEnvM7akSo6gQ556g
-         iUiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378615; x=1796983415;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dRytX3F5tAzuXH2gsqH5nJKv4e1kapdlvBn371p6lp0=;
-        b=cdlLKWanmBHUt7FYD0bPvMHPhzb9Bv+SmB7QDB7ZGGiWJCFDnn/SaF57kc3PsRU//i
-         lTxPTGXQ3aovPgsp/nqSfFOHyQsD7WnTVdNE4Wf2S8jvvm2JGa6/ICg/DCMbKkuaN4FV
-         mriG1AyCyqYN7Z540/UkpNhXHK4zFxB6U8GrP4IRYBAYNm7nYV61wvrC4fxvNkN5Ps4Q
-         wzLS8RMC1PAxSr/fSmBteEjUof3cb1xAGsI1nkn3Fm4uYpJkRaPh9EXMBtasglUOg4uD
-         ItoDak9exdu2j03podVX1uvsL60m/4VLnJrwZtLrXJXzSX8aX2uDaw9OeFoEyD7S1v1h
-         QQsQ==
-X-Forwarded-Encrypted: i=1; AL+hErGA/u26yzCHhwrjyg2pbs1iAYLiwgdYfu8pTAgqt2rXF7M0Jcd56MIo4bzJ4a2ppoih03oj3oQ4FFTMRNs=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z9RokKgYHDpYGyXNhtp/u971c5QdSCRKkI40Dw/PhKOIppG8eYs
-	IOH13KO8AZdy4Lpt6WAqSkhUE07RNgbdSUc7EljBcMcKg1eA8vW9Saj3
-X-Gm-Gg: AZFdTZc2ofIlzly5eIRa4c3agu0TO8mKACJSXS9d8vlzTB1nP88i6+KKSXg4T15BuIt
-	/CJbmZ2QT0xIEbLGOck9aokFJeEotxHOkwysaoihriIkrz166grfc0jfXFs1ZYmWcqHtKxEP7fy
-	Cy/zdwPFVJYDwXZaPy/3e6GuQ33Ru57usmURvoixXBdSXEheD5laNxegXOFy68ftSvEAEeBFGT8
-	UPMTGbo5v1j3oJvHLCtsPLlc+EHP9SCIhi2s1I4EkbbKDLgg/CTV3MzoZVPW7gXf8RsyctTjUCV
-	JrfNzXWHwyiMJHJNpxnRLX/L7u4PcbjBcuFvimKhor/etnUtvbLi4OtawZNSugAGG+Va4JK2w6g
-	blzDvwyTpc4Qh697HFPqtNzjlhhMlkW29PzqlhZIYEUA8MJaw3fWjJ1RKoatHQrSTBR4DkumJQU
-	Xnd4ru1yAbPIOiAN1adrSnjhjR1zd6XZf0N8ity3KRA9JKRLurAdnp6R3m9SmE8a4je0wMyG1pU
-	6VVJOfT47ly9m1LUYuOdl/p0pfkG+Z6QrN0mO0E+EXVRz5d3dm2E8Dfl3izkguSE3NQBqsgKoTU
-	I20vrIHn312qCROi7QT+vqDb4L5cipY7MbFqiJVj9Rok31GT6waVW1++X8h/bzUJw6zIX69+siJ
-	yFCIlRSUDnp/6Ug0cfR+nMBZy+DjzpzBVT1+tdc/Qx7QmWK55bF6cCph0993nFCJlaTd5MmeKNB
-	+yaHk9hgNU7IO3f6FjR6iID8GBXbeFEms5KJNhMyjygyZ5OHkNxJqCOcE=
-X-Received: by 2002:a05:6808:124e:b0:4f5:7723:4c9c with SMTP id 5614622812f47-57f207134b3mr1303912b6e.30.1796378615302;
-        Fri, 04 Dec 2026 02:03:35 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f750f13sm1172320b6e.16.2026.12.04.02.03.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:03:34 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 03:03:17 -0700
-Subject: [PATCH v14 8/8] serial: 8250: retain DMA resources when
- termination fails
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgnlK5rHvz2xLF
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 21:28:29 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3F60C62C69;
+	Fri,  4 Dec 2026 10:28:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82EE81F000C2;
+	Fri,  4 Dec 2026 10:28:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796380105;
+	bh=QM44hBicAR+v5JbpMFl1pCsFDD8oesK2FTR+lG4xIHQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=IAp4akAQJj1wCvUXHTx35VdTzp9CfpFff57dvqO/0hD3u7RANh3yPnUQV5WI247nv
+	 dqc9fQ++ePLkhX5aLQkM3f+sScnCzs+30991yzR8M+svH4y8lN51ZUkFnD7k2Q5DcI
+	 VShpn3/AzZBtHDxn7mG5w0f6+hb7Z5coBhU/zmhhnH3WMHv+trbfTad9QXiZ4eR2lw
+	 0K5ufvqWLbqMBTxko7+W/b2tJkeWzKZs4f2Daopwe2uKZwS+bKfSdqLp4Yomk35olh
+	 x68h9+e9effXU96og0SRAVVLzGxqNCJ++84HeNx6oVqjJKxfTu8W+G+8U/dlKGpjxe
+	 KWlXAMWuKljZA==
+Message-ID: <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
+Date: Fri, 4 Dec 2026 11:28:19 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -93,154 +59,109 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-serial-8250-dma-cancel-v1-v14-8-b691fec8097d@gmail.com>
-References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
-In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Timur Tabi <timur@kernel.org>, Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/9] powerpc/vdso: Directly include the generic vDSO
+ implementations
+To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+ Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org
+References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
+ <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-serial8250_release_dma() ignores the return from dmaengine_terminate_sync()
-before freeing the coherent RX buffer, unmapping the TX FIFO and releasing
-the channels. If the provider fails to stop a channel, the DMAengine
-wrapper returns the error without synchronizing its callbacks. Hardware
-or a detached callback can then access the released storage and state.
 
-Checking the error and returning early would not preserve their lifetime:
-serial core frees the TX FIFO after the driver's shutdown callback returns,
-and port removal can then release the callback context as well.
 
-Require successful synchronous termination of both channels before
-releasing any DMA resources. Retry failed channels after a sleep outside
-the port lock, leaving channels that have already stopped and drained
-alone. Keep the shutdown gate and storage reservation in place throughout
-the retries.
+Le 04/12/2026 à 08:30, Thomas Weißschuh a écrit :
+> The inclusion of the generic vDSO implementation through compiler
+> arguments is complicated and non-obvious.
+> 
+> Directly include the .c files instead.
+> 
+> Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+> ---
+>   arch/powerpc/kernel/vdso/Makefile        | 10 +---------
+>   arch/powerpc/kernel/vdso/vgetrandom.c    |  2 ++
+>   arch/powerpc/kernel/vdso/vgettimeofday.c |  2 ++
+>   3 files changed, 5 insertions(+), 9 deletions(-)
+> 
+> diff --git a/arch/powerpc/kernel/vdso/Makefile b/arch/powerpc/kernel/vdso/Makefile
+> index 0d1a49529885..386eb3778934 100644
+> --- a/arch/powerpc/kernel/vdso/Makefile
+> +++ b/arch/powerpc/kernel/vdso/Makefile
+> @@ -11,19 +11,11 @@ obj-vdso64 = sigtramp64-64.o gettimeofday-64.o datapage-64.o cacheflush-64.o not
+>   obj-vdso32 += getrandom-32.o vgetrandom-chacha-32.o
+>   obj-vdso64 += getrandom-64.o vgetrandom-chacha-64.o
+>   
+> -ifneq ($(c-gettimeofday-y),)
+> -  CFLAGS_vgettimeofday-32.o += -include $(c-gettimeofday-y)
+>   # Go prior to 1.16.x assumes r30 is not clobbered by any VDSO code. That used to be true
+>   # by accident when the VDSO was hand-written asm code, but may not be now that the VDSO is
+>   # compiler generated. To avoid breaking Go tell GCC not to use r30. Impact on code
+>   # generation is minimal, it will just use r29 instead.
+> -  CFLAGS_vgettimeofday-64.o += -include $(c-gettimeofday-y) $(call cc-option, -ffixed-r30)
+> -endif
+> -
+> -ifneq ($(c-getrandom-y),)
+> -  CFLAGS_vgetrandom-32.o += -include $(c-getrandom-y)
+> -  CFLAGS_vgetrandom-64.o += -include $(c-getrandom-y)
+> -endif
+> +CFLAGS_vgettimeofday-64.o += $(call cc-option, -ffixed-r30)
 
-Start retries with a 1 ms sleep and double it up to one second. This
-makes short-lived failures responsive while bounding sustained retry
-activity; neither delay is a hardware timeout. Report the initial failure
-and ongoing failures with the elapsed time and current RX/TX error codes.
-Track the five-second progress-report interval separately for each
-teardown, so failures on different ports are reported independently.
-Report recovery once both channels have stopped and drained.
+Maybe it is time to get rid of this fixed r30 workaround ?
 
-A permanently failed DMA engine blocks close or removal. This deliberately
-retains the buffers, mappings, channels and callback context until the
-provider can establish that they are no longer in use.
+It was introduced in July 2021 by commit a88603f4b92e ("powerpc/vdso: 
+Don't use r30 to avoid breaking Go lang")
 
-Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
-Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dma.c | 48 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 2 deletions(-)
+But go 1.15 has been obsoleted in August 2021.
 
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 1d7c3c5b7564..0719fd4c3129 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -578,6 +578,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
- }
- EXPORT_SYMBOL_GPL(serial8250_request_dma);
- 
-+static void serial8250_terminate_dma(struct uart_8250_port *p)
-+{
-+	struct uart_8250_dma *dma = p->dma;
-+	unsigned int delay_us = 1 * USEC_PER_MSEC;
-+	ktime_t start = 0, last_report = 0;
-+	bool first = true;
-+	int rx_ret = 0, tx_ret = 0;
-+
-+	/*
-+	 * Shutdown cannot return while DMA owns storage or callback state:
-+	 * serial core frees the TX FIFO afterwards, and removal frees the port.
-+	 * Retain both channels and retry outside the port lock. A permanently
-+	 * failed DMA engine therefore prevents teardown from completing.
-+	 */
-+	do {
-+		if (first || rx_ret)
-+			rx_ret = dmaengine_terminate_sync(dma->rxchan);
-+		if (first || tx_ret)
-+			tx_ret = dmaengine_terminate_sync(dma->txchan);
-+		if (rx_ret || tx_ret) {
-+			ktime_t now = ktime_get();
-+
-+			if (first) {
-+				start = now;
-+				last_report = now;
-+				first = false;
-+				dev_err(p->port.dev,
-+					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
-+					rx_ret, tx_ret);
-+			} else if (ktime_ms_delta(now, last_report) >= 5 * MSEC_PER_SEC) {
-+				dev_err(p->port.dev,
-+					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
-+					ktime_ms_delta(now, start), rx_ret, tx_ret);
-+				last_report = now;
-+			}
-+			fsleep(delay_us);
-+			/* Retry promptly at first, then limit sustained retry activity. */
-+			delay_us = min(delay_us * 2, 1 * USEC_PER_SEC);
-+		}
-+	} while (rx_ret || tx_ret);
-+	if (!first)
-+		dev_info(p->port.dev, "DMA termination recovered after %lld ms\n",
-+			 ktime_ms_delta(ktime_get(), start));
-+}
-+
- void serial8250_release_dma(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
-@@ -587,9 +632,9 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 
- 	cancel_work_sync(&dma->tx_flush_work);
- 	cancel_work_sync(&dma->rx_flush_work);
-+	serial8250_terminate_dma(p);
- 
- 	/* Release RX resources */
--	dmaengine_terminate_sync(dma->rxchan);
- 	scoped_guard(uart_port_lock_irqsave, &p->port) {
- 		dma->rx_running = 0;
- 		dma->rx_terminating = false;
-@@ -601,7 +646,6 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 	dma->rxchan = NULL;
- 
- 	/* Release TX resources */
--	dmaengine_terminate_sync(dma->txchan);
- 	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 			 UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	dma_release_channel(dma->txchan);
+Allthought the comment gives the impression to go 1.16 is ok, it is only 
+from go 1.16.7 that the problem is fixed. However go 1.17 onwoards are 
+fixed, and go 1.16 was obsoleted by mi march 2022.
 
--- 
-2.53.0
+>   
+>   # Build rules
+>   
+> diff --git a/arch/powerpc/kernel/vdso/vgetrandom.c b/arch/powerpc/kernel/vdso/vgetrandom.c
+> index cc79b960a541..e164e2052615 100644
+> --- a/arch/powerpc/kernel/vdso/vgetrandom.c
+> +++ b/arch/powerpc/kernel/vdso/vgetrandom.c
+> @@ -7,6 +7,8 @@
+>   #include <linux/time.h>
+>   #include <linux/types.h>
+>   
+> +#include "../../../../lib/vdso/getrandom.c"
+> +
+>   ssize_t __c_kernel_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state,
+>   			     size_t opaque_len)
+>   {
+> diff --git a/arch/powerpc/kernel/vdso/vgettimeofday.c b/arch/powerpc/kernel/vdso/vgettimeofday.c
+> index 4b712fb01a3f..11a69411e04a 100644
+> --- a/arch/powerpc/kernel/vdso/vgettimeofday.c
+> +++ b/arch/powerpc/kernel/vdso/vgettimeofday.c
+> @@ -5,6 +5,8 @@
+>   #include <linux/time.h>
+>   #include <linux/types.h>
+>   
+> +#include "../../../../lib/vdso/gettimeofday.c"
+> +
+>   #ifdef __powerpc64__
+>   int __c_kernel_clock_gettime(clockid_t clock, struct __kernel_timespec *ts,
+>   			     const struct vdso_time_data *vd)
+> 
 
 
