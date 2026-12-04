@@ -2,67 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD36606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51686606A68E
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO9VvJu9
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o10Mh8Qt
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgkCV3ch4z2y89;
-	Fri, 04 Dec 2026 18:49:10 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::d"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796370550;
-	cv=none; b=FeulZCJZOHaNAxZ0vgPYkzHftfmZLxXIc6yWmQKKZNKrh5zIzJJpjiGlIYGIC7Z1UGf2MEEREHRRR2vaarMQpxEGVsQAVSnvfvqCssWh6OXzquKNkddvyUt/ziy2KjewChn6FCdVZ0qN6ZcKjHVyxwDDajGot1IkeosxJ+dtzghIkwvtmz/Mb+wKt71aGQJUjnMwLrV6lBVNEc2dcb99LCtyI8Wan1KbedRzm8LIPiph9zhBc/hRBDyetU61xGnOq0Vem7homnSEJKDqngOH7AKv0Byn/gIDB6nWjhN02ba9bDAp1+Q4CBbER5a4CgCYmbP1eX0nz6+kaqd4oMo6mg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgkKK52Kvz2yD3;
+	Fri, 04 Dec 2026 18:54:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796370853;
+	cv=none; b=cvDjVQQ/wEALHSaMdTC/SgeiBUkQWYXH5jZxbsLTLetDr7CLK1e/83eHOEc+BHLdmGuru9xn227QAZM0xqagrpCcEMCIKk1OJ8zQOcH//Xh53AOhp0BLnzygiKZRJGe8uqZLC71o/eQdvv4reszDHvOR6Pe+J+hp+3/3S+4dtOqX8OXwSLJjEYMHHCwRN2d/WxXvgn0a//AAyNBDwjx4gAx3UMTyLpwSJRNglTOxudWi4XekMJKPg4/T0j51lzR7aOmqtDyhShovISCg/EFY4RYwrWHfdhG6y3ybZekdCGvIyv/ft9BaMbCd8z5+gyMLy0pyy0Z2O1ZwoGAj2i/mVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796370550; c=relaxed/relaxed;
-	bh=EWQuh2yx8XO6U2tEIHeEeqXSioB0mx65SjbINMX02n0=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=OD7SU5Bk0cufSN/yavApUXnc+pWlyjCboUF3CM8uDvYI3ao9gtxI/CbV9CZL7ebQHtX2DOZ0IuC3lvDEDmRsxhPVFVK0E7nO9LE5ox3PimYP2Ij2Vx5SFxNdWVy9NO+LxlPl6TRM2R+c8mDcMzz2d3OhnDSvcLpnxoaMMNFZWCZ9TPctysKYXPERqPP1COp6stXm4jI1E+/w5SvrZgnJ2QbEvxOSKJ/Na2et42DwCCq4xD4hPtNGi/MNnXqxPk+iMIILg7sit/ObaER/V+VKaoaI5AdAkOHZ9zft/XnR9zLfW5kBqE2JGhrgYfmANiu3lYLExoIKchD1CDGNSzx9qw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO9VvJu9; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::d; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	t=1796370853; c=relaxed/relaxed;
+	bh=EMq0jUifTTUtOlYa4fczBC09HhAQuoSfz95CV0EcdOw=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=MWKP2AIM/UJaLW2PjGSeMWx+haIKmtfHIUCv6LXMRT0G7DUlEbW0q7HfoV3ZmpVPTZgN5CWzl5tosWDLaIy1KjFQpNuxoVhnQLIZ+B295D4QWfPzUl8RLAhD/z2WROOdA3jGpbe7Y/Mu5kcpj0czjKyH/2aOD1IQV3HAWpQka+Ja/eNmpU4ESUGUNYeGvmvXfvSCThLNfqt+gn+kYET7AYgk3mJ79AVsNGDdwJGQT6RG+RWx5FEiXgxjVPLeKyhv5rEA0VSCbAU8ZqPWtivjaFPwzq+isPeJ3A+233J0LG40K8HqVhq3vyezg2y5uiTtukHy7HKmA39bS23PmI1dfA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o10Mh8Qt; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO9VvJu9;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o10Mh8Qt;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::d; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-13.mta0.migadu.com [IPv6:2001:41d0:1004:224b::d])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgkCQ3RkBz2y2J
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:49:03 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=ywp95w6ofJO27xw09yA7WJaaPY3jYEsOHWW+1one34A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796370520; v=1; x=1796975320;
- b=NO9VvJu9GCkQXPV47z7Qnuxfc08xOyi7uUNxOl/E6ZxCqFrCHv9RHxQpSCp5zn0eUtUxQpOK
- U9YiMWapx/83VrGbNj2IyO2/hOv3C2KvAqeIMBm9HehbdQpnKSscc0oJ2TtDcvE6Y/4lfqbeRRu
- 4zBUWp3gIz1UXkkTyjMAoZkg=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id e7397fa1234faa40;
-	Fri, 04 Dec 2026 07:48:40 +0000
-X-Mizu-Trace-ID: e7397fa1234faa40
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: songmuchun@bytedance.com
-Cc: akpm@linux-foundation.org,
-	rppt@kernel.org,
-	maddy@linux.ibm.com,
-	muchun.song@linux.dev,
-	david@kernel.org,
-	mpe@ellerman.id.au,
-	ritesh.list@gmail.com,
-	aneesh.kumar@linux.ibm.com,
-	pavrampu@linux.ibm.com,
-	lance.yang@linux.dev,
-	qi.zheng@linux.dev,
-	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH 4/7] mm/sparse-vmemmap: support PMD mappings spanning sections
-Date: Fri,  4 Dec 2026 15:48:33 +0800
-Message-ID: <20261204074833.29701-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261201115651.3400202-5-songmuchun@bytedance.com>
-References: <20261201115651.3400202-5-songmuchun@bytedance.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgkKJ3CtGz2y89
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:54:11 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZN2H002492;
+	Fri, 4 Dec 2026 07:54:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=EMq0jU
+	ifTTUtOlYa4fczBC09HhAQuoSfz95CV0EcdOw=; b=o10Mh8Qtq7IIidv5kzZKvm
+	7XqfnuZb1pVrh3kOyy8EGYgMDiG8rVWqi7FLmN5OnV1tFL434F5MA6LZFvMFxgUk
+	kV0zZ/pI1VaUOraS0YhvqeKwH8rRab+lwSH7Ob8JfdvI0xPdYmUPeHzTN0zqArZz
+	huh1/0tuvOgaKr+c3930DDlu6iXA+SLIqsOzVl60oNAGm2jSLz1st0u94E5WxGDU
+	3iDVAMHdBu23Lw93fVZpqa8WIsdKcpSXkCVVYjg7MAKT7yEsPOv0wUo0Ti3BY222
+	UK6vJfiq6a29aCrj43t0StbDsOB4xCJVLAC60Z1nm0jerNPcBtP4GrZT0iX5+IzA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghrcnc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 07:54:03 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46JKbM204049;
+	Fri, 4 Dec 2026 07:54:03 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jbjn9s85q-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 07:54:03 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B47s2uT28705380
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 07:54:02 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 67F4E5805F;
+	Fri,  4 Dec 2026 07:54:02 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8DDA35805C;
+	Fri,  4 Dec 2026 07:54:00 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.123.6.5])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 07:54:00 +0000 (GMT)
+Date: Fri, 4 Dec 2026 13:23:53 +0530
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev, linuxppc-dev@lists.ozlabs.org
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
+Message-ID: <axJxSMHDlFWncWcU@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+References: <20261203133921.1080661-1-gautam@linux.ibm.com>
+ <sashiko-outbox-247887@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -76,57 +87,82 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+In-Reply-To: <sashiko-outbox-247887@kernel.org>
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=eYyo7LEH c=1 sm=1 tr=0 ts=6b12719b cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=c92rfblmAAAA:8
+ a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=W5yr0EmiGWTyoiOtASkA:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfXzbaPNKihnu0j
+ HQnzg4YUec9NLxNaLPWNLj6cNOdO+COUBaLjBelzY8b9+bXlMSBBEAVT/xdHn5IAhQ5NauOVn0H
+ F3C120Ni9+LKRPFek1NyfoK1y1JJb6o=
+X-Proofpoint-ORIG-GUID: vGxoq-blLlP8W9-OovLMSU4wYDYXjbwr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX6Ydg/x9R0UyY
+ VpL2vGxvYTWLp+hDO5tEMuJsRjvFYTNxlVwkULkhkpuoyFZUDudgleBxK1NDrSMbrKoM73ycGAT
+ dUPa8YczikzgA1Hu8v1OKgIq+kKW1R1pb0cHs1cigvaobiPTrsnroqla/lZS6Qy3Ud/O5TYF7Bl
+ jCsFowFjTWfwR63+Vuqzmn+XL4hqXGEEnAswXno8T6truVcwJHByoiWuO3lK1pO68qDDPeD7eq9
+ Q/Ek/sUsU7PJG1UBmrvP52P6GMYtCy0gh41eFSL7tM2Rr0zQkNuEfgn63mDQAzMNHBrntn2mrmn
+ PB5YhVactITR4N8GCyrIiRkMkjmUFIqno2Ldl9uEkbtCMGr/tIoSp346P619hgAUPF1H4L6q3kq
+ fSNcS/8lIFQJGNpiVuuDJx7r8DMoLbqHeAQA9pHBwXOuC1BPlQZ0Er7oaQl1rtyiegF0Rn8Dv/N
+ bPaq9sTYvlsFunRmI8Q==
+X-Proofpoint-GUID: vGxoq-blLlP8W9-OovLMSU4wYDYXjbwr
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040030
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, Dec 03, 2026 at 01:48:52PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] powerpc/trace: commit message claims kvm_hcall_exit uses
+>   HCALL_TRACE_SYMBOLS
+> --
+> 
+> commit c7596bdb09134592e46dab4bcefc6922c9babf92
+> Author: Gautam Menghani <gautam@linux.ibm.com>
+> 
+> powerpc/trace: Print hcall names instead of opcode
+> 
+> This commit moves the hcall opcode-to-name mapping into a shared header so
+> powerpc:hcall_entry, powerpc:hcall_exit, and kvm_hv:kvm_hcall_enter print
+> symbolic hcall names.
+> 
+> > Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
+> > and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+> 
+> [Severity: Low]
+> Should this refer to kvm_hv:kvm_hcall_enter instead of
+> kvm_hv:kvm_hcall_{enter/exit}?
+> 
+> In arch/powerpc/kvm/trace_hv.h, only kvm_hcall_enter is updated to use
+> HCALL_TRACE_SYMBOLS.  kvm_hcall_exit is unchanged and only prints ret and
+> hcall_rc using kvm_trace_symbol_kvmret and kvm_trace_symbol_hcall_rc, not the
+> hcall name.
+> 
 
-On Tue, Dec 01, 2026 at 07:56:48PM +0800, Muchun Song wrote:
->Some architectures can use a PMD-sized vmemmap mapping that covers the
->vmemmap space for more than one sparsemem section.  When such a mapping
->is created for one section, a later HVO-capable section covered by the
->same PMD can find the PMD mapping already populated.
->
->That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
->for this section.  So mark the section as not HVO-enabled.
->
->An existing PMD mapping can be reused only if it came from ordinary
->vmemmap population for a neighboring section in the same PMD-sized
->vmemmap range.  If the naturally aligned HVO-capable compound page spans
->that whole range, the mapping must have been left behind by an earlier
->removal path, so warn and fail instead.
->
->Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->---
+Yes that is intended, since the kvm_hv:kvm_hcall_exit tracepoint does
+not print the hcall name. See below
 
-Took me a while to see why an existing PMD leaf is fine in one case and
-an error in another.
+       CPU 0/KVM    5564 [025] 65671.342902: kvm_hv:kvm_hcall_enter: VCPU 0: hcall=H_XIRR GPR4-7=0xff,0xc000000005e97a70,0x3faae0000,0xc000000005e56800
+       CPU 0/KVM    5564 [025] 65671.342916:  kvm_hv:kvm_hcall_exit: VCPU 0: ret=RESUME_GUEST hcall_rc=H_SUCCESS
+       CPU 0/KVM    5564 [025] 65671.342995: kvm_hv:kvm_hcall_enter: VCPU 0: hcall=H_EOI GPR4-7=0xff001200,0xffffb6a9,0x1,0x1200
+       CPU 0/KVM    5564 [025] 65671.342999:  kvm_hv:kvm_hcall_exit: VCPU 0: ret=RESUME_GUEST hcall_rc=H_SUCCESS
 
-Ended up drawing both cases:
 
-         |<========== vmemmap range under one PMD ==========>|
-Case 1   | ordinary section | smaller HVO folio              |
-Case 2   | one naturally aligned HVO folio covers whole PMD  |
-
-Previously, finding an existing PMD leaf while populating a section
-eligible for HVO warned and failed in both cases.
-
-In case 1, an ordinary neighbor can install that PMD leaf first. We
-now reuse that ordinary mapping and disable HVO via
-section_set_compound_order(..., 0).
-
-In case 2, no ordinary neighbor shares that PMD range, since every
-section there should use PTE mappings for HVO. An existing PMD leaf is
-still unexpected ... so we keep warning and returning -EOPNOTSUPP :)
-
-Think I've got both cases now, LGTM. Feel free to add:
-
-[...]
-
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261203133921.1080661-1-gautam@linux.ibm.com?part=1
 
