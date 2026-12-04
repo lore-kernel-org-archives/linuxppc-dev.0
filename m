@@ -2,59 +2,67 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC88F606A322
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD36606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Zxn/KZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO9VvJu9
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgjpW07rYz3bl6;
-	Fri, 04 Dec 2026 18:30:59 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a0a:51c0:0:12e:550::1"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796369458;
-	cv=none; b=HYp99UG3bBBci03QX5Ov+tas/nMJyoncwxg/js8j+El8RZMwSzA/LVBTqQ3nY0Gd+XJbKdj48lCnMzyAwXR8uy79VwBqy05c32F5RAJyesmBlODM6fd6y4LETGHLa97LqHnzI2CGug1+sO3pVFmYj1O5Lk7CW6N5wldrio06jJbo2U+PfzrxPVbagkopqWwLdW66ikCZWrc38C6KpRK7WMQyX418fuzcsJUEJIC7yhfYT5xdKHVes2FoDuIQ9Z1MjU6LVvMD+peBcfv3aL5gIqWqV8JPQ2X4Ezf/6mV6dCbPCjkShK1CV7NSr5YZvpe39bogWXOEDNfsgY9nSUz1xQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgkCV3ch4z2y89;
+	Fri, 04 Dec 2026 18:49:10 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::d"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796370550;
+	cv=none; b=FeulZCJZOHaNAxZ0vgPYkzHftfmZLxXIc6yWmQKKZNKrh5zIzJJpjiGlIYGIC7Z1UGf2MEEREHRRR2vaarMQpxEGVsQAVSnvfvqCssWh6OXzquKNkddvyUt/ziy2KjewChn6FCdVZ0qN6ZcKjHVyxwDDajGot1IkeosxJ+dtzghIkwvtmz/Mb+wKt71aGQJUjnMwLrV6lBVNEc2dcb99LCtyI8Wan1KbedRzm8LIPiph9zhBc/hRBDyetU61xGnOq0Vem7homnSEJKDqngOH7AKv0Byn/gIDB6nWjhN02ba9bDAp1+Q4CBbER5a4CgCYmbP1eX0nz6+kaqd4oMo6mg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796369458; c=relaxed/relaxed;
-	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=CNCpGAtNzjEuoLqAI9jHS4czSV2SuP6aAqQIWUN8P5EPI800qT6i7rHi0VdM5irkck8C802wIA1TIJJGDxcw/kvo8JmEm7E5l70FIl4gaG9qWZGgNfR6tQogxEerR0RjVxD/lcCQSATxFuX/7MWRhE4QgsViNr/U3fCKMzAZLy/Lrj0ztceGT49/XEt8aQn+5AQkp2dZUcz6tCeNr0MBlc6NDkfY5HZb/yaeTFSLoRGXS2cbMPZEqlQhzax++96VIvW93zinbJ4xTWDiWuUf2Cm4d/IGKuZ5eJRarz8n4Mz7x4BlKQ63rIZe8+uV0bxOuzrT4lmjH1hJFD5cARQBEQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linutronix.de; dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E; dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Zxn/KZ; dkim-atps=neutral; spf=pass (client-ip=2a0a:51c0:0:12e:550::1; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org) smtp.mailfrom=linutronix.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+	t=1796370550; c=relaxed/relaxed;
+	bh=EWQuh2yx8XO6U2tEIHeEeqXSioB0mx65SjbINMX02n0=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=OD7SU5Bk0cufSN/yavApUXnc+pWlyjCboUF3CM8uDvYI3ao9gtxI/CbV9CZL7ebQHtX2DOZ0IuC3lvDEDmRsxhPVFVK0E7nO9LE5ox3PimYP2Ij2Vx5SFxNdWVy9NO+LxlPl6TRM2R+c8mDcMzz2d3OhnDSvcLpnxoaMMNFZWCZ9TPctysKYXPERqPP1COp6stXm4jI1E+/w5SvrZgnJ2QbEvxOSKJ/Na2et42DwCCq4xD4hPtNGi/MNnXqxPk+iMIILg7sit/ObaER/V+VKaoaI5AdAkOHZ9zft/XnR9zLfW5kBqE2JGhrgYfmANiu3lYLExoIKchD1CDGNSzx9qw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO9VvJu9; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::d; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Zxn/KZ;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO9VvJu9;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linutronix.de (client-ip=2a0a:51c0:0:12e:550::1; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org)
-Received: from galois.linutronix.de (Galois.linutronix.de [IPv6:2a0a:51c0:0:12e:550::1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::d; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta0.migadu.com (out-13.mta0.migadu.com [IPv6:2001:41d0:1004:224b::d])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgjpS31fDz3bd0
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:30:56 +1100 (AEDT)
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796369452;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
-	b=FPmb3o6EO8sxfPofGI646mVNhpzjpqnAjGtKyej71uXIrQhwzyt5Cb2S55XTkw1YU6QR31
-	8sodCc7j5ySG68b+H1LsSJh7P+IOy+xRBIq8DcoYiZZlfGoriPLbm+pEZyoG5fe4cR5mzY
-	NMstGT0ofXJBLfHnQlSDtVSMAOm1+0ChrUOAxdZInj2rZ7yyqbGWrtzBtXrn9C2z0JaD5r
-	hbkqy/vemeCsL9/LOzYKpNi690e6iBRxLPxx6Fe9tUganH3Dg8KgoyuVKydVIu/nRR5iN3
-	0+bVmlcdVLArD1+ZsGi9FFNewQtZvw1lruXIAivI3mE3/+wFmJvg4ZuU426jCQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796369452;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
-	b=I/Zxn/KZr41/ExQKYDoR8YVGwyssuSm/bFKIrdzJWBECxZ1CLjLjYFXTw3n3UGjU0mF1Mw
-	Z6AE5VtoZwil91DA==
-Date: Fri, 04 Dec 2026 08:30:36 +0100
-Subject: [PATCH 9/9] vdso: Drop the old inclusion machinery
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgkCQ3RkBz2y2J
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:49:03 +1100 (AEDT)
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+DKIM-Signature: a=rsa-sha256; bh=ywp95w6ofJO27xw09yA7WJaaPY3jYEsOHWW+1one34A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796370520; v=1; x=1796975320;
+ b=NO9VvJu9GCkQXPV47z7Qnuxfc08xOyi7uUNxOl/E6ZxCqFrCHv9RHxQpSCp5zn0eUtUxQpOK
+ U9YiMWapx/83VrGbNj2IyO2/hOv3C2KvAqeIMBm9HehbdQpnKSscc0oJ2TtDcvE6Y/4lfqbeRRu
+ 4zBUWp3gIz1UXkkTyjMAoZkg=
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+Received: by smtp.migadu.com with ESMTPS id e7397fa1234faa40;
+	Fri, 04 Dec 2026 07:48:40 +0000
+X-Mizu-Trace-ID: e7397fa1234faa40
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: songmuchun@bytedance.com
+Cc: akpm@linux-foundation.org,
+	rppt@kernel.org,
+	maddy@linux.ibm.com,
+	muchun.song@linux.dev,
+	david@kernel.org,
+	mpe@ellerman.id.au,
+	ritesh.list@gmail.com,
+	aneesh.kumar@linux.ibm.com,
+	pavrampu@linux.ibm.com,
+	lance.yang@linux.dev,
+	qi.zheng@linux.dev,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 4/7] mm/sparse-vmemmap: support PMD mappings spanning sections
+Date: Fri,  4 Dec 2026 15:48:33 +0800
+Message-ID: <20261204074833.29701-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261201115651.3400202-5-songmuchun@bytedance.com>
+References: <20261201115651.3400202-5-songmuchun@bytedance.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,57 +76,57 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-vdso-generic-include-v1-9-8f4ed31bfbbd@linutronix.de>
-References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
-In-Reply-To: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
- Vincenzo Frascino <vincenzo.frascino@arm.com>
-Cc: linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369447; l=940;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=IfXcrhU1ofRFzs4gxXq+r0Md0wfWBE8lh1+UpnK7xfI=;
- b=dqQGpccIvixgvbjlHLDVKqWaHFEnMGW3O6QTbl/zh9wEbHIYe8q6lHFtMa9vndqA5bFGx0wQy
- hbWkGIRoc0yDKUsBM8p7/FgJNX9XZ5K8XJUkCG0dYWTbiK31irLZTk8
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All users have been replaced by direct inclusions.
 
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
- lib/vdso/Makefile.include | 6 ------
- 1 file changed, 6 deletions(-)
+On Tue, Dec 01, 2026 at 07:56:48PM +0800, Muchun Song wrote:
+>Some architectures can use a PMD-sized vmemmap mapping that covers the
+>vmemmap space for more than one sparsemem section.  When such a mapping
+>is created for one section, a later HVO-capable section covered by the
+>same PMD can find the PMD mapping already populated.
+>
+>That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
+>for this section.  So mark the section as not HVO-enabled.
+>
+>An existing PMD mapping can be reused only if it came from ordinary
+>vmemmap population for a neighboring section in the same PMD-sized
+>vmemmap range.  If the naturally aligned HVO-capable compound page spans
+>that whole range, the mapping must have been left behind by an earlier
+>removal path, so warn and fail instead.
+>
+>Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>---
 
-diff --git a/lib/vdso/Makefile.include b/lib/vdso/Makefile.include
-index cedbf15f8087..25aa53cfdc3b 100644
---- a/lib/vdso/Makefile.include
-+++ b/lib/vdso/Makefile.include
-@@ -1,11 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
- 
--GENERIC_VDSO_MK_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
--GENERIC_VDSO_DIR := $(dir $(GENERIC_VDSO_MK_PATH))
--
--c-gettimeofday-$(CONFIG_GENERIC_GETTIMEOFDAY) := $(addprefix $(GENERIC_VDSO_DIR), gettimeofday.c)
--c-getrandom-$(CONFIG_VDSO_GETRANDOM) := $(addprefix $(GENERIC_VDSO_DIR), getrandom.c)
--
- # This cmd checks that the vdso library does not contain dynamic relocations.
- # It has to be called after the linking of the vdso library and requires it
- # as a parameter.
+Took me a while to see why an existing PMD leaf is fine in one case and
+an error in another.
 
--- 
-2.56.1
+Ended up drawing both cases:
 
+         |<========== vmemmap range under one PMD ==========>|
+Case 1   | ordinary section | smaller HVO folio              |
+Case 2   | one naturally aligned HVO folio covers whole PMD  |
+
+Previously, finding an existing PMD leaf while populating a section
+eligible for HVO warned and failed in both cases.
+
+In case 1, an ordinary neighbor can install that PMD leaf first. We
+now reuse that ordinary mapping and disable HVO via
+section_set_compound_order(..., 0).
+
+In case 2, no ordinary neighbor shares that PMD range, since every
+section there should use PTE mappings for HVO. An existing PMD leaf is
+still unexpected ... so we keep warning and returning -EOPNOTSUPP :)
+
+Think I've got both cases now, LGTM. Feel free to add:
+
+[...]
+
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
