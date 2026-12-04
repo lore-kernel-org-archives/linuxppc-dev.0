@@ -1,80 +1,81 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAAC606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 23:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31860606A322
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 23:46:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UkVKihw6
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=UG6wIbkS
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jh6wp5y8Pz2yLY;
-	Sat, 05 Dec 2026 10:22:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::432"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796426570;
-	cv=none; b=A/xCo3UQkChPWmiyTfr7Jj7T0y520LgMSHrcm5L4ldU4EjrLhCOI7dOIS8FryBTIvCRU7pGfTmwwsuIZVf920sjGMP7u+lr95cGJ/dn+SML7mVLPL17nKLegjNH2PhIIQQKG2cAKtb6/2UW/xga34Xfrb0xvxTMGNKzIbBkTCHAqm0waVbyYNgS2AnbcJ7bjK14dGK19gHxfJ3E+inda91g9Q5BShEXBiIeimFIke8nVghIYSMCRU5zBbx7HY+s9UhLVuKnTPOEv8phCNtkrdL7dPgZHCSnf8T/RPmPHYStUwYiLx/ZQgCw7+T37wHBvIfpvkJIx7vhVdsmEUuRqNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796426570; c=relaxed/relaxed;
-	bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
-	h=Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:
-	 References:In-Reply-To; b=VW7pSeVwCn/HyafyNwhFoXPIRlgkbJyOcl0JU+LB88iOH2euIsT5JXCd0O3FEMPJaysKhxqQhl/1/O+VxS3lIC/VpkfphS1y42cdY+zn/wjFws75RuyLKjE90YO/u6rlS8QEL+jFwzbt1scoBuO/S9HiOG7Yt2inhQ+j20rId+i4PSL2QPbViGChwAYix33WiucuVCQad6gXjYjHU3BvkkdKzlewYzqKkkWbS+yNtW1Y00lnDjMPqLwKi2k2zs2+y7tWuipBiOla7nfR3YO0JDo1KCN1G8fhEdIofDzEBkraBgR94qqs047143w8x7Lt4E9RutzGB/BetplNTS+9GQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UkVKihw6; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::432; helo=mail-pf1-x432.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh7SN6bwwz2yQJ;
+	Sat, 05 Dec 2026 10:46:44 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c107::1" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796428004;
+	cv=pass; b=Y1T9v9o0+6uNd/qUOEfomdrJi1hbpag/ZQzxKQFxf5zUlpGtHxodyK8yrYivxaESkd+jlRvt7yi8fxoECkNevCVcr0Up76IPkANOIqb2443SHlCqOdHZXhxEVFmL/8vgU0gRtjT9Fn5QI1W2rCgis+aqh0X4D3OvsefRp4dQOKpfoViRQ9jhWvFEt2HU+im2n3b0JSzotcW/viTHgi6u1RE5dFY5mYX9GicjT1/XmDsSKZmciqsSuaRSsVHPchh5vbyzFlbOdYaKeoSR93Bvps30jxaA/ubUbmdeoo0Ksjm0hGIMf2NXdmVGkU0tEpeZhsl0QbLZB6G9mNe5Voc5Dw==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796428004; c=relaxed/relaxed;
+	bh=ogc5Bg0m1ufCUih1MMtp47IeoXauDFM6ONmriFRtn6M=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:MIME-Version; b=MEbwFDArRen76uCvRPGUDQLa2RA8gyKcG9X06Sm58rdVdlb+2viA+1csqZV8jSfte3P98D8NVWDoSGHSHy4VWhiQhpRRHvmM6Jk9IBfw5bMpPlQhPLdsxmdgN7XUduq6TZJAOvzYEnT3vv7Fv8l8KGk5wpkj+EYtB0zdI32HK8Ei6wfCcS0PtB0dYc6rn60onx1J8/sn4DYgQ4+YeyqbfDOspiCOzgb0fPxEt+fAeDvDog9JxmyNQyzSPEL4EuGtdFOD/+XIq5YR8+OryhCC9amHvUv/pzTNEyRso2hv2wlicsiFdiX8hb+Zq+Ef/gDM84ze6eX3i7lsa1PGEA1FoA==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nokia.com; dkim=pass (2048-bit key; unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=UG6wIbkS; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c107::1; helo=ph8pr06cu001.outbound.protection.outlook.com; envelope-from=anthony.pighin@nokia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nokia.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UkVKihw6;
+	dkim=pass (2048-bit key; unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=UG6wIbkS;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::432; helo=mail-pf1-x432.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x432.google.com (mail-pf1-x432.google.com [IPv6:2607:f8b0:4864:20::432])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nokia.com (client-ip=2a01:111:f403:c107::1; helo=ph8pr06cu001.outbound.protection.outlook.com; envelope-from=anthony.pighin@nokia.com; receiver=lists.ozlabs.org)
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azlp170120001.outbound.protection.outlook.com [IPv6:2a01:111:f403:c107::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh6wp01NYz2yHD
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 10:22:49 +1100 (AEDT)
-Received: by mail-pf1-x432.google.com with SMTP id d2e1a72fcca58-8b5a6f2f27fso764133b3a.3
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 15:22:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796426567; x=1797031367; darn=lists.ozlabs.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
-        b=UkVKihw6TV51RMVQs1lEY3AbzsZDKTzHZCYJcmshLtAdxAKYpSkqlgugrv4fXnrEqv
-         CX2Q7/SEoa50iKlxI/o14GL3Pq56KeCFVFq9xUDsHMv1EVO9pgTkx1xrP2YaPK0rdgIe
-         T6hhvDATwL61DWqms/40dj/rS0rDGg5uHr+J9HLpgPITfqhvRTEM8fyeXSo/Y0wbwtnV
-         EEmR5c4SxEyHesPTywadrGSBBCumslzEpWG7PvA1dmD0v8WbR/SaLy8JDE7O+l0Oqq3P
-         gQAP7iRYgvU8Xr4GQEjxQmIjDYqIgn9rETYAck9CBMuqveXCrKL+t7ttlWnr2qv+1hwI
-         q/XA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796426567; x=1797031367;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
-        b=Ztm3ZlrA+mU+uo8wyrsdguoVBFA7Dj+ze2Pzb2pL56LVp5GmKiRY4Gim24pJac6CUg
-         JyDaMgelXStcPdb50b+L9jOe+aImQlxLebpx1z4Q7iFg9DtHlGuTNJ54Q4VcwY1Gs0Di
-         pstwQtBAfsSETfje21E/DkS75U6OmMRxwV78izWeA7VER5M4AMfyV/kXY2pCMxkN8AXa
-         XjPWU11I9waVAgmLA0FrzC6P6JX5WN+CCR2fkaKB+TO/eXX7nV6RQWu9qgniTNq759NX
-         2td7ARZWRv0JYrTHfQwXva04FY/3sDbLZoLW1p8PHn8Iq4UVv2Vdzd8Ka0EQLch9DVXT
-         3psQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkYbzGMGLVb9Xt73Mi36aauPAby5K4IL1JDyZ21IqkUex0X8uHyqtElFqFl7qVzTfsiHZgx/D2So+zpxw=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGwHEtZrnVPtf9KL4FT0uC6cItlGyTWdBsFoCekPhZ8hT5OAfuQ
-	yF2fGZVIgLHYH9ePR7HOWMGULsUKjpSMo27P+4j6xHlVdhcz9nfyIkV9a4QHly6htw==
-X-Gm-Gg: AZFdTZf1Z9R3662iJOFkQaOtRrminkU/8gfwGieignkWPbA1F6aCWD4KDdvi6h8SAuP
-	+tnE6OGph17rppMdAc/mceP1KSLh9L/02fc46yMjEPj1UpgXZyrK8tjE4RYsJc/rSimp05weUs2
-	AebUN3nKuP/42HKTTgH05/5pGQNypDwZ3ZOCzvdlqOF+DztZrVoSy0k6BqphaNqJrkeFK2O8BqM
-	HQVRJVgln8RcHPdTvbqB6zqgPRrTuObeq+IY6VyPgFFDRyytb+Je2sV/uKadOoUFans8nBxME4E
-	eB8Vz/aVR62jPD/mJFmjGVFHGruFz4miifv5bRIuLGMB8vdLiln8InDQdlwAfi4H1xR2kdWOPl7
-	uxYOpTJaT6imgngYhnwVOMb221KwNRYb0xv2rkihoSh5hQ4RMwRcRHArC9T+AioO4AVaIZeG7h0
-	wJ35e88OnYNgBoLL3FitAzIp2T648qnQ+3KW73LBUy4Tc/WAOgHEvX++tXPTZCIDlpQ00j1W3vG
-	qq7AmX9KNsLrlsTf1/iHhjTl4VRQJqM8XBP/O6kHo+Fvqw1xChkUg5Ubugrr207uTMLcqlF2PzO
-	gq75UFpucAphNrk0ZIAJLu2Gn1IVMFHGS8P/pd4oEL/bY1M4zDNZQdY5Ck/1kf5JOeBbiI4m9Hn
-	jyf/q5Jr68w==
-X-Received: by 2002:a17:90b:2d81:b0:3b5:35eb:5ea4 with SMTP id 98e67ed59e1d1-3b5e06a6759mr2859429a91.55.1796426567083;
-        Fri, 04 Dec 2026 15:22:47 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm651056a91.2.2026.12.04.15.22.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 15:22:45 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh7SM2B3Pz2yLY
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 10:46:42 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kL+21H0xoDb3Prnu59bcraaFGQKpMuKXjd/zAjlp/aGAnVbW+l/K0Gqrev3QEYxb/edTgTIuT7s/f//X8DrLc8bp4JuQmqvP89POTi6CB57BgbPyznb7QExOmfRSWZPN3B0FCTy8HaBm8abSOFPjmSWSXJu7dFSBRkclhHEaSVNnaDiliqtEQVWfExtCps8Qc6+ybzqNNvDHDmuomQAE5sUJ8jgLDlFcf5GKMpDa2E+UESd8CZrztwZx+P2N/pR1+ARmNrSii9m1UQe8Sz3vS756Xrl1KysaL3P8V0dJDBtBGTIxNwRbWXNGjFGIPKUXAP9g9MtF0BtGG9FCgn8UYw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ogc5Bg0m1ufCUih1MMtp47IeoXauDFM6ONmriFRtn6M=;
+ b=mFfhBfWEstDe0P2pyG1vZ52qi3MPCOp2fYy7ABl53FaIihZk3aW5W+8pn6S/rTWyWqQD7FdNQZ+1mP/m8yraL2adn+MO02dy+hA6IlEKd0wz5ntTFyhUokV2e5H4AcrI/HqqaeiRI5Lg3Co2GwEPhrgLFe64VpBHVor9uht+nc1PMSNYFxuMZXKzQ8RnfRZ+4gikT5+QPP6t0GL9qHcm5146H//cpeYvA2zZoB3ddRnMmyNOkEIzzSx8Qbuvf1envZl3jB3SIATpQLhDjvUlyy8SvcbRTHL/jwacT/SVKp2o6BuxB9sK1MlkBJhn5hww2UK6DwwrmBupNk++5BDSAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ogc5Bg0m1ufCUih1MMtp47IeoXauDFM6ONmriFRtn6M=;
+ b=UG6wIbkS63TJcSMf12Lsg3o4XXfQmqXxx6gA5qiJPDjZOCjKFAkWXxEXzg4RA1To9v5Kk991glqTP6q+sKDkOXA4yPYHqxZFUhEPyPvCwJk7g56273XLt9VRUUWtR0ntYjxh4rxzXrJA+AecR27hDQSchTWVsxKo++0rH6tfkVEhloBfuYCp2ZcWHtlPvkxRwLyEiyrg/xycOlJcdeWS83Exy1y0nXJ0+MqHOlWQNbFci1GsUCD8cJyx5yQnjetu2JEfv3rDYx8Evp0irBm0yXpKkDjcKqZEI4GUVLXRWAdlQ1Z3wvfVlaLC6fWbuc9WHB48zJwwn/Il0nEviO5uvA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by DS0PR08MB8633.namprd08.prod.outlook.com (2603:10b6:8:12a::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 23:46:21 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 23:46:21 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Camelia Groza <camelia.groza@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
+Date: Fri,  4 Dec 2026 18:46:17 -0500
+Message-ID: <20261204234617.3319645-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axMChNuwRg7sgtyd@skbuf>
+References: <axMChNuwRg7sgtyd@skbuf>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SN7PR04CA0092.namprd04.prod.outlook.com
+ (2603:10b6:806:122::7) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -87,99 +88,113 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 15:22:45 -0800
-Message-Id: <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
- capability registers
-From: "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com> <axL-e_DkBm68Osg4@wunner.de>
-In-Reply-To: <axL-e_DkBm68Osg4@wunner.de>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|DS0PR08MB8633:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe5adf3c-5037-4de5-9965-08df5260cc73
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|6133799003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	KieiWeAE6hWUEa5aerfSLTaOSoiD5/GMqp0364ahm89SLfLayJY3w4wouqzpIt+zqO/AxXNwcJxvWUVgs1wgv1hQ7j9N6iR8qu95/ZzVMFIbIlsf9Kimx+Oq8BqYCq+6hhdfdbi6+K46rUUZUwLr7l0qjy7pwlU4e7zjJQz0krwmat4SFhEQTPmx+xqFRe+lAUmqdaYRDI/mUqFemepTjEokx04D2QwMp/tjK+z3Q5rPVmv6wtvm7XChlF+gHPZvgKLU/6h1eWGa8L/Xn/j7fYa4+uWUIF6i6a8DvtB3fG9CEHtPO3HqwnePHTCOlpF4o7WZ1jpa0Qikow5c8Q2HOvANkcoM8anN7GFBtfTefqR5Jzp3x+JzerjnOvFEoLJJJ6X2QV+E7KdMED+gVLSDHyWGjpazftwxWbmw5UX4cAuOz+BpVDH2diYBBW4vtE+2hL+ab8vFpu19Vk/A27FNSca2pUaqKsRHHL2x3vmTirn+r+sEG30BM6U0gR82v3mLdXuTVbkV9zO5kgmuyQBceqiD8vJQ7rh+gmxkDtpZyHflLmJt2x8av2EuNvQ1QDbiZSvY9NZbQ7443wnvr1MtMdkyxK6fdsxIG44j9ZnJajs3nkoc4lKKe2e649PchzM3bGacSe1WfiKFlhxJaTbWbXFG17qqc5wM/zH/eNfO008=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+tnsOUe4DtEhV/SddeJ0cNR1QoUKzbmm6/dXMnX+34V0bMqeoG8U/hokrG6m?=
+ =?us-ascii?Q?ZdEQ929MSgWrSG09na7RYzGVJ7og4NtPrKdpEnk9bkJXDtOzMoQ5RznPw1Dk?=
+ =?us-ascii?Q?xcKmkF6k5zgGIyst1mA9bOlEpBw5Hdrh8vHZMYvGSXek7Mt0uGAh4Mqq9pXP?=
+ =?us-ascii?Q?cfyuGvWMkVCqpkgvTi80OaHB/jTTwdff2WBOC5NI7dCAUHCLObgxiMDrigjU?=
+ =?us-ascii?Q?x5ATb9gZjpgD+6Qh5w5oTueFOzXCahJNvBrCnsKOtgGlXI25gxRyJu0BScFf?=
+ =?us-ascii?Q?FaGvlSvRiAej9ZUXwWF1xUMHrNJ7CG85N8GlvL4sWQSxQS6oJM7fctOVog05?=
+ =?us-ascii?Q?nEwn1+PPupM348nbCp+UylBk74cNlND6HhutQ1xWsLoChzBZtN7PQ2Bma65o?=
+ =?us-ascii?Q?jA/eS/f3uI2KP//+j4HYWsJ004wrHYh7GEkgGs5abKsC6MPpoOc/XP4kA1Ni?=
+ =?us-ascii?Q?/hC6jwgVKLhrk/9iLexoGpzOmyf4xaSd91RYA/UtyY7FBKWTt8tGVnjWhtf+?=
+ =?us-ascii?Q?fyoEzAQ+wvWZeU74/eqKZaqRLrMHfO231DmRPkmZbIeGltMbi5U+dF2kHzv+?=
+ =?us-ascii?Q?VdCh9Hz32LENNZDwtaoDgejD1FwF3AkzNNajBGFv3ODvMU2XlSfEVAutM0mZ?=
+ =?us-ascii?Q?RzVX+1MMQe0NICyDOoianiqCOOrPxkE4czgT+zz54dmmCuasquiA8YJ4aXo0?=
+ =?us-ascii?Q?0E5ACrkqm2ehjBSN6u4rKPxm5mX1X25JF8xNNZ6mZWd7XQJ/gh7Tqm8zJTX5?=
+ =?us-ascii?Q?i+aZAbWAYca4Eaw0vKDhZ6fko7uR/sXvThjxXcfNsA4wjrEmmDGKoDq6vG5M?=
+ =?us-ascii?Q?SYKF5ukGzFINZtpLBDWzhDEfTOEGtZyq6UU/QtyD3jTFUrvG99Lf9gj9Y9ki?=
+ =?us-ascii?Q?UCQBo1UxvFebWgCzaCeJALK2GSl+E/rg07WDhtp8XA2q5aeQnhmr9+ayPKtY?=
+ =?us-ascii?Q?rV5iFmROAhtpsY48FOeZnC11NJSj7/42hVtRxajOvqj2awaMU/ET1+tSgwM4?=
+ =?us-ascii?Q?Pe4b3VybmmvZeh9IvdJClKkoWuH1lJAwQD5Vhelzb0rC+IfDP4owUeTddRk9?=
+ =?us-ascii?Q?SS3J2ZERyvuKIxHCTi5RvRoOA6VkPy2u8iO4ZHxSTAZMVsrOgYSe3tNnaawc?=
+ =?us-ascii?Q?2o5zedGTnGwdzSB96eH8JQ6qbmn+X7NqWgIXGfMbw1m8LNi9S4NobxU5j1bE?=
+ =?us-ascii?Q?z4IynlEawifxUnNzFRZWASXHcZjrG8XLMa+RHRW17xBebL3n16VZ9Z3Ej5GD?=
+ =?us-ascii?Q?Ui0ofgsyVxhfRyTiUaf8LVaVkChZQPZNgK+oJ/L4jiqfc9N6dFOc8V8xOxYg?=
+ =?us-ascii?Q?KBtRQhtSd6ULeMYhtLTCO5gHqMrac0iQl9ZLS4OrPWuG4oAnL//7sbXTSnAp?=
+ =?us-ascii?Q?k487LFXY/8RtdaaqVsHfZ771SKs3yB/5f7T8Rv27yuTR2xJ0IpNx1N7BIL8U?=
+ =?us-ascii?Q?Gu7wWZPQpitm8+NsfJBpf77RcyNm0v9HcDOxKdVcK4Apruy+MORNM7L72xky?=
+ =?us-ascii?Q?bSu2MP3AZAQVR51nduoPQLJkluL8HjNnzfiysKnQZ4hkZc6WWqF7yoqu+PO5?=
+ =?us-ascii?Q?V6Y7ZZ7JDpw+/K38qEYVf75R9zOyWpyEG9Pfteg2BJwecBh22pkU3z2mGjyI?=
+ =?us-ascii?Q?U+fqYrtaC0+moLL83OiPwlE0GcT6QCfVDn7BjFk3IqO4+cgTAwbZt/i1Q6/8?=
+ =?us-ascii?Q?DbaWCsNTQNFWyDuc42pkARmxt2W6C6qQJdn36wEYErsfI7+YMMH+yTWuJTTa?=
+ =?us-ascii?Q?R4dvEunaN+QDbkWaJQO2GqHBBGlLieE=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe5adf3c-5037-4de5-9965-08df5260cc73
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 23:46:21.3263
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: REgG0GTXrQmHlkwijsVNw5fI1iLMCZJhBdcTHfJSBVxleKggg9IccBwAcQzQRdN1ahH9aUQ16kHaF9utJimbeePbXkdTsE5S12QtyqwwjvI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR08MB8633
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 4, 2026 at 9:55 AM PST, Lukas Wunner wrote:
-> On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
->> The store holds capability registers only. The configuration space heade=
-r
->> continues to be saved in pci_dev.saved_config_space, which is embedded i=
-n
->> struct pci_dev so that saving it cannot fail.
->
-> I'd prefer moving saved_config_space to the new store as well
-> for consistency and simplicity.  As an optional optimization,
-> the saved-caps library could skip the hweight and test_bit
-> operations for the lowest 16 dwords.
+Hi Vladimir,
 
-Agreed, I'll do both in v3 (more details in my reply to your other email
-on this patch).
->
->> +/*
->> + * Return the slot holding the value saved for the DWORD containing @of=
-f, or
->> + * NULL if there is nowhere to save it. Reservations that do not fit in=
- the
->> + * device's configuration space and a failure to allocate the values we=
-re
->> + * reported during setup, so return NULL quietly for those. Reaching an=
-y other
->> + * register that was not reserved is a kernel bug.
->> + */
->> +static u32 *pci_saved_cap_slot(struct pci_dev *dev, unsigned int off)
->
-> Documentation should be kerneldoc-formatted so that it's recognized
-> by cross referencers such as elixir.
+On Fri, Dec 04, 2026 at 10:49:37PM +0200, Vladimir Oltean wrote:
+> I refuse this Tested-by tag.
 
-Will do.
+Fair enough, and sorry for the confusion. I meant only that I had
+tested your patch, not that it guarantees a fix of our field issue.
 
-> The "slot" terminology is a little unfortunate as it sounds as if
-> there's a connection with struct pci_slot.=20
+> Now somebody else has given you a hint that issue C exists, and you
+> happily injected another fault that confirms issue C exists.
 
-Yes, good point. I'll swap "slot" with "ptr" in the next version.
+I take the point about my earlier conclusions. We have been working
+around this since 2021, and I let the enthusiasm for a root cause get
+ahead of the evidence.
 
->> +/**
->> + * pci_write_saved_cap_word - change the saved value of a 16-bit regist=
-er
->> + * @dev: the PCI device
->> + * @off: offset of the register in configuration space
->> + * @val: value to save
->> + */
->> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u1=
-6 val)
->
-> Another naming issue:  "write" sounds like something is written to
-> config space.  You're actually updating the saved config store.
->
-> Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
+However, I don't think the two tests are the same. For FBPR I wrote
+data the hardware would never produce. This hook writes no data. On
+one release it forces a migration, and on the next a nested release,
+both in the window the unpatched code leaves open. The scheduler can
+make that migration on its own. That does not prove the field hits are
+this race, and I don't claim it does. But it is the best indication
+we have, and it was built directly on your analysis.
 
-How about get/set?
+> But there's no better
+> way than checking the reproduction interval of the issue in the original
+> system, and gaining a certain confidence level by soak testing in the
+> same conditions, say, by twice or 3 times that amount of time. So, see
+> you in a week from now with the tag, I expect no less.
 
-I'd like to avoid "retrieve" since patch 17 already uses it for Live
-Update, where it means something else
-(pci_liveupdate_retrieve_saved_state()).
+The hits are closer to six months apart, so a soak at two or three
+times that interval is 12 to 18 months. I will do that, but a clean
+run doesn't prove much either, since the trigger is a rare preemption
+at the wrong moment. Whether or not it is our issue, your patch fixes
+a real bug. We will carry it in our test kernels, and I will report
+back if the symptom returns. If there are other tests you would like
+me to run, I'm happy to.
 
-> Aside from the issues mentioned, this looks pretty good!
+> I'll wait until I have more confidence that the PFDR issue fixes the bug
+> I'm tracking, then I will submit it.
 
-Thanks for the review!
+That works for me. I'll leave both fixes with you, the RCR one and the
+QMan one, and won't send a v2.
+
+Thanks again for all the effort you have put into this issue.
+
+Regards,
+Anthony
 
