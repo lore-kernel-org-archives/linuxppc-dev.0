@@ -1,88 +1,73 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5E6606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04AC606A322
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:22:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Wm6gl60e
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqGv2VzI
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgjM75bKbz2yTK;
-	Fri, 04 Dec 2026 18:10:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c200::5" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796368243;
-	cv=pass; b=DvJpOdbL4MMyPkuCd1CjoLiBHIXOb0NBT3sMg0ndVe87Tb1vgRKz9LNT69cecv8WXFAV+ncaDilRGQbwtrHfW8K4fpxGqtPAWQ4I9eoQM0g1yV7M0y2ITHJhMYEcHyOVgWl9bns4AMb0Ff4TKtXkPNv7WX4rjDouB08456UYxI+NLczUWeygq/KHr27dQEDHc2lcpwWUQ7votmTWBOUauwyxfNAuvyKnKI5vzp9p//KfKMbCWlV0qia6H0s7dUsFkF9DsZ7zP2+NaB93MqNPCQvcUnsLqqranWJj71zxlm+JhTb8317GoIO5uJ+cFU9DzzFsLaXamlPtqSbT6qFpkQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796368243; c=relaxed/relaxed;
-	bh=xbELmGSCeISLBaX3KtQw0pZ5T5l9FGpXj7rE/H9smpk=;
-	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=cYQFl+h5lCyEVMT5z9jopFFfzOC7Lyi4uhWBB/VY0Fcv88WsTJrqkw9vNeOlXEH1w1NcrvN6w1DP8r/t9Mb36DSHxaWeCkfyecaEFxlaluj9t2TSgtC6F9HjuphHb3m4dts6zmYs4dkSea45wP6SS26I4stoqh7zNYRnOCqbkXQOlamC2lWNXnkjF4mikcAlkEgDG4z4bEG//5jGHd62936ab666dBG9oCfLkuFjPFZMMG8cDMjOP+iqydE7mkWkllCG7N7PnunPgLwZML69hPTEi2LMC71KV52VE7tUPJddKXCFyHDmQBLoID8Tum6RXsBT/RC+dBC7mFS225leYQ==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com; dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Wm6gl60e; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c200::5; helo=duzpr83cu001.outbound.protection.outlook.com; envelope-from=wei.fang@oss.nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.nxp.com
-Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgjcZ3nMgz2y89;
+	Fri, 04 Dec 2026 18:22:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796368942;
+	cv=none; b=FkuObepjnm+21Z+1nahIWbKzzd9S32dl8lU4Kk56PYFktZ9rcUj/0rYYSMc4oucOfDqde46IyeLIPO0gT5Kc4lHStPjzgizMmF+f98HgfAmVxO7NShT4r7z7N5Z+0sNwUSaN445YmjwGRVkVVuL4H/obp/ERHMyuieqX1z6ke9geK53sMiEmr6lemaeXrrPz3+ZtyXm1vJgwMFiOUcSZ0Gv1C04yTt8NWL0Rjvv3LYY+BY+hN+/AOSfSFQbid9EiMHJjCrlkJXgOkX/66H7b7ZZAK69cmPH9EtZRg/s/mSNGzFMWfU6FEqNZGtF2K4WfcNu/w7ovErqQFLwWyU/Bmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796368942; c=relaxed/relaxed;
+	bh=TBtNbYa+KklutZRGd+s/sUwvQ0gE6xt3Q/7IfurZ2Hw=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=K05INymFg6Ju9Df7ijx7eJ/N7PxrpW+APARjGq8+HpC7iZnBI+137yUkPzkmkEE2j7KHdWw0Sz73QgLXzHqC66rvJOMhzrSY7ISvr3QBR4/tp1OI9XhCNpUo65CsfZh0GC9Vr/aGJ5tQ3fqSPtFvMwuFbb+cGM98XH5p+6+oZCXIBpxK6lhvGJaAC4aYIA4IdMtsx6S+EPLL6LlGTiPsUB2fqe5XMavMemTZ8EeH7aMbpgAajSp6sXN2aYxqe08R08DwIcA8z0mjSPnwh64H+QSF+d+G4W/lMrpqAOR/kylZCdA7n9K2lCyghn0dqcK03bzMBKJeCKwOBSwjIBuxJA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqGv2VzI; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sridharm@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Wm6gl60e;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqGv2VzI;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=oss.nxp.com (client-ip=2a01:111:f403:c200::5; helo=duzpr83cu001.outbound.protection.outlook.com; envelope-from=wei.fang@oss.nxp.com; receiver=lists.ozlabs.org)
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazlp170120005.outbound.protection.outlook.com [IPv6:2a01:111:f403:c200::5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sridharm@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgjM707qhz2yLH
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:10:43 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bM6Y2DXrbM6OYnXyEZJNV+y0ewKzXJBtp/dIJHFlNxezBcmLhHKFobw/7z6XteVJgSVxCT7OXd5uxSFVpJU35R3aAgdQ8MAH7pqpYBOqPiEkCmw/v9hGdAgvsgtFWBfXxjNmDV0ecMzRhgNSecka3Mhyb/CClii9Z/5LQ2sFYeomg0tIAwNc2FbYvcsb3TeeJCoubnY6K6H8NPsDODQ0lQ1rB65xBblzbIbVyS7BBBYslTNdzgchY17rIDg8KuyznAyGmSDhaNun78HJQIU6VzIPneiPtWOWvrp6yfdOcTi/pRx+eXil6888GEonia9Z3NohWPy6iju2w4yfTvhXxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xbELmGSCeISLBaX3KtQw0pZ5T5l9FGpXj7rE/H9smpk=;
- b=XiKcODoizHsnBQMP/nEAyLuxilyAJ9fBzSz8/JbPMTNgweWJwb/5iK3++Ddx/cUDqtugOEBuAtFJ+Oo2SBJr06L9V3oj1i3khtIVW7WNDJLEg2rcCYzz0A7ci/jnfcj2WwMpWw95KHwmY02P07iBMrk1zAODVn11IGa9TSIHy34iv3vnWjjXMLzLNURpvrcrTdqJ1kn0LL7QUMkZBFckv9VFBpYr0D0k1G5zdIyIqzKaO+JFKQ4Y5TcgY3c51TS+VEA3AawJOPvcwUe9s6B8JLlbUoZ1wxVdSO7Fjye416JM6ZQ78J8li7fWPICnzwbEAzfiX+nGlHWs4k92q2Ov4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xbELmGSCeISLBaX3KtQw0pZ5T5l9FGpXj7rE/H9smpk=;
- b=Wm6gl60e3y0Z6wEPaCOsmXOAOgsdp3XfOFhmszhEiaFYkQZP+ru2V5CbQQlKWn1j7B65PeUqa/DWVpwUSHz6RKTVYkBc/sMo20bVwgYsRqixQffgO0DmJSOnl1717Tu5AW2Wy+e0YwJfyhTx7xjvf44ge2wzCQ46G4l6WT63Kg/G7++f4c/ajoeaQKR0Wb6Tv+X8EaJ1gEJVTEBZx/u4gI+JCtviIOS4Zf0eBqtnqcRdvT1xWN+YfwpQx/jTjtQ8X45CTx0OwC6VH1rYk17YZyAmp5Efg7konyC8Q+0Mssoc+UT3t+EiElBsUqAWI3NVKpFy38fP97TCug7hgwDPzA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by DU4PR04MB10551.eurprd04.prod.outlook.com (2603:10a6:10:588::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 07:10:27 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 07:10:27 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	claudiu.manoil@nxp.com,
-	vladimir.oltean@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	chleroy@kernel.org,
-	richardcochran@gmail.com
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next 14/14] net: enetc: convert the RSST to the generic NTMP entry helpers
-Date: Fri,  4 Dec 2026 15:14:10 +0800
-Message-Id: <20261204071410.692071-15-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204071410.692071-1-wei.fang@oss.nxp.com>
-References: <20261204071410.692071-1-wei.fang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR06CA0012.apcprd06.prod.outlook.com
- (2603:1096:4:186::13) To VE1PR04MB7216.eurprd04.prod.outlook.com
- (2603:10a6:800:1b0::22)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgjcY21q9z2y2J
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:22:20 +1100 (AEDT)
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Z4uo1276713;
+	Fri, 4 Dec 2026 07:22:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=TBtNbY
+	a+KklutZRGd+s/sUwvQ0gE6xt3Q/7IfurZ2Hw=; b=gqGv2VzIjbCyMuJs+F3GLj
+	LECgdh8ZBA8ZBP6yABkM2wzcW2aUA5pnBpoNVcWAvsaJBcrEN5+opuymxN9Tt1I3
+	eyPngLE4Qhd23usQHgLOT8/Qwn/mraZtdZPEH11Yl/xTbwCpEqUJq/W1LXC5bnCa
+	TFKEDt9v6WNrQ9Czx3nEHJaWI4oIGW5TLD4U37gl9TTVenUwS5atpSg/DrUBgqFG
+	i+5HNrJj1OFmzol6PN7agasgmVCz/Wxj9qDUH0NHRIUjwDaVoWs2g33wA7eH87fl
+	zDCVJ3Ia7GqBIiwDIcUJ7tRSFl6ItMcH/gGJ2CwL55gEnomm3z757s2ZP0JtPLLg
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg09pk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 07:22:02 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46Hm4Y204010;
+	Fri, 4 Dec 2026 07:22:02 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jbjn9s5de-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 07:22:02 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B47M00521234324
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 07:22:00 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6BC315805C;
+	Fri,  4 Dec 2026 07:22:00 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 44A0B5805A;
+	Fri,  4 Dec 2026 07:21:56 +0000 (GMT)
+Received: from [9.123.1.0] (unknown [9.123.1.0])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 07:21:55 +0000 (GMT)
+Message-ID: <705355bb-89ac-4971-b32f-b8088f9d7f15@linux.ibm.com>
+Date: Fri, 4 Dec 2026 12:51:54 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -96,234 +81,160 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|DU4PR04MB10551:EE_
-X-MS-Office365-Filtering-Correlation-Id: fbfe373b-f0a4-4511-faef-08df51d5ac49
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|7416014|376014|366016|23010399003|1800799024|11063799006|261009223027099003|921020|18002099003|22082099003|10067099003|56012099006|261022075727099003|261026121527099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261102130727099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	frpYUJVPrEEimgqyc4Rf/lSxsa1B6RZjBbsphxXw2UL/iEcoopRBSaBwrXKbDQgm+/V2JVfRBGM0uw2cJ4U7fGwlFjfg7XZJYXHYdtc6BDjl42rHL0WiiFfSE2nEIWkiifaNXo4lZsIXU16DTZzlxXn2h8wZo8kp3EgMo9vpFujIVsz/oUE/UYCQmSc5Ujr46PktMnYTJXRbTSB3Uf+hGxOTxpzWBrjOsbh62IswHEjDDppQvUl7ZNs4n72RUnWkfLtcO1bycF/bS+KLYw3eybz5tL1PvFJJT8AKkNCOw764cxoaJEnCrblSwmWPL0vNLtwUgZ56sTzyAN3sGSv3RZ5g/Es7ngw42ywbT0keuBhepNUZGn5ENAb4v9u2VjJw5omAMs4yzNxJ6hcSVRZZyFU0ns1qqMHyvkeMkwQo1oCvrf/HSAnrRuy/PzHotkpaSRZoUOOCzV5bfuHL2PC0IPHSrDc0cguGdkorfBzxa4YP1duh8JH0GcKvEfVmJTAM89/8keKPVOn/jJL+M2D0+ODPhpqIkXtGT/ghxbXQpkoinMBPOExfCqikX7J4CLi4dmeHCmO8SqbnAcoQJVQbR2echjvpNtQCiyRYVZz7s70JTq8Ut534Iln2iaRkPPfxbPulvbP/8bt/Cv+Z/Drd5SmLxjCLBL27sGZsMveCzJ4AZTt1zvCYZpLoC/xv4BaZR7JNrvB7Nz33w1k8Ah9oRw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:VE1PR04MB7216.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(921020)(18002099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261102130727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4Vcyy7AGhREqW3/JWBYPz/hynCssa1Hajrq5FEI5XJ17mBXHxuhQ5YTbSHLE?=
- =?us-ascii?Q?Ir1lSYI3cEoC+sWjBUTEmg2mWwY3N5HyTO99C7CTnLLbrHaHH28i0XVVMO02?=
- =?us-ascii?Q?xLF1Hm/ay83S99ZRSAZq/C4NnUCC31cEtdtVKQFcdk32u/sSVRxYlA0s5EXd?=
- =?us-ascii?Q?9PREbYfgkJZiJ4AtSnE0HKohVLzRb6s2P0CZs21eszMcheFzW5brWhIT4zVg?=
- =?us-ascii?Q?MOLMsZ8iLAkP2VsnRXLrDjmdYAlxHQ0v/ycYTC4xh39itrf0AopydViLPBpG?=
- =?us-ascii?Q?svkUJJduJwuLsNQgNnkLuiwfR7FVzxVypmU5enYsk7J01D2A863ohMROZBBN?=
- =?us-ascii?Q?LbCDCnLeuePnMW7mOXXQsdvZb62TbEgZvw5qtEtASH4nLI/rjxf2IjanDJCU?=
- =?us-ascii?Q?Imj3iGeWzrDvLfvuAcLZB9VRkfxEV/a9Ie6RcGeoOPGA1L9m0sSsKBIWTqb6?=
- =?us-ascii?Q?LVHAfoodwIdcfTWxTaCzFbQr2TgtTiUnfNBYL7PSs51Zzk69Ifl9/7GNBaGK?=
- =?us-ascii?Q?jwXnfpNWHe8Sftfxw0pNSY+OxJdWMu3JKVqUQsEn63kj5kmQ9xxYBhJ48WQ1?=
- =?us-ascii?Q?N4Mem8XQFGDygbp1gF6rGt+3HZQFO5onsLHeLBqFoDKWfDxWXf85OkYFb8/b?=
- =?us-ascii?Q?lwHMPqDmjtGQrUcIaJbaqWwd2EamUtf/iFqp2tLdH23q6MwaJ76fqJj/qXcI?=
- =?us-ascii?Q?apsFLIT2yXJ4A3u81Kj0bKXbEifEAjSDamalBAag9GoPtrk8FPLwAZwCb0WZ?=
- =?us-ascii?Q?3mXXtzOmf4yhj+liANfANlpCjHztOIDVY66s5jAoIYSa8XKZYQKJsnM3fuYB?=
- =?us-ascii?Q?C94rFHyReDgOfOqeii5yPOToVxFfa35cOeLR7hRP1BAdm5Z3sH3171d3Qh77?=
- =?us-ascii?Q?Y/51EUAG0/BWKa3xwE0yjzzzOoBgx1O4hb3hmxTLTg8AM16mDGMdLCY/gDxm?=
- =?us-ascii?Q?t8uWxJDcS7T/2UByjaopjcgqMVx8LMc6k7HhQ/5xSD5FKXv5eB/dKcCMl5AH?=
- =?us-ascii?Q?pyYtUlrkOya+Wt8uo7C5wYrO7eedWTzTYN/d3S96r0ni2Quh9WASY7+eD4Uw?=
- =?us-ascii?Q?UGAliL15jsK52ea/EvIGMFsDjoObHUP+YUxVDaNMA8sgyqpYE2gIWO2zPA1M?=
- =?us-ascii?Q?0qe3WaCmHc8xT5DqbsCwIuxSQTGvluPHgYQg+cqwYzFKuNA20LQs+hagoaMx?=
- =?us-ascii?Q?LIzekLdczCca8fN1q+3cFRpVvqW/LxA6e8GIE23IscB642ptdvN0riaw02WQ?=
- =?us-ascii?Q?wiWN0Dt8zfTIcg+OOMxv5WA+k5gLaJ2bk/i9HV4gGh9jYatLq/d5k9087DYj?=
- =?us-ascii?Q?jokJZYp4Dghfqxc5qqviwI+AbSn7DMo5NNnCvvr0owsdmQELAIsa8xSEOjzx?=
- =?us-ascii?Q?sMLpNmVVvShx3wZCn9mWt67Bov/3YFGa6wqpt8JcN+rOPPEnuBYFksrJDQjG?=
- =?us-ascii?Q?pgfGvsFlWVuyj8XHZDRgs62sYvjAyR67/Er51EtbeVjQ+aDZyZj6tX+oPq9W?=
- =?us-ascii?Q?Dr1R0iK9oaFskWTbJ7LVMp+UikRLBCd8X3ma2YGohZVhQC5ygyn1t41dP/vO?=
- =?us-ascii?Q?y+Be4cU8Yd7wEcbUJnBthyhMbFHC2Gh8LKwGZXy747RZ+pHrBzUsIfqP5zDr?=
- =?us-ascii?Q?aNT4tMIEuUCPtI5moVEvHCc2/ENm1khr922MyZa37M0If6IvjetEgbq1NBES?=
- =?us-ascii?Q?8d9hApb3ncWrOn+Z7CfgYkAyfTsND4ujSeiZxjKKMNlfLzRN4hyv6rLwUKyr?=
- =?us-ascii?Q?iLJu/yro9A6tU92gl2ELGKLhWiiglD9TX5BLCqsafKCEwcKjnRlj?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fbfe373b-f0a4-4511-faef-08df51d5ac49
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:10:27.1695
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y66qKhig+QypNgyQsx1UKqmUMrPRGQotLYdypeuE4wzkRDBheqNyRpqO4gnS7UApAk1BNVOj9wq34J3N35RoRRJph7uhp53OC0dz3Vo1eyBPie25WD0BuuGNN7G6ar6h
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10551
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] powerpc/hw_breakpoint: Fix NULL pointer dereference in
+ thread_change_pc()
+To: Gautam Menghani <gautam@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+        npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+        sshegde@linux.ibm.com, ravi.bangoria@linux.ibm.com,
+        linux-kernel@vger.kernel.org
+References: <20261126230422.1533-1-sridharm@linux.ibm.com>
+ <awlKzM0YWWrCueMi@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+Content-Language: en-US
+From: Sridhar Markonda <sridharm@linux.ibm.com>
+In-Reply-To: <awlKzM0YWWrCueMi@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: qOUdWzQJ920uc4ln8OgrFAluUq6BQH1g
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyOCBTYWx0ZWRfX+igd6pBMGyzA
+ e0HsCyb2JI/yhhXN+nEs3E5qEV7Kk+NZqHCkkMagsoJULArJLxD1d3Ie+bZk0LVPpJUJ77dmCBb
+ AQrbm7Lt/+R8DLpvxfx+FA4nr6gTRBc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyOCBTYWx0ZWRfX4AsCFXpWHxSR
+ uZPYRYgERqd77f9HTPHvJZLJ09iCOKoO4WOYjy8+5fjG0VtvNDIBCkwLB7geHbWTDWAhVKc6LAr
+ 76/PHKWAehQRGLOqJwX3LbIHDJib/4rv5QdQX8hbcJd9mNSGxP43TQFVwwaB4LdO8oUn4mh6JP0
+ GsDBLdswZ9rcV0oTSscxFS7H+UNUhRP20ZXqYGeNpFMOzIwjBVlPM8Jdlnxf0D1AAmL1zip34UM
+ mjxngIb53VVYCXy/l37bubk3UfWOyp3UbSalOIMfa3AsNQM2dPKFCmyfNFe8TdM0vf0K4eD3CJq
+ pZP1yvWdstiZQUvuffqdYCSzlxBEoVCBFLUXQldRv8apmda+4dDrmo5vDB4ypLQIErf192ZtE0F
+ X2j2izIDqXpAX5aRgRY3+CcZEaQDZGS+iFaByvjg0PVoXX4TVFIWAamrMQCuZFOHw6fxLpPdS+J
+ ++tQGt4GlzUrPnIaxeQ==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b126a1b cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=_x5X-Ijl6fOn7455mRkA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: hWy4tZFCKEhGPP08MTpdhKYYBqWVH6uZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040028
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wei Fang <wei.fang@nxp.com>
+This issue was found by a local syzkaller instance running on
+qemu-system-ppc64 (POWER10), not by upstream syzbot, so there is no
+public syzbot report or Closes tag.
 
-The RSS table (RSST) still open-codes its own CBDR sequences for the
-update and query operations, duplicating the logic that is now
-provided by the generic ntmp_update_entry_by_id() and
-ntmp_query_entry_by_id() helpers.
+Syzkaller did not generate a standalone reproducer. Based on the crash
+trace, I created the reproducer below. It installs a single hardware
+watchpoint using perf_event_open() and repeatedly triggers it, while a
+second thread continuously sends SIGUSR1 to the watched thread.
+This exercises the thread_change_pc() reset path while a watchpoint is
+in perf_single_step state.
 
-Add a set of table ops for the RSST, moving the packing of the group
-values into the request buffer and the unpacking of the queried
-groups into ntmp_rsst_pack_v0() and ntmp_rsst_unpack_v0(), and
-register them in ntmp_table_ops(). With the ops in place, convert
-ntmp_rsst_update_entry() and ntmp_rsst_query_entry() into thin
-wrappers around the generic helpers.
+On a POWER10 LPAR running an unpatched kernel, it crashes immediately
+with the NULL pointer dereference. With the proposed fix applied, it
+runs to completion.
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
----
- drivers/net/ethernet/freescale/enetc/ntmp.c | 109 +++++++++-----------
- 1 file changed, 46 insertions(+), 63 deletions(-)
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <signal.h>
+#include <pthread.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
+#include <linux/perf_event.h>
+#include <linux/hw_breakpoint.h>
 
-diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 0622e7e0b5756..1c295dc6d5059 100644
---- a/drivers/net/ethernet/freescale/enetc/ntmp.c
-+++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -347,6 +347,45 @@ static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
- 	}
- }
- 
-+static void ntmp_rsst_pack_v0(const void *entry, void *buf, int access_method)
-+{
-+	struct rsst_req_update *req = buf;
-+	const u32 *table = entry;
-+
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		req->groups[i] = (u8)(table[i]);
-+}
-+
-+static void ntmp_rsst_unpack_v0(const void *buf, void *entry, bool only_eid)
-+{
-+	const u8 *group = buf;
-+	u32 *table = entry;
-+
-+	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM);
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		table[i] = group[i];
-+}
-+
-+static const struct ntmp_tbl_ops rsst_ops_v0 = {
-+	.req_ua_len = sizeof(struct ntmp_req_by_eid) +
-+		      RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.resp_query_len = NTMP_ENTRY_ID_SIZE +
-+			  RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM) +
-+			  RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.pack = ntmp_rsst_pack_v0,
-+	.unpack = ntmp_rsst_unpack_v0,
-+};
-+
-+static const struct ntmp_tbl_ops *ntmp_get_rsst_ops(u8 version)
-+{
-+	switch (version) {
-+	case NTMP_TBL_V(0):
-+		return &rsst_ops_v0;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static void ntmp_ipft_pack_v0(const void *entry, void *buf, int access_method)
- {
- 	const struct ipft_entry_data *e = entry;
-@@ -670,6 +709,8 @@ static const struct ntmp_tbl_ops *ntmp_table_ops(int tbl_id, u8 version)
- 	switch (tbl_id) {
- 	case NTMP_MAFT_ID:
- 		return ntmp_get_maft_ops(version);
-+	case NTMP_RSST_ID:
-+		return ntmp_get_rsst_ops(version);
- 	case NTMP_IPFT_ID:
- 		return ntmp_get_ipft_ops(version);
- 	case NTMP_FDBT_ID:
-@@ -1002,82 +1043,24 @@ EXPORT_SYMBOL_GPL(ntmp_maft_delete_entry);
- int ntmp_rsst_update_entry(struct ntmp_user *user, const u32 *table,
- 			   int count)
- {
--	struct rsst_req_update *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = struct_size(req, groups, count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(&req->rbe, user->tbl_ver[NTMP_RSST_ID], 0,
--			  NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU, 0);
--	for (i = 0; i < count; i++)
--		req->groups[i] = (u8)(table[i]);
--
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_RSST_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err)
--		dev_err(user->dev, "Failed to update RSST entry, err: %pe\n",
--			ERR_PTR(err));
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_update_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				       NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU,
-+				       0);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_update_entry);
- 
- int ntmp_rsst_query_entry(struct ntmp_user *user, u32 *table, int count)
- {
--	struct ntmp_req_by_eid *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--	u8 *group;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count) +
--		     RSST_CFGE_DATA_SIZE(count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(req, user->tbl_ver[NTMP_RSST_ID], 0, 0, 0);
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(sizeof(*req), swcbd.size),
--			      NTMP_RSST_ID, NTMP_CMD_QUERY, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err) {
--		dev_err(user->dev, "Failed to query RSST entry, err: %pe\n",
--			ERR_PTR(err));
--		goto unlock_cbdr;
--	}
--
--	group = (u8 *)req;
--	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count);
--	for (i = 0; i < count; i++)
--		table[i] = group[i];
--
--unlock_cbdr:
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_query_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				      0, false);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
- 
--- 
-2.34.1
+static volatile int watch_target = 0;
+static volatile int running = 1;
 
+/* Signal handler: its delivery forces arch_do_signal_or_restart -> 
+thread_change_pc */
+static void sig_handler(int sig)
+{
+     /* Handled */
+}
+
+/* Thread that rapidly fires signals at the main thread */
+static void *signal_flooder(void *arg)
+{
+     pthread_t target_thread = *(pthread_t *)arg;
+     while (running) {
+         pthread_kill(target_thread, SIGUSR1);
+         usleep(10);
+     }
+     return NULL;
+}
+
+int main(void)
+{
+     struct sigaction sa;
+     struct perf_event_attr pe;
+     pthread_t flooder;
+     pthread_t main_thread = pthread_self();
+     int fd;
+
+     /* 1. Register signal handler */
+     memset(&sa, 0, sizeof(sa));
+     sa.sa_handler = sig_handler;
+     sigaction(SIGUSR1, &sa, NULL);
+
+     /* 2. Configure 1 hardware watchpoint (slot 0) */
+     memset(&pe, 0, sizeof(pe));
+     pe.type = PERF_TYPE_BREAKPOINT;
+     pe.size = sizeof(struct perf_event_attr);
+     pe.bp_type = HW_BREAKPOINT_W;
+     pe.bp_addr = (unsigned long)&watch_target;
+     pe.bp_len = sizeof(int);
+     pe.disabled = 0;
+
+     fd = syscall(__NR_perf_event_open, &pe, 0, -1, -1, 0);
+     if (fd < 0) {
+         perror("perf_event_open");
+         return 1;
+     }
+
+     printf("[+] HW Watchpoint installed on %p (fd=%d)\n", 
+&watch_target, fd);
+     printf("[+] Flooding signals to trigger thread_change_pc() race...\n");
+
+     /* 3. Start signal flooding thread */
+     pthread_create(&flooder, NULL, signal_flooder, &main_thread);
+
+     /* 4. Trigger watchpoint writes repeatedly */
+     for (int i = 0; i < 1000000; i++) {
+         watch_target = i; /* Triggers watchpoint exception & single-step */
+     }
+
+     running = 0;
+     pthread_join(flooder, NULL);
+     close(fd);
+
+     printf("[-] Finished without crash (kernel likely patched).\n");
+     return 0;
+}
+
+Thanks,
+Sridhar
+
+On 27/11/26 2:49 pm, Gautam Menghani wrote:
+> Do you also have the reproducer for this issue? Also if this was
+> reported by upstream syzkaller, you have to put the Reported-by and
+> Closes tags.
+>
+> Thanks,
+> Gautam
 
