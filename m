@@ -2,53 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A41606A322
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E43606A330
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9xVOxy0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgnrx6hx5z2yLH;
-	Fri, 04 Dec 2026 21:33:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=117.135.210.2
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796350841;
-	cv=none; b=YCzCL6ozjDCQQ180H+C5kIWoHz9Nxxtj+wPYe7O7DH4EzJkuTAwY8rnpzO53AM5FZ4BTLGoM7uRTYPJNcmZaVyd0OZz12a6ERmexARqYmrATg57Wt3qgqhVWxaxctpxjqea+a3xkMTWh8cJPxjsRlECzuMN7RzXXXQY7XDhjtQVmUZGjSpt3DgH2e0ZUrbhMWahFcWKksHWLzu7BA5NDbfp8ZplcKYpa0XTOOvd305YmVeF2YQXUPXlL6dR2dxzcGa0iIfaV54chMDJGHb/fyDcZ8RGgJC5C0C+348vPUSg64jGpUDjAoWiPGoqo5FGRou3P9uAqjt3N+WN2lO1N3Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgns64H5cz2yNj;
+	Fri, 04 Dec 2026 21:33:30 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796380410;
+	cv=none; b=D9EInF0XPmQmNULbn3R36z7aBdFUbo2SnGV683s2avdhco2DhI2mcJH+s7479oIHAgt8ZM81vlQ2DtEGZuH5okDS3UREH3vdErqZ5ohsQYa4b2hhFl36CwGNrGo/lVrJSdc57IsLhIzTYQpIwJAojpdE6bBsB5vAU7iW/NjGdFrFZtvx+1+vENKZEZDJMKISwXiPaqIDFUB7lHGx0TDphkCNEn2NDNzLV4TIoFngpL3GPXCK+Mdz72m/vbonzyDrtfjAtroXUKjCkuSvA1YLggEsP43StrYYiPxAd6uSRFRw6xZQj1W7knfhYcUET3Cy/9LRXUEAfRC9ccWVxnDCxQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796350841; c=relaxed/relaxed;
-	bh=diB3cv0WDW58jvXro/Wlz4bHODebUFaNdDVCvt8Wwkc=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=DSlt4zz53W3ezaXQcqCqpvegCfWSGYgQ8RM3SIz37G8Jk6Hc7vnX4VnsjNA9mPVj8uUEjU6jCYkK5HdwrZFQorprw+gEeF2HbNSafCFM0qhLVP9JrX9p9Tj6UvB+rM2wfuN0b6OBrHI1jGGDbYKohyLTcsBj/h98hU21/58MWIcmdxpOFQnhg3X/f5ozT4qRC5UjWf6NNigofRq9dX0w/0XXdTb1sOubBdEEMmrHsDk6xp3GhsyW/uyY0Q+Rm1UUGRABRYlIw9KFlZpzbLWuL/OgMZVkP8KpxJirpWnObUAP6TX9S2ydPr3wDxc6LB4Vn2ie2LwKGjX2obosyCRHBw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR; dkim-atps=neutral; spf=pass (client-ip=117.135.210.2; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
+	t=1796380410; c=relaxed/relaxed;
+	bh=4ITQHqdPRxjb9HJqRcF4INtoLVy9qxakFWUC0jqj7Vk=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=XZWa0G5M4tzqi7CYN/FO+9NLE0VO9RLyR26BCxaAdfO4FddJ1/cxFfH2HocGtHbQiKhYsIbm/gEGpBVbXwf/OXciGg2zntYZLKJCS0NJOLhh9K0/4I+/9LRwIrYnXGfqExBekuepAPE/eMLiqANF5rLlLuu3zXN4AMNRZbCmNpnnWDT1V9qN7KXFIrcU320Cnn6C5f93NxY3BvKkF+80/Wb6RoHEBxjhx5y2y9eH/0OEgg6zsCoUGMZJ6zhx2/O5B/f6lO/0pPipTVBuYznUEWVttdUK5ZW8S6hdhemXdQtOt7hiXVni8910qk4XifxtrJUE91z1aD+Vcg2YabtJKQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9xVOxy0; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9xVOxy0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=117.135.210.2; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 250 seconds by postgrey-1.37 at boromir; Fri, 04 Dec 2026 13:20:38 AEDT
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgZwQ3GWnz2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 13:20:35 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=di
-	B3cv0WDW58jvXro/Wlz4bHODebUFaNdDVCvt8Wwkc=; b=mULW+9iRkn1HphXKD1
-	y311i+VgayG+35fqrm0Vgj7Cp81h+P+Il7Indm2iagXJhsqCHxvE/1WwSzk4uyzI
-	UboSZliYSeskGGefnnj/rPo5kVBS2S1zGSX0ICABr9I/IY9QGqPA604NPA6xJt5Q
-	bjpEQwng9kZyu4kkVhJ6QOthY=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDHdjDbIRJrF+SSJw--.6324S2;
-	Fri, 04 Dec 2026 10:13:47 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] hvc_vio: fix CONFIG_HVC_OLD_HVSI ifdef guards
-Date: Fri,  4 Dec 2026 10:13:44 +0800
-Message-ID: <179635042485.74470.11009210054559560119@163.com>
-X-Mailer: git-send-email 2.50.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgns56zCsz2yD3
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 21:33:29 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 948B062D11;
+	Fri,  4 Dec 2026 10:33:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA8E1F000C2;
+	Fri,  4 Dec 2026 10:33:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796380407;
+	bh=4ITQHqdPRxjb9HJqRcF4INtoLVy9qxakFWUC0jqj7Vk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I9xVOxy0MOoa8jY8eyYN/A7P8zjyZT6RPkvrW19Fhq38odaLFmjDxObfzpvtZJyga
+	 WFXAThKskJGfHRQPc7o+Rny2uC0TMYvAPMm2AtXsWtEwiArSsNM4dXP8UKLKuryENA
+	 8j4Zip0Ce6vgkH5SeoeeYsa2Z/4p8VrBmKyS/P104DOanQyjXfVDrrGebLMIyNesJC
+	 m6cWnj9x9vhQKwVxbRQsyE3EKvsfl+apMdjbeYPT68pVZd0ZB43q6PhwNtFLovOk3p
+	 1uj7d6CTP4vnUHRqCIVpXuBZImlNGwRMnkRBMS1MCoKFKFz7CfVrnVLcW8K1R2LvAN
+	 VwTt1ajJlq6gg==
+Message-ID: <dd16168b-d95f-4cca-bd53-65267210db04@kernel.org>
+Date: Fri, 4 Dec 2026 11:33:20 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -62,65 +59,73 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] clocksource: Drop the inclusion of asm/clocksource.h
+To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ sparclinux@vger.kernel.org
+References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDHdjDbIRJrF+SSJw--.6324S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF1kJF18Jw43Cw4DZF4Utwb_yoW8Cr13pa
-	9Yga1Yyr4kGFWUAa47Aa18GFW5CanxAFy2k3y8Za43urn5WryqvFsxKryfAwn5XFZ7Kr1a
-	vr1v9w1aka10ywUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rzep2sSIdy3XgAA3l
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the old HVSI driver is selected, HVC VIO should exclude the
-overlapping protocol match and stop after its early console setup. Both
-tests currently use HVC_OLD_HVSI without its CONFIG_ prefix.
 
-Use the configured symbol at both sites, without changing the other
-terminal protocols.
 
-The issue was found by our static-analysis tool and manually reviewed.
+Le 04/12/2026 à 08:26, Thomas Weißschuh a écrit :
+> Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
+> includes this header all other architectures are force to provide it.
+> But on x86 all users of the header already include it explicitly,
+> making the inclusion from linux/clocksource.h unnecessary.
+> 
+> Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
+> 
+> Also remove all the now unused architecture-specific files.
+> 
+> Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
-Fixes: 4d2bb3f50036 ("powerpc/pseries: Re-implement HVSI as part of hvc_vio")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built hvc_vio.o for pSeries with Clang 18 and W=1 with HVC_OLD_HVSI=y.
-The hvc_driver_table initializer no longer included hvterm-protocol
-after the change, while hvterm1 remained. No console I/O was performed.
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
- drivers/tty/hvc/hvc_vio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/tty/hvc/hvc_vio.c b/drivers/tty/hvc/hvc_vio.c
-index 14c6a556461769efca84df643897e4e6bec6f626..7b7373eaaa407ad35239c438172b75f3f6de2883 100644
---- a/drivers/tty/hvc/hvc_vio.c
-+++ b/drivers/tty/hvc/hvc_vio.c
-@@ -42,7 +42,7 @@ static const char hvc_driver_name[] = "hvc_console";
- 
- static const struct vio_device_id hvc_driver_table[] = {
- 	{"serial", "hvterm1"},
--#ifndef HVC_OLD_HVSI
-+#ifndef CONFIG_HVC_OLD_HVSI
- 	{"serial", "hvterm-protocol"},
- #endif
- 	{ "", "" }
-@@ -417,7 +417,7 @@ void __init hvc_vio_init_early(void)
- 	udbg_putc = udbg_hvc_putc;
- 	udbg_getc = udbg_hvc_getc;
- 	udbg_getc_poll = udbg_hvc_getc_poll;
--#ifdef HVC_OLD_HVSI
-+#ifdef CONFIG_HVC_OLD_HVSI
- 	/* When using the old HVSI driver don't register the HVC
- 	 * backend for HVSI, only do udbg
- 	 */
-
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> ---
+> Thomas Weißschuh (3):
+>        MIPS: vdso: Drop the include of asm/clocksource.h
+>        x86/vdso: Drop the include of asm/vdso/clocksource.h
+>        clocksource: Drop the inclusion of asm/clocksource.h
+> 
+>   arch/arm/include/asm/clocksource.h        |  7 -------
+>   arch/arm64/include/asm/clocksource.h      |  7 -------
+>   arch/csky/include/asm/clocksource.h       |  8 --------
+>   arch/loongarch/include/asm/clocksource.h  | 12 ------------
+>   arch/mips/include/asm/clocksource.h       | 11 -----------
+>   arch/mips/include/asm/vdso/gettimeofday.h |  1 -
+>   arch/powerpc/include/asm/clocksource.h    |  7 -------
+>   arch/riscv/include/asm/clocksource.h      |  7 -------
+>   arch/s390/include/asm/clocksource.h       |  7 -------
+>   arch/sparc/include/asm/clocksource.h      |  8 --------
+>   arch/x86/include/asm/clocksource.h        |  2 --
+>   include/linux/clocksource.h               |  4 ----
+>   12 files changed, 81 deletions(-)
+> ---
+> base-commit: 13ce64b722d15fc70ba54dd5d4bafc99f2a1bc11
+> change-id: 20261203-vdso-asm-clocksource-066f9c12d20d
+> 
+> Best regards,
+> --
+> Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+> 
+> 
 
 
