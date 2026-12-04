@@ -2,41 +2,42 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F54E606A322
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB01606A330
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OL7WyQq7
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fwgcuQXs
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgnr10M8Nz2yD3;
-	Fri, 04 Dec 2026 21:32:33 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796351751;
-	cv=none; b=lIeOaSEFPivORfi7tMcCznr638rZVjcrxuVRjEIyrVyS/jtgY4sIociNgrhtiLHKhDbHBWAU7/YGKl73Sict5mmg3o9oc/XxZiga1rO0Mb4z2vaN9NsUjuHxFhKnLDhNZgARU92QaTV8uy49PX27qwlOX02ZYUaUJF6R6cr2FmyX4853SYeOC0nk6zq8POf3FSu0V0iSg0k04vsuBOrbjCNBKnyNDf8/IlW/YZnc9aKOJzriw138A8CxPOxz8SwEJDw2Fnt3dNyGPuV6DE6A+BT5Jyf6XTpmB9f1b+kNsj7OTNUB2gzsx991sgysFluD3iVji9xnvrPkQPNNV2/06g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgnrP6L9Pz2yD3;
+	Fri, 04 Dec 2026 21:32:53 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796351545;
+	cv=none; b=QzxChs9/ez0Wb0kY82kUoc9uVvSdpFmMHWNp+3MhH1NPvFXb5mw4OqXVutcvvHHFwUoDR5CahluXdvjRyf76zwuWwiB3Zorrua4q+cVOJgT8KtubqVajUg7MrpsNu6AK0leQ2VUWHpcYE2mfe2xG6A8ouFvb9YCi+i4yTH2iMNfNVjmfEKnycox64+lLPhGUWWT9NYfrol2XyGNokftW6xNorIllCLFp/6OpLZz3LNtbSkLJbBBd4RitKWCQJnTRKK0o0rXg8YerkAfEF7Hr5gbi/VO+0qXcLHdHBeVwaPlfQxdqc+lsnGvBQoZFXN+TfLMSoHoAbB0X3lCURFaQSA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796351751; c=relaxed/relaxed;
-	bh=VMSvcaWZ588mFrN3Z3tOP+znB5stkmTcrb84RaOms9E=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=BiRhfkVA2WUXN6llUIM3eoQRkq7Mv5UFxZ6xK4qGfSev8HNbb3cv4pN6o0SfL3vrsoOTIHpLaKdbWSYkW508b7PGfGP2nNuPUimInFE3ueHninxxFk2UhmrRXYof92S4/6EqYquGpXz7R39DWleAyPKF9PZDnocQxY2MPy205Cjh2oMzYsrQoVtqkxlIeXP3Gelfxkkpbp3BlkJxhBM/n8GDH/B4uEXJhMdQBkyijNSf2ozf86UxteDnRtP6PzeKIGspIbZoPqg//DknmvfEozHGFa6rPvO4IuqQp1SG2zl8374te40zB/dCK6kv04RnWhO1zYux5JNFTb0IbU2StA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OL7WyQq7; dkim-atps=neutral; spf=pass (client-ip=220.197.31.4; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+	t=1796351545; c=relaxed/relaxed;
+	bh=l5vZ4+p/Wr593gyedbDt/99R9BVZPwbam1YfqOTM+n4=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=QXBh+/j7PMr2XfPC0Tc1oie0pz1tNbl1rpW1MhXEBxdc2azNvLsH+OoVGjopFIVKNC8s8V4xYFbL1THUY+i53gWzjAAeBANeJpRjqHPvDK46ZSX56f7uaBeMbqwM/hMRA9gvEqLNWsqvRfvKjetyCF/Fl+mQu8ncCqaqx0La856XH+KMrddpW70uyz1HcKhxcJQg5LYOsg4XwkpJEMzYOVq/FT4X4oOh3orxwpFftT24V3voA8xRRIIQEuAUiN+BbwafxM2K72prRMzZ42sEZ77LUcLOdmncSQZNF06Eu50tfmz70prmQI3MJORZO2cGRwx9V40BdYaziuiUtyU1vA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fwgcuQXs; dkim-atps=neutral; spf=pass (client-ip=220.197.31.5; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OL7WyQq7;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fwgcuQXs;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=220.197.31.4; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=220.197.31.5; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 1087 seconds by postgrey-1.37 at boromir; Fri, 04 Dec 2026 13:32:21 AEDT
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgbFw1NKfz2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 13:35:45 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgb9x6xS7z2xmV
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 13:32:18 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=VM
-	SvcaWZ588mFrN3Z3tOP+znB5stkmTcrb84RaOms9E=; b=OL7WyQq7p9UPojahUL
-	rEvS62pC3rEeYNkygevtPDzZmIrX9BLFdm2Q7F5eYVZrG4n7b9yZD82IJ9ILTxFB
-	oXKCEoPukvuZ9ZpMDERwYbh1/Jmtgt2NAGZgySjgcn1NTZ1IMO7bzZS63Ezi8Ehc
-	Pmnr1uh529qQ5QIQXvByeEtLk=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l5
+	vZ4+p/Wr593gyedbDt/99R9BVZPwbam1YfqOTM+n4=; b=fwgcuQXsQ4ow8AdTAJ
+	dO2FpS8B4lAHg5pS8FJB4KSWrhB44RQJ2+mcyeIIQkx90cZQy0s6a/9ibHc1SH0Z
+	ivQHpfh9yTxe7syPGiExJ+4c8VN1nhXhQHLR3orA/LMIYTaU4iSYDI3u/tEfeTz2
+	wGM1eN2OG/G5Gace2R1kNUhlI=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3VyDbJhJr00m3MQ--.23147S2;
-	Fri, 04 Dec 2026 10:35:08 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAnLZYYJhJrQ7PfLQ--.39270S2;
+	Fri, 04 Dec 2026 10:31:53 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -45,14 +46,13 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
 	Pengpeng Hou <hppiscas@163.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for WatchdogException
-Date: Fri,  4 Dec 2026 10:35:05 +0800
-Message-ID: <179635170533.74470.14039483594135636314@163.com>
+	Jochen Friedrich <jochen@scram.de>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	linux-i2c@vger.kernel.org
+Subject: [PATCH] powerpc/82xx: km82xx: use IS_ENABLED(CONFIG_I2C_CPM)
+Date: Fri,  4 Dec 2026 10:31:50 +0800
+Message-ID: <179635151046.74470.3710088250720310471@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -68,12 +68,12 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3VyDbJhJr00m3MQ--.23147S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr4xWFW7ZF13Kr13WrW7urg_yoWrZry8pr
-	1vkF90yw10gF10va47tF1kXrWfGw4kJr12ga1kA395ZF1aqr9FqrnYyF9rXryqgrWrWa1F
-	vFnYy34Iyw1fCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRCJPtUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rwg6GsSJtwTkQAA34
+X-CM-TRANSID:_____wAnLZYYJhJrQ7PfLQ--.39270S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfKr18KFW7Cr1xKw1kGrg_yoW8WryDpF
+	Z3Gr4kGr1kGr4xJay7tFWUWrWUJws5XryUKa1j93s2v3ZxXFyIvFs5KF4DAr48AryIqw4v
+	qrZFkrnY9FZxCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRPEf5UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hnut2sSJhnjNgAA39
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -82,101 +82,40 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A modular Book E watchdog driver can enable watchdog interrupts, but the
-exception vectors and kernel handler currently depend on the built-in
-spelling of the driver option.
+The KM82xx board pin table omits the CPM I2C pin setup for a modular
+I2C_CPM driver. The later controller driver still needs the board's
+open-drain pin configuration.
 
-Include the matching exception handling for module configurations too.
-Keep the vector, C handler and KVM dispatch guards consistent.
+Include those pin entries for both enabled settings. Do not change the
+pin configuration of other boards.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 609af38f8fc0 ("powerpc/booke64: Critical and machine check exception support")
-Fixes: 6328e593c3df ("booke/bookehv: Add host crit-watchdog exception support")
+Fixes: 9239c89bc9c5 ("powerpc/82xx: mgcoge - updates for 2.6.32")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
-The patch was prepared with Gemini and revised with Codex assistance
-(Assisted-by: gpt 5).
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Built km82xx.o for the MGCOGE PowerPC configuration with Clang 18 and
+W=1 and I2C_CPM=m. The preprocessed km82xx_pins initializer gained both
+port D entries, 14 and 15. No I2C transfer was performed.
 
-Built the PowerPC watchdog exception paths with Clang 18.1.3 and
-BOOKE_WDT=m. On 44x, traps.o and head_44x.o gained WatchdogException; on
-85xx the change was visible in traps.o, kvm/booke.o and the preprocessed
-head_85xx.s; on 64e it was visible in traps.o and exceptions-64e.o. It
-was absent in those checks before the patch. No watchdog interrupt was
-triggered.
+ arch/powerpc/platforms/82xx/km82xx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- arch/powerpc/kernel/exceptions-64e.S | 2 +-
- arch/powerpc/kernel/head_44x.S       | 2 +-
- arch/powerpc/kernel/head_85xx.S      | 2 +-
- arch/powerpc/kernel/traps.c          | 2 +-
- arch/powerpc/kvm/booke.c             | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/arch/powerpc/kernel/exceptions-64e.S b/arch/powerpc/kernel/exceptions-64e.S
-index 63f6b9f513a43c6c07078918af141bd9b55f19b8..4a47ad68e825a35a4f2cd1d1e5eecfcd6cb5358f 100644
---- a/arch/powerpc/kernel/exceptions-64e.S
-+++ b/arch/powerpc/kernel/exceptions-64e.S
-@@ -648,7 +648,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
- 	bl	special_reg_save
- 	CHECK_NAPPING();
- 	addi	r3,r1,STACK_INT_FRAME_REGS
--#ifdef CONFIG_BOOKE_WDT
-+#if IS_ENABLED(CONFIG_BOOKE_WDT)
- 	bl	WatchdogException
- #else
- 	bl	unknown_nmi_exception
-diff --git a/arch/powerpc/kernel/head_44x.S b/arch/powerpc/kernel/head_44x.S
-index 25642e802ed3da4397ce18537e828d0149bc0d69..3b3c4837bb74140fc010dbd5882a462252adab33 100644
---- a/arch/powerpc/kernel/head_44x.S
-+++ b/arch/powerpc/kernel/head_44x.S
-@@ -294,7 +294,7 @@ interrupt_base:
+diff --git a/arch/powerpc/platforms/82xx/km82xx.c b/arch/powerpc/platforms/82xx/km82xx.c
+index 4ad223525e893c0de15540db2b2c4d239d6d841e..2c4a80eef938bc4222ee8221b5a348af6783e8e3 100644
+--- a/arch/powerpc/platforms/82xx/km82xx.c
++++ b/arch/powerpc/platforms/82xx/km82xx.c
+@@ -106,7 +106,7 @@ static __initdata struct cpm_pin km82xx_pins[] = {
+ 	/* MDC */
+ 	{0, 13, CPM_PIN_OUTPUT | CPM_PIN_GPIO},
  
- 	/* Watchdog Timer Interrupt */
- 	/* TODO: Add watchdog support */
--#ifdef CONFIG_BOOKE_WDT
-+#if IS_ENABLED(CONFIG_BOOKE_WDT)
- 	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, WatchdogException)
- #else
- 	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, unknown_exception)
-diff --git a/arch/powerpc/kernel/head_85xx.S b/arch/powerpc/kernel/head_85xx.S
-index 8867596d35adc8197f07bb04971c16aa8f6485a2..8e17c8642b2f549e58a0c0121b855e49b6ce44f7 100644
---- a/arch/powerpc/kernel/head_85xx.S
-+++ b/arch/powerpc/kernel/head_85xx.S
-@@ -404,7 +404,7 @@ interrupt_base:
- 	EXCEPTION(0x3100, FIT, FixedIntervalTimer, unknown_exception)
- 
- 	/* Watchdog Timer Interrupt */
--#ifdef CONFIG_BOOKE_WDT
-+#if IS_ENABLED(CONFIG_BOOKE_WDT)
- 	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, WatchdogException)
- #else
- 	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, unknown_exception)
-diff --git a/arch/powerpc/kernel/traps.c b/arch/powerpc/kernel/traps.c
-index 3a8f5416e3f6e1edbb654a763dc82060682549ae..bc780c7c198d8541a9fffc4158b142082dc3a71e 100644
---- a/arch/powerpc/kernel/traps.c
-+++ b/arch/powerpc/kernel/traps.c
-@@ -2240,7 +2240,7 @@ void __noreturn unrecoverable_exception(struct pt_regs *regs)
- 		;
- }
- 
--#ifdef CONFIG_BOOKE_WDT
-+#if IS_ENABLED(CONFIG_BOOKE_WDT)
- DEFINE_INTERRUPT_HANDLER_NMI(WatchdogException)
- {
- 	printk (KERN_EMERG "PowerPC Book-E Watchdog Exception\n");
-diff --git a/arch/powerpc/kvm/booke.c b/arch/powerpc/kvm/booke.c
-index bda86a076f7217e785c566d3f625fa41f86c650c..46cedbfe5268e5e62f91c1c6e2d923e29510061b 100644
---- a/arch/powerpc/kvm/booke.c
-+++ b/arch/powerpc/kvm/booke.c
-@@ -960,7 +960,7 @@ static void kvmppc_restart_interrupt(struct kvm_vcpu *vcpu,
- 		break;
- 	case BOOKE_INTERRUPT_WATCHDOG:
- 		kvmppc_fill_pt_regs(&regs);
--#ifdef CONFIG_BOOKE_WDT
-+#if IS_ENABLED(CONFIG_BOOKE_WDT)
- 		WatchdogException(&regs);
- #else
- 		unknown_exception(&regs);
+-#if defined(CONFIG_I2C_CPM)
++#if IS_ENABLED(CONFIG_I2C_CPM)
+ 	/* I2C */
+ 	{3, 14, CPM_PIN_INPUT | CPM_PIN_SECONDARY | CPM_PIN_OPENDRAIN},
+ 	{3, 15, CPM_PIN_INPUT | CPM_PIN_SECONDARY | CPM_PIN_OPENDRAIN},
 
 base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
