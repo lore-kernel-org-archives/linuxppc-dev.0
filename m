@@ -2,71 +2,72 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E05606A330
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 21:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22021606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 21:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lDjgNadM
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETxaengY
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jh4Bg6Wc1z2xQD;
-	Sat, 05 Dec 2026 08:19:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=162.62.57.252
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796388293;
-	cv=none; b=MqglqSayRDWqbuo/yzh8iz+QnMZ3K7BnKhePOvoFE/gmYc53VmyUjyQaLSFb0iVGd2eKViIabaGclBAUNDlCNIvVe21S0xfqcemYkOXU+WiHZB4n1naSyVI10pqvSA89HRBxz6J1wkq3Td5JUA8C3zwHygqop1R+h1PxrUkFWAfNp+Lc8C8e4CgnvDAfehtXHN84oC3h4CQqe+JWTZ0tuA7mxCzhofZez1KbVO0nbrYkbetzHyLAev81HsVBXOabR+ZPQuFRGHjxxOKXXGwAtSYxLm1ekmaXHXTgJmLCUAHGD+iMyS25oydpebm3g3Zzn0SNKl6sy5K25pXDcFxe2A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh4D165Lmz2xQD;
+	Sat, 05 Dec 2026 08:20:49 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796374280;
+	cv=none; b=Ei73JEwniKSEw6IMWbTk1qkG60eX2tLZkKv6Aiu12GPIG3rS40G5TAEltGCBnBe/JIglnCzcEjkJHKF/CHyjdjmBu/1OnItc4ZZgOFbvopebmkecN9Q5c9dLEWG5O6xggizxnEa1/vlSDzujDmKIXs7T+YRHKVOvWMARwFAAyUaR0htwIuSPYAs10IWoC64tNAyrjeo68Qv51N6AypiCtL+YImGQ+hBZ5GIW0WLk2gJZzs/ZJpe8zTMS4kqbBHZWwhVq8vRVvh0sfztVCLE5JO8ceq+2QFE470//Ei3AK/gc24atPCH9KNKQTm+NXqgPMVxsRa9PwCK3eZE3GUsp4g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796388293; c=relaxed/relaxed;
-	bh=oP/Fuj5eLGC0maJrRaXs4ytIMuW98eHxojKJwyl2VME=;
-	h=Message-ID:From:To:Cc:Subject:Date:MIME-Version; b=KlmdPapSaskX3R1QyZxrtNRXRgKJqq7vOhavCLh5VSWn1wyz4L/9EsgrQ5p+tgsE/MqK4TC2lwm/UOy25HAVLpPM/9c9KgcCeFy2scOGsOp3EKjmUAzEH0/AZpEhx9jDfK/mktElm1iYFHt74fglujopkVzpVwjdCA41k7abMTSLkcv4P15xbYvgNodZLTjC/DKAjrnA84u4QLJeh/dD3SrStHqrFg3cqcmGRHlJqF45EwDEIm9Fb4p9RR9MseL0Ndoa9W0sV3eM3gJwKzTOrKZjhKQtJzKajbmjwfMQE5Vr+RdpNyiLGPAZKBMEyOms2RTdmSJOx/xQveCXM9GdHg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com; dkim=pass (1024-bit key; unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lDjgNadM; dkim-atps=neutral; spf=pass (client-ip=162.62.57.252; helo=out162-62-57-252.mail.qq.com; envelope-from=2522445001@qq.com; receiver=lists.ozlabs.org) smtp.mailfrom=qq.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+	t=1796374280; c=relaxed/relaxed;
+	bh=q0dSGWMNKsKxV1pWOxTLfnoZ0tmgSfYaGsR0fcifhOk=;
+	h=Message-ID:Date:MIME-Version:Subject:To:References:From:Cc:
+	 In-Reply-To:Content-Type; b=MaTOpvaf9ELMepiVYdAiXX/jlxJU++4nJXvEQMfqYUEx/0fo5wLqgAQ0fZ7ncZQ99WPCS2Oil5g9yYlyYxFRiagG0OP/R4H1T2UUDFcAEZrN6KCHcQBFZ40Ifn0WT3VMAI9m6yyQZavB4cuYePkpKqOgSKzZO/H1twgMAtoD5E7RDct3YNIZs06j72N1AcANPJAMrVmIX1tNCyHkwOe5I4mZiyWpfdFWDhHmyKuvpolHwAhVJydbDcTNVDpINM7J6ERgmZIvArLcMntB2p2R+PcXAYP7AuhQy+dTTBn/PAOWaZStZdGv2TsmpE9C/UnjrCv4fNCa36hnjWNbJJtrkQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETxaengY; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=uverma@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lDjgNadM;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETxaengY;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=qq.com (client-ip=162.62.57.252; helo=out162-62-57-252.mail.qq.com; envelope-from=2522445001@qq.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 255 seconds by postgrey-1.37 at boromir; Fri, 04 Dec 2026 23:44:49 AEDT
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=uverma@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgrmd5YKGz2y2J
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 23:44:48 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796388284; bh=oP/Fuj5eLGC0maJrRaXs4ytIMuW98eHxojKJwyl2VME=;
-	h=From:To:Cc:Subject:Date;
-	b=lDjgNadM9vXMwUJnBlLX/19aGHEVaaydvU9iDJ0rgLJxfez4i5alwCIQwFVGhWK+g
-	 rVoSs90gnyxllfR5Kd/mjVbA6o+tr9w9YXPiRO0HWGR4I/a8Wdcpe+fnxXhdDj3tUi
-	 u8Hd1TXKUHHqqfJtDk/CKBPeLOQcQEmWDnqb2Xzg=
-Received: from LAPTOP-A8STVENV ([117.147.101.125])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 9320FE20; Fri, 04 Dec 2026 20:36:50 +0800
-X-QQ-mid: xmsmtpt1796387810tzyqy64iu
-Message-ID: <tencent_916651711436EA3FB7229259B356CA4A5D08@qq.com>
-X-QQ-XMAILINFO: MhK4DKsBP06iCKEVt+JvROn6r2xyBRulJzixk/Gr99PGxhULshfzAhyvvRo/BO
-	 RwUBqcNO2onlyPx0TlKRkWrPCVWoSgd2iBrA5WnTlFfYsCJCLFLSbWkALxq0u0HICS/AVwEt8JAq
-	 R8U40SP9RI8g8pabn/oepiNyGyrcUn3oQv/CEmvu+eRC/qfc8hLgSzD5hBsK8NW6lp0p3RjHuB01
-	 RxqG3X+l+ATKFn2aUFfHDnwO5sH+XoUnoS1QEnACVtvxixKCntcBpG91sW1bkoYV9/rPu4ofUh9t
-	 9TxjtUJ15xmcLpkWa73MflizGthJKvoST6lGdjbak++Xm7nETjtP8UH/fryY3RQU7f2B5unyKeCs
-	 n+yAQdrwx9icsaTXtHx8BcCbz75iLC4ipRELpobfVwlD2auAftlHXCQMMJwBwJvrDVjJY1rXkn4K
-	 43jyY1TJB36MkQ1T92nYPkjYh2XqaOVdkcG4c21Gnhn/t2jSK1ZB7me1gGvr9OWjSFnBx4PTXnbF
-	 hOGTNfU5dvAy4N42gyfyj6UWhzf7osKeklRdKAoGj4zd5uDthqvBYz2pkBoQzqqlmP2+kKZGFESE
-	 OLnzUKMrlib+2S/eh+5UaWMoVcZhwisddXNZR/NfIDrHZVL3FDmhGvWfJ5UNqxFxPCeHo5kfzGNZ
-	 gZ9Q2EgP/wWlJuDQ2jBEPvRzOzt1cj1sXqpljZuEtcfV3jyZPmblG6hR7AYUmtGI+/Djnnhb2ukR
-	 tIbIPzgV3QPuCqYVCB8faASByM7ikzMkMPQyv3QcQsN3HV0JCk8Lps0F3eTevyRF1EYMqe7gr0ca
-	 kwkNep7+bk2sIpc8QjBn4Xe8FbFvznKY5RFTlrHLfudZjpH1uZh+9/uFAVFmo7pFpk1mEiVG4r6u
-	 3nzmChX0K8qug2PprJRdp5+O++KxSBEAILlGcijzTuqfIj5+hbhBpFBsjNCRCf4td3gZZaI9OllE
-	 mwtI3dWfvOdTa8+OWyUQrh6aBA22fqmeiyc9q4RNe4D57OuIs8ctSVxMnhJa070QVQlQwYXsvcH/
-	 wh9Zxe8g==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Yuwei Chen <2522445001@qq.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH] powerpc: fix device node leak in proc_ppc64_create()
-Date: Fri,  4 Dec 2026 20:36:49 +0800
-X-OQ-MSGID: <20261204123649.383-1-2522445001@qq.com>
-X-Mailer: git-send-email 2.53.0.windows.2
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jglbC3jlDz2xLF
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 19:51:19 +1100 (AEDT)
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZPZ41282062
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 4 Dec 2026 08:51:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=q0dSGW
+	MNKsKxV1pWOxTLfnoZ0tmgSfYaGsR0fcifhOk=; b=ETxaengYvBk7QPEctWHXOl
+	QtuN4Byf8w/+hjdsj5SKkjVmOoBXVCLq6+JLRAwZzIAAC3ILqv1G2NdzxcewhPsu
+	SgLc+Visb6qLqus5dHTxJ3fAZyBkTsP8a3oAzFy/AYhcWHb0irj5AZskaY4w/CBN
+	kuXx0SDaDBAooHh3XyJ3vh+UtqhCfF5cRRBu3UfM4M293WuKtY6WM3RaGeNshw8R
+	12o51mViOYYfBLbik7mFCzPC2J/PcUg+U2KUL66touqfEuf4AAnLV3xmTlTnx0eH
+	HgDf+LpD34V+OQxzqjewbfBh0JDwCjfBsqmEKmEu60i2cortJMzfosZ8OFD565rA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgerkd9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 08:51:16 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4689Zv609861;
+	Fri, 4 Dec 2026 08:51:15 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajshvvq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 08:51:15 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B48pE1F21168594
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 08:51:14 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 728AD58050;
+	Fri,  4 Dec 2026 08:51:14 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2FB3658045;
+	Fri,  4 Dec 2026 08:51:12 +0000 (GMT)
+Received: from [9.123.12.1] (unknown [9.123.12.1])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 08:51:11 +0000 (GMT)
+Message-ID: <02c37316-1be3-4af8-814a-e054d0a1e44c@linux.ibm.com>
+Date: Fri, 4 Dec 2026 14:21:10 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -80,58 +81,108 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+User-Agent: Mozilla Thunderbird
+Subject: Re: [Regression] PowerNV: JMicron JMB58x AHCI 32-bit DMA fallback
+ triggers EEH freeze on 7.x kernels
+To: Paul Klapperich <paul.klapperich@gmail.com>, linuxppc-dev@lists.ozlabs.org
+References: <CADyY0-5M0+N1u45RVZN3Tf52iKaXcvKeUaqgdw-wP1B_4zuA0w@mail.gmail.com>
+Content-Language: en-US, en-ZM
+From: Utkarsh Verma <uverma@linux.ibm.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>,
+        Amit Machhiwal <amachhiw@linux.ibm.com>,
+        Shivaprasad G Bhat <sbhat@linux.ibm.com>
+In-Reply-To: <CADyY0-5M0+N1u45RVZN3Tf52iKaXcvKeUaqgdw-wP1B_4zuA0w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzNCBTYWx0ZWRfXwkeymz1UNgmz
+ Ajo+swZOPX9niVBB1wYU0LYmq6S275tGuhU51TXT6KgPlkuVBkvFVAMmQMukRIh7xryGfUW6eC+
+ hcIxnA3R6sHOmrRe4sdAFGUMekXUrh7tUvCo/qrfYOLwQ6DNuxh3CHSjCiyw5p+kgPyD4/RmGkB
+ GbfXwOMgHT1fQmf0BaLv5XupqZV8Fh88c3rOEI/w19vvfO9HjF24DdLMgjOcL332sIGgm04c8XY
+ dopRJsqLYhrNx8qvlz5nyLoMSm1UVzyJICJXMh5PlgXbrGyNw8QPutB//JRJ0BLq2jl0/xmZGgW
+ v8k3BiU4cLa6k8rfWfeFPljcVTQiJ2J+OUWtJR/EDnxNk1dSr4FgvG+fqXH9wB6zgAOf0vjZtqV
+ uVReA0BsmYAd2p/8aXyzj+ys/OVqLTOabcqebcipTQFe4IHkSdOcHzWwpX67eAwSat5rGUj1XGw
+ iE7m93TtWzFWw549rHg==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b127f05 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=zd2uoN0lAAAA:8 a=QOR5oHprzR_FdvuSyiEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: aloGb41kIWKnaeSjr7Rbcngbo0JsOrSs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzNCBTYWx0ZWRfX/beLHIdgLEBA
+ vf2GVYJP9gxCCJ8f/jQeUYLMYEboOBchvjpjnYm5bkKwipYW2GIzi/2yH2lDc4324/p6EMcVSmZ
+ 68a5e2pV63va5LlH27tJe5GeVaz7kBg=
+X-Proofpoint-ORIG-GUID: 5ayNoxKR_r0Hzg8MehX36iAAw41E_aF_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1011 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040034
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-proc_ppc64_create() calls of_find_node_by_path("/rtas") only to test
-whether that node exists. The lookup returns a reference, and the
-pointer is discarded on every path after the test.
+Hi Paul,
 
-That call replaced a machine_is() test and never dropped the
-reference. It was later moved from proc_ppc64.c into this file.
+On 8/1/26 8:44 AM, Paul Klapperich wrote:
+> Hi everyone,
+> 
+> I am encountering a reproducible PCIe/EEH regression on a PowerNV
+> platform (Talos II, POWER9) when moving from kernel 6.18.x to the
+> 7.1.x series.
+> 
+> Hardware Context:
+> 
+> Platform: Raptor Computing Systems Talos II (PowerNV, POWER9)
+> 
+> Storage Controller: 0001:01:00.0 SATA controller: JMicron Technology
+> Corp. JMB58x AHCI SATA controller (direct root port, no PLX bridge)
+> 
+> The Issue: On mainline/Arch POWER kernel 7.1.4, the kernel's
+> enforcement of a 32-bit DMA mask (AHCI_HFLAG_32BIT_ONLY) on the JMB58x
+> controller appears to be causing a low-memory translation failure
+> during early initialization. This immediately trips the PowerNV Host
+> Bridge (PHB) into an Enhanced Error Handling (EEH) frozen state and
+> locks up the bus.
+> 
+> Conversely, booting the exact same hardware setup with a 6.18.7 kernel
+> succeeds completely, as it negotiates the 64-bit DMA window without
+> triggering the platform translation fault.
+> 
 
-Save the node and drop the reference once the existence check is done.
+<snip>
 
-Fixes: 9dabbfbab312 ("[PATCH] powerpc: Create /proc/rtas, /proc/ppc64/rtas if RTAS exists.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuwei Chen <2522445001@qq.com>
----
- arch/powerpc/kernel/proc_powerpc.c | 4 +++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> > Confirmation:
+> I built 7.1.4 after reverting commit 105c4256 "ata: ahci: force 32-bit
+> DMA for JMicron JMB582/JMB585" and boot completed successfully with an
+> apparently working JMB585 sata controller.
+> 
+> Conclusion:
+> It appears that the recent JMicron 32-bit DMA workaround interacts
+> poorly with PowerNV. Is there anything a user might do to work around
+> this issue without reverting 105c4256?
+> 
 
-diff --git a/arch/powerpc/kernel/proc_powerpc.c b/arch/powerpc/kernel/proc_powerpc.c
-index d083b4517065..80e2e70e9ab2 100644
---- a/arch/powerpc/kernel/proc_powerpc.c
-+++ b/arch/powerpc/kernel/proc_powerpc.c
-@@ -93,6 +93,7 @@ __initcall(proc_ppc64_init);
- static int __init proc_ppc64_create(void)
- {
- 	struct proc_dir_entry *root;
-+	struct device_node *rtas;
- 
- 	root = proc_mkdir("powerpc", NULL);
- 	if (!root)
-@@ -103,8 +104,10 @@ static int __init proc_ppc64_create(void)
- 		pr_err("Failed to create link /proc/ppc64 -> /proc/powerpc\n");
- #endif
- 
--	if (!of_find_node_by_path("/rtas"))
-+	rtas = of_find_node_by_path("/rtas");
-+	if (!rtas)
- 		return 0;
-+	of_node_put(rtas);
- 
- 	if (!proc_mkdir("rtas", root))
- 		return 1;
--- 
-2.53.0.windows.2
+This commit has already been reverted in mainline (v7.4-rc1)
+commit 6b28e0e7 (Revert "ata: ahci: force 32-bit DMA for JMicron 
+JMB582/JMB585") [1]
 
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+Since reverting commit 105c4256 resolved the issue in your testing, this 
+issue is most likely already fixed.
+
+[1] 
+https://lore.kernel.org/all/20260908190600.226485-3-mario.limonciello@amd.com/
+
+Thanks,
+Utkarsh
 
 
