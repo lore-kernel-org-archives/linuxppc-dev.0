@@ -1,73 +1,115 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22021606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 21:20:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999C6606A691
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 21:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETxaengY
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jh4D165Lmz2xQD;
-	Sat, 05 Dec 2026 08:20:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796374280;
-	cv=none; b=Ei73JEwniKSEw6IMWbTk1qkG60eX2tLZkKv6Aiu12GPIG3rS40G5TAEltGCBnBe/JIglnCzcEjkJHKF/CHyjdjmBu/1OnItc4ZZgOFbvopebmkecN9Q5c9dLEWG5O6xggizxnEa1/vlSDzujDmKIXs7T+YRHKVOvWMARwFAAyUaR0htwIuSPYAs10IWoC64tNAyrjeo68Qv51N6AypiCtL+YImGQ+hBZ5GIW0WLk2gJZzs/ZJpe8zTMS4kqbBHZWwhVq8vRVvh0sfztVCLE5JO8ceq+2QFE470//Ei3AK/gc24atPCH9KNKQTm+NXqgPMVxsRa9PwCK3eZE3GUsp4g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh4tx6N74z2xQD;
+	Sat, 05 Dec 2026 08:51:05 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796421065;
+	cv=none; b=omx+vsnLygGTb1XguhqrQR5AwPaMS6WGo8KJLPsTIzDb7KW7DNNx5LMielxBLBI02Feza6Huy9Y7u0hf5dReIxQx/z7kUwGFu18Jv8BKRL79pxlTcCrLTr8PypIVqQNfoS7jjQaeTqtBKgIfZ8uWXY0ROAxd/hwk57P/5XH+s3YWmawGs2GwzRRP9He/Z8TybbYfEp3dqfCx+5Iv/UxTx6dKYmrbFGkR67+tMukWX9KCylw353yN3NnvJuDDCzbWxv8dZGQ5xQESKUNRGXIk5HLpz9t3F9xR4g80vQO65StZ4T4M9IaIDru09pTjzh3ebC5suj5FeIGTFL65Kl7Azg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796374280; c=relaxed/relaxed;
-	bh=q0dSGWMNKsKxV1pWOxTLfnoZ0tmgSfYaGsR0fcifhOk=;
-	h=Message-ID:Date:MIME-Version:Subject:To:References:From:Cc:
-	 In-Reply-To:Content-Type; b=MaTOpvaf9ELMepiVYdAiXX/jlxJU++4nJXvEQMfqYUEx/0fo5wLqgAQ0fZ7ncZQ99WPCS2Oil5g9yYlyYxFRiagG0OP/R4H1T2UUDFcAEZrN6KCHcQBFZ40Ifn0WT3VMAI9m6yyQZavB4cuYePkpKqOgSKzZO/H1twgMAtoD5E7RDct3YNIZs06j72N1AcANPJAMrVmIX1tNCyHkwOe5I4mZiyWpfdFWDhHmyKuvpolHwAhVJydbDcTNVDpINM7J6ERgmZIvArLcMntB2p2R+PcXAYP7AuhQy+dTTBn/PAOWaZStZdGv2TsmpE9C/UnjrCv4fNCa36hnjWNbJJtrkQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETxaengY; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=uverma@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1796421065; c=relaxed/relaxed;
+	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=b6BiXV4Ew5peUsLeLHIILLk9E4iYZG9tEDF/0g9iHzZ3zi8h1flxvRJZc9aX4X7VCxEXb25xq+Y8v3mDsr5Um3ADRau1E7G7GyVkEGnr7+yWq6gz/j3ih/Oqn451Z6oqjqu/Ti0QOgCx7qa4hVgNZRY9hzZjXqzgumhu9Kjc7A4KAKlGeHjTR0W4fSOpeB/Ood3dQzFJBLT3rZra8UPEqudnTDqC44jjrfBKkj0uIOBoXXzrCnFf/4GODj4t8QepxtVnYJhjNr+Ss34wGjOTLCsCN1OabQs5bzz6/mnJDYkfguW68OT4xTWwawEmWC8auS2g3Sg05uuuSgAl15PUDg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH; dkim-atps=neutral; spf=pass (client-ip=185.246.84.56; helo=smtpout-02.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETxaengY;
+	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=uverma@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.246.84.56; helo=smtpout-02.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jglbC3jlDz2xLF
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 19:51:19 +1100 (AEDT)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZPZ41282062
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 4 Dec 2026 08:51:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=q0dSGW
-	MNKsKxV1pWOxTLfnoZ0tmgSfYaGsR0fcifhOk=; b=ETxaengYvBk7QPEctWHXOl
-	QtuN4Byf8w/+hjdsj5SKkjVmOoBXVCLq6+JLRAwZzIAAC3ILqv1G2NdzxcewhPsu
-	SgLc+Visb6qLqus5dHTxJ3fAZyBkTsP8a3oAzFy/AYhcWHb0irj5AZskaY4w/CBN
-	kuXx0SDaDBAooHh3XyJ3vh+UtqhCfF5cRRBu3UfM4M293WuKtY6WM3RaGeNshw8R
-	12o51mViOYYfBLbik7mFCzPC2J/PcUg+U2KUL66touqfEuf4AAnLV3xmTlTnx0eH
-	HgDf+LpD34V+OQxzqjewbfBh0JDwCjfBsqmEKmEu60i2cortJMzfosZ8OFD565rA
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgerkd9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 08:51:16 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4689Zv609861;
-	Fri, 4 Dec 2026 08:51:15 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajshvvq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 08:51:15 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B48pE1F21168594
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 08:51:14 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 728AD58050;
-	Fri,  4 Dec 2026 08:51:14 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2FB3658045;
-	Fri,  4 Dec 2026 08:51:12 +0000 (GMT)
-Received: from [9.123.12.1] (unknown [9.123.12.1])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 08:51:11 +0000 (GMT)
-Message-ID: <02c37316-1be3-4af8-814a-e054d0a1e44c@linux.ibm.com>
-Date: Fri, 4 Dec 2026 14:21:10 +0530
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh4tw02TNz2xLs
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 08:51:02 +1100 (AEDT)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 7E8801A1965;
+	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 518DD603C4;
+	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38CA511EA17C9;
+	Fri, 04 Dec 2026 22:50:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796421052; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
+	b=S4okzAcHT2kgZ7xl49UZwpxeYBMaQhiZYwQ2777cgCjS+V5Mj4G9RncYgYJPRVSsDgbTFB
+	vRlVnCRmJgAGqAbMWHdLKb3DF2oDTP4yAIX6zA0KWSIwDU62U7YMIjjB3MZm6IRz8R5nbU
+	Tu/ZozscMyjXqdfoWZDEGg5y0QzkdQoTVYxox9bT8wtbjedYBJCVsdDUhgAjcJQhbaOR7A
+	DeItdRmenJgiMCW+WARaAbgxjNoeZJB3507I7Pd9hIlKX3/3biOdR8UuJ9f0UbFdv/8DGB
+	HYwpY4VGQqPjxRGv9xZiUx9oOzU4oMTglDQGB7hMHHZ+MFp+XGfiD9Uwm7oK8Q==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Pratyush Yadav <pratyush@kernel.org>, 
+ Michael Walle <mwalle@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Alexander Usyskin <alexander.usyskin@intel.com>, 
+ Joern Engel <joern@lazybastard.org>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Brian Norris <computersforpeace@gmail.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ Anand Gore <anand.gore@broadcom.com>, 
+ Kursad Oney <kursad.oney@broadcom.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+ Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
+ Harvey Hunt <harveyhuntnexus@gmail.com>, 
+ Keguang Zhang <keguang.zhang@gmail.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Liang Yang <liang.yang@amlogic.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
+ Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+Subject: Re: [PATCH v2 00/10] mtd: use desginated initializers in
+ *_device_id arrays
+Message-Id: <179642103092.1389060.13262569812862664505.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:50:30 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,108 +123,58 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [Regression] PowerNV: JMicron JMB58x AHCI 32-bit DMA fallback
- triggers EEH freeze on 7.x kernels
-To: Paul Klapperich <paul.klapperich@gmail.com>, linuxppc-dev@lists.ozlabs.org
-References: <CADyY0-5M0+N1u45RVZN3Tf52iKaXcvKeUaqgdw-wP1B_4zuA0w@mail.gmail.com>
-Content-Language: en-US, en-ZM
-From: Utkarsh Verma <uverma@linux.ibm.com>
-Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Harsh Prateek Bora <harshpb@linux.ibm.com>,
-        Amit Machhiwal <amachhiw@linux.ibm.com>,
-        Shivaprasad G Bhat <sbhat@linux.ibm.com>
-In-Reply-To: <CADyY0-5M0+N1u45RVZN3Tf52iKaXcvKeUaqgdw-wP1B_4zuA0w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzNCBTYWx0ZWRfXwkeymz1UNgmz
- Ajo+swZOPX9niVBB1wYU0LYmq6S275tGuhU51TXT6KgPlkuVBkvFVAMmQMukRIh7xryGfUW6eC+
- hcIxnA3R6sHOmrRe4sdAFGUMekXUrh7tUvCo/qrfYOLwQ6DNuxh3CHSjCiyw5p+kgPyD4/RmGkB
- GbfXwOMgHT1fQmf0BaLv5XupqZV8Fh88c3rOEI/w19vvfO9HjF24DdLMgjOcL332sIGgm04c8XY
- dopRJsqLYhrNx8qvlz5nyLoMSm1UVzyJICJXMh5PlgXbrGyNw8QPutB//JRJ0BLq2jl0/xmZGgW
- v8k3BiU4cLa6k8rfWfeFPljcVTQiJ2J+OUWtJR/EDnxNk1dSr4FgvG+fqXH9wB6zgAOf0vjZtqV
- uVReA0BsmYAd2p/8aXyzj+ys/OVqLTOabcqebcipTQFe4IHkSdOcHzWwpX67eAwSat5rGUj1XGw
- iE7m93TtWzFWw549rHg==
-X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b127f05 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=zd2uoN0lAAAA:8 a=QOR5oHprzR_FdvuSyiEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: aloGb41kIWKnaeSjr7Rbcngbo0JsOrSs
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzNCBTYWx0ZWRfX/beLHIdgLEBA
- vf2GVYJP9gxCCJ8f/jQeUYLMYEboOBchvjpjnYm5bkKwipYW2GIzi/2yH2lDc4324/p6EMcVSmZ
- 68a5e2pV63va5LlH27tJe5GeVaz7kBg=
-X-Proofpoint-ORIG-GUID: 5ayNoxKR_r0Hzg8MehX36iAAw41E_aF_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 clxscore=1011 impostorscore=0 spamscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040034
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Paul,
+On Tue, 01 Dec 2026 16:18:46 +0000, Pawel Zalewski wrote:
+> This series is converting lists that contain the *_device_id structs,
+> to make use of named initializers (which they do not use currently).
+> This work is part of the on going effort in the kernel associated with
+> device-ids [1]
+> 
+> The plan is to convert *_device_id::driver_data to have an anonymous
+> union, like it is currently introduced for PCI and I2C device ID tables
+> and already converted in ieee1394 and zorro tables. The goal is to
+> increase type-safety (most of the existing casts are gone),
+> to improve readability and to make use intent a bit more clear:
+> 
+> [...]
 
-On 8/1/26 8:44 AM, Paul Klapperich wrote:
-> Hi everyone,
-> 
-> I am encountering a reproducible PCIe/EEH regression on a PowerNV
-> platform (Talos II, POWER9) when moving from kernel 6.18.x to the
-> 7.1.x series.
-> 
-> Hardware Context:
-> 
-> Platform: Raptor Computing Systems Talos II (PowerNV, POWER9)
-> 
-> Storage Controller: 0001:01:00.0 SATA controller: JMicron Technology
-> Corp. JMB58x AHCI SATA controller (direct root port, no PLX bridge)
-> 
-> The Issue: On mainline/Arch POWER kernel 7.1.4, the kernel's
-> enforcement of a 32-bit DMA mask (AHCI_HFLAG_32BIT_ONLY) on the JMB58x
-> controller appears to be causing a low-memory translation failure
-> during early initialization. This immediately trips the PowerNV Host
-> Bridge (PHB) into an Enhanced Error Handling (EEH) frozen state and
-> locks up the bus.
-> 
-> Conversely, booting the exact same hardware setup with a 6.18.7 kernel
-> succeeds completely, as it negotiates the 64-bit DMA window without
-> triggering the platform translation fault.
-> 
+Applied to mtd/next, thanks!
 
-<snip>
+[01/10] mtd: maps: pismo: Use named initializers for i2c_device_id
+        commit: 749734102285f2a974c3ab9b2ff053f05643d0a2
+[02/10] mtd: spi-nor: Use named initializers for spi_device_id
+        commit: 18422f2d11f9061aa7c9c7ecd0f9c2df41ba9a33
+[03/10] mtd: maps: int0800: Use named initializers for acpi_device_id
+        commit: f74b5c5ad88e6c69909b143e444a544ac497dee8
+[04/10] mtd: spi-nor: Unify of_device_id list terminator and padding
+        commit: c6cac3eb1433d8689d295016d0631ca528ae8763
+[05/10] mtd: devices: Unify list terminator for *_device_id lists
+        commit: 848bff8ba71a94f86d9c34cd7607bab92e2684e4
+[06/10] mtd: nand: raw: Unify list terminator for *_device_id lists
+        commit: 7cea719d10fd6f9000b05515ab65f7bce1abdb94
+[07/10] mtd: hyperbus: Unify list terminator for *_device_id lists
+        commit: c27bb0a65dea246f39ee44476dae7d15a10c3ce3
+[08/10] mtd: maps: Unify list terminator for of_device_id lists
+        commit: 26a05d669a55e6b42e5efb0494840ba3e2fac1a7
+[09/10] mtd: nand: Unify list terminator for *_device_id lists
+        commit: 0e339e7eb6ee15bb0a9a070432d2535068f2b0e9
+[10/10] mtd: parsers: Unify list terminator for of_device_id lists
+        commit: f74ef178391e7f3847202b2394a25d335d2073cf
 
-> > Confirmation:
-> I built 7.1.4 after reverting commit 105c4256 "ata: ahci: force 32-bit
-> DMA for JMicron JMB582/JMB585" and boot completed successfully with an
-> apparently working JMB585 sata controller.
-> 
-> Conclusion:
-> It appears that the recent JMicron 32-bit DMA workaround interacts
-> poorly with PowerNV. Is there anything a user might do to work around
-> this issue without reverting 105c4256?
-> 
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
 
-This commit has already been reverted in mainline (v7.4-rc1)
-commit 6b28e0e7 (Revert "ata: ahci: force 32-bit DMA for JMicron 
-JMB582/JMB585") [1]
-
-Since reverting commit 105c4256 resolved the issue in your testing, this 
-issue is most likely already fixed.
-
-[1] 
-https://lore.kernel.org/all/20260908190600.226485-3-mario.limonciello@amd.com/
-
-Thanks,
-Utkarsh
+Kind regards,
+Miquèl
 
 
