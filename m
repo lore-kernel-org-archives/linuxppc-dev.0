@@ -2,35 +2,35 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C24606A322
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC88F606A322
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 07:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=x3eLvFn+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cz/jm35y
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Zxn/KZ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgjpV4G0pz3bjb;
-	Fri, 04 Dec 2026 18:30:58 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=193.142.43.55
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgjpW07rYz3bl6;
+	Fri, 04 Dec 2026 18:30:59 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a0a:51c0:0:12e:550::1"
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796369458;
-	cv=none; b=WqwUFdm2j14PczDHJ3agwx8++tk3QWlq3h/Kxs59Vg2X/y0XztFaozk0YjwMItHoyHB652uSvLk223LmkG+dQTh2SaU8dPgPUqR6Px28b9yAldUcb8VO1jPdWoDN38xnQPKt0kZ7oXXbZJ9mwTvwJpAey7bNM7Puw1aKKXUGv+Ki13UyRxRvHegjXwBmL0qGiPGDLnKLpUxmgyj6bQq1NuvSRh8c+ltBZnYewE5rc31/wVLZhcjC1Sr56llAaUsoxK/1nbDuH9BmmivMdKcgUPUK7NbkNvN5ZeoLaLimeRecp2qlCb8KS5qzzZynDVBT9G/InyCqL1YoUQGqKV6+bg==
+	cv=none; b=HYp99UG3bBBci03QX5Ov+tas/nMJyoncwxg/js8j+El8RZMwSzA/LVBTqQ3nY0Gd+XJbKdj48lCnMzyAwXR8uy79VwBqy05c32F5RAJyesmBlODM6fd6y4LETGHLa97LqHnzI2CGug1+sO3pVFmYj1O5Lk7CW6N5wldrio06jJbo2U+PfzrxPVbagkopqWwLdW66ikCZWrc38C6KpRK7WMQyX418fuzcsJUEJIC7yhfYT5xdKHVes2FoDuIQ9Z1MjU6LVvMD+peBcfv3aL5gIqWqV8JPQ2X4Ezf/6mV6dCbPCjkShK1CV7NSr5YZvpe39bogWXOEDNfsgY9nSUz1xQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1796369458; c=relaxed/relaxed;
-	bh=MVTXOIHzLTcZXFdF3HvGCxl3S0VskmQrsJPxiFE5y34=;
+	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=UN6n1Tb0gXBSzqRYU5yw19TR/IlUVphlZhKkVnvD/wPPjAWfgYU17KBIQqUt/VC4K5KcOCZWUvrKRvKO2eUsYcRqbV0PM/usiBca48gRXDAn5OjiEf/YFbIFyguKrw93jV45aAciyWCTFFZ6gmlf7SX0+AAvGjPSO0iat3qm/XmfDPU+63u/N23FzHQIYgFfUi2avhtLr/A5NDuMJ+SXhB0Fp66MYZVR3QUVCRy4lR8gSE4WhbLdlFthz3OjliUm1BN+d+/C0rK6cLwH5MUp5pIGVqOMA/0C2cvuWkeUUrALeaUtIpwvGo8wHifJxyAffoEyK+jTAr6jf5keiEMYUg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linutronix.de; dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=x3eLvFn+; dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cz/jm35y; dkim-atps=neutral; spf=pass (client-ip=193.142.43.55; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org) smtp.mailfrom=linutronix.de
+	 In-Reply-To:To:Cc; b=CNCpGAtNzjEuoLqAI9jHS4czSV2SuP6aAqQIWUN8P5EPI800qT6i7rHi0VdM5irkck8C802wIA1TIJJGDxcw/kvo8JmEm7E5l70FIl4gaG9qWZGgNfR6tQogxEerR0RjVxD/lcCQSATxFuX/7MWRhE4QgsViNr/U3fCKMzAZLy/Lrj0ztceGT49/XEt8aQn+5AQkp2dZUcz6tCeNr0MBlc6NDkfY5HZb/yaeTFSLoRGXS2cbMPZEqlQhzax++96VIvW93zinbJ4xTWDiWuUf2Cm4d/IGKuZ5eJRarz8n4Mz7x4BlKQ63rIZe8+uV0bxOuzrT4lmjH1hJFD5cARQBEQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linutronix.de; dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E; dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Zxn/KZ; dkim-atps=neutral; spf=pass (client-ip=2a0a:51c0:0:12e:550::1; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org) smtp.mailfrom=linutronix.de
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=x3eLvFn+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cz/jm35y;
+	dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Zxn/KZ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linutronix.de (client-ip=193.142.43.55; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org)
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linutronix.de (client-ip=2a0a:51c0:0:12e:550::1; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org)
+Received: from galois.linutronix.de (Galois.linutronix.de [IPv6:2a0a:51c0:0:12e:550::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgjpS0BFyz3bcb
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:30:55 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgjpS31fDz3bd0
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 18:30:56 +1100 (AEDT)
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020; t=1796369452;
@@ -38,24 +38,23 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MVTXOIHzLTcZXFdF3HvGCxl3S0VskmQrsJPxiFE5y34=;
-	b=x3eLvFn+dkH9mDWlXPQZBOa/Ta7Uh7zvI2xXk/BuuYBxgrNRuM9kLAVw5UnZgKsYBTgwgU
-	pO33HOLEJr7YCClOLKNyPmjKXEGqAYFfR6uqVOVNzIZQt7ODC7sqjdfrfSorqmnGDOl/q+
-	Mno6APHZMsI9k2RXVcPPwARqoFHuNNEp0BHZQ1KYZRATPCEj9C6Z399uChaoCrbrRiPrke
-	kVgu0GlETqvdrinU8OikqAEqemkYCBIiW2dGf9V6KRLAdTqoo1UdoqcJyyuQHKZTpiqrDx
-	I/PQq91pc4qix6XnW+c8ICsKC5xV2qjZCdSnWi6FBbi22GGe2xB7Fp2jqp1gzA==
+	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
+	b=FPmb3o6EO8sxfPofGI646mVNhpzjpqnAjGtKyej71uXIrQhwzyt5Cb2S55XTkw1YU6QR31
+	8sodCc7j5ySG68b+H1LsSJh7P+IOy+xRBIq8DcoYiZZlfGoriPLbm+pEZyoG5fe4cR5mzY
+	NMstGT0ofXJBLfHnQlSDtVSMAOm1+0ChrUOAxdZInj2rZ7yyqbGWrtzBtXrn9C2z0JaD5r
+	hbkqy/vemeCsL9/LOzYKpNi690e6iBRxLPxx6Fe9tUganH3Dg8KgoyuVKydVIu/nRR5iN3
+	0+bVmlcdVLArD1+ZsGi9FFNewQtZvw1lruXIAivI3mE3/+wFmJvg4ZuU426jCQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020e; t=1796369452;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MVTXOIHzLTcZXFdF3HvGCxl3S0VskmQrsJPxiFE5y34=;
-	b=cz/jm35yt4DAyfb0DK7txCtDF+ACuMLCfQ/Xvj8fShShAPHjinXk+N9v1nkPHRgJpVaO5/
-	alT63MDHG4qeOCBA==
-Date: Fri, 04 Dec 2026 08:30:35 +0100
-Subject: [PATCH 8/9] s390/vdso: Directly include the generic vDSO
- implementations
+	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
+	b=I/Zxn/KZr41/ExQKYDoR8YVGwyssuSm/bFKIrdzJWBECxZ1CLjLjYFXTw3n3UGjU0mF1Mw
+	Z6AE5VtoZwil91DA==
+Date: Fri, 04 Dec 2026 08:30:36 +0100
+Subject: [PATCH 9/9] vdso: Drop the old inclusion machinery
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -71,7 +70,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-vdso-generic-include-v1-8-8f4ed31bfbbd@linutronix.de>
+Message-Id: <20261204-vdso-generic-include-v1-9-8f4ed31bfbbd@linutronix.de>
 References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
 In-Reply-To: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
 To: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
@@ -81,11 +80,11 @@ Cc: linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org,
  linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, 
  linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369447; l=1454;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369447; l=940;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=JnGOR5wxBu2+iTye6zNKrBN6FfyPJ7tt7LorDpwShBw=;
- b=Gh8oLyHCQBTRV9H8Gfv2Uc+94wl5JgOn/yxA2FXTyL6Zivs2qLn1Buip9+GJjOo0Fi1Ysgji0
- LGDOFl2nXVbA94USXpV0b/VwasIbUZS087PtRFdDG/uFulg5TcpOuXr
+ bh=IfXcrhU1ofRFzs4gxXq+r0Md0wfWBE8lh1+UpnK7xfI=;
+ b=dqQGpccIvixgvbjlHLDVKqWaHFEnMGW3O6QTbl/zh9wEbHIYe8q6lHFtMa9vndqA5bFGx0wQy
+ hbWkGIRoc0yDKUsBM8p7/FgJNX9XZ5K8XJUkCG0dYWTbiK31irLZTk8
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -95,47 +94,29 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The inclusion of the generic vDSO implementation through compiler
-arguments is complicated and non-obvious.
-
-Directly include the .c files instead.
-
-gettimeofday.c already used this pattern.
+All users have been replaced by direct inclusions.
 
 Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 ---
- arch/s390/kernel/vdso/Makefile     | 4 ----
- arch/s390/kernel/vdso/vgetrandom.c | 2 ++
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ lib/vdso/Makefile.include | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/arch/s390/kernel/vdso/Makefile b/arch/s390/kernel/vdso/Makefile
-index 54bcf2984ca1..8c43fde99151 100644
---- a/arch/s390/kernel/vdso/Makefile
-+++ b/arch/s390/kernel/vdso/Makefile
-@@ -10,10 +10,6 @@ CFLAGS_REMOVE_getcpu.o = $(VDSO_CFLAGS_REMOVE)
- CFLAGS_REMOVE_vgetrandom.o = $(VDSO_CFLAGS_REMOVE)
- CFLAGS_REMOVE_vdso_generic.o = $(VDSO_CFLAGS_REMOVE)
+diff --git a/lib/vdso/Makefile.include b/lib/vdso/Makefile.include
+index cedbf15f8087..25aa53cfdc3b 100644
+--- a/lib/vdso/Makefile.include
++++ b/lib/vdso/Makefile.include
+@@ -1,11 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
  
--ifneq ($(c-getrandom-y),)
--	CFLAGS_vgetrandom.o += -include $(c-getrandom-y)
--endif
+-GENERIC_VDSO_MK_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
+-GENERIC_VDSO_DIR := $(dir $(GENERIC_VDSO_MK_PATH))
 -
- # Build rules
- 
- targets := $(obj-vdso) $(obj-cvdso) vdso.so vdso.so.dbg
-diff --git a/arch/s390/kernel/vdso/vgetrandom.c b/arch/s390/kernel/vdso/vgetrandom.c
-index b5268b507fb5..dd7e0fd50d44 100644
---- a/arch/s390/kernel/vdso/vgetrandom.c
-+++ b/arch/s390/kernel/vdso/vgetrandom.c
-@@ -4,6 +4,8 @@
- #include <uapi/asm-generic/errno.h>
- #include "vdso.h"
- 
-+#include "../../../../lib/vdso/getrandom.c"
-+
- ssize_t __kernel_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state, size_t opaque_len)
- {
- 	if (test_facility(129))
+-c-gettimeofday-$(CONFIG_GENERIC_GETTIMEOFDAY) := $(addprefix $(GENERIC_VDSO_DIR), gettimeofday.c)
+-c-getrandom-$(CONFIG_VDSO_GETRANDOM) := $(addprefix $(GENERIC_VDSO_DIR), getrandom.c)
+-
+ # This cmd checks that the vdso library does not contain dynamic relocations.
+ # It has to be called after the linking of the vdso library and requires it
+ # as a parameter.
 
 -- 
 2.56.1
