@@ -2,50 +2,67 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115A2606A336
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 09:41:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A67606A322
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 09:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NVsEVath
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgmhn2gzTz2y2J;
-	Fri, 04 Dec 2026 20:41:13 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796377273;
-	cv=none; b=lEyKyCnxcJ3xLKrjLfL3Kkz2SvbpfCT1JppozOMN+3lOTdeqbOgR6IOycA9P0acVCfRm2go0DI2wLl+UHIrcxb9SRGRhRLdSKWtjusatghW/og7Y4kL4qh2lDiV190afqoxCf4rjYc6H6HgBGaRmevQH+0Rsro27UGBpejYbJ+zRJ7hlGzqVV/j+6nCBvLTOOQY3kW8fzD6sTDZleub6IXqWky1oTM+UJMCmodvsC30u64q0U9PzLqtNPCO5cHclPqV2ER5vdvVMG8ufiGPKs7e39y7BgLPnQcgALLzXxLaUK2nSVU4Kwy0D1hyX0su5suYQk2BE6XDsVsg7/vNXFA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgmjm15ynz2y2J;
+	Fri, 04 Dec 2026 20:42:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::ea"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796377324;
+	cv=none; b=Qaw/8gy7cZX8rs4Bwm9Npbl4GgyJnwZ4BXgxJYgxQcBo+UvLm3inZI14sINuz34ozWuZkRhVmm25Y93xQaFAYKzUSn1J+pO3qdcbGp2Us8WJM7D/URZIKmtJekhKsX4ew/kf19bdqvLp8ZvbiewZYYTxpm9G6JbzIRmeNWHzHcPqybSIjr9AYsiGMeqaz0tEz/glqCbu8OHi7JCdvTDMGFbmDnwL37Tx5dSnHNpcNj/HCCNJvoWpzxDADAFpdPif9Yu8S1XTkzrAAUY1HojLRujTPafnnTyA9QUBNNOktrfhxdwqi3x7m6sjh0EnBK3e7itRo3r8OGdaMZQYg71Xqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796377273; c=relaxed/relaxed;
-	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=QcftiyZX/ZbeR3va0bQuyDzDUe6I3D2Nb7rdfOPMYsklR5c+YJbRBj7/WHdqE+ALhjNwHyGXxnY4+trb6OGW4oFaXs+MnbGXSoExGyXeupQ0hZK/ZnDr1n9G2BH0yoSPyroftEV76lFESttyq1o2F32zmzq/yOnHI4C4OGil93eTRG7ZxOxWSSVeTEFnkLglfcC6ddsyA+KOqS+4a700baC5J7Ggd6QWMDTf2TwadGwSZKeMJB32jCbjEDPGLZvmplJb4b9N14RCVA8Kh1fqYl0v5M+XcO2SKzu1uslCmkkmUZJRYKtuUhgw6CcHs3Vti0JVOOPo/e9nq7qXKQPA3A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796377324; c=relaxed/relaxed;
+	bh=UKsODTvQrlyrAdtuBDyVNp3YxDcbaetXi9Brja06HIM=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=L4/uYutjbBIrtY41o7uKNhhuECGjUjI4hF75wSSujViA4xugl9+ZvL2RvFR2hA41l5Fb5WJqhSVOLHUDFiIsiBxnPaMqxn4Rk0Y59Iw61FPfRUuTiZ5kCMZ3LC5wNATudQU2Go9wxt9YsDYufhLl3dOeUmUQ3oNbn1JJ7Ia+84tYpnqWJZBgGttE9edSqvZokgrC7TFcFYWQHXAwF2OQim5pESFzOhcN4Y2kjo/8eNxQJVHswBz0j7ENehNUBcgUTEq7QoPj32ErdD8kTayq1c1SxGEouaDM/va2L4PBMJMJ3bRjZytlFyy+Kk9HOP6k987eHxJgP9lT2e4KO3K4+g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NVsEVath; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::ea; helo=mta1.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NVsEVath;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::ea; helo=mta1.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta1.migadu.com (out-234.mta1.migadu.com [IPv6:2001:41d0:203:375::ea])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgmhm2JVXz2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 20:41:12 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5B27F40DC7;
-	Fri,  4 Dec 2026 09:41:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60F81F000C2;
-	Fri,  4 Dec 2026 09:41:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796377269;
-	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LU7nF7JBpyj01lraF4xUTq0JhPQaYVATObGnT/QL3N5hw1J975FgQhnKLNAKWFXt8
-	 o6vH/IS9s9up5CzFnQ3yYdDKTUlV+1AR3T5sIbxE9iTd6js2pYSFa9/n3tnfEJuu1y
-	 wxGbFcnpzZwZb5R/WbtB3ImvmSbRzJeSs42yI98fQBJotaeWnSYPfhRR/OG/n26qza
-	 LyJhXdyektUEgEEsXokUTxblwQDga1UXgkedVMy2zuMJ++Ssxg+7+rk+yCLHBWraow
-	 YwOOFQukjd0WFxZArLvps78078bzPY0GGnBiiWHQdPvDwpp0R7ZnplCkBPij0Y5uh9
-	 jnz5XtnYGVnTQ==
-Message-ID: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
-Date: Fri, 4 Dec 2026 10:40:58 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgmjj3SXhz2xmV
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 20:42:00 +1100 (AEDT)
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+DKIM-Signature: a=rsa-sha256; bh=oYm3qutTa78PG9fQd+KSbYFApmuMsp5Jj7vp5JKQuRk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796377302; v=1; x=1796982102;
+ b=NVsEVathmW6sQ0kaQ5CIcNcnFTSqDVlDL2XdxDerO3YgLfb+U8Ofdt0LUjItD2lUEq8ANdM0
+ gQW+yR2tFJD+8uxeAYRguqSFPf19V2rdPq4h2tG8LhUTI6xowjUZp3/ZcU8G2VaWCc6kKODgg5M
+ xDjR3+ynxUUajF5TxzoBhbhM=
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+Received: by smtp.migadu.com with ESMTPS id 80deec89a8dd66b4;
+	Fri, 04 Dec 2026 09:41:41 +0000
+X-Mizu-Trace-ID: 80deec89a8dd66b4
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: songmuchun@bytedance.com
+Cc: akpm@linux-foundation.org,
+	rppt@kernel.org,
+	maddy@linux.ibm.com,
+	muchun.song@linux.dev,
+	david@kernel.org,
+	mpe@ellerman.id.au,
+	ritesh.list@gmail.com,
+	aneesh.kumar@linux.ibm.com,
+	pavrampu@linux.ibm.com,
+	lance.yang@linux.dev,
+	qi.zheng@linux.dev,
+	linux-mm@kvack.org,
+	linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 6/7] powerpc/mm: remove radix-specific vmemmap PMD overrides
+Date: Fri,  4 Dec 2026 17:41:32 +0800
+Message-ID: <20261204094132.69914-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261201115651.3400202-7-songmuchun@bytedance.com>
+References: <20261201115651.3400202-7-songmuchun@bytedance.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,81 +76,78 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-To: Mike Rapoport <rppt@kernel.org>, Heiko Carstens <hca@linux.ibm.com>
-Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
- <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- David Hildenbrand <david@kernel.org>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
- Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
- <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axF9BESVLl_aMnLm@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-
-Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
-> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
->> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
->>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
->>> inittext section writable").
->>>
->>> Remove it.
->>>
->>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->>> ---
->>>   arch/s390/include/asm/set_memory.h | 1 -
->>>   1 file changed, 1 deletion(-)
->>
->> I'd rather keep it, since it would be useful for execmem_force_rw(), which
->> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
->> set_memory_rwnx().
->>
->> set_memory*() calls are quite expensive on s390 (I guess that's true for all
->> architectures). Collapsing calls doesn't seem to be the worst idea.
+On Tue, Dec 01, 2026 at 07:56:50PM +0800, Muchun Song wrote:
+>PowerPC radix vmemmap population has private implementations of
+>vmemmap_set_pmd() and vmemmap_check_pmd() that duplicate the generic
+>helpers in mm/sparse-vmemmap.c.
+>
+>Remove the radix-specific overrides so the common helpers are used
+>instead. Since commit 4edd70ee6a7d ("mm/sparse-vmemmap:
+>flush_cache_vmap() after hotplugging vmemmap"), the generic sparse
+>vmemmap code calls flush_cache_vmap() after vmemmap population. On
+>PowerPC, that provides the necessary ptesync.
+>
+>Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>---
+> arch/powerpc/mm/book3s64/radix_pgtable.c | 26 ------------------------
+> 1 file changed, 26 deletions(-)
+>
+>diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c b/arch/powerpc/mm/book3s64/radix_pgtable.c
+>index 23deabb53e09..6558fc74483f 100644
+>--- a/arch/powerpc/mm/book3s64/radix_pgtable.c
+>+++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
+>@@ -978,31 +978,6 @@ int __meminit radix__vmemmap_create_mapping(unsigned long start,
+> 	return 0;
+> }
 > 
-> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
-> added on x86 and maybe others as well.
-> 
-> Since the rework is going to be slow, I can take it from here and post
-> a more general patch that updates other architectures too.
+>-int __meminit vmemmap_check_pmd(pmd_t *pmdp, int node,
+>-				unsigned long addr, unsigned long next)
+>-{
+>-	int large = pmd_leaf(*pmdp);
+>-
+>-	if (large)
+>-		vmemmap_verify(pmdp_ptep(pmdp), node, addr, next);
+>-
+>-	return large;
+>-}
+>-
+>-void __meminit vmemmap_set_pmd(pmd_t *pmdp, void *p, int node,
+>-			       unsigned long addr, unsigned long next)
+>-{
+>-	pte_t entry;
+>-	pte_t *ptep = pmdp_ptep(pmdp);
+>-
+>-	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
+>-	entry = pfn_pte(__pa(p) >> PAGE_SHIFT, PAGE_KERNEL);
+>-	set_pte_at(&init_mm, addr, ptep, entry);
+>-	asm volatile("ptesync": : :"memory");
+>-
+>-	vmemmap_verify(ptep, node, addr, next);
+>-}
+>-
+> static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long addr,
+> 						     int node,
+> 						     struct vmem_altmap *altmap,
+>@@ -1053,7 +1028,6 @@ static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long
+> 		if (reuse)
+> 			entry = pte_wrprotect(entry);
+> 		set_pte_at(&init_mm, addr, pte, entry);
+>-		asm volatile("ptesync": : :"memory");
 
-RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+Cool, no more per-PTE ptesync :D Worth noting that in the changelog too.
 
->   
->> Something like the below maybe?
+Feel free to add:
 
-Yes would be nice to just do like for set_memory_rox(), with a fallback 
-in include/linux/set_memory.h
-
-Christophe
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
