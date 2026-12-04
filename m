@@ -2,62 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2442606A332
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 12:17:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359AA606A33B
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 13:44:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgr921h6Qz2y2f;
-	Fri, 04 Dec 2026 23:17:26 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=144.76.133.104
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796386646;
-	cv=none; b=dpseNERMN3RqlLt5llv2nDHizCOvmEeazGMx5DBkCEybo5QHXf8Y6x3wyikj0uFmuNRM0Dmo05areiIe1LBp2n4m0oMp2NJa7TA6CFdKYEg9uMq8QDkegD5/J2CELozUDveNizRwwrXzi7rhfXwHlM4zbsUJbUKB5du1w9N+yZSBIL3WAtgj5MCOPGl+sezxtFzImmyX1raMAahbzw8uUrpbtGoJ17OI/JW2aIygA9uqcTJl7ROSCwAbWQuQetnZkq23vRkKHjE+dOxhRK6b8ayK/l1Z6Jo8vKrzlCKkK2qew917DMzE/1vfeihAbtFLqN03fenbwrEwqnjkzSyjNQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgt5F3Ws7z2y2f;
+	Sat, 05 Dec 2026 00:44:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796391857;
+	cv=none; b=aUn7jfmKhTm6B8eVoLkvvQmEYZN+Y9qJeA8BTJCrw/sNhksi43suILi/Sa5nP0YmapePW3Eg+b7XINrRalTDDCOVH8neC5jP3dgcucW7DCpZa0Nxpy+H11p/KTypYGs0K+8uS6PyFXblZlaDs9tFEpkomhSxrr+qHToxRSCsrDmQs0iS3B8F581dd1YicQ4+uoCNpeYxwCzkmh4c//6+EeDEg0k9k6tWo0VAGtaoVQ5jU06W13LYE6x1yzruLWUAbV2qGva3HgA5KfIp1pIscjWZkcsWYMsr2dHCKsEJHbeO1vPwkBzCQspy/+OA8i1f1/Z7r4Djzm1Ni3UZOqdOHA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796386646; c=relaxed/relaxed;
-	bh=HsSL0dNVgFyhwKDcqnqpCfcbtzGsxtEHom96x1UNREs=;
+	t=1796391857; c=relaxed/relaxed;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=RaD+ohg+1aGcZq4exd9oLHpksohQKPFexLlBkGHmjflI2q5NNqGnsgbWvN/s0z6DQSiFy5RhWO4Xix4vPQJfVeJ44MpATmBhLFZYLJD7o9blTstqPFMSeqhcsEVMCFW95AK5w8JUrJQDmMEruXKfpE3TCgLlWIb0ysdS9Nl/W8zmNeEii0Y1xjdR9df5CP1ssP/STx5ZwoRUWSmxtmEMZtTOvmQ9tzu4FmHyuP/kHogVAKFMy//e/h7k0D3Zl9CkjUctQHTRGjVkvCvyD7l9YxRQhNGBEM7CWSQq/AHz/78anhoX54OYjIgkfg3FGvDqrbmivm4JUgSbXfp4hkUeww==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de; spf=pass (client-ip=144.76.133.104; helo=mailout3.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org) smtp.mailfrom=wunner.de
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wunner.de (client-ip=144.76.133.104; helo=mailout3.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org)
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	 Content-Type:Content-Disposition:In-Reply-To; b=Br76K/kiemICehDXlV6SnQmlfEgJ9YZfclvR1yNP/Ip5bFJexp5bwfHLwagg0pI+MvBhStNAGtbZ+rzonS3g5IP4ID+aBiht3kyOnvEmaj60OPiJgLEp1VrnLKvEv86Xd74siFenPwM+UO3OjrIVV1W9qHZjIO7eNVKRBxfe9MZEWLH1J6b6qSdhzu4p4+l34TiSkth7LtdaRURSlbM7hlPl8BpDxfF3qOxtpbFJGRFiBGv/g41iEoTvQFaEk/p0eC7Z9SxiRs6x1tOm2+muQxVSAFhUt5yBJ//DXCxXryC0lLN0kziDvke4I24YwkA6iFl9rQ3P7dFgbUu27rqJmQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linutronix.de; dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H; dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl; dkim-atps=neutral; spf=pass (client-ip=193.142.43.55; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org) smtp.mailfrom=linutronix.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; secure) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linutronix.de (client-ip=193.142.43.55; helo=galois.linutronix.de; envelope-from=t-8ch@linutronix.de; receiver=lists.ozlabs.org)
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgr913mqCz2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 23:17:25 +1100 (AEDT)
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 05CC7C91;
-	Fri, 04 Dec 2026 13:17:20 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id BC679600E3FE; Fri,  4 Dec 2026 13:17:19 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:17:19 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
- capability registers
-Message-ID: <axKvTxQBpof4aS5u@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgt5D3Ycxz2y2J
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 00:44:16 +1100 (AEDT)
+Date: Fri, 4 Dec 2026 14:44:06 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796391848;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=HTi9oZ1HsGvWtMd+8OgezOGOaUdGfaCTQBb2oYIwQx4TR2jkxKdO7f7GUrTTxtwKdbmCz4
+	fn1CeovbT6v1nm5mjPXcUmOh6A9qRTw597QJsPMeMpVfZEOs3AjMVRw2LPwdSCOpmICYNX
+	g/1KDG57mgkZydb7qGLWyVEW+Dv73e0/056YQ2RYERWwe3kONeWSGkRlvHc4dXMnDnnWLD
+	qhsX9n22885eynD4a8KApkgzHdZ14HqM9/izXJ2GaMyZa/xEaGRw2o2Gj1hsuDZTWQW/aR
+	QRE+XZCOJ7B6nwS/faLPTd3aCf3MqDMTcfIqyaoByPScyfZ+LslcWJeT+6puAw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796391848;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=hVCYbynlY0kPX/oaWYt8RKgfXuLShOe6S4LylUHt9aMdTEJ5ln/4tbhtmnSqz68US2lBfb
+	wXTTr5XNU5ZEa9CQ==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-mips@vger.kernel.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH 5/9] powerpc/vdso: Directly include the generic vDSO
+ implementations
+Message-ID: <20261204143910-6ee50294-fa7c-48aa-9255-efd93d548322@linutronix.de>
+References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
+ <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
+ <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -71,65 +78,58 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-3-dmatlack@google.com>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
-> Embed the bitmap in struct pci_dev rather than allocating it. Every
-> device needs one during enumeration, so allocating it separately saves
-> nothing and only adds a failure path that every caller has to tolerate.
-> The values remain the one allocation, since their number is not known
-> until enumeration is complete.
+On Fri, Dec 04, 2026 at 11:28:19AM +0100, Christophe Leroy (CS GROUP) wrote:
+> Le 04/12/2026 ‡ 08:30, Thomas Weiﬂschuh a Ècrit†:
+> > The inclusion of the generic vDSO implementation through compiler
+> > arguments is complicated and non-obvious.
+> > 
+> > Directly include the .c files instead.
+> > 
+> > Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+> > ---
+> >   arch/powerpc/kernel/vdso/Makefile        | 10 +---------
+> >   arch/powerpc/kernel/vdso/vgetrandom.c    |  2 ++
+> >   arch/powerpc/kernel/vdso/vgettimeofday.c |  2 ++
+> >   3 files changed, 5 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/arch/powerpc/kernel/vdso/Makefile b/arch/powerpc/kernel/vdso/Makefile
+> > index 0d1a49529885..386eb3778934 100644
+> > --- a/arch/powerpc/kernel/vdso/Makefile
+> > +++ b/arch/powerpc/kernel/vdso/Makefile
+> > @@ -11,19 +11,11 @@ obj-vdso64 = sigtramp64-64.o gettimeofday-64.o datapage-64.o cacheflush-64.o not
+> >   obj-vdso32 += getrandom-32.o vgetrandom-chacha-32.o
+> >   obj-vdso64 += getrandom-64.o vgetrandom-chacha-64.o
+> > -ifneq ($(c-gettimeofday-y),)
+> > -  CFLAGS_vgettimeofday-32.o += -include $(c-gettimeofday-y)
+> >   # Go prior to 1.16.x assumes r30 is not clobbered by any VDSO code. That used to be true
+> >   # by accident when the VDSO was hand-written asm code, but may not be now that the VDSO is
+> >   # compiler generated. To avoid breaking Go tell GCC not to use r30. Impact on code
+> >   # generation is minimal, it will just use r29 instead.
+> > -  CFLAGS_vgettimeofday-64.o += -include $(c-gettimeofday-y) $(call cc-option, -ffixed-r30)
+> > -endif
+> > -
+> > -ifneq ($(c-getrandom-y),)
+> > -  CFLAGS_vgetrandom-32.o += -include $(c-getrandom-y)
+> > -  CFLAGS_vgetrandom-64.o += -include $(c-getrandom-y)
+> > -endif
+> > +CFLAGS_vgettimeofday-64.o += $(call cc-option, -ffixed-r30)
+> 
+> Maybe it is time to get rid of this fixed r30 workaround ?
 
-Pardon for being dense, but I don't understand the last sentence
-in that paragraph at all.
+Sounds like something for you PowerPC folks to decide.
+To me it looks reasonable.
+LLVM does not support -ffixed-r30 anyways.
 
-> +++ b/include/linux/pci.h
-> @@ -334,6 +334,35 @@ struct pci_vpd {
->  	u8		cap;
->  };
->  
-> +/*
-> + * Reservations are tracked for the largest configuration space a device can
-> + * have, since quirks can still change pci_dev.cfg_size after the device has
-> + * been enumerated.
-> + */
-> +#define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
-[...]
-> +	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
-> +};
-> +
->  struct irq_affinity;
->  struct pcie_bwctrl_data;
->  struct pcie_link_state;
-> @@ -521,6 +550,7 @@ struct pci_dev {
->  	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors */
->  	u32		saved_config_space[16]; /* Config space saved at suspend time */
->  	struct hlist_head saved_cap_space;
-> +	struct pci_saved_caps saved_caps; /* Saved capability registers */
-
-A few thoughts:
-
-* The first 64 bytes of config space (the Type 0 or Type 1 Configuration
-  Space Header) are already stored in saved_config_space[].
-  Yet saved_caps allocates bits for those dwords.  It would be nice
-  to replace saved_config_space[] with the new store for consistency
-  and to avoid wasting those bits in saved_caps.
-
-* Conventional PCI and PCI-X Mode 1 devices only have 256 bytes of
-  config space.  Can we somehow avoid allocating the extra
-  (4096 - 256) / 4 = 960 bits = 120 bytes?  Or do you think that's
-  not worth it?  If you think it's not worth it, maybe document that
-  design decision in the commit message?
-
-Thanks,
-
-Lukas
+(...)
 
