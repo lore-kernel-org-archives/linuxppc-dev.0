@@ -2,102 +2,101 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A39E606A322
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 04:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F8E606A33E
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 05:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F/6buP1C;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VfeWFDbj
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RBLlBYmP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KQ6YjgbD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgfRh5Yypz2xns;
-	Fri, 04 Dec 2026 15:59:28 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgfY86g41z2xns;
+	Fri, 04 Dec 2026 16:04:12 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796360368;
-	cv=none; b=FOxIeLuliOKme/cx6B6b1I0D98SlGDYMAr1pFMyuRijZgo4gjKvSFMcLk7/DXPTZGedR8MqkCzvx2Dd5a+X9z4pa4D0cb/qVJIMdcl6fLVwNqXd03WKBlssZqiloIpIlOefCJaR2Mlrz05v7InTNiLgzu/4VLTpULWiNj/A8KTLJi7qDqsJ5csOe4njnUb6tFSgbk8+FiaZJSPB6b5zBiLYejnj+dwKN8Jkuvd5taSDyBvafk7nyM5OTOZnuPRLX8CUQKdwdjBx9lKpXl5cuFc5KCv8Y7r7tgziYsMeFsdlyFz19XyF03ZJpPuiy3RmRUWkMbkusbLxo5QTkHBiEmQ==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796360652;
+	cv=none; b=jZTSz6Jz2DjcmKTsZ5Mvymsh70ToorFcQERCWC5LyZxWZl2ku7T2j5jjHMZ5Xarc2wzg+skua+flFLW2f/5ZhLUrSzVUZUIqSrR4jXagyfHDSWxfQD+GRCX+NaKZBaXUQ7bsNCaSohydZ5L+nI+MCV5ZM4a6JuMEvJOfNDC8+F0griI8Kp2pDlEa/CosO4FrvZP+alLjrl7RuQza9QfDui8TKEZm1xp8tmXTDFCa9RcnhZLNSKAh3Av6fPjohsdCEwbhL39B+ZQva5x8eDUrlGjnJX32QtT6zOcjvwqRfxVX/jbwZo6CFXQUHL0rtWlYWTR2tfgIOOCVTPsMKwMwXg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796360368; c=relaxed/relaxed;
-	bh=qAyjfXh40SXG7gwpGDZEsGd0nMY78zDd2eaNBF1bOfI=;
+	t=1796360652; c=relaxed/relaxed;
+	bh=1zIbO8LpM+9hLSQ6AqqFfnJtQs6FM+9umy6tu+SDCH4=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=g9IV3OYeh/TApCEGub2dEb6vEuAeLrf7wUL1tVoiKkYthRPOy349t5jGEsjSdFQjY3VOwV4qnssiM4Mq3xCmNeZVCUHc9g625vJZDfkKp4+lbVHLf0xcHOKRYwSWPMlpBMqPpWjj5MnbDdMcYIBdDnlk5Pck2rNWsAJtXshfcVBY9vmW32h3NmSkbVsVRA43cvj4SdJ1qUFeIIJQBJj2ogW0YZcYvC8yMKwIS91/IWYXpjs2fSu03VbgVacM399b1E+yPqkGrvb4sApR5oPd9xR5k16q+7NNP0TLnvQMqiWTAYoFpcTHgVXSnGI8PwH4rF6tsLluSQfV960NeFzHOw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com; dkim=pass (2048-bit key; unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F/6buP1C; dkim=pass (2048-bit key; unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VfeWFDbj; dkim-atps=neutral; spf=pass (client-ip=205.220.180.131; helo=mx0b-0031df01.pphosted.com; envelope-from=zhongqiu.han@oss.qualcomm.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.qualcomm.com
+	 In-Reply-To:Content-Type; b=BkTgBr4TVcDE7Ig6bPrRqcY41eMgqjjAZg49pO8Ag3hsecHapJ4uivQr7qEhu9ZAs1IV73jBbMR+E3LtvIRa9aIxKMX/87LyjNyfOFhzoVdrn+ZMVRPhDSTyOdvgnwCSAbrA7MvgXu4QIeJ6viIs8a9uzNF2cP54/G5bT/wiqwqDx+yUErO+b0sT65U7D53ljYszlmP5eNFm1TSTjbSA3b1iHkQnw4XT297unWmDtSQqVF8Jr4ijWYrPQOe0/8dxuM0z5wUz6WRI1YU39/nBnYqE0vfkUShF8xXoPKh4CRtlPaHjd26WompV8FRYblEOArdzHHSlvnZ+59fv7HzFKg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com; dkim=pass (2048-bit key; unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RBLlBYmP; dkim=pass (2048-bit key; unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KQ6YjgbD; dkim-atps=neutral; spf=pass (client-ip=205.220.180.131; helo=mx0b-0031df01.pphosted.com; envelope-from=zhongqiu.han@oss.qualcomm.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F/6buP1C;
-	dkim=pass (2048-bit key; unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VfeWFDbj;
+	dkim=pass (2048-bit key; unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RBLlBYmP;
+	dkim=pass (2048-bit key; unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KQ6YjgbD;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=oss.qualcomm.com (client-ip=205.220.180.131; helo=mx0b-0031df01.pphosted.com; envelope-from=zhongqiu.han@oss.qualcomm.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 2627 seconds by postgrey-1.37 at boromir; Fri, 04 Dec 2026 15:59:26 AEDT
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgfRf6D30z2xjM
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 15:59:25 +1100 (AEDT)
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40l2373060840
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 4 Dec 2026 04:15:35 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgfY80j5cz2x9N
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 16:04:11 +1100 (AEDT)
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40kNTY2180888
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 4 Dec 2026 04:16:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qAyjfXh40SXG7gwpGDZEsGd0nMY78zDd2eaNBF1bOfI=; b=F/6buP1CrI3la3LV
-	ac+ozpN28jCtmIiEMxsQ13YCvTYsclDpSBkukxH8NDue4ue74EBkQg9SdoIH7vzQ
-	Rh3mDRlSZWmgtbJglfkzqDprCzw1MhLKlz2FSW+Xw+yoZQ8yAGagiMPEh9r1v22e
-	ZbUUOXIsk/NJoCgCACZ2C5Mo/qcE8FgyVuF/FnepQ+nRh/7yGur/3TmqSA5GAol4
-	fgp71zg4YxAYknW0byKtbztb4fcp9KlWr+tYKMYpD/0gmx7vO7VFS/aUU4eQgw8Q
-	kUdIHHGTuXoGPybHoY5adbQo5h9yrssofUDc0XMwsnNylmKbhe55Pn0fYiwVf/LW
-	gG/OEA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg251egq-1
+	1zIbO8LpM+9hLSQ6AqqFfnJtQs6FM+9umy6tu+SDCH4=; b=RBLlBYmPxotYJalv
+	wxLm3DQi0PgMUakuVMK9m2RbU+T05RouB1AJa03ffbl+48RoiByvusxKSnMCMsOt
+	ogxEwiEkcUeTEDCeLNy8BHWma0ep9ZtZefu9qB7i4eSe7qxXNVfzHA8QGOF3Q0Xz
+	RRop4zE5g3ogGuPcD8IT7d1ngV+IdPfCCO0kQZDPYaqU2tvk0us2n0opaA4quw3k
+	MZXlK1GRe+Pl6GwbNdFyNanHB/vn2F7vqk0I9Tv2kv8mNYZwKLiNFCb4fJOoTDml
+	ls+IImdC20hmgN6QI5cc176eKz538HoX3oEp/8xopuP8CzP75zE1g7xSlWpVbbgT
+	ID8JBg==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg21setp-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 04:15:35 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso466513a91.0
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:15:35 -0800 (PST)
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 04:16:01 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cddf142187aso354213a12.2
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 20:16:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796357735; x=1796962535; darn=lists.ozlabs.org;
+        d=oss.qualcomm.com; s=google; t=1796357761; x=1796962561; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qAyjfXh40SXG7gwpGDZEsGd0nMY78zDd2eaNBF1bOfI=;
-        b=VfeWFDbjfcy8TslUbU5c5Yr4eOzUkuExCdLr1jQiPsSuJxzDugEQfQBAP5+HHR1wEk
-         MxBx0cmP5Ow7oor6WvvbP+BY2c47eRMiFuyEFOB+Q/YoFNATJH4s247K1Qg1O7w+hNPd
-         CrKDBg7uzM9cC7S/z/dWoX9Bw7n7i8l+IQWb8eVLmfnukOcpPjCTgTwQTcpbUIcvbtlD
-         4CfsR2DUIvqXvmq+fXxoVPKPeTzelopDYV27j1s8WeRBaON9GDpkhQGIDDe2AVE04s/P
-         0GxYYZxGP1Joem9phtjG3u4QH9tzMelqMrHQf9YUNP1qq9vaHvKeq0vd5wCoIb8p6K3x
-         FO5g==
+        bh=1zIbO8LpM+9hLSQ6AqqFfnJtQs6FM+9umy6tu+SDCH4=;
+        b=KQ6YjgbDA6+1ikVIr+KYFF9QWfAT2RjzqavvFLXzvSh5RiJkyYy9M14bb0b/u7GPpW
+         ANLq+LfFJ9aPYj9UyUgXnT4InXKPhO6AFAv4OtaE0q5/hxjpS7uHmGfBT2XFhhIinI3b
+         X341TXoUfeKyJAVuJma1boCryiMdmwbSq1AJ2KixHV3h8dHssi5oIXulICiFmr2pMgSW
+         /0jOByi/L76z4D+4a27cC9S3d0yYuFG//LjpRst1SMLkZKzvsvGZESb/210j4u+NrwMz
+         ni2XVPAgbK9rntcE1nzZQz9iMBLWw2anfJa4GOSn/5z096+Yp/v3tlHhINEJx7v0R3PE
+         fZ/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796357735; x=1796962535;
+        d=1e100.net; s=20260707; t=1796357761; x=1796962561;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qAyjfXh40SXG7gwpGDZEsGd0nMY78zDd2eaNBF1bOfI=;
-        b=qnb1XJF4zCnc2bnwwhuHUwQ59KyI+2nyFvqW8UxVZedfdviK29cJaXPM8MQiPc5C5W
-         q410NHrD8kupyoY+9fkXPHoH2OYylBnzUID6/w/9W5fKEt0NOAN0uEefyTkK329b4vWb
-         +3wc9cQViHbXiDcfxIyj5BOxnyL6aGpezlh2EOz/uQECX4HYKzy9d4HIj1sKbeuDwEcG
-         tyW64hxvgZ6LrSWOxzkAIklcCUuM9c9tsnoSNE5sl75SmG1ueCMGBVIzNk2i2YWl6FaJ
-         2APshpxmMqDAofFPvsIWS5rmlFwS4tt5Gae+Ac6+xU1sFsEgqsSlTrZP1QdNQdKrb3fj
-         M1SA==
-X-Forwarded-Encrypted: i=1; AL+hErGIrn65UK8gtqBy0bdrv+qO0z0w2ELsx1chAwzqVRQkfssA+M4SXq0leGsqD4pVNaKAkHWZf6aMq4pQU5U=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/u2/NsJQFCjg1nAFyleQfQXPxuxmcJIESXnHUll1UqkRP1bVXX
-	bfT46jnoQPMObML/7ecvegerrIVFRp2rWzHoXd3r53blspFgrnPrMvaXRIvA/lBm+bVehu2RnW1
-	tExgohTkUkskzd/PrjfSbBi81aPvFT/UoOXdo5xKgc8TpaLLQPVNPSmu3yMBsk+0s4OOJ
-X-Gm-Gg: AZFdTZc09kkr8GcnmmmeZh3O5ImGu0Ey7r3zpvRzMDF0v2pcw81IpnN7YKpxomObygp
-	ZqeLfubjJ0Gq7xv5GDDk1U3OSHJomcpQ563d8vs7gJkAjIS/3hB+Lcup4NtztmrZW1dK/+YdDhc
-	MIszZKEtwNgBTklexrmfwMY6Q3QVn3N6DXMR4cCQInLsYtk2iBs0VhcAacjNPo7MR7YWyPHVrE9
-	qv0+T6pKVyWsxdnuhOVPLyz9OyIdv2GRkWZB58JTf3bFCwsHQSp2qFq/uaMNEKEz16ES5SDhZls
-	rpLRQPJO/kSRl+/bO7eXzrpvvqzs84L6P6Rgw2fkvEQotPEbEgkSu4JArATt2+BgmZuhSE1cLF2
-	3/gHNbkjNLuCV4jERXm5u89itP7MsgaJkU+ZxRkTfF89+y46eFrFuxq08MhJVkDZ6SBrSoofaE/
-	oJdYy8kkYmD2OtqBCcHZWXkNrKhohQqzHWuvBbMC9yrg==
-X-Received: by 2002:a17:90b:3808:b0:39e:6a7e:ee18 with SMTP id 98e67ed59e1d1-3b5e06a9360mr566749a91.36.1796357734732;
-        Thu, 03 Dec 2026 20:15:34 -0800 (PST)
-X-Received: by 2002:a17:90b:3808:b0:39e:6a7e:ee18 with SMTP id 98e67ed59e1d1-3b5e06a9360mr566717a91.36.1796357734150;
-        Thu, 03 Dec 2026 20:15:34 -0800 (PST)
+        bh=1zIbO8LpM+9hLSQ6AqqFfnJtQs6FM+9umy6tu+SDCH4=;
+        b=olZN4tlODWYD39dBZ3iWNORlwF4Gny0PH50FWyZeMCf/3NLfzSVmQa4zT8OR/lgErA
+         xX4KJKpCl0gvYoKjyFr7+xchwD0uvg4uGgEPWLLYcffcgSmYgLiZhGVGx/umNBSMRupm
+         To7C0q7M66xlVuL5fZN06SHvOLoN557XfrDBAFNWnTsWCoOMBcUm5X2qmsjE+apFRCw/
+         JQmYE/x4oKAg6usUUstiS63ign2x/6oK3e1+zCNp1l4NwyzxvHues1VNXsP4ayzj1Wcl
+         BR1SGb+3fCZLFtq029GOBGAYQDrUQJny6hH33B7TqSXtnDB+MWYqpkKhDRXq51PUzAqC
+         qJ4g==
+X-Forwarded-Encrypted: i=1; AL+hErH4iU2I3erbag5y7uJjLTk9e4m3WDqWHutvkkQp357C/uQeqmONlYzojuBRmASoNkV8vABueOs6aW4SoLU=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/+Mbe9BFzzZZQZO/OriAnubC/1aFmeHjEadW53UerBmXHBJ3j6
+	5dFdXCc6HVLGa6LvseU9XPOVRJMkNLikuK0KkeIB9XrKC28Zu+0gPLMAeoIu7meyIn/IyQ0ZXh0
+	u09+p1JzmmVPyd8mf8ysw1VITZbqmbINjywz9UjCSmT6aE2CCCO/xlyfheQVARsu/4WgA
+X-Gm-Gg: AZFdTZdNCd/fNK8LDyy05cfIZjrAHFhQ7DdSoxjtmksPbrXpbdwiPVT6KQA8zKqWELO
+	kF2Ex21FGHGWmAQkrfRA7/QwhKptc5sWCVlFFcgb7/YoykoVPJnlzEE+F+LS6KW1FlP4fPORQFm
+	AOHgnej0A8wxhmb+WpxifCZkSfBwhWv3lxL9HwVpOk4HlTJeaIdbgZF0Q/FC2OECxiCpRQGfXd3
+	nkhmURtlucXfUQWC3MRBX22nvLKnUHXWTDU1BOWKFnERp3lAI1l4rXRNbrqKfF9AiPxsYB7Jta8
+	duA8/nvi97hcHy7Ny8kgsmiUHXU7L1/uygmmitKRHBW0ZmqV/qBdthgbN1aAgOPGWvCeYRA4TiO
+	HY7sD2SbYGIeYsRaZVaf4bPcTblCOKKUOq20n3InP5vJSQfEGCeoX0aXyUOaffztFb9oLOkslGK
+	EqLW5fB9O6OZBOYA7C3wMEGKF+rQ/IMENraY7DvqhYTQ==
+X-Received: by 2002:a17:90b:1b0a:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b5e066f000mr587684a91.61.1796357760890;
+        Thu, 03 Dec 2026 20:16:00 -0800 (PST)
+X-Received: by 2002:a17:90b:1b0a:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b5e066f000mr587669a91.61.1796357760424;
+        Thu, 03 Dec 2026 20:16:00 -0800 (PST)
 Received: from [10.133.33.37] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm7415073a91.13.2026.12.03.20.15.30
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef80sm641499b3a.13.2026.12.03.20.15.56
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 20:15:33 -0800 (PST)
-Message-ID: <3b694d8e-b4c7-4e88-887d-15b9b5364213@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 12:15:27 +0800
+        Thu, 03 Dec 2026 20:16:00 -0800 (PST)
+Message-ID: <5e282484-9135-4d4a-a00a-2c5f44f13e36@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 12:15:54 +0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -112,8 +111,8 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] cpufreq: powernv: Fix use-after-free in throttle
- check
+Subject: Re: [PATCH v2 2/2] cpufreq: powernv: Free the P-state reverse map on
+ init failure and exit
 To: Haoxiang Li <haoxiang_li2024@163.com>, rafael@kernel.org,
         viresh.kumar@linaro.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
         npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
@@ -122,82 +121,104 @@ To: Haoxiang Li <haoxiang_li2024@163.com>, rafael@kernel.org,
 Cc: linux-pm@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
         Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 References: <20261203153943.1001030-1-haoxiang_li2024@163.com>
- <20261203153943.1001030-2-haoxiang_li2024@163.com>
+ <20261203153943.1001030-3-haoxiang_li2024@163.com>
 Content-Language: en-US
 From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261203153943.1001030-2-haoxiang_li2024@163.com>
+In-Reply-To: <20261203153943.1001030-3-haoxiang_li2024@163.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfX2jSUqz2fRe0D
- 1jOlXeucw4vb9S23FzFhhL7UNFDNix6FIXRAhPcOjxRHEpinocjB4k4D0COZKnA6hUK2YMwwfhm
- oZixE0LOGNkorSPXeXWcFA+3k6RDAlE=
-X-Authority-Analysis: v=2.4 cv=Z655j3RA c=1 sm=1 tr=0 ts=6b123e67 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfX2+SRSQw5TsTK
+ eZJb6X1F1DJMkCzdhDB58Cp1BjjwW9DMmMvb7CnJ/hmMl+4t72lb5k3u32Olld6uZBB7EuWOW7g
+ enV8uOeafeBMYa0vnjEF+Q4D5c7KHc5qGzq6YEZoZahCRadUQc3aO+0R+CAUeIASnJbI2GOyBMj
+ i1YiPNMh7KYqn4N15PgEMA74OzZowjAn4Gi3EswvwbD+JiiiJSMIvyjEou6clXIxgq9kpFf7mCj
+ QNZMUQQ7z4nERkm+zpdmDzopye4Jc7aAsYOp4V1/zeWhtkjGgqCSEmlO7qt6pRtY+B3agvNEtFw
+ jxs9o9BCoTGfZYPJfD3DcT5JQPmOr/pjR9pbkzl5swEyBaq7srcVI+bD1uR/vhXpxWrtPJAfnsl
+ euxQgAIa4/mVmqwPDaE6kD28Dk5USunxnxp7BBsaI0u0mcWjpKH41QG3SqWBjmhGi/HScPjxsoU
+ x8Km5J7O2WxCD7Ln/mQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfX90PFwITWyjuD
+ hTrJQQxt8BapSsb0Y5cxBZJ/8nklo3z07+f2NIfN3d733j3mV4RpF86AIPPglUi3nMFHtouUwpy
+ IJg4Iy+faMed8FwsQfIEJsPYSe8ns+o=
+X-Authority-Analysis: v=2.4 cv=Nr9E4MdJ c=1 sm=1 tr=0 ts=6b123e81 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=-AnA3wpcnkTWPmqygngA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: M12DJD_NyR4F13KcYV7qWt31LVsxGlcW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfX0SEyX0qkrixo
- pAkgqffvVfo/9+R0kMWD1c71/CeTLgDO2Ofl+vpMk1zIpLNEJwT24WNZbptBo09Ci9tspGQOKx8
- l3vg7gt1ZeCl+h7TSmBg1J0qfhAjVttjS6gTpW+wpffSqdnAFuy4MZT68jtgrSwKKhFaxKiQ57n
- A4TWcViDflSiBp3ni/64cMB3hg/C84djmZh1qw3QK1oXTwYj+9AB6uUFOjVz9L5ysUR6w6SZwNX
- xI2gM42btbNCpDuHPKv8+U3yEzi66/iw2E/q+kzlCbVXjB5Favrj7rprV7rTziwEEGnn053MGkb
- A9FEKGzAGf0kgaUjZ9sCOnVwDXvCjqqJoOI7EcSf7YJVZPJR0767rbx3ZFVHMbmpqnqc5xOFE03
- v9KHC0YOChkaaKR1Gdq5gcM1QUIrrrRwZroHFtWb8Aa9nAYYIR48RGVv7SIrYCDFYl0xm5MwtT3
- B8IjrcABe9R2G6HDRpg==
-X-Proofpoint-GUID: M12DJD_NyR4F13KcYV7qWt31LVsxGlcW
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=Byx-y9mGAAAA:8 a=EUspDBNiAAAA:8 a=u4qEaS1aASXs1O_aDccA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-GUID: RyyY_XnIu0kMLRtBiXiG2hIQWkqEBllK
+X-Proofpoint-ORIG-GUID: RyyY_XnIu0kMLRtBiXiG2hIQWkqEBllK
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 clxscore=1015 suspectscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ priorityscore=1501 spamscore=0 phishscore=0 malwarescore=0 bulkscore=0
+ adultscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612040016
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/3/2026 11:39 PM, Haoxiang Li wrote:
-> powernv_cpufreq_work_fn() invokes powernv_cpufreq_throttle_check()
-> through an asynchronous IPI. The callback may still be pending or
-> running after cancel_work_sync() returns in clean_chip_info(), allowing
-> it to access chips after they have been freed.
+> init_powernv_pstates() allocates hash entries to build the P-state
+> reverse map. These entries are leaked if allocation fails partway
+> through initialization, if subsequent chip initialization or cpufreq
+> driver registration fails, or when the module is unloaded.
 > 
-> Make the IPI synchronous so that the throttle check completes before
-> the work function returns. This ensures that cancel_work_sync() also
-> waits for the IPI callback to finish before freeing chips.
+> Add a helper to free the reverse map and call it on all relevant
+> initialization failure paths and during module exit.
 > 
-> Fixes: 86622cb8c57a ("cpufreq: powernv: Free 'chips' on module exit")
+> Fixes: 332f0a01f0dd ("powernv-cpufreq: Fix pstate_to_idx() to handle non-continguous pstates")
+> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 
-Your Signed-off-by is missing, please add it.
-
-Also, since this makes the IPI synchronous, please explain in the
-changelog why waiting is safe here and what the impact is, i.e. the
-extra time the work now spends waiting for the remote CPU. The work is
-only queued on OCC throttle events, e.g. thermal or power cap throttle
-messages and OCC reset recovery.
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 
 > ---
->   drivers/cpufreq/powernv-cpufreq.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+>   drivers/cpufreq/powernv-cpufreq.c | 14 ++++++++++++++
+>   1 file changed, 14 insertions(+)
 > 
 > diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
-> index 9dee341b407e..42ff23e14095 100644
+> index 42ff23e14095..7015beec3f9d 100644
 > --- a/drivers/cpufreq/powernv-cpufreq.c
 > +++ b/drivers/cpufreq/powernv-cpufreq.c
-> @@ -920,7 +920,7 @@ static void powernv_cpufreq_work_fn(struct work_struct *work)
->   	cpus_read_lock();
->   	cpumask_and(&mask, &chip->mask, cpu_online_mask);
->   	smp_call_function_any(&mask,
-> -			      powernv_cpufreq_throttle_check, NULL, 0);
-> +			      powernv_cpufreq_throttle_check, NULL, 1);
+> @@ -1108,6 +1108,18 @@ static inline void unregister_all_notifiers(void)
+>   	unregister_reboot_notifier(&powernv_cpufreq_reboot_nb);
+>   }
 >   
->   	if (!chip->restore)
->   		goto out;
+> +static void free_pstate_revmap(void)
+> +{
+> +	struct pstate_idx_revmap_data *entry;
+> +	struct hlist_node *tmp;
+> +	unsigned int bucket;
+> +
+> +	hash_for_each_safe(pstate_revmap, bucket, tmp, entry, hentry) {
+> +		hash_del(&entry->hentry);
+> +		kfree(entry);
+> +	}
+> +}
+> +
+>   static int __init powernv_cpufreq_init(void)
+>   {
+>   	int rc = 0;
+> @@ -1142,6 +1154,7 @@ static int __init powernv_cpufreq_init(void)
+>   cleanup:
+>   	clean_chip_info();
+>   out:
+> +	free_pstate_revmap();
+>   	pr_info("Platform driver disabled. System does not support PState control\n");
+>   	return rc;
+>   }
+> @@ -1152,6 +1165,7 @@ static void __exit powernv_cpufreq_exit(void)
+>   	cpufreq_unregister_driver(&powernv_cpufreq_driver);
+>   	unregister_all_notifiers();
+>   	clean_chip_info();
+> +	free_pstate_revmap();
+>   }
+>   module_exit(powernv_cpufreq_exit);
+>   
 
 
 -- 
