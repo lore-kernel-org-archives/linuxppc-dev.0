@@ -2,57 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB01606A330
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A41606A322
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 10:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fwgcuQXs
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgnrP6L9Pz2yD3;
-	Fri, 04 Dec 2026 21:32:53 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=220.197.31.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796351545;
-	cv=none; b=QzxChs9/ez0Wb0kY82kUoc9uVvSdpFmMHWNp+3MhH1NPvFXb5mw4OqXVutcvvHHFwUoDR5CahluXdvjRyf76zwuWwiB3Zorrua4q+cVOJgT8KtubqVajUg7MrpsNu6AK0leQ2VUWHpcYE2mfe2xG6A8ouFvb9YCi+i4yTH2iMNfNVjmfEKnycox64+lLPhGUWWT9NYfrol2XyGNokftW6xNorIllCLFp/6OpLZz3LNtbSkLJbBBd4RitKWCQJnTRKK0o0rXg8YerkAfEF7Hr5gbi/VO+0qXcLHdHBeVwaPlfQxdqc+lsnGvBQoZFXN+TfLMSoHoAbB0X3lCURFaQSA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgnrx6hx5z2yLH;
+	Fri, 04 Dec 2026 21:33:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796350841;
+	cv=none; b=YCzCL6ozjDCQQ180H+C5kIWoHz9Nxxtj+wPYe7O7DH4EzJkuTAwY8rnpzO53AM5FZ4BTLGoM7uRTYPJNcmZaVyd0OZz12a6ERmexARqYmrATg57Wt3qgqhVWxaxctpxjqea+a3xkMTWh8cJPxjsRlECzuMN7RzXXXQY7XDhjtQVmUZGjSpt3DgH2e0ZUrbhMWahFcWKksHWLzu7BA5NDbfp8ZplcKYpa0XTOOvd305YmVeF2YQXUPXlL6dR2dxzcGa0iIfaV54chMDJGHb/fyDcZ8RGgJC5C0C+348vPUSg64jGpUDjAoWiPGoqo5FGRou3P9uAqjt3N+WN2lO1N3Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796351545; c=relaxed/relaxed;
-	bh=l5vZ4+p/Wr593gyedbDt/99R9BVZPwbam1YfqOTM+n4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=QXBh+/j7PMr2XfPC0Tc1oie0pz1tNbl1rpW1MhXEBxdc2azNvLsH+OoVGjopFIVKNC8s8V4xYFbL1THUY+i53gWzjAAeBANeJpRjqHPvDK46ZSX56f7uaBeMbqwM/hMRA9gvEqLNWsqvRfvKjetyCF/Fl+mQu8ncCqaqx0La856XH+KMrddpW70uyz1HcKhxcJQg5LYOsg4XwkpJEMzYOVq/FT4X4oOh3orxwpFftT24V3voA8xRRIIQEuAUiN+BbwafxM2K72prRMzZ42sEZ77LUcLOdmncSQZNF06Eu50tfmz70prmQI3MJORZO2cGRwx9V40BdYaziuiUtyU1vA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fwgcuQXs; dkim-atps=neutral; spf=pass (client-ip=220.197.31.5; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+	t=1796350841; c=relaxed/relaxed;
+	bh=diB3cv0WDW58jvXro/Wlz4bHODebUFaNdDVCvt8Wwkc=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=DSlt4zz53W3ezaXQcqCqpvegCfWSGYgQ8RM3SIz37G8Jk6Hc7vnX4VnsjNA9mPVj8uUEjU6jCYkK5HdwrZFQorprw+gEeF2HbNSafCFM0qhLVP9JrX9p9Tj6UvB+rM2wfuN0b6OBrHI1jGGDbYKohyLTcsBj/h98hU21/58MWIcmdxpOFQnhg3X/f5ozT4qRC5UjWf6NNigofRq9dX0w/0XXdTb1sOubBdEEMmrHsDk6xp3GhsyW/uyY0Q+Rm1UUGRABRYlIw9KFlZpzbLWuL/OgMZVkP8KpxJirpWnObUAP6TX9S2ydPr3wDxc6LB4Vn2ie2LwKGjX2obosyCRHBw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR; dkim-atps=neutral; spf=pass (client-ip=117.135.210.2; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fwgcuQXs;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=220.197.31.5; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 1087 seconds by postgrey-1.37 at boromir; Fri, 04 Dec 2026 13:32:21 AEDT
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=117.135.210.2; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 250 seconds by postgrey-1.37 at boromir; Fri, 04 Dec 2026 13:20:38 AEDT
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgb9x6xS7z2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 13:32:18 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgZwQ3GWnz2xmV
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 13:20:35 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l5
-	vZ4+p/Wr593gyedbDt/99R9BVZPwbam1YfqOTM+n4=; b=fwgcuQXsQ4ow8AdTAJ
-	dO2FpS8B4lAHg5pS8FJB4KSWrhB44RQJ2+mcyeIIQkx90cZQy0s6a/9ibHc1SH0Z
-	ivQHpfh9yTxe7syPGiExJ+4c8VN1nhXhQHLR3orA/LMIYTaU4iSYDI3u/tEfeTz2
-	wGM1eN2OG/G5Gace2R1kNUhlI=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=di
+	B3cv0WDW58jvXro/Wlz4bHODebUFaNdDVCvt8Wwkc=; b=mULW+9iRkn1HphXKD1
+	y311i+VgayG+35fqrm0Vgj7Cp81h+P+Il7Indm2iagXJhsqCHxvE/1WwSzk4uyzI
+	UboSZliYSeskGGefnnj/rPo5kVBS2S1zGSX0ICABr9I/IY9QGqPA604NPA6xJt5Q
+	bjpEQwng9kZyu4kkVhJ6QOthY=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAnLZYYJhJrQ7PfLQ--.39270S2;
-	Fri, 04 Dec 2026 10:31:53 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDHdjDbIRJrF+SSJw--.6324S2;
+	Fri, 04 Dec 2026 10:13:47 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	Pengpeng Hou <hppiscas@163.com>,
-	Jochen Friedrich <jochen@scram.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	linux-i2c@vger.kernel.org
-Subject: [PATCH] powerpc/82xx: km82xx: use IS_ENABLED(CONFIG_I2C_CPM)
-Date: Fri,  4 Dec 2026 10:31:50 +0800
-Message-ID: <179635151046.74470.3710088250720310471@163.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] hvc_vio: fix CONFIG_HVC_OLD_HVSI ifdef guards
+Date: Fri,  4 Dec 2026 10:13:44 +0800
+Message-ID: <179635042485.74470.11009210054559560119@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -68,12 +63,12 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAnLZYYJhJrQ7PfLQ--.39270S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfKr18KFW7Cr1xKw1kGrg_yoW8WryDpF
-	Z3Gr4kGr1kGr4xJay7tFWUWrWUJws5XryUKa1j93s2v3ZxXFyIvFs5KF4DAr48AryIqw4v
-	qrZFkrnY9FZxCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRPEf5UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hnut2sSJhnjNgAA39
+X-CM-TRANSID:PigvCgDHdjDbIRJrF+SSJw--.6324S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF1kJF18Jw43Cw4DZF4Utwb_yoW8Cr13pa
+	9Yga1Yyr4kGFWUAa47Aa18GFW5CanxAFy2k3y8Za43urn5WryqvFsxKryfAwn5XFZ7Kr1a
+	vr1v9w1aka10ywUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rzep2sSIdy3XgAA3l
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -82,40 +77,49 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The KM82xx board pin table omits the CPM I2C pin setup for a modular
-I2C_CPM driver. The later controller driver still needs the board's
-open-drain pin configuration.
+When the old HVSI driver is selected, HVC VIO should exclude the
+overlapping protocol match and stop after its early console setup. Both
+tests currently use HVC_OLD_HVSI without its CONFIG_ prefix.
 
-Include those pin entries for both enabled settings. Do not change the
-pin configuration of other boards.
+Use the configured symbol at both sites, without changing the other
+terminal protocols.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 9239c89bc9c5 ("powerpc/82xx: mgcoge - updates for 2.6.32")
+Fixes: 4d2bb3f50036 ("powerpc/pseries: Re-implement HVSI as part of hvc_vio")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 The original patch was prepared with Gemini. Codex assisted with this
 review and revision (Assisted-by: gpt 5).
-Built km82xx.o for the MGCOGE PowerPC configuration with Clang 18 and
-W=1 and I2C_CPM=m. The preprocessed km82xx_pins initializer gained both
-port D entries, 14 and 15. No I2C transfer was performed.
+Built hvc_vio.o for pSeries with Clang 18 and W=1 with HVC_OLD_HVSI=y.
+The hvc_driver_table initializer no longer included hvterm-protocol
+after the change, while hvterm1 remained. No console I/O was performed.
 
- arch/powerpc/platforms/82xx/km82xx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/tty/hvc/hvc_vio.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/powerpc/platforms/82xx/km82xx.c b/arch/powerpc/platforms/82xx/km82xx.c
-index 4ad223525e893c0de15540db2b2c4d239d6d841e..2c4a80eef938bc4222ee8221b5a348af6783e8e3 100644
---- a/arch/powerpc/platforms/82xx/km82xx.c
-+++ b/arch/powerpc/platforms/82xx/km82xx.c
-@@ -106,7 +106,7 @@ static __initdata struct cpm_pin km82xx_pins[] = {
- 	/* MDC */
- 	{0, 13, CPM_PIN_OUTPUT | CPM_PIN_GPIO},
+diff --git a/drivers/tty/hvc/hvc_vio.c b/drivers/tty/hvc/hvc_vio.c
+index 14c6a556461769efca84df643897e4e6bec6f626..7b7373eaaa407ad35239c438172b75f3f6de2883 100644
+--- a/drivers/tty/hvc/hvc_vio.c
++++ b/drivers/tty/hvc/hvc_vio.c
+@@ -42,7 +42,7 @@ static const char hvc_driver_name[] = "hvc_console";
  
--#if defined(CONFIG_I2C_CPM)
-+#if IS_ENABLED(CONFIG_I2C_CPM)
- 	/* I2C */
- 	{3, 14, CPM_PIN_INPUT | CPM_PIN_SECONDARY | CPM_PIN_OPENDRAIN},
- 	{3, 15, CPM_PIN_INPUT | CPM_PIN_SECONDARY | CPM_PIN_OPENDRAIN},
+ static const struct vio_device_id hvc_driver_table[] = {
+ 	{"serial", "hvterm1"},
+-#ifndef HVC_OLD_HVSI
++#ifndef CONFIG_HVC_OLD_HVSI
+ 	{"serial", "hvterm-protocol"},
+ #endif
+ 	{ "", "" }
+@@ -417,7 +417,7 @@ void __init hvc_vio_init_early(void)
+ 	udbg_putc = udbg_hvc_putc;
+ 	udbg_getc = udbg_hvc_getc;
+ 	udbg_getc_poll = udbg_hvc_getc_poll;
+-#ifdef HVC_OLD_HVSI
++#ifdef CONFIG_HVC_OLD_HVSI
+ 	/* When using the old HVSI driver don't register the HVC
+ 	 * backend for HVSI, only do udbg
+ 	 */
 
 base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
