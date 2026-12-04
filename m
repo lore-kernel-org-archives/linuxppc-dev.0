@@ -2,86 +2,65 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A090606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 12:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C331606A334
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 12:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/UXCChL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjhqj326hz2yQl;
-	Mon, 07 Dec 2026 23:53:53 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796648033;
-	cv=none; b=UayNLuRXnC/l7tiOWel0DnXgx3HIxK6SgRWsjNNXORhjWUuHJnH3ptEnneatOBkF0bLNzdu/FME84GI8kDWZHjEho7VYhoFakFmdDyJg3U6o753UwUztH2bsAlSTjjaMFyJm48lXFLu7i8UH/Mml0pd0ZWaB/9MxvIVyR/G/mNzk2lRKCmS5MoIC/he0ZKq/NOd1n+Buldb038y0qDbOK0qLv7UToZ7Gb4HCZstxC3AP/Jzxl8lpha7l6mR9dQLz7BFZtBvfDLOyFxUIKTzBXTr8SHqEF+/ahcVgGHPV/pqv6ahUwdR/L+Mj9DTg5+EzSDZKcHCLSJ2ys9OaLujrzA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjhsR6wgbz2yCR;
+	Mon, 07 Dec 2026 23:55:23 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796648123;
+	cv=none; b=EdepplW+e0n7MipwbZ/jgU0vKPyaPdGXDm38mT8gn/nObwUoUKtiQSv8Ba+r3zoe2w3/rdky7jgUw3v+OBiKzLoA5CzoXKBXoKw+cZuQa7//3GzYchMtjrHXcHLa47i2onnDI4AauvDHqRAPeeqKdzVl1Ifmkq9iOGZKHVeNxGwaIVxWV0Zx+TezjTvpbaHhuCeidTO5kA1rZC91MKYlA7xW6UiqXWbN6K+My6v4vjs6N/uHfb/7dfrJVYbwj7jtASI+etBhPM3tyO1jPskuBc4uPvxeZFuNEbxTmJ01jB2H2aC7YRBPjuHVRrt6Nc9ZkRtZgQf43z6YLtpoIl8ABg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796648033; c=relaxed/relaxed;
-	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=GafcMI22T0FKHSXiZFLyaWCDmVuBTObKxQ9IlIbMtMEcNjPTvj3gHzFzt9MFscHOflWz6gBjjv3IkVrGxDYz64JFtpJ6ziDha2unszVovRxyqT3OhJdrlGow3jAOsueCycWt+FdIHWQw/9h8sv0iu0VJ2riM/ySKtoSoZw6dWJnaYN/82nz6Ew6T7l4U1M4YGcr3c4tyrS4hTtWmPKPT1WGZX4ybqq+QVIP80vsh1R09scUn7JZVBvDdkrlK8qSQ4zKd6yRAcec9IW8qMq9luHzGZHiH+Euzx7yUOryhE3IIecKMdJ3uqA+xnEVKGkJynLLwPggMEluyvBrX2hwJzg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/UXCChL; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796648123; c=relaxed/relaxed;
+	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=fehAFZyG3QUjmbI6ns6sNFENldMzP2wO7j6oWp0cdsg2Dg+JcwGamBi1Jd6XUM56/ZEPmVnV9oFFPUXtbDPNkhY9eEKOv0TfefiSB4KJh5TAgQ4UCftgQ7CufRuX/H/C8rxyWdciDR9ZFv00gLbNzh7QkpHvLRHt78uzGysspidoO3KQVZoU5CiVHxgY3giAwDUU+F+uR2Q1ajvaizdOlAsq1SlmRn7LBlLf9AXQQSKJoqfFvrGwkzExLg9I6mms2xZUP36YuFNfw08gVLZMXpxm1lWZqREMQfbZyOi36XT4yN26USwnIgWN68bnivMipNVNFg+X+EBsmNKajw5rgg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/UXCChL;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjhqh4P0Zz2xNC
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 23:53:52 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjhsR2d5Dz2xNC
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 23:55:23 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 60EEB437E6;
-	Mon,  7 Dec 2026 12:53:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB75D1F00936;
-	Mon,  7 Dec 2026 12:53:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 82B13620E5;
+	Mon,  7 Dec 2026 12:55:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854C01F00A18;
+	Mon,  7 Dec 2026 12:55:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648030;
-	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T/UXCChL4jeahfNgAjnBZ9NMXLGAQ5rhJbD6+Dm7ysVFqnyMEGTw1do5S/8twWCgi
-	 Nsb+g9Ese7ilsgcHO5vAU8JBYvtZtjtdxjkOk6QiXHW3SEmLq+YMf69iM29013uPBy
-	 nKa7MoXqozFliJji2Tgtx+wpDVwAtNB/w9cs0QtDfFM/xO/l7flOrPFbwlE5Y4gTp+
-	 DQlgxVPR+DTPqRBT9L/sWwkwHIet98a3dKQOndDlYkXJ+1B+UeyH1Y7QgypWuufcQk
-	 AfzFB55Cq1109MjP+lKxi10sDLf0XZfs6sle3xR51Vtu+487Q9Nc9TBZz9VroqTvhN
-	 nI6fKYo4ZbpFg==
-Date: Mon, 7 Dec 2026 14:53:36 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
-	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-Message-ID: <axasUJOknSdOWZfc@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com>
- <axF9BESVLl_aMnLm@kernel.org>
- <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+	s=k20260515; t=1796648120;
+	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=CMsWxonxXzzfGAGC5kWzg3WaJne/9B3qgFSTx1bOWEDhQPSvUaTz0aUuRVPWJnwYa
+	 9c0Wb//0sp4GcN+H8271WpqFk1AnVNhc2cqwe0DqLKj5ucbkuIs0VA2C8Irg8eS01B
+	 8HtYX86mIpKLanecx1xXFiGlIP4GJpmcf+6ptZmJZl2rKUIspPeonFHy1LbhauNguA
+	 uER8zyOrxyIGZcm8/kHTR1E/Wt0fVLBujJxV2PaCp17r2yJObNvlWHaGiGYRrTcw53
+	 Vtq2BeGoEiIoUH/SPq5zOS4ODRjl6fbxU0Q0C3z9sn07pc0BPvHrlkD7I8dJS3qSiS
+	 5i3XjSy4dojcw==
+From: Mark Brown <broonie@kernel.org>
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
+References: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
+Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the
+ component is gone
+Message-Id: <179641214202.1226717.16115343500540073911.b4-ty@b4>
+Date: Fri, 04 Dec 2026 19:22:22 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -95,63 +74,54 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=8cRBLFwkrkFXu2xSEsLtYQ5QnnlICtx5M55upACDZHk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1myumNCymbHkHu9Tf6/o860zZawfvbWw+1bm+Db78
+ pIYqQlTO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRXQqMDHMelHfZ82+b+fKT
+ h/Wcm1PvT/P6zd0/PTaVcV7X/wWxS+8y/BXJ2SIpnbaHc0Ka4rz7Z1pdj+wS27hLJPgb07Ml2+M
+ S3/ACAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
-> 
-> 
-> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
-> > On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
-> > > On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
-> > > > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
-> > > > inittext section writable").
-> > > > 
-> > > > Remove it.
-> > > > 
-> > > > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> > > > ---
-> > > >   arch/s390/include/asm/set_memory.h | 1 -
-> > > >   1 file changed, 1 deletion(-)
-> > > 
-> > > I'd rather keep it, since it would be useful for execmem_force_rw(), which
-> > > is doing set_memory_nx() + set_memory_rw(), which could be replaced with
-> > > set_memory_rwnx().
-> > > 
-> > > set_memory*() calls are quite expensive on s390 (I guess that's true for all
-> > > architectures). Collapsing calls doesn't seem to be the worst idea.
-> > 
-> > I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
-> > added on x86 and maybe others as well.
-> > 
-> > Since the rework is going to be slow, I can take it from here and post
-> > a more general patch that updates other architectures too.
-> 
-> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+On Sun, 29 Nov 2026 11:31:23 +0400, Arina Kharlamova wrote:
+> ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
 
-True, but the essence is the same :)
-And I like RISCV name better.
- 
-> > > Something like the below maybe?
-> 
-> Yes would be nice to just do like for set_memory_rox(), with a fallback in
-> include/linux/set_memory.h
+Applied to
 
-I'm rather thinking that all architectures that support set_memory should
-have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
-include/linux/set_memory.h will be empty.
- 
-> Christophe
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
--- 
-Sincerely yours,
-Mike.
+Thanks!
+
+[1/1] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
+      https://git.kernel.org/broonie/sound/c/369e4f2af640
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
 
