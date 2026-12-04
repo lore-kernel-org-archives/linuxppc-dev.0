@@ -2,114 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999C6606A691
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 21:51:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3946606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 22:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eMce+YPI
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jh4tx6N74z2xQD;
-	Sat, 05 Dec 2026 08:51:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796421065;
-	cv=none; b=omx+vsnLygGTb1XguhqrQR5AwPaMS6WGo8KJLPsTIzDb7KW7DNNx5LMielxBLBI02Feza6Huy9Y7u0hf5dReIxQx/z7kUwGFu18Jv8BKRL79pxlTcCrLTr8PypIVqQNfoS7jjQaeTqtBKgIfZ8uWXY0ROAxd/hwk57P/5XH+s3YWmawGs2GwzRRP9He/Z8TybbYfEp3dqfCx+5Iv/UxTx6dKYmrbFGkR67+tMukWX9KCylw353yN3NnvJuDDCzbWxv8dZGQ5xQESKUNRGXIk5HLpz9t3F9xR4g80vQO65StZ4T4M9IaIDru09pTjzh3ebC5suj5FeIGTFL65Kl7Azg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh6Gf5xrsz2yLY;
+	Sat, 05 Dec 2026 09:53:14 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::52f"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796424794;
+	cv=none; b=GosAZeTRgIWtfytPDEtoAelpdmPIJIIEFl2Nu2IgWQQRPHTa9hTPl9LfMfBYtamimXgnkxVuGRHzNwOmko0CvvCoHJjTgK6f5+mGeH37up7TfdMr8CTCNtqLfeulp0OQs0LaHc9LYjQ6QNF/6uSdrmhrQ+Zm/FBflcY7n9fpl252JVLOCumsyEECweA1VzmdBlOzaRMohJxRQYj0cdZJoZLoTSPXLmHpCneBA6MNv6r4iayKGKoe5fNG0P7tpZZIX3TjdN9Mxxdx4xwzN1genT7N2MLobvnG4UILzWlyj97dg7FJ+S3lmzZc3W4LNUwUruo0nm2RnJeV1qE19a1wXg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796421065; c=relaxed/relaxed;
-	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type; b=b6BiXV4Ew5peUsLeLHIILLk9E4iYZG9tEDF/0g9iHzZ3zi8h1flxvRJZc9aX4X7VCxEXb25xq+Y8v3mDsr5Um3ADRau1E7G7GyVkEGnr7+yWq6gz/j3ih/Oqn451Z6oqjqu/Ti0QOgCx7qa4hVgNZRY9hzZjXqzgumhu9Kjc7A4KAKlGeHjTR0W4fSOpeB/Ood3dQzFJBLT3rZra8UPEqudnTDqC44jjrfBKkj0uIOBoXXzrCnFf/4GODj4t8QepxtVnYJhjNr+Ss34wGjOTLCsCN1OabQs5bzz6/mnJDYkfguW68OT4xTWwawEmWC8auS2g3Sg05uuuSgAl15PUDg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH; dkim-atps=neutral; spf=pass (client-ip=185.246.84.56; helo=smtpout-02.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+	t=1796424794; c=relaxed/relaxed;
+	bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+	h=Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:
+	 References:In-Reply-To; b=Qxxfo3HGHqoeJLfwPGLskRapZkJL+zRhe/zJdxXE9ESruUH9Bp4fYdPKrUN+AboPXVf+VpR1bdqiBX2D9lFco9v6YBl6eSB0bqUY4QtIBfWEbWGZxYYI6OxhLVIAk4JvTcHfyElTBz521Cy8TDrktrYWyXFXrgQx4WmH+ruk/soq7uhPzV3Iv/Zz2gQ+6U458mqi8/rko0uVrirurseKblFxtG4KxhyNl5+OO02m4LAL89DZcs6qDPS2VcP8KVy9F2d0es8bw9h8PyDIYNX/cptk1rVHkcx3WXuRG55ZngtNQp6PjA6amfC+hm4676PWe2ZPtQtAArgGcngD2ChoRA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eMce+YPI; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::52f; helo=mail-pg1-x52f.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eMce+YPI;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.246.84.56; helo=smtpout-02.galae.net; envelope-from=miquel.raynal@bootlin.com; receiver=lists.ozlabs.org)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::52f; helo=mail-pg1-x52f.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org)
+Received: from mail-pg1-x52f.google.com (mail-pg1-x52f.google.com [IPv6:2607:f8b0:4864:20::52f])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh4tw02TNz2xLs
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 08:51:02 +1100 (AEDT)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7E8801A1965;
-	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 518DD603C4;
-	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38CA511EA17C9;
-	Fri, 04 Dec 2026 22:50:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796421052; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
-	b=S4okzAcHT2kgZ7xl49UZwpxeYBMaQhiZYwQ2777cgCjS+V5Mj4G9RncYgYJPRVSsDgbTFB
-	vRlVnCRmJgAGqAbMWHdLKb3DF2oDTP4yAIX6zA0KWSIwDU62U7YMIjjB3MZm6IRz8R5nbU
-	Tu/ZozscMyjXqdfoWZDEGg5y0QzkdQoTVYxox9bT8wtbjedYBJCVsdDUhgAjcJQhbaOR7A
-	DeItdRmenJgiMCW+WARaAbgxjNoeZJB3507I7Pd9hIlKX3/3biOdR8UuJ9f0UbFdv/8DGB
-	HYwpY4VGQqPjxRGv9xZiUx9oOzU4oMTglDQGB7hMHHZ+MFp+XGfiD9Uwm7oK8Q==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Pratyush Yadav <pratyush@kernel.org>, 
- Michael Walle <mwalle@kernel.org>, 
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
- Alexander Usyskin <alexander.usyskin@intel.com>, 
- Joern Engel <joern@lazybastard.org>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Kamal Dasu <kamal.dasu@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- William Zhang <william.zhang@broadcom.com>, 
- Anand Gore <anand.gore@broadcom.com>, 
- Kursad Oney <kursad.oney@broadcom.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
- Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
- Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Keguang Zhang <keguang.zhang@gmail.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Liang Yang <liang.yang@amlogic.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
- Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
- Shan-Chun Hung <schung@nuvoton.com>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-Subject: Re: [PATCH v2 00/10] mtd: use desginated initializers in
- *_device_id arrays
-Message-Id: <179642103092.1389060.13262569812862664505.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:50:30 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh6Gd2WWgz2yHD
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 09:53:12 +1100 (AEDT)
+Received: by mail-pg1-x52f.google.com with SMTP id 41be03b00d2f7-cddc597d062so871096a12.3
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 14:53:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796424789; x=1797029589; darn=lists.ozlabs.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+        b=eMce+YPIbsfqnO4iOAzKVumVi/HH3ygeOAcFlldOXAc+JJ6TWCruvRJ2//wrMczib/
+         KJV2MscTaX82zlgsByVpTe647jFvfxFAHJDldGHCYUjGFWvALiKSqkBlKNwNOJCRcvFL
+         DLDhOlHDnL/KSi+ZYf6nbg6qJJi8utMTo6epVrKInSEWZJZL4rC3LvRGOgHC4HHNPZUB
+         P6T73F8I6m8aDe40NS/YdXgzEKU0BR7BLgxspjj1R2GeaH4XynwoyOAWQ7i+EmVqrMER
+         14UNv2i30KEGejeZnXJnHND+4WIWiXdQX41e+dWS6wgSlCN9RONB7N6cclCXN+fZ4RQ2
+         Uylw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796424789; x=1797029589;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+        b=l1Nb76MjOQV1qIN/ffqBtYFoWiqqoN9UeFpjBQ8HYocOibsyUEZtuQZZ9GCoV2Q72w
+         IZ2WUT8KTf/WLB6VOdt1uyN1ofDnNF8/EISopZaBwDtN37pQ0cw9As5zj3hR8kuwAWsV
+         5r6lT8GRkXdCP4G5HsTBBYg6M/udA8jtsw8P2i1nW3pPFBpXDTJe7xfA3HS6g7kcxIm7
+         JeOANzS+cxUVHRGdY3YsbmLu7CalaO10zEshH2Jlw46bZjMY4vbNdzib/MLVXCRPpYED
+         6BRy9JMGeYzkPXk8u8m2mIjQL5QwymZXsA5Jzo0PmiGPi/g9NAYmv1o1nfuTCnYXpcT2
+         HUTQ==
+X-Forwarded-Encrypted: i=1; AL+hErEY63Y3aaWmDZdaNFFQbBkKuWolStuApQz5kVqWYsf5TG4O8PKx+w4Dr5P+NyhHEWPkzldKZqkz0RmDvDA=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+KF51V2huOg59gGLlAwJ7EXxq0lOfBAQyZFhptfXbSmA4L1E1U
+	2KES78PxG+YnOSEZAprZ6YBEqcB3CyaESeWvQNbCcVdP+Tebg0OTEwKQYTuteq4Wrw==
+X-Gm-Gg: AZFdTZcmYvHLyenIhQJEYAMh+kMjxD5OX6RTYwXoW9SnX6qfPoxuEPI340YV7Nl1SXl
+	ibyR/0GneN6xsswuSe5SBMmaULvOkAjx83QHZm0svx9XEHU/XcxRWCUy9WFjLNu7FwNWSDI0txj
+	5HeOST9J/I6lcWLfRdHDjqbPIhbSg478WoiuzcBclqvxJXdQyAJc/5oBIV7pkcOHdsNWGr4JVCN
+	Q5yw0jUJC98vzlKB7b9oxG4c55DfVtEwq/Y5NONJlLGBXkYt4els3YWNx1mfVQAaHFRdpneOvwx
+	3ZBB6UjKj84mIL+iMjHaVqTiS/KKjbVYWzGhz9GgwScHu31nKYOmdo/Berdn9H6JhTpoDMr/sSF
+	CLrdubZ6WE41T8T4hRSQ2jOUZzJCgB6ZgRgNlRjXE+XbbpZ6luepRd74nqgbVUvw9CYMZ+/8Y+6
+	GwI9hlcQ6OL9RKwunc0G6wvmdurhBCZTGc7R9XD09gKN54QS/pdONfW4rCvxpK8RdldPlQDmNE5
+	zJhNqxIPKB8zu2KOIulaR99VelXQIE4x604p+O2y/4w+vEhYhVXiyRojmUPA1qGWqSzn/UHluae
+	p6rBpeU+8RQwf6vC9eqLHDuBIX1MYrq5xf1F3vRJF/HFeDwN9sR4xkWjGXhNbG1NYyiQZNhnP69
+	mKOE9VZkju2Y=
+X-Received: by 2002:a05:6a20:c998:b0:3e2:8114:12e3 with SMTP id adf61e73a8af0-41562226d3emr3907597637.41.1796424788923;
+        Fri, 04 Dec 2026 14:53:08 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12358ee24sm2073148a12.11.2026.12.04.14.53.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 14:53:08 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -122,59 +87,84 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 14:53:07 -0800
+Message-Id: <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
+Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+ <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
+ Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
+ "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
+ <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
+ <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+From: "David Matlack" <dmatlack@google.com>
+To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
+In-Reply-To: <axKnTqO7TXbMx43H@wunner.de>
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 16:18:46 +0000, Pawel Zalewski wrote:
-> This series is converting lists that contain the *_device_id structs,
-> to make use of named initializers (which they do not use currently).
-> This work is part of the on going effort in the kernel associated with
-> device-ids [1]
-> 
-> The plan is to convert *_device_id::driver_data to have an anonymous
-> union, like it is currently introduced for PCI and I2C device ID tables
-> and already converted in ieee1394 and zorro tables. The goal is to
-> increase type-safety (most of the existing casts are gone),
-> to improve readability and to make use intent a bit more clear:
-> 
-> [...]
+On Fri Dec 4, 2026 at 3:43 AM PST, Lukas Wunner wrote:
+> On Fri, Nov 06, 2026 at 12:42:02AM +0000, David Matlack wrote:
+>> Allocate the DPC capability's save buffer in pci_dpc_init() rather than
+>> in dpc_probe(), and report an allocation failure, which dpc_probe()
+>> ignored.
+>
+> Good catch, could you amend dpc_probe() to handle the allocation failure?
 
-Applied to mtd/next, thanks!
+As you pointed out in your follow-up, a failure there only means DPC
+Control isn't saved and restored, and the per-capability buffers go away
+later in the series anyway. So I'll leave dpc_probe() as is in the next
+version.
 
-[01/10] mtd: maps: pismo: Use named initializers for i2c_device_id
-        commit: 749734102285f2a974c3ab9b2ff053f05643d0a2
-[02/10] mtd: spi-nor: Use named initializers for spi_device_id
-        commit: 18422f2d11f9061aa7c9c7ecd0f9c2df41ba9a33
-[03/10] mtd: maps: int0800: Use named initializers for acpi_device_id
-        commit: f74b5c5ad88e6c69909b143e444a544ac497dee8
-[04/10] mtd: spi-nor: Unify of_device_id list terminator and padding
-        commit: c6cac3eb1433d8689d295016d0631ca528ae8763
-[05/10] mtd: devices: Unify list terminator for *_device_id lists
-        commit: 848bff8ba71a94f86d9c34cd7607bab92e2684e4
-[06/10] mtd: nand: raw: Unify list terminator for *_device_id lists
-        commit: 7cea719d10fd6f9000b05515ab65f7bce1abdb94
-[07/10] mtd: hyperbus: Unify list terminator for *_device_id lists
-        commit: c27bb0a65dea246f39ee44476dae7d15a10c3ce3
-[08/10] mtd: maps: Unify list terminator for of_device_id lists
-        commit: 26a05d669a55e6b42e5efb0494840ba3e2fac1a7
-[09/10] mtd: nand: Unify list terminator for *_device_id lists
-        commit: 0e339e7eb6ee15bb0a9a070432d2535068f2b0e9
-[10/10] mtd: parsers: Unify list terminator for of_device_id lists
-        commit: f74ef178391e7f3847202b2394a25d335d2073cf
+>> dpc_probe() runs when the portdrv DPC service binds to a port, which is
+>> long after the device has been added, and does not happen at all if the
+>> service is not enabled. Until then pci_save_dpc_state() silently saves
+>> nothing, so a reset in that window loses the DPC Control register.
+>
+> That shouldn't hurt.  I think the expectation is that until the
+> DPC port service driver binds, the DPC Extended Capability is in
+> power-on reset state and it's not managed by the kernel.  So the
+> kernel doesn't have to care about restoring it.
+>
+> Moreover according to PCI Firmware Spec r3.3 table 4-6 bit 7,
+> the kernel is not supposed to modify the DPC Extended Capability
+> unless it has been granted control by platform firmware.
+> It seems this is violated by moving the allocation to pci_dpc_init().
 
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
+You're right, thanks for catching this. I missed that the existence of
+the save buffer was also what kept the kernel from touching DPC Control
+when firmware hasn't granted control. With this patch, and through the
+rest of the series, pci_restore_dpc_state() writes DPC Control on every
+port with a DPC capability.
 
-Kind regards,
-Miquèl
+> So my impression is that this patch isn't needed
 
+Yeah. I'll drop this patch in v3.
+
+My plan is to keep reserving DPC Control in pci_dpc_init() and have
+pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
+flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
+behavior of restoring DPC Control only after the DPC service has bound
+to the port.
+
+The one difference is that pci_save_state() would read DPC Control on
+every port with a DPC capability, since saving reads every reserved
+register. My understanding is that a read doesn't count as modifying the
+capability, but I could gate the save on the same flag if you'd prefer.
 
