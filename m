@@ -1,99 +1,58 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3737B606A322
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:05:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4A5606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:44:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DyktfAGp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oV/FDrI0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jggvV31ksz2xns;
-	Fri, 04 Dec 2026 17:05:10 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=180.181.231.80
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796364310;
-	cv=none; b=VsvXi20ps6eZmJgO3uYppsOQZSXPsyr2I4sjCaoyJB7NZdyUMJ8ZWD2uszTB4KrSRRH5n9zBUETX7SIHCyL2bJ1eOOw4jGOzK2b5N3Rg/RWOwlYl3d5NSrsaek5+ABNfTfpi1TXk5X0iaRk6aMLv9S3FqbNchsaRDCqqRCO5wBxNeVZraerw30EZhJnP2OklOJ4YRdxPQtyKwvwVLYCmCMyeWWq2PLh0+Z3V3O88cJeYnM61HvKr4D5mh9Tk5u/Di6hFdUq766EpNDD1+wybtQqO5aD5aXOI3K5Z38lb39l2v8Q2Pyl4PRppZepW5gz1cM8bKCtKDfsYi+CJieR/OQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jghmx14nCz2xns;
+	Fri, 04 Dec 2026 17:44:33 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796366673;
+	cv=none; b=izP7hPhb8yniFLU6xNi3TpotllJ/5UjNADLeIWsiM+mxfSsyK5KTD7j30vcG58IAXsboJB3JUif9ITfLlZR/GeVGnrdk8Hy8Lu0+XS3i62jdKUu9WrVRr+P4HHO1juxPgIBIwmJkRzA8Bu9c2GPyc+pIObGzB3f0SAiSJOV7FcQD3e1LUppslScncSwCV4bZGpuTiTmZELsn7o2GWEGCUpNYAWhpL7GLmTZusIIWSb71MkerOAexUljoW0/8ECkfeZWxKVjYSJLrLmVo9HKMCeq4MmmxZWvbRuPKCgm2lmCSpxZ/90SJEXhVL3JXBHdxZM6bj8ADKzaUyQCyFENTnQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796364310; c=relaxed/relaxed;
-	bh=8zeJcCAbJKk/oD/i9AC1YSVgn//g2LQg1U0WZj7bQwA=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=nka+KXGhP6R8lRmRbasf4Cv4L2PQxEoC6rdN6++i6JNHdsv0MN3INbjEs2VpKSLZ5sMtv4NL2ygz9sk/YSvfvvP95UhUYgiUuGgZVJP/KFhd65U69XyLEHdxHiH4vJxwsAP7ysDWEM8p8wwyveqTpEQrgx7NN8VSjhRVIQT2cE//w5D19oEAZffg3nakltq75IQnIetgrdNTK4a0JOFDGCEbqc7VL1B7f8p0UJuLNJpbT+3pKVcb5388RZFFc0KLISmMhvkVMYRuCCsEf3gpWwiVuw9gek8szpt7qHF5fOrGAgqxh0rr+cJk9PV66ZG49gtgU/BM7m1xMMxnCg+i+A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au; dkim=pass (2048-bit key; unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DyktfAGp; dkim-atps=neutral; spf=pass (client-ip=180.181.231.80; helo=abb.hmeau.com; envelope-from=herbert@gondor.apana.org.au; receiver=lists.ozlabs.org) smtp.mailfrom=gondor.apana.org.au
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+	t=1796366673; c=relaxed/relaxed;
+	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=Q3So6Z6s+VPEwurK8c5dSRXaptbKiZV8Kw4pKXe7amalUF8ZO53l1v5k4/0SvEXNLcyh3glXHJ8EFelttvlIec2SxG0Y6f0QWAZOeR0GGKM7XX4n/Kqb+LXu+bNDI+rUFoqlbpfi0iyuXey7AOXgDiX2U6talmgYzP5YT4CMHCNmB+4DcfbXyEaRtGCW+BQ1LLl5wulHh8PJ9ZsCsE2vl5Ohfl/uaPUbSAAcsk5alSTI8JAB0X/L5eU2AvkBoZSw+P5m8kHE8teB0OArsoAcC/SCRhVOvUGPNSdRbWTdEDK0AFnMmqxb2T/eF1k6ehLG5gwY7tj++IIG1PBk0DIonA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oV/FDrI0; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chenhuacai@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DyktfAGp;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oV/FDrI0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gondor.apana.org.au (client-ip=180.181.231.80; helo=abb.hmeau.com; envelope-from=herbert@gondor.apana.org.au; receiver=lists.ozlabs.org)
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chenhuacai@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jggvR5rFWz2xGr
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 17:05:06 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=8zeJcCAbJKk/oD/i9AC1YSVgn//g2LQg1U0WZj7bQwA=; 
-	b=DyktfAGpSXdLJyK6YKFLPyd6JxUXzYNgJQ2rfpwVEwvE8uSLF78Uc09XeZaqJTUiy2yfoBlh7JO
-	jULyeGOzc5JyKcBWHeje3Lfj4u3KGGWSU8XO+var8CVHNvTuYy5dTqUkbpoKVHdkHd2oPx5cM7wYY
-	xbNrtukhYpUu03Htp5s7q4bygDW7bYgoVArD6j3wriMBYCBdDSyeT7gNI2p0HjSQmCub3djy21Uag
-	5wNLeOEXsICytbaV0D0Dcf2UiP+usUjktPMTPF3+pfLoy75XE1bn0BW0xlEvZoX8uFI5ZXGQXwiAv
-	uhKT0PlEPUBwuq4NxB6Qa3Dm0uKw9TCJhfyg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZMPW-00000005FAK-2jB6;
-	Fri, 04 Dec 2026 14:04:47 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:04:46 +0800
-Date: Fri, 4 Dec 2026 14:04:46 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Horia =?utf-8?Q?Geant=C4=83?= <horia.geanta@nxp.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Aleksander Jan Bajkowski <olek2@wp.pl>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Antoine Tenart <atenart@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Bulent Abali <abali@us.ibm.com>, Chen-Yu Tsai <wens@kernel.org>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Corentin Labbe <clabbe.montjoie@gmail.com>,
-	Dan Streetman <ddstreet@ieee.org>,
-	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
-	Haren Myneni <haren@us.ibm.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Kim Phillips <kim.phillips@freescale.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linuxppc-dev@lists.ozlabs.org,
-	Longfang Liu <liulongfang@huawei.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Meenakshi Aggarwal <meenakshi.aggarwal@nxp.com>,
-	Meng Yu <yumeng18@huawei.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Nicolas Royer <nicolas@eukrea.com>,
-	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Pascal van Leeuwen <pvanleeuwen@insidesecure.com>,
-	Paul Louvel <paul.louvel@bootlin.com>,
-	Robert Jennings <rcj@linux.vnet.ibm.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Seth Jennings <sjenning@linux.vnet.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Srujana Challa <schalla@marvell.com>,
-	Stanimir Varbanov <svarbanov@mm-sol.com>,
-	Steffen Trumtrar <kernel@pengutronix.de>,
-	Thorsten Blum <blum@kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Weili Qian <qianweili@huawei.com>, Zaibo Xu <xuzaibo@huawei.com>,
-	Zhiqi Song <songzhiqi1@huawei.com>
-Subject: Re: [PATCH 00/10] crypto: Assorted bug fixes across crypto drivers
-Message-ID: <axJX_jhO9JU-kgsp@gondor.apana.org.au>
-References: <20261123151055.2533735-1-lee@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jghmw0YYqz2xLq
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 17:44:31 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EC33E403FD
+	for <linuxppc-dev@lists.ozlabs.org>; Fri,  4 Dec 2026 06:44:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D034C1F000C2
+	for <linuxppc-dev@lists.ozlabs.org>; Fri,  4 Dec 2026 06:44:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366669;
+	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oV/FDrI0M5NrOeUZrdl4jKvh1z7WBGUAMX4CM6sYzw54s24joTDX9RVeQxXDs4vfH
+	 esFo0Iik3o2TNnAmfyYBwA618uNTV4amhqnY3Kb5L6HzI9XYPnxbgIz71XJkbzDmbe
+	 pgoH9PmSGeT0m3rGxUn4IaFo1jIBz5LW1DMROXiw8xf0nYF2y37uMn9quoY7XNA9MO
+	 aYdQEfUkl4cbaBSckJZiezlOkK7MTIhLTWbmHMFWfhYSfEc0fML78mKhSy+dNgB5Au
+	 8iiHEMn4XgRziMkXzh5AWrGOixG65IQbl7Ee4woDmQxBaq8MPotiDq+q30/h+Us8Qe
+	 GUd82HCeZ/BMQ==
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so869193a12.1
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 03 Dec 2026 22:44:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErESvTxOU2nzVq19WJjxjnwhTC7tQZuuJDRETopcON4hNqqLhZXzle322Lvxo6uz7dAAjFq0WfdTKQO/HVQ=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/oBP1Ai/BIeDlRq2DQwgDBhGuniV19AAFDasUhhXi2HwHgblgk
+	ve/ghnmAgUBvlot3bIyrHRU+e/rkPH4YI5F1XYRLQuhTNyK8srE3EYzsFi81y2OrdiuJCxuQMlf
+	XEDPRM7orwz7vSQ0gMi3aSCqFg+Ch9Zk=
+X-Received: by 2002:a05:6402:ea9:b0:6ba:b1fd:6e6e with SMTP id
+ 4fb4d7f45d1cf-6bcc125d7e5mr678132a12.31.1796366668130; Thu, 03 Dec 2026
+ 22:44:28 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -107,103 +66,202 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123151055.2533735-1-lee@kernel.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 4 Dec 2026 14:44:16 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+X-Gm-Features: Aa3M54pf2O-3uzoF9Wjy-wDBfdA0cNtFZtyGUb1z5Q0z6-5Ym2GHGbaQyAe5d1Q
+Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
+ supports set_direct_map APIs
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 23, 2026 at 03:09:51PM +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> None of these changes have been tested on physical hardware.
-> 
-> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: "Horia Geantă" <horia.geanta@nxp.com>
-> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-> Cc: Aleksander Jan Bajkowski <olek2@wp.pl>
-> Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-> Cc: Antoine Tenart <atenart@kernel.org>
-> Cc: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: Bharat Bhushan <bbhushan2@marvell.com>
-> Cc: bui duc phuc <phucduc.bui@gmail.com>
-> Cc: Bulent Abali <abali@us.ibm.com>
-> Cc: Chen-Yu Tsai <wens@kernel.org>
-> Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-> Cc: Corentin Labbe <clabbe.montjoie@gmail.com>
-> Cc: Dan Streetman <ddstreet@ieee.org>
-> Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
-> Cc: Haren Myneni <haren@us.ibm.com>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-> Cc: Kim Phillips <kim.phillips@freescale.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linux-sunxi@lists.linux.dev
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Longfang Liu <liulongfang@huawei.com>
-> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-> Cc: Meenakshi Aggarwal <meenakshi.aggarwal@nxp.com>
-> Cc: Meng Yu <yumeng18@huawei.com>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
-> Cc: Nicolas Royer <nicolas@eukrea.com>
-> Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
-> Cc: Pascal van Leeuwen <pvanleeuwen@insidesecure.com>
-> Cc: Paul Louvel <paul.louvel@bootlin.com>
-> Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
-> Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
-> Cc: Samuel Holland <samuel@sholland.org>
-> Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
-> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-> Cc: Srujana Challa <schalla@marvell.com>
-> Cc: Stanimir Varbanov <svarbanov@mm-sol.com>
-> Cc: Steffen Trumtrar <kernel@pengutronix.de>
-> Cc: Thorsten Blum <blum@kernel.org>
-> Cc: Tudor Ambarus <tudor.ambarus@linaro.org>
-> Cc: Weili Qian <qianweili@huawei.com>
-> Cc: Zaibo Xu <xuzaibo@huawei.com>
-> Cc: Zhiqi Song <songzhiqi1@huawei.com>
-> 
-> Lee Jones (10):
->   crypto: caam - Fix descriptor buffer overflow in caam_process_blob()
->   crypto: marvell - Fix AEAD key buffer overflow for SHA-384/512 HMAC
->   crypto: nx - Fix bounce buffer copy overflow in decompress()
->   crypto: sun8i-ss - Fix scatterlist array overflow for HMAC requests
->   crypto: hisilicon/hpre - Fix buffer overflow on odd ECDH input size
->   crypto: talitos - Remove duplicate IV unmap in AEAD encrypt path
->   crypto: safexcel - Check scatterlist errors before max() for in-place
->   crypto: qce - Pass mapped scatterlist count to qce_dma_prep_sgs()
->   crypto: qce - Terminate RX DMA channel if TX preparation fails
->   crypto: atmel-tdes - Update output IV before clearing busy flag
-> 
->  drivers/crypto/allwinner/sun8i-ss/sun8i-ss-hash.c  |  7 +++++--
->  drivers/crypto/atmel-tdes.c                        |  7 +++++--
->  drivers/crypto/caam/blob_gen.c                     | 12 ++++++++----
->  drivers/crypto/hisilicon/hpre/hpre_crypto.c        |  5 +++--
->  drivers/crypto/inside-secure/safexcel_cipher.c     |  7 +++----
->  drivers/crypto/marvell/octeontx/otx_cptvf_algs.h   |  2 +-
->  drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.h |  2 +-
->  drivers/crypto/nx/nx-842.c                         |  5 ++++-
->  drivers/crypto/qce/dma.c                           |  8 ++++++--
->  drivers/crypto/qce/sha.c                           |  9 +++++----
->  drivers/crypto/talitos.c                           |  4 ----
->  11 files changed, 41 insertions(+), 27 deletions(-)
-> 
-> -- 
-> 2.56.1.750.gf70dc682cf-goog
+Hi, Mike,
 
-Patches 2-10 applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+On Thu, Nov 26, 2026 at 7:19=E2=80=AFPM Mike Rapoport (Microsoft)
+<rppt@kernel.org> wrote:
+>
+> LoongArch selects ARCH_HAS_SET_DIRECT_MAP and implements set_direct_map*(=
+)
+> APIs to allow coexistence of hibernation with KFENCE, see
+> commit f04de6d8f252 ("LoongArch: Add ARCH_HAS_SET_DIRECT_MAP support").
+>
+> However, LoongArch does not have page tables for its direct map to begin
+> with. It maps the physical memory with a hardware window, so there is no
+> way to change the permissions of an individual page there.
+>
+> Protection of KFENCE pages is handled outside the direct map: they are
+> mapped in the dedicated address space area and their virtual address is
+> explicitly set with set_page_address() to keep page_address() working for
+> those pages.
+>
+> Selecting ARCH_HAS_SET_DIRECT_MAP enables secretmem on LoongArch, althoug=
+h
+> without the actual ability to modify the direct map, secretmem becomes a
+> limited memfd and does not provide the security it promises.
+>
+> After the rework of the temporary mappings in the hibernation code [1],
+> there is no need for LoongArch to pretend it supports direct map
+> operations.
+>
+> Remove the set_direct_map*() implementation and stop enabling
+> ARCH_HAS_SET_DIRECT_MAP.
+I want to keep it.
+
+Yes, for now LoongArch does not have page tables for its direct map.
+The major reason is PALEN and VALEN are both 48, which means the
+virtual address space cannot cover all physical memory in its direct
+map and have a vmalloc space at the same time (unless enable HIGHMEM
+for 64bit, but that is a disaster).
+
+Things will change, new generations of our processor will support VA52
+or VA56, then we can move the direct map to the page table mapped
+area.
+
+Current set_direct_map_* API needn't change, in future the direct map
+will be above vm_map_base.
+
+
+Huacai
+
+>
+> Removing support for ARCH_HAS_SET_DIRECT_MAP effectively disables
+> secretmem, and memfd_secret() returns -ENOSYS on LoongArch.
+>
+> [1] https://lore.kernel.org/all/20260917-hibernation-v1-4-7f7dfae3dbe0@ke=
+rnel.org
+>
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> ---
+>  arch/loongarch/Kconfig                  |  1 -
+>  arch/loongarch/include/asm/set_memory.h |  4 ---
+>  arch/loongarch/mm/pageattr.c            | 60 ---------------------------=
+------
+>  3 files changed, 65 deletions(-)
+>
+> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+> index b5ed4881d3c0..bad699e2847f 100644
+> --- a/arch/loongarch/Kconfig
+> +++ b/arch/loongarch/Kconfig
+> @@ -27,7 +27,6 @@ config LOONGARCH
+>         select ARCH_HAS_PREEMPT_LAZY
+>         select ARCH_HAS_PTE_SPECIAL if 64BIT
+>         select ARCH_HAS_SET_MEMORY
+> -       select ARCH_HAS_SET_DIRECT_MAP
+>         select ARCH_HAS_TICK_BROADCAST if GENERIC_CLOCKEVENTS_BROADCAST
+>         select ARCH_HAS_UBSAN
+>         select ARCH_HAS_VDSO_ARCH_DATA
+> diff --git a/arch/loongarch/include/asm/set_memory.h b/arch/loongarch/inc=
+lude/asm/set_memory.h
+> index 4bb01172fbc2..64c7f942e8ec 100644
+> --- a/arch/loongarch/include/asm/set_memory.h
+> +++ b/arch/loongarch/include/asm/set_memory.h
+> @@ -14,8 +14,4 @@ int set_memory_nx(unsigned long addr, int numpages);
+>  int set_memory_ro(unsigned long addr, int numpages);
+>  int set_memory_rw(unsigned long addr, int numpages);
+>
+> -bool kernel_page_present(struct page *page);
+> -int set_direct_map_default_noflush(struct page *page, unsigned int nr);
+> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr);
+> -
+>  #endif /* _ASM_LOONGARCH_SET_MEMORY_H */
+> diff --git a/arch/loongarch/mm/pageattr.c b/arch/loongarch/mm/pageattr.c
+> index a728db40f9e0..7283059d6e1f 100644
+> --- a/arch/loongarch/mm/pageattr.c
+> +++ b/arch/loongarch/mm/pageattr.c
+> @@ -156,63 +156,3 @@ int set_memory_rw(unsigned long addr, int numpages)
+>
+>         return __set_memory(addr, numpages, __pgprot(_PAGE_WRITE | _PAGE_=
+DIRTY), __pgprot(0));
+>  }
+> -
+> -bool kernel_page_present(struct page *page)
+> -{
+> -       pgd_t *pgd;
+> -       p4d_t *p4d;
+> -       pud_t *pud;
+> -       pmd_t *pmd;
+> -       pte_t *pte;
+> -       unsigned long addr =3D (unsigned long)page_address(page);
+> -
+> -       if (addr < vm_map_base)
+> -               return true;
+> -
+> -       pgd =3D pgd_offset_k(addr);
+> -       if (pgd_none(pgdp_get(pgd)))
+> -               return false;
+> -       if (pgd_leaf(pgdp_get(pgd)))
+> -               return true;
+> -
+> -       p4d =3D p4d_offset(pgd, addr);
+> -       if (p4d_none(p4dp_get(p4d)))
+> -               return false;
+> -       if (p4d_leaf(p4dp_get(p4d)))
+> -               return true;
+> -
+> -       pud =3D pud_offset(p4d, addr);
+> -       if (pud_none(pudp_get(pud)))
+> -               return false;
+> -       if (pud_leaf(pudp_get(pud)))
+> -               return true;
+> -
+> -       pmd =3D pmd_offset(pud, addr);
+> -       if (pmd_none(pmdp_get(pmd)))
+> -               return false;
+> -       if (pmd_leaf(pmdp_get(pmd)))
+> -               return true;
+> -
+> -       pte =3D pte_offset_kernel(pmd, addr);
+> -       return pte_present(ptep_get(pte));
+> -}
+> -
+> -int set_direct_map_default_noflush(struct page *page, unsigned int nr)
+> -{
+> -       unsigned long addr =3D (unsigned long)page_address(page);
+> -
+> -       if (addr < vm_map_base)
+> -               return 0;
+> -
+> -       return __set_memory(addr, nr, PAGE_KERNEL, __pgprot(0));
+> -}
+> -
+> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr)
+> -{
+> -       unsigned long addr =3D (unsigned long)page_address(page);
+> -
+> -       if (addr < vm_map_base)
+> -               return 0;
+> -
+> -       return __set_memory(addr, nr, __pgprot(0), __pgprot(_PAGE_PRESENT=
+ | _PAGE_VALID));
+> -}
+>
+> --
+> 2.53.0
+>
 
