@@ -1,101 +1,78 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE89606A322
-	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 05:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4880D606A332
+	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 05:33:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eq8Ijoj4
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NjNRKJcN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jhGTJ20RFz2xwP;
-	Sat, 05 Dec 2026 16:03:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1033"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796446980;
-	cv=none; b=mFEShjRWWmo3c675ehaDEsTpRhcs6muE0CpUnzbvqw9NZAV0rbhBE+ePlbofEw9yZqEq6KB4nzXm0KNgbOF31HlfC2CYfEi6BLVAOSZdnhS34Y0r2+I0s00JvMHz2iXKSXXD8IRt6fOfKap4JOfkouIfKAQCjy3xAdghUNDSwgT8AMRRf2Sp9/yp1bJ7CMFpL/pcSTWt+SdvtIoqnz5vmoXlwC0oGVwDhcodZjm45be5KZhB9Fi11Rc8ye1lgAX7fRMMjLuNP0/IZUX1ywJt29BXaUZdSz3q3xK8TAyKQp9Pio9KeW3atYeC+Xlx2qPynF4/DWw9rGygLBr1INgHQA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jhH8Z5ZcNz2xwP;
+	Sat, 05 Dec 2026 16:33:34 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796448814;
+	cv=none; b=HOdfH+29HHF8pEq9D6lzeNa/SRMcKlh70yvA7TGroZJG0FeqTt9AAKDn8T4eN8NqCufBFa2HoySIRuWLG3wOzKVswtEJqVu8qj54uJMp2RHYr5FgxEM1ZtFGRW2G66y02jyncTEfj7qs0PpEMKPWJ+E5cFd12ikCkz+NrLWkv5uzQBLseG7sfNyZTS3Dma7u/yivyU1yZRgV2ScmmPeMcNpMNZ45xKx51/f4VybLFGpyVWEELTWSi6rCTIxGa8FXAVGmUDBMTD/cLlEgANjKoek4c2RAahC4uLIHoU7mLCboABu00/du4hPupkW7PX45/uUN4Mz28lPccXTMpFx+3g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796446980; c=relaxed/relaxed;
-	bh=eBLdPjP/WpmuwujU2cjDqgtjIxm0pSsmxZKC7hnSDRk=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=jtuV8YywpsAOB9wHR3aJBZA7hSEqCNw85pfOEhofuHrS0ZrJMkbMs9fk8oXe9ezwpaYruzFBI/LL4JpysOGsuj9W8v9G6ViU/0vj3Ka9O4D1ezC1p5mdbRW+ymGfhuSGnXtsKvtGwbQu+is4GbmDJmPRWmOHl5fC79pNOfMRh0GJm90MmchvMVKijShqreq3f3aPgXRtryLxwDhAG8Iln3L3gj6g+9jMqp1mTeJQ5xLsSUKdywal64sEBhfAQv+GBsft9axUJqE0X/hoWuDG0yorwba3PQMeqR445AgszJ3Q8iyuUXwr1puqU2vT/Y7sczmZkZ/rucKVZ2wd4UarIg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com; dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eq8Ijoj4; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1033; helo=mail-pj1-x1033.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org) smtp.mailfrom=bytedance.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+	t=1796448814; c=relaxed/relaxed;
+	bh=AAVrxummM/Pw/bTp70sKQmDJSVAbuvxmlAeWfctN9es=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=FFatnBzp9lRH7KnHbbPRr2GPAO5VcIfb/F5aGKrIS70dUSFJAN8uR4dUmFf3VEiRCIbQj9KAibtZipgy3UgcLRjlDxJvVIYVF5cAq17uqRpH70N3IvT+8tIIZGNw6niH28mn5TudfJMHAU9PuagndaDBO2rszDLy3c1D/ibMTEVOVT2mYGsc8O+EkWNZLMw7XOdgH86iFFZ/cGekANirveMWgRe9DWLpApmNbVWsICo2Y/uw0bs8rWrANswi9mEQTztGxNJxuVP47JlwQeO3BTHPLLfRRtWtXI6FC2a+dqZwLaFWLOCUoiptFuKZEGqBsz2tq3j87hPb4Rz+mPlyIw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NjNRKJcN; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=nnmlinux@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eq8Ijoj4;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NjNRKJcN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bytedance.com (client-ip=2607:f8b0:4864:20::1033; helo=mail-pj1-x1033.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x1033.google.com (mail-pj1-x1033.google.com [IPv6:2607:f8b0:4864:20::1033])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=nnmlinux@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhGTG0LcFz2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 16:02:56 +1100 (AEDT)
-Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so1105826a91.0
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 21:02:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796446974; x=1797051774; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eBLdPjP/WpmuwujU2cjDqgtjIxm0pSsmxZKC7hnSDRk=;
-        b=eq8Ijoj404lvjhCkot9tNmFH2LID7M+hjQolNUAW9nPPY9i18PpCHQc+DJ2G9S9vHw
-         dSjPawNRnICcqtfFsbXAkkGqw0tmQGZzC/HYpm7b1PvdHcD1eIaJ6w1C7RBoV8vHFoZL
-         5ip081FuQctK8YxecK14rGtYchVRUbgtiAVmK7QZRsSXYAn7lIx+p7ruj7MnqaVBD88b
-         cdzBGOJZut/jKEGW3fdpEyRhY/+D6gIHa5AbX+c73bG+VYdUK1C3pvqeD6i1VgUshKGV
-         tgQD1lqzCFj4NvWWUoqz/us+RqWAbMs6OGsxUBzYry3Ssj1LX1fi/Gj0IFsiE88FeDPD
-         nmXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796446974; x=1797051774;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eBLdPjP/WpmuwujU2cjDqgtjIxm0pSsmxZKC7hnSDRk=;
-        b=kdvd/oWUj3Q/lYIb/lJS7oKBnAkrqcsnrzUEECKCre+ibDzPj4VxWPmehc2vTcybg9
-         wMMvkXZaJEX0QTjfbC62HuoaXYDLFWXmJ6v/jSB7cjuO6mi29NarXIDUBgPcRMOlzGH8
-         7RJw5M44AyVqGiCmERi5ngbp7W1E/gSQBgte0Kw1vkamIGj3pqD3OjdESjCF3tY36EG/
-         EhjuyeZ7BV0VNDuANhdUqQOinm8NW2OdsvjOD6AdKexGSAYZzbreYONkHetbW3cCxbpc
-         aNq5CE3MDa/zSNYk/OQbES0U5j7Jss15of+0OM74ivpBfS/fZeqbZssJntaRHZt1f1ce
-         CEwg==
-X-Forwarded-Encrypted: i=1; AL+hErERiXdsz8Me1KXVl+UK5ma5JPGKd+HIhUH0AuMK8f3NTC7j4JXhtTVz5s/ZzAdJnd9aUOXkYATwijzB+g4=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEksFdKnYBuv6sO2Uax6iDQgEo9rKnexs6J0eQBPfNt8zNg2Uje
-	eR1P0qWcJIt6WlwyjpJmEIG8Ly0wdQgQ+826JY/ch5iMVTu+Y2aPtPoOQocIetXpo71MqOcXxgm
-	EuUzZXfA=
-X-Gm-Gg: AZFdTZdO2hzdmwFcUt6iUrpuTbziLO2c6Ifoi8oVhK8+8Qqiqu0vB56C9xkve11zGKA
-	Xuz6UfjKVlNMhVAdMgjFK7DTGb1fX2qf1GajRibFUUcmLFteVC1s58h31YdzuL/Bcoim42uiis7
-	InHypPmgWvZWY19GwdVgrexMtsRp+dlq/x0NGHmpU8nDAa8mPhOQEMrC7ElsyVKV0I+lFm/ACub
-	qtHVClIN7YzIoqazKIhiLpuYbCiFtoGhrXeWa0I09zo62qg3CKP1dCRl/CogSgfBnIOZG+uKGjI
-	DTXm+59Eh7mYs/FESwo07euGcSYoQvEq+EpdCWfRzo5efkHGqdgl9p0az64nrMsVpKXDrfYq1ds
-	ElNhWwCRKBn3UzZaki21m7l2fAXakZxlN/mahfh1ptT+vWOasR3bzC/Uw+d0A3w52PkQyGA+eza
-	Q3dYyLA9OPzlYt2NQr+DC3KJ1Z3TrXTX9pNYUWCzV/7jJ7QmuA3Nr/tGpgdUwQqFjIkcaYNII4F
-	RO0sOYRto2nYTsmEZoZvAt2FTm7fI3Vu9TiM/0lba5x71TUIGY1GxJXH8xagoQmAtkuqnGL0S4w
-	HvSuYxpkS3MtX8lD7BJbw3Nzt9uBExv1V6Caowa8uVKN72nSa+kA43A=
-X-Received: by 2002:a17:90b:528c:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b5e0695f89mr3960773a91.47.1796446974424;
-        Fri, 04 Dec 2026 21:02:54 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm1296880a91.4.2026.12.04.21.02.48
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 21:02:53 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Muchun Song <songmuchun@bytedance.com>,
-	Chris Down <chris@chrisdown.name>
-Subject: [PATCH] fixup! powerpc/mm: remove radix-specific vmemmap PMD overrides
-Date: Sat,  5 Dec 2026 13:02:38 +0800
-Message-ID: <20261205050238.35554-1-songmuchun@bytedance.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhH8Y65yvz2xmV
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 16:33:33 +1100 (AEDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B55UGGs150543;
+	Sat, 5 Dec 2026 05:33:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=AAVrxummM/Pw/bTp70sKQmDJSVAbuvxmlAeWfctN9
+	es=; b=NjNRKJcNucC1Wi/Vzfa0wWfZLoknSv9vYke78FvjnmC3lAjgaWGTV/ESd
+	imp5qcmq9WrSaY1454vhD/Oh2oTkyU1HbIbLUHSFoMgmSV1IvaaZjFF8WTRv6IQI
+	kmCfDsd9uTmDkEXhll/2m24T53mf5vGDczL6lsje2KWZTg2lMwartX4KwSmJ54dn
+	FbJ3OhShsgv8ky5ZU9OtrH2+A9UDI0W8wCT8t1tZwLUI2cfmOqp50hvWADBoAMuJ
+	jlMH+fFtBoVT3f5f3LlyrUov8IhKnXthgHQ0zkasLXz/eTxtGiab0mGL9dc9djPg
+	FrCfFFWJdSpxiBGqI8fS718cLNhPA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca42rbbt-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 05 Dec 2026 05:33:23 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B55JE8r3122269;
+	Sat, 5 Dec 2026 05:33:22 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1rhm3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sat, 05 Dec 2026 05:33:22 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B55WSYc24838896
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sat, 5 Dec 2026 05:32:28 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B499D58051;
+	Sat,  5 Dec 2026 05:33:20 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7A2FB5805A;
+	Sat,  5 Dec 2026 05:33:16 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.21.207])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sat,  5 Dec 2026 05:33:16 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: sourabhjain@linux.ibm.com, maddy@linux.ibm.com
+Cc: oohall@gmail.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v1 1/1] powerpc/eeh: Fix NULL pointer dereference during EEH event handling
+Date: Sat,  5 Dec 2026 11:03:03 +0530
+Message-ID: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261205032627.4745-6-songmuchun@bytedance.com>
-References: <20261205032627.4745-6-songmuchun@bytedance.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -110,42 +87,68 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAyMSBTYWx0ZWRfX2YDsFBMqMJfC
+ XgiWl3EDTBLruPmWLmfKy4FvgPyr0IJTrKYRh895Nq9zY/U+wlbz/bKQ/6s1n5OuQw5MJZjjrRT
+ NO5bbqDOMW1iwkI8WNN3QxcrKrOxibF2FIUmz2UGNvRoQtUPmpf+633x0V0FIyhxFql7cVD8GaJ
+ uhqSRevgVejzAqtp7aivIuAJhP+CdyHusTIfNZnae5e7JHh8t200KXPJ5ZftCHLPgVPCmrfMUct
+ YXe1fir7SRt1hzP4po8dLkDrII4+ApsdqnTBZ8sfjws/+wGAC7Qy2WgQrvEpFvWJ8VjdktGRuA1
+ IvEIaAOTa8y9D4ehpgA4BGYXoTy2kB15Nsa8hMo7vU4ddNZj3DXdmtb/y3JNiUonqwq+p2sFQf5
+ +tAim4J01zGuMypFrWRUKIg2O9L+fWPecyIAD4lyMD1yjFqwEQ40YyjteiFXQa/op2hN381Sf+k
+ m6cMu8s9OSxz/84N12g==
+X-Proofpoint-GUID: sJUPpq0lNKJBRoZwpgTnRQU5kadTD7a6
+X-Proofpoint-ORIG-GUID: CH3pwMPJnFhuGAck3sjTrZUKNTbDjdDy
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b13a223 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=fI_YNAHTypYLIAtRZWcA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAyMSBTYWx0ZWRfX3xIgCS1mYYgJ
+ B8PHJa9hq2FU+MAIhVnsulIZix+QjGGHa8Nx5fpJPw1dN0iFgl3dJrp9ru4M/kTBYeIquboaarv
+ 1Qf6+EMk9EoqcOVfK8iB5jRWrW/J3e4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050021
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing the PowerPC radix override makes vmemmap_set_pmd() use
-virt_to_phys(). With CONFIG_DEBUG_VIRTUAL, that checks pfn_valid()
-before sparsemem has necessarily published the backing section's
-memmap and can emit repeated warnings during early population.
+During EEH event handling, eeh_pe_report_edev() may be invoked
+with a NULL result pointer when the caller does not expect a
+PCI error recovery result.
 
-Use __pa(), matching vmemmap_pte_populate() and the removed override.
+If the associated PCI device is no longer available, the error
+path unconditionally dereferences the result pointer to set
+PCI_ERS_RESULT_DISCONNECT. This results in a NULL pointer
+dereference, causing the kernel to crash during EEH recovery.
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
 ---
-Please fold this fixup into [PATCH v2 5/7] "powerpc/mm: remove
-radix-specific vmemmap PMD overrides".
+ arch/powerpc/kernel/eeh_driver.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- mm/sparse-vmemmap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index 2dc0b3533c3e..eaaebb9746b5 100644
---- a/mm/sparse-vmemmap.c
-+++ b/mm/sparse-vmemmap.c
-@@ -434,7 +434,7 @@ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
- void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
- 				      unsigned long addr, unsigned long next)
- {
--	WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
-+	WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
- }
- 
- int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
+diff --git a/arch/powerpc/kernel/eeh_driver.c b/arch/powerpc/kernel/eeh_driver.c
+index d64cce17a4e0..0e183214f1ab 100644
+--- a/arch/powerpc/kernel/eeh_driver.c
++++ b/arch/powerpc/kernel/eeh_driver.c
+@@ -262,7 +262,8 @@ static void eeh_pe_report_edev(struct eeh_dev *edev, eeh_report_fn fn,
+ 		get_device(&pdev->dev);
+ 	if (!pdev) {
+ 		eeh_edev_info(edev, "no device");
+-		*result = PCI_ERS_RESULT_DISCONNECT;
++		if (result)
++			*result = PCI_ERS_RESULT_DISCONNECT;
+ 		return;
+ 	}
+ 	device_lock(&pdev->dev);
 -- 
 2.54.0
 
