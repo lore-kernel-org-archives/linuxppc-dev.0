@@ -2,96 +2,91 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529AE606A322
-	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 15:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA58606A322
+	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 15:31:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyibqCLr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hol6SN+Q
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jhXPr0SC9z2yDs;
-	Sun, 06 Dec 2026 02:30:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1330"
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jhXQ817G9z2yHD;
+	Sun, 06 Dec 2026 02:31:12 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132d"
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796452553;
-	cv=none; b=NgOfNTYM+675TMu8PMilZ7YoO5FicbmYVJlxxsdf/JA9FdxxZhpxQN8LYzA+u5IF8M5yhYA/yF2HDayNXyt8UjlIIPde6WzbumH1LwHhh/UbALznT5Vl0mByIiD86EJFHJNWdXtOauZGfgX+3PbU047qGAM/6gsqRQ41sLZ0suIuUcWnSl9jqJez6ZVYqiI3sIAHlfzUn/snWMKhRI2RODYwobb7rJ3q6gKXJW8IeLxOpgjSL52oQQjwNqXOfxVn9UXbPi0p243uweP2uQC+KrkZPh9uPqDzlLb8lcnN1wqdNtlDoEfJ5OTE2V1wLYZtsg45BPx5y1SkJ7xzHB2J4w==
+	cv=none; b=EpghblzHGYhAcSvGY1teHu4ZpShfBTCdA5JALIq5C24NKCHLZVbfvJegdvx3zfGXT0Y6Uw8cZWJXOBMZTazyCQM7vBrKaXSce20KYAnv9yiBxM5HYGKogGzcU/I4Hr5ayV45euvV35FkA+4wjfq0JifqlIdFwLIe6N2Lfa+OSQRIlFDG4RuOn55WlsVc3mopIeAgzZ3ov5iqVKZ6lkLl2j+KUWvQo2HkURDDqfIC0tk+G/0g3hrlgmCauUSbntxndJ7/FV7DGqHBbq6fjup0V4oyYNPPmu0ETEJjLfL82DZ5F/T8kcHMEFkEAQGSQiWWKYdGz4Zs9Mpn2FQ1JW55Vw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1796452553; c=relaxed/relaxed;
-	bh=sE4DeI0lSpH5tMkVBHO6WJ/+IGDpQI5jbKOLVu8mqzs=;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=VXcVDsaYIcGQ+jWEA9hjbQtlQaMuC75OJKU8pe5swJ0GkuRLDNMQshPEdw1+MVHk/76NYb0Sw6ot2Tfb8sxCOJjBM2HJNH3fdTMpmk/CImgj7H0LyoRD0HfcBs6xiJL1RIYbPfv8WY0xvWRQhN338aWKslCN01z+N27qK7TrvQTifVjRBFxfh0lySj050Y6wwJi2xwWFTZuRlodEM3YrG6gaBSC6LcPQCUFWP/RmJYw3+J25JPlpfvY4vBiU2Jv2/ekNGKg/btEvvT0L4F4VZ+gs5s9uWmIlYgclH0a7AsjImGv0mKHvpsZ+lDABFJTwxzRsjlMT7hd7RIK0zzppLg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyibqCLr; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=praneethb2002@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	bh=VU95cFkSAn69TuDw0TbCdkBN67NMzMRSRJdSDSIjX+Q=;
+	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 MIME-Version; b=Nt6dbaZcx/4i9FnSyNiI5kUTda7T4te6hKlq5DU5uNK5hd3XvVrxqwwLbVni5C9fJSg3DTHqG1KmoGczLu9dnEg5O8Qd63xJIaKjKikEwcxy9KJwBG8OV1GMIw1LDt6XTLwBUGmhf353wC/vKsefxp5Fi36xkLMR22Z37mKVGULeGha+uiXFjVjeD/+x04UrcX40zJ3OTTSPx2Bkk/4EjXVa4dtaxUbURIYHq3dC98MGTDI+t1cLu0Nn/q5T8UbRSN5MjjKES2+ARDuupnsXRduNy0ZK043D3yTxFU5xvhMQjQk6qBIN23uWLlwdc/qXkDs3vzGk4K5+UaEEG23PbQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hol6SN+Q; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132d; helo=mail-dy1-x132d.google.com; envelope-from=praneethb2002@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyibqCLr;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hol6SN+Q;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=praneethb2002@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x1330.google.com (mail-dy1-x1330.google.com [IPv6:2607:f8b0:4864:20::1330])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132d; helo=mail-dy1-x132d.google.com; envelope-from=praneethb2002@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x132d.google.com (mail-dy1-x132d.google.com [IPv6:2607:f8b0:4864:20::132d])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhJXR2Nbjz2xLF
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhJXR2Sq4z2xwP
 	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 17:35:50 +1100 (AEDT)
-Received: by mail-dy1-x1330.google.com with SMTP id 5a478bee46e88-33fb4680717so7746eec.1
+Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-38190551625so2013392eec.1
         for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 22:35:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452547; x=1797057347; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sE4DeI0lSpH5tMkVBHO6WJ/+IGDpQI5jbKOLVu8mqzs=;
-        b=DyibqCLrBBtYKTEEEtOvyV2ul5zuDlFRcZzTGJON9dRO6HzN3+7Ov7ko4khyWn96ET
-         lzmHi8u0sKRiYUWRRqbmWFJrFkr4Z6Zu7WNiJZGYvDBdQyVLTfr6Lf5sQ+LBo1m+K1SN
-         EMOQMcUx430oheL1X+WpJ7JB+5UHEnuoD8+e6TdsW8mY9V8J4AcaZ8kSEJ9jZpF7TPn5
-         3gQah1W+jdZqehpzXnpP8Cwbj0GnpcEcoumKaxJ4P0aqPz75Qsq2irvEdHvuiBSlfg2V
-         V9k63e1p/lRf2POcFujgmS9XSOYBqy1ma9N+WX5KiYB/knkJo2la/as67XSm6+GAywPo
-         PekA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452547; x=1797057347;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796452548; x=1797057348; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sE4DeI0lSpH5tMkVBHO6WJ/+IGDpQI5jbKOLVu8mqzs=;
-        b=dU++BJ8wqAIF41dXbRNvDl3fMO5IdCdbE0xDOfxN6U6ZsMzb4d50ATah+bi6PbsY6k
-         lUJVPIxNa1JWWHDl24UaTzRCG14cv5Nwae8Saei+ABmCN3fuSXbZpN96opfQEKgPHfXV
-         TrxTLgUGL4+YVAwJbnqZg8Szo2zOWtOp+uPD7/rRhYOU5tJS+f7Uw7uNN878OgkFVnGH
-         qMTLWfuo3DspjB5PQ1rNu3WFxaCiCMxBxqNetS/jG0QCnRbuyPv9IOTIM1wyOGhXvJO1
-         vu5gxXPxUiflDoJiAwQqQzlbkeIFX/9SUR6PFFoXQrEMKMQC85GVi2jXYw53xB1Go0W1
-         RDMw==
-X-Forwarded-Encrypted: i=1; AL+hErEGpvZ4XdmqKTyKcP97RmterPZP73sJ3fNsYgwOWfCxSMSaYiWwFjUR6iSX6zzqFaMKhjiQLU81uxG/lKw=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFiUM8qnGiaeACTI0SYGFelHZcOfZALRT1EzXxe+0Ip6UwXq/sE
-	AOHiT0dCSNbUz8+X8YTC7iRWTL2+ThXeH0zvrTfhazLfjnVbk9bS7roF
-X-Gm-Gg: AZFdTZfWwH5yK+80eijWeDmuNqKpsGNK3Lp3ItmHAbRHShNnd9AB0/CHeamehFuw83S
-	sv8ZVrBt+h01KZDd4bmnZlvSiSnCJg1RFlPDz1FrnJOVeX5jw6tH+rOT+41NuILyqFYOIitMvlG
-	fAkZBJxNWxmeZhspLxtChIG4hY5yld6buboUzdUC8ra1ttDjgaevgnDTfqZ9uRzJ9NOE32VsfU3
-	Da2FFDu5Lmgr+8v1DVkuXDqea4oRRCMl8AhLFGkw9tla2PY0TTW7O6+NcPO3/2StCbz3XGdoTRH
-	52F6icVxZKTaOzxYQyhnsgJe7LfqT3g5C2DeSwm6PEImf/1sQbhvGS9wPaqj6Co4ZPqPFOGx3bc
-	36Ec0p/8EAaFDvatYqdTosuEXHUFcVzON/BUBmphHrYPI/LBDzUegV5SH4m+0+6k2urI/U25nYB
-	ndlf/WmshLm6t9Xhvo2WE6l3vkG/TIlvUZ5wq0konc/dZTJk34uUvqcaqpELIIM/HbNggITBHI7
-	KcCbZr7WlqBuuiouMruAiiNlKIO25eq71t2kKUKxPydM9TFZqCa0R/v+hbALBwS8H9S0zG7G1bG
-	xGyU8U83wgccsPCtnMbMDfU1pMPiGj8aFPL4tjYtShMUstQ3UTIhOiW87MS9AdohMig=
-X-Received: by 2002:a05:7300:d084:b0:369:21a:dcca with SMTP id 5a478bee46e88-387520dbfe2mr4070830eec.10.1796452546997;
-        Fri, 04 Dec 2026 22:35:46 -0800 (PST)
+        bh=VU95cFkSAn69TuDw0TbCdkBN67NMzMRSRJdSDSIjX+Q=;
+        b=hol6SN+QDucvYCH5B0GwBZ8hCGVKTH/2uZxYJb62c+RTqFTwoB7lWingOjjIyOnq4X
+         BnedAhIyXMxSTEFey3ATc3NS3mklJtF6J+rP5R2yv+IEuNvBy6lEbXCGKUIEViWL5LTN
+         7F1+PzCQhQWHxP66YpdsQ50yYWJfiTqqB4pkmUukhU3yMVo2GAtzStQw1zMwapzfXCxs
+         9UVDcbxnlftLvohMzZlk130uyEb0lQ5oE9IvzSLeKDrbRl3UlRAB7reK/NrusgQOTJNm
+         KNPMahuD0m/9ZAy07kt07zwu4EfV2NJB6ljJXXeVEXgf2BFdU1RwZ7VlGuD7j34A1jsf
+         xE1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796452548; x=1797057348;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VU95cFkSAn69TuDw0TbCdkBN67NMzMRSRJdSDSIjX+Q=;
+        b=vd9wDQbzbXEZjHUEN/kiEoRaeagawlDbsLFAchEO30MkR11tDcqiUdivOaG17Y6+ty
+         o/bENnRc+Wg4QoUj8NXWUkR9IIkTT02kgcHJ1US2K4OTMqk+qjPsz/n20zd6ourZTK+a
+         xq+iMo5bMr8SbexFCxIFxzjUEF9FXZjUEkGn2CR/u5BW4mjikKmJoEcUj8KI0MQp3su1
+         gx8BJlFp9HDTdn0VP6E6myfdXUMUk9iA8NfvGcdlO7vZNqyWuRx4o1qypB5NntqfK/mE
+         xXK3qYtOPHsXqMjqterdj+EBxuM+poxis4ugTlfKSomc0bJ+uv0mhb+JylXYmmDaYlaM
+         Rtzg==
+X-Forwarded-Encrypted: i=1; AL+hErHfC/nAWLnA8Vw6zf9ZGsCvvXCABYFndBun/hGSCs8uL/L95/6oLjWssKlnFrmF97CwUe38EgGT3mObPYs=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEnW2r3ahHekLfIGLjehQYhhtdcJGcI/9ezONOLG8bO76/iDW8I
+	Roq4oXkwG8CXVlbXT20/pRR6+V7xDYpjR/suegRdIoYj8zWuyhkJJUcE
+X-Gm-Gg: AZFdTZfUU19iYjfmSgV4dMYPJK6yFQTfW90oYxRVSIggXkSldCGdb8xdmFD1zfONGwI
+	PAci+MHbL40XiVbbRhPXCfZxuGX7eFyxdtfevJZiwXy0xTK/qVyftz/JAWnvX7R2DcwTkBDBSOv
+	Q9RBNkw3rIRFpr8AMnBjM6d1+0yBO/Qdgxc/Y/SuCWckM6WrsJ+oW1GFsGt9p8FFXwZhzeisw6s
+	isdT5bo4ya6zFipoTCxYoDypo2obMjJSofKyAKGzle935x00zZu389d1Agg6IiifqIoS73ykZci
+	AjvdH6FTWcNA3Bvjjpxxo4Ea8+qwc34BQU+Sv9rcaxKzRIiIeC7/KHMWrRuy4SLEKvJvintP/MQ
+	veOysAe09JXpK3Wl9fLzRAfJsVJasXAriv+asaQi8ZYq9Q0XZxd3jjtm4m/DuvD82gfqnDzJfSP
+	S+8wOP7V4hsV0N/V2TntXJ6sVQlX172Do10JFGDC9oWwKRXg3GS5vVtUNXHGQezAtY3FA+OkCmp
+	NbDGvudh8ZsE3ZXOLQ/nk/9dbiTNbBGrJ71CuHiCxKUdL31ryhSgZiuOGbUuUqkRRUzY5oVtDvh
+	j4fcwYd1w5xm0H1qe9rpZwlwIG3FhwLpjVAy4TcuaQFazUesVVih9TdCMxxgqlOLxiw=
+X-Received: by 2002:a05:7301:5158:b0:386:f868:8caf with SMTP id 5a478bee46e88-3875216043dmr3461551eec.8.1796452547855;
+        Fri, 04 Dec 2026 22:35:47 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm20884183eec.7.2026.12.04.22.35.46
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm20884183eec.7.2026.12.04.22.35.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:35:46 -0800 (PST)
+        Fri, 04 Dec 2026 22:35:47 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Richard Genoud <richard.genoud@bootlin.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
+	Jiri Slaby <jirislaby@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev
-Subject: [PATCH 0/4] tty: fix a stack overread and missing locking in serial drivers
-Date: Fri,  4 Dec 2026 22:35:32 -0800
-Message-Id: <20261205063536.2519566-1-praneethb2002@gmail.com>
+	linux-serial@vger.kernel.org
+Subject: [PATCH 1/4] tty: hvsi: fix stack overread in hvsi_version_respond()
+Date: Fri,  4 Dec 2026 22:35:33 -0800
+Message-Id: <20261205063536.2519566-2-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261205063536.2519566-1-praneethb2002@gmail.com>
+References: <20261205063536.2519566-1-praneethb2002@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -106,45 +101,74 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These 4 patches fix bugs that an LLM-based audit found. The audit checks
-code against the rules stated in kernel comments, such as "the caller
-must hold this lock" or "drop the reference when done". Each changelog
-explains the rule and the path that breaks it.
+hvc_put_chars() always loads two unsigned long words from the buffer,
+16 bytes in total, whatever count its caller passes. Its comment says
+the buffer must be at least 16 bytes. hvsi_version_respond() passes a
+struct hvsi_query_response, which is only 12 bytes. The load of the
+second word reads 4 bytes past the end of the stack object. This
+happens on every HVSI handshake, when the port answers the version
+query of the service processor.
 
-The patches are independent of each other, and each one can be applied
-on its own. They are against next-20261204 and also apply to mainline
-(007722b8211f).
+Copy the packet into a zeroed, aligned 16 byte buffer and pass that to
+hvc_put_chars(). The 4 bytes after the packet are then zero instead of
+stack contents. The count stays packet.hdr.len, so the service
+processor sees the same bytes as before.
 
-None of them was runtime-tested. There is no reproducer, and I do not
-have the hardware. Each one builds without new warnings with W=1, and
-checkpatch.pl is clean. Details are below the --- of each patch.
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-Tools: GLM-5.3 drafted the fixes and changelogs. Claude Opus 5.5 checked
-each one against the source and rewrote parts where needed. I reviewed
-every patch.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
 
-Praneeth Balasubramanian (4):
-  tty: hvsi: fix stack overread in hvsi_version_respond()
-  serial: men_z135_uart: do not release an unrequested memory region
-  tty: atmel_serial: take the port lock in console write
-  mxser: take termios_rwsem in mxser_set_serial_info()
+Notes:
+    This was found by an LLM-based audit, part of research at UCSB SecLab.
+    An LLM turned a kernel comment into a rule, and three LLM votes checked
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. I reviewed the patch and take responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig;
+    powerpc pseries_defconfig), clang 23. checkpatch.pl is clean. Not
+    runtime-tested, and there is no reproducer. I do not have this hardware.
 
- drivers/tty/hvc/hvsi.c             |  7 +++++--
- drivers/tty/mxser.c                |  1 +
- drivers/tty/serial/atmel_serial.c  | 15 ++++++++++++---
- drivers/tty/serial/men_z135_uart.c |  7 +++++--
- 4 files changed, 23 insertions(+), 7 deletions(-)
+ drivers/tty/hvc/hvsi.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+diff --git a/drivers/tty/hvc/hvsi.c b/drivers/tty/hvc/hvsi.c
+index a94068bce76f..ec91ee42ad8c 100644
+--- a/drivers/tty/hvc/hvsi.c
++++ b/drivers/tty/hvc/hvsi.c
+@@ -279,7 +279,9 @@ static void hvsi_recv_response(struct hvsi_struct *hp, uint8_t *packet)
+ /* respond to service processor's version query */
+ static int hvsi_version_respond(struct hvsi_struct *hp, uint16_t query_seqno)
+ {
+-	struct hvsi_query_response packet __ALIGNED__;
++	struct hvsi_query_response packet;
++	/* hvc_put_chars() reads 16 bytes even if count is smaller. */
++	uint8_t buf[16] __ALIGNED__ = {};
+ 	int wrote;
+ 
+ 	packet.hdr.type = VS_QUERY_RESPONSE_PACKET_HEADER;
+@@ -292,7 +294,8 @@ static int hvsi_version_respond(struct hvsi_struct *hp, uint16_t query_seqno)
+ 	pr_debug("%s: sending %i bytes\n", __func__, packet.hdr.len);
+ 	dbg_dump_hex((uint8_t*)&packet, packet.hdr.len);
+ 
+-	wrote = hvc_put_chars(hp->vtermno, (char *)&packet, packet.hdr.len);
++	memcpy(buf, &packet, sizeof(packet));
++	wrote = hvc_put_chars(hp->vtermno, buf, packet.hdr.len);
+ 	if (wrote != packet.hdr.len) {
+ 		printk(KERN_ERR "hvsi%i: couldn't send query response!\n",
+ 			hp->index);
 -- 
 2.25.1
 
