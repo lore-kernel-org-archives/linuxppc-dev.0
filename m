@@ -2,122 +2,96 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1059606A322
-	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 01:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C30606A330
+	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 03:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=V1NdAca0
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=XPKr6QNN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jh9fb329qz30Vv;
-	Sat, 05 Dec 2026 12:25:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.30.113
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796433943;
-	cv=none; b=DnY5eSTwukQSpPaZzgpElm+hyQ0gClYH/5tbXRiuAWMDsaKXItHyvu+TzM+ggpgD1Xv31ui69Q3/Vmvd7ON3C0kfA7Fj0VotIX8bmEqebl4t2l/fXKa4hHl1FvIa7z+I2Ig58BQpzILuwbjlfha6O23u+5mbhrE8XRheVoMhTi+PRz96opeia7jgvVmrWWjcVwM1YQlGbH8/DtCbebeYNG3pvIU6s/qAT3wIc6qEt2pvxNDW3yW6oOueXpNZ1v31qdF0LGc+Lqfd45oAtI6CNmNaUWFZOUqfU30GVAUKHmUTTpsf4Nvmyju+bmvKCxWW5zuoblWadIRugXtAOYWXjA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jhDLQ70ddz2xwP;
+	Sat, 05 Dec 2026 14:26:54 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::102d"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796441214;
+	cv=none; b=exenMvC6+W8ZsHZaLJv3sLENj+ULYQlX4bD572OarrZu7pKryP0Gu++LY5vqaIFg8qYyWIVQXiUSuFdZ0mIQv1krANqHfk0B4absSkZ2s+cm0EW9BE0EDhutuHMQawmuBpBV0IGJmgeoV/f8U6XJuPI1WnsO1Neof+brpHQ2ZXOnwdzU9Y89BvNOEAbJ4GTB+mTnw7/uF9u1wKdMszWJKWTjLCD3dWK3zqJhibA4U1mAaSSkW9e+Wd+uiPv6R4UjovBP2GQjMp2CKwTxmSDtSoiXdwEbu/Ff2UoIrIOnJavPyAObri2uEDlj42jWJrHeV9e0ZZ5rgMcNPWkNTXdqXA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796433943; c=relaxed/relaxed;
-	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=bQz5vFcveBHqOR4E0JWNDo7yunXXgYeNRYblSBQOeaxv6O+DtHdxSwrhC3s7Mjrupv+TD12J9JJjbUV7S6kK+/zXANX+97NwlXa0O6ViIX/eDdug6bIcK+Sgt4r/oa3Mnj8VZCub7RQSuGP7+qKMU7fzSPEqo8qLbaMa5Os//UKIq9+ZLC6Gz1vmQcxfYrBV2Vd92HsxDeg2yzpIkH85RFUgqhsKrL2Ckr3j/osDXQw66Y7fZ2wJL/kfmHLnrXNrNoddWQ+SwPEESWTbgUhLNshRvW+4vz9C844njVgh8aJve+8A4oj1iktrna+5ptzhlwN9cstjyEYJo+aXEdpNxA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com; dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=V1NdAca0; dkim-atps=neutral; spf=pass (client-ip=115.124.30.113; helo=out30-113.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.alibaba.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+	t=1796441214; c=relaxed/relaxed;
+	bh=QrtnfWaxQBcbM88dCwiPbWSGzluTIZgonWeFE3dWkcY=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=DUavcPh8Acg69R+FtjJJWecqkfXNzgMIeVxtCXWzjaYj2XB9PDo4Nqnlb2I0v+qkwwXT0WlqRALyeYcQtTmn6fTN+6cjm4uuE/QFxenrUzR+OOKRFZsGyipxu4rLALYRNllBYlYE76xBWcLYr+/wPz1V96aMcnT3Oqgsmgtz5gmvAPCsdbi+ObnLw/N2GTJMn/D3el56L9jEV5aQTMMr6tNHbDWZTliZHzBNBnFhn2kMiHQw+Q5cUuVkm5rmTXouryTpajlqc+0tFJuRT30wM5tMuDWc8t3wqXK9AwI1PVQ4aoXSQQ4kaW7VnzsThy6pFUH/Eg5CfmrXMAKam0q+JQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com; dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=XPKr6QNN; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::102d; helo=mail-pj1-x102d.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org) smtp.mailfrom=bytedance.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=V1NdAca0;
+	dkim=pass (2048-bit key; unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=XPKr6QNN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.alibaba.com (client-ip=115.124.30.113; helo=out30-113.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org)
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bytedance.com (client-ip=2607:f8b0:4864:20::102d; helo=mail-pj1-x102d.google.com; envelope-from=songmuchun@bytedance.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x102d.google.com (mail-pj1-x102d.google.com [IPv6:2607:f8b0:4864:20::102d])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh9fZ2qSpz30C6
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 12:25:42 +1100 (AEDT)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796433937; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
-	b=V1NdAca0jpK/rAWhXxCogOe9+KG25DGyzdJ28CQsvnCiz1o0FktZ1+3euovb98b6VI9j1O4ZLh+5IHzNcJam7QULqfNZcJl2h2t+I1a3+MmOQubPg1Ol5dD7qu8uNhqy06yF0YLdn/ODUZ6BVHCmRPJvNXWe7Z7N8Iv3o8TytjQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISFDT_1796433926;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISFDT_1796433926 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:33 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: catalin.marinas@arm.com,
-	will@kernel.org,
-	akpm@linux-foundation.org,
-	rafael@kernel.org
-Cc: mark.rutland@arm.com,
-	james.morse@arm.com,
-	robin.murphy@arm.com,
-	nikumbh.adi@gmail.com,
-	tony.luck@intel.com,
-	guohanjun@huawei.com,
-	mchehab@kernel.org,
-	lenb@kernel.org,
-	xueshuai@linux.alibaba.com,
-	tongtiangen@huawei.com,
-	tianruidong@linux.alibaba.com,
-	tongweilin@linux.alibaba.com,
-	baolin.wang@linux.alibaba.com,
-	ashok.raj@oss.qualcomm.com,
-	jonathan.cameron@oss.qualcomm.com,
-	david@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	ljs@kernel.org,
-	surenb@google.com,
-	shivankg@amd.com,
-	wangkefeng.wang@huawei.com,
-	xiangzao@linux.alibaba.com,
-	ying.huang@linux.alibaba.com,
-	linmiaohe@huawei.com,
-	nao.horiguchi@gmail.com,
-	ziy@nvidia.com,
-	tujinjiang@huawei.com,
-	mgorman@techsingularity.net,
-	kaitao.cheng@linux.dev,
-	chengkaitao@kylinos.cn,
-	muchun.song@linux.dev,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	kees@kernel.org,
-	andreyknvl@gmail.com,
-	dvyukov@google.com,
-	glider@google.com,
-	ryabinin.a.a@gmail.com,
-	vincenzo.frascino@arm.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	aneesh.kumar@kernel.org,
-	naveen.n.rao@linux.ibm.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-acpi@vger.kernel.org,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhDLN25LCz2xmV
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 14:26:50 +1100 (AEDT)
+Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso847551a91.2
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 04 Dec 2026 19:26:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796441208; x=1797046008; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QrtnfWaxQBcbM88dCwiPbWSGzluTIZgonWeFE3dWkcY=;
+        b=XPKr6QNNBmyHQYpqYQG4OROqLksenD5QFyBS26oPHM1aCvBKHCXyTx7dxwpfg7/1Ch
+         DCOf5tX7RAa0eoAxH7ITx5Zr/iPwx8wkokEkYGTbBGSTNi8mcouzZKBc+FqPlA/OwJtf
+         Uf8gg8eMK0Nje4Xe2vRnv4p9PYH8fWqnQ7yjb1jtK7sg6s0pRYJccduaeZ5kRQZbUYoR
+         FyvV7cziC1NWef3rRB8d5lMrkn2tNP87Pt8znC3K69ZvyDTwWM/HEYtpntQRa0zLL49t
+         Y/X9XB0LJlZ9EZ0tXbXFN1ZJfaSUplqGW9YkUGmk7V/lcienl1NfAyPorVfBbq5J/A+Y
+         BlSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796441208; x=1797046008;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QrtnfWaxQBcbM88dCwiPbWSGzluTIZgonWeFE3dWkcY=;
+        b=k2jLhqlK61y/qTS2FwSDZAn7IBtTaEw+yU50HggXMD/89TeDvKR0OZKUkz0CT6Dxt4
+         9ptf0dMDFHhxdPuRo+1Dhwj2rOcWZzLyI1UAu4sDjaQpK8/ccgJPrMnS6aSusQ750iyI
+         pAP7lMYqtMEcUq5Pow7/HXGrZOQgZMAMhrtvVtlNvZOjwIr2xh1LKD0bJSwGB55nglI1
+         vOcMIG+nyCo9nKyAiqw5CwNfA3+4HVV8KJHdJkfRmTu8WytQL/wFDarYLmtqObpdSE6n
+         PZhzogQs7oWeMJ0f/ISk6ODJW+alJi+/fA3OOL7uo+xNhoUUjldLasb8pfPttqYuPcue
+         93yA==
+X-Forwarded-Encrypted: i=1; AL+hErHP72gcZqwu/oXOZo8jvzDWK66lr7Y2YY1sxxdujOce5Hh5NtLZVlj7kH7G+Zdtzb2iO+Mdog3jkcbyg2w=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHOWS2wLo/gJ5z1BXOXJTc5oOMvRA1vsZCfMsD0z/ttpT7a+1SE
+	jsz+qd+JfTzcGKlz2Wm4h8RMI8qADxsXI+2lPF8DbZPjcfuMNDbTTtKRa5hhu13C11M=
+X-Gm-Gg: AZFdTZfLkPqZbQs48y0ev4eMj9HK02RId+EofUpVz6rVsCx9BBjEeq1+gdRMdKJDowL
+	YtEf4allpmSrKTfBiSsaFLGQrTlKGXhzJZiTVSH6CKxSbeo5lcvUJKYo9ozGgyGaqq4SEXHhMYC
+	RlTJk87Tvm/LXFOdFFgPG/PmRYOHPEuy4xDyDe1T5LwsRRn7mvbOQZQXEBTp4lg56kQ0FUIU0Kh
+	X7zql+e3icPTyL5JdBFubecdIXYCJhn1AFMGblGSKyiky00cZZHXEBqRvEZsnk/cNmdeREKr8y7
+	vW4sLgrurmUnFaiarFitFY0OO3/cTTzaQj6dBMYSGE8RbOMchmgo6VfKj+1dKQngvpmQkUSLoiU
+	7BuqaWKzLDJuleH3UDccL5y36SzG3ELwFS4mprBkMENImhyMlfFEU5H+4Y6Ujl/kIKMhukI2RzY
+	spIlDotuLyWhvoDebahllxijr/sIXOYzRhZYFE7Yqb+iqwkK+eeOxDvtU11zvvGOfme/Vx4UGst
+	0mSNGyVYos/Y9hXI/eRUatc4pqdSBQy/uape7sDkOzpauqp/tZDyZKWi2G1x6qpL0s34tcB7f+r
+	zryu3XWHEyIE5igOXdCv2GlSnDQtbyxAYqcE1hem6P4bX5EX0O/QpyOchh2aZmnN1NMUWqJQ2YV
+	p
+X-Received: by 2002:a17:90b:3807:b0:3b3:cab4:5060 with SMTP id 98e67ed59e1d1-3b5e0657961mr3697382a91.17.1796441208292;
+        Fri, 04 Dec 2026 19:26:48 -0800 (PST)
+Received: from G6L4RL2QG9 ([2409:8a00:1832:6900:bdaf:c63b:725e:ac60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm12774893a91.3.2026.12.04.19.26.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 19:26:47 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+	Pavithra Prakash <pavrampu@linux.ibm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
 	linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org,
-	kasan-dev@googlegroups.com,
 	linuxppc-dev@lists.ozlabs.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 9/9] lib/tests: memcpy_kunit: add memcpy_mc() and memcpy_mc_large() test
-Date: Sat,  5 Dec 2026 09:24:34 +0800
-Message-ID: <20261205012435.1406255-10-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
-References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
+	Muchun Song <songmuchun@bytedance.com>,
+	Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/7] mm: Generalize HVO vmemmap population
+Date: Sat,  5 Dec 2026 11:26:20 +0800
+Message-ID: <20261205032627.4745-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -132,173 +106,81 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ruidong Tian <tianruidong@linux.alibaba.com>
+PowerPC radix currently uses a private HVO vmemmap population path because
+the generic path lacks several properties it requires. This duplicates the
+generic sparse-vmemmap page-table walk even though the HVO layout itself
+does not require architecture-specific handling.
 
-memcpy_mc() is the Machine-Check safe memcpy variant that returns the
-number of bytes NOT copied on a hardware memory error, or 0 on success.
+First, PowerPC uses the regular page-table allocators for runtime vmemmap
+tables, while the generic path uses vmemmap_alloc_block() for intermediate
+tables, bypassing the normal page-table constructor and destructor
+lifecycle.
 
-Add two test cases modeled after the existing memcpy_test() and
-memcpy_large_test() implementations.
+Second, with 64 KiB base pages, multiple sparsemem sections can share one
+vmemmap PTE. The generic HVO path rejects an existing PTE even when it maps
+the expected shared tail page.
 
-Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- lib/tests/memcpy_kunit.c | 121 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 120 insertions(+), 1 deletion(-)
+Third, a PMD-sized vmemmap mapping can also span multiple sections. An
+HVO-capable section can therefore encounter an ordinary mapping created
+for a neighboring section. The generic path rejects it instead of reusing
+it and disabling HVO for the current section.
 
-diff --git a/lib/tests/memcpy_kunit.c b/lib/tests/memcpy_kunit.c
-index 8bcaaf9ab1ea..479fc9b880b3 100644
---- a/lib/tests/memcpy_kunit.c
-+++ b/lib/tests/memcpy_kunit.c
-@@ -554,6 +554,121 @@ static void copy_mc_page_test(struct kunit *test)
- }
- #endif /* __HAVE_ARCH_COPY_MC_PAGE */
- 
-+#ifdef __HAVE_ARCH_MEMCPY_MC
-+/*
-+ * memcpy_mc() is a Machine-Check safe memcpy variant.
-+ * Signature: unsigned long memcpy_mc(void *dst, const void *src, size_t len)
-+ * Returns:   0 on success, or number of bytes NOT copied on MC error.
-+ *
-+ * In the normal (no-poison) path it must behave identically to memcpy()
-+ * and always return 0.
-+ */
-+static void memcpy_mc_test(struct kunit *test)
-+{
-+#define TEST_OP "memcpy_mc"
-+	struct some_bytes control = {
-+		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+		},
-+	};
-+	struct some_bytes zero = { };
-+	struct some_bytes middle = {
-+		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00,
-+			  0x00, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+		},
-+	};
-+	struct some_bytes three = {
-+		.data = { 0x00, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			},
-+	};
-+	struct some_bytes dest = { };
-+	unsigned long ret;
-+	int count;
-+	u8 *ptr;
-+
-+	/* Verify static initializers. */
-+	check(control, 0x20);
-+	check(zero, 0);
-+	compare("static initializers", dest, zero);
-+
-+	/* Verify assignment. */
-+	dest = control;
-+	compare("direct assignment", dest, control);
-+
-+	/* Verify complete overwrite. */
-+	ret = memcpy_mc(dest.data, zero.data, sizeof(dest.data));
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("complete overwrite", dest, zero);
-+
-+	/* Verify middle overwrite: 7 bytes at offset 12. */
-+	dest = control;
-+	ret = memcpy_mc(dest.data + 12, zero.data, 7);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("middle overwrite", dest, middle);
-+
-+	/* Verify zero-length copy is a no-op. */
-+	dest = control;
-+	ret = memcpy_mc(dest.data, zero.data, 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("zero length", dest, control);
-+
-+	/* Verify argument side-effects aren't repeated. */
-+	dest = control;
-+	ptr = dest.data;
-+	count = 1;
-+	ret = memcpy_mc(ptr++, zero.data, count++);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ptr += 8;
-+	ret = memcpy_mc(ptr++, zero.data, count++);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("argument side-effects", dest, three);
-+#undef TEST_OP
-+}
-+
-+static void memcpy_mc_large_test(struct kunit *test)
-+{
-+	init_large(test);
-+
-+	/* Sweep 1..1024 bytes x shifting offset to cover all template paths. */
-+	for (int bytes = 1; bytes <= ARRAY_SIZE(large_src); bytes++) {
-+		for (int offset = 0; offset < ARRAY_SIZE(large_src); offset++) {
-+			int right_zero_pos = offset + bytes;
-+			int right_zero_size = ARRAY_SIZE(large_dst) - right_zero_pos;
-+			int ret;
-+
-+			ret = memcpy_mc(large_dst + offset, large_src, bytes);
-+			KUNIT_ASSERT_EQ_MSG(test, ret, 0,
-+				"memcpy_mc returned %d with size %d at offset %d",
-+				ret, bytes, offset);
-+
-+			/* No write before copy area. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(large_dst, large_zero, offset), 0,
-+				"with size %d at offset %d", bytes, offset);
-+			/* No write after copy area. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(&large_dst[right_zero_pos], large_zero,
-+				       right_zero_size), 0,
-+				"with size %d at offset %d", bytes, offset);
-+			/* Byte-for-byte exact. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(large_dst + offset, large_src, bytes), 0,
-+				"with size %d at offset %d", bytes, offset);
-+
-+			memset(large_dst + offset, 0, bytes);
-+		}
-+		cond_resched();
-+	}
-+}
-+#endif /* __HAVE_ARCH_MEMCPY_MC */
-+
- static struct kunit_case memcpy_test_cases[] = {
- 	KUNIT_CASE(memset_test),
- 	KUNIT_CASE(memcpy_test),
-@@ -564,6 +679,10 @@ static struct kunit_case memcpy_test_cases[] = {
- 	KUNIT_CASE(copy_page_test),
- #ifdef __HAVE_ARCH_COPY_MC_PAGE
- 	KUNIT_CASE(copy_mc_page_test),
-+#endif
-+#ifdef __HAVE_ARCH_MEMCPY_MC
-+	KUNIT_CASE(memcpy_mc_test),
-+	KUNIT_CASE_SLOW(memcpy_mc_large_test),
- #endif
- 	{}
- };
-@@ -575,5 +694,5 @@ static struct kunit_suite memcpy_test_suite = {
- 
- kunit_test_suite(memcpy_test_suite);
- 
--MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset() and copy_page()");
-+MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset(), copy_page() and memcpy_mc()");
- MODULE_LICENSE("GPL");
+Fourth, the HVO path maps the vmemmap with PTEs, and PowerPC needs a
+ptesync once they are set. Its radix__vmemmap_pte_populate() issued one
+for every PTE, while the generic vmemmap_pte_populate() did not. The
+generic path now calls flush_cache_vmap() after population, which is a
+ptesync on PowerPC, so the per-PTE ptesync can be removed.
+
+This series removes these restrictions. Patches 1 and 2 address the first
+issue, patch 3 the second, patch 4 the third, and patch 5 the fourth.
+
+Patch 6 is a standalone fix posted earlier but not yet merged:
+
+  https://lore.kernel.org/all/20261030115326.1005755-1-songmuchun@bytedance.com/
+
+Since the final conversion removes the affected PowerPC code, carrying the
+fix here preserves it as a distinct commit that can be backported to
+kernels using the old implementation.
+
+Patch 7 then removes the PowerPC HVO page-table walk and switches radix
+to the generic path.
+
+v2:
+- Swap patches 5 and 6
+- Patch 1: use memblock_alloc_try_nid() instead of an explicit memset()
+  (suggested by Lance Yang)
+- Patch 3: warn once when an existing PTE maps a page other than the
+  expected shared tail page (suggested by Chris Down)
+- Patch 5: note the removal of the per-PTE ptesync in the commit message
+  (suggested by Lance Yang)
+- Collect Reviewed-by from Chris Down for the series
+- Collect Reviewed-by from Lance Yang and Tested-by from Chris Down
+
+v1: https://lore.kernel.org/20261201115651.3400202-1-songmuchun@bytedance.com/
+
+Muchun Song (7):
+  mm/sparse-vmemmap: use page-table constructors for runtime tables
+  mm/sparse-vmemmap: align page-table helpers with core MM
+  mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
+  mm/sparse-vmemmap: support PMD mappings spanning sections
+  powerpc/mm: remove radix-specific vmemmap PMD overrides
+  powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+  powerpc/mm: reuse generic HVO vmemmap population
+
+ arch/powerpc/mm/book3s64/radix_pgtable.c | 167 ++---------------
+ mm/sparse-vmemmap.c                      | 218 ++++++++++++++---------
+ 2 files changed, 147 insertions(+), 238 deletions(-)
+
+
+base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
 -- 
-2.47.3
+2.54.0
 
 
