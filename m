@@ -1,78 +1,65 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4880D606A332
-	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 05:33:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NjNRKJcN
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76234606A691
+	for <linuxppc-dev@archiver.kernel.org>; Sat,  5 Dec 2026 08:46:34 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jhH8Z5ZcNz2xwP;
-	Sat, 05 Dec 2026 16:33:34 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796448814;
-	cv=none; b=HOdfH+29HHF8pEq9D6lzeNa/SRMcKlh70yvA7TGroZJG0FeqTt9AAKDn8T4eN8NqCufBFa2HoySIRuWLG3wOzKVswtEJqVu8qj54uJMp2RHYr5FgxEM1ZtFGRW2G66y02jyncTEfj7qs0PpEMKPWJ+E5cFd12ikCkz+NrLWkv5uzQBLseG7sfNyZTS3Dma7u/yivyU1yZRgV2ScmmPeMcNpMNZ45xKx51/f4VybLFGpyVWEELTWSi6rCTIxGa8FXAVGmUDBMTD/cLlEgANjKoek4c2RAahC4uLIHoU7mLCboABu00/du4hPupkW7PX45/uUN4Mz28lPccXTMpFx+3g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jhMRD5VDVz2xwP;
+	Sat, 05 Dec 2026 19:46:32 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a01:37:3000::53df:4ee9:0"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796460392;
+	cv=none; b=E49JpcFgB6E/oSny90nf0Smpwm1IOYIyApSZ24uCzPHnl/s8wHgNY38BJuYEDztTz0pXJEvFDn3gsFPleRnHRZTWcMKa1pYyc3la2m14tDuSRpHnlbHexZLw7Hrlh58WxWzo0xsEU6OswrT88pFiQdicKJaIRedg7A+oCNPmA525uzgTrdzpTeE/y6iUPJKxQx3M378XkE/nCYZsKyqff51u3US1omIucINsZbnjZKhm0HssbcXkUU7QGzb8aG4dzWFpATeM6GfRCQgdKZJmdq4b6VcbkXHToli0SE7bxcDk5lMXtClwBGC+tglA5E/UVly1LrGVf7POvOnfBYsVqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796448814; c=relaxed/relaxed;
-	bh=AAVrxummM/Pw/bTp70sKQmDJSVAbuvxmlAeWfctN9es=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=FFatnBzp9lRH7KnHbbPRr2GPAO5VcIfb/F5aGKrIS70dUSFJAN8uR4dUmFf3VEiRCIbQj9KAibtZipgy3UgcLRjlDxJvVIYVF5cAq17uqRpH70N3IvT+8tIIZGNw6niH28mn5TudfJMHAU9PuagndaDBO2rszDLy3c1D/ibMTEVOVT2mYGsc8O+EkWNZLMw7XOdgH86iFFZ/cGekANirveMWgRe9DWLpApmNbVWsICo2Y/uw0bs8rWrANswi9mEQTztGxNJxuVP47JlwQeO3BTHPLLfRRtWtXI6FC2a+dqZwLaFWLOCUoiptFuKZEGqBsz2tq3j87hPb4Rz+mPlyIw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NjNRKJcN; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=nnmlinux@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NjNRKJcN;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=nnmlinux@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	t=1796460392; c=relaxed/relaxed;
+	bh=E+/iwkFEFcAnD3ceGuz3yy41Z8UefgoL5pmYtry0+0M=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=OpqWU+p1Z0eRP7MvFe3nj4iuTzLd/46YY4ljpoe/0Q74tt/dqbQ5fSLQo3jkgWh6gafg+JaszX1M1WtfEIqNq7J11kzVmkjFvLK67Nbbodfn+ISW6F72TnJ0gAKUwte82vL63egR/4NHyTlcGPgKcwze1jIFeJaTx6+XkXb9iPSCs1L4XMusLg+E4lJsVJpvlL/kYfPiIxpugQ3huBQxkA7KvrqDsXL5FToqaSjtsTUGMEP0ttr994FHTO4BoMsirNRoCHz+9InaOZZuIEd+CAzReg9nuKbUlV+JwFKdqOVKeuQcQKSxmjVJG/R+rKNhawJaukEO78yzp61H3o9/6Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de; spf=pass (client-ip=2a01:37:3000::53df:4ee9:0; helo=mailout2.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org) smtp.mailfrom=wunner.de
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wunner.de (client-ip=2a01:37:3000::53df:4ee9:0; helo=mailout2.hostsharing.net; envelope-from=lukas@wunner.de; receiver=lists.ozlabs.org)
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [IPv6:2a01:37:3000::53df:4ee9:0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhH8Y65yvz2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 16:33:33 +1100 (AEDT)
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B55UGGs150543;
-	Sat, 5 Dec 2026 05:33:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=AAVrxummM/Pw/bTp70sKQmDJSVAbuvxmlAeWfctN9
-	es=; b=NjNRKJcNucC1Wi/Vzfa0wWfZLoknSv9vYke78FvjnmC3lAjgaWGTV/ESd
-	imp5qcmq9WrSaY1454vhD/Oh2oTkyU1HbIbLUHSFoMgmSV1IvaaZjFF8WTRv6IQI
-	kmCfDsd9uTmDkEXhll/2m24T53mf5vGDczL6lsje2KWZTg2lMwartX4KwSmJ54dn
-	FbJ3OhShsgv8ky5ZU9OtrH2+A9UDI0W8wCT8t1tZwLUI2cfmOqp50hvWADBoAMuJ
-	jlMH+fFtBoVT3f5f3LlyrUov8IhKnXthgHQ0zkasLXz/eTxtGiab0mGL9dc9djPg
-	FrCfFFWJdSpxiBGqI8fS718cLNhPA==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca42rbbt-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 05 Dec 2026 05:33:23 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B55JE8r3122269;
-	Sat, 5 Dec 2026 05:33:22 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1rhm3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 05 Dec 2026 05:33:22 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B55WSYc24838896
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sat, 5 Dec 2026 05:32:28 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B499D58051;
-	Sat,  5 Dec 2026 05:33:20 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7A2FB5805A;
-	Sat,  5 Dec 2026 05:33:16 +0000 (GMT)
-Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.21.207])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sat,  5 Dec 2026 05:33:16 +0000 (GMT)
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-To: sourabhjain@linux.ibm.com, maddy@linux.ibm.com
-Cc: oohall@gmail.com, mpe@ellerman.id.au, npiggin@gmail.com,
-        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v1 1/1] powerpc/eeh: Fix NULL pointer dereference during EEH event handling
-Date: Sat,  5 Dec 2026 11:03:03 +0530
-Message-ID: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhMRC0zl3z2xLF
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 05 Dec 2026 19:46:28 +1100 (AEDT)
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id B0C0510610;
+	Sat, 05 Dec 2026 09:46:19 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 87BB8603191F; Sat,  5 Dec 2026 09:46:19 +0100 (CET)
+Date: Sat, 5 Dec 2026 09:46:19 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+Message-ID: <axPPWzneNOTaBbiA@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com>
+ <axKnTqO7TXbMx43H@wunner.de>
+ <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -86,70 +73,54 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAyMSBTYWx0ZWRfX2YDsFBMqMJfC
- XgiWl3EDTBLruPmWLmfKy4FvgPyr0IJTrKYRh895Nq9zY/U+wlbz/bKQ/6s1n5OuQw5MJZjjrRT
- NO5bbqDOMW1iwkI8WNN3QxcrKrOxibF2FIUmz2UGNvRoQtUPmpf+633x0V0FIyhxFql7cVD8GaJ
- uhqSRevgVejzAqtp7aivIuAJhP+CdyHusTIfNZnae5e7JHh8t200KXPJ5ZftCHLPgVPCmrfMUct
- YXe1fir7SRt1hzP4po8dLkDrII4+ApsdqnTBZ8sfjws/+wGAC7Qy2WgQrvEpFvWJ8VjdktGRuA1
- IvEIaAOTa8y9D4ehpgA4BGYXoTy2kB15Nsa8hMo7vU4ddNZj3DXdmtb/y3JNiUonqwq+p2sFQf5
- +tAim4J01zGuMypFrWRUKIg2O9L+fWPecyIAD4lyMD1yjFqwEQ40YyjteiFXQa/op2hN381Sf+k
- m6cMu8s9OSxz/84N12g==
-X-Proofpoint-GUID: sJUPpq0lNKJBRoZwpgTnRQU5kadTD7a6
-X-Proofpoint-ORIG-GUID: CH3pwMPJnFhuGAck3sjTrZUKNTbDjdDy
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b13a223 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=fI_YNAHTypYLIAtRZWcA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAyMSBTYWx0ZWRfX3xIgCS1mYYgJ
- B8PHJa9hq2FU+MAIhVnsulIZix+QjGGHa8Nx5fpJPw1dN0iFgl3dJrp9ru4M/kTBYeIquboaarv
- 1Qf6+EMk9EoqcOVfK8iB5jRWrW/J3e4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050021
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During EEH event handling, eeh_pe_report_edev() may be invoked
-with a NULL result pointer when the caller does not expect a
-PCI error recovery result.
+On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
+> My plan is to keep reserving DPC Control in pci_dpc_init()
 
-If the associated PCI device is no longer available, the error
-path unconditionally dereferences the result pointer to set
-PCI_ERS_RESULT_DISCONNECT. This results in a NULL pointer
-dereference, causing the kernel to crash during EEH recovery.
+I'd be fine with that.  An alternative approach would be to allow
+multiple calls to pci_saved_caps_finalize() and have it reallocate
+the buffer if necessary.
 
-Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
----
- arch/powerpc/kernel/eeh_driver.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> and have
+> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
+> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
+> behavior of restoring DPC Control only after the DPC service has bound
+> to the port.
 
-diff --git a/arch/powerpc/kernel/eeh_driver.c b/arch/powerpc/kernel/eeh_driver.c
-index d64cce17a4e0..0e183214f1ab 100644
---- a/arch/powerpc/kernel/eeh_driver.c
-+++ b/arch/powerpc/kernel/eeh_driver.c
-@@ -262,7 +262,8 @@ static void eeh_pe_report_edev(struct eeh_dev *edev, eeh_report_fn fn,
- 		get_device(&pdev->dev);
- 	if (!pdev) {
- 		eeh_edev_info(edev, "no device");
--		*result = PCI_ERS_RESULT_DISCONNECT;
-+		if (result)
-+			*result = PCI_ERS_RESULT_DISCONNECT;
- 		return;
- 	}
- 	device_lock(&pdev->dev);
--- 
-2.54.0
+We've changed this cycle how the kernel decides whether to instantiate
+a DPC port service:  The check at the top of dpc_probe() is gone.
+There's now only a check in get_port_device_capability() and it's very
+small:
 
+	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
+	    host->native_dpc)
+		services |= PCIE_PORT_SERVICE_DPC;
+
+So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
+pci_find_host_bridge(pdev->bus)->native_dpc".
+
+Those changes are queued on the pci/aer branch:
+
+https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=aer
+
+> The one difference is that pci_save_state() would read DPC Control on
+> every port with a DPC capability, since saving reads every reserved
+> register. My understanding is that a read doesn't count as modifying the
+> capability, but I could gate the save on the same flag if you'd prefer.
+
+Either way is fine, but perhaps checking the flag is more consistent
+since you have to check it in pci_restore_state() as well.
+
+Thanks,
+
+Lukas
 
