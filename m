@@ -1,51 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D62606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Sun,  6 Dec 2026 10:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1121606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Sun,  6 Dec 2026 10:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL3rfHNb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NV1XgYAZ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jj1Vl08RQz2yCS;
-	Sun, 06 Dec 2026 21:21:51 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796552510;
-	cv=none; b=OlX0Rzi1dIUxO9MxIYhe7AKTKC9yfe9Se3t1M14dze29u8UZnqXq6EgXmkaysYpbXfaYCqjWe9e4o6Ww9AdAquLtHTOWm1rdJs+4mmPHQCAP/EJsbiZga0yQ5hNUsUh4ipWzhOU95wumjUkmYjTFFIWkhJ9HBYXIjBm79YeiLChH5HEBGLmK3Jto8+XBwABY7GTitMLnZwYFUv+/qwf/1xYDhrW7RPhbC9nIxyd9brt8qja6cPw1DJHiRjd4fBdGX5Ij3q5CJg5VnFGVNcUCkhflj4JIfG8OvO777VnUX+o45IY6rxDtNnAg6Il8zyo2KIUamVDq4cSpxsXBuMUNVA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jj2Ck5Zbgz2yCS;
+	Sun, 06 Dec 2026 21:53:54 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796554434;
+	cv=none; b=Fje8th1UKarfc1LhDd+yUQ69QEAcfsU6nhuVVvr1owgrhs7DlwJbLGN4dC9epf18+IS1bzTRu86yw7hLtL2VWX46agc6iK6KxtRZS/9nTjkD2raZgOJHshg12PDj7cZDZ1zBG3KmJxQJumZ4mfTFeKv1IBcDqMaYGlL1G9RbiBg/gc9h6z7BAJzf/bYVyz3WbPDwqe8wIZSgBkoUsHYpLTUzr6TEsXSb/DxmT/s5F/e/v+sabFeLjXMLwwQojsley3x5XI3f7nNkyPWfyxahEQudKWuqhjWQQrIM/77ncZk4yOxcKv7vtbvsYcnIwSd+aFiyns/ZZ9mdM7BKcKEPVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796552510; c=relaxed/relaxed;
-	bh=6y7r/xxAQCs2vdgAOeRqiQCz9qIJavcgfh6JH9jsrhY=;
+	t=1796554434; c=relaxed/relaxed;
+	bh=JyX/xj2lUr+lch9IDf/kXmqPHzV8udf5CHF5D30G3OI=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=jtey5kuCd30ldUqqmAJ8lBkDsPzOkOtST1auBEvgoTmtI5/Pc/N8jU9EksjP6KICu+J6B9vHzTqKugTim4YjIZJlHcRz/dUR5SB51KhAkCB2HWAjyeJxAqK8cmIzJi74Aa4EePgKQKK8HuRTWG+u6rt68wtldcyAoJGN+p9pjJbSXBlpiNLhZrTRBQKg2bbAjnfMrzfZOIvic/O5AhclWH2kEi51iwRPw2bDtl0cyzRreexxnLm7Hhb4KYloUTW9GKIWx26DY/NKXQwmEqfDzDE42UNWWbUrSplx0NMLKY1qDbtZx5otQf7RfozILyADyaqNepyfehkKCq/J0VpPRQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL3rfHNb; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:Content-Type; b=dT/MORqboE9O9R+avBHo200ginu73F+++0KmxzMudxyhYLSqNj/o2yBSKjkd1AST1Ie7AxHzdJzcYZ6nOZYVT3EJqsOTuQsnlcRbXpS274P1oFRrRykPsvn7W69JIM70NrUsAxnWW2ZkyIevIjXxx0qFsMZnj3d8dOEDMB9zD8xUmPYG/s5Jkfjl0LQIdHyXKV1bwatDKI3zw+arF15tIAxSs6Ar7N+XP4TFvEF/jl27i3BqpuHwHiyqhXtnNotQRZiMC2RO+rSMEQHZjNwxTaL4PYzbvVx/GXCmagH0cIGNWm57o5VcaZHGbZnYA7V1jQfC9Sw3HXI1LQnz4lls2Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NV1XgYAZ; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL3rfHNb;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NV1XgYAZ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jj1Vj5FpGz2xLq
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 06 Dec 2026 21:21:49 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jj2Cj5Ycbz2y2B
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 06 Dec 2026 21:53:53 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6041A43327;
-	Sun,  6 Dec 2026 10:21:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131131F0092B;
-	Sun,  6 Dec 2026 10:21:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 36AA244246;
+	Sun,  6 Dec 2026 10:53:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E451F00A07;
+	Sun,  6 Dec 2026 10:53:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796552506;
-	bh=6y7r/xxAQCs2vdgAOeRqiQCz9qIJavcgfh6JH9jsrhY=;
+	s=k20260515; t=1796554431;
+	bh=JyX/xj2lUr+lch9IDf/kXmqPHzV8udf5CHF5D30G3OI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lL3rfHNblVQwGlpFhBAYJMf17/jb4knS3u+jdjxtsu3cUzSCmdSLy++9keY2LHzNc
-	 zUovWP/wUsTzxo37cY7Og/EkfbSgw4j3eq7ogAwCpFcgWNNzPzlT6bzRCvyTblPkQ5
-	 T5y4M9IdzpP80LgU56ol/nE40MrG2DIju8tamJfTQNEgVOvaPrwOaJRu6PX84KCK4T
-	 9/g4OWIuE2PR1Z678L6ZFeCr3UvxJT+EyoeJsDsFKIXl/oFZPepevCdxrO1GTjPdG6
-	 VWUzlpX2ymq90+sJDv9Ba4hukdJ7/H2MkBPtYSstkJf2kyzmqmJax+b8s1eHMLKAuk
-	 35LezbyptaGaA==
-Message-ID: <9422d3c7-b4ef-4d1b-ab70-181cf3536577@kernel.org>
-Date: Sun, 6 Dec 2026 11:21:42 +0100
+	b=NV1XgYAZ6oc8VXFe4GjqkN9XBomF+d22RyBYubdUmNCxsG1IPAXuVX6q5UJfa/qTz
+	 yokLpKN1yeSH3MsCDS3lXRitx3TTyKjHxMqlIC7Fu5x0In0vYlTyQYzLaF3IhxWNaO
+	 nXrIMSqOUMzsG/h9pfqw7e5It3NH4m46Vq60ZslpAZdyBVXE093hv0O2s+Rec3PCfv
+	 aI9ZCUcTlEt6pcVBOQIV942NJqHERoYRNz+oUiJB2tRhGhIUxsiKhqH4N719Jd2QfY
+	 TFjXzaiSDktH0zLCIbdMf4XwQjHoAn2Aba6co8yFYpIMOImFUjqpxAswL4zKfFuvXU
+	 rPF9QefYICr8w==
+Message-ID: <9097026f-4429-4294-955c-abc6ede5277d@kernel.org>
+Date: Sun, 6 Dec 2026 11:53:44 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,14 +60,27 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: Power Macintosh 9500 Regression.
-To: Jann Goldberg <janntasticmug@gmail.com>, linuxppc-dev@lists.ozlabs.org,
- Thorsten Blum <thorsten.blum@linux.dev>
-Cc: fthain@linux-m68k.org
-References: <CAE4y3e+qSEntDi4ZbOfbyBdfDdwiVnKSwn5EQ+TVCqCAra6dPw@mail.gmail.com>
+Subject: Re: [PREEMPT] Kernel panic - not syncing: stack-protector: Kernel
+ stack is corrupted
+To: Damien Stewart <hypexed@yahoo.com.au>,
+ Christian Zigotzky <chzigotzky@xenosoft.de>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+ Narayana Murty N <nnmlinux@linux.ibm.com>, maddy@linux.ibm.com,
+ linuxppc-dev@lists.ozlabs.org, mpe@ellerman.id.au, npiggin@gmail.com,
+ linux-kernel@vger.kernel.org, msuchanek@suse.de, harshpb@linux.ibm.com,
+ gautam@linux.ibm.com, amachhiw@linux.ibm.com, venkat88@linux.ibm.com,
+ "R.T.Dickinson" <rtd2@xtra.co.nz>, mad skateman <madskateman@gmail.com>,
+ Christian Zigotzky <info@xenosoft.de>
+References: <c485c31c-1330-4be2-bb95-447cefa82c1e@linux.ibm.com>
+ <4FED0F6E-890F-4482-99F3-39D7520C48FE@xenosoft.de>
+ <00f8e9aa-c3ec-1911-d81f-291d3c6ae8f0@xenosoft.de>
+ <fb22e9be-3d8d-4849-b191-d004f9b6c457@linux.ibm.com>
+ <c7636032-b541-4ae9-b3b6-e3bf6fcec143@xenosoft.de>
+ <2abc8e2a-66ad-42ba-8dd5-cf82138b620e@yahoo.com.au>
 Content-Language: fr-FR
 From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <CAE4y3e+qSEntDi4ZbOfbyBdfDdwiVnKSwn5EQ+TVCqCAra6dPw@mail.gmail.com>
+In-Reply-To: <2abc8e2a-66ad-42ba-8dd5-cf82138b620e@yahoo.com.au>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -77,35 +90,54 @@ X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jann,
+Hi Damien,
 
-+Thorsten, who is our powermac expert nowadays.
-
-Any idea about the problem Thorsten ?
-
-Le 06/12/2026 à 01:38, Jann Goldberg a écrit :
-
+Le 06/12/2026 à 07:25, Damien Stewart a écrit :
+> On 25/11/26 3:28 pm, Christian Zigotzky wrote:
+>>
+>> It is very difficult to figure out what the issue is because it occurs 
+>> sporadically.
+>>
+>> Cheers,
+>> Christian 
 > 
-> Hi, I have tested kernels that range from 6.18-7.3 on my old Macs. My 
-> Beige G3 works fine with BootX and gets all the way to the shell. My 
-> 9500 gets a hard lock not responding to reset or NMI at Preparing BAT. 
-> Most likely down to MMU. I am having trouble figuring this issue out.
+> 
+> So after reading info I've found I'm sure it's due to the same issue 
+> that has plagued PPC64 before. I've examined ASM code and found the 
+> compiler is caching register r13 into r10 in the 7.3.0 kernel build 
+> which I found corrupted the canary. So it's reading off a stale PACA 
+> pointer, yes, that old canard again.
+> 
+> The cause looks to be no static TLS register on PPC64 so the volatile 
+> PACA is used instead. The problem being the compiler doesn't seem to be 
+> aware the PACA is volatile so any preemptive move switching a task can 
+> change it. In that case I wonder if the current PACA should contain an 
+> extra pointer that is always guaranteed to hold current task context for 
+> that CPU.
+> 
+> 
+> So GCC version 9.4.0 and GCC version 10.4.0 are known to cause it in 
+> compiled code. The bug is rather annoying as the source code looks fine 
+> but machine code generated by certain compilers producing unstable code. 
+> The GCC option "-mstack-protector-guard-reg=r13" should solve it. Which 
+> option CONFIG_STACKPROTECTOR should enable. But, only for later 
+> compilers. If an earlier compiler must be used, to circumvent any other 
+> build or code issues, then a clean patch to tell the compiler r13 is 
+> volatile looks like one solution.
+> 
 
-And before 6.18 is worked ? Are you able to tell from which version the 
-problem started ?
+Can you provide more details, like the disassembly of the function where 
+you suspect the use of r10 being a problem ?
 
-After printing "Preparing BAT", bootx init calls btext_prepare_BAT(). I 
-can't see any functionnal change in that function since 2005.
-However maybe this is not the problem. Because that's the last thing 
-bootx init does, after it just calls __start().
+What do you mean by "Which option CONFIG_STACKPROTECTOR should enable" ?
+STACKPROTECTOR cannot be selected if the compiler doesn't support 
+-mstackprotector-guard-reg=r13,  see commit bf6cbd0c87f3 ("powerpc: Fix 
+stackprotector detection for non-glibc toolchains") and commit 
+06ec27aea9fc ("powerpc/64: add stack protector support")
 
-Do you use a given defconfig ? Otherwise can you provide your .config ?
-
-Do you have CONFIG_BOOTX_TEXT ?
-
-Did you try without CONFIG_STRICT_KERNEL_RXW, without 
-CONFIG_STACKPROTECTOR, without CONFIG_PPC_KUAP and CONFIG_PPC_KUEP, 
-without CONFIG_VMAP, without CONFIG_MODULES, without CONFIG_HIBERNATION ?
+So with older compilers you just can't select CONFIG_STACKPROTECTOR 
+because powerpc doesn't select CONFIG_HAVE_STACKPROTECTOR in that case.
 
 Christophe
+
 
