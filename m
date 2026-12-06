@@ -1,95 +1,92 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B6A606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Sun,  6 Dec 2026 21:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D65606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Sun,  6 Dec 2026 21:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dxyKZX1v
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHwOyns8
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjJ1w4nJWz2xKQ;
-	Mon, 07 Dec 2026 08:16:20 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjJSg5Hr9z2xKx;
+	Mon, 07 Dec 2026 08:36:03 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:36::7"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796591780;
-	cv=none; b=Q5TvRPkn8JfJytsvO14VWxwDrzln/Sl7scj1vy5sBWJqr7CUfPRD6HyfLCmG/pafBpCxV8S2zA/vcSvuOVUVJ1+9O/vuSP1kI5lAFf4GndzCG7DlQIKuGCK1y52gR3xUv5WzCY2LLWMzgOlYp7h2lStpC+o7AbjwYRJl+cCYe1hqkp0K3BEYB4HiSr9xNs+qbcQuO5WjzyV3j53Tu+++FQlFNxi9ttmDtwOapO1dWgT955py867ixWCGuthGd7aJ5DKvsdny4nuL05qzrUgqUz6BeLpQcW9NZgbMy6oxXCuEFyBzyvoGl+5g9T2GcgfoSdUkpqfgbZW6Xh5g9f80HQ==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796592963;
+	cv=none; b=h2G2q6iIapU8rZKmBzn5mMrKseZ7T3cGRbcuDR1JrhSkLLZ4VSXxLAHXd6flsF72nZDZ+RhqI5awyXlXWzixAvwl1y4bRSKfj3t6hKHHx5cXWJdXdgMpju6O8L7PlLVuw/oMj2BipI3L3cGuetYgYun9oeEkGL/VSvbw16YmHgtM48S0/CzBGdOUG0jDCABXxWIuschHsl8JIuBfhF1oWtWPsQ6obBYe27nUyr28JIyIYGAL5l6tYyjqqAXlm7xWbmL1XshxFi8DPnR++zpMyLbayZAYLzBNbptsQi/1zdXvb0Maxh4yHATwe7t8c07M4bItIEsK/KLtiEzrukI53g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796591780; c=relaxed/relaxed;
-	bh=Cef90DOrtQLskmsayQxE4etZEr1YJLkb4XPe1vka0Pw=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=dxvGXdBXQaWQvIeVDFcNn7AsHMh5xeXd7bgFy3+yVn0uK86O3PwAtRyXJnec2J06MckKjqaN9lvQ+ybRusrJlDeho8bVBiWNhSyIFBMbN9ZOjySkXZ/l2L8y6o9aPsABXgJev9QA+TtYTeOE19l1xtVjKFXgpw3rZuSlnDTS8Clc7b2TNTR08LFbIqvNQMQpQS79obJVs3/7ubmAcFk3HEM+ut55kH2thVfQBojxiS8HI2vcUAHFdaY9UyMwpORpcJaQhyRheQ2NUV+B+c599u4SPaQanKWoVU9S6Wnh4/G563fHv7oVdJ20zuhdtxg2WC6AkisCBW+16CAoevBwWA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dxyKZX1v; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:36::7; helo=mail-dy2-x07.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1796592963; c=relaxed/relaxed;
+	bh=jFKXXmj/zMJT76Qna7k8NPrntdoZftUDTayxxe4XDQs=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=N3OUPA+/Y7TpjJYghHtldaZcZ44Dk1WtPuLVIWHtNzwkET4yeU+QqKzTobWrKTyLB6q+qOFi/KGyEsJX5ADmnelVz86nmVuQf0xBJVzeV+LsRCYIE2tg2hk0L1HDbX09DtctwHqE/SPRDD9Ilmi1KWacDhIoQI6AbbC2T+2O3p9uj0dgW/XK/tQt/8JkkQjGQU6Cmx7ZlXxm66sP+cP5HWNm3pKI16wTnIPCbBSleYjqUgMLt3iENQty3iXDS3RFDvPbcdgQ57AvVlQFMCGROJ+PQXj6qYM088QueKfTiquo9gpW2s36uH6Um/Q1gUqFG74ykFyF0EvcqCeIUv07MA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHwOyns8; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:36::7; helo=mail-dy2-x07.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dxyKZX1v;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHwOyns8;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:36::7; helo=mail-dy2-x07.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
 Received: from mail-dy2-x07.google.com (mail-dy2-x07.google.com [IPv6:2607:f8b0:4864:36::7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjJ1v1G0Rz2xGF
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 08:16:18 +1100 (AEDT)
-Received: by mail-dy2-x07.google.com with SMTP id 5a478bee46e88-382afece6d8so947851eec.1
-        for <linuxppc-dev@lists.ozlabs.org>; Sun, 06 Dec 2026 13:16:17 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjJSf2gjCz2x9N
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 08:36:01 +1100 (AEDT)
+Received: by mail-dy2-x07.google.com with SMTP id 5a478bee46e88-38991f2f4a4so248303eec.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sun, 06 Dec 2026 13:36:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796591775; x=1797196575; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cef90DOrtQLskmsayQxE4etZEr1YJLkb4XPe1vka0Pw=;
-        b=dxyKZX1vwrs3DnW4wXRMGzI9+W5t0FxMZl25ufnDTPglw3A2MIBBMq4hljcdx+cHzR
-         AAhqYpx5y2RTtGizA3EjUT/vy0id1YkufZgOR8WWNv5IHcDoEMtFsD/usDpc6AVCgEXq
-         Z3MO7MeCuR4jW0y+1WPNqM9XphhuXbT4jD0Lbe7j786ih6FC+2NSSx3wQzxuknU5TAcx
-         9BU0NECER6HzsM0y0LkAOR4ouO2hpb4KDdM7MIzYjEe5PhyI68hmFMz/9ZBqqrGKd/AA
-         21qQHD+q6WMe96EKY5PlZeDFMuJxS6hKnrau6Ntec5DIcHl8FFxiWjtIbj6pSyJGZpqy
-         drGg==
+        d=gmail.com; s=20260707; t=1796592959; x=1797197759; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jFKXXmj/zMJT76Qna7k8NPrntdoZftUDTayxxe4XDQs=;
+        b=bHwOyns8vvagM0Be53uRXYfZ00xXVMJQCkaGB5pNH4TwTWUUDPec8NI+q0JpvOD9/9
+         0oSMSj20PEq4v24rezTovG234hxahRIKeB7w8RZkBW5JKcw4PvuIkvNHvi2ikG+v7GMd
+         FWb/NLUhpI31vuuRMJ26p15sPtEKCg1HX+wIzn2dlKpIhCn0D88dWbJqoKV+pqLdRh9Z
+         UHr9oL+q/aAFgN79BcNrhER3p9W8pUFD9qsovcqdtYdRaQFlKJhKTwfpfIE3SNuY8cLt
+         4lcosLiKP/HmaZLeWMyM7LaGmiJ5miJKdsFGWaSt4iF0c09hJcveRZJu1CTbV2Ls8ODZ
+         GhzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796591775; x=1797196575;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Cef90DOrtQLskmsayQxE4etZEr1YJLkb4XPe1vka0Pw=;
-        b=NiPLuKdv8O4GVn3P8A/hKGJjj53w6n0ypD+fs/PbrWsX7GTqiD/aEhEW6mIP1uB+us
-         7ry4oIF+Nvakh7nLqDhlW7e0XfYRo3Y4Jh6b+mEtRsv0FB6VB2FBTCqDTxULmu5Ab78S
-         qhnv97gAGjFxgXjYBSxDceJHGK6jUwyOBD1pCSV7fCK+dAy7FMTMmmE2ZHk18K3vZJ+A
-         z1K711ADcUxSZwWaal60xqH1guzrICsCVuQX8mbcMpepWOeS7hbb1p/8JN7fbNWfnuDL
-         ain+8RU/gLIRklNn0aNPmrQ2xK5aMvfFyqs4JCIJgrdUhEG4ls1OTlLDeNy1j4pAjVA0
-         4Jdw==
-X-Forwarded-Encrypted: i=1; AL+hErFzv0J9FFwXCaJpuo3TdMmRDvJSeZZ8aGOPGvw5Dn3J+ILHZau8wvcMUjw4K0/7F+5w7gFLg6g2evSyL/g=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEV8/QcfluwVzC8thqSzFzG/exQkrhZVVxmAxH+kFPO6v5HS+fr
-	NzL26nY4utGTFRxQmImnf+y7NNX21kQmj7fo3DGWRf+ognlOiDq4m5iu
-X-Gm-Gg: AZFdTZfkxpWyXaqI9vXTWwgIdzhqa1IeoobAfwhMBQkt9V3pcnvqCMT7CFac7MWcP3x
-	AHFT4OhnLmOTOezrtyi3krXvCxj/DlMuliwK9plVIQ1ASZJEF+O/IrbtKqKQB4S8qc/5d4c5owT
-	xIxtyNHU3VrYppcMPCxs4DTb6byockY0yc2Lvplx/KWz3lHlTqbtbQqXm4d+nXEHQzTp6lE/8D4
-	6QWTYhgDKN+qS6+ML4h/zkQtmcvaUE2jaDS5QkJYfVPJeddg3TUfJnjWsu3m3DEW7KRBG7roMuN
-	pL2pyfXrIiTM3/AYcmKtCF7E7Aq9wjsd1nHuYuOPiatSJDl89avJ8nM56rEHbH+aV66INNJObXT
-	3VPD2TMhJlcAuorL8kyoRIYr9CxV1dxfN/4jAisCosba+aR0ppzb5IxVx5gjK0Vz3tCvUTrRIum
-	dGjfpnZ7aAKGTVgA2YL2FBR1IqTw6P97nAkV7rpuolyBgqqAJN5obnhMRUpZqhNrL0CKb3xSXex
-	+t5gHp2XqKWFhEBME2acaMxVadSP7KgXn85x7OTEiiVXgmRTUQy9/BlyQhB5sHo/o0xHCVnK3IT
-	XTgO4fkx1Ws2nQdduw4ediLMygbsmbYOJaAYaa18R/MS1A6qYVmzZhxYOyEmGde2t8RFejSKSSO
-	+4ELcNSpKRtcuK8/yATw8KQ/sfB2PGylGngDVqVGY28T9YroyjKk0fQLUggrud19lwSUeyw9Qoi
-	wpi8CUVYKGO9yM9qpVpT4=
-X-Received: by 2002:a05:7300:4351:b0:383:71a:2b14 with SMTP id 5a478bee46e88-3875216184emr11178202eec.10.1796591774535;
-        Sun, 06 Dec 2026 13:16:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796592959; x=1797197759;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jFKXXmj/zMJT76Qna7k8NPrntdoZftUDTayxxe4XDQs=;
+        b=eBYCzb3Uvy/1YKzZQYRjUrp6i6l8ElnYLbLKqP9pHf+8g9Vadti1NFyrp6VmfZaP7d
+         WiW9wNCfMxzv0GgvTpevPDar2C5YGrX6XHGUTsx3JAIsr187KIkZBDubIazE5ajWp474
+         nZryycIVxtMnIfKEyiaxiJT9qAlZ50CfAHOprzJFnwt37Qp7JUNjn4zqpD61HjoB0uXt
+         m/Osren9d6HUCRb5iE9TKlsZWi067uN2bvSLm6ZzGYjA5VX6gDTc5AxriHI0WhXW2/OV
+         Oadk8rjvvMtW98WSWxez1+Js0Mn/v+8qJJ3tGnNqDgrIKJpfRlF9+4AAx4MBIY16clnK
+         jQ2A==
+X-Forwarded-Encrypted: i=1; AL+hErFbzqMCL/ji8AiZnVelQQR4HnghAWGD+I66vF+TxztRC7VO1KLrJ7bIVJIvDSP5t5UsZlab9eWNwMS4Vk0=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+kGr31VOjAl/fqxyJZSZ32th3NJk2BjcSRWV/uzfkhso7fiP73
+	HRLLNFunDtH1GFs7Amlon/Kk03Ka36UOYTNd7m2CmJy3TpT+BhDXAmsJ
+X-Gm-Gg: AZFdTZduTexAHOqhmF1HbMFEkTj7+cIM8NSAQuEMNaNm2/+NKS1O5E7PbXlYBtvNbgy
+	zBVmvBt/FpiLj+8yKS5PZD/2jqEbPwNm9d2jTrCqKGtvGbUiMTEMrl874B3HS+Kk99xR5LfgUvy
+	a5dudbABHvV4/NCyE7lZRI6oJGCVA39GMGtoBrrQ4EWlDNo2PDAP1TPLiJArYx26J8oBdI510F+
+	x3t5uGPYa8NS8tp9WA+jZQv3IzN/mfKhJoRMyZTzhVYkq8hvXEL91OHJwdDmkWQCvjeb617/GK3
+	5MoqgAFSNYIwluwrtQudONtSqipHk/m6pnYLY7d1sQ4V6N9YDOnsGkdq+L5ZosWehQhZHM6lU6H
+	qAo+NHkbC+Xgax48amZ/Irwv3DrTYjZjZwaRwdWHd8ScHe1zBgnEjtI8HbCc/f3C4L+vrvM4B3d
+	Cq4v1mhF5xJxw35pfL0ar/gqW2f63plmM7+CBewgsS8789+6ffxD3sseaYtSzyS8pEJWUzWb00m
+	7VjydOIu8hBh1F8yHVYWR8P1rYWvRgF71/h7MoYG2ZVyRbkBfS9nwS95lzgu7nedyB/lDqla8GI
+	6va9j8EjD1UNP9zgjEj80jx1sEWJr0+l9i/DY1VVcZsXTAGpBfpBOAqfIVJxwT+8ccZH0Fm3kGU
+	zXB4qgTVXbMFTUlck+HfLo30ZTeSJlw5uMKzw9xFzdPqfl9wlBrWhMJMqMoaOC/8AW5+5MV+tZm
+	z/yrgAymcNDNfRcCdZ8no=
+X-Received: by 2002:a05:693c:41d3:20b0:387:2e08:8085 with SMTP id 5a478bee46e88-387521f255bmr9816118eec.31.1796592958824;
+        Sun, 06 Dec 2026 13:35:58 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm32648109eec.6.2026.12.06.13.16.13
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm57637062eec.18.2026.12.06.13.35.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:16:14 -0800 (PST)
+        Sun, 06 Dec 2026 13:35:58 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Michael Ellerman <mpe@ellerman.id.au>,
 	Nicholas Piggin <npiggin@gmail.com>,
 	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	devicetree@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org
 Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH] powerpc: dts: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 13:15:55 -0800
-Message-ID: <20261206211605.145412-1-enelsonmoore@gmail.com>
+	Anatolij Gustschin <agust@denx.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Scott Wood <oss@buserror.net>
+Subject: [PATCH] powerpc: platforms: replace GPLv2 license headers with SPDX-License-Identifier
+Date: Sun,  6 Dec 2026 13:35:02 -0800
+Message-ID: <20261206213532.181433-1-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -104,7 +101,6 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
@@ -114,293 +110,127 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Many files in arch/powerpc/boot/dts contain GPLv2 boilerplate text in
+Many files in arch/powerpc/platforms contain GPLv2 boilerplate text in
 their header comments. Replace this text with SPDX-License-Identifier
-comments. Also take the opportunity to fix a few typos and formatting
-issues noticed while reviewing these changes.
+comments. Also take the opportunity to fix a few formatting issues
+noticed while reviewing these changes, and remove the file path from
+the header of one file, which is bad form.
 
 These changes were largely scripted.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- arch/powerpc/boot/dts/akebono.dts     |  5 +----
- arch/powerpc/boot/dts/bamboo.dts      |  5 +----
- arch/powerpc/boot/dts/canyonlands.dts |  5 +----
- arch/powerpc/boot/dts/currituck.dts   |  5 +----
- arch/powerpc/boot/dts/ebony.dts       |  5 +----
- arch/powerpc/boot/dts/eiger.dts       |  5 +----
- arch/powerpc/boot/dts/fsp2.dts        |  5 +----
- arch/powerpc/boot/dts/glacier.dts     |  5 +----
- arch/powerpc/boot/dts/holly.dts       |  5 +----
- arch/powerpc/boot/dts/icon.dts        |  5 +----
- arch/powerpc/boot/dts/iss4xx-mpic.dts |  5 +----
- arch/powerpc/boot/dts/iss4xx.dts      |  5 +----
- arch/powerpc/boot/dts/katmai.dts      |  5 +----
- arch/powerpc/boot/dts/ksi8560.dts     |  7 ++-----
- arch/powerpc/boot/dts/kuroboxHD.dts   | 11 +++--------
- arch/powerpc/boot/dts/kuroboxHG.dts   | 11 +++--------
- arch/powerpc/boot/dts/mvme5100.dts    |  5 +----
- arch/powerpc/boot/dts/rainier.dts     |  6 +-----
- arch/powerpc/boot/dts/redwood.dts     |  5 +----
- arch/powerpc/boot/dts/sam440ep.dts    |  5 +----
- arch/powerpc/boot/dts/sequoia.dts     |  6 +-----
- arch/powerpc/boot/dts/storcenter.dts  |  5 +----
- arch/powerpc/boot/dts/taishan.dts     |  5 +----
- arch/powerpc/boot/dts/warp.dts        |  5 +----
- arch/powerpc/boot/dts/yosemite.dts    |  5 +----
- 25 files changed, 30 insertions(+), 111 deletions(-)
+ arch/powerpc/platforms/52xx/efika.c              | 5 +----
+ arch/powerpc/platforms/52xx/mpc52xx_common.c     | 7 +------
+ arch/powerpc/platforms/52xx/mpc52xx_pci.c        | 5 +----
+ arch/powerpc/platforms/52xx/mpc52xx_pic.c        | 7 +------
+ arch/powerpc/platforms/85xx/ksi8560.c            | 7 ++-----
+ arch/powerpc/platforms/85xx/p1022_ds.c           | 5 +----
+ arch/powerpc/platforms/85xx/p1022_rdk.c          | 5 +----
+ arch/powerpc/platforms/8xx/ep88xc.c              | 5 +----
+ arch/powerpc/platforms/8xx/mpc86xads.h           | 5 ++---
+ arch/powerpc/platforms/8xx/mpc86xads_setup.c     | 8 ++------
+ arch/powerpc/platforms/8xx/mpc885ads.h           | 5 ++---
+ arch/powerpc/platforms/8xx/mpc885ads_setup.c     | 5 +----
+ arch/powerpc/platforms/8xx/mpc8xx.h              | 5 +----
+ arch/powerpc/platforms/8xx/tqm8xx_setup.c        | 5 +----
+ arch/powerpc/platforms/embedded6xx/linkstation.c | 5 +----
+ arch/powerpc/platforms/embedded6xx/ls_uart.c     | 6 ++----
+ arch/powerpc/platforms/embedded6xx/mpc10x.h      | 7 +++----
+ arch/powerpc/platforms/embedded6xx/storcenter.c  | 5 +----
+ 18 files changed, 25 insertions(+), 77 deletions(-)
 
-diff --git a/arch/powerpc/boot/dts/akebono.dts b/arch/powerpc/boot/dts/akebono.dts
-index 343326c30380..38ac55764695 100644
---- a/arch/powerpc/boot/dts/akebono.dts
-+++ b/arch/powerpc/boot/dts/akebono.dts
+diff --git a/arch/powerpc/platforms/52xx/efika.c b/arch/powerpc/platforms/52xx/efika.c
+index a7172f9ebaad..9494b7801c61 100644
+--- a/arch/powerpc/platforms/52xx/efika.c
++++ b/arch/powerpc/platforms/52xx/efika.c
 @@ -1,12 +1,9 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for IBM Embedded PPC 476 Platform
+  * Efika 5K2 platform code
+  * Some code really inspired from the lite5200b platform.
   *
-  * Copyright © 2013 Tony Breeds IBM Corporation
-  * Copyright © 2013 Alistair Popple IBM Corporation
+  * Copyright (C) 2006 bplan GmbH
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/bamboo.dts b/arch/powerpc/boot/dts/bamboo.dts
-index b5861fa3836c..07e862cec5c2 100644
---- a/arch/powerpc/boot/dts/bamboo.dts
-+++ b/arch/powerpc/boot/dts/bamboo.dts
-@@ -1,3 +1,4 @@
+ #include <linux/init.h>
+diff --git a/arch/powerpc/platforms/52xx/mpc52xx_common.c b/arch/powerpc/platforms/52xx/mpc52xx_common.c
+index 253421ffb4e5..7844e91c70e6 100644
+--- a/arch/powerpc/platforms/52xx/mpc52xx_common.c
++++ b/arch/powerpc/platforms/52xx/mpc52xx_common.c
+@@ -1,13 +1,8 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for AMCC Bamboo
-  *
-@@ -5,10 +6,6 @@
-  * Josh Boyer <jwboyer@linux.vnet.ibm.com>
-  *
-  * FIXME: Draft only!
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+  * Utility functions for the Freescale MPC52xx.
+  *
+  * Copyright (C) 2006 Sylvain Munaut <tnt@246tNt.com>
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+- *
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/canyonlands.dts b/arch/powerpc/boot/dts/canyonlands.dts
-index 5db1bff6b23d..35c2df6fb62a 100644
---- a/arch/powerpc/boot/dts/canyonlands.dts
-+++ b/arch/powerpc/boot/dts/canyonlands.dts
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for AMCC Canyonlands (460EX)
-  *
-  * Copyright 2008-2009 DENX Software Engineering, Stefan Roese <sr@denx.de>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/currituck.dts b/arch/powerpc/boot/dts/currituck.dts
-index aea8af810106..956a89153798 100644
---- a/arch/powerpc/boot/dts/currituck.dts
-+++ b/arch/powerpc/boot/dts/currituck.dts
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for IBM Embedded PPC 476 Platform
-  *
-  * Copyright © 2011 Tony Breeds IBM Corporation
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/ebony.dts b/arch/powerpc/boot/dts/ebony.dts
-index 5d11e6ea7405..c7cf1ff7cbf9 100644
---- a/arch/powerpc/boot/dts/ebony.dts
-+++ b/arch/powerpc/boot/dts/ebony.dts
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for IBM Ebony
-  *
-@@ -5,10 +6,6 @@
-  * Josh Boyer <jwboyer@linux.vnet.ibm.com>, David Gibson <dwg@au1.ibm.com>
-  *
-  * FIXME: Draft only!
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/eiger.dts b/arch/powerpc/boot/dts/eiger.dts
-index 7a1231d9d6f0..bba12f7a95d1 100644
---- a/arch/powerpc/boot/dts/eiger.dts
-+++ b/arch/powerpc/boot/dts/eiger.dts
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for AMCC (AppliedMicro) Eiger(460SX)
-  *
-  * Copyright 2009 AMCC (AppliedMicro) <ttnguyen@amcc.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/fsp2.dts b/arch/powerpc/boot/dts/fsp2.dts
-index 9311b86b1bd9..44fb76b68577 100644
---- a/arch/powerpc/boot/dts/fsp2.dts
-+++ b/arch/powerpc/boot/dts/fsp2.dts
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for FSP2
-  *
-  * Copyright 2010,2012 IBM Corp.
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- 
-diff --git a/arch/powerpc/boot/dts/glacier.dts b/arch/powerpc/boot/dts/glacier.dts
-index e84ff1afb58c..9c80e3bfea31 100644
---- a/arch/powerpc/boot/dts/glacier.dts
-+++ b/arch/powerpc/boot/dts/glacier.dts
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for AMCC Glacier (460GT)
-  *
-  * Copyright 2008-2010 DENX Software Engineering, Stefan Roese <sr@denx.de>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/holly.dts b/arch/powerpc/boot/dts/holly.dts
-index 02bd304c7d38..173bbd7bf22e 100644
---- a/arch/powerpc/boot/dts/holly.dts
-+++ b/arch/powerpc/boot/dts/holly.dts
+ #undef DEBUG
+diff --git a/arch/powerpc/platforms/52xx/mpc52xx_pci.c b/arch/powerpc/platforms/52xx/mpc52xx_pci.c
+index 0ca4401ba781..c4cdb0fc594c 100644
+--- a/arch/powerpc/platforms/52xx/mpc52xx_pci.c
++++ b/arch/powerpc/platforms/52xx/mpc52xx_pci.c
 @@ -1,13 +1,10 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for IBM Holly (PPC 750CL with TSI controller)
-  * Copyright 2007, IBM Corporation
+  * PCI code for the Freescale MPC52xx embedded CPU.
   *
-  * Stephen Winiecki <stevewin@us.ibm.com>
-  * Josh Boyer <jwboyer@linux.vnet.ibm.com>
+  * Copyright (C) 2006 Secret Lab Technologies Ltd.
+  *                        Grant Likely <grant.likely@secretlab.ca>
+  * Copyright (C) 2004 Sylvain Munaut <tnt@246tNt.com>
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/icon.dts b/arch/powerpc/boot/dts/icon.dts
-index 4fd7a4fbb4fb..9fc54eaa07f6 100644
---- a/arch/powerpc/boot/dts/icon.dts
-+++ b/arch/powerpc/boot/dts/icon.dts
-@@ -1,11 +1,8 @@
+ #undef DEBUG
+diff --git a/arch/powerpc/platforms/52xx/mpc52xx_pic.c b/arch/powerpc/platforms/52xx/mpc52xx_pic.c
+index eb6a4e745c08..f81d8ef77d8b 100644
+--- a/arch/powerpc/platforms/52xx/mpc52xx_pic.c
++++ b/arch/powerpc/platforms/52xx/mpc52xx_pic.c
+@@ -1,5 +1,5 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for Mosaix Technologies, Inc. ICON board
-  *
-  * Copyright 2010 DENX Software Engineering, Stefan Roese <sr@denx.de>
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+  * Programmable Interrupt Controller functions for the Freescale MPC52xx.
+  *
+  * Copyright (C) 2008 Secret Lab Technologies Ltd.
+@@ -9,11 +9,6 @@
+  *
+  * Based on the code from the 2.4 kernel by
+  * Dale Farnsworth <dfarnsworth@mvista.com> and Kent Borg.
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+- *
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/iss4xx-mpic.dts b/arch/powerpc/boot/dts/iss4xx-mpic.dts
-index c9f90f1a9c8e..e90f1cb6d023 100644
---- a/arch/powerpc/boot/dts/iss4xx-mpic.dts
-+++ b/arch/powerpc/boot/dts/iss4xx-mpic.dts
+ /*
+diff --git a/arch/powerpc/platforms/85xx/ksi8560.c b/arch/powerpc/platforms/85xx/ksi8560.c
+index 1b6326a4b0f2..58dd8fe88194 100644
+--- a/arch/powerpc/platforms/85xx/ksi8560.c
++++ b/arch/powerpc/platforms/85xx/ksi8560.c
 @@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for IBM Embedded PPC 476 Platform
-  *
-@@ -6,10 +7,6 @@
-  * Based on earlier code:
-  *     Copyright (c) 2006, 2007 IBM Corp.
-  *     Josh Boyer <jwboyer@linux.vnet.ibm.com>, David Gibson <dwg@au1.ibm.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/iss4xx.dts b/arch/powerpc/boot/dts/iss4xx.dts
-index 5533aff25e41..8ffa83fd1185 100644
---- a/arch/powerpc/boot/dts/iss4xx.dts
-+++ b/arch/powerpc/boot/dts/iss4xx.dts
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for IBM Embedded PPC 476 Platform
-  *
-@@ -6,10 +7,6 @@
-  * Based on earlier code:
-  *    Copyright (c) 2006, 2007 IBM Corp.
-  *    Josh Boyer <jwboyer@linux.vnet.ibm.com>, David Gibson <dwg@au1.ibm.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/katmai.dts b/arch/powerpc/boot/dts/katmai.dts
-index 4262b2bbd6de..e001936e56b6 100644
---- a/arch/powerpc/boot/dts/katmai.dts
-+++ b/arch/powerpc/boot/dts/katmai.dts
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for AMCC Katmai eval board
-  *
-@@ -6,10 +7,6 @@
-  *
-  * Copyright (c) 2006, 2007 IBM Corp.
-  * Josh Boyer <jwboyer@linux.vnet.ibm.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/ksi8560.dts b/arch/powerpc/boot/dts/ksi8560.dts
-index 37a7eb576d02..64fc8c88aaed 100644
---- a/arch/powerpc/boot/dts/ksi8560.dts
-+++ b/arch/powerpc/boot/dts/ksi8560.dts
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for Emerson KSI8560
+  * Board setup routines for the Emerson KSI8560
   *
 @@ -5,11 +6,7 @@
   *
-  * Based on mpc8560ads.dts
+  * Based on mpc85xx_ads.c maintained by Kumar Gala
   *
 - * 2008 (c) MontaVista, Software, Inc.  This file is licensed under
 - * the terms of the GNU General Public License version 2.  This program
@@ -410,232 +240,269 @@ index 37a7eb576d02..64fc8c88aaed 100644
 + * 2008 (c) MontaVista, Software, Inc.
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/kuroboxHD.dts b/arch/powerpc/boot/dts/kuroboxHD.dts
-index 0a4545159e80..3a4115cddd1f 100644
---- a/arch/powerpc/boot/dts/kuroboxHD.dts
-+++ b/arch/powerpc/boot/dts/kuroboxHD.dts
-@@ -1,5 +1,6 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-- * Device Tree Souce for Buffalo KuroboxHD
-+ * Device Tree Source for Buffalo KuroboxHD
-  *
-  * Choose CONFIG_LINKSTATION to build a kernel for KuroboxHD, or use
-  * the default configuration linkstation_defconfig.
-@@ -9,13 +10,7 @@
-  * 2006 (c) G. Liakhovetski <g.liakhovetski@gmx.de>
-  * Copyright 2008 Freescale Semiconductor, Inc.
-  *
-- * This file is licensed under
-- * the terms of the GNU General Public License version 2.  This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
--
--XXXX add flash parts, rtc, ??
--
-+ * XXXX add flash parts, rtc, ??
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/kuroboxHG.dts b/arch/powerpc/boot/dts/kuroboxHG.dts
-index 0e758b347cdb..068cb6288d07 100644
---- a/arch/powerpc/boot/dts/kuroboxHG.dts
-+++ b/arch/powerpc/boot/dts/kuroboxHG.dts
-@@ -1,5 +1,6 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-- * Device Tree Souce for Buffalo KuroboxHG
-+ * Device Tree Source for Buffalo KuroboxHG
-  *
-  * Choose CONFIG_LINKSTATION to build a kernel for KuroboxHG, or use
-  * the default configuration linkstation_defconfig.
-@@ -9,13 +10,7 @@
-  * 2006 (c) G. Liakhovetski <g.liakhovetski@gmx.de>
-  * Copyright 2008 Freescale Semiconductor, Inc.
-  *
-- * This file is licensed under
-- * the terms of the GNU General Public License version 2.  This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
--
--XXXX add flash parts, rtc, ??
--
-+ * XXXX add flash parts, rtc, ??
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/mvme5100.dts b/arch/powerpc/boot/dts/mvme5100.dts
-index a7eb6d25903d..4842a9830f7f 100644
---- a/arch/powerpc/boot/dts/mvme5100.dts
-+++ b/arch/powerpc/boot/dts/mvme5100.dts
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for Motorola/Emerson MVME5100.
-  *
-  * Copyright 2013 CSC Australia Pty. Ltd.
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/rainier.dts b/arch/powerpc/boot/dts/rainier.dts
-index e59829cff556..bc1df62b81f2 100644
---- a/arch/powerpc/boot/dts/rainier.dts
-+++ b/arch/powerpc/boot/dts/rainier.dts
+ #include <linux/stddef.h>
+diff --git a/arch/powerpc/platforms/85xx/p1022_ds.c b/arch/powerpc/platforms/85xx/p1022_ds.c
+index adc3a2ee1415..0cb3450d315b 100644
+--- a/arch/powerpc/platforms/85xx/p1022_ds.c
++++ b/arch/powerpc/platforms/85xx/p1022_ds.c
 @@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for AMCC Rainier
+  * P1022DS board specific routines
   *
-@@ -5,11 +6,6 @@
-  * Copyright (c) 2007 MontaVista Software, Inc.
-  *
-  * FIXME: Draft only!
+@@ -10,10 +11,6 @@
+  * This file is taken from the Freescale P1022DS BSP, with modifications:
+  * 2) No AMP support
+  * 3) No PCI endpoint support
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2.  This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/redwood.dts b/arch/powerpc/boot/dts/redwood.dts
-index 3c849e23e5f3..0c7264e377ab 100644
---- a/arch/powerpc/boot/dts/redwood.dts
-+++ b/arch/powerpc/boot/dts/redwood.dts
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for AMCC Redwood(460SX)
-  *
-  * Copyright 2008 AMCC <tmarri@amcc.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/sam440ep.dts b/arch/powerpc/boot/dts/sam440ep.dts
-index 7d15f18e1180..69f5cfdadd4a 100644
---- a/arch/powerpc/boot/dts/sam440ep.dts
-+++ b/arch/powerpc/boot/dts/sam440ep.dts
+ #include <linux/fsl/guts.h>
+diff --git a/arch/powerpc/platforms/85xx/p1022_rdk.c b/arch/powerpc/platforms/85xx/p1022_rdk.c
+index 6198299d95b1..135df86af54f 100644
+--- a/arch/powerpc/platforms/85xx/p1022_rdk.c
++++ b/arch/powerpc/platforms/85xx/p1022_rdk.c
 @@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for ACube Sam440ep  based off bamboo.dts code 
-  * original copyrights below 
+  * P1022 RDK board specific routines
+  *
+@@ -6,10 +7,6 @@
+  * Author: Timur Tabi <timur@freescale.com>
+  *
+  * Based on p1022_ds.c
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2.  This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+  */
+ 
+ #include <linux/fsl/guts.h>
+diff --git a/arch/powerpc/platforms/8xx/ep88xc.c b/arch/powerpc/platforms/8xx/ep88xc.c
+index fc276a29d67f..d91c66bd1259 100644
+--- a/arch/powerpc/platforms/8xx/ep88xc.c
++++ b/arch/powerpc/platforms/8xx/ep88xc.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Platform setup for the Embedded Planet EP88xC board
+  *
+  * Author: Scott Wood <scottwood@freescale.com>
+  * Copyright 2007 Freescale Semiconductor, Inc.
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/arch/powerpc/platforms/8xx/mpc86xads.h b/arch/powerpc/platforms/8xx/mpc86xads.h
+index 17b1fe75e0b2..81fc6395f167 100644
+--- a/arch/powerpc/platforms/8xx/mpc86xads.h
++++ b/arch/powerpc/platforms/8xx/mpc86xads.h
+@@ -1,3 +1,4 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * A collection of structures, addresses, and values associated with
+  * the Freescale MPC86xADS board.
+@@ -6,9 +7,7 @@
+  * Author: MontaVista Software, Inc.
+  *         source@mvista.com
+  *
+- * 2005 (c) MontaVista Software, Inc.  This file is licensed under the
+- * terms of the GNU General Public License version 2.  This program is licensed
+- * "as is" without any warranty of any kind, whether express or implied.
++ * 2005 (c) MontaVista Software, Inc.
+  */
+ 
+ #ifdef __KERNEL__
+diff --git a/arch/powerpc/platforms/8xx/mpc86xads_setup.c b/arch/powerpc/platforms/8xx/mpc86xads_setup.c
+index e4192c0a3c0c..b54c8f458c05 100644
+--- a/arch/powerpc/platforms/8xx/mpc86xads_setup.c
++++ b/arch/powerpc/platforms/8xx/mpc86xads_setup.c
+@@ -1,5 +1,5 @@
+-/*arch/powerpc/platforms/8xx/mpc86xads_setup.c
+- *
++// SPDX-License-Identifier: GPL-2.0-only
++/*
+  * Platform setup for the Freescale mpc86xads board
+  *
+  * Vitaly Bordug <vbordug@ru.mvista.com>
+@@ -8,10 +8,6 @@
+  *
+  * Heavily modified by Scott Wood <scottwood@freescale.com>
+  * Copyright 2007 Freescale Semiconductor, Inc.
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/arch/powerpc/platforms/8xx/mpc885ads.h b/arch/powerpc/platforms/8xx/mpc885ads.h
+index 19412f76fa3b..fdc2003ad810 100644
+--- a/arch/powerpc/platforms/8xx/mpc885ads.h
++++ b/arch/powerpc/platforms/8xx/mpc885ads.h
+@@ -1,3 +1,4 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * A collection of structures, addresses, and values associated with
+  * the Freescale MPC885ADS board.
+@@ -6,9 +7,7 @@
+  * Author: MontaVista Software, Inc.
+  *         source@mvista.com
+  *
+- * 2005 (c) MontaVista Software, Inc.  This file is licensed under the
+- * terms of the GNU General Public License version 2.  This program is licensed
+- * "as is" without any warranty of any kind, whether express or implied.
++ * 2005 (c) MontaVista Software, Inc.
+  */
+ 
+ #ifdef __KERNEL__
+diff --git a/arch/powerpc/platforms/8xx/mpc885ads_setup.c b/arch/powerpc/platforms/8xx/mpc885ads_setup.c
+index 2d899be746eb..cdfd6325800a 100644
+--- a/arch/powerpc/platforms/8xx/mpc885ads_setup.c
++++ b/arch/powerpc/platforms/8xx/mpc885ads_setup.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Platform setup for the Freescale mpc885ads board
+  *
 @@ -7,10 +8,6 @@
   *
-  * Modified from bamboo.dts for sam440ep:
-  * Copyright 2008 Giuseppe Coviello <gicoviello@gmail.com>
+  * Heavily modified by Scott Wood <scottwood@freescale.com>
+  * Copyright 2007 Freescale Semiconductor, Inc.
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/sequoia.dts b/arch/powerpc/boot/dts/sequoia.dts
-index 60d211da9593..230bfedb62ed 100644
---- a/arch/powerpc/boot/dts/sequoia.dts
-+++ b/arch/powerpc/boot/dts/sequoia.dts
+ #include <linux/init.h>
+diff --git a/arch/powerpc/platforms/8xx/mpc8xx.h b/arch/powerpc/platforms/8xx/mpc8xx.h
+index 79fae3324866..2d8f246db9b2 100644
+--- a/arch/powerpc/platforms/8xx/mpc8xx.h
++++ b/arch/powerpc/platforms/8xx/mpc8xx.h
+@@ -1,12 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * Prototypes, etc. for the Freescale MPC8xx embedded cpu chips
+  * May need to be cleaned as the port goes on ...
+  *
+  * Copyright (C) 2008 Jochen Friedrich <jochen@scram.de>
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+  */
+ #ifndef __MPC8xx_H
+ #define __MPC8xx_H
+diff --git a/arch/powerpc/platforms/8xx/tqm8xx_setup.c b/arch/powerpc/platforms/8xx/tqm8xx_setup.c
+index d97a7910c594..a86e0a12f2cb 100644
+--- a/arch/powerpc/platforms/8xx/tqm8xx_setup.c
++++ b/arch/powerpc/platforms/8xx/tqm8xx_setup.c
 @@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for AMCC Sequoia
+  * Platform setup for the MPC8xx based boards from TQM.
   *
-@@ -5,11 +6,6 @@
-  * Copyright (c) 2006, 2007 IBM Corp.
+@@ -11,10 +12,6 @@
   *
-  * FIXME: Draft only!
+  * Heavily modified by Scott Wood <scottwood@freescale.com>
+  * Copyright 2007 Freescale Semiconductor, Inc.
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
-- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/storcenter.dts b/arch/powerpc/boot/dts/storcenter.dts
-index 99f6f544dc5f..0e279b74b9ce 100644
---- a/arch/powerpc/boot/dts/storcenter.dts
-+++ b/arch/powerpc/boot/dts/storcenter.dts
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Device Tree Source for IOMEGA StorCenter
-  *
-@@ -5,10 +6,6 @@
-  * Copyright 2007 Jon Loeliger
-  *
-  * Based on the Kurobox DTS by G. Liakhovetski <g.liakhovetski@gmx.de>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/taishan.dts b/arch/powerpc/boot/dts/taishan.dts
-index 803f1bff7fa8..69c00e6ff254 100644
---- a/arch/powerpc/boot/dts/taishan.dts
-+++ b/arch/powerpc/boot/dts/taishan.dts
+ #include <linux/init.h>
+diff --git a/arch/powerpc/platforms/embedded6xx/linkstation.c b/arch/powerpc/platforms/embedded6xx/linkstation.c
+index 4012f206ec63..f56eb5066ee6 100644
+--- a/arch/powerpc/platforms/embedded6xx/linkstation.c
++++ b/arch/powerpc/platforms/embedded6xx/linkstation.c
 @@ -1,13 +1,10 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for IBM/AMCC Taishan
+  * Board setup routines for the Buffalo Linkstation / Kurobox Platform.
   *
-  * Copyright 2007 IBM Corp.
-  * Hugh Blemings <hugh@au.ibm.com> based off code by
-  * Josh Boyer <jwboyer@linux.vnet.ibm.com>, David Gibson <dwg@au1.ibm.com>
+  * Copyright (C) 2006 G. Liakhovetski (g.liakhovetski@gmx.de)
+  *
+  * Based on sandpoint.c by Mark A. Greer
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2.  This program is licensed "as is" without any warranty of
+- * any kind, whether express or implied.
   */
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/warp.dts b/arch/powerpc/boot/dts/warp.dts
-index aa62d08e97c2..72f383921b86 100644
---- a/arch/powerpc/boot/dts/warp.dts
-+++ b/arch/powerpc/boot/dts/warp.dts
-@@ -1,12 +1,9 @@
+ #include <linux/kernel.h>
+diff --git a/arch/powerpc/platforms/embedded6xx/ls_uart.c b/arch/powerpc/platforms/embedded6xx/ls_uart.c
+index 6c1dbf8ae718..db6ec3add396 100644
+--- a/arch/powerpc/platforms/embedded6xx/ls_uart.c
++++ b/arch/powerpc/platforms/embedded6xx/ls_uart.c
+@@ -1,14 +1,12 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for PIKA Warp
+  * AVR power-management chip interface for the Buffalo Linkstation /
+  * Kurobox Platform.
   *
-  * Copyright (c) 2008-2009 PIKA Technologies
-  *   Sean MacLennan <smaclennan@pikatech.com>
+  * Author: 2006 (c) G. Liakhovetski
+  *	 g.liakhovetski@gmx.de
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2.  This program is licensed "as is" without any warranty of
+- * any kind, whether express or implied.
   */
++
+ #include <linux/workqueue.h>
+ #include <linux/string.h>
+ #include <linux/delay.h>
+diff --git a/arch/powerpc/platforms/embedded6xx/mpc10x.h b/arch/powerpc/platforms/embedded6xx/mpc10x.h
+index ebc258fa4858..e2179edd038d 100644
+--- a/arch/powerpc/platforms/embedded6xx/mpc10x.h
++++ b/arch/powerpc/platforms/embedded6xx/mpc10x.h
+@@ -1,3 +1,4 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * Common routines for the Motorola SPS MPC106/8240/107 Host bridge/Mem
+  * ctlr/EPIC/etc.
+@@ -5,11 +6,9 @@
+  * Author: Mark A. Greer
+  *         mgreer@mvista.com
+  *
+- * 2001 (c) MontaVista, Software, Inc.  This file is licensed under
+- * the terms of the GNU General Public License version 2.  This program
+- * is licensed "as is" without any warranty of any kind, whether express
+- * or implied.
++ * 2001 (c) MontaVista, Software, Inc.
+  */
++
+ #ifndef __PPC_KERNEL_MPC10X_H
+ #define __PPC_KERNEL_MPC10X_H
  
- /dts-v1/;
-diff --git a/arch/powerpc/boot/dts/yosemite.dts b/arch/powerpc/boot/dts/yosemite.dts
-index 56508785ce13..ecd7b0dc085c 100644
---- a/arch/powerpc/boot/dts/yosemite.dts
-+++ b/arch/powerpc/boot/dts/yosemite.dts
-@@ -1,12 +1,9 @@
+diff --git a/arch/powerpc/platforms/embedded6xx/storcenter.c b/arch/powerpc/platforms/embedded6xx/storcenter.c
+index e49880e8dab8..d069c7401134 100644
+--- a/arch/powerpc/platforms/embedded6xx/storcenter.c
++++ b/arch/powerpc/platforms/embedded6xx/storcenter.c
+@@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Device Tree Source for AMCC Yosemite
+  * Board setup routines for the storcenter
   *
-  * Copyright 2008 IBM Corp.
-  * Josh Boyer <jwboyer@linux.vnet.ibm.com>
+@@ -5,10 +6,6 @@
+  * Copyright 2007 Andy Wilcox, Jon Loeliger
+  *
+  * Based on linkstation.c by G. Liakhovetski
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without
-- * any warranty of any kind, whether express or implied.
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2.  This program is licensed "as is" without any warranty of
+- * any kind, whether express or implied.
   */
  
- /dts-v1/;
+ #include <linux/kernel.h>
 -- 
 2.43.0
 
