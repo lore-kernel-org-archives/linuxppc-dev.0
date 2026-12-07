@@ -1,80 +1,66 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BBF606A330
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 18:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6FF606A33B
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 20:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C2wI1ZCS
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vdpNmdQN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjrqz61tkz2yNj;
-	Tue, 08 Dec 2026 05:54:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::433"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796669679;
-	cv=none; b=TOvK8hqDmdEVJazFwFelFmde2ggZsbaxyeQKIDhg0XRYyeti7PxUrtZt+rIU4tMtOjXkzeTHMlSsCAg88SEkJyiOLUBt9ua2p2nuPfskqdqj1XxVViDKiHxJBCyO/Y1Qq5zv7/Cu0Ga7R7jx8+1nwJ/XG2BofXgDsp7lnSVmwKZ8z2AyOpbpRpVU0QKKWZvf5u2oCO6dM5X9Jhr5+o8Sb/pk3vrB1t+la/1PGFMG5kipkv5rdki+klC0nB7+66eTe00CLDptVGYtJCHdpeXidDokm7vOpNVExdGSP+DUJjI9sbX6/cUGYUcF9IbUy1iS1r7v7i8dATqap9syVp/vAg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjtSy5z8Tz2xjv;
+	Tue, 08 Dec 2026 07:08:18 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=216.40.44.11
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796674098;
+	cv=none; b=JQ2mNlCt/MTyYTpM+Pw655N1SzU4y1GbVqC9eV9ai40W4lwdjxSOcLfOxC7AjvTUgQTRbdRdDVRBQiH8WmoxvUD+7HSBk/te94FHkXioJ0fVZZOd2i8sRYOszHtAnFlmbnq80jsR0IkGyTcy2C7rJ3+ptpx25BRy1R/o8qSn9i8dAMAwfuiVHV7xtOYrErye0Yh7mCe5Uvk6nUTU17tS4fJXUa4/wUR5VpsavkSb/W1lYSa/mjiR0mVNuZSD2lFKJOXJ2oEUnGtaiv2j9dQxDTwMHiabSd5Vr56DI+UDANcmEnK7q01tBurTNEiZF+4SEvYMpqY1XwyvR8qxGod8XQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796669679; c=relaxed/relaxed;
-	bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
-	h=Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:
-	 References:In-Reply-To; b=omhh/RpXo/eZijPtaLXzpiaDqcZPkBEKSGjO3tUz6n9i7JpOCnLMEMYDU7/wpm/yA5q5AT/pg3Yd1BsZaqJmEsnJgu0JHbgdH3pJaLhdkd6JDryOmGZyzstWemJnNqifcyCsRmSVo7SoaVLkfdoccXXOywJi7gV9IdeIPFPA8KJOF+VeNzA3UKyt/FllXeasZ3QgKLHrW6GqLJ+yFetmGDwQJWp6oIjvRUvJ/fG64l+slvWi3dFo7BHZ4UEDMX51FVhDNy3nO97ea2LT6fl/XqJc0oW41Un05mbmVn5UJzF5Ou4a34pR70P4/I0L4LyArA2WuZOeXCeSavw2DbpsUg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C2wI1ZCS; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::433; helo=mail-pf1-x433.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1796674098; c=relaxed/relaxed;
+	bh=b5wjGXb7rVOaZ2SnRLp7tHg+ub3rJXamL3wuJWMjFqU=;
+	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=AWYRe6OT5CYXG4LPI3ZlbjiyatKbwI6l+wBUI73VG9NZIXvOif+eEu1nL7GM3TTbnXsKxFHdLvFjTfoEj00PXfo5KXNgGHBh0kzmdXW9J4HqE5M/+ZX5JLnmvSkohh6Vu28kmKR/tecvUh8+kSo+sCPj7KxJOccUpDnO1jRk1/RTWGxsTLiLghz+cfgBpgB9oapWwXOreWQUVWEimYlrXnGtnmoplFo/eFd9SU+Lhf5eB6V6591QFA74BPpM+616a0WUBcASjrK4pjzkOze6tlQ7pDdXls6yh7JAn/qQ9Q+nZWO4zsjrGo8zikvb05SXyoQ8V13R80mNCvuTRX0AnA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org; dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vdpNmdQN; dkim-atps=neutral; spf=pass (client-ip=216.40.44.11; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org) smtp.mailfrom=goodmis.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C2wI1ZCS;
+	dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vdpNmdQN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::433; helo=mail-pf1-x433.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x433.google.com (mail-pf1-x433.google.com [IPv6:2607:f8b0:4864:20::433])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=goodmis.org (client-ip=216.40.44.11; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjrqy59hjz2xSS
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 05:54:38 +1100 (AEDT)
-Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so1553642b3a.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 10:54:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796669676; x=1797274476; darn=lists.ozlabs.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
-        b=C2wI1ZCSFi+9CKfNtQUaOUsL70iutnfOk/jbOK4giDAZQvltVrhvU9MliRIRrRR/DU
-         m9H4vmXCZEpQN1qeObc7uARhyHoKtKrnpsmgcUuOdqoadqB1PQMZn5p7sJMeL0JrXe1Y
-         W6JzgsSaR4uqYqQMAUyg+n29fhKt/fFB36HsVmKbSlNphb5rhgemRBoRq+eJ8LsKcjlU
-         z1kfBtcvxlMEOVHyMEjcUcAxQf6rGXjrI3ufV7lTSfHrYpRxqQfP76aWaJzhfde8ucBU
-         YtOlcGytSr27ryZwgReibjJmWBHRMQm/RIpEmJohGVJVf+mV6NwhzN+um1/Kd+8fsAMr
-         Vs3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796669676; x=1797274476;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
-        b=athMYK49a9s5k+aqf+mBYVXuAqf+5bKFB+SY9EF9H+mn+00/IqDc0hHtL0KIORWEzK
-         +P6eXivoJUN5xKSQ8/JrvuOaFoB2ubxew6e4Vvk7Ornk4d7Ea7bjHDlmU6+DaJ4HvZb0
-         6z4rr+fjjB0e5JQBZW9tU8QHD7FNQYcjp/oeQISPZoKbxmCnOEuuC/juN87JaYobHu2L
-         n/fEmlsPphUgwY7V3E6WLqSmXOLGvZExtfdR+ZY46b4NyO1IxmjuqZgBHVkgEC2k+1Qa
-         Z0n5BIzkqlkx0LR8H/iWHWm9pssDYg6NKLc98phcjGXgfHakhXEgG+wdYTp17KRv/dgj
-         lTLw==
-X-Forwarded-Encrypted: i=1; AL+hErE6+KfpldgqLD5s0d6LBbhl2rSNgYCM84e/bkFYLZ9sVIe8U9xYfFh1/LDkwOhTs9tP5TN5iiHzwtgivFc=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8lHHprC/oopBPT0SZKJ5rF8EX5oc3t1Zv6DpP3ckDa3JQOfule
-	1VO0G/pMmv4ZKelRHiwIIg+dIL8dGJJDihaz9LxpCx3wGHA3dLw7VIy3o3nIRy4g78q539qmY6J
-	vsf8dXQ==
-X-Gm-Gg: AZFdTZfEQT5HswrL4DaRlqvNSqV2CAuJ0r4B7/dYd90upNJHDgMmOKSAhOcf2ORjUkL
-	NOjkgJ7MCkWKD99cLlJDBo4j0c8bvTCyOXEEWwJr2qy84ssA41hvbsq7+HGQSzpp8m7EtVgtyNg
-	RjNGJlHeN9Q/1CJ5KFKVF0FSL1+pbb9ZlTEU9FriYpjMjoU1JAS45AXxsLP3wpjOTlbB1e4X/De
-	4LYsJ7Ex28SXmSKCiCJS2P4k0DwqFGWpzPbnPhvJ+yC0ZOiuG7m1cUV+uH4SPoNMN8mXBcB/1Iz
-	j3xbBFuxdfHjHU8mBZOKDMu2H27V9Sb6uQa0smbh4xP3fV0NcXy3Ycj3XDSDq/PBxk1aocZkBgW
-	LO8BM7WjT8nClPnWvoeuC9GwjWfl2HtHjNyDacZRmrLwXTQXqmULBW0GPajskVGyHZlAJTgVsKz
-	sumJcKy66wYhrTykMICUhb6Ho7Wa/DD7TvlS+MVZuc/IA6C+yFCrj0KqOecl72F8hZuZJQajXZw
-	dFN1PbTfH6Wmwuc5L66/4Ti+XBzYY5LJ0HPYmgXSsZrc1HkoP4xOH+DnTFinsvS9zhIB8GECmUQ
-	cq6XebhVGuob/d7/GSGplHreLw5h49NXWO91hR+bngOOEsAbagvWLNYRX7N5UmbU
-X-Received: by 2002:a05:6a00:a213:b0:881:158b:ea8c with SMTP id d2e1a72fcca58-8de2d915297mr10046361b3a.26.1796669675252;
-        Mon, 07 Dec 2026 10:54:35 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12abdcbdsm6478790b3a.31.2026.12.07.10.54.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:54:34 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjtSw3ZqBz2xjQ
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 07:08:14 +1100 (AEDT)
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id AB9B9807EF;
+	Mon,  7 Dec 2026 20:08:06 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id D8B133C;
+	Mon,  7 Dec 2026 20:08:00 +0000 (UTC)
+Date: Mon, 7 Dec 2026 15:07:59 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Song Liu <song@kernel.org>
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, bpf@vger.kernel.org, mark.rutland@arm.com,
+ peterz@infradead.org, tglx@kernel.org, frederic@kernel.org,
+ paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org,
+ maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+ chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Message-ID: <20261207150759.0c42485d@gandalf.local.home>
+In-Reply-To: <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
+References: <20261201042201.3199928-1-song@kernel.org>
+	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
+	<20261202121150.15e37fc8@gandalf.local.home>
+	<undine-1796261589185057774-8ff3144da289638c@undined.local>
+	<CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+	<undine-1796351292985256604-4bff1b4983af2813@undined.local>
+	<CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
+	<undine-1796398914565982910-3410a3bada702b0f@undined.local>
+	<CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -87,172 +73,92 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:54:33 -0800
-Message-Id: <DNEQ8TOH2D0W.BLLHFV01LIKM@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 04/17] PCI: Save PCIe state in the saved capability
- store
-From: "David Matlack" <dmatlack@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-5-dmatlack@google.com> <axSAst7RrbhjpzKg@wunner.de>
-In-Reply-To: <axSAst7RrbhjpzKg@wunner.de>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: D8B133C
+X-Stat-Signature: z1jfm31ss8qt73a9kfdjc6h7efafnqb9
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/V/rhHtHpsvJFGJ0S7EOeHirjIrhRidYU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=b5wjGXb7rVOaZ2SnRLp7tHg+ub3rJXamL3wuJWMjFqU=; b=vdpNmdQN8g3W3IcBjTeYykAC+wvaBBA01WRGJhcpdtvtggBscdtKK6TcoBlC3h7jmqwVkykaHVuQjS4Vhglqk3+BKMvKNenZt1Fdja7+fAaMOXnmLb7d1tvd7Qzy7y0IYpPr6MLf0VaZx8VLuVAEi0sx8V2lNO6PLRtkdAj4vR4=
+X-HE-Tag: 1796674080-912907
+X-HE-Meta: U2FsdGVkX1/x6e9QuuDCJp/c67UJbvscE01RlN8Qvs0tDzgIOjU8uPmqhSlNUMZ8oSrlrvTqUIBXNfhQQBBD5V9tOkO0ArSoGBXCqv9qaOWCOku3QwsprIysgCdzbQEhWBF/fOOkKofc7nXCWbRNife5a7MyauUkDgozkPMNJFDw3NPNi8A1Ci8lUK227M7WmrqfQUprJxq2s0Q3+iHl2d2+HggkIziY8U2UJuOMrTrZyEHZJrvfdeOaPd65hGpBXP6p2wgiLEZcjDfZN1n9mQwenSN50c+WFuKuPAOxCbKr5iNMugb75nsbSZ/rTVCWA25xBXBLVlHnn19DpEpjCMQAsKGyNIzQX5Jm7i9vyMvqoewSi8Po4Fsx/s+tupEK
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat Dec 5, 2026 at 1:22 PM PST, Lukas Wunner wrote:
-> On Fri, Nov 06, 2026 at 12:42:05AM +0000, David Matlack wrote:
->> +static void pci_reserve_pcie_state(struct pci_dev *dev)
->> +{
->> +	unsigned int i;
->> +	int rc;
->> +
->> +	if (!pci_is_pcie(dev))
->> +		return;
->> +
->> +	for (i =3D 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
->> +		unsigned int off =3D dev->pcie_cap + pcie_saved_regs[i];
->> +
->> +		rc =3D pci_reserve_saved_cap(dev, off, sizeof(u16));
->> +		if (rc) {
->> +			pci_err(dev, "unable to reserve PCI Express save state (%pe)\n",
->> +				ERR_PTR(rc));
->> +			return;
->> +		}
->> +	}
->>  }
->
-> The code comment in pci_reserve_saved_cap() says that in the
-> "off + len > PCI_CFG_SPACE_EXP_SIZE" case, the function fails
-> "silently", but here it fails with an error message?
->
-> The other two error cases in pci_reserve_saved_cap() are both
-> caused by programming errors which result in a WARN splat.
-> An additional error message probably doesn't add much value.
->
-> So maybe get rid of the error message?
+On Mon, 7 Dec 2026 10:47:16 -0800
+Song Liu <song@kernel.org> wrote:
 
-I'll drop the error messages from all of the per-capability reserve
-helpers.
+> On Fri, Dec 4, 2026 at 7:42=E2=80=AFAM Masami Hiramatsu (Google)
+> <mhiramat@kernel.org> wrote:
+> >
+> > On Thu, 3 Dec 2026 20:44:17 -0800, Song Liu <song@kernel.org> wrote: =20
+> > > Hi Masami,
+> > >
+> > > On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
+> > > <mhiramat@kernel.org> wrote: =20
+> > [...] =20
+> > > > On the other hand, if notrace is removed from inline macro without =
+static
+> > > > verification, an un-inlined "inline" helper called from notrace or
+> > > > ftrace pre-recursion paths has no such safeguard. That is why I bel=
+ieve
+> > > > we need compile-time validation (similar to noinstr checks) before
+> > > > changing inline globally. =20
+> > >
+> > > However, it appears that we are using "inline" as "notrace", which
+> > > seems wrong. IIUC, recursion avoidance is the requirement for the
+> > > tracing subsystem, but "inline means notrace" applies to the whole
+> > > kernel.
+> > >
+> > > Shall we review all the "inline" uses in the tracing subsystem, and
+> > > add "notrace" to functions that cannot be traced. Then, we can
+> > > remove notrace from "inline". Would this work? AFAICT, we may
+> > > or may not need a static analysis tool for this. =20
+> >
 
-The comment was meant to say that the store fails quietly and leaves
-reporting to the caller, but a capability name doesn't add much. In v3
-the store will print a single warning itself, with the offending offset,
-the first time a device describes a register past the end of its config
-space. And with the bitmap allocated in v3, an allocation failure will
-be reported once during device setup rather than by every capability.
+Note, all of kernel/trace has notrace by default, unless you enable the new
+config CONFIG_FUNCTION_SELF_TRACING, which does selective enabling of files
+in the directory and makes sure all functions that should not be traced are
+marked with notrace.
 
->> @@ -1873,14 +1891,13 @@ static void pci_restore_pcie_state(struct pci_de=
-v *dev)
->>  	 */
->>  	pci_bridge_reconfigure_ltr(dev);
->> =20
->> -	cap =3D (u16 *)&save_state->cap.data[0];
->> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
->> +	for (i =3D 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
->> +		u16 reg =3D pcie_saved_regs[i];
->> +		u16 val;
->> +
->> +		if (pci_read_saved_cap_word(dev, dev->pcie_cap + reg, &val))
->> +			pcie_capability_write_word(dev, reg, val);
->> +	}
->>  }
->
-> The API would be more fun to use if the return value wouldn't have
-> to be checked, e.g. if the following was possible:
->
-> 	pcie_capability_write_word(dev, reg,
-> 				   pci_read_saved_cap_word(dev,
-> 							   dev->pcie_cap + reg);
->
-> Or alternatively:
->
-> 	val =3D pci_read_saved_cap_word(dev, dev->pcie_cap + reg);
-> 	pcie_capability_write_word(dev, reg, val);
->
-> Naively, one would assume that the purpose of the if-condition is to
-> check whether the word has actually been saved before.  But that's
-> not what the if-condition does.  It once again checks for programming
-> errors or a nonsensical location of the PCIe Capability.  Perhaps
-> it's okay to just return 0 in that case and emit a WARN splat
-> (or fail silently for the nonsensical location).
+There are likely a few places in ftrace.h that needs no trace that
+currently has inline (like function_graph_enter()).
 
-The if-condition also covers the case where the store couldn't be
-allocated, where returning 0 would mean writing zeros to Device Control,
-Link Control, etc. on restore. But that's better handled once per
-function than once per register.
+> > Yes, I think that approach should work. In any case, I believe it would
+> > be better to introduce a post-build tool that performs static analysis.
+> > Steve, what do you think? =20
+>=20
+> Thanks Masami!
+>=20
+> To ensure we are on the same page, the next step would be:
+>=20
+> 1. Thoroughly review all instances of "inline" in the tracing subsystem.
+>    Add necessary "notrace" to functions that should not be traced.
 
-So in v3 the get accessors will return the value, and the few callers
-that write a saved value back (PCIe, L1SS, VC and the Device Control
-update in pcie_set_mps()) will check a new pci_saved_config_available()
-once up front. Trying to get a value that was never reserved, or getting
-one when the store isn't available, will WARN since both indicate a
-kernel bug.
+You shouldn't need to look at the kernel/trace directory, as that's
+something that shouldn't be bothered with it.
 
-Eventually I'd like to fail creating the pci_dev if allocating the
-saved state fails, at which point pci_saved_config_available() can go
-away too.
+> 2. Move notrace from "inline" to "__always_inline". This is just like the
+>    set does now.
 
->> +++ b/drivers/pci/quirks.c
->> @@ -5561,27 +5556,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev=
- *pdev)
->>  		ret =3D pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
->>  		if ((ret !=3D PCIBIOS_SUCCESSFUL) || (PCI_POSSIBLE_ERROR(status)))
->>  			pdev->cfg_size =3D PCI_CFG_SPACE_SIZE;
->> -
->> -		if (pci_find_saved_cap(pdev, PCI_CAP_ID_EXP))
->> -			return;
->> -
->> -		/* Save PCIe cap */
->> -		state =3D kzalloc(sizeof(*state) + size, GFP_KERNEL);
->> -		if (!state)
->> -			return;
->> -
->> -		state->cap.cap_nr =3D PCI_CAP_ID_EXP;
->> -		state->cap.cap_extended =3D 0;
->> -		state->cap.size =3D size;
->> -		cap =3D (u16 *)&state->cap.data[0];
->> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_RTCTL,  &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL2, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL2, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL2, &cap[i++]);
->> -		hlist_add_head(&state->next, &pdev->saved_cap_space);
->>  	}
->>  }
->
-> Took me a while to understand why these lines are no longer needed
-> (the explanation is buried in the commit message) but this is a neat
-> simplification.  Same for the ASPM changes.
+Well, notrace shouldn't need to be part of __always_inline as an inlined
+function is never traced ;-)
 
-Thanks. I'll move the explanation into its own paragraph near the top of
-the commit message in v3, here and in the ASPM patches.
+>=20
+> Did I missing anything?
+>=20
+> Steven,
+>=20
+> Does this plan look good to you?
+
+Yeah sure.
+
+-- Steve
+
 
