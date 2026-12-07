@@ -2,72 +2,72 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3BA606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 01:00:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4397606A321
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 01:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ej5eVe9J
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjP010Nb3z2y7r;
-	Mon, 07 Dec 2026 12:00:01 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjPTT1XSxz2xlh;
+	Mon, 07 Dec 2026 12:22:05 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796605200;
-	cv=none; b=IrHxae+oKaTl3Nj+DZ27T6+8Kg5dBqj0KwfRn1hn65umkIBBLgeJs8xmhgNB1BVjsDnNiAkE8jcg/bg+UrZ1CFVE++DlZCZfd9YkS5pJKmDlhTAg6Gk8Cqek0yvTE2vDc+cPLp0gP9D12usq80uplS5MAKNOwrotEm7YSAKIj3NSDxgxgm6lqFEhQ0cb04cdkxJ7TjfFnngjk+qsKW+jbN01UvOq6+a1YNhlfUJmZfLlg0dkUHt6j1891FerdetAEzdSa/GsPfy1s0Jk+62wQ1xDFcj7eq/w0RBdRz8VOfJOy8PE1gb6NH2wxYwsaPp8JmfBxQqCtVWsVRv5GVUOug==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796606525;
+	cv=none; b=TQiIQwVF+xCHYlXelXpxIKXAj6mnkiU/BEsJeHDyCFuekZXOKSEmtWF6ldOFIAbOZidHyjcBHxMJAt6jBCJ6PhgL9ShSjlI4cqUfvxTuM7hXLr0JlXY7dI6+NHzd7OORvXUvrNSQiHhntuQTP3OB9PAhtD2Gp8H9AdOaHwtaNINBV0fFxeqUGJZj6qhg3blN6Ix99lceNSm6eYnDHlUY3cdtfXx/Ic7AzqvV7RSnqHALWjgGyDwQ7nAbBfNAZ/QSoBcgdd2ml9YZ8ebcXm6Qc4OR59pAjFzw4DkegeE8Yfa9z/qgyJT5ID9D3cnSzlRLWaPPkxfidIHxHG72hyZkQg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796605200; c=relaxed/relaxed;
-	bh=8Uuh494+FlQIas96IrEDyUQzdHcDRFEoAbQ9d4DXozs=;
+	t=1796606525; c=relaxed/relaxed;
+	bh=D8gCYX/6ClKkM1F3iy4UbXHYcEfs5H8x+38oNYrsEXk=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=MWy0ShX4+SdtW7wToS9oQhXVMNQIj7Ca3VDcCUj9HvJME5kfAqk+PmYkUIaTu6GlbS2CfkxM/pxK2/kuWNTZUkvNZM2bODbeN2dPlfNKfHPEj8iATYg013LZNLIOgf+//tvSBrzqpbNVzVw+ABt2a87SHuQMNz4pyZ1Bb3U1uYiQ18ry+R1TYq8sv5IzPsi0KYr/dlDDPNjMXQTZpe8kPlY6fN6Bi5ZfuEala88XcIaDd9J7cwQ95WzQqjXyT1c1PLwP+LFuqDO8Iho/XbiCTNs/CIWPlolcYJJwuQX/6wdHVuAHPelKUSD9PIeTSHxosyiJHcYW3Iy0Gm1XKrmMzw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ej5eVe9J; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 In-Reply-To:Content-Type; b=jeRp8Nj1YSiZm7QZMB2XRViGGjK6cbW4ckJoBpHBYer1prsevCF6dJ45DxzYeG0qNM9c5KxHwrArNLFbfno7LLwmt6zU8AdbFAnOiDqPxFqVh5y089oLZouLu4LI6Q8VwTVXtzhLnR0TQJuOcrYwj4DUbAOZXIWCD4R1V9VP8HrFpojrN+xpcl1cNw8aXQ0FoCTV9DWNViclxNsA7qUo0ngnsOVyRyT6duQipTqMZ1xbYaNHnaeaHEE98eFU+RQ5LJSih6COyRCMd4cw8Sth6UBK2LatH3onUFrI2nlsDTaQpQumWt/vOfrvrKyZM3ja7Aoyc/M3q+uYPqMLOn0krg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ej5eVe9J;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org)
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjNzz6YD1z2xqt
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 11:59:59 +1100 (AEDT)
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70UR29718577;
-	Mon, 7 Dec 2026 00:59:41 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjPTS0kxBz2xSN
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 12:22:03 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70UGv73647568;
+	Mon, 7 Dec 2026 01:21:48 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=8Uuh49
-	4+FlQIas96IrEDyUQzdHcDRFEoAbQ9d4DXozs=; b=ej5eVe9JaanwQ/wxC0e9Cw
-	Etmqzxhx7bUhDQeHbba6ic8Xcl6GSBkLl6J3h5AcsEbD6bNT4giMC1/srUO0/5yA
-	mms2lIoL8uKVaHVsDAt10HPzUe+9IlTOPwDsESZB3qJgfiy/opPi6skU6GRHKbtk
-	qyCzcbyxmdN5KgvvaaUmnEKBVB/ZdMUK1vQIu0SaiB3Sc46OkTb/REEJ6rQ3dRf/
-	P/2Zoe10UiYJjayt4KKSDFKoLiX7dqDXHY1rSyg+xST5bCgQFETzHtnVDklXlF4b
-	pVurOyTcuYNoDqwdw3l+ZXSwmmwmYNV0aMvhdzP6TjuSmGQyhXXAHfxppLnJOk4Q
+	:message-id:mime-version:references:subject:to; s=pp1; bh=D8gCYX
+	/6ClKkM1F3iy4UbXHYcEfs5H8x+38oNYrsEXk=; b=NxgLamK5pPK7TY+Icp8H2y
+	bsKNFmakKZBPBY+h9Lnnr+MWW8tWk88idbgA2gnRXiVQGZ2R2sUpNXMZbHgL+93W
+	lX7FteHWeRkmHSQwYa8+lcQx3xyqzgegIpHXROLxN2uoe5V2+a9/cfN22AzvsChI
+	zuG5OQfxRHbwA0axdnAWFV9iEjZ2L/aaaPafOdBWNkyFFFLQfnANxqH9qdd4KWvn
+	QokzvwcVUzwddT9exxreqdBhzBMHuo6cjpz24ZjQlWeMu/1wDX/VawMt37HA5E3u
+	1ncwrOczKUsvKk09i/2tNnCZD7Nz4ZRnO+A3b+L0LXuan2YiPMYpY4jI5qwGZXjw
 	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92c6r0j-1
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7bxa7-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 00:59:40 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70JCQn587614;
-	Mon, 7 Dec 2026 00:59:39 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gu0rm-1
+	Mon, 07 Dec 2026 01:21:47 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70JKHG3144754;
+	Mon, 7 Dec 2026 01:21:47 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk38gp-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 00:59:39 +0000 (GMT)
+	Mon, 07 Dec 2026 01:21:47 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B70xceJ28705378
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B71LjHE58917132
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 00:59:38 GMT
+	Mon, 7 Dec 2026 01:21:45 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F1ABE5805F;
-	Mon,  7 Dec 2026 00:59:37 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 0D6475805A;
+	Mon,  7 Dec 2026 01:21:45 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CF0B358054;
-	Mon,  7 Dec 2026 00:59:35 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id DCB8D58054;
+	Mon,  7 Dec 2026 01:21:42 +0000 (GMT)
 Received: from [9.61.244.170] (unknown [9.61.244.170])
 	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 00:59:35 +0000 (GMT)
-Message-ID: <6fd02a17-207e-4427-b9ed-b3ee7240ad77@linux.ibm.com>
-Date: Sun, 6 Dec 2026 16:59:35 -0800
+	Mon,  7 Dec 2026 01:21:42 +0000 (GMT)
+Message-ID: <3dd87ced-1364-47d6-bed4-9054a7e8d410@linux.ibm.com>
+Date: Sun, 6 Dec 2026 17:21:42 -0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -82,7 +82,8 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v9 05/13] ibmveth: Register subordinate RX queues
+Subject: Re: [PATCH net-next v9 07/13] ibmveth: Add the MQ RX buffer submit
+ hypercall
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
         npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
@@ -91,41 +92,41 @@ Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
         pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
         davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
         bjking1@linux.ibm.com, shaik.abdulla1@ibm.com, willemb@google.com
-References: <20261201190216.62407-6-mmc@linux.ibm.com>
- <179649975501.3148.9601292630063618554@kernel.org>
+References: <20261201190216.62407-8-mmc@linux.ibm.com>
+ <179649975684.3148.8777282288439223886@kernel.org>
 Content-Language: en-US
 From: mingming cao <mmc@linux.ibm.com>
-In-Reply-To: <179649975501.3148.9601292630063618554@kernel.org>
+In-Reply-To: <179649975684.3148.8777282288439223886@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b1604fd cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAwMCBTYWx0ZWRfX5BI7zE6aAdy0
+ ZiopaaukKmmZAn+XQVUBYqQGWRkcj8jC+TQMrShICmU6sj00hs1M3vmhUuwWj54laViV94Z42sG
+ 1gejt59qSkuctGZo4gGgiD68vGePdTNM1/4CbviV4RuqznNPxnO36plj7TSVquBre8yY2HawMl8
+ gGCc1oQOM29JjY6hcWOb45PIfI+7MTP3HMRXbPSF7nMv5zJwvDAYIUZp1CuiyKf6NlrK2UL4lpM
+ 5+ElTOUnEUNWOqHo4Xn2KoP2PYAL5Ff3b3jM3cfOypYIVSF2DcqHfBDxNPVBNrCFLfR3EDULhuX
+ NTft0I/aSYFdGLjutPJQ4JsssGdhnyl4P1g4Mg1Ujz3Gg7Rs97TLbzk+6uwpWgZtN2UhY3ysMy7
+ pfae1/j7Hc5nHlT+hQg0SyQz8Qan0af60hfZMrF5Rtkboex7EdYgipYyy3GQYSuYIf8Lvszvgsx
+ ZwCImSFrv4woWqYpWQw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAwMCBTYWx0ZWRfX2xgfB4heQY3/
+ 5mQt8Yop4CTWX1ddLkOclplAMztYqZAX5CNzutSAIsljku2EdW8VbYLGh5b+XRAud0yl/L/ap4b
+ 1D+MFX/fqoLpkw+vRUemipRJbrxNvgQ=
+X-Proofpoint-GUID: _N21kVj8_8-aFy7-DikSZNvKcjFVn4DT
+X-Proofpoint-ORIG-GUID: GC5gqo-fFtcBOIvL6fa-iCwKwwOIAoR5
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b160a2c cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=obabalB3z-T1mEotEmAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: ccUaeGebyEoB2jdMapN0hqMcRXdgqxHy
-X-Proofpoint-GUID: 2ayTIkl0DfVk-qllLS_WYoNiMFGf9nCB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDA3MCBTYWx0ZWRfXwDHe9d77Ef/A
- sSEgE6vos4Oe+1TSZIccCT79affks/EE9Vks3wSyhLgJxuPKNHP1r8scvqJ7G64qxhs3lg+BIy0
- 3rJ4vMbOttY50FKdbHSqNl6Me8iShCY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDA3MCBTYWx0ZWRfX+aRrEhbBvuDm
- saWKedniuAEoIb+nVUzvwmK6xBweyOIHn37Y9hvg4/aeoQjoKvlUmeO3jNNIQa7w85R4pzvdODh
- eCJplPueFVf59M4pCL2QMgDJHmNULrSv6cotPlZObJReCdneQi/FnWkTb6zmnxg9pKFdJ2gvigk
- f9nflF5y5ds9hN23WABS6pQPLaXYed25U4GPQtRophLvNrgV5r8zQDW55pk+DuQFkGOdbDdCCMr
- SId+EaBSA3rxvZkwBrU9j4C+Q6ClHWx9W8YCvo5piESgKYsvNLGPDFDlF/PcJyaR7ZubJHNVCYh
- vWyFAzAM34zu5sS1x3DPOoKFp7v0BQWXglCq+bUbgiOq5352Lqap6f3gGQQLmmfB7KJY+shwrFi
- PCxO1LoOIHcVXTA1jeF+id59Snq8a7YJyhMbx2/eQBM0hndNsrwEPIMe5RFDx3Yw5lFBSyhGTdK
- XTXfkBTO0txKE2HKrJw==
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=4hO9etltHmefvQRE8pIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-06_07,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 adultscore=0
- clxscore=1015 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060070
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070000
 X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
@@ -146,146 +147,177 @@ On 12/5/26 11:42 AM, netdev-bot+sashiko@kernel.org wrote:
 > know by including "pw-bot: cr" as a separate line at the end of your reply
 > (one such reply per series is enough).
 >
-> - [Medium] In MQ mode, ibmveth_free_all_queues()
->    (drivers/net/ethernet/ibm/ibmveth.c) calls ibmveth_leak_rx_memory()…
-> - [Low] ibmveth_leak_rx_memory() in drivers/net/ethernet/ibm/ibmveth.c
->    prints adapter->num_rx_queues, which struct ibmveth_adapter declares…
+> - [Medium] ibmveth: race on mq_hfunc and work in ibmveth_reset() and
+>    ibmveth_close()
+> - [Low] (Baseline: not confirmed.) The concern says the 12-buffer MQ
+>    capability in the commit message cannot be reached, because probe sets…
 >
 > --
 >
-> ibmveth: Register subordinate RX queues
+> ibmveth: Add the MQ RX buffer submit hypercall
 >
-> This patch prepares for multi-queue RX. In multi-queue mode it registers
-> RX queues 1..N-1 with H_REG_LOGICAL_LAN_QUEUE after queue 0 and maps each
-> queue's interrupt. It also leaks the RX memory, instead of freeing it,
-> when H_FREE_LOGICAL_LAN fails with anything other than H_PARAMETER.
+> This adds ibmveth_add_logical_lan_buffers(). It chooses between the
+> legacy RX buffer hcalls and the new H_ADD_LOGICAL_LAN_BUFFERS_QUEUE
+> hcall, which packs two addresses per argument for up to 12 buffers per
+> call. It also adds reset handling for an unexpected H_FUNCTION from the
+> MQ hcall, and splits IBMVETH_MAX_RX_PER_HCALL (now 12) from the legacy
+> limit IBMVETH_MAX_RX_REGULAR (8).
 >
 >> diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
->> index 236992ded33a9..5783c0ce34a35 100644
+>> index 1a9499438930f..cafbed3d15125 100644
 >> --- a/drivers/net/ethernet/ibm/ibmveth.c
 >> +++ b/drivers/net/ethernet/ibm/ibmveth.c
 > [ ... ]
 >
->> @@ -1228,12 +1258,49 @@ static long ibmveth_register_logical_lan(struct ibmveth_adapter *adapter,
->>   	return rc;
->>   }
->>   
->> +/**
->> + * ibmveth_leak_rx_memory - Keep the RX memory PHYP may still own
->> + * @adapter: ibmveth adapter structure
->> + *
->> + * Forgets each queue's ring, buffer list and pool buffers and the filter
->> + * list without unmapping or freeing them, so the free paths skip them
->> + * and their TCEs are not reused by later mappings.
->> + */
->> +static void ibmveth_leak_rx_memory(struct ibmveth_adapter *adapter)
->> +{
->> +	struct ibmveth_buff_pool *pool;
->> +	int i, j;
+>> +	if (adapter->multi_queue) {
+>> +		unsigned long buffersznum = (buff_size << 32) | filled;
+>> +		unsigned long ioba[IBMVETH_MAX_RX_PER_HCALL / 2] = {0};
+>> +		unsigned long handle = adapter->queue_handle[queue_index];
+>> +		int i;
 >> +
->> +	netdev_err(adapter->netdev, "leaking RX memory of %d queues\n",
->> +		   adapter->num_rx_queues);
-> [Severity: Low]
-> This isn't a bug, but num_rx_queues is declared as unsigned int in struct
-> ibmveth_adapter. Should this be %u instead of %d?
->
->> +
->> +	for (i = 0; i < adapter->num_rx_queues; i++) {
->> +		adapter->rx_queue[i].queue_addr = NULL;
->> +		adapter->buffer_list_addr[i] = NULL;
->> +		adapter->buffer_list_dma[i] = 0;
->> +		for (j = 0; j < IBMVETH_NUM_BUFF_POOLS; j++) {
->> +			pool = &adapter->rx_buff_pool[i][j];
->> +			pool->free_map = NULL;
->> +			pool->dma_addr = NULL;
->> +			pool->skbuff = NULL;
->> +		}
->> +	}
->> +	adapter->filter_list_addr = NULL;
->> +	adapter->filter_list_dma = 0;
->> +}
+>> +		/* Even descriptors go in the high 32 bits of an ioba word,
+>> +		 * odd ones in the low 32 bits.
+>> +		 */
+>> +		for (i = 0; i < filled && i < IBMVETH_MAX_RX_PER_HCALL; i++) {
 > [ ... ]
 >
->> @@ -1243,6 +1310,68 @@ static void ibmveth_free_all_queues(struct ibmveth_adapter *adapter)
->>   	if (lpar_rc != H_SUCCESS)
->>   		netdev_err(adapter->netdev,
->>   			   "h_free_logical_lan failed: %ld\n", lpar_rc);
+>> @@ -2846,7 +2937,7 @@ static int ibmveth_probe(struct vio_dev *dev, const struct vio_device_id *id)
+>>
+>>   	if (ret == H_SUCCESS &&
+>>   	    (ret_attr & IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT)) {
+>> -		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_PER_HCALL;
+>> +		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_REGULAR;
+> [Severity: Low]
+> Can the 12-buffer path in ibmveth_add_logical_lan_buffers() be reached
+> with this change?
+>
+> The commit message says:
+>
+>      It packs two buffer addresses per argument, so one call carries up
+>      to 12 buffers instead of 8.
+>
+> ibmveth_probe() now sets rx_buffers_per_hcall to either
+> IBMVETH_MAX_RX_REGULAR (8) or 1. ibmveth_replenish_buffer_pool() limits
+> filled to that value:
+>
+>      batch = adapter->rx_buffers_per_hcall;
+>      ...
+>      for (filled = 0; filled < min(remaining, batch); filled++) {
+>
+> So the MQ hcall never gets more than 8 descriptors here, even after
+> multi_queue is set.
+>
+> The commit message does say nothing sets multi_queue yet. The later
+> patch "ibmveth: Enable multi-queue RX" sets rx_buffers_per_hcall to
+> IBMVETH_MAX_RX_PER_HCALL when multi_queue is set, which makes the
+> 12-buffer path reachable.
+>
+> That later change is still inside the
+> IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT branch, though. Without that
+> attribute, the MQ hcall posts one buffer per call. That still works,
+> but each call carries only one buffer. Is tying MQ batching to the
+> legacy multi-buffer attribute intended?
+Ah,  This patch does not set multi_queue yet, so replenish still uses
+the current 8-buffer batch when firmware has the multi-buffer
+attribute, or 1 without it. The later enable-MQ patch raises that
+to 12 only when multi_queue is on. Gating the 12-buffer pack on
+the same multi-buffer attribute is intended.
+>>   		netdev_dbg(netdev,
+>>   			   "RX Multi-buffer hcall supported by FW, batch set to %u\n",
+>>   			    adapter->rx_buffers_per_hcall);
+> [ ... ]
+>
+>> @@ -1578,8 +1658,19 @@ static void ibmveth_reset(struct work_struct *w)
+>>   	rtnl_lock();
+>>   
+>>   	if (netif_running(netdev)) {
+>> +		bool hfunc = READ_ONCE(adapter->mq_hfunc);
+>> +		bool give_up = hfunc && adapter->mq_hfunc_reopened;
 >> +
->> +	if (lpar_rc != H_SUCCESS && lpar_rc != H_PARAMETER &&
->> +	    adapter->multi_queue)
->> +		ibmveth_leak_rx_memory(adapter);
->> +}
+>>   		dev_close(netdev);
+>> -		dev_open(netdev, NULL);
+>> +		/* Firmware that returns MQ H_FUNCTION again after a reopen
+>> +		 * would do so on every reopen; leave the device down rather
+>> +		 * than close and reopen forever.
+>> +		 */
+>> +		if (give_up)
+>> +			netdev_err(netdev,
+>> +				   "MQ buffer add H_FUNCTION again after reset, leaving device down\n");
+>> +		else if (!dev_open(netdev, NULL))
+>> +			adapter->mq_hfunc_reopened = hfunc;
+>>   	}
+>>   
+>>   	rtnl_unlock();
 > [Severity: Medium]
-> Can this abandoned RX memory ever be reclaimed?
+> Can the give-up logic in ibmveth_reset() be defeated when more than
+> one replenish attempt sees H_FUNCTION?
 >
-> ibmveth_leak_rx_memory() clears these fields:
+> ibmveth_replenish_task() keeps walking the remaining active pools
+> after ibmveth_replenish_buffer_pool() has set mq_hfunc and called
+> schedule_work() for one of them. The next pool hits H_FUNCTION too and
+> calls schedule_work() again. Once multi_queue is enabled later in the
+> series, every RX queue's poll can do the same.
 >
->    - rx_queue[i].queue_addr
->    - buffer_list_addr[i] and buffer_list_dma[i]
->    - each pool's free_map, dma_addr and skbuff arrays
->    - filter_list_addr and filter_list_dma
+> The workqueue clears the pending bit before ibmveth_reset() runs.
+> Suppose one of those later schedule_work() calls lands while
+> ibmveth_reset() is waiting for rtnl_lock(), or is in napi_disable()
+> via dev_close() -> ibmveth_close() -> ibmveth_cleanup_rx_interrupts().
+> Then adapter->work is queued again. Nothing in ibmveth_close() cancels
+> it, so a second ibmveth_reset() runs as soon as the first one drops
+> rtnl.
 >
-> The driver keeps no other record of them. The rings, buffer list pages,
-> filter page and every pool skb therefore stay allocated and DMA mapped
-> until reboot.
+> The flag handling doesn't cope with that.
 >
-> On the next open(), ibmveth_register_logical_lan() fails against the
-> still-registered LAN, so it frees the LAN and retries:
+> First, an H_FUNCTION can be lost. ibmveth_reset() samples mq_hfunc
+> before dev_close(), while NAPI is still running. ibmveth_close() then
+> clears mq_hfunc and mq_hfunc_reopened once NAPI is stopped. So an
+> H_FUNCTION recorded between the sample and the return from
+> napi_disable() is lost.
 >
-> 	if (rc != H_SUCCESS && try_again) {
-> 		rc = ibmveth_free_logical_lan(adapter);
+> Second, the stale reset clears the give-up state. In the second
+> reset, the reopened device's first poll may not have reached the MQ
+> hcall yet (threaded NAPI, deferred softirq). In that case hfunc reads
+> false and give_up is false. The device is closed and reopened again,
+> and mq_hfunc_reopened is set back to false. The next H_FUNCTION then
+> starts the cycle over. The device can keep bouncing instead of being
+> left down after one retry.
 >
-> 		try_again = 0;
-> 		goto retry;
-> 	}
+> So the outcome of the reset depends on how NAPI polls and work
+> execution interleave, not on one serialised decision. This is the
+> flag-as-synchronization pattern that tends to break.
 >
-> If that free succeeds, PHYP no longer owns the old memory. Nothing goes
-> back to unmap and free it.
+> Would something along these lines work?
 >
-> Could these leaks also pile up?
+> - Stop the pool loop in ibmveth_replenish_task() once mq_hfunc is
+>    set.
+> - Schedule the reset only on the false-to-true transition of
+>    mq_hfunc.
+> - Make the give-up decision in ibmveth_reset() after dev_close() has
+>    quiesced NAPI, so no poll can still be writing mq_hfunc.
 >
-> ibmveth_close() calls ibmveth_free_all_queues() on every close/open pair.
-> These pairs come from ibmveth_reset(), the MTU change, pool sysfs,
-> set_csum and set_tso paths. The open() error paths (err_unregister and
-> out_unregister_queues) call it too.
->
-> Each later H_FREE_LOGICAL_LAN failure would abandon another full set of RX
-> memory, and nothing limits the total. Once "ibmveth: Enable multi-queue
-> RX" is applied, that commit's message puts this at about 270 MB for 8
-> queues. The held TCEs would also shrink the space left for later
-> dma_map_single() calls in replenish and TX LTB setup.
->
-> The commit message says PHYP fails H_FREE_LOGICAL_LAN only with
-> H_PARAMETER. If so, this path is dead, but the driver cannot check that.
-> multi_queue is not set in this commit, so the path only becomes reachable
-> later in the series. The logic is the same at the end of the series.
->
-> The commit message says the leak is intended:
->
->    MQ mode then leaks the RX memory, still mapped, so whatever PHYP still
->    writes lands in memory nothing else uses.
->
-> Should it also say that this memory is never reclaimed and that repeated
-> close/open cycles can leak more sets?
+> How should the flags be cleared? Clearing them unconditionally in
+> ibmveth_close() also wipes the state the reset path depends on.
+> Should only the reset path, or a user-initiated close, clear them?
 
 
-Thanks for the review.
+Yes, that interleaving is possible if
+H_ADD_LOGICAL_LAN_BUFFERS_QUEUE returns H_FUNCTION after probe has
+enabled multi-queue mode, and more than one replenish path queues the
+reset work.
 
-The leak is intentional. If H_FREE_LOGICAL_LAN fails with anything
-other than H_PARAMETER, PHYP may still own the queues and DMA into
-their buffers. Freeing or unmapping that memory would let PHYP write
-into pages the kernel has already reused, so leaving it alone is the
-safer choice.
+That condition should not happen on PowerVM. Once the partition uses
+multi-queue, PowerVM blocks migration to a host without multi-queue
+support, so the MQ buffer-add hcall should not disappear underneath the
+driver. If firmware did return H_FUNCTION anyway, the failure mode here
+is repeated resets, not memory corruption or data corruption.
 
-In practice this should not run. PowerVM is expected to fail this hcall
-only with H_PARAMETER, when no LAN is registered. The single-queue
-driver has always logged a failed free and released the memory anyway,
-and we have not seen that go wrong.
+The state machine can still be tightened: stop the pool loop once
+mq_hfunc is set, schedule the reset only on the false-to-true
+transition, and make the give-up decision after dev_close() has stopped
+NAPI. I can send that as a follow-up.
 
-To leak more than one set, firmware would have to fail the free again
-on a later close, so the device is already in a firmware error path.
 
-Thanks
+Thanks,
 
 Mingming
 
