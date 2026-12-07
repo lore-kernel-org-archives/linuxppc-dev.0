@@ -2,78 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA20606A33C
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 18:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A5D606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 18:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZkegEzTh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g09wD2dr
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjrY366fFz2y2T;
-	Tue, 08 Dec 2026 05:41:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::434"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796668903;
-	cv=none; b=aNGfo4+r6YNR6yO/h+qIcBJCW4hFiVMHa1LytjyfpKVeR/HdK2dqaG03CnBu0rlkyqNnO1GiCUwo7b2VJT3CzTADXP94fxvv8IofgQJOkfyqZ1f1gb2m12lGWF5VR0ptH1nEMffGiMof9jECqA61PA1D7ON/v7Ci/mBMXXHkL+YCcMmfDFujW3tZJDhYig287gPsUFn6tiKL6qf84IfxZ/dEI3mhk06goALQEylgGF/ygR+tpA+Kk0bQYd6mW/KauVzyUiLd4qGlj9FQeH3s6REIHNSFU1BJB+nxg2xA3HBYu1z52wQIgYahLaEayI1Hq7ghXhN9cZrOOXTC23SlMA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjrgm4kR2z2y2T;
+	Tue, 08 Dec 2026 05:47:32 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796669252;
+	cv=none; b=b3bQsDxNcmZ43VVsvLCcSa+Cc4zfkvwUhcSn+2u52LXvfy82kI+JaEiKVRrgr5ihGjji6h2TS9N+mW3EXggymngHsR/AYmAvK6I3juoZH+NHEzEa23IGhs/5ojr/bD6+TGnC+S2DCweWEGu5ajDg9hIbrdzeMb2uAmRlEHoXyic8NtZ6EY1aTMDltRZs/71Q7DB/gC4+4eEilLjbuUuCntz7+0JwFc4w1EWE4dMm1EpTMwwxugFDUSOXqrwERHgfZ3odzSsQGFJmf5pLSaQN9u0K6nobb+9PGGXn+9PCNzapbHgBErORZ8ux+79JZQT5zYM2HWZaSG2s0SSnOoOR6Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796668903; c=relaxed/relaxed;
-	bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-	h=Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:
-	 References:In-Reply-To; b=PN0az0IWwRwYfiJoO0NG5q33kaVvLQwClWyE2oSpaaXrAsXmncq5VL6G4D37u2R2YkFuFXJepdRo3x4qn7g1KjmB3LgZBToDIC6xyc3sVLHfe/VLeUZlJ5vrLgLVuY+xmOwX/ksVHQCkGVMOsKzLvaH3glCnCEvyn7qhFJNNFGYAIX718mgvEhyougfsBWdS+Ecbb68D3opZF+ZdJSK3wcIu5NiUdaPGaNhRE3p3QbscctGRsZqqX1gdNfwshrR0HgEpAdIvTlmWWmeQBOEykbNulFMPOsunaQUijyHlp9rWkcc5eJjcq1ZP6L3kcC9I7oVhitDUWj56WCYSVHVfZw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZkegEzTh; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::434; helo=mail-pf1-x434.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1796669252; c=relaxed/relaxed;
+	bh=cFyZ7tahYf9EiwJb8eKt4atd7ZyZbruIbTnuk9Z2ONA=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=A81tH7sbPUYGRT12xe/45RDunAVI71dyUViaO1JxSKsKcae3KoHlGtOcFFbX5Kp82I7UcPLcXZIhAlFQkadDnGlkrXH2dT9vAKu1lWROfKIP9BwkFcJwfsl3OoLvO1hlh+7d4KK0TxAfz1l0BjndurG5v6FWhXUCQSNHaFspO7e4Gj6CstjS4Ztn3dw80z/VuUWWfW9lVFvmoRqXWJXNCsLqTklBfN0+a5AuEVE+iif8Kl5BABkO5HDeTgnNjrXZyNeFxj7txiw4AaFCZL+Oc2iaz0m+G3fXP0G0ooU0a7f8G6FTjsv3JdSyBiDHBfeDoUOji+8je/MhgaNrVp62uQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g09wD2dr; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZkegEzTh;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g09wD2dr;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::434; helo=mail-pf1-x434.google.com; envelope-from=dmatlack@google.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x434.google.com (mail-pf1-x434.google.com [IPv6:2607:f8b0:4864:20::434])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjrY234F8z2xlh
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 05:41:41 +1100 (AEDT)
-Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so818244b3a.2
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 10:41:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796668899; x=1797273699; darn=lists.ozlabs.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=ZkegEzTh4Doa7XciZbEZD5iHiblZh+1BAWR7CYBcPcNccmOU4UT5B6y+BSF/FzZ/61
-         H6B/AM2gvsXnMbZRYS/1wSiS1dQAx3OcYBzm3Hp9/w/713RfkOQpqYi7tpydpIvt/nAh
-         tWOrgZRWr00rdxpckx86/S0VXbEPfMvIBPzJpeq7hdfTy/fDD67PeIC0+j6i5rMOY2Pc
-         HJg6Pe7wvlcrwrRPy5l6pqeIkx2+xjfmb/zv6UmLEaELlR/YIjwMAz3JdhfYmh9FQ+4i
-         BQ/Ns2DbxWej/G2KkCGGfgwqhFL+q7NHnR3ecUkwmlvXjzuHg1bmRhtlnZYnXyANA0Op
-         wdug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668899; x=1797273699;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=Zi33mJS6ncPzSbTxw8Yq711gJwglEPicMSDc1b9BJ1ps1miCKtB+eaARydZbXssHrV
-         2yIc2AACNHRvUCED7BODN+nFKYq/C+CZmeQoi3buFXI3Dpl3x9HEBCg++pfYHnZbR+hr
-         MkAZhkDkL+5paVH0kMfkuKETCRKjdvVzBrPFZzhTFjxLEALnOELXu48H6yuWD4JZ0RM3
-         58fzJKEpRtC+ZKA/DCzL2hKE57IeT3Ht0OWRuGKHQmO6STT4rzi1N8Hk2A6VFrXU0Em3
-         JZstjHD2Ky8ZPCh5HhAcVQf6nZzANC5UQ9y5KqHW/kjIIorwSK8cKkkYdLDzXwmv4/Q3
-         Dm0g==
-X-Forwarded-Encrypted: i=1; AL+hErFKEFdkDWqqdA0TsT+wSvsc1OcmS+bfdFnwlsVfE3uGzsKkHGffBhWYMdy95H0S8wV2msYTXdhwbX+CEjc=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEXlvY88WWksgQt1yYFL0O7SZOJ+HortIoV56y1ddV+22pwyzZq
-	bplpVjfDXDb8vmwbVUS7Q4vB5YTZT3HrduX9Yaxf0Sha//5E8JxkteN1kpxxWm4zXg==
-X-Gm-Gg: AZFdTZfE+k0JExr0oFs3bUad04HlwqOKptCvFI1Ondr8W9HtdrdN5gI3bo2h0+4Egtm
-	lWP6eycUmIt8vTmFG2kXiIHhf7wJNfqot+9e1Y+tRzAAcsEUluoc0/5kKyiKGDJpLxQ06ZRXBHe
-	0U+ZlffZDlZg8GuhlyxImmZ0P2Vj0atXYIC0+AT1EufSxTmDYVSHyoCIQEZzJ7NDj9sPflnSDd8
-	h76grtcxn55phVimE+scbRSFiBzIbNpJqeMJELenI/T7te+OdhJhyL1BPZEqJ3AKNBH9EUq3I9F
-	SzSJgPnjvXTd0FwwWWjpSfcxqKDDt9DNPvdQjIhcS5sME+HMHgOq5bzfnzhdSr/tOaKMv6mGsZY
-	gaaDO8/SlSQQFQ7zIa4bRDAvDgHR1Ubar0aEcfWjkgxAibm2Dgcz/eKLBpqFlh/4DHvq9DtX4uo
-	LPGJ0pCAEVShW8jXPKMB1T8lcWF5XSoRxUgfDrf1wakPUnbH4xPBeeLw0cTLwxUpqMFT9THkpeJ
-	bbRiqbItb3ZOOVd9QUA86PuEUToEqZdKDMq+B1E6ldn6hXxLcDeHALb4etidENCY3kVGgb1FvQT
-	W9uD8z/kE06+W6muM8XoMtqHcse319lEnUH1JsDR/0hB5rbxgdI3AL3Xme+sbgU8
-X-Received: by 2002:a17:90b:560e:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b5e068db22mr10289026a91.47.1796668898533;
-        Mon, 07 Dec 2026 10:41:38 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bde0d4dsm406715a91.14.2026.12.07.10.41.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:41:37 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjrgl5p3Qz2xlh
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 05:47:31 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D9EB9453C1
+	for <linuxppc-dev@lists.ozlabs.org>; Mon,  7 Dec 2026 18:47:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBD8B1F00A15
+	for <linuxppc-dev@lists.ozlabs.org>; Mon,  7 Dec 2026 18:47:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669249;
+	bh=cFyZ7tahYf9EiwJb8eKt4atd7ZyZbruIbTnuk9Z2ONA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=g09wD2drTYhTqcFGvBzUuBEw91dUt2VjyKHWLY6qBJNPo7JMWa3tBntFQLrhDUKml
+	 OK9PZWNkMro4JGD6JB40PW0c9gZznXUGSWafiQVIJXaTjkQIRkEkHJc9RmmeHJ/2lt
+	 2wFyOKDqM9LOtV3e0a8CpqzonkY8nvWBbldXH+zM2MmOwOmFYLoJNIGth6oL1egu+6
+	 rCMLHVMng+JYRVDNWzSlaEf8lq6L89oI53iO71gfqjYHgJ1A7IXXX2Oe9xgP+Sgdin
+	 ibVeoK5Xj5e5+0u+mqNjQCZhYOOV1AMg5v9tBhV5Ik4MR9VYItOmnG/qPTVDNN6oTe
+	 oFLrkIGFIJ8Zg==
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921d556c05dso1856606d6.0
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 10:47:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEZXkRiAY2GuTMNWA9UHy/LqT27CuSOlZHZXaPo4BwAxMAnLiI/PLNw7E2v6yYaivdj8MYVkcGA+gSmAXM=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHRnDX8xRZjjSkUJ70FwwuzqAOAJ0FmvbJ4tu+x2Nnhvjibr1wa
+	vvXjy1QkMh4wies3nkNG5bD68VKMQyEtyy5QOh/HyMPB+yCkv8WgCttMgdghMN33Sl8bZRxmDZ4
+	IGC90jNO3nzZQMRcDcQ28tFjJGDsRHk0=
+X-Received: by 2002:a05:6214:21a4:b0:921:7c22:8187 with SMTP id
+ 6a1803df08f44-923b47b1b40mr6443296d6.2.1796669248978; Mon, 07 Dec 2026
+ 10:47:28 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -86,96 +65,86 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+ <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
+ <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+ <undine-1796351292985256604-4bff1b4983af2813@undined.local>
+ <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com> <undine-1796398914565982910-3410a3bada702b0f@undined.local>
+In-Reply-To: <undine-1796398914565982910-3410a3bada702b0f@undined.local>
+From: Song Liu <song@kernel.org>
+Date: Mon, 7 Dec 2026 10:47:16 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
+X-Gm-Features: Aa3M54oezBwpJIIr_hWUgj-vKbff3FolV4PwI8-1ds9UTOFT_h4tW64dyEBCyHU
+Message-ID: <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:41:35 -0800
-Message-Id: <DNEPYWARLRC9.UNUN3Z0Y9OQD@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
-From: "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
- <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com> <axPPWzneNOTaBbiA@wunner.de>
-In-Reply-To: <axPPWzneNOTaBbiA@wunner.de>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat Dec 5, 2026 at 12:46 AM PST, Lukas Wunner wrote:
-> On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
->> My plan is to keep reserving DPC Control in pci_dpc_init()
+On Fri, Dec 4, 2026 at 7:42=E2=80=AFAM Masami Hiramatsu (Google)
+<mhiramat@kernel.org> wrote:
 >
-> I'd be fine with that.  An alternative approach would be to allow
-> multiple calls to pci_saved_caps_finalize() and have it reallocate
-> the buffer if necessary.
+> On Thu, 3 Dec 2026 20:44:17 -0800, Song Liu <song@kernel.org> wrote:
+> > Hi Masami,
+> >
+> > On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
+> > <mhiramat@kernel.org> wrote:
+> [...]
+> > > On the other hand, if notrace is removed from inline macro without st=
+atic
+> > > verification, an un-inlined "inline" helper called from notrace or
+> > > ftrace pre-recursion paths has no such safeguard. That is why I belie=
+ve
+> > > we need compile-time validation (similar to noinstr checks) before
+> > > changing inline globally.
+> >
+> > However, it appears that we are using "inline" as "notrace", which
+> > seems wrong. IIUC, recursion avoidance is the requirement for the
+> > tracing subsystem, but "inline means notrace" applies to the whole
+> > kernel.
+> >
+> > Shall we review all the "inline" uses in the tracing subsystem, and
+> > add "notrace" to functions that cannot be traced. Then, we can
+> > remove notrace from "inline". Would this work? AFAICT, we may
+> > or may not need a static analysis tool for this.
+>
+> Yes, I think that approach should work. In any case, I believe it would
+> be better to introduce a post-build tool that performs static analysis.
+> Steve, what do you think?
 
-I'd prefer to keep a single finalize. Eventually I'd like to fail
-creating the pci_dev if allocating the saved state fails, so that no
-code has to handle the saved state sometimes not being there. That's
-much easier if every allocation happens early during device setup, and
-allowing later finalizes would make it harder.
+Thanks Masami!
 
->> and have
->> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
->> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
->> behavior of restoring DPC Control only after the DPC service has bound
->> to the port.
->
-> We've changed this cycle how the kernel decides whether to instantiate
-> a DPC port service:  The check at the top of dpc_probe() is gone.
-> There's now only a check in get_port_device_capability() and it's very
-> small:
->
-> 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
-> 	    host->native_dpc)
-> 		services |=3D PCIE_PORT_SERVICE_DPC;
->
-> So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
-> pci_find_host_bridge(pdev->bus)->native_dpc".
->
-> Those changes are queued on the pci/aer branch:
->
-> https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=3D=
-aer
+To ensure we are on the same page, the next step would be:
 
-Nice, that's much simpler than a flag, thanks.
+1. Thoroughly review all instances of "inline" in the tracing subsystem.
+   Add necessary "notrace" to functions that should not be traced.
+2. Move notrace from "inline" to "__always_inline". This is just like the
+   set does now.
 
->> The one difference is that pci_save_state() would read DPC Control on
->> every port with a DPC capability, since saving reads every reserved
->> register. My understanding is that a read doesn't count as modifying the
->> capability, but I could gate the save on the same flag if you'd prefer.
->
-> Either way is fine, but perhaps checking the flag is more consistent
-> since you have to check it in pci_restore_state() as well.
+Did I missing anything?
 
-At the end of the series, the saving becomes dead simple: one pass that
-reads every reserved DWORD. I'd prefer to keep it that way without any
-per-capability logic if possible.
+Steven,
 
-But since native_dpc is set when the host bridge is created, before any
-devices below it are enumerated, I think I can get the consistency you
-want by applying the check at reservation time instead. pci_dpc_init()
-would reserve DPC Control only if the host bridge has native_dpc set.
-Then the register is neither saved nor restored on ports where firmware
-kept control of DPC, and save and restore need no DPC-specific checks at
-all.
+Does this plan look good to you?
+
+Thanks,
+Song
 
