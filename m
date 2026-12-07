@@ -2,65 +2,110 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5600606A324
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 14:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A013C606A336
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 15:36:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=ilsFzJDp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYeQ0pYc
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjkb14z8Bz30W5;
-	Tue, 08 Dec 2026 01:13:01 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=130.136.161.50
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796652781;
-	cv=none; b=VanOyWsZgU4W2HavB9l+IJd9oet5QXBCgC7rAOMBqlPr5b0qdxd8CQBsoZsfOCbjVG98nXsm/Ddfp3m7FkZyte+cvh2W6Z4CNYrpN5afKTjU1QiORDR2FuC5I7BBWsK4olrCryiOYKnVXbmZuLgloe3xfS4GzAhODJX7WBhRhrwLN8EiD7Ntc7tjCV34oKXiScIN4m6Sur5XNhyW9+4MIlXumfOMXSsXjOUIVX0qDO6axvDIzbR9GjNXFw1Or1GSNnPEnJ5DGe/Wk2iX4crO3UeYExc7FssahNziBHojIqwaAPQ77MNQUpyMHYSRkvYLAGgERs2rMWlUoh09aPWuMQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjmRf6zYYz2yMn;
+	Tue, 08 Dec 2026 02:36:46 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132b"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796657806;
+	cv=none; b=XEY5BOH2kOdGxT7Mbi3joCXPTOROXsdxBYXbHedB7gX4OCTNs5f3jD6AxY4mLF/86PfuAdYymxYTtvJEMvjXZN16toDKpN7Mf5tac2dMZpS82XGqzCU62eAFHrWvVNScFSjWRajWCdTzrjomQzvnTSfZQmV2gnJIkJUQGAgeVZOTR5SrkmzBZ4m9UJRh3Zm7+yPc8thivm8H7/PztRBJZYpsvGXRPGga2oKMlvtgf4IF6OV0PscXBmL+goF4TUKX/TwLH+xzRxLiU3gmZt3048BTyTTkSTI1+gz65W/JCEaIl5uG4twGn+02chSP/9+4oB7l951OeQJzNxA0GFX1IQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796652781; c=relaxed/relaxed;
-	bh=p7HrJDtcEa+NCW+NCCu0cZ43WgT68AHOj9W6M9b7N5s=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=OVAy6w8mOAJZKrtL15gtDSTG5MnF3/totvtsui5ewMZnv65d3tOIL204xVnYf8HKcoW+n1vdZq5QlNUiKgS+t9tNc0pyNq5bOFfKXCs+HPdwzuCaLXYrGA0pkp+3qnMd1TFnvNKDvlv+dgHEX5UzbrwlS3iK8XKvs+LaQkg8x5FSur6C9EZ1eS+KKXx41DGl6zptz9nFERsNzFVZcAIEOWqW52HcCSZf/6BPLiLUW27h0cElfQUu8w+Vqk1+0EzUXm9qJ/g8pPyYWo8ck+hlk9THsY1YfFuUQ4W5g3sqgTEKhiWM53YeQtikdN0f/SzAUHk3w/gFmuJBsQRDTkH/ow==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it; dkim=pass (1024-bit key; unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=ilsFzJDp; dkim-atps=neutral; spf=pass (client-ip=130.136.161.50; helo=mail.virtlab.unibo.it; envelope-from=renzo@cs.unibo.it; receiver=lists.ozlabs.org) smtp.mailfrom=cs.unibo.it
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it
+	t=1796657806; c=relaxed/relaxed;
+	bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References:
+	 MIME-Version:Content-Type; b=XnKWocoohx+28GzraJZVzhDhc7KJcGBj4yXbY3IbBHz1gkh5nV5gL4jcrlOM8Vl6Hh5vH4z8p4c1iTj77mIKVj0zE1QMcrAmPU2Egd7bzchSnrTugWViBuijfZrSXwTRbG80hXGTExdUIYPVuSYswHww4Tlh2dFUfnsXKBfAfRDnFIvuXTGxxLQ76uXH4dJrB9YEsQpUMnYcyyqJAp3uX5GdYhRbswU0eZ7ubqeL1baLQKRGU8LgS02yWsN6hpCsltfQAKmD/fZomTU19wZqMhWurFyocxoRhbqZYdsb22fP+5oAuzSLMqp5KWiaET2Vw0MaO6MwR2v8+sFN5MEMqQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYeQ0pYc; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132b; helo=mail-dy1-x132b.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=ilsFzJDp;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYeQ0pYc;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cs.unibo.it (client-ip=130.136.161.50; helo=mail.virtlab.unibo.it; envelope-from=renzo@cs.unibo.it; receiver=lists.ozlabs.org)
-Received: from mail.virtlab.unibo.it (mail.virtlab.unibo.it [130.136.161.50])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjkZw6W37z2xNC
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 01:12:56 +1100 (AEDT)
-Received: from eipi10.home.studiodavoli.it (unknown [94.32.99.206])
-	by mail.virtlab.unibo.it (Postfix) with ESMTPA id 941081C025E;
-	Mon,  7 Dec 2026 15:12:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=cs.unibo.it;
-	s=virtlab; t=1796652775;
-	bh=xhpRrtFYgVXlDPprFu5QZ1W/VIkgX7Xev2M+j8H0hmg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ilsFzJDpY7IZaT8Ap6E3QfLAMcHb5lEWG2UEY/HcX1lV4gtZzgDoBYjGjossOROmH
-	 MW+ljPXgP0Q84IO9WLqRVHzKEn6wtD98fy2GjYzqSz6eXSOPWNpZrz3ZP8pxw1hyOb
-	 +WATkh+TjvnkcN4d02MyrLrcDhgpPyJphlg2sgOM=
-From: Renzo Davoli <renzo@cs.unibo.it>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>
-Cc: Renzo Davoli <renzo@cs.unibo.it>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
-	Mukesh Kumar Chaurasiya <mkchauras@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	"Dmitry V . Levin" <ldv@strace.io>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] powerpc/syscall: Return the preset value of skipped syscalls
-Date: Mon,  7 Dec 2026 15:12:37 +0100
-Message-ID: <20261207141239.1912048-3-renzo@cs.unibo.it>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207141239.1912048-1-renzo@cs.unibo.it>
-References: <20261207141239.1912048-1-renzo@cs.unibo.it>
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132b; helo=mail-dy1-x132b.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x132b.google.com (mail-dy1-x132b.google.com [IPv6:2607:f8b0:4864:20::132b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjmRf008Yz2y2T
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 02:36:45 +1100 (AEDT)
+Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-387486ad5abso6047265eec.0
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 07:36:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796657802; x=1797262602; darn=lists.ozlabs.org;
+        h=content-type:mime-version:references:message-id:date:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+        b=jYeQ0pYcuABTcVssM8l9+SIg9hqz8JkewykIP+V5zpyPIBuEUe+B5rOyQeevFVVhO1
+         +bHmc3gbILsZkz64nNnj8MTV92uqgisEQgmL0zcHHfRwqotHIyXcn8qKqfO+nVs+GyB7
+         Mc6/dlKjYyGPr0g8e8JAQi4LixR1L7l4qtuXj1vNwDPEsrJNIaqXsoehjE3sbBadqWnx
+         V9Nz+bdSQUUyvMsA/Ga4LIGpLCYWd7E8MlEug19xWlC+o3uGiqltB9yHLLgu6vCs3SVp
+         UYHnZYsCp4MgbGtwdwRRKQ5N1aIy3QtIku1MjrbiMJHvDnbPwe65hcnOEVZLtPl4OIDb
+         BWSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657802; x=1797262602;
+        h=content-type:mime-version:references:message-id:date:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+        b=slopX5X78QSjJEutTztKvXeKB7dBjtOBaJ7TMZUsRdW70+snGwGjDmAvojtKLXPL9m
+         Bn9H2TsUIow++opcEwazMnjcNV7EteySITsf6acaktqvPHsRrWlUNdn3wZk/NsDILOuw
+         tIc/3nWXXO30i/bkjo6+BHOi6XWHqWHnQycEadH1/qdTGmA+Ihlqh1R/ycdMRXvd3s/B
+         TzTOk1JuoEPrh8PTF29AXM1Rao0ORs3N0mT2qLLdL3K0Hata3I4VDqswBwvy7uc68Aap
+         IrYHPnto2kpv5yHcucTxArxtMoYKJ5cl2KvlNlw1pRmxHf3/2XFx5cmui8yxX2/r1gj4
+         sbXw==
+X-Forwarded-Encrypted: i=1; AL+hErH1QqXqAhTk7lDgLNvhfEYrW71DIKO1n9Ka561fgxl/1yQkoI6xa4tXYJtNT4FL/l2JO2MoPzfgvVpE2OE=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEAt4A8rnLWykvq4ZcDNuFc+h0P/hx4A39cBCr3Wzl4l03UZFVA
+	6DxSHSgInmASLxhW2CMJIHa75jnyOpK82rhuANrHPTgSZTQJqlXYJVMK2lqRK7nFFCg=
+X-Gm-Gg: AZFdTZfzTwm8ZVVolEoIAeyrp9ONeaITq+/qi47b4fFhorrfyM5YqFzlBgPQqTg0XwI
+	z9m7l0hjT9xFTxrGvrDZ7vkLNId55++wEScCzWnTocw+dZscMPqJW0Ej0C/fjXQv42oM4bA6gII
+	PCgVm3Vm0qMLi1/7Km/zH6uatn7AK8fv3vpSpxL94VdnDMNK8KSL1Lc23uDGftBNHSEmTc0QfCN
+	eo89SZP2jKyIg4n5I7EYyvY8Hh2rXbDg2vPl8rXs1y4pnHjofIR4hwm5dSrS263TyEE8EJA+2Wh
+	7v4f95mV8fsECm2CYqVR9OcMnjfMgAC3Yeyv0VJHUMM5Hdy1o6wLSKE4wAxaYCDF4c39h+wru8Q
+	iNv9Jjg8ZY0fYG4ssTBMA1uOMVjtj+YdqNgUGD0nr9db33k8gl7okaEsbCrAqhMyI8jeHpxBoC9
+	iAPVnWCzB44K/x2k9tMFm4mLlsxCR4lVcneF8DVA0msWZjcNG40F3C+dWhDIHqbfnOz/z50BkS8
+	T743j5ajs/e8YuTPOTmUgJqWq8d8d4B3ftPYnLpN10FBHL5q+RWXgID5iy7QMUcT1sNdsGIBT/9
+	Vx2wpLor3mILWkeeFLtFHij797M=
+X-Received: by 2002:a05:693c:62cf:b0:387:465a:8e77 with SMTP id 5a478bee46e88-3875218dc24mr10834863eec.16.1796657802232;
+        Mon, 07 Dec 2026 07:36:42 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm71205748eec.18.2026.12.07.07.36.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:36:41 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+	Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Guillaume Morin <guillaume@morinfr.org>, Yang Shi <shy828301@gmail.com>, 
+	James Houghton <jthoughton@google.com>, Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+	Christian Brauner <brauner@kernel.org>, "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+	Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, Sashiko <sashiko-bot@kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH v2 11/35] mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+Date: Mon, 07 Dec 2026 20:53:27 +0530
+Message-ID: <se09unbk.ritesh.list@gmail.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org> <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -74,65 +119,58 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When ptrace or seccomp skip a system call, r3 (and CR0.SO for "sc")
-already hold its return value, set either through
-syscall_set_return_value() or directly by a tracer, e.g. with
-PTRACE_POKEUSER at a PTRACE_EVENT_SECCOMP stop.
 
-Since commit 05c033db7e9a ("entry, treewide: Make
-syscall_enter_from_user_mode[_work]() indicate syscall execution"),
-system_call_exception() returns syscall_get_error() for a skipped system
-call.  syscall_get_error() is 0 for any non-error value, so a success
-value is replaced with 0: the value set by a tracer, or the val of a
-SECCOMP_RET_USER_NOTIF response.  Among others, the seccomp_bpf
-user_notification_* and TRACE_syscall.seccomp.syscall_faked selftests
-fail.
+++linuxppc-dev
+  ...will help if affected arch mailing lists are also put in cc please.
 
-Return the error from syscall_get_error() if there is one, and the value
-in r3 otherwise.  The error path is unchanged, and a success value is
-returned as it was before the conversion to GENERIC_ENTRY, when
-system_call_exception() returned regs->gpr[3] for a skipped system call.
+"David Hildenbrand (Arm)" <david@kernel.org> writes:
 
-Fixes: 05c033db7e9a ("entry, treewide: Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
-Cc: stable@vger.kernel.org # v7.3
-Suggested-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
-Assisted-by: claude-opus-5-5
-Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
-Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
-Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
----
- arch/powerpc/kernel/syscall.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
+> huge pages. If it ends up not reserving anything, it sets
+> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+> the hugetlb CMA area exists.
+>
+> However, if the architecture does not support hugetlb CMA,
+> hugetlb_cma_reserve() only warns and returns, but leaves
+> hugetlb_cma_size as set by the command line.
+>
+> Consequently, we skip the boot-time allocation of gigantic huge pages,
+> which matters on architectures where gigantic huge pages are allocated at
+> boot, like powerpc with the hash MMU in an LPAR, where the firmware
+> provides 16G pages. Further, we disable demotion of small huge pages and
+> don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
+> at all.
+>
+> This only affects architectures with gigantic huge pages but without
+> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
+> an LPAR.
+>
+> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+> the other paths that don't reserve anything.
+>
+> This has low urgency, as it requires passing hugetlb_cma= on one of these
+> architectures. No need to CC stable.
+>
+> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-diff --git a/arch/powerpc/kernel/syscall.c b/arch/powerpc/kernel/syscall.c
-index f7412556a9e8..7b35b895b70c 100644
---- a/arch/powerpc/kernel/syscall.c
-+++ b/arch/powerpc/kernel/syscall.c
-@@ -19,7 +19,14 @@ notrace long system_call_exception(struct pt_regs *regs, unsigned long r0)
- 	syscall_fn f;
- 
- 	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0))) {
--		return syscall_get_error(current, regs);
-+		/*
-+		 * The syscall was skipped by seccomp or ptrace. r3 (and CR0.SO
-+		 * for "sc") already hold the return value, set either through
-+		 * syscall_set_return_value() or directly by the tracer. Hand
-+		 * it back in the form syscall_exit_prepare() expects: -errno
-+		 * on failure, else the value in r3.
-+		 */
-+		return syscall_get_error(current, regs) ?: regs->gpr[3];
- 	}
- 
- 	if (unlikely(r0 >= NR_syscalls)) {
--- 
-2.47.3
+Thanks! That explaination make sense.
+For Hash on LPAR the gigantic hugepages comes from firmware & DT.
+So, if someone passes hugetlb_cma= there, then we should ensure that if
+arch doesn't support it, we reset hugetlb_cma=0, otherwise the boot-time
+allocations of gigantic hugepages on that platform gets skipped.
+
+Feel free to add:
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+
 
 
