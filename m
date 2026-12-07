@@ -2,90 +2,86 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF1FC606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 12:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14023606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 13:02:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8Uo1SVV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HK035/Jm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjhxS52Mmz2xNC;
-	Mon, 07 Dec 2026 23:58:52 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1329"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796648332;
-	cv=none; b=maZLEp/eVgofzAAxaZLz6b62SVv3p6iSftjDnNix03H/ma10LPL5HUhaflL6GcEbM6RyfWSvgowPq0+7vtcCwsaH3lneHqxLznUpc7Tgq/J57utxkloP4xWt7v4aG8jG1+Df37hac7tT2X/QFfQZhzwF3gAxBi5SE8Km5GAJnVUvT+8NGN2oOJPoh8JDevutpa12pdkwUkHuMrvoZSp2/IfiJnN86r8aQQB1pgAE2KAFt63Mm4PmvYUxhY37K0xLyqLv4V2hhAQYxr/CwYDspGQPzk1Gkeu5EZhYzED6eAMBr+z42DGaF+9IECXFA+RuxKr44MDfuvbnpRjlxUjbug==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjj1h45X8z2yCR;
+	Tue, 08 Dec 2026 00:02:32 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796648552;
+	cv=none; b=UnFgBt0hH3WC3Cn954WZls3EdCrMStc5jLXWNJzmWlSTxpzZFwtxMUZQSxhdDSIudBvl+tIpsZbPG/GTf0CgpqJ3cYHuNZ5lILtODKPaFP789irR/k+c+e3rjyr2QXKyRZ+tckKHN0yg37MaLLJYN9jbYev6SjepexTobs7WApdbMu+Y9iYX3qcr0nXE8IzWSmMk1UEE+XAlDjU9LNZ8psrrscu2HF4RPGg2NSIYVIibnYCRzURhqGAf9+9GlWdbjjk4GHE8Wyhfzo9mjiAJg6CLakkQwffIARTwt1lO57FCOfh15diFkxB3qkGWkmlIzXYOrGOgoD5FgkN41DVCiQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796648332; c=relaxed/relaxed;
-	bh=tzR7g127gPMUp7rQdc8jQ9VQ+Lv2rVuJ7Ok5SypgE98=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=g7BqYv+qEgxCnuLZyyaZ+9UdhaZVBBH+llhIrdnubRaOv+pqLpRqg+pQe6gCA6JkYJ095SePVUsUQta0TIc+bI8plA2hDM42+m6ObMLcZ6h1efZKZQNhBiraFACNfUiHvF4P/Nlzp4sQ+KrTUfVqIy1/6VnuiRJrNmBa/CbNx3BlKxEV8f+A0RfM5QsoKusDoUv7yY62pupXb8pyRyccSaw6wURkzeGy9EBUzhUlhXt6wKi76Xi8q8otJOBH6kkHmuj4rcw0/wKDLyzsSU5VLCUy6uXaOk1HWgIlRZWIv5xKBuCoAoWte5suU8C1IT9tnTX3d0q6whMxvs5mSqZCig==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8Uo1SVV; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1329; helo=mail-dy1-x1329.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796648552; c=relaxed/relaxed;
+	bh=yD8++utmCY7bkuwQCF7dEDOqt+V2qeuxOuXuBQGIrhA=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=ce5X5w95tcLWstrwqfLIgwBb/L1nvThvdfDfRl5k4Zz3XpB5ns/MwT9wJz5WScBNnrHWovIyPMvnAEsdcDVI1F6ASknqpE3f2KUG96a/mruPL6m3b3GqrrCFudTEIA02Qn+ZHOFW/YN+DI14/Ok9QkZXSiAhCd9E8qUHaPUeV42aZAAY7vBwp2f9y8mAmiy+9AT0R5OTEu4krV4QPvE8maJ0Gl66dAm0TkRPVatIPxLJMbt1HGQf3YlhQ/uGnPx/BSwoTyx4N55HG0g/RWAePt7ikQuMHx8HEZGrCoTY/IeqmY3iNTmyS/ss0KumjIuB4XAmqNK0ewoZCyN5wUp2Mw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HK035/Jm; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8Uo1SVV;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HK035/Jm;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1329; helo=mail-dy1-x1329.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x1329.google.com (mail-dy1-x1329.google.com [IPv6:2607:f8b0:4864:20::1329])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjhxR4w4Vz2xLh
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 23:58:51 +1100 (AEDT)
-Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-385d8a00598so4624801eec.1
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 04:58:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796648329; x=1797253129; darn=lists.ozlabs.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tzR7g127gPMUp7rQdc8jQ9VQ+Lv2rVuJ7Ok5SypgE98=;
-        b=W8Uo1SVVQzO6wH/CW3ic/BdBCfUGzPCb38SkBgbmNE8nGgrTlGKP+JE7o6Uu1tfoyo
-         CZkuXZRfF9cf/x7o2X/k4m85vxH6oQBwqYyKNiHiBAT8X7zW2xjx24XZpVAJxD49ZE81
-         I5d4NoO+csJPM5EjadGg4hOt8zLngUzTaRt74ATddaoI3QMXcZhpdH6nzZbpwMJq9p1a
-         XJwcp5+a8ACOJ9wItAt3e7Mahv4kUs9ZEIrlgFvNPCuiju+Jk9oYaJA4HU66fGJ0NuU5
-         9sKx6E47pO2I2yXIqyW2fLjs7LBaazL00kLsvfqY9tMn9x0iwO/Zqc0AgEOl1lhDZ9/r
-         W2YA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796648329; x=1797253129;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tzR7g127gPMUp7rQdc8jQ9VQ+Lv2rVuJ7Ok5SypgE98=;
-        b=A7CH9Bp+CccPKuIvHjAoRdmJfNYVpahq/gfcQY8dkeiLkhHmvxZK/hv35T3fXGlU0Q
-         dE7FFTOo450YbJRSDeTJkFMU24MOYAKQN7QIdEf7+/rTT9b/BBc2ykUtt+gUjDfWSNat
-         jdwmQe3jZQJD6ffkjETE+1CxHGoBETW+6cQHN6Dq84ICgn625qRFPLa5G9l+bod0WIXU
-         Ke/YIfiHe59W5Te6KVKhAxxzjRYD14yQfrRXzZn5TeXLkoX70ggZsNzCiILzvadOgKhV
-         8xI8v9wb+vWO+RwLYiDoVO4G9FslXvy8cYfKycw+SMt/zhHWlsNUK5EkT1pYgFc1QM/t
-         GqNw==
-X-Forwarded-Encrypted: i=1; AL+hErHViqIyJn3bYgdXYf+4EA3TiiFlGEwdNC+PjJdbv83f8hHZ9cRYRWbTbJTUPGT0gzBevVO/LZSJAWL7Ntw=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uF0gRrQp98BYXj/ZBb4exV6CCx/6CxUgjeOxpFunk/BGfF+0I90
-	UH8RfaOSNq/90FVyRxvdu9mK21uUNoQYKV9hIQAqKtx/LlSODnp3JM/oy1a885z4
-X-Gm-Gg: AZFdTZfHFSJlLgldXisS2scKyjn2343osbyyfappRq2JXSXzHaSSMyk/NlpT81WLPYP
-	GNXKe9Reb4m6snis2uWKZQgQGaPat7ulHIGvgL4H1R+keyYMZQtaGYJjaBAAS361xoCunJhW4u/
-	2DS82HdrNjFHCqnesWoI93aVzvO+3rwax+THhTMEupN1CooxiJ2zcxa1dmlkKeJqjcZYz/zXUql
-	0aWS3f/7ZBAD5jrQR1D/p7JLsEu/GDVgCaJtSvZql4S8RMxtPbH+ShMpBaowgib9dZfPM14fh5p
-	EWnTN0pNFGwWIx/TT14gmWb0Vg3D8z4GAcxK25DbpWV9oaZYQPrKcjeyoZtqkD6V1vifVgSNZCg
-	E/OV5BVb4CfFjeP1AOZiN831S44CznnCtS5K07pix/ftzNvA2b6UlU+JqpkPSEYVuPHVTNdmjn4
-	3NQe6PuCiwF9kAN5t7YGsWltSfx4wMZZF4+Q/X7DZB7zLVgEBNRYaNpeaJXgAd7s6vTbwB3+Fyz
-	AL7TD6jQ8bJu5tMheKZoNkFI1RxtRgMBvxHeKCVv5vZvIDIYMZDpdgfWmukbgoWelEdYUuI3rJZ
-	WT8PehtNJLStm7NyUkVl64qqkLQWHnIezwddRZak0tYxaBnh
-X-Received: by 2002:a05:7300:3119:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-3875213a1f7mr11585928eec.13.1796648329268;
-        Mon, 07 Dec 2026 04:58:49 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm40291921eec.9.2026.12.07.04.58.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:58:48 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Yuwei Chen <2522445001@qq.com>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH] powerpc: fix device node leak in proc_ppc64_create()
-In-Reply-To: <tencent_916651711436EA3FB7229259B356CA4A5D08@qq.com>
-Date: Mon, 07 Dec 2026 18:28:14 +0530
-Message-ID: <tskpuu1l.ritesh.list@gmail.com>
-References: <tencent_916651711436EA3FB7229259B356CA4A5D08@qq.com>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjj1g1N3Yz2xNC
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 00:02:29 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 56801600E4;
+	Mon,  7 Dec 2026 13:02:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B02A1F00936;
+	Mon,  7 Dec 2026 13:02:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796648547;
+	bh=yD8++utmCY7bkuwQCF7dEDOqt+V2qeuxOuXuBQGIrhA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HK035/Jm9kHw1uprNyr4qsUD4vfbpLUghQ4/pk1p6Kq78yZ6w8z1EUZnhJW6kLYhS
+	 cb3rry2tX90m4pLV1kKVdk6U+O4rWHanb3M8BwGN38J7WcCTP4qJB1M+fyBBhAPiav
+	 7gtn2kMomqx0BztlwwTjKtADEvm1J8hh1Cr1nTV8i9APaA3A6re6Knc10L10A5fROO
+	 aFuw8dmP0wM7A/O18DaqRUPriH7zkYa4XQenZ6hvcEcUxkQvXmm87H6DCzQ8tz+u+M
+	 pNOF3jvG1XexO93mrfSBk1LYL/TNU0JGG/qDp4XcutlAKhXydiJOGPNE+uLtwsbJfv
+	 MPVpDVax2aKeA==
+Date: Mon, 7 Dec 2026 15:02:13 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
+	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
+ set_memory/change_page_attr core
+Message-ID: <axauVQWMGjyCcgAb@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261203111354.77590C3c-hca@linux.ibm.com>
+ <axF6cBIo90Xpdbqr@kernel.org>
+ <803076cd-edbf-4690-bac0-8e4cf2a51ae5@intel.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -98,27 +94,37 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <803076cd-edbf-4690-bac0-8e4cf2a51ae5@intel.com>
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-Yuwei Chen <2522445001@qq.com> writes:
+On Thu, Dec 03, 2026 at 06:58:04AM -0800, Dave Hansen wrote:
+> On 12/3/26 06:19, Mike Rapoport wrote:
+> > I'm waiting to (hopefully) hear from more people, but, yeah, I'm leaning
+> > towards starting with a fresh core and moving architectures to it one by
+> > one. 
+> 
+> I know people <cough>Linus<cough> hate flag days where everything gets
+> moved over at once. That's my main hesitation about doing something fresh.
+> 
+> But, maybe a nice set of unit tests *and* the x86 code as a reference
+> implementation will make that viable.
 
-> proc_ppc64_create() calls of_find_node_by_path("/rtas") only to test
-> whether that node exists. The lookup returns a reference, and the
-> pointer is discarded on every path after the test.
->
-> That call replaced a machine_is() test and never dropped the
-> reference. It was later moved from proc_ppc64.c into this file.
->
-> Save the node and drop the reference once the existence check is done.
->
-> Fixes: 9dabbfbab312 ("[PATCH] powerpc: Create /proc/rtas, /proc/ppc64/rtas if RTAS exists.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuwei Chen <2522445001@qq.com>
-> ---
->  arch/powerpc/kernel/proc_powerpc.c | 4 +++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
+There was a precedent with the generic entry that's based on x86
+implementation but still was done from scratch, so We can try with
+set_memory too :)
 
-LGTM. Please feel free to add:
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+I'll experiment with a fresh core in the next few weeks to see if it's
+cleaner/nicer than adopting x86 implementation.
 
+-- 
+Sincerely yours,
+Mike.
 
