@@ -2,69 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5753606A691
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 22:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8A2606A334
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 22:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gW3arsau
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDAUakso
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjxfD208Fz2y71;
-	Tue, 08 Dec 2026 09:31:32 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::445"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796682692;
-	cv=none; b=IOUoYy6tcpYyB+pyE9/GMRJLo+GuBoG461C7oqWfQWzxdF6NISq1fnyy/pqipjf7tFIE2Eyjxf7nw9wim5d+5EGpIV8ItgzZ0PRMX7dj7AQ4aE5t0OD3PH6MDp6MosxpkJy1zPuIbPHavqL4GLBdQOCnNX1WHPlPNI3LMeCecWa5PxhOqSWq4QUNI7CDpxQ5E0xHo9KOR2wbgkRDPlkej4NaykOjnmm4FBU6DZuAfEpOBtgLBgUCYdqNC/+qZuJGlIC8sdUeCuFwF2Ax4XpSCL9TV4J24ANNvhOo/C6Ul5LvhBjyY+es3FToyaPNLkPxtEZ0RbltCbJBOKxPh8XxtQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjxkC42jmz2y71;
+	Tue, 08 Dec 2026 09:34:59 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796682899;
+	cv=none; b=C1YffUn0k7Ew+kDlP2lHRmZ2EenGjNZxoKNvIrMFI8e5C2AQqC2AnkivYBJsl7MyOmms6L3IIdYoPUcmDZ1WHGCH4r/9Nxi2YfMhx+GmvdE1gyNBgnWpKi//hyL9QGqKJpGhf61ATXyVP3oM6NnHZvLne1ZiDYv5PpE2vZGKF1sro9FKidtkq9tqbYQ7AMFm71Ymcz456idP1DZkZLPK0jD6lOJOd46G4au+o4qU0xTy+0Aa8u96y17/uMTi7xPyyyhltwU93L6znd+pY8UzO6OiDaUDB/KGXegicWUljWTovWWYuGzdeyCrjCjx8VdXIAThtXgz/2PWIWeVh+EVRA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796682692; c=relaxed/relaxed;
-	bh=h1dMrqNbl9jJ5gRk3u/E8Mpw9YnwIVJabRE0e1izRjI=;
-	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=BWsyl358mErCEzIlHaBaCGxECYoA26BKjetHpJExzzCtbIWj7dYRw5BRZL6+6ENX7VhwVMHGRLzkU4mngW7KWUXASVa8dy96LJ3pd1vrerPGY3OpBiBci6MZRK7ZTODcMgXyJLR/V6fin5G0PZpwJcTJKe0KN0gQOIh4dUwMn9O1K7PQ9JIeg6bVoo0uxxYeg41S0x/fC4g4ZAEvP8pBDdVMu/4hw1TJcTdAtRsvVIpcCgldKKvJYcDBfh+yHEEAMRWsV2kL2x5DC2sr2JM1r/sSYBLwKBulRkf98DiTXHrCQcprby6BFE5iVI/XTp8asqi2F2A87iuPkKcod0zafQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gW3arsau; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::445; helo=mail-pf1-x445.google.com; envelope-from=3vzmxawykdoiwierngksskpi.gsqpmrybttg-hizpmwxw.sdpefw.svk@flex--seanjc.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--seanjc.bounces.google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1796682899; c=relaxed/relaxed;
+	bh=1kaSQbNuQhFLmwHZtV616hIbfBfAMddirRMtFfOBRQU=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=a23wGHxsz0dkA1TOUz7/Srdz/9UloZmZglY9k8VpeF6pokxYptVWU8WBH0wUy8CEQ0KtuzXFgaYx2YWQSboRSU95qzjrhEqgY+BHEvwtYfwzew5fqJNuPxoRkJFTxbF5JH6glNUhr5kmzkS3uaQ3eUbc3s8OnHQ5Af8BPtOFIQkEhe1ImwwNdQ/pnP6l5cD3Xgf+xZpEVHddYEMVobmnXJ8Kcx6+JAA+NcnyUZ9+s3H2ltVsBUQJBhlxoDZkY0NOMVYXoaOav3Y4ALs+lbv0Qc2uEE1uys+H7xbxg7BJqGULTCtA5ThNIoRsB8u+hb8Z0Ti5J96nSUtOrAA9Xf8/PA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDAUakso; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gW3arsau;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDAUakso;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--seanjc.bounces.google.com (client-ip=2607:f8b0:4864:20::445; helo=mail-pf1-x445.google.com; envelope-from=3vzmxawykdoiwierngksskpi.gsqpmrybttg-hizpmwxw.sdpefw.svk@flex--seanjc.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x445.google.com (mail-pf1-x445.google.com [IPv6:2607:f8b0:4864:20::445])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjxfB6qPyz2xqL
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 09:31:30 +1100 (AEDT)
-Received: by mail-pf1-x445.google.com with SMTP id d2e1a72fcca58-8e273be9b1aso226514b3a.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 14:31:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796682688; x=1797287488; darn=lists.ozlabs.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h1dMrqNbl9jJ5gRk3u/E8Mpw9YnwIVJabRE0e1izRjI=;
-        b=gW3arsauLiPAJHOgImWxvqNrX9nYLbqEADSkYej1YHmOHSbI7S1CnQ3/veUQhNzJBe
-         v/1dE/Xec73PH1OGPI/EEbi9PAA4PT9lHN08lCr6Wl5cSfPieOkrYOVK1JaF5zpmVO/S
-         xdVnky+P8baTdI5jmKfA3/PHPTTCDI14GhYTm0NY5bgOvTloWWx5oXTnow0CXqbJLT/v
-         246EySqP39tWyn6XvxE1uJoI6g77LrgjXU+wg9YEuhfunisz8qJjYArMLhych4xBLNzs
-         VU5qwPhJ6ss6y/66IvqVnMg9gB8UEyQdK25anbKPZ9navqsVYa3qFCLAlNQZv/AHdRc4
-         xWmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682688; x=1797287488;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h1dMrqNbl9jJ5gRk3u/E8Mpw9YnwIVJabRE0e1izRjI=;
-        b=P0pShAe0X4iCkgWU4DC1WKxQH5Rho6+lrCqTQSSxakQhjqWpQwY7POmfybt8z/snAr
-         WBkwP2xWsfCOn13p45xldi3ahMWqObTrXb1gCAB+uzkOqoWPt+6z147QCbx8CKHOFtEy
-         C1b8MpQPasZiNkVuW5Hsi9yRUafUJtdluwJ6zM66LwpMwLwuNOuc4T+XV7mgbKmhDEIQ
-         43Y0R3L0kLjqE0hysoWjjPMcbdxHz1GZk+wCXteo0anmm0yPd5j4QDQkcQ1SDGqGVwZE
-         +QEvOxzsvnCzgHjHfhTt51cu4MF8EuxP6QD07xlX4LvYI4uHd8lwCvSJyiQBaZPwVnin
-         uAmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFc0mVd2iCuESb7mRluaBSYsbJI1JXdIw4dJMjfGGcVbQdejpgUM5QqqBZjDwXHpjerbF3+LW2WXg31/SE=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFrUlNS5UvYyIu8jaekU9pxNOInQoHHUW3/lDs6tqS5PfzY2Zyj
-	+58kBNWwHzR9g/I+YMysgROe3RXiFhFheudrMv45VxaQWHrBm++WejWlYYUVbUxNgeMYV4Y4xLz
-	E9Ds0jQ==
-X-Received: from pjbsw7.prod.google.com ([2002:a17:90b:2c87:b0:3ab:1bc3:c7e6])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2691:b0:3b1:bd6d:fcc2
- with SMTP id 98e67ed59e1d1-3b84bd8c32dmr487893a91.40.1796682687796; Mon, 07
- Dec 2026 14:31:27 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:55 -0800
-In-Reply-To: <20261030212112.2598640-1-seanjc@google.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjxkB4ThJz2xqL
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 09:34:58 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4DDEA622BF;
+	Mon,  7 Dec 2026 22:34:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6305F1F0093B;
+	Mon,  7 Dec 2026 22:34:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682895;
+	bh=1kaSQbNuQhFLmwHZtV616hIbfBfAMddirRMtFfOBRQU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IDAUaksoFhezTyQjUn5lj+ECuE0qt/OEv+6BH6yZPejS8lnCF1gG44pbI46/A9ySP
+	 RCP7sM0IdrpytZ0lzfa8uO3Ok+StNX9lhFt8qjwI9Un0xsNU+fDlO6XGKi5r7W50GT
+	 6wCy81e86k7OzqajV5pK7M3RLJYUDF5e2unC/OjxtMQHAX/8rgJmcG5zpEyK5LFP9m
+	 bBXLosOhjlSFzJB5GjnM3Qd9AeR3yPN4pfAOplwHz6rjmbW9fxVbCaJA9y4ROqveEu
+	 ao0+HQvsxJLmVMOlbh+GS/YgQZDiB+zTxc9Xm3btoeR2G0k97jZ/2HQVzh5ymc1Tk2
+	 fUPxAp1noPFGA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] rethook: split arch_rethook_set_return() out of arch_rethook_prepare()
+Date: Tue, 08 Dec 2026 07:34:49 +0900
+Message-ID: <undine-1796682889471022974-577a3ba78fc15dad@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261207210534.47295-2-evanfengff@gmail.com>
+References: <20261207195038.15302-1-evanfengff@gmail.com> <20261207210534.47295-2-evanfengff@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -77,88 +65,183 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261030212112.2598640-1-seanjc@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668134346.59863.17112697910076118086.b4-ty@b4>
-Subject: Re: [PATCH v4 00/23] KVM: Fix+harden against bad uaccess using dying VM
-From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jim Mattson <jmattson@google.com>, 
-	James Houghton <jthoughton@google.com>, Chris Mason <mason@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 30 Oct 2026 14:20:48 -0700, Sean Christopherson wrote:
-> Stupid SMM.  Patches 1-3 need to go to 7.4, everything else can and should wait.
+On Mon,  7 Dec 2026 13:05:33 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
+> arch_rethook_prepare() does two things: it saves the return address and
+> the frame of the probed function in the rethook node, and it replaces
+> the return address with arch_rethook_trampoline.
 > 
-> Fix a class of bugs (limited to nested VMX, as far as we know) where KVM can
-> corrupt an unrelated process' memory if KVM (attempts to) write to guest memory
-> during VM destruction.  Because current->mm usually isn't kvm->mm when a VM is
-> dying, e.g. because the associated kvm->mm process has already exited, writing
-> to what KVM thinks is guest memory will corrupt the current address space if
-> the associated userspace address happens to be writable in the victim.
+> Move the second step into a new function, arch_rethook_set_return(), on
+> the five architectures that have rethook, and let it store the
+> trampoline address with WRITE_ONCE().  rethook_hook() calls the two
+> functions one after the other, so nothing changes yet.  The next patch
+> links the node between the two calls.
 > 
-> [...]
 
-Applied to kvm-x86 uaccess (the first three commits are already in Linus tree,
-typing a comment was easier than dropping them from b4).
+Hmm, can you merge [2/3] and [3/3]? To fix this issue we need both,
+and this does not only split but also adding WRITE_ONCE() for ordering
+the operations. Thus it is natural to reorder the __llist_add() too.
 
-[01/23] KVM: Reject user accesses to guest memory if current->mm != kvm->mm
-        https://github.com/kvm-x86/linux/commit/2520694e6048
-[02/23] KVM: nVMX: Don't force a full nested VM-Exit when destroying a vCPU
-        https://github.com/kvm-x86/linux/commit/99872af7b904
-[03/23] KVM: PPC: Flush/zap all memslots on kvm_arch_flush_shadow_all()
-        https://github.com/kvm-x86/linux/commit/93862ef1afdd
-[04/23] KVM: x86: Drop dead check on an existing memslot not having any pages
-        https://github.com/kvm-x86/linux/commit/f6e60ed623a2
-[05/23] KVM: WARN and error out if memslot update encounters existing slot with no pages
-        https://github.com/kvm-x86/linux/commit/5c1403b61eac
-[06/23] KVM: x86: Unmap VMAs for KVM-internal memslots when the memslot is freed
-        https://github.com/kvm-x86/linux/commit/9eeadce672f6
-[07/23] KVM: x86: Delete non-SMM internal memslot if creating SMM memslot fails
-        https://github.com/kvm-x86/linux/commit/478245fbbe15
-[08/23] KVM: x86: Process all address spaces when deleting internal memslot
-        https://github.com/kvm-x86/linux/commit/f1bef10c8192
-[09/23] KVM: x86: Re-queue APICv update request if inhibiting APIC access page fails
-        https://github.com/kvm-x86/linux/commit/8074840c5bb2
-[10/23] KVM: x86: Map a separate VMA for each address space for internal memslots
-        https://github.com/kvm-x86/linux/commit/79d5b8f636aa
-[11/23] KVM: Disallow setting memslots when the VM is being destroyed
-        https://github.com/kvm-x86/linux/commit/83e8d26455db
-[12/23] KVM: Destroy memslots immediately after mmu_notifiers are unregistered
-        https://github.com/kvm-x86/linux/commit/70659bd090ec
-[13/23] KVM: WARN if KVM attempts to do guest-related uaccess with "wrong" process
-        https://github.com/kvm-x86/linux/commit/cb34a4065053
-[14/23] KVM: WARN and reject guest-based uaccess if VM is dying
-        https://github.com/kvm-x86/linux/commit/c1e21d31667c
-[15/23] KVM: Pre-check uaccesses in KVM's APIs to read/write guest memory
-        https://github.com/kvm-x86/linux/commit/9f585edcc052
-[16/23] KVM: VMX: Explicility free vmcs01, not the current VMCS, in vCPU free paths
-        https://github.com/kvm-x86/linux/commit/59853c162463
-[17/23] KVM: nVMX: Don't explicitly VMCLEAR+free() vmcs01's shadow VMCS when freeing vCPU
-        https://github.com/kvm-x86/linux/commit/f936614805cb
-[18/23] KVM: nVMX: Cancel the nested VMX Preemption Timer's hrtimer in free_nested()
-        https://github.com/kvm-x86/linux/commit/5059b273b1f6
-[19/23] KVM: Add lockdep-only APIs to query and assert that a vCPU is unreachable
-        https://github.com/kvm-x86/linux/commit/ff641b735732
-[20/23] KVM: VMX: Explicitly remove dying vCPUs from the PI wakeup list
-        https://github.com/kvm-x86/linux/commit/b043ddba9d76
-[21/23] KVM: nVMX: Don't switch to vmcs01 when freeing a vCPU
-        https://github.com/kvm-x86/linux/commit/d1ad844b2ef5
-[22/23] KVM: nVMX: Don't load+put the vCPU when freeing nested state for a dying vCPU
-        https://github.com/kvm-x86/linux/commit/197d0019b2da
-[23/23] KVM: x86: Rename __x86_set_memory_region() => x86_set_internal_memslot()
-        https://github.com/kvm-x86/linux/commit/26efe7b31b60
+Thank you,
 
---
-https://github.com/kvm-x86/linux/tree/next
+> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+>  arch/loongarch/kernel/rethook.c    |  8 ++++++--
+>  arch/powerpc/kernel/rethook.c      |  8 ++++++--
+>  arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+>  arch/s390/kernel/rethook.c         |  8 ++++++--
+>  arch/x86/kernel/rethook.c          | 10 ++++++++--
+>  include/linux/rethook.h            |  1 +
+>  kernel/trace/rethook.c             |  1 +
+>  7 files changed, 35 insertions(+), 10 deletions(-)
+> 
+> diff --git a/arch/loongarch/kernel/rethook.c b/arch/loongarch/kernel/rethook.c
+> index db1c5f5024fd..0ae0714d2f46 100644
+> --- a/arch/loongarch/kernel/rethook.c
+> +++ b/arch/loongarch/kernel/rethook.c
+> @@ -18,11 +18,15 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+>  {
+>  	rhn->frame = 0;
+>  	rhn->ret_addr = regs->regs[1];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* replace return addr with trampoline */
+> -	regs->regs[1] = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->regs[1], (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  /* ASM function that handles the rethook must not be probed itself */
+>  NOKPROBE_SYMBOL(arch_rethook_trampoline);
+> diff --git a/arch/powerpc/kernel/rethook.c b/arch/powerpc/kernel/rethook.c
+> index 5f5f47ae82cf..70bbdf055549 100644
+> --- a/arch/powerpc/kernel/rethook.c
+> +++ b/arch/powerpc/kernel/rethook.c
+> @@ -32,11 +32,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  {
+>  	rh->ret_addr = regs->link;
+>  	rh->frame = regs->gpr[1];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* Replace the return addr with trampoline addr */
+> -	regs->link = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->link, (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  /* This is called from rethook_trampoline_handler(). */
+>  void arch_rethook_fixup_return(struct pt_regs *regs, unsigned long orig_ret_address)
+> diff --git a/arch/riscv/kernel/probes/rethook.c b/arch/riscv/kernel/probes/rethook.c
+> index 5c27c1f50989..b69c0dbf4242 100644
+> --- a/arch/riscv/kernel/probes/rethook.c
+> +++ b/arch/riscv/kernel/probes/rethook.c
+> @@ -19,9 +19,14 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+>  {
+>  	rhn->ret_addr = regs->ra;
+>  	rhn->frame = regs->s0;
+> +}
+> +
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* replace return addr with trampoline */
+> -	regs->ra = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->ra, (unsigned long)arch_rethook_trampoline);
+>  }
+>  
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+> diff --git a/arch/s390/kernel/rethook.c b/arch/s390/kernel/rethook.c
+> index af10e6bdd34e..ce651b66eb4a 100644
+> --- a/arch/s390/kernel/rethook.c
+> +++ b/arch/s390/kernel/rethook.c
+> @@ -7,11 +7,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  {
+>  	rh->ret_addr = regs->gprs[14];
+>  	rh->frame = regs->gprs[15];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* Replace the return addr with trampoline addr */
+> -	regs->gprs[14] = (unsigned long)&arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->gprs[14], (unsigned long)&arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  void arch_rethook_fixup_return(struct pt_regs *regs,
+>  			       unsigned long correct_ret_addr)
+> diff --git a/arch/x86/kernel/rethook.c b/arch/x86/kernel/rethook.c
+> index 85e2f2d16a90..15ec718d4bea 100644
+> --- a/arch/x86/kernel/rethook.c
+> +++ b/arch/x86/kernel/rethook.c
+> @@ -120,8 +120,14 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  
+>  	rh->ret_addr = stack[0];
+>  	rh->frame = regs->sp;
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+> +	unsigned long *stack = (unsigned long *)regs->sp;
+>  
+>  	/* Replace the return addr with trampoline addr */
+> -	stack[0] = (unsigned long) arch_rethook_trampoline;
+> +	WRITE_ONCE(stack[0], (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+> diff --git a/include/linux/rethook.h b/include/linux/rethook.h
+> index ba60962805f6..bf2f8e38c4ae 100644
+> --- a/include/linux/rethook.h
+> +++ b/include/linux/rethook.h
+> @@ -68,6 +68,7 @@ unsigned long rethook_find_ret_addr(struct task_struct *tsk, unsigned long frame
+>  
+>  /* Arch dependent code must implement arch_* and trampoline code */
+>  void arch_rethook_prepare(struct rethook_node *node, struct pt_regs *regs, bool mcount);
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount);
+>  void arch_rethook_trampoline(void);
+>  
+>  /**
+> diff --git a/kernel/trace/rethook.c b/kernel/trace/rethook.c
+> index 87a27f3aa4a6..0ccb4b7c76d7 100644
+> --- a/kernel/trace/rethook.c
+> +++ b/kernel/trace/rethook.c
+> @@ -197,6 +197,7 @@ NOKPROBE_SYMBOL(rethook_try_get);
+>  void rethook_hook(struct rethook_node *node, struct pt_regs *regs, bool mcount)
+>  {
+>  	arch_rethook_prepare(node, regs, mcount);
+> +	arch_rethook_set_return(regs, mcount);
+>  	__llist_add(&node->llist, &current->rethooks);
+>  }
+>  NOKPROBE_SYMBOL(rethook_hook);
+> -- 
+> 2.39.3 (Apple Git-146)
+> 
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
