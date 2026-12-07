@@ -1,58 +1,114 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA02606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 21:39:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94594606A33B
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 22:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=4ZZFRpNS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O1GIG4nb
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjwVb6Q46z2xSF;
-	Tue, 08 Dec 2026 08:39:51 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=216.40.44.10
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796679591;
-	cv=none; b=kGmZjE5wb2h0ulW18Nmg88QJbGuijmwXLsjETc9CaEqrOJ6JxIVGjnaHo5iLJn11aL6S/w0z19tMX7AFJ5YsON8Ncvk9wDNGhxYSQAlUFiiu+WrWg4A3hsP91Aw+5fyZbyZB3VGLL/PM7UazCT08/F4F4db7M2MjyOFXKDbxqcKNVZfNyTYV05WeZ4cGh7xr4rfizsZwUvN3ujr5iY7dXa8Xto1aMwOUX2dtygZfd7Qpyza3DUEiakS35QPcs6eUWEBk1v1BWLpQ4K+OkMOn39RIO1Tl8gXsdod5nc8f/l2ky51PgEjNG+HoKYyf0YgpryArNFaZr5eYKMpvgpve0w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjxRx1jvxz2y71;
+	Tue, 08 Dec 2026 09:22:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::433"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796682157;
+	cv=none; b=YdmZcL+7qSF9e30cIaVn++6igvPIlk06WAnv/xc4zrkDEsDgF7tNfR17h4DpGRAvb9Wle08QkYm48665WV/nirwISLWXUobWRg69zyQRuJ33J99mu2panvfmgeRn8weW2GZzPKBPmfbiV4shDWHljogxIJ4NgW19urzJZcK5Jp7vgdEfO39rtj2ycCH0eCKrukoBDPxtFK14rZfU5GfsqRQD1Sp69eTXyDwuUPB6cMtsMr0jIXLdqqldOdNwgoGvDnJ/xIVNok0Qin6bkPl5laNIXnrXFpM4dUUWj26GQyamkDqr0Wy2gpPF2uzp0PBQkrWOk5KHu8FRwlZwtlC9WA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796679591; c=relaxed/relaxed;
-	bh=rhSdicwfJU/Pc4Q+NDP157mb75h6ZWql/yp3hRDQ5zY=;
+	t=1796682157; c=relaxed/relaxed;
+	bh=vqSvHJr9VxUkTlvZKWl4mILz3hlRxVcXYYPL3RSU9sE=;
 	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=Rdii6gH9iHcaiyydlsbZpXmHhfkxtW0mO6OjBsNn7UExtRRF6YV3NNgKmZ7+0supTtZjuTxHQwYhuXy35oJwnzRj3At/EC80H/Q1j7ZQIetWbtgjVE7PqH+8B6uve1SnppAUG84ob9RUfqLayu8/UdO69JBWIzl6FhvUM/NYCmbrk2pSJ/nPEkwaXrMc2ko5VxmDYReUgWQ4jz2Wzn+SBae+/VgNHHcJHDojTaxowt6sptBnD7RcgGD7Q0AQw89FpQYiLWOC4kdMvXnbXhDJB4D3DnsLp9QnfY589cu+OWAlIIz77y0dBQiE6YSOrEQz9PdpgWz2wN/+j2SPfD+TSw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org; dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=4ZZFRpNS; dkim-atps=neutral; spf=pass (client-ip=216.40.44.10; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org) smtp.mailfrom=goodmis.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+	 MIME-Version:Content-Type; b=U3bNTPUBt8munl12YTDEEbZYKXPDB3t/StHKSyjPQ2aXH5qBbnbjd12b0DebKeq7kaCX/EoaVjxCKEksbCNLJi/LQ39mzjeJUo3+V4GtwtqHVxdcDAwXNtizxhfvRT8+jsdSw4iZFtOjhHHR0MtSg4ozpzrh+fGjvN7n/0YXUAKKqzTKbDwhtgXbScXW1jaZzsarcOntyOIsg/AY5GBJkDJiXoSEg8b42XW5SR0ers9Ub+srr/iJnfoV4IzpL1faWD1q3mCrVStoWSGvV4ES/mKRAIXV9TeOlbe/T8E4yy5qRijyjkSP5ZDhnf4wY6Lwk13+I/Z3NMOKUbiFOahGew==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O1GIG4nb; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::433; helo=mail-wr1-x433.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=4ZZFRpNS;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O1GIG4nb;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=goodmis.org (client-ip=216.40.44.10; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org)
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::433; helo=mail-wr1-x433.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x433.google.com (mail-wr1-x433.google.com [IPv6:2a00:1450:4864:20::433])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjwVY2RtDz2xLG
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 08:39:47 +1100 (AEDT)
-Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id AF8A5C0A1C;
-	Mon,  7 Dec 2026 21:39:41 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 6D4C218;
-	Mon,  7 Dec 2026 21:39:37 +0000 (UTC)
-Date: Mon, 7 Dec 2026 16:39:35 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan
- <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai
- Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- linux-s390@vger.kernel.org, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] llist: add __llist_add_ordered()
-Message-ID: <20261207163935.4b062d87@gandalf.local.home>
-In-Reply-To: <20261207210534.47295-1-evanfengff@gmail.com>
-References: <20261207195038.15302-1-evanfengff@gmail.com>
-	<20261207210534.47295-1-evanfengff@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjxRv2Q6kz2xqL
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 09:22:34 +1100 (AEDT)
+Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4a42b34e930so3184703f8f.2
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 14:22:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796682150; x=1797286950; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vqSvHJr9VxUkTlvZKWl4mILz3hlRxVcXYYPL3RSU9sE=;
+        b=O1GIG4nbvNLUnX2L4jvE9QIzh7N36mAad4msy7I6JnjaaU6z3GY6QT1LKy7yrUDb6n
+         NxTFcG4D7UhIuKMeU6/Fscp6yRf+DwL3GTvrmE8LHpCOFJKqbjX5H8b77Z/cceqP8C8o
+         A7HuGkAWmpmkyqXTQAhlp8MlugNk8i0Pz3XrtY6d4JEpvM4nCvSqrek6heVQ6gFdbW20
+         CiVT3uIDfaFzXGNqSv2YCrdab0lggpSJj3CYXMKBdD+QFGDbcoSkkYP8ooCVjUY0dacA
+         9OcNdOuaeRjPb9Koxo79LXZYW4Wqaml0mHltKw+sVGeZZsAg1QfaV1SOMi181nqNIqLk
+         hQqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796682150; x=1797286950;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vqSvHJr9VxUkTlvZKWl4mILz3hlRxVcXYYPL3RSU9sE=;
+        b=17EfFjttlxMcM2oCNGTOuMP3ppFFVKOTXT8lQUDaxyILS6hw9O4ob40sqhI25arsOo
+         pfdx+SWJi9DzeWCpgERzcekxMHqJ+Rl5F5HuX9g7anxddhTGskAuaqz8HPS8XWfMImQS
+         zpIRDgQmoKAbXAHC7Q/6d4XoKrtVLX9OR/kTvK6a4f+ysvQq96J0YLrDjv93b6c7BNF5
+         d8rAMLTAJAryQxgLyxvqv5QKh03RMd81AAmylHEK90vSaNN4bH1HCadeHkj+2S8Aa2uR
+         obqP/2ARFjeTZu7EAygnxCeMqDJa7pxcllTwH9nLXT2Ou0OeU2+uX2lTyNM+/12754dZ
+         ajAw==
+X-Forwarded-Encrypted: i=1; AL+hErHOJ6Q/hbJBvGvj8e0TzZLjVu2Xg9dZ/8Q7OQLsLNOvh8ICNTHAVrAPjwJE4x7aNJHhevuNe2VVbN4HNK4=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFX8xAJpacUAbI/udX1HIKPw4WrsiU/uVctTRzsJkcQIPq8BP95
+	OfnBr2szUJUlVbfmi5Vl6s2kwzL9sS9rZPCZO7SmHEDpPVl1eI88a0Ip
+X-Gm-Gg: AZFdTZdocu+5IXQnxWonOZpjAsB3YDeVToJBcGjVP2Wv7wd2+2p+mPCctZcg1HOrB7z
+	r+yXA5zug14JUewK0HFlx4wjm3pS5gj0cZZzyz1aKRdEp5075pf/Ba1iq4fcVBc8IpI/9v3OVbH
+	w9a6X5JOJmezvORb0E4t4dmtQwQx2ZwqsPi4v5zNCBlGyqUKUKp8xa1iQ8NKlq9jL0g+TbF3u1P
+	+x21oH5K7PGM4MohcZkNP6R6Mjgs3lCUF7A/D1MKC4gKNpFRN6rGnd0SSY+I9rtKdFrqY9MmjAe
+	yWIk6QTk/+VHhd0tcJm3HTTk7MtMjYSeOK1eTG2dbHzEeeljBCPBfxLFRb4USZIfngy3cXTo3vv
+	hTWg+N996X5aBmClNSyNZpC//CyR0tNL4e5WZaq3x7GtqfXm7tLQHUM3M1tdvHb8LfYsbisPwuO
+	oIwzQYafQlT6L0uOttGTc+ZO9j4Kcvf0T/5A/6rZPAoH5fRIgEvUSY0iqguikbkcGTJYiBRDLEq
+	lHZNypO9yC8ygSGEaH+swvON22wB/MygL6KHUtcYF7UjFjxbfjKL3U2VLZVkT+cQBxUcCgAIYd3
+	u8IyrJy3ESV1UN+2qnbs39BRctIe/fAIpqeD2T/gOwWynoW+Afx44Vy35jqVcdtt
+X-Received: by 2002:a5d:6f18:0:b0:490:88e5:92d6 with SMTP id ffacd0b85a97d-4d1ec63441amr22736891f8f.49.1796682150328;
+        Mon, 07 Dec 2026 14:22:30 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ac3sm25251606f8f.13.2026.12.07.14.22.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 14:22:29 -0800 (PST)
+Date: Mon, 7 Dec 2026 22:22:27 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>, "Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>, linux-mm@kvack.org, Adrian =?UTF-8?B?QmFybmHFmw==?=
+ <abarnas@google.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Andrew
+ Morton <akpm@linux-foundation.org>, Andy Lutomirski <luto@kernel.org>, Arnd
+ Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, Brendan Jackman
+ <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand
+ <david@kernel.org>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Huacai
+ Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Liam R. Howlett" <liam@infradead.org>, Lorenzo
+ Stoakes <ljs@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Michal
+ Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley
+ <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Russell King
+ <linux@armlinux.org.uk>, Suren Baghdasaryan <surenb@google.com>, Thomas
+ Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, Vlastimil
+ Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+ linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <20261207222227.0c03ae0a@pumpkin>
+In-Reply-To: <axbcpoFlFd0Rrliv@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	<20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+	<20261203104925.77590A0b-hca@linux.ibm.com>
+	<axF9BESVLl_aMnLm@kernel.org>
+	<3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+	<axasUJOknSdOWZfc@kernel.org>
+	<20261207154905.27838Ecc-hca@linux.ibm.com>
+	<axbcpoFlFd0Rrliv@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,67 +124,41 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 6D4C218
-X-Stat-Signature: fygwwhers8zdz4nkpi6ig5ef1qyxfq9q
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_2 autolearn=ham
+X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2 autolearn=no
 	autolearn_force=no version=4.0.1
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+3eA1Cn5Lyu3T2SPSRvohs6CJWzxbgq2o=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=rhSdicwfJU/Pc4Q+NDP157mb75h6ZWql/yp3hRDQ5zY=; b=4ZZFRpNSUpPhQOCB1rOtwuvIw8a2t/kZspH5wpePx/PiU0ZPBlGqOAIHgU898Y7t9BCUlWKWyaMoCNePGL7+bopYDm3on+TnDrf3sBJEgVpXtB3aiIJo+Shn9eGbqiNBb/PAZNwve+Fuy/clatJU6vuIPoxsc/Tx6a1dCrqRDvY=
-X-HE-Tag: 1796679577-760866
-X-HE-Meta: U2FsdGVkX18KQRa8ObG2i1au9/x0joHw0nzHirFzdKEWTUtVenF3oS/aj8G3iroYHLfygDpW1CwF6QjUMugTTnlmQVB12WJL6q+Bpm1swQxQSrkiPbpYU9q8R+yfauGwu2YzxBXkfE088Dr01t+O2rcnAxzHjN+/QFI8oBcxYb8J0Jogaf1xEyMXjJj94n1GYeSNR9OG/zHdA47tfBQCd3OjP1KHgfnouNBEudombMXA2TWmG3QqK+SD+Cyvxq+HZ9V+MXWnqGdmTRsEgC7nMhZYrNd+ZhLW/FxyF2Z9vS7zIAGy3xiCqRL5R5pDRqCafdLSmZKfvxcmZqLxQrTdMY0+RkYCy9SaDag/5pf0QQ4AZNl697d+Dw==
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon,  7 Dec 2026 13:05:32 -0800
-Yifan Feng <evanfengff@gmail.com> wrote:
+On Mon, 7 Dec 2026 18:19:50 +0200
+Mike Rapoport <rppt@kernel.org> wrote:
 
-> __llist_add() adds an entry with two plain stores, which the compiler
-> may reorder.  That is fine as long as nothing else looks at the list
-> meanwhile, but not when an interrupt or NMI handler on the same CPU
-> walks it: the handler could reach the new entry before its next pointer
-> is set.
+> On Mon, Dec 07, 2026 at 04:49:05PM +0100, Heiko Carstens wrote:
+> > On Mon, Dec 07, 2026 at 02:53:36PM +0200, Mike Rapoport wrote:  
+> > > On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:  
+> > > > RISCV names it set_memory_rw_nx() not set_memory_rwnx().  
+> > > 
+> > > True, but the essence is the same :)
+> > > And I like RISCV name better.  
+> > 
+> > s390 would have named it also set_memory_rw_nx() iff set_memory_rox()
+> > would have been named set_memory_ro_x().  
 > 
-> Add __llist_add_ordered(), which sets the next pointer of the new entry
-> and only then makes the head point to it, with WRITE_ONCE() and a
-> barrier() in between.
+> > But maybe it is only me who sees some inconsisteny here :)  
 > 
-> rethook_hook() will use it for current->rethooks, which the stack
-> unwinders walk from interrupt and NMI context.
+> It's inconsistent indeed, but unlike rwnx, rox can be pronounced as a
+> single syllable :) 
+
+sphynx is a single syllable, rwnx isn't that different.
+It also depends on your native language. Never mind Eastern European
+languages, Welsh has crwth.
+
 > 
-> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-> ---
->  include/linux/llist.h | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/include/linux/llist.h b/include/linux/llist.h
-> index 413249764f7b..129f38ee6acf 100644
-> --- a/include/linux/llist.h
-> +++ b/include/linux/llist.h
-> @@ -270,6 +270,14 @@ static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
->  	return __llist_add_batch(new, new, head);
->  }
->  
+> Do we want to vote? :)
 
-Please add kernel doc to why this is special.
+Pink with yellow stripes?
 
--- Steve
-
-> +static inline void __llist_add_ordered(struct llist_node *new,
-> +				       struct llist_head *head)
-> +{
-> +	WRITE_ONCE(new->next, head->first);
-> +	barrier();
-> +	WRITE_ONCE(head->first, new);
-> +}
-> +
->  /**
->   * llist_del_all - delete all entries from lock-less list
->   * @head:	the head of lock-less list to delete all entries
-
+David
 
