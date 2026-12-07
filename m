@@ -2,48 +2,82 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB40606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 07:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7160B606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 07:55:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUlh0XJ4
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PYWQtbLC
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjZ4C2bG2z2yqx;
-	Mon, 07 Dec 2026 18:49:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::8c"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796629755;
-	cv=none; b=kiooFnj/0laviCyLZJofaq8Q5AyVVmhyKInIanFf0Hfk7n4Tfj4UlytJgaWog68ZN0rT2QKBafj1eSyMDTZXfRjZigU2dQDni+jWinsbRuWTvw42ueW1FYYnNVZBgp2c1yXAN3esqrDAAGMHKK1+zS9Krp5qSkYDfMa9V81TxGJWsROxAG637NK+GJ+HA2iZEZUe+HUwXJUUD0Q412XYYE0yXQUml3KJC070XpPbfn4ya7B5mMVuhV0SivGfC4Pu0y4GUJRggmNOqgMJ52X/GvAINlRy+qXgv0O4jHridNaVJT2dqY34IBaEiNSO6RVmXQnM7JqLERY+Zod3opl0Kg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjZC81Gj0z2yDm;
+	Mon, 07 Dec 2026 18:55:16 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796630116;
+	cv=none; b=A2DUz9hvlf/4UTq8MpKjq6hmYNtvkS9ei16arylaCLOpmdI6nFl1qYXrw9vJ9HanG7mge03HGp/cABT+ePMJVMoX9nm7oDIkSpiS8NxIFP1oksiuETvSTiyUaZkcfTQBcRg8twamCvHG7VrOaxi0fI/Ro5sjHx+emPicq2g8I/gWPcdRYsstwHpsnn+1B9NJjyM+DI4i6LUwbbZYrOY3sgpEQAEDWQTZhsO4btxBGcPboAndtx15nH8w5gradJix0vGXmHjqZ0yyw6PJ+sHu4gTexIX97sLWMLVKsQVaIP9MQFgFqVhywePJFESYqJbr0lbBjHTpSlI5eGCXpBoJeQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796629755; c=relaxed/relaxed;
-	bh=zC6iigz897lOXiy8FaiDdICySElc6ng20pV3ASlocIY=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=enWL8O9UIAwVei0XnceD6YhRicrfSuXKLOIIKD45TRlMeoHHc9DOFHmY0FJpGixiWKI5VzoQhiKSynRUok+BgTElcLbLRDVcIEUKXfJKH44/QPplxLAdqfNYg9wHp+gLxmPRsxSyXvpyuRYrsB2TJXLKopZ8qyjjlLtNLC14YEcDlHc9ERFlxltYc6+TPbqZhqQcJiqp3MSQ1s4l4CiGAYDJ4FXUYvx47ba03zw4+xNrWSlWByNDKox9YiEvfxP0SejtKNIX/mmu8su65laikZ5CMez+wYfZM4hFUv3HLOQf03utK0X9Gl6OmVPvJfT2+589+8Iermhn8OPDYM3luQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUlh0XJ4; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::8c; helo=mta0.migadu.com; envelope-from=qi.zheng@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	t=1796630116; c=relaxed/relaxed;
+	bh=RxcjtgFVT8jEmWroNkqO1GYht4h2QvvxXTXLazSLcDE=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=gouLBJCuaK0FuL2OFoo9AsSnmxajRmEdQe58WigXvw8rdZMbLu20LU/FFGr04USlya+vCctVUJ218luvoumTVF6IEpWSgXJabQj4+okZo/21Bw4jZvUPgfAQJ1rt0imIJDXfTWS6988LJuS5HIztCaBY/KuoBXhbWunm9KCaK1xeGeQ/8R+4XUhI0v17dfx98O9abFcjbl64c/z1HSH3WTDOHE4GfiDdkoisyyXEosSGm7Qifn4osobgCHQ3G0sccg6kusG9AsnQBTjNbqk9ZyL3k5ti1UIb+DXiXlHVJQgL+ss8x0EmPlRWDTN/hswCwjJBPnQzQaoSxVnJmGNguQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PYWQtbLC; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=ojaswin@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUlh0XJ4;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PYWQtbLC;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::8c; helo=mta0.migadu.com; envelope-from=qi.zheng@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-140.mta0.migadu.com [IPv6:2001:41d0:1004:224b::8c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=ojaswin@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjZ483S36z2ylm
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 18:49:10 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=fdwSmMgdjmsxKIlL48RD9uDzCtahhTkCz0QF0RxjdfA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796629731; v=1; x=1797234531;
- b=uUlh0XJ4nXXP6ohzhY4MoWwlaEBUV2ozVbPrli+1MezWFwiIRtFXfkN1Ia5adWZkTxJVeaJn
- EP7cNXgw1I4iINcAlC/NkVDV/PJxUozAYroM7rTq+EAOHRPYVhEby5A1qTPbEEt/5OyI3DIHQzl
- QrRTtK8AL4tkKO3Hw4lszeVA=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id ac4b16841fe7d446;
-	Mon, 07 Dec 2026 07:48:51 +0000
-X-Mizu-Trace-ID: ac4b16841fe7d446
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <93011aee-a582-475c-90ff-4f2c1154f708@linux.dev>
-Date: Mon, 7 Dec 2026 15:48:43 +0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjZC66TSbz2yQn
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 18:55:14 +1100 (AEDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7707ME1624404;
+	Mon, 7 Dec 2026 07:55:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Rxcjtg
+	FVT8jEmWroNkqO1GYht4h2QvvxXTXLazSLcDE=; b=PYWQtbLC4ofXIX3e2+MS7K
+	KvI6o7T3nQWTooeiTtYnhANysiUxW4IPqvmhIOjQjlaM5TS3p6RNAFJE0Ji+pjgS
+	Na3CBi/ARUQ53fTE3OJbAs/px/NX8tvjHR/JLoEfF2BXM+SdRNB1UJnX4muEVtxl
+	KcdedVwriu47qSeTdGbABNqQwUaA+dz6vWK3jg8aWPpas3aCElCgkHsFOY/fFpmI
+	Cbh/uvUP8tH3hDIGvxqKpRqZOmaQJlajTWvJfVDshfLPXu+0BbtoTqyrPqR46i7K
+	gMmmmBdkqcDG8OeW2Idw5uTux2Su8gj6AIytEcJo77Em2vy2E1cN6HwQTHlsdkug
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca42ys2y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:55:12 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nEZ11397131;
+	Mon, 7 Dec 2026 07:55:11 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavm9m6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:55:11 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B77t7Ef6619578
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 07:55:07 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0431E20043;
+	Mon,  7 Dec 2026 07:55:07 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3475C20040;
+	Mon,  7 Dec 2026 07:55:04 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.215.42])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 07:55:03 +0000 (GMT)
+Date: Mon, 7 Dec 2026 13:25:01 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
+Cc: Ted Tso <tytso@mit.edu>, Jan Kara <jack@suse.cz>,
+        Ritesh Harjani <riteshh@linux.ibm.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        LKML <linux-kernel@vger.kernel.org>, linux-ext4@vger.kernel.org
+Subject: Re: [next-20261111] ext4: Oops in ext4_writepages() during fast
+ commit, replay (generic/483, 64K pagesize, ppc64le)
+Message-ID: <axZmVXXRTARwpnPT@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <0d9a9fd6-3824-4709-a7f7-eb1d5849e079@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -57,63 +91,137 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/7] mm/sparse-vmemmap: support PMD mappings spanning
- sections
-To: Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand
- <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>,
- Ritesh Harjani <ritesh.list@gmail.com>,
- "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
- Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang
- <lance.yang@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org,
- Chris Down <chris@chrisdown.name>
-References: <20261205032627.4745-1-songmuchun@bytedance.com>
- <20261205032627.4745-5-songmuchun@bytedance.com>
-From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261205032627.4745-5-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <0d9a9fd6-3824-4709-a7f7-eb1d5849e079@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfX2bDCkgOqfQHF
+ 9oB2f6TN3lneBmRlz4KyjsmdA9fuB4heLytjuE2+7gPsfQ8W5PuMUJjf45ienHt6UvhvQfpXDp6
+ zGzrkE/syR8E3U34fLXVxv1gBk1sq0bE5f2kyjgIOel59jsTyYr+f/vsG0Xxfk0BXY2M7MDCNWC
+ dJVoABZZhftuTr2yizuhuWHX+kuF2Z1wjVPRxGOOesetqlb46oYFXcSUKjnTsjnO48bLqK5tj5g
+ 09Y9FMUlnXomD+XFRC26dXf5WPp1C9wfz3ghhkcPO2ViWnunmyCpKpaMkEMPXu5RfTwxwLDukwC
+ yKtrGYBvWPE5xC1Ssa67WtHThI0m9fAxJf8qsGskHmKPF0dbO/3O0G/cioOwdnkFsDoWDmiFQNx
+ eEw7BL7pP+dxtdYBmrL1PcnUE9190M2S8eWvKNuS/wcpRPSQIvqml6gf/pfB/kBDiPEPYBxquhn
+ enS8rUoqKaigdMEhIRQ==
+X-Proofpoint-GUID: KjzXM1ydfco_1weHPOJ9i5m7RuNySlvF
+X-Proofpoint-ORIG-GUID: KjzXM1ydfco_1weHPOJ9i5m7RuNySlvF
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b166660 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=nb4mHdC1gGYaSOJXoIwA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfXx/sTAtqoaJt7
+ MsZ/ym38IEbmYqHQXIrOjmtSHCxDReiJNMmN7uKRqsTauBd/vZi4iN3Y7axAvVlkzXiV5bSDUVe
+ s/ujPpza+lsUrDfheUJvDkBDdE4g5t0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1011 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070019
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/5/26 11:26 AM, Muchun Song wrote:
-> Some architectures can use a PMD-sized vmemmap mapping that covers the
-> vmemmap space for more than one sparsemem section.  When such a mapping
-> is created for one section, a later HVO-capable section covered by the
-> same PMD can find the PMD mapping already populated.
+On Thu, Nov 12, 2026 at 12:08:05PM +0530, Venkat Rao Bagalkote wrote:
+> Hi,
 > 
-> That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
-> for this section.  So mark the section as not HVO-enabled.
+> While running xfstests on linux-next next-20261111 on a Power9 pSeries
+> LPAR with 64K PAGE_SIZE, generic/483 on ext4 (64K block size, fast_commit
+> enabled) triggers a kernel oops.
 > 
-> An existing PMD mapping can be reused only if it came from ordinary
-> vmemmap population for a neighboring section in the same PMD-sized
-> vmemmap range.  If the naturally aligned HVO-capable compound page spans
-> that whole range, the mapping must have been left behind by an earlier
-> removal path, so warn and fail instead.
 > 
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Reviewed-by: Lance Yang <lance.yang@linux.dev>
-> ---
-> v2:
-> - Collect Reviewed-by from Chris Down and Lance Yang
-> ---
->   mm/sparse-vmemmap.c | 19 +++++++++++++++++--
->   1 file changed, 17 insertions(+), 2 deletions(-)
+> Reproducer
+> ----------
+> Kernel:   7.4.0-rc2-next-20261111 (ppc64le, PAGE_SIZE=64K, Hash MMU)
+> Hardware: IBM 8375-42A POWER9 (pSeries LPAR)
+> 
+> xfstests local.config:
+>   export FSTYP=ext4
+>   export TEST_DEV=/dev/loop0
+>   export TEST_DIR=/mnt/test
+>   export SCRATCH_DEV=/dev/loop1
+>   export SCRATCH_MNT=/mnt/scratch
+>   export MKFS_OPTIONS="-b 65536 -O fast_commit"
+> 
+>   ./check -ext4 generic/483
 
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Hey Venkat, I believe this is already fixed by:
 
-Thanks,
-Qi
+commit aceadbccd428fb8e6593b27a3091d961f80225d1 (HEAD, ext4/dev)
+Author: Theodore Ts'o <tytso@mit.edu>
+Date:   Wed Nov 25 20:13:01 2026 -0500
 
+    ext4: don't track metadata buffers on an inode during fast commit replay
+
+And this has been picked in the latest linux next.
+
+Regards,
+ojaswin
+
+> 
+> 
+> 
+> Oops
+> ----
+> [14844.411091] EXT4-fs (dm-0): mounted filesystem 7ef13de7-... r/w with
+> ordered data mode. Quota mode: none.
+> [14847.236154] EXT4-fs (dm-0): unmounting filesystem 7ef13de7-...
+> [14847.275380] Kernel attempted to read user page (1174770000) - exploit
+> attempt? (uid: 0)
+> [14847.275406] BUG: Unable to handle kernel data access on read at
+> 0x1174770000
+> [14847.275414] Faulting instruction address: 0xc00800000ed42f74
+> [14847.275423] Oops: Kernel access of bad area, sig: 11 [#1]
+> [14847.275430] LE PAGE_SIZE=64K MMU=Hash  SMP NR_CPUS=8192 NUMA pSeries
+> [14847.275575] CPU: 26 UID: 0 PID: 53042 Comm: mount Kdump: loaded Not
+> tainted 7.4.0-rc2-next-20261111 #1 PREEMPT(lazy)
+> [14847.275587] Hardware name: IBM,8375-42A POWER9 (architected) 0x4e0202
+> 0xf000005 of:IBM,FW950.80 (VL950_131) hv:phyp pSeries
+> [14847.275597] NIP:  c00800000ed42f74 LR: c00800000ed42f70 CTR:
+> c0000000009e2a60
+> [14847.275647] CFAR: c00000000000db4c DAR: 0000001174770000 DSISR: 40000000
+> IRQMASK: 1
+> [14847.275771] NIP [c00800000ed42f74] ext4_writepages+0x12c/0x3a0 [ext4]
+> [14847.275908] LR [c00800000ed42f70] ext4_writepages+0x128/0x3a0 [ext4]
+> [14847.276038] Call Trace:
+> [14847.276058]  do_writepages+0x190/0x330
+> [14847.276073]  __writeback_single_inode+0x9c/0xa30
+> [14847.276087]  writeback_single_inode+0x18c/0x2a0
+> [14847.276101]  write_inode_now+0xc0/0x100
+> [14847.276114]  iput_final+0x10c/0x300
+> [14847.276128]  ext4_fc_replay_add_range+0x2f0/0x5a0 [ext4]
+> [14847.276262]  ext4_fc_replay+0x564/0xdd0 [ext4]
+> [14847.276394]  do_one_pass+0x9bc/0x1370 [jbd2]
+> [14847.276439]  jbd2_journal_recover+0x358/0x400 [jbd2]
+> [14847.276481]  jbd2_journal_load+0x28/0x110 [jbd2]
+> [14847.276530]  ext4_load_journal+0x7cc/0xc60 [ext4]
+> [14847.276664]  ext4_load_and_init_journal+0x6c/0x680 [ext4]
+> [14847.276801]  __ext4_fill_super+0x1454/0x2360 [ext4]
+> [14847.276937]  ext4_fill_super+0x188/0x4d0 [ext4]
+> [14847.277072]  get_tree_bdev_flags+0x250/0x350
+> [14847.277086]  ext4_get_tree+0x24/0x40 [ext4]
+> [14847.277221]  vfs_get_tree+0x78/0x210
+> [14847.277234]  vfs_cmd_create+0x8c/0x1a0
+> [14847.277246]  __do_sys_fsconfig+0x58c/0x880
+> [14847.277259]  system_call_exception+0x3c4/0x600
+> [14847.277273]  system_call_vectored_common+0x15c/0x2ec
+> [14847.277477] Code: 387f0740 480b8b11 e8410018 ebff0740 7dbe6b78 386d0030
+> 480b8afd e8410018 ebde0030 7c7ff214 480b8b65 e8410018 <7d3ff02e> 7f83e378
+> 39290001 7d3ff12e
+> 
+> If you happen to fix this, Please add below tag.
+> 
+> Reported-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
+> 
+> Regards,
+> 
+> Venkat.
+> 
+> 
 
