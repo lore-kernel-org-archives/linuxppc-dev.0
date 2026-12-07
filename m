@@ -2,72 +2,58 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4397606A321
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 01:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F4B606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 01:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rWbmD5pv
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjPTT1XSxz2xlh;
-	Mon, 07 Dec 2026 12:22:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796606525;
-	cv=none; b=TQiIQwVF+xCHYlXelXpxIKXAj6mnkiU/BEsJeHDyCFuekZXOKSEmtWF6ldOFIAbOZidHyjcBHxMJAt6jBCJ6PhgL9ShSjlI4cqUfvxTuM7hXLr0JlXY7dI6+NHzd7OORvXUvrNSQiHhntuQTP3OB9PAhtD2Gp8H9AdOaHwtaNINBV0fFxeqUGJZj6qhg3blN6Ix99lceNSm6eYnDHlUY3cdtfXx/Ic7AzqvV7RSnqHALWjgGyDwQ7nAbBfNAZ/QSoBcgdd2ml9YZ8ebcXm6Qc4OR59pAjFzw4DkegeE8Yfa9z/qgyJT5ID9D3cnSzlRLWaPPkxfidIHxHG72hyZkQg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjPY362tRz2xlh;
+	Mon, 07 Dec 2026 12:25:11 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=113.46.200.222
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796606711;
+	cv=none; b=LOBBUIZUei8dosdU+vd6JY+D0aA5off/GnGIgqedb/K8etol0rYJxXlqiBDYFVBcMdjGHKN1JDQvogH91+SFq/F18TwA+Nb2+29+BqTKuAii7dZYHZES/EuC9t4PIKvuQKrOg4t1spFpJdf1jX0ZLuvHL8S4NmvP99AmBlddWgTfv7WifsYHmO8MmHfWKK1gRL1+dxpTkrosS5tsrQHJ3M1xZuOkkx/wE7vQ+4LhTb4BehxEGxBGw7w12GAJ8l0obUuehHfIblVYCZ/xNpaeolv1aJ5xh3+j/v1kLILpkBDOfUClon+oMYatOsC2jTG3ndjyiXrUv5pT7Bw7v0PIdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796606525; c=relaxed/relaxed;
-	bh=D8gCYX/6ClKkM1F3iy4UbXHYcEfs5H8x+38oNYrsEXk=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=jeRp8Nj1YSiZm7QZMB2XRViGGjK6cbW4ckJoBpHBYer1prsevCF6dJ45DxzYeG0qNM9c5KxHwrArNLFbfno7LLwmt6zU8AdbFAnOiDqPxFqVh5y089oLZouLu4LI6Q8VwTVXtzhLnR0TQJuOcrYwj4DUbAOZXIWCD4R1V9VP8HrFpojrN+xpcl1cNw8aXQ0FoCTV9DWNViclxNsA7qUo0ngnsOVyRyT6duQipTqMZ1xbYaNHnaeaHEE98eFU+RQ5LJSih6COyRCMd4cw8Sth6UBK2LatH3onUFrI2nlsDTaQpQumWt/vOfrvrKyZM3ja7Aoyc/M3q+uYPqMLOn0krg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1796606711; c=relaxed/relaxed;
+	bh=QjjJHjreTCqzhdVLK9nT3m13UawsHbbN8X3dCIDubc0=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; b=Bpiy798JzD95wM3DmRw2Lsu2SRFAPNOANDuKHQJgjETmVqH9yTuxODCCZGy5aOdbhTC68jHdpK1embpDrwuDly82FsObyXwGRLYYLnQMiIzLGJj1RXt7Rk90VDP2oi0TzdGbykG3GTfJdeTKspVeSZ5V5Lx6iQVEt2QUD7ll16hEOpWYIN2kT93rZB9SaY8wHw072vFtzL3WGtVUqyeMBCSsxrwzGJmcnYE0vTAPmGnbsMpcqjgacTV+Vz/A27GGN1mGqiMOCqvi0QnLfNoIycdqctZdlJRjyKRajZf5TDIPBh8fAPYnwcy/y79KhzI2COVoHh7VUWSewZMCtCVNzA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com; dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rWbmD5pv; dkim-atps=neutral; spf=pass (client-ip=113.46.200.222; helo=canpmsgout07.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org) smtp.mailfrom=huawei.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5;
+	dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rWbmD5pv;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=mmc@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=huawei.com (client-ip=113.46.200.222; helo=canpmsgout07.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org)
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjPTS0kxBz2xSN
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 12:22:03 +1100 (AEDT)
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70UGv73647568;
-	Mon, 7 Dec 2026 01:21:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=D8gCYX
-	/6ClKkM1F3iy4UbXHYcEfs5H8x+38oNYrsEXk=; b=NxgLamK5pPK7TY+Icp8H2y
-	bsKNFmakKZBPBY+h9Lnnr+MWW8tWk88idbgA2gnRXiVQGZ2R2sUpNXMZbHgL+93W
-	lX7FteHWeRkmHSQwYa8+lcQx3xyqzgegIpHXROLxN2uoe5V2+a9/cfN22AzvsChI
-	zuG5OQfxRHbwA0axdnAWFV9iEjZ2L/aaaPafOdBWNkyFFFLQfnANxqH9qdd4KWvn
-	QokzvwcVUzwddT9exxreqdBhzBMHuo6cjpz24ZjQlWeMu/1wDX/VawMt37HA5E3u
-	1ncwrOczKUsvKk09i/2tNnCZD7Nz4ZRnO+A3b+L0LXuan2YiPMYpY4jI5qwGZXjw
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7bxa7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 01:21:47 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70JKHG3144754;
-	Mon, 7 Dec 2026 01:21:47 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk38gp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 01:21:47 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B71LjHE58917132
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 01:21:45 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0D6475805A;
-	Mon,  7 Dec 2026 01:21:45 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DCB8D58054;
-	Mon,  7 Dec 2026 01:21:42 +0000 (GMT)
-Received: from [9.61.244.170] (unknown [9.61.244.170])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 01:21:42 +0000 (GMT)
-Message-ID: <3dd87ced-1364-47d6-bed4-9054a7e8d410@linux.ibm.com>
-Date: Sun, 6 Dec 2026 17:21:42 -0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjPY10nSyz2xSN
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 12:25:06 +1100 (AEDT)
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=QjjJHjreTCqzhdVLK9nT3m13UawsHbbN8X3dCIDubc0=;
+	b=rWbmD5pvjexLsBi0gwVxOg89+ECx5d1KFMg9hm6WXOyITxtWGwSq7wvhSnn35wJd1EgrKDyNC
+	1oTP/yfph+gy0nZ1+q8geEvm7OXRrmPEqSxTa6hB7XFqoWyxadTTvXTuEkVXzga4E8A9XSNEnKY
+	1dFJzVmB1pB1CGRzg1uKjJc=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jjPVz01fQzLlXG;
+	Mon,  7 Dec 2026 09:23:23 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0D38D4056C;
+	Mon,  7 Dec 2026 09:24:56 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
+ 2026 09:24:55 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <maddy@linux.ibm.com>, <mpe@ellerman.id.au>, <npiggin@gmail.com>,
+	<chleroy@kernel.org>, <ritesh.list@gmail.com>, <sshegde@linux.ibm.com>,
+	<ruanjinjie@huawei.com>, <mchauras@linux.ibm.com>,
+	<linuxppc-dev@lists.ozlabs.org>
+Subject: [RFC PATCH v3] powerpc: Give up on a nested machine check
+Date: Mon, 7 Dec 2026 09:25:01 +0800
+Message-ID: <20261207012501.3914523-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,244 +67,136 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v9 07/13] ibmveth: Add the MQ RX buffer submit
- hypercall
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
-        npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
-        sshegde@linux.ibm.com, nnac123@linux.ibm.com, andrew+netdev@lunn.ch,
-        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
-        davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
-        bjking1@linux.ibm.com, shaik.abdulla1@ibm.com, willemb@google.com
-References: <20261201190216.62407-8-mmc@linux.ibm.com>
- <179649975684.3148.8777282288439223886@kernel.org>
-Content-Language: en-US
-From: mingming cao <mmc@linux.ibm.com>
-In-Reply-To: <179649975684.3148.8777282288439223886@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAwMCBTYWx0ZWRfX5BI7zE6aAdy0
- ZiopaaukKmmZAn+XQVUBYqQGWRkcj8jC+TQMrShICmU6sj00hs1M3vmhUuwWj54laViV94Z42sG
- 1gejt59qSkuctGZo4gGgiD68vGePdTNM1/4CbviV4RuqznNPxnO36plj7TSVquBre8yY2HawMl8
- gGCc1oQOM29JjY6hcWOb45PIfI+7MTP3HMRXbPSF7nMv5zJwvDAYIUZp1CuiyKf6NlrK2UL4lpM
- 5+ElTOUnEUNWOqHo4Xn2KoP2PYAL5Ff3b3jM3cfOypYIVSF2DcqHfBDxNPVBNrCFLfR3EDULhuX
- NTft0I/aSYFdGLjutPJQ4JsssGdhnyl4P1g4Mg1Ujz3Gg7Rs97TLbzk+6uwpWgZtN2UhY3ysMy7
- pfae1/j7Hc5nHlT+hQg0SyQz8Qan0af60hfZMrF5Rtkboex7EdYgipYyy3GQYSuYIf8Lvszvgsx
- ZwCImSFrv4woWqYpWQw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAwMCBTYWx0ZWRfX2xgfB4heQY3/
- 5mQt8Yop4CTWX1ddLkOclplAMztYqZAX5CNzutSAIsljku2EdW8VbYLGh5b+XRAud0yl/L/ap4b
- 1D+MFX/fqoLpkw+vRUemipRJbrxNvgQ=
-X-Proofpoint-GUID: _N21kVj8_8-aFy7-DikSZNvKcjFVn4DT
-X-Proofpoint-ORIG-GUID: GC5gqo-fFtcBOIvL6fa-iCwKwwOIAoR5
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b160a2c cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=4hO9etltHmefvQRE8pIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_07,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070000
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+book3s guards its machine check path against re-entrancy with
+paca->in_mce and MAX_MCE_DEPTH (see machine_check_early_common in
+exceptions-64s.S). The booke path has no such limit.
 
-On 12/5/26 11:42 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] ibmveth: race on mq_hfunc and work in ibmveth_reset() and
->    ibmveth_close()
-> - [Low] (Baseline: not confirmed.) The concern says the 12-buffer MQ
->    capability in the commit message cannot be reached, because probe sets…
->
-> --
->
-> ibmveth: Add the MQ RX buffer submit hypercall
->
-> This adds ibmveth_add_logical_lan_buffers(). It chooses between the
-> legacy RX buffer hcalls and the new H_ADD_LOGICAL_LAN_BUFFERS_QUEUE
-> hcall, which packs two addresses per argument for up to 12 buffers per
-> call. It also adds reset handling for an unexpected H_FUNCTION from the
-> MQ hcall, and splits IBMVETH_MAX_RX_PER_HCALL (now 12) from the legacy
-> limit IBMVETH_MAX_RX_REGULAR (8).
->
->> diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
->> index 1a9499438930f..cafbed3d15125 100644
->> --- a/drivers/net/ethernet/ibm/ibmveth.c
->> +++ b/drivers/net/ethernet/ibm/ibmveth.c
-> [ ... ]
->
->> +	if (adapter->multi_queue) {
->> +		unsigned long buffersznum = (buff_size << 32) | filled;
->> +		unsigned long ioba[IBMVETH_MAX_RX_PER_HCALL / 2] = {0};
->> +		unsigned long handle = adapter->queue_handle[queue_index];
->> +		int i;
->> +
->> +		/* Even descriptors go in the high 32 bits of an ioba word,
->> +		 * odd ones in the low 32 bits.
->> +		 */
->> +		for (i = 0; i < filled && i < IBMVETH_MAX_RX_PER_HCALL; i++) {
-> [ ... ]
->
->> @@ -2846,7 +2937,7 @@ static int ibmveth_probe(struct vio_dev *dev, const struct vio_device_id *id)
->>
->>   	if (ret == H_SUCCESS &&
->>   	    (ret_attr & IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT)) {
->> -		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_PER_HCALL;
->> +		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_REGULAR;
-> [Severity: Low]
-> Can the 12-buffer path in ibmveth_add_logical_lan_buffers() be reached
-> with this change?
->
-> The commit message says:
->
->      It packs two buffer addresses per argument, so one call carries up
->      to 12 buffers instead of 8.
->
-> ibmveth_probe() now sets rx_buffers_per_hcall to either
-> IBMVETH_MAX_RX_REGULAR (8) or 1. ibmveth_replenish_buffer_pool() limits
-> filled to that value:
->
->      batch = adapter->rx_buffers_per_hcall;
->      ...
->      for (filled = 0; filled < min(remaining, batch); filled++) {
->
-> So the MQ hcall never gets more than 8 descriptors here, even after
-> multi_queue is set.
->
-> The commit message does say nothing sets multi_queue yet. The later
-> patch "ibmveth: Enable multi-queue RX" sets rx_buffers_per_hcall to
-> IBMVETH_MAX_RX_PER_HCALL when multi_queue is set, which makes the
-> 12-buffer path reachable.
->
-> That later change is still inside the
-> IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT branch, though. Without that
-> attribute, the MQ hcall posts one buffer per call. That still works,
-> but each call carries only one buffer. Is tying MQ batching to the
-> legacy multi-buffer attribute intended?
-Ah,  This patch does not set multi_queue yet, so replenish still uses
-the current 8-buffer batch when firmware has the multi-buffer
-attribute, or 1 without it. The later enable-MQ patch raises that
-to 12 only when multi_queue is on. Gating the 12-buffer pack on
-the same multi-buffer attribute is intended.
->>   		netdev_dbg(netdev,
->>   			   "RX Multi-buffer hcall supported by FW, batch set to %u\n",
->>   			    adapter->rx_buffers_per_hcall);
-> [ ... ]
->
->> @@ -1578,8 +1658,19 @@ static void ibmveth_reset(struct work_struct *w)
->>   	rtnl_lock();
->>   
->>   	if (netif_running(netdev)) {
->> +		bool hfunc = READ_ONCE(adapter->mq_hfunc);
->> +		bool give_up = hfunc && adapter->mq_hfunc_reopened;
->> +
->>   		dev_close(netdev);
->> -		dev_open(netdev, NULL);
->> +		/* Firmware that returns MQ H_FUNCTION again after a reopen
->> +		 * would do so on every reopen; leave the device down rather
->> +		 * than close and reopen forever.
->> +		 */
->> +		if (give_up)
->> +			netdev_err(netdev,
->> +				   "MQ buffer add H_FUNCTION again after reset, leaving device down\n");
->> +		else if (!dev_open(netdev, NULL))
->> +			adapter->mq_hfunc_reopened = hfunc;
->>   	}
->>   
->>   	rtnl_unlock();
-> [Severity: Medium]
-> Can the give-up logic in ibmveth_reset() be defeated when more than
-> one replenish attempt sees H_FUNCTION?
->
-> ibmveth_replenish_task() keeps walking the remaining active pools
-> after ibmveth_replenish_buffer_pool() has set mq_hfunc and called
-> schedule_work() for one of them. The next pool hits H_FUNCTION too and
-> calls schedule_work() again. Once multi_queue is enabled later in the
-> series, every RX queue's poll can do the same.
->
-> The workqueue clears the pending bit before ibmveth_reset() runs.
-> Suppose one of those later schedule_work() calls lands while
-> ibmveth_reset() is waiting for rtnl_lock(), or is in napi_disable()
-> via dev_close() -> ibmveth_close() -> ibmveth_cleanup_rx_interrupts().
-> Then adapter->work is queued again. Nothing in ibmveth_close() cancels
-> it, so a second ibmveth_reset() runs as soon as the first one drops
-> rtnl.
->
-> The flag handling doesn't cope with that.
->
-> First, an H_FUNCTION can be lost. ibmveth_reset() samples mq_hfunc
-> before dev_close(), while NAPI is still running. ibmveth_close() then
-> clears mq_hfunc and mq_hfunc_reopened once NAPI is stopped. So an
-> H_FUNCTION recorded between the sample and the return from
-> napi_disable() is lost.
->
-> Second, the stale reset clears the give-up state. In the second
-> reset, the reopened device's first poll may not have reached the MQ
-> hcall yet (threaded NAPI, deferred softirq). In that case hfunc reads
-> false and give_up is false. The device is closed and reopened again,
-> and mq_hfunc_reopened is set back to false. The next H_FUNCTION then
-> starts the cycle over. The device can keep bouncing instead of being
-> left down after one retry.
->
-> So the outcome of the reset depends on how NAPI polls and work
-> execution interleave, not on one serialised decision. This is the
-> flag-as-synchronization pattern that tends to break.
->
-> Would something along these lines work?
->
-> - Stop the pool loop in ibmveth_replenish_task() once mq_hfunc is
->    set.
-> - Schedule the reset only on the false-to-true transition of
->    mq_hfunc.
-> - Make the give-up decision in ibmveth_reset() after dev_close() has
->    quiesced NAPI, so no poll can still be writing mq_hfunc.
->
-> How should the flags be cleared? Clearing them unconditionally in
-> ibmveth_close() also wipes the state the reset path depends on.
-> Should only the reset path, or a user-initiated close, clear them?
+On booke the machine check handler runs with MSR[ME]=0 but a further
+machine check can still be delivered into it. On an e5500 board
+a machine check taken while one was already being handled re-entered
+machine_check_exception(); instrumenting the entry showed repeated
+entries with MSR[ME]=0. Whether the checkstop happens is platform and
+firmware dependent, and nothing in the booke path is prepared for the
+check being delivered again.
 
+Worse, the booke machine check prolog reloads r1 to the same slot at the
+top of the machine check stack on every kernel-mode entry, so a nested
+check overwrites the frame that is still in use instead of growing the
+stack.
 
-Yes, that interleaving is possible if
-H_ADD_LOGICAL_LAN_BUFFERS_QUEUE returns H_FUNCTION after probe has
-enabled multi-queue mode, and more than one replenish path queues the
-reset work.
+Detect that from the interrupted stack pointer and go down through
+nmi_panic(), which sets up panic state and flushes pending console
+output, instead of re-entering the handler. Do not print anything before
+nmi_panic(), as the console lock may be held. nmi_panic() is not
+__noreturn, so stop the CPU if it returns.
 
-That condition should not happen on PowerVM. Once the partition uses
-multi-queue, PowerVM blocks migration to a host without multi-queue
-support, so the MQ buffer-add hcall should not disappear underneath the
-driver. If firmware did return H_FUNCTION anyway, the failure mode here
-is repeated resets, not memory corruption or data corruption.
+44x takes machine checks on a different stack depending on the core:
+non-440A cores (e.g. 440EP) route IVOR1 through the critical exception
+vector (0x200) and use critirq_ctx[], while 440A variants move IVOR1 to
+the dedicated machine check vector (0x210) and use mcheckirq_ctx[].
+IS_CRITICAL_EXC() tells them apart.
 
-The state machine can still be tightened: stop the pool loop once
-mq_hfunc is set, schedule the reset only on the false-to-true
-transition, and make the give-up decision after dev_close() has stopped
-NAPI. I can send that as a follow-up.
+This only covers a check taken from kernel mode. A check taken from
+user mode runs on the task stack, so a further check over it is not
+detected here; that case does not overwrite the frame, it only recurses
+on the task stack.
 
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+v3:
+- Fix sashiko issues.
+- Also fix 44x.
+-v2: https://lore.kernel.org/all/20261204024105.3734496-1-ruanjinjie@huawei.com/
+v2:
+- Fix sashiko issues.
+- v1: https://lore.kernel.org/all/20261203091314.3662523-1-ruanjinjie@huawei.com/
+Link: https://sashiko.dev/#/patchset/20261203091314.3662523-1-ruanjinjie%40huawei.com
+---
+ arch/powerpc/kernel/traps.c | 52 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-Thanks,
-
-Mingming
+diff --git a/arch/powerpc/kernel/traps.c b/arch/powerpc/kernel/traps.c
+index 3a8f5416e3f6..4b102589167f 100644
+--- a/arch/powerpc/kernel/traps.c
++++ b/arch/powerpc/kernel/traps.c
+@@ -804,6 +804,49 @@ void die_mce(const char *str, struct pt_regs *regs, long err)
+ 	die(str, regs, err);
+ }
+ 
++/*
++ * A machine check that interrupted code already running on the machine
++ * check stack is nested: the prolog would overwrite the frame still in use.
++ * User mode never runs there. A check from user mode runs on the task stack
++ * instead, so a nested check over it is not detected here; that one does not
++ * overwrite the frame, it only recurses on the task stack.
++ */
++#ifdef CONFIG_BOOKE
++static bool machine_check_is_nested(struct pt_regs *regs)
++{
++	unsigned long sp = regs->gpr[1];
++	unsigned long stack;
++	int cpu;
++
++	if (user_mode(regs))
++		return false;
++
++#if defined(CONFIG_PPC_BOOK3E_64) || !defined(CONFIG_SMP)
++	cpu = raw_smp_processor_id();
++#else
++	/* 32-bit SMP BookE indexes these stacks by the hw CPU id (PIR). */
++	cpu = hard_smp_processor_id();
++#endif
++
++	/*
++	 * Non-440A 44x cores (e.g., 440EP) take machine checks through the
++	 * critical exception vector (0x200) on critirq_ctx[], whereas 440A
++	 * variants move IVOR1 to the dedicated vector (0x210) on
++	 * mcheckirq_ctx[].
++	 */
++#ifdef CONFIG_44x
++	if (IS_CRITICAL_EXC(regs))
++		stack = (unsigned long)critirq_ctx[cpu];
++	else
++#endif
++		stack = (unsigned long)mcheckirq_ctx[cpu];
++
++	return stack && sp >= stack && sp < stack + THREAD_SIZE;
++}
++#else
++static bool machine_check_is_nested(struct pt_regs *regs) { return false; }
++#endif
++
+ /*
+  * BOOK3S_64 does not usually call this handler as a non-maskable interrupt
+  * (it uses its own early real-mode handler to handle the MCE proper
+@@ -818,6 +861,15 @@ static void __machine_check_exception(struct pt_regs *regs)
+ 
+ 	inc_irq_stat_and_enable(IRQ_COUNT_MCE);
+ 
++	if (machine_check_is_nested(regs)) {
++#ifdef CONFIG_PPC_E500
++		nmi_panic(regs, "Nested machine check (MCSR=%lx)", mfspr(SPRN_MCSR));
++#else
++		nmi_panic(regs, "Nested machine check");
++#endif
++		nmi_panic_self_stop(regs);	/* nmi_panic() may return */
++	}
++
+ 	add_taint(TAINT_MACHINE_CHECK, LOCKDEP_NOW_UNRELIABLE);
+ 
+ 	/* See if any machine dependent calls. In theory, we would want
+-- 
+2.34.1
 
 
