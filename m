@@ -2,50 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4130606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 06:39:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246E0606A326
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 06:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKrHOG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqJIO9zu
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjXWd3jSbz2xlh;
-	Mon, 07 Dec 2026 17:39:25 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796625565;
-	cv=none; b=lVye1XKck0kt/9kOAFCRsd2RxuhhZ8XkKQpYB1sqH3VxdsR1DQhmQR9hXhnO0K6b+gyQBeCp/v32RcXkf3v9jxTUvvrStmiB6U4H1NKNZk7t+/6ge7+O7vVAPYB6h3/ZzQMokH8bPoO1rnYIKLuqJsUB7J1gNNHT0nBtW/PvGVWrzZy93jLDAsFs3zrKmkreXDUH0RX+ESZwhhGaFQFXQbMRrfo0aCp5zZ82X84LQxqGWBmzUvEwYEnEOkC87U8SD8VNDLG3xvaeQ8WYanQX1IRA2lqciEwAVBxbGXJnCTaKbJ7oIPXbMXWJGoIDrrnpGOOjdILRceR/CzlR81RjdA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjXbN6C6mz2xlh;
+	Mon, 07 Dec 2026 17:42:40 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796625760;
+	cv=none; b=hPT62z6zl1Eb3JelqZW8YKiQGxu6Nu5Yan3IXqH9s3z/b93l4aRkCaYoj2Xg8qwFY47yKTDn/EZL65+KWwgFHsuydcKXT02Bk29e9hNtF1n1TsLALm15D4jOFI/12G8PEDLSaosAFGZuTPPk6NiW8oqYat3eq2B6L6tyTOQd0gdVuefgBeL8Ar9Bvxxh8Jm5wM1AwVlsLOMMoXgj4KwlrT6nQkTQ9UerX9ynDDT+IVYQ9PVArE3QG6qchPVF8onMvLdPISRgTgfj/ikxpQAbEnHwNF2jvDYa9ilWgMXaxEYUhSpeW876+i76qLkCKqtBdAcZk3z29/+khXZeEvZ9fw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796625565; c=relaxed/relaxed;
-	bh=Fom4VV0rbBGDbu372Skl+1Gs0Z/ntzUMaDoVR7WJYAg=;
-	h=Message-ID:Date:MIME-Version:Subject:To:References:From:
-	 In-Reply-To:Content-Type; b=A/NSBd6fRcYh4ik0mc+KwfXepo4v1G48BMzswoTiFYyRnT4v3aF1jBrFlgFJxcZcLFivtn/M3vslv75Jd/aI+BX7sRP2k7WowvxrMs7x08IuoBZqZ4BKIGxHcWI5pEUWB8gmmpYcJRLGd9EzEM8sZYq1iaO6nmPw/qff8ehgGRYJIhuV30GShp4wJQzdR788E2onofYXsYKBLsMtv20jTIYeOpJPHoUJxG/QNjVKhAJRVtfCmtTtGgYCs2DhqmwoU3ymiw0RJD1XdJahiwP39jvaNSb2ZeZjFEk43RD5X1PjPED3UJGJZTn+W3dwArow2MLz8vqpg+egnLpbJkCwEg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKrHOG; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796625760; c=relaxed/relaxed;
+	bh=fqlFaeaGOlZg0J2htee29t1trP2Zg9hrI4PDrKKX5tA=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=fay+lRleE+tLrwBrImFACx91NUyYmtQ7s2VUcQ9QFPkZ9UCDRsXRb/G7mLvqN5tl3argiHEjBymzHrTuyRCbqmRdOsDSEWZ6Ww6L0tyf8eYHiIOajiMmHZIkxVZHuISkD8sugbkYGexcyaPNrYYX54j9fcNiFKplcywji09LkJA8lRtHAMt1XAyWktZFBNWUEwzlsBWmMT8wgO/xh6IHvhyxUjKLoH3hDn0Y0cx42u8Ce6LM1iniRVIVKsd+dFJ9RBkDM+z9ve7Fhe2lID3MiHuQVZ8Dh/ln0pZ8y4IdkJC+W1QZhHTqiaEoCryQOgYYJ5LAcR/m6M/5S+X8mFUAzQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqJIO9zu; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKrHOG;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqJIO9zu;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjXWc3xcxz2xNC
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 17:39:24 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjXbM0dQ1z2xNC
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 17:42:39 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 76A9943F11;
-	Mon,  7 Dec 2026 06:39:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1A91F00936;
-	Mon,  7 Dec 2026 06:39:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AD9E060106;
+	Mon,  7 Dec 2026 06:42:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A195D1F0093B;
+	Mon,  7 Dec 2026 06:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796625562;
-	bh=Fom4VV0rbBGDbu372Skl+1Gs0Z/ntzUMaDoVR7WJYAg=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=l2xKrHOGQ6DwqnSU0LtT/xQC8eEdEqVfYWlgooY/xMV+cuMkicLEBPdM/ofGkLamS
-	 iV9AeWxoY0inhqGYdMykxeQrgkadUpjVilFeRdKixsOer/JgbFhzNQ4ORXQ8fDI4xr
-	 XY8BIAmA8cs4jckDiPYBOMr4smfVavRrrV0r+NEQ6b+T5A5eGQsBUCO1DoZ5U624GF
-	 5XtFIah2wpKGc536Om+CH3dkq0cGJvZBIIi6iefZIlnNhtDahYRoTbUPvk6i1CLXD3
-	 0tlf2V5sWbU6QH+1f96qV9kNUfjnWh/XvkSrdYlMW6VxRspup5dKlbSidIf0qJvlL9
-	 e45vZ5f/mrmiw==
-Message-ID: <68c69b8f-8b68-42b9-a977-d8f067491735@kernel.org>
-Date: Mon, 7 Dec 2026 07:39:18 +0100
+	s=k20260515; t=1796625756;
+	bh=fqlFaeaGOlZg0J2htee29t1trP2Zg9hrI4PDrKKX5tA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DqJIO9zup+NPnTvtTTlRpVmMPZvJNGWZtgOU9DYJgDIpT/xv8kTKoITAF8ANV98Dc
+	 dZhVOyPCsUdQfarGkIR1KPhmEkH5stCSWJrVshskwq8WBAEHDCV5dz5roZ/J5F9LUm
+	 HFUNJfhtf4XY2kORIrWjs2d8WJvSb51r+5V1bPZvZS9gsl6DxrOA8pU3bb0/1rrt4+
+	 OW2hEDRgeyu9WzXEsn56l1A1r24eAYI2+ftDt4yHQEyqdOrAO5H6op9RB/w+ghPBje
+	 /Hiwsu5KPxWT1UVaD0DRGLNsXxJHIxwszCumxcWsj3IFKHlnLHldep4p2RCkkVqA9c
+	 VaoC1qhCwUXMg==
+Message-ID: <07f3aae8-bc8d-4ae2-896c-41570da14368@kernel.org>
+Date: Mon, 7 Dec 2026 07:42:20 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,213 +60,370 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] powerpc: {include,lib}: replace GPLv2 license headers
- with SPDX-License-Identifier
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+Subject: Re: [PATCH] treewide: fix typo "accomodate"
+To: Yiyu Zhou <yiyu@yiyuzhou.io>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
  Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
  "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
  Shrikanth Hegde <sshegde@linux.ibm.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- =?UTF-8?Q?Miquel_Sabat=C3=A9_Sol=C3=A0?= <mikisabate@gmail.com>,
- linuxppc-dev@lists.ozlabs.org
-References: <20261206214031.196317-1-enelsonmoore@gmail.com>
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Sunil Goutham
+ <sgoutham@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Ratheesh Kannoth <rkannoth@marvell.com>, Geetha sowjanya
+ <gakula@marvell.com>, Subbaraya Sundeep <sbhatta@marvell.com>,
+ Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Francesco Dolcini <francesco@dolcini.it>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Nilesh Javali <njavali@marvell.com>,
+ GR-QLogic-Storage-Upstream@marvell.com, Theodore Ts'o <tytso@mit.edu>,
+ Jan Kara <jack@suse.cz>, Trond Myklebust <trondmy@kernel.org>,
+ Anna Schumaker <anna@kernel.org>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Kees Cook <kees@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-net-drivers@amd.com, linux-wireless@vger.kernel.org,
+ linux-scsi@vger.kernel.org, linux-ext4@vger.kernel.org,
+ linux-nfs@vger.kernel.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+References: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
 Content-Language: fr-FR
 From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261206214031.196317-1-enelsonmoore@gmail.com>
+In-Reply-To: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,T_PDS_OTHER_BAD_TLD,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-Le 06/12/2026 à 22:40, Ethan Nelson-Moore a écrit :
-> Several files in arch/powerpc/{include,lib} contain GPLv2 boilerplate
-> text in their header comments. Replace this text with
-> SPDX-License-Identifier comments. Also take the opportunity to fix a
-> few formatting issues noticed while reviewing these changes, and remove
-> the (outdated) file path from the header of one file, which is bad form.
+Le 07/12/2026 à 02:22, Yiyu Zhou a écrit :
+> [Vous ne recevez pas souvent de courriers de yiyu@yiyuzhou.io. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
 > 
-> These changes were largely scripted.
+> Correct "accomodate", "accomodated" and "accomodation" to their proper
+> spellings. scripts/spelling.txt already lists this typo for checkpatch.
 > 
+> All changes are in comments. The copy of include/uapi/linux/elf.h under
+> tools/ is left alone, as tools/include/uapi/README asks; the perf tools
+> maintainers sync it separately.
+> Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
 
-Licence changes must be copied to Thomas Gleixner <tglx@kernel.org> and 
-Greg Kroah-Hartman <gregkh@linuxfoundation.org> and 
-linux-spdx@vger.kernel.org
+What is the real added value of such a splat ?
 
-See https://elixir.bootlin.com/linux/v7.4-rc2/source/MAINTAINERS#L15351
+It will only introduce a churn and make use of 'git blame' more painful.
 
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+
 > ---
->   arch/powerpc/include/asm/edac.h        | 7 +++----
->   arch/powerpc/include/asm/ehv_pic.h     | 5 +----
->   arch/powerpc/include/asm/kgdb.h        | 8 +++-----
->   arch/powerpc/include/asm/mpc52xx.h     | 5 +----
->   arch/powerpc/include/asm/mpc52xx_psc.h | 8 +-------
->   arch/powerpc/include/asm/rheap.h       | 8 ++------
->   arch/powerpc/lib/rheap.c               | 7 +++----
->   7 files changed, 14 insertions(+), 34 deletions(-)
+>   arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
+>   drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
+>   drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
+>   drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
+>   drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
+>   drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
+>   drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
+>   drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
+>   drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
+>   drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
+>   drivers/scsi/atp870u.c                                | 2 +-
+>   drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
+>   fs/jbd2/transaction.c                                 | 2 +-
+>   fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
+>   include/linux/i2c-atr.h                               | 2 +-
+>   include/linux/time64.h                                | 2 +-
+>   include/uapi/linux/elf.h                              | 2 +-
+>   lib/rcuref.c                                          | 2 +-
+>   18 files changed, 22 insertions(+), 22 deletions(-)
 > 
-> diff --git a/arch/powerpc/include/asm/edac.h b/arch/powerpc/include/asm/edac.h
-> index 5571e23d253e..5a0a4c3883d7 100644
-> --- a/arch/powerpc/include/asm/edac.h
-> +++ b/arch/powerpc/include/asm/edac.h
-> @@ -1,13 +1,12 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
->   /*
->    * PPC EDAC common defs
+> diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
+> index ab2a80e59011..dac0ce89b4af 100644
+> --- a/arch/powerpc/mm/book3s64/hash_native.c
+> +++ b/arch/powerpc/mm/book3s64/hash_native.c
+> @@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
+>           * We need 14 to 65 bits of va for a tlibe of 4K page
+>           * With vpn we ignore the lower VPN_SHIFT bits already.
+>           * And top two bits are already ignored because we can
+> -        * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+> +        * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+>           * of 12.
+>           */
+>          va = vpn << VPN_SHIFT;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+> index f8ad4688c58f..a196f37b549a 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+> @@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
+>    * Ensure that the VCPU BO has a 32-bit GPU address,
+>    * or return an error code when that isn't possible.
 >    *
->    * Author: Dave Jiang <djiang@mvista.com>
+> - * To accomodate that, we put GART to the LOW address range
+> + * To accommodate that, we put GART to the LOW address range
+>    * and reserve some GART pages where we map the VCPU BO,
+>    * so that it gets a 32-bit address.
 >    *
-> - * 2007 (c) MontaVista Software, Inc. This file is licensed under
-> - * the terms of the GNU General Public License version 2. This program
-> - * is licensed "as is" without any warranty of any kind, whether express
-> - * or implied.
-> + * 2007 (c) MontaVista Software, Inc.
+> diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+> index 72fc28feefb2..ff2da754ff40 100644
+> --- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+> +++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+> @@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
+>          cw4.region.top = cw4.region.base + mail_fb->size;
+> 
+>          /**
+> -        * Doubled the mailbox region to accomodate inbox and outbox.
+> +        * Doubled the mailbox region to accommodate inbox and outbox.
+>           * Note: Currently, currently total mailbox size is 16KB. It is split
+>           * equally into 8KB between inbox and outbox. If this config is
+>           * changed, then uncached base address configuration of outbox1
+> diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
+> index 54880e5d5256..6cd95f87ca3f 100644
+> --- a/drivers/gpu/drm/tegra/hdmi.c
+> +++ b/drivers/gpu/drm/tegra/hdmi.c
+> @@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
+> 
+>          /*
+>           * Tegra30 and later use a slightly modified version of the register
+> -        * layout to accomodate for changes related to supporting HDA as the
+> +        * layout to accommodate for changes related to supporting HDA as the
+>           * audio input source for HDMI. The source select field has moved to
+>           * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
+>           * per block fields remain in the AUDIO_CNTRL0 register.
+> diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+> index 3ffa672ca29f..8e5a7756f8ab 100644
+> --- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+> +++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+> @@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
+>   {
+>          struct pgcache *pgcache = NULL;
+> 
+> -       /* Check if request can be accomodated in previous allocated page.
+> +       /* Check if request can be accommodated in previous allocated page.
+>           * But in XDP mode only one buffer per page is permitted.
+>           */
+>          if (!rbdr->is_xdp && nic->rb_page &&
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+> index fa4ea1258d29..3ff613f6d3c9 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+> @@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
+>          /* If programmable channels are present then configure
+>           * channels such that all channel numbers are contiguous
+>           * leaving no holes. This way the new CPT channels can be
+> -        * accomodated. The order of channel numbers assigned is
+> +        * accommodated. The order of channel numbers assigned is
+>           * LBK, SDP, CGX and CPT. Also the base channel number
+>           * of a block must be multiple of number of channels
+>           * of the block.
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> index 199723d5ec94..5505bb0a8c72 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> @@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
+>                  return 0;
+>          }
+> 
+> -       /* Get free SCHQ count and check if request can be accomodated */
+> +       /* Get free SCHQ count and check if request can be accommodated */
+>          if (hw->cap.nix_fixed_txschq_mapping) {
+>                  nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
+>                  schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
+> @@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
+>          mutex_lock(&rvu->rsrc_lock);
+> 
+>          /* Check if request is valid as per HW capabilities
+> -        * and can be accomodated.
+> +        * and can be accommodated.
+>           */
+>          for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
+>                  rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> index 7fadd0e1329c..0124d1ea09f0 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> @@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+>           * - If reference entry is not in hprio zone then
+>           *      search range: ref_entry to end.
+>           * - If reference entry is in hprio zone and if
+> -        *   request can be accomodated in non-hprio zone then
+> +        *   request can be accommodated in non-hprio zone then
+>           *      search range: 'start of middle zone' to 'end'
+>           * - else search in reverse, so that less number of hprio
+>           *   zone entries are allocated.
+> @@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+>           * - If reference entry is not in lprio zone then
+>           *      search range: 0 to ref_entry.
+>           * - If reference entry is in lprio zone and if
+> -        *   request can be accomodated in middle zone then
+> +        *   request can be accommodated in middle zone then
+>           *      search range: 'hprio_end' to 'lprio_start'
+>           */
+> 
+> @@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
+>          hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
+>          fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
+> 
+> -       /* Check if request can be accomodated in the middle zone */
+> +       /* Check if request can be accommodated in the middle zone */
+>          if (fcnt > req->count) {
+>                  start = mcam->hprio_end;
+>                  end = mcam->lprio_start;
+> diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+> index b81b0aa460d2..0d91f4f36298 100644
+> --- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+> +++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+> @@ -6861,7 +6861,7 @@
+>   /***********************************/
+>   /* MC_CMD_CLP
+>    * Perform a CLP related operation, see SF-110495-PS for details of CLP
+> - * processing. This command has been extended to accomodate the requirements of
+> + * processing. This command has been extended to accommodate the requirements of
+>    * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
+>    * SF-120509-TC and SF-117282-PS.
 >    */
-> +
->   #ifndef ASM_EDAC_H
->   #define ASM_EDAC_H
->   /*
-> diff --git a/arch/powerpc/include/asm/ehv_pic.h b/arch/powerpc/include/asm/ehv_pic.h
-> index dc7d48e3ea90..7a50bb424ced 100644
-> --- a/arch/powerpc/include/asm/ehv_pic.h
-> +++ b/arch/powerpc/include/asm/ehv_pic.h
-> @@ -1,11 +1,8 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
->   /*
->    * EHV_PIC private definitions and structure.
->    *
->    * Copyright 2008-2010 Freescale Semiconductor, Inc.
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2.  This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
+> diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
+> index ecbe864b0797..061ee3e2a8ca 100644
+> --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
+> +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
+> @@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
+>    * are filled with payload length and payload type. Then this payload
+>    * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
+>    * Download ready interrupt to FW is deffered if Tx ring is not full and
+> - * additional payload can be accomodated.
+> + * additional payload can be accommodated.
+>    * Caller must ensure tx_param parameter to this function is not NULL.
 >    */
->   #ifndef __EHV_PIC_H__
->   #define __EHV_PIC_H__
-> diff --git a/arch/powerpc/include/asm/kgdb.h b/arch/powerpc/include/asm/kgdb.h
-> index ab5af235832d..efbf53da22f9 100644
-> --- a/arch/powerpc/include/asm/kgdb.h
-> +++ b/arch/powerpc/include/asm/kgdb.h
-> @@ -1,3 +1,4 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
->   /*
->    * The PowerPC (32/64) specific defines / externs for KGDB.  Based on
->    * the previous 32bit and 64bit specific files, which had the following
-> @@ -8,15 +9,12 @@
->    * PPC Mods (C) 2003 John Whitney (john.whitney@timesys.com)
->    * PPC Mods (C) 1998 Michael Tesch (tesch@cs.wisc.edu)
->    *
-> - *
->    * Copyright (C) 1995 David S. Miller (davem@caip.rutgers.edu)
->    * Author: Tom Rini <trini@kernel.crashing.org>
->    *
-> - * 2006 (c) MontaVista Software, Inc. This file is licensed under
-> - * the terms of the GNU General Public License version 2. This program
-> - * is licensed "as is" without any warranty of any kind, whether express
-> - * or implied.
-> + * 2006 (c) MontaVista Software, Inc.
+>   static int
+> diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
+> index c608d22ad2c6..ed00d3625467 100644
+> --- a/drivers/scsi/atp870u.c
+> +++ b/drivers/scsi/atp870u.c
+> @@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
+>                          }
+>          while (1) {
+>          /*
+> -        * The funny division into multiple delays is to accomodate
+> +        * The funny division into multiple delays is to accommodate
+>           * arches like ARM where udelay() multiplies its argument by
+>           * a large number to initialize a loop counter.  To avoid
+>           * overflow, the maximum supported udelay is 2000 microseconds.
+> diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
+> index 88bae1166a24..62e85531a3ce 100644
+> --- a/drivers/scsi/qla2xxx/qla_iocb.c
+> +++ b/drivers/scsi/qla2xxx/qla_iocb.c
+> @@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+> 
+>                  /* Allocate additional continuation packets */
+>                  if (avail_dsds == 0) {
+> -                       /* Continuation type 1 IOCB can accomodate
+> +                       /* Continuation type 1 IOCB can accommodate
+>                           * 5 DSDS
+>                           */
+>                          cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+> @@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+> 
+>                  /* Allocate additional continuation packets */
+>                  if (avail_dsds == 0) {
+> -                       /* Continuation type 1 IOCB can accomodate
+> +                       /* Continuation type 1 IOCB can accommodate
+>                           * 5 DSDS
+>                           */
+>                          cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+> diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+> index 85d84d909f78..505a65ac3970 100644
+> --- a/fs/jbd2/transaction.c
+> +++ b/fs/jbd2/transaction.c
+> @@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
+>    * Note: because j_state_lock may be dropped depending on the return
+>    * value, we need to fake out sparse so ti doesn't complain about a
+>    * locking imbalance.  Callers of add_transaction_credits will need to
+> - * make a similar accomodation.
+> + * make a similar accommodation.
 >    */
-> +
->   #ifdef __KERNEL__
->   #ifndef __POWERPC_KGDB_H__
->   #define __POWERPC_KGDB_H__
-> diff --git a/arch/powerpc/include/asm/mpc52xx.h b/arch/powerpc/include/asm/mpc52xx.h
-> index d7ffbd06797d..896e1e178403 100644
-> --- a/arch/powerpc/include/asm/mpc52xx.h
-> +++ b/arch/powerpc/include/asm/mpc52xx.h
-> @@ -1,13 +1,10 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
->   /*
->    * Prototypes, etc. for the Freescale MPC52xx embedded cpu chips
->    * May need to be cleaned as the port goes on ...
+>   static int add_transaction_credits(journal_t *journal, int blocks,
+>                                     int rsv_blocks)
+> diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+> index 5c289737366f..f3b76c1f87ef 100644
+> --- a/fs/nfs/flexfilelayout/flexfilelayout.c
+> +++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+> @@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
+>    * I.e., kerberos is not supported to the DSes, so no pricipals.
 >    *
->    * Copyright (C) 2004-2005 Sylvain Munaut <tnt@246tNt.com>
->    * Copyright (C) 2003 MontaVista, Software, Inc.
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
+>    * That means that one common function will suffice, but when
+> - * principals are added, this should be split to accomodate
+> + * principals are added, this should be split to accommodate
+>    * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
 >    */
->   
->   #ifndef __ASM_POWERPC_MPC52xx_H__
-> diff --git a/arch/powerpc/include/asm/mpc52xx_psc.h b/arch/powerpc/include/asm/mpc52xx_psc.h
-> index ec995b289280..2753430d4195 100644
-> --- a/arch/powerpc/include/asm/mpc52xx_psc.h
-> +++ b/arch/powerpc/include/asm/mpc52xx_psc.h
-> @@ -1,11 +1,9 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
->   /*
-> - * include/asm-ppc/mpc52xx_psc.h
-> - *
->    * Definitions of consts/structs to drive the Freescale MPC52xx OnChip
->    * PSCs. Theses are shared between multiple drivers since a PSC can be
->    * UART, AC97, IR, I2S, ... So this header is in asm-ppc.
->    *
-> - *
->    * Maintainer : Sylvain Munaut <tnt@246tNt.com>
->    *
->    * Based/Extracted from some header of the 2.4 originally written by
-> @@ -13,10 +11,6 @@
->    *
->    * Copyright (C) 2004 Sylvain Munaut <tnt@246tNt.com>
->    * Copyright (C) 2003 MontaVista, Software, Inc.
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
+>   static int
+> diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
+> index b52a7b9ec536..3f4d5dca5394 100644
+> --- a/include/linux/i2c-atr.h
+> +++ b/include/linux/i2c-atr.h
+> @@ -24,7 +24,7 @@ struct i2c_atr;
+>    * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
+>    *                    Mappings will only be added or removed as a result of
+>    *                    devices being added or removed from a child bus.
+> - *                    The ATR pool will have to be big enough to accomodate all
+> + *                    The ATR pool will have to be big enough to accommodate all
+>    *                    devices expected to be added to the child buses.
+>    * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
 >    */
->   
->   #ifndef __ASM_MPC52xx_PSC_H__
-> diff --git a/arch/powerpc/include/asm/rheap.h b/arch/powerpc/include/asm/rheap.h
-> index 8e83703d6736..f4b64d46fd25 100644
-> --- a/arch/powerpc/include/asm/rheap.h
-> +++ b/arch/powerpc/include/asm/rheap.h
-> @@ -1,14 +1,10 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
->   /*
-> - * include/asm-ppc/rheap.h
-> - *
->    * Header file for the implementation of a remote heap.
+> diff --git a/include/linux/time64.h b/include/linux/time64.h
+> index 9934331c7b86..49f8f25e4644 100644
+> --- a/include/linux/time64.h
+> +++ b/include/linux/time64.h
+> @@ -36,7 +36,7 @@ struct itimerspec64 {
+>    * Limits for settimeofday():
 >    *
->    * Author: Pantelis Antoniou <panto@intracom.gr>
->    *
-> - * 2004 (c) INTRACOM S.A. Greece. This file is licensed under
-> - * the terms of the GNU General Public License version 2. This program
-> - * is licensed "as is" without any warranty of any kind, whether express
-> - * or implied.
-> + * 2004 (c) INTRACOM S.A. Greece.
+>    * To prevent setting the time close to the wraparound point time setting
+> - * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
+> + * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
+>    * should be really sufficient, which means the cutoff is 2232. At that
+>    * point the cutoff is just a small part of the larger problem.
 >    */
->   
->   #ifndef __ASM_PPC_RHEAP_H__
-> diff --git a/arch/powerpc/lib/rheap.c b/arch/powerpc/lib/rheap.c
-> index d6d72719801b..92a32a3528c8 100644
-> --- a/arch/powerpc/lib/rheap.c
-> +++ b/arch/powerpc/lib/rheap.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
+> diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
+> index ee30dcd80901..91995dbd3ad3 100644
+> --- a/include/uapi/linux/elf.h
+> +++ b/include/uapi/linux/elf.h
+> @@ -408,7 +408,7 @@ typedef struct elf64_shdr {
+>   #define NT_AUXV                6
 >   /*
->    * A Remote Heap.  Remote means that we don't touch the memory that the
->    * heap points to. Normal heap implementations use the memory they manage
-> @@ -7,11 +8,9 @@
->    *
->    * Author: Pantelis Antoniou <panto@intracom.gr>
->    *
-> - * 2004 (c) INTRACOM S.A. Greece. This file is licensed under
-> - * the terms of the GNU General Public License version 2. This program
-> - * is licensed "as is" without any warranty of any kind, whether express
-> - * or implied.
-> + * 2004 (c) INTRACOM S.A. Greece.
+>    * Note to userspace developers: size of NT_SIGINFO note may increase
+> - * in the future to accomodate more fields, don't assume it is fixed!
+> + * in the future to accommodate more fields, don't assume it is fixed!
 >    */
-> +
->   #include <linux/types.h>
->   #include <linux/errno.h>
->   #include <linux/kernel.h>
+>   #define NN_SIGINFO      "CORE"
+>   #define NT_SIGINFO      0x53494749
+> diff --git a/lib/rcuref.c b/lib/rcuref.c
+> index 5bd726b71e39..6e7aa8dea2c3 100644
+> --- a/lib/rcuref.c
+> +++ b/lib/rcuref.c
+> @@ -147,7 +147,7 @@
+>    * All reference count increment/decrement operations are unconditional and
+>    * only verified after the fact. This optimizes for the good case and takes
+>    * the occasional race vs. a dead or already saturated refcount into
+> - * account. The saturation and dead zones are large enough to accomodate
+> + * account. The saturation and dead zones are large enough to accommodate
+>    * for that.
+>    *
+>    * Memory ordering
+> --
+> 2.56.1
+> 
+> 
 
 
