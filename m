@@ -2,50 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4103E606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 06:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4130606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 06:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8XdE/Zb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKrHOG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjXW574hBz2xlh;
-	Mon, 07 Dec 2026 17:38:57 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796625537;
-	cv=none; b=X1Iy36PVwYqWtOHWAKh3DezA6yjgF5vYDQlRe8hR4xPunmffOOMP4/5prcUm/xF6jO+l9f9Ip1Litms0DK5HX2rTOqpRKFDOo6XaAZZydFAZeZYGiJZtQZ1XGLfguun/wMCmrJAu3f31iBmqMdU29pip7eOzvjHfSkx+TVFd8G79K8LDGKPhPiRuwPHMySixIKs2MjYGirAiq/a6IkvzbdKW2S2GB0rFczf/DWbYmHvd3IO4CKVNKQGfyfR7TYnX0dlCa3ypm/AJ5EKIYT2XKFLSC+RhKSkG8fo0HiklrTygMOPVkUIe8g05iD9i+gCil/b/f+c1Xx7j7elyTaDH1g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjXWd3jSbz2xlh;
+	Mon, 07 Dec 2026 17:39:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796625565;
+	cv=none; b=lVye1XKck0kt/9kOAFCRsd2RxuhhZ8XkKQpYB1sqH3VxdsR1DQhmQR9hXhnO0K6b+gyQBeCp/v32RcXkf3v9jxTUvvrStmiB6U4H1NKNZk7t+/6ge7+O7vVAPYB6h3/ZzQMokH8bPoO1rnYIKLuqJsUB7J1gNNHT0nBtW/PvGVWrzZy93jLDAsFs3zrKmkreXDUH0RX+ESZwhhGaFQFXQbMRrfo0aCp5zZ82X84LQxqGWBmzUvEwYEnEOkC87U8SD8VNDLG3xvaeQ8WYanQX1IRA2lqciEwAVBxbGXJnCTaKbJ7oIPXbMXWJGoIDrrnpGOOjdILRceR/CzlR81RjdA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796625537; c=relaxed/relaxed;
-	bh=gBquT+0UlZcOkW04SI93IF7nogClG0hU0kbOrlqQqz8=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=fhoEhfz5CP0w/QXrBPS00nNvnFA+NaIvbqtkmo3oIswcjlBj6XKzSR/AiULf4vR+udhDlXYTKvr4gCF8dGz93eyjr9gJkIA+xVcZxWzF7KkXbj9IdwLJzEF9FiySJsruf6QRY4g1vsWGpqtg3qjtEzXqHTNWKaSKRJ4qxGhmkHs1fkz6RjxvGJvMvUUvehGhtSoG2sbQhftWIxXGm1Fr/XLMipLd0IToH7yh9SCAf7OGCB3HQPOtbnnhLDWpZwujT8tUA8SfMnt6TfWXr2MVi3U90WfecLNVkBFbBL9qEQgu9UEDrwudln7XMfFgiKk7AZZNsMHVBUkBbbjoF4TCFg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8XdE/Zb; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796625565; c=relaxed/relaxed;
+	bh=Fom4VV0rbBGDbu372Skl+1Gs0Z/ntzUMaDoVR7WJYAg=;
+	h=Message-ID:Date:MIME-Version:Subject:To:References:From:
+	 In-Reply-To:Content-Type; b=A/NSBd6fRcYh4ik0mc+KwfXepo4v1G48BMzswoTiFYyRnT4v3aF1jBrFlgFJxcZcLFivtn/M3vslv75Jd/aI+BX7sRP2k7WowvxrMs7x08IuoBZqZ4BKIGxHcWI5pEUWB8gmmpYcJRLGd9EzEM8sZYq1iaO6nmPw/qff8ehgGRYJIhuV30GShp4wJQzdR788E2onofYXsYKBLsMtv20jTIYeOpJPHoUJxG/QNjVKhAJRVtfCmtTtGgYCs2DhqmwoU3ymiw0RJD1XdJahiwP39jvaNSb2ZeZjFEk43RD5X1PjPED3UJGJZTn+W3dwArow2MLz8vqpg+egnLpbJkCwEg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKrHOG; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8XdE/Zb;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKrHOG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjXW50Dl2z2xNC
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 17:38:57 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjXWc3xcxz2xNC
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 17:39:24 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B2BBB44326;
-	Mon,  7 Dec 2026 06:38:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C6B1F00A10;
-	Mon,  7 Dec 2026 06:38:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 76A9943F11;
+	Mon,  7 Dec 2026 06:39:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1A91F00936;
+	Mon,  7 Dec 2026 06:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796625534;
-	bh=gBquT+0UlZcOkW04SI93IF7nogClG0hU0kbOrlqQqz8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=l8XdE/Zb5U+6wwaI1apXJ4cw3c3AyfUFQRl+IrRRereflwturOO9mvRcvzvXANlpp
-	 nRyyBFk81J19ub1r/VQ0Aks2H2C3L8d445b5YPFdIx+1u5WBu0oKnXUwjkRpCJAuvf
-	 GGckiYXGafrSo0wpQUgoQIYtW6/HmVwRKS1m8eEtdApSMVj7Lp0z/JOrCo7WJl91/A
-	 jSGVM7uPgmKGLgafP0eAPj6WA4SKmbEu9utp00aprb9f97/cWPC1Ig9esk9SqIeaQu
-	 PUBKJgIeQx84jbMlnudq1LK6MDvyPhkP4H7B2Rf86G/vvmidHDnq2DY82NNuQ3lqo1
-	 rZei4/iik9HOQ==
-Message-ID: <320cf395-0c2f-4d0f-a0da-b81a0fbc14ec@kernel.org>
-Date: Mon, 7 Dec 2026 07:38:50 +0100
+	s=k20260515; t=1796625562;
+	bh=Fom4VV0rbBGDbu372Skl+1Gs0Z/ntzUMaDoVR7WJYAg=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=l2xKrHOGQ6DwqnSU0LtT/xQC8eEdEqVfYWlgooY/xMV+cuMkicLEBPdM/ofGkLamS
+	 iV9AeWxoY0inhqGYdMykxeQrgkadUpjVilFeRdKixsOer/JgbFhzNQ4ORXQ8fDI4xr
+	 XY8BIAmA8cs4jckDiPYBOMr4smfVavRrrV0r+NEQ6b+T5A5eGQsBUCO1DoZ5U624GF
+	 5XtFIah2wpKGc536Om+CH3dkq0cGJvZBIIi6iefZIlnNhtDahYRoTbUPvk6i1CLXD3
+	 0tlf2V5sWbU6QH+1f96qV9kNUfjnWh/XvkSrdYlMW6VxRspup5dKlbSidIf0qJvlL9
+	 e45vZ5f/mrmiw==
+Message-ID: <68c69b8f-8b68-42b9-a977-d8f067491735@kernel.org>
+Date: Mon, 7 Dec 2026 07:39:18 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,18 +60,19 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] powerpc: platforms: replace GPLv2 license headers with
- SPDX-License-Identifier
+Subject: Re: [PATCH] powerpc: {include,lib}: replace GPLv2 license headers
+ with SPDX-License-Identifier
 To: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
  Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
  "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: Anatolij Gustschin <agust@denx.de>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Scott Wood <oss@buserror.net>
-References: <20261206213532.181433-1-enelsonmoore@gmail.com>
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ =?UTF-8?Q?Miquel_Sabat=C3=A9_Sol=C3=A0?= <mikisabate@gmail.com>,
+ linuxppc-dev@lists.ozlabs.org
+References: <20261206214031.196317-1-enelsonmoore@gmail.com>
 Content-Language: fr-FR
 From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261206213532.181433-1-enelsonmoore@gmail.com>
+In-Reply-To: <20261206214031.196317-1-enelsonmoore@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -84,12 +85,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-Le 06/12/2026 à 22:35, Ethan Nelson-Moore a écrit :
-> Many files in arch/powerpc/platforms contain GPLv2 boilerplate text in
-> their header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to fix a few formatting issues
-> noticed while reviewing these changes, and remove the file path from
-> the header of one file, which is bad form.
+Le 06/12/2026 à 22:40, Ethan Nelson-Moore a écrit :
+> Several files in arch/powerpc/{include,lib} contain GPLv2 boilerplate
+> text in their header comments. Replace this text with
+> SPDX-License-Identifier comments. Also take the opportunity to fix a
+> few formatting issues noticed while reviewing these changes, and remove
+> the (outdated) file path from the header of one file, which is bad form.
 > 
 > These changes were largely scripted.
 > 
@@ -102,388 +103,170 @@ See https://elixir.bootlin.com/linux/v7.4-rc2/source/MAINTAINERS#L15351
 
 > Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 > ---
->   arch/powerpc/platforms/52xx/efika.c              | 5 +----
->   arch/powerpc/platforms/52xx/mpc52xx_common.c     | 7 +------
->   arch/powerpc/platforms/52xx/mpc52xx_pci.c        | 5 +----
->   arch/powerpc/platforms/52xx/mpc52xx_pic.c        | 7 +------
->   arch/powerpc/platforms/85xx/ksi8560.c            | 7 ++-----
->   arch/powerpc/platforms/85xx/p1022_ds.c           | 5 +----
->   arch/powerpc/platforms/85xx/p1022_rdk.c          | 5 +----
->   arch/powerpc/platforms/8xx/ep88xc.c              | 5 +----
->   arch/powerpc/platforms/8xx/mpc86xads.h           | 5 ++---
->   arch/powerpc/platforms/8xx/mpc86xads_setup.c     | 8 ++------
->   arch/powerpc/platforms/8xx/mpc885ads.h           | 5 ++---
->   arch/powerpc/platforms/8xx/mpc885ads_setup.c     | 5 +----
->   arch/powerpc/platforms/8xx/mpc8xx.h              | 5 +----
->   arch/powerpc/platforms/8xx/tqm8xx_setup.c        | 5 +----
->   arch/powerpc/platforms/embedded6xx/linkstation.c | 5 +----
->   arch/powerpc/platforms/embedded6xx/ls_uart.c     | 6 ++----
->   arch/powerpc/platforms/embedded6xx/mpc10x.h      | 7 +++----
->   arch/powerpc/platforms/embedded6xx/storcenter.c  | 5 +----
->   18 files changed, 25 insertions(+), 77 deletions(-)
+>   arch/powerpc/include/asm/edac.h        | 7 +++----
+>   arch/powerpc/include/asm/ehv_pic.h     | 5 +----
+>   arch/powerpc/include/asm/kgdb.h        | 8 +++-----
+>   arch/powerpc/include/asm/mpc52xx.h     | 5 +----
+>   arch/powerpc/include/asm/mpc52xx_psc.h | 8 +-------
+>   arch/powerpc/include/asm/rheap.h       | 8 ++------
+>   arch/powerpc/lib/rheap.c               | 7 +++----
+>   7 files changed, 14 insertions(+), 34 deletions(-)
 > 
-> diff --git a/arch/powerpc/platforms/52xx/efika.c b/arch/powerpc/platforms/52xx/efika.c
-> index a7172f9ebaad..9494b7801c61 100644
-> --- a/arch/powerpc/platforms/52xx/efika.c
-> +++ b/arch/powerpc/platforms/52xx/efika.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
+> diff --git a/arch/powerpc/include/asm/edac.h b/arch/powerpc/include/asm/edac.h
+> index 5571e23d253e..5a0a4c3883d7 100644
+> --- a/arch/powerpc/include/asm/edac.h
+> +++ b/arch/powerpc/include/asm/edac.h
+> @@ -1,13 +1,12 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
 >   /*
->    * Efika 5K2 platform code
->    * Some code really inspired from the lite5200b platform.
+>    * PPC EDAC common defs
 >    *
->    * Copyright (C) 2006 bplan GmbH
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
->    */
->   
->   #include <linux/init.h>
-> diff --git a/arch/powerpc/platforms/52xx/mpc52xx_common.c b/arch/powerpc/platforms/52xx/mpc52xx_common.c
-> index 253421ffb4e5..7844e91c70e6 100644
-> --- a/arch/powerpc/platforms/52xx/mpc52xx_common.c
-> +++ b/arch/powerpc/platforms/52xx/mpc52xx_common.c
-> @@ -1,13 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
-> - *
->    * Utility functions for the Freescale MPC52xx.
+>    * Author: Dave Jiang <djiang@mvista.com>
 >    *
->    * Copyright (C) 2006 Sylvain Munaut <tnt@246tNt.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
-> - *
->    */
->   
->   #undef DEBUG
-> diff --git a/arch/powerpc/platforms/52xx/mpc52xx_pci.c b/arch/powerpc/platforms/52xx/mpc52xx_pci.c
-> index 0ca4401ba781..c4cdb0fc594c 100644
-> --- a/arch/powerpc/platforms/52xx/mpc52xx_pci.c
-> +++ b/arch/powerpc/platforms/52xx/mpc52xx_pci.c
-> @@ -1,13 +1,10 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * PCI code for the Freescale MPC52xx embedded CPU.
->    *
->    * Copyright (C) 2006 Secret Lab Technologies Ltd.
->    *                        Grant Likely <grant.likely@secretlab.ca>
->    * Copyright (C) 2004 Sylvain Munaut <tnt@246tNt.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
->    */
->   
->   #undef DEBUG
-> diff --git a/arch/powerpc/platforms/52xx/mpc52xx_pic.c b/arch/powerpc/platforms/52xx/mpc52xx_pic.c
-> index eb6a4e745c08..f81d8ef77d8b 100644
-> --- a/arch/powerpc/platforms/52xx/mpc52xx_pic.c
-> +++ b/arch/powerpc/platforms/52xx/mpc52xx_pic.c
-> @@ -1,5 +1,5 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
-> - *
->    * Programmable Interrupt Controller functions for the Freescale MPC52xx.
->    *
->    * Copyright (C) 2008 Secret Lab Technologies Ltd.
-> @@ -9,11 +9,6 @@
->    *
->    * Based on the code from the 2.4 kernel by
->    * Dale Farnsworth <dfarnsworth@mvista.com> and Kent Borg.
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
-> - *
->    */
->   
->   /*
-> diff --git a/arch/powerpc/platforms/85xx/ksi8560.c b/arch/powerpc/platforms/85xx/ksi8560.c
-> index 1b6326a4b0f2..58dd8fe88194 100644
-> --- a/arch/powerpc/platforms/85xx/ksi8560.c
-> +++ b/arch/powerpc/platforms/85xx/ksi8560.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * Board setup routines for the Emerson KSI8560
->    *
-> @@ -5,11 +6,7 @@
->    *
->    * Based on mpc85xx_ads.c maintained by Kumar Gala
->    *
-> - * 2008 (c) MontaVista, Software, Inc.  This file is licensed under
-> - * the terms of the GNU General Public License version 2.  This program
+> - * 2007 (c) MontaVista Software, Inc. This file is licensed under
+> - * the terms of the GNU General Public License version 2. This program
 > - * is licensed "as is" without any warranty of any kind, whether express
 > - * or implied.
-> - *
-> + * 2008 (c) MontaVista, Software, Inc.
+> + * 2007 (c) MontaVista Software, Inc.
 >    */
->   
->   #include <linux/stddef.h>
-> diff --git a/arch/powerpc/platforms/85xx/p1022_ds.c b/arch/powerpc/platforms/85xx/p1022_ds.c
-> index adc3a2ee1415..0cb3450d315b 100644
-> --- a/arch/powerpc/platforms/85xx/p1022_ds.c
-> +++ b/arch/powerpc/platforms/85xx/p1022_ds.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
+> +
+>   #ifndef ASM_EDAC_H
+>   #define ASM_EDAC_H
 >   /*
->    * P1022DS board specific routines
+> diff --git a/arch/powerpc/include/asm/ehv_pic.h b/arch/powerpc/include/asm/ehv_pic.h
+> index dc7d48e3ea90..7a50bb424ced 100644
+> --- a/arch/powerpc/include/asm/ehv_pic.h
+> +++ b/arch/powerpc/include/asm/ehv_pic.h
+> @@ -1,11 +1,8 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+>   /*
+>    * EHV_PIC private definitions and structure.
 >    *
-> @@ -10,10 +11,6 @@
->    * This file is taken from the Freescale P1022DS BSP, with modifications:
->    * 2) No AMP support
->    * 3) No PCI endpoint support
+>    * Copyright 2008-2010 Freescale Semiconductor, Inc.
 > - *
 > - * This file is licensed under the terms of the GNU General Public License
 > - * version 2.  This program is licensed "as is" without any warranty of any
 > - * kind, whether express or implied.
 >    */
->   
->   #include <linux/fsl/guts.h>
-> diff --git a/arch/powerpc/platforms/85xx/p1022_rdk.c b/arch/powerpc/platforms/85xx/p1022_rdk.c
-> index 6198299d95b1..135df86af54f 100644
-> --- a/arch/powerpc/platforms/85xx/p1022_rdk.c
-> +++ b/arch/powerpc/platforms/85xx/p1022_rdk.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * P1022 RDK board specific routines
->    *
-> @@ -6,10 +7,6 @@
->    * Author: Timur Tabi <timur@freescale.com>
->    *
->    * Based on p1022_ds.c
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2.  This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
->    */
->   
->   #include <linux/fsl/guts.h>
-> diff --git a/arch/powerpc/platforms/8xx/ep88xc.c b/arch/powerpc/platforms/8xx/ep88xc.c
-> index fc276a29d67f..d91c66bd1259 100644
-> --- a/arch/powerpc/platforms/8xx/ep88xc.c
-> +++ b/arch/powerpc/platforms/8xx/ep88xc.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * Platform setup for the Embedded Planet EP88xC board
->    *
->    * Author: Scott Wood <scottwood@freescale.com>
->    * Copyright 2007 Freescale Semiconductor, Inc.
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
->    */
->   
->   #include <linux/init.h>
-> diff --git a/arch/powerpc/platforms/8xx/mpc86xads.h b/arch/powerpc/platforms/8xx/mpc86xads.h
-> index 17b1fe75e0b2..81fc6395f167 100644
-> --- a/arch/powerpc/platforms/8xx/mpc86xads.h
-> +++ b/arch/powerpc/platforms/8xx/mpc86xads.h
+>   #ifndef __EHV_PIC_H__
+>   #define __EHV_PIC_H__
+> diff --git a/arch/powerpc/include/asm/kgdb.h b/arch/powerpc/include/asm/kgdb.h
+> index ab5af235832d..efbf53da22f9 100644
+> --- a/arch/powerpc/include/asm/kgdb.h
+> +++ b/arch/powerpc/include/asm/kgdb.h
 > @@ -1,3 +1,4 @@
 > +/* SPDX-License-Identifier: GPL-2.0-only */
 >   /*
->    * A collection of structures, addresses, and values associated with
->    * the Freescale MPC86xADS board.
-> @@ -6,9 +7,7 @@
->    * Author: MontaVista Software, Inc.
->    *         source@mvista.com
+>    * The PowerPC (32/64) specific defines / externs for KGDB.  Based on
+>    * the previous 32bit and 64bit specific files, which had the following
+> @@ -8,15 +9,12 @@
+>    * PPC Mods (C) 2003 John Whitney (john.whitney@timesys.com)
+>    * PPC Mods (C) 1998 Michael Tesch (tesch@cs.wisc.edu)
 >    *
-> - * 2005 (c) MontaVista Software, Inc.  This file is licensed under the
-> - * terms of the GNU General Public License version 2.  This program is licensed
-> - * "as is" without any warranty of any kind, whether express or implied.
-> + * 2005 (c) MontaVista Software, Inc.
+> - *
+>    * Copyright (C) 1995 David S. Miller (davem@caip.rutgers.edu)
+>    * Author: Tom Rini <trini@kernel.crashing.org>
+>    *
+> - * 2006 (c) MontaVista Software, Inc. This file is licensed under
+> - * the terms of the GNU General Public License version 2. This program
+> - * is licensed "as is" without any warranty of any kind, whether express
+> - * or implied.
+> + * 2006 (c) MontaVista Software, Inc.
 >    */
->   
+> +
 >   #ifdef __KERNEL__
-> diff --git a/arch/powerpc/platforms/8xx/mpc86xads_setup.c b/arch/powerpc/platforms/8xx/mpc86xads_setup.c
-> index e4192c0a3c0c..b54c8f458c05 100644
-> --- a/arch/powerpc/platforms/8xx/mpc86xads_setup.c
-> +++ b/arch/powerpc/platforms/8xx/mpc86xads_setup.c
-> @@ -1,5 +1,5 @@
-> -/*arch/powerpc/platforms/8xx/mpc86xads_setup.c
-> - *
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
->    * Platform setup for the Freescale mpc86xads board
->    *
->    * Vitaly Bordug <vbordug@ru.mvista.com>
-> @@ -8,10 +8,6 @@
->    *
->    * Heavily modified by Scott Wood <scottwood@freescale.com>
->    * Copyright 2007 Freescale Semiconductor, Inc.
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
->    */
->   
->   #include <linux/init.h>
-> diff --git a/arch/powerpc/platforms/8xx/mpc885ads.h b/arch/powerpc/platforms/8xx/mpc885ads.h
-> index 19412f76fa3b..fdc2003ad810 100644
-> --- a/arch/powerpc/platforms/8xx/mpc885ads.h
-> +++ b/arch/powerpc/platforms/8xx/mpc885ads.h
-> @@ -1,3 +1,4 @@
+>   #ifndef __POWERPC_KGDB_H__
+>   #define __POWERPC_KGDB_H__
+> diff --git a/arch/powerpc/include/asm/mpc52xx.h b/arch/powerpc/include/asm/mpc52xx.h
+> index d7ffbd06797d..896e1e178403 100644
+> --- a/arch/powerpc/include/asm/mpc52xx.h
+> +++ b/arch/powerpc/include/asm/mpc52xx.h
+> @@ -1,13 +1,10 @@
 > +/* SPDX-License-Identifier: GPL-2.0-only */
 >   /*
->    * A collection of structures, addresses, and values associated with
->    * the Freescale MPC885ADS board.
-> @@ -6,9 +7,7 @@
->    * Author: MontaVista Software, Inc.
->    *         source@mvista.com
->    *
-> - * 2005 (c) MontaVista Software, Inc.  This file is licensed under the
-> - * terms of the GNU General Public License version 2.  This program is licensed
-> - * "as is" without any warranty of any kind, whether express or implied.
-> + * 2005 (c) MontaVista Software, Inc.
->    */
->   
->   #ifdef __KERNEL__
-> diff --git a/arch/powerpc/platforms/8xx/mpc885ads_setup.c b/arch/powerpc/platforms/8xx/mpc885ads_setup.c
-> index 2d899be746eb..cdfd6325800a 100644
-> --- a/arch/powerpc/platforms/8xx/mpc885ads_setup.c
-> +++ b/arch/powerpc/platforms/8xx/mpc885ads_setup.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * Platform setup for the Freescale mpc885ads board
->    *
-> @@ -7,10 +8,6 @@
->    *
->    * Heavily modified by Scott Wood <scottwood@freescale.com>
->    * Copyright 2007 Freescale Semiconductor, Inc.
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
->    */
->   
->   #include <linux/init.h>
-> diff --git a/arch/powerpc/platforms/8xx/mpc8xx.h b/arch/powerpc/platforms/8xx/mpc8xx.h
-> index 79fae3324866..2d8f246db9b2 100644
-> --- a/arch/powerpc/platforms/8xx/mpc8xx.h
-> +++ b/arch/powerpc/platforms/8xx/mpc8xx.h
-> @@ -1,12 +1,9 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
->   /*
->    * Prototypes, etc. for the Freescale MPC8xx embedded cpu chips
+>    * Prototypes, etc. for the Freescale MPC52xx embedded cpu chips
 >    * May need to be cleaned as the port goes on ...
 >    *
->    * Copyright (C) 2008 Jochen Friedrich <jochen@scram.de>
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2. This program is licensed "as is" without any warranty of any
-> - * kind, whether express or implied.
->    */
->   #ifndef __MPC8xx_H
->   #define __MPC8xx_H
-> diff --git a/arch/powerpc/platforms/8xx/tqm8xx_setup.c b/arch/powerpc/platforms/8xx/tqm8xx_setup.c
-> index d97a7910c594..a86e0a12f2cb 100644
-> --- a/arch/powerpc/platforms/8xx/tqm8xx_setup.c
-> +++ b/arch/powerpc/platforms/8xx/tqm8xx_setup.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * Platform setup for the MPC8xx based boards from TQM.
->    *
-> @@ -11,10 +12,6 @@
->    *
->    * Heavily modified by Scott Wood <scottwood@freescale.com>
->    * Copyright 2007 Freescale Semiconductor, Inc.
+>    * Copyright (C) 2004-2005 Sylvain Munaut <tnt@246tNt.com>
+>    * Copyright (C) 2003 MontaVista, Software, Inc.
 > - *
 > - * This file is licensed under the terms of the GNU General Public License
 > - * version 2. This program is licensed "as is" without any warranty of any
 > - * kind, whether express or implied.
 >    */
 >   
->   #include <linux/init.h>
-> diff --git a/arch/powerpc/platforms/embedded6xx/linkstation.c b/arch/powerpc/platforms/embedded6xx/linkstation.c
-> index 4012f206ec63..f56eb5066ee6 100644
-> --- a/arch/powerpc/platforms/embedded6xx/linkstation.c
-> +++ b/arch/powerpc/platforms/embedded6xx/linkstation.c
-> @@ -1,13 +1,10 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * Board setup routines for the Buffalo Linkstation / Kurobox Platform.
->    *
->    * Copyright (C) 2006 G. Liakhovetski (g.liakhovetski@gmx.de)
->    *
->    * Based on sandpoint.c by Mark A. Greer
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2.  This program is licensed "as is" without any warranty of
-> - * any kind, whether express or implied.
->    */
->   
->   #include <linux/kernel.h>
-> diff --git a/arch/powerpc/platforms/embedded6xx/ls_uart.c b/arch/powerpc/platforms/embedded6xx/ls_uart.c
-> index 6c1dbf8ae718..db6ec3add396 100644
-> --- a/arch/powerpc/platforms/embedded6xx/ls_uart.c
-> +++ b/arch/powerpc/platforms/embedded6xx/ls_uart.c
-> @@ -1,14 +1,12 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->   /*
->    * AVR power-management chip interface for the Buffalo Linkstation /
->    * Kurobox Platform.
->    *
->    * Author: 2006 (c) G. Liakhovetski
->    *	 g.liakhovetski@gmx.de
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2.  This program is licensed "as is" without any warranty of
-> - * any kind, whether express or implied.
->    */
-> +
->   #include <linux/workqueue.h>
->   #include <linux/string.h>
->   #include <linux/delay.h>
-> diff --git a/arch/powerpc/platforms/embedded6xx/mpc10x.h b/arch/powerpc/platforms/embedded6xx/mpc10x.h
-> index ebc258fa4858..e2179edd038d 100644
-> --- a/arch/powerpc/platforms/embedded6xx/mpc10x.h
-> +++ b/arch/powerpc/platforms/embedded6xx/mpc10x.h
-> @@ -1,3 +1,4 @@
+>   #ifndef __ASM_POWERPC_MPC52xx_H__
+> diff --git a/arch/powerpc/include/asm/mpc52xx_psc.h b/arch/powerpc/include/asm/mpc52xx_psc.h
+> index ec995b289280..2753430d4195 100644
+> --- a/arch/powerpc/include/asm/mpc52xx_psc.h
+> +++ b/arch/powerpc/include/asm/mpc52xx_psc.h
+> @@ -1,11 +1,9 @@
 > +/* SPDX-License-Identifier: GPL-2.0-only */
 >   /*
->    * Common routines for the Motorola SPS MPC106/8240/107 Host bridge/Mem
->    * ctlr/EPIC/etc.
-> @@ -5,11 +6,9 @@
->    * Author: Mark A. Greer
->    *         mgreer@mvista.com
+> - * include/asm-ppc/mpc52xx_psc.h
+> - *
+>    * Definitions of consts/structs to drive the Freescale MPC52xx OnChip
+>    * PSCs. Theses are shared between multiple drivers since a PSC can be
+>    * UART, AC97, IR, I2S, ... So this header is in asm-ppc.
 >    *
-> - * 2001 (c) MontaVista, Software, Inc.  This file is licensed under
-> - * the terms of the GNU General Public License version 2.  This program
+> - *
+>    * Maintainer : Sylvain Munaut <tnt@246tNt.com>
+>    *
+>    * Based/Extracted from some header of the 2.4 originally written by
+> @@ -13,10 +11,6 @@
+>    *
+>    * Copyright (C) 2004 Sylvain Munaut <tnt@246tNt.com>
+>    * Copyright (C) 2003 MontaVista, Software, Inc.
+> - *
+> - * This file is licensed under the terms of the GNU General Public License
+> - * version 2. This program is licensed "as is" without any warranty of any
+> - * kind, whether express or implied.
+>    */
+>   
+>   #ifndef __ASM_MPC52xx_PSC_H__
+> diff --git a/arch/powerpc/include/asm/rheap.h b/arch/powerpc/include/asm/rheap.h
+> index 8e83703d6736..f4b64d46fd25 100644
+> --- a/arch/powerpc/include/asm/rheap.h
+> +++ b/arch/powerpc/include/asm/rheap.h
+> @@ -1,14 +1,10 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+>   /*
+> - * include/asm-ppc/rheap.h
+> - *
+>    * Header file for the implementation of a remote heap.
+>    *
+>    * Author: Pantelis Antoniou <panto@intracom.gr>
+>    *
+> - * 2004 (c) INTRACOM S.A. Greece. This file is licensed under
+> - * the terms of the GNU General Public License version 2. This program
 > - * is licensed "as is" without any warranty of any kind, whether express
 > - * or implied.
-> + * 2001 (c) MontaVista, Software, Inc.
+> + * 2004 (c) INTRACOM S.A. Greece.
 >    */
-> +
->   #ifndef __PPC_KERNEL_MPC10X_H
->   #define __PPC_KERNEL_MPC10X_H
 >   
-> diff --git a/arch/powerpc/platforms/embedded6xx/storcenter.c b/arch/powerpc/platforms/embedded6xx/storcenter.c
-> index e49880e8dab8..d069c7401134 100644
-> --- a/arch/powerpc/platforms/embedded6xx/storcenter.c
-> +++ b/arch/powerpc/platforms/embedded6xx/storcenter.c
+>   #ifndef __ASM_PPC_RHEAP_H__
+> diff --git a/arch/powerpc/lib/rheap.c b/arch/powerpc/lib/rheap.c
+> index d6d72719801b..92a32a3528c8 100644
+> --- a/arch/powerpc/lib/rheap.c
+> +++ b/arch/powerpc/lib/rheap.c
 > @@ -1,3 +1,4 @@
 > +// SPDX-License-Identifier: GPL-2.0-only
 >   /*
->    * Board setup routines for the storcenter
+>    * A Remote Heap.  Remote means that we don't touch the memory that the
+>    * heap points to. Normal heap implementations use the memory they manage
+> @@ -7,11 +8,9 @@
 >    *
-> @@ -5,10 +6,6 @@
->    * Copyright 2007 Andy Wilcox, Jon Loeliger
+>    * Author: Pantelis Antoniou <panto@intracom.gr>
 >    *
->    * Based on linkstation.c by G. Liakhovetski
-> - *
-> - * This file is licensed under the terms of the GNU General Public License
-> - * version 2.  This program is licensed "as is" without any warranty of
-> - * any kind, whether express or implied.
+> - * 2004 (c) INTRACOM S.A. Greece. This file is licensed under
+> - * the terms of the GNU General Public License version 2. This program
+> - * is licensed "as is" without any warranty of any kind, whether express
+> - * or implied.
+> + * 2004 (c) INTRACOM S.A. Greece.
 >    */
->   
+> +
+>   #include <linux/types.h>
+>   #include <linux/errno.h>
 >   #include <linux/kernel.h>
 
 
