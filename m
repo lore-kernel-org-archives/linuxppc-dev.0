@@ -1,61 +1,66 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2960606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 13:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6C1606A68A
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 14:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv
+	dkim=pass (1024-bit key) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=sIkA6uIB
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjk832Twsz2xNC;
-	Tue, 08 Dec 2026 00:53:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796651587;
-	cv=none; b=XSGvVPc0NW7HJ96xG0qBG6zYctXmuNXuVki9+kyV5InJXQIzrlhBo49wuqWJxQc0W7304JjwsV33qIsQqnRrgYOIyvB0JafXY6qTJmMEd0yWWJeFEdkAnYHjpuRnoChi1gEvh3b0SeQJDBLSh1jCEEO5SE288swLnTyeoyf8MQfed2JtKzt7L/oPMCsN5s4P0WL5+67CASZlIDmXq9TiRb+BUdT+LobbFjcMvSaAALaxMi2ubwY2cxSMzBCWkpYFy6pN9NDjkU8bOyf9Rn5yUhp5+8ktcia4QYHDCd1aYeYAK6F+TN3s1CGHkHvBLawWfmdG0ZipA/WfE8+3c6ykEw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjkb02jxwz2yDm;
+	Tue, 08 Dec 2026 01:13:00 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=130.136.161.50
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796652780;
+	cv=none; b=S/26sGVQ8vMFFGbtvZk1afCKv3RntazW1kRtVidfcj2mGuIN6vV0NocPSMVkROm6aLApknP90qNRfFuGplj+452ZMTjipzrHAgLuC/IU1zwsAZLlwNf2rkBr7VgQoGt/kyuc6TmnAsZ44tdvkxlFHD/K43XDiwd/3trc3HMfaZ2Zl9yqVLrhe0pGsKiWo1cMZH1X31lLhb87VMcno8VoVekrnHoy1WUmopeDQzPEMPM6j3wmxmiFl+1pYA4gbAtZLcp80pLv1+i9zYiUagyl1j9rg3ZZLs7RJRTgSCZ7C1seG3jUo0t1qZ1j4NKDq+CU1ZQkgaGp15Y+X9UiVv8ZDg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796651587; c=relaxed/relaxed;
-	bh=NRaMxRv5LafXuULOG7I9uRSSwg4vF0x+oKX7NskXuxc=;
-	h=Date:From:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition; b=kc5fK2AtSHfnNk66gQoU7ZVGqn2ctapG3NvjrhF3pG0cS2tF8Ms+dv5l3LQRbAzB/u4iJtIVEneT8RdrGtsiKVWKgu4IXzhnJhu7MWx+z5Y3Z++AXGKsoMP9Rk821ogQyGaUyUzNjwIZ3pNrp+k5LI0OgUE1aTlO+ey3F5WAyA4rq2oMKbfaEbHXy28wc4tjHOqZKRYvUZCJ8JuX5N2rFLQLiK8WU8PWJ/BXEzrCmkldE6IcVrhdybZUM/TAGwV15e557YFOmEgrx08lEBokRvYj9Zevs/gXS2CH0zoZLc03RGEfreTr6C9sUV2SplfGpy1uLI2X5XMR/J/XLFW15Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796652780; c=relaxed/relaxed;
+	bh=bd+eQIkcwj3m0qaDqiu/AOOJB2TGUV6JxJ4k1Z7C1gI=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=IWOy8tN4EHZxWvBdtrhqYyFa0YCFsmAhzMauZby1t6E2f5LiieEzV1o/na/JQkllMbU2A0YYZGAl/KGwMHDXhfFPdeJVnG+KYeu1YZl/w3EzV2e+sky/zksIj7gW6Hcp/zVDzEKBv+TwbZ34yH1EhiE73h7bGsQIGKqbgB2mAewP6USTBjbxNJmDjSku0cOopNf5TT5r0AELk1xspRnwUhhZtH9nTR/9yPx6/dFMu8dH7YD4S83Okncvy+j+zIWwL8Tq/NP/76PQYl2YaIJqwfv6/l7ufhbKEXKMXK5BP+stI8fKr+7AiwjZCLDVt1mnijKijDZatSNWjW/Y0W3Eaw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it; dkim=pass (1024-bit key; unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=sIkA6uIB; dkim-atps=neutral; spf=pass (client-ip=130.136.161.50; helo=mail.virtlab.unibo.it; envelope-from=renzo@cs.unibo.it; receiver=lists.ozlabs.org) smtp.mailfrom=cs.unibo.it
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv;
+	dkim=pass (1024-bit key; unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=sIkA6uIB;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjk825VY7z2xLh
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 00:53:06 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EFDF2400B0;
-	Mon,  7 Dec 2026 13:53:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28EB31F0093B;
-	Mon,  7 Dec 2026 13:53:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651584;
-	bh=NRaMxRv5LafXuULOG7I9uRSSwg4vF0x+oKX7NskXuxc=;
-	h=Date:From:Cc:Subject;
-	b=QeN9JVHvqfExl+dn3WwQUqToV2vQRSuYh/ZQLIkLalJaA3L4BCrjdvQqLx4+rABnj
-	 85wEONHHvDgPfaDZjMwxkA3X2BFc04wwgbsZg7CMfUTomtsXX+Rjt75hPYGj53CkDC
-	 xknN3YdQcPdwGVnroEOonyRaW4hjeqdvKbxrBIMCOjp761oyO+B/i5ESyE99fqg2wy
-	 jjWOOnmiWzzplFLcX1d/5K1oyJjID0Qm4MYx4wxW23fvqG0B5t5rAgGBadHIuwRbL0
-	 kcvnIQfGhNfr8sYd7Vwgp5nGNf9ht8dhwe/rL9xYVw6RarTTDkwWxbt75c796THyWO
-	 IMe8QO6FF4COA==
-Date: Mon, 7 Dec 2026 13:53:00 +0000
-From: Mark Brown <broonie@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	PowerPC <linuxppc-dev@lists.ozlabs.org>,
-	Thorsten Blum <blum@kernel.org>,
-	Thorsten Blum <thorsten.blum@linux.dev>
-Subject: linux-next: manual merge of the fs-next tree with the powerpc tree
-Message-ID: <axa6PEdeL1kMoX9p@sirena.org.uk>
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cs.unibo.it (client-ip=130.136.161.50; helo=mail.virtlab.unibo.it; envelope-from=renzo@cs.unibo.it; receiver=lists.ozlabs.org)
+Received: from mail.virtlab.unibo.it (mail.virtlab.unibo.it [130.136.161.50])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjkZw6ZX9z2xjN
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 01:12:55 +1100 (AEDT)
+Received: from eipi10.home.studiodavoli.it (unknown [94.32.99.206])
+	by mail.virtlab.unibo.it (Postfix) with ESMTPA id 44EF41C025B;
+	Mon,  7 Dec 2026 15:12:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=cs.unibo.it;
+	s=virtlab; t=1796652773;
+	bh=nYn0GPW//4D0OwuUqSzKHoILIgfJQ1Zl4/ibwg+gC8Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=sIkA6uIBuhjXM780/tYA77Ql7dvMyqFcNVoixaWQu4yA6TH3ZlELcFbVwOICUTELX
+	 EBRzEOFbRVJ+llaQIua45ucWEuPAXEVFszlFWl1et8tlyzltwNLTWwIt36YHbiEIa5
+	 wO6fF2q1lE4O7CjS5fq5u/GAM5fIyKSYSXCF+VDg=
+From: Renzo Davoli <renzo@cs.unibo.it>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>
+Cc: Renzo Davoli <renzo@cs.unibo.it>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
+	Mukesh Kumar Chaurasiya <mkchauras@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	"Dmitry V . Levin" <ldv@strace.io>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 1/2] powerpc/syscall: Remove TIF_SYSCALL_RET
+Date: Mon,  7 Dec 2026 15:12:36 +0100
+Message-ID: <20261207141239.1912048-2-renzo@cs.unibo.it>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207141239.1912048-1-renzo@cs.unibo.it>
+References: <20261207141239.1912048-1-renzo@cs.unibo.it>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -69,77 +74,97 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="neFNrXgF21x/yxnf"
-Content-Disposition: inline
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MISSING_HEADERS,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Commit 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for
+seccomp and ptrace") added TIF_SYSCALL_RET, set by
+syscall_set_return_value(), so that system_call_exception() skips a
+system call whose return value has already been set.
 
---neFNrXgF21x/yxnf
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The flag is set with set_thread_flag(), i.e. on current rather than on
+the task passed to syscall_set_return_value().  When the caller is a
+tracer, as with PTRACE_SET_SYSCALL_INFO and op ==
+PTRACE_SYSCALL_INFO_EXIT, the flag ends up on the tracer, and the next
+system call of the tracer is silently not executed.  Setting it on the
+right task would not be enough either: at a syscall-exit stop the flag
+would then skip the next system call of the tracee.
 
-Hi all,
+The flag is not needed anymore.  Commit 05c033db7e9a ("entry, treewide:
+Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
+made syscall_enter_from_user_mode_randomize_stack() return false when
+ptrace or seccomp skip the system call, and every in-kernel caller of
+syscall_set_return_value() on the syscall entry path (SECCOMP_RET_ERRNO,
+SECCOMP_RET_TRACE without a tracer, SECCOMP_RET_USER_NOTIF) also makes
+it return false.  A system call with an invalid number, including
+syscall(-1), still gets -ENOSYS.
 
-Today's linux-next merge of the fs-next tree got a conflict in:
+Remove the flag.
 
-  arch/powerpc/kernel/rtas_flash.c
+Fixes: 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for seccomp and ptrace")
+Cc: stable@vger.kernel.org # v7.3
+Suggested-by: Michal Suchánek <msuchanek@suse.de>
+Assisted-by: claude-opus-5-5
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
+---
+ arch/powerpc/include/asm/syscall.h     | 6 ------
+ arch/powerpc/include/asm/thread_info.h | 1 -
+ arch/powerpc/kernel/syscall.c          | 4 +---
+ 3 files changed, 1 insertion(+), 10 deletions(-)
 
-between commit:
+diff --git a/arch/powerpc/include/asm/syscall.h b/arch/powerpc/include/asm/syscall.h
+index 32be22b995cc..4b3c52ed6e9d 100644
+--- a/arch/powerpc/include/asm/syscall.h
++++ b/arch/powerpc/include/asm/syscall.h
+@@ -98,12 +98,6 @@ static inline void syscall_set_return_value(struct task_struct *task,
+ 			regs->gpr[3] = val;
+ 		}
+ 	}
+-	/*
+-	 * Mark that a return value has been explicitly set by seccomp or
+-	 * ptrace so that system_call_exception() can skip the syscall
+-	 * unconditionally, even when the user requested syscall(-1).
+-	 */
+-	set_thread_flag(TIF_SYSCALL_RET);
+ }
+ 
+ static inline void syscall_get_arguments(struct task_struct *task,
+diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
+index f05975a658a6..8ea422efcff3 100644
+--- a/arch/powerpc/include/asm/thread_info.h
++++ b/arch/powerpc/include/asm/thread_info.h
+@@ -115,7 +115,6 @@ void arch_setup_new_exec(void);
+ #endif
+ #define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+ #define TIF_32BIT		20	/* 32 bit binary */
+-#define TIF_SYSCALL_RET		21	/* syscall error value set */
+ 
+ /* as above, but as bit values */
+ #define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
+diff --git a/arch/powerpc/kernel/syscall.c b/arch/powerpc/kernel/syscall.c
+index 8529827d697f..f7412556a9e8 100644
+--- a/arch/powerpc/kernel/syscall.c
++++ b/arch/powerpc/kernel/syscall.c
+@@ -18,9 +18,7 @@ notrace long system_call_exception(struct pt_regs *regs, unsigned long r0)
+ 	long ret;
+ 	syscall_fn f;
+ 
+-	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0) ||
+-			test_thread_flag(TIF_SYSCALL_RET))) {
+-		clear_thread_flag(TIF_SYSCALL_RET);
++	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0))) {
+ 		return syscall_get_error(current, regs);
+ 	}
+ 
+-- 
+2.47.3
 
-  1e39e928fdf37 ("powerpc/rtas_flash: Use scnprintf() in rtas_flash_read_nu=
-m()")
-
-=66rom the powerpc tree and commit:
-
-  26b921a819466 ("powerpc/rtas: let procfs copy out reads")
-
-=66rom the fs-next tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc arch/powerpc/kernel/rtas_flash.c
-index b442937cda310,5ebaee7683efb..0000000000000
---- a/arch/powerpc/kernel/rtas_flash.c
-+++ b/arch/powerpc/kernel/rtas_flash.c
-@@@ -299,8 -298,8 +299,8 @@@ static ssize_t rtas_flash_read_num(stru
-  	mutex_unlock(&rtas_update_flash_mutex);
- =20
-  	/* Read as number */
- -	sprintf(msg, "%d\n", status);
- -	return memory_read_from_buffer(buf, count, ppos, msg, strlen(msg));
- +	len =3D scnprintf(msg, sizeof(msg), "%d\n", status);
-- 	return simple_read_from_buffer(buf, count, ppos, msg, len);
-++	return memory_read_from_buffer(buf, count, ppos, msg, len);
-  }
- =20
-  /* We could be much more efficient here.  But to keep this function
-
---neFNrXgF21x/yxnf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWujsACgkQJNaLcl1U
-h9CEAwf/Wpt5tSdOKFvloqjvYJmgHZu0Zyfgd7wObV/Ly+8poy8Y9/cZILbNeckB
-XnaViPuGp9oCRtCCaTQ7qgTEyeWva0euXpljdyu6f2GI5v0K7hPVK6a+fqLZwSso
-63yVkYvAHzXPrLNlZ+qeUMpWJqlayFV0kQCTm/Gy6vdETkoy3D5OQa65AjzO0SjM
-9OHSTgX71GXqtHXoyiqCNesjSd4WEgCncohjc51UP1dJ8pQfR39/yzTwrrC/CAF/
-yZG50smWnLk1lknI7q0TRDa1BFaGzN18h6VAp0s4MVVDLh8+4EQDf6jByNdzOOE0
-HBcHYBBG3GbUd6tUXaX9tr5d7ZSq8Q==
-=xrey
------END PGP SIGNATURE-----
-
---neFNrXgF21x/yxnf--
 
