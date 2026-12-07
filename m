@@ -1,91 +1,85 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F8C606A322
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 12:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62907606A321
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 12:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwUzlCBU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhINCM4
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjhT26JJwz2xNC;
-	Mon, 07 Dec 2026 23:37:42 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62d"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796647062;
-	cv=none; b=B6mzTid8CkNKL88o5SFWilLcd2p/th5sj2Vzj2RkVG20oFd3dp4+H1VL8uOdwub8ZrZ69bZ/P+i/3Gbbjw8sfq+GzBb4tPlQrFBcKgSGaq/qIZhCdmORiZjYDsW1OdXuicxvIft+7h23+WN3o+OQrv4zQ0HQ79MAHt91AvmiJiOBjTZLLMBajx5UcYhJxUd8A+D8JD50y40D0KQwqQSjGhEkk4YHCcyhMUG4UG/tUP19v17e4Q4lXK0zPxhE6KLoJAHJkPSm3r4iAKcTwIQA+WdKtueQVoK8HcZRn/dGOZJJgKMA4/N53+VrJfYji6DjkV0HZV3cILw6gfSAHewLKg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjhlf4Sqnz2xNC;
+	Mon, 07 Dec 2026 23:50:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796647822;
+	cv=none; b=RJaEO+tKw5ygYgiFhb7aTWjizWFcVvQejzc9gMhB+jzpUtsWVswxYUTTD6IsWafbC+/qV3qO3t/CBo/MfVklDCPoBusrMSAlzDPSSkrhEswByjGrtQYtF3s4oV/M/5E4heMSIgDvfsdp3GqMC82QubMJ9wVTlATKvWGImyhy/YoJMph6P3Ug9wqbS8khaoTiU/ntbwSg5shZWwx7UCitSYAblzLWThMysvpk8cENt4m2/wzbWSiJD81vVig7cs5x/8klxmal25Jcbp823WTEiUvdGchX2+EDDLcXdspV3IxHP/DkxR66k5DgN/cFIQm6bIFS/rIwu07UxwXNsYyl/g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796647062; c=relaxed/relaxed;
-	bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=Mif76SV4k5DVnka1WmIwBkiRfZKyj+ORufMeFX4j0CuppTiKkuLkhkfetsQmYMMqRW+oNrvgUpRNUy285/Vma+yubpFRXoYmyo0VzXHOjFvubreDq7jvY6gG4E7YuthYZTnwaGeiPQsEocffAyGO3LOOuleKo7UGeva10EiH2PZO1G5xa3NCw4eiIXzQbg22oDJRB2vYviBc/TLbgA8tu2OqP+OfE89Mto1/f91ealiSkQmKSDOUP7xBl3zqxr7x9720xheHt6MyORqKto4YCN3MXHywk5UJ1D1GQ8XZZxCEo8BYd1K+vl6lEEZ10ZD5RoI86Nnnn0WvTZB/Sb5LDg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwUzlCBU; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796647822; c=relaxed/relaxed;
+	bh=HyiGca2yc9/wW0/jZsz9VBO2DSd0Q+REmDbWG6oB57s=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=dGi8akrFmu6qgljIhTm7pWkL4k5xqVFtJJFbVF5snmB6u7t6RhHmeOKly9qOWUy/g8CU2BEUh75tm0HDCgy2kro28Gj/iUR2fJkrNQjnKTtsoxuT3qIs6uMJzpB+9Jg2cZPJJ9SylFlpbtTue3QKwpHYNmgBWxvp1tf26eOulHO/gryy07zA2m0cxmyDYDAeiaimcH+u37lNpPu2jJOCimmUChto2N4NQt7YBnBQ3Oh3WY/ArhyvEll/rTE1mwNlQciKruKwqh1cEph2D6UlJ8cfXCfBo1j3nAfEuvFCJ8Fm5yJcbjmF1v3extadd/xZtAwR4ipjMNH3OvpvLAd/Zw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhINCM4; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwUzlCBU;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhINCM4;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x62d.google.com (mail-pl1-x62d.google.com [IPv6:2607:f8b0:4864:20::62d])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjhT21GMhz2xLh
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 23:37:41 +1100 (AEDT)
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f066274caeso18578575ad.2
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 04:37:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796647059; x=1797251859; darn=lists.ozlabs.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
-        b=LwUzlCBURlEIZwVSYZlDYsRlzekDSjduRnkfERIrJHbK1yWFCzEXbkXDRJoDoc4qJE
-         52KKon/yj3DIbW09jUr/RchjWYN282FbWFkCuLiv+TWgneBJB9p0u4JVock4k+ucDc3g
-         NtZNI77A+ZV55zR80cBxToXgANOC5ngMfVYK+MfWctOfb6d2DqU3UhSHBipw/A5B8KWP
-         zCxeGerfr7VqY4u5H9c7yEEEl0Ev/F5DjacbYOrbPJevplCg4JHstjt4Hxh0oZsKuBTt
-         EA+OQysedPuDMVTISZbs3v1sQarAT8o1tQjot22csY9lb1nqsTOMuZ8Hw9EDy2JRe70V
-         p+5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647059; x=1797251859;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
-        b=snYkoQgWjzuulf85U5kVbecj59xYpT+JzgX2RmGLY4dDLXrlJ6GPzzUGeHOryxcVOS
-         lReIOFto5YtFex6ykUkPoAicxS/uA9NN0WYB1o0ZLETwbXQG8Zhkg4C6jIuoJDQ8KcGP
-         MX4h4gYz4TOj7c5pudMht/0seKid7UMjJM0hxDCCk4xuVeztv7u+0lWx9yIQXhIThIwa
-         nLhR12lkICHcOnKAhnr3WGDwfcUy9qR4eezCf/6trZ632mbcFRuYzdOdu8o4mmAXysUy
-         UPWBEALp67EbL7+ag9yQW1DiS+6XX0AbqTW6E6WXwCVn1RzausaSwSn4BceDYfHxRR2R
-         nNpw==
-X-Forwarded-Encrypted: i=1; AL+hErH6isMMMq6IEFQNZRaRCwEd4CCEeD4W9sphxi205mBQDMwOdPx7GSo+rVD2hewLpITX92+960QIyWE+iDE=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEs4DkBK655ZJGYcCXV/1aHgtupSzEBrJOfLOkQBcfbG4u9lIsg
-	AWruDGkvnfioLcsgunk41nboNu1us/a3aTp+1p9HtXy76umFiCQQYmmG
-X-Gm-Gg: AZFdTZfXHmoLKiT5cTb54n+8hKK/Puu9UqXYx6juEVEYT3uZ1P1sJIBzm0CPap3UcgB
-	a/mtH2MVUCajBO3boemgW3cConbH5BDbLY4FTOM8nKD+BXOWQrw6R1mvO5xA1eb3s1wuR9tL/5C
-	YgwhGUDGUuUyxgVquSf6vLp7HK6fy8fub6chtsFdSe4BT/Gi2WyC22AeDZdQ9gura4TBBhmDxF+
-	00TwzKBUDxuMHpxlLSnWq+gx15gDtjwUK6Y9QWjZY/uFH1CZpNut2ujbwbwlaFSZyxAxilU/iFs
-	1tCRxAUD3ulEDxqaunpta6JGRw2yabXq+fen+KdKZWGv6xW4VTWAgUjLHASH3gdrv1fgEXeJmUO
-	B/08A8uvwrHl7YAi7NF4XEP+lyB/WckRZeCBEBqjeOfYTIJD88k/T3oJl10kdbyIhv0momqtKql
-	wyAmGtLmFps8fHAJH2YdMkR10NtCC44ABa1LX/q4KtRVg7EV+0nhfOrIomewrowfjPO9OTkCbo6
-	S4VRfIfHPCu7gVzEoGk6o9iatnGYCsrb0c5q+I9x3aMik003d/3BG3voOVr3MgqCJyZaKV7HwCR
-	C2u5gX2MpdaHsuWsGPF9ISqC4KPY4Naa135J9GO8GZGr4m0Z
-X-Received: by 2002:a17:903:1aae:b0:2ea:8265:7320 with SMTP id d9443c01a7336-2f1ba24f41emr122540085ad.56.1796647059103;
-        Mon, 07 Dec 2026 04:37:39 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941759sm50136705ad.51.2026.12.07.04.37.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:37:38 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>, sourabhjain@linux.ibm.com, maddy@linux.ibm.com
-Cc: oohall@gmail.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, sshegde@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 1/1] powerpc/eeh: Fix NULL pointer dereference during EEH event handling
-In-Reply-To: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
-Date: Mon, 07 Dec 2026 18:05:28 +0530
-Message-ID: <wlpluv3j.ritesh.list@gmail.com>
-References: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjhld56Rzz2xLh
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 23:50:21 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 181E9412A9;
+	Mon,  7 Dec 2026 12:50:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68E81F00A21;
+	Mon,  7 Dec 2026 12:50:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647819;
+	bh=HyiGca2yc9/wW0/jZsz9VBO2DSd0Q+REmDbWG6oB57s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TxhINCM4Lp5R9fjhvwBscrH2Ipx6cpsyRqfwTsWhP/VYEISGKKGZ5WwSWOpL+0trQ
+	 AmicyryTZCu/SEx3YlJeRcKmTTsm4TOET7MKcUb0USos5O9oR1ABAfJSn9EkCd+Pf0
+	 wM9P9z6qzQb5FPT/q7VjhWH0llnogNKkmY+M8QcFkk5STfSBL+vc8Hh/O7W42E07NH
+	 dK94AVkW4hPIthXHo5dG4oVVAV/kaChmSpsb5tx4dIcYVBu/amh0kK6/BdF6SwrT5I
+	 NhIWzTA3foIbonWTfrrlpxrE8k2eUdUdKH4X988Vx4BSpfaujpYhM10d8z5kFKFHko
+	 uYPh8TcGNY0kw==
+Date: Mon, 7 Dec 2026 14:50:03 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
+ supports set_direct_map APIs
+Message-ID: <axare3cN4vYu_p-a@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+ <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -98,28 +92,75 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-Narayana Murty N <nnmlinux@linux.ibm.com> writes:
+Hi Huacai,
 
-> During EEH event handling, eeh_pe_report_edev() may be invoked
-> with a NULL result pointer when the caller does not expect a
-> PCI error recovery result.
->
-> If the associated PCI device is no longer available, the error
-> path unconditionally dereferences the result pointer to set
-> PCI_ERS_RESULT_DISCONNECT. This results in a NULL pointer
-> dereference, causing the kernel to crash during EEH recovery.
->
-> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
-> ---
->  arch/powerpc/kernel/eeh_driver.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+On Fri, Dec 04, 2026 at 02:44:16PM +0800, Huacai Chen wrote:
+> Hi, Mike,
+> 
+> On Thu, Nov 26, 2026 at 7:19 PM Mike Rapoport (Microsoft)
+> <rppt@kernel.org> wrote:
+> >
+> > LoongArch selects ARCH_HAS_SET_DIRECT_MAP and implements set_direct_map*()
+> > APIs to allow coexistence of hibernation with KFENCE, see
+> > commit f04de6d8f252 ("LoongArch: Add ARCH_HAS_SET_DIRECT_MAP support").
+> >
+> > However, LoongArch does not have page tables for its direct map to begin
+> > with. It maps the physical memory with a hardware window, so there is no
+> > way to change the permissions of an individual page there.
+> >
+> > Protection of KFENCE pages is handled outside the direct map: they are
+> > mapped in the dedicated address space area and their virtual address is
+> > explicitly set with set_page_address() to keep page_address() working for
+> > those pages.
+> >
+> > Selecting ARCH_HAS_SET_DIRECT_MAP enables secretmem on LoongArch, although
+> > without the actual ability to modify the direct map, secretmem becomes a
+> > limited memfd and does not provide the security it promises.
+> >
+> > After the rework of the temporary mappings in the hibernation code [1],
+> > there is no need for LoongArch to pretend it supports direct map
+> > operations.
+> >
+> > Remove the set_direct_map*() implementation and stop enabling
+> > ARCH_HAS_SET_DIRECT_MAP.
+> I want to keep it.
+> 
+> Yes, for now LoongArch does not have page tables for its direct map.
+> The major reason is PALEN and VALEN are both 48, which means the
+> virtual address space cannot cover all physical memory in its direct
+> map and have a vmalloc space at the same time (unless enable HIGHMEM
+> for 64bit, but that is a disaster).
 
-LGTM. However I think we should get fixes tag added too.
+Nobody is going to enable HIGHMEM for 64 bit. Even 32-bit support is
+gradually being phased out.
+ 
+> Things will change, new generations of our processor will support VA52
+> or VA56, then we can move the direct map to the page table mapped
+> area.
+> 
+> Current set_direct_map_* API needn't change, in future the direct map
+> will be above vm_map_base.
 
-Fixes: 1010b4c012b0d ("powerpc/eeh: Make EEH driver device hotplug safe")
+Yeah, with the direct map above vm_map_base  it makes sense :)
 
-With that, please feel free to add:
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+I'm going to drop this patch from the next version of conversion of
+loongarch to the generic core.
 
+> Huacai
+
+-- 
+Sincerely yours,
+Mike.
 
