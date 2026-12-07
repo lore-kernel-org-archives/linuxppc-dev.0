@@ -1,66 +1,93 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6FF606A33B
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 20:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C551606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 20:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vdpNmdQN
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f4ozTDA+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjtSy5z8Tz2xjv;
-	Tue, 08 Dec 2026 07:08:18 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=216.40.44.11
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796674098;
-	cv=none; b=JQ2mNlCt/MTyYTpM+Pw655N1SzU4y1GbVqC9eV9ai40W4lwdjxSOcLfOxC7AjvTUgQTRbdRdDVRBQiH8WmoxvUD+7HSBk/te94FHkXioJ0fVZZOd2i8sRYOszHtAnFlmbnq80jsR0IkGyTcy2C7rJ3+ptpx25BRy1R/o8qSn9i8dAMAwfuiVHV7xtOYrErye0Yh7mCe5Uvk6nUTU17tS4fJXUa4/wUR5VpsavkSb/W1lYSa/mjiR0mVNuZSD2lFKJOXJ2oEUnGtaiv2j9dQxDTwMHiabSd5Vr56DI+UDANcmEnK7q01tBurTNEiZF+4SEvYMpqY1XwyvR8qxGod8XQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjtqT0573z2xjv;
+	Tue, 08 Dec 2026 07:24:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796675060;
+	cv=none; b=H1m/3dAophthDUGiaGPXzdPdCt5cVub2QHizDcXH+7IhNzZFqPC5M/z4RDhVEH/F8NA9dDVK480bxTTLxbt5jgHmsFajH7/z83E4XGjzlfLLMizrWGQq9bx+NCNsZvl617PfatrLLPDvnQ2L+3fsMhHPuOIbmV4mMk8Brd89TISgMCgP3h0VlwZ1zDEV0wlyPtVfGe+kjADSDxaNfwsD9c4nVGP7p1Cq21QzxAT9wjy83jTiMDMIfpMRXGUrfEfflk9XgLFzy77FcjcBzhTGzbrOPU/cy4L0rLUa1YMu6AsY2yNc6PVKp6LZCjvWJUwbajFESFzCdnTPZTmFjw2B/w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796674098; c=relaxed/relaxed;
-	bh=b5wjGXb7rVOaZ2SnRLp7tHg+ub3rJXamL3wuJWMjFqU=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=AWYRe6OT5CYXG4LPI3ZlbjiyatKbwI6l+wBUI73VG9NZIXvOif+eEu1nL7GM3TTbnXsKxFHdLvFjTfoEj00PXfo5KXNgGHBh0kzmdXW9J4HqE5M/+ZX5JLnmvSkohh6Vu28kmKR/tecvUh8+kSo+sCPj7KxJOccUpDnO1jRk1/RTWGxsTLiLghz+cfgBpgB9oapWwXOreWQUVWEimYlrXnGtnmoplFo/eFd9SU+Lhf5eB6V6591QFA74BPpM+616a0WUBcASjrK4pjzkOze6tlQ7pDdXls6yh7JAn/qQ9Q+nZWO4zsjrGo8zikvb05SXyoQ8V13R80mNCvuTRX0AnA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org; dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vdpNmdQN; dkim-atps=neutral; spf=pass (client-ip=216.40.44.11; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org) smtp.mailfrom=goodmis.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+	t=1796675060; c=relaxed/relaxed;
+	bh=4CfBP31WoRMuwCYXzZ1omSIBfaKYjEo8hnfiWghXU5M=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=JBCrDT5rxWh2dUcuePLWkkAxvY/KSe5TIv95MBZ1ARWECot7oClzSbbhXhEurkNwEGxHsG9YLVPpJ4s5gSwlQbWYA6LsgVKgsTaMAJKi3WvXEA8VbLi7ATLPpnP3b+tMjehrWRqmCBDgNtN6pv2TB504/hymRtzUDxovPyLH0tGAU+kUtA1kG4a3nwvKolFtC26tUYITQM2DigO8jiDvWRxKJrtfhsbYtzeXXxyqv/j1ZRzEu9QjQNnq2epFRPyIUe32S5los3d/B4X2tZw3e8BK1vk/voetY+X2vpOoBeKSGEOV3Tcek0VlOZKJzKDzfH5H58gqZyHJvJy9/mfSvw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com; dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f4ozTDA+; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com; envelope-from=ukleinek@baylibre.com; receiver=lists.ozlabs.org) smtp.mailfrom=baylibre.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vdpNmdQN;
+	dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f4ozTDA+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=goodmis.org (client-ip=216.40.44.11; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org)
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=baylibre.com (client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com; envelope-from=ukleinek@baylibre.com; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com [IPv6:2a00:1450:4864:20::42f])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjtSw3ZqBz2xjQ
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 07:08:14 +1100 (AEDT)
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id AB9B9807EF;
-	Mon,  7 Dec 2026 20:08:06 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id D8B133C;
-	Mon,  7 Dec 2026 20:08:00 +0000 (UTC)
-Date: Mon, 7 Dec 2026 15:07:59 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Song Liu <song@kernel.org>
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-riscv@lists.infradead.org, bpf@vger.kernel.org, mark.rutland@arm.com,
- peterz@infradead.org, tglx@kernel.org, frederic@kernel.org,
- paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org,
- maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261207150759.0c42485d@gandalf.local.home>
-In-Reply-To: <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
-	<20261202121150.15e37fc8@gandalf.local.home>
-	<undine-1796261589185057774-8ff3144da289638c@undined.local>
-	<CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-	<undine-1796351292985256604-4bff1b4983af2813@undined.local>
-	<CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-	<undine-1796398914565982910-3410a3bada702b0f@undined.local>
-	<CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjtqQ1nRMz2xjQ
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 07:24:16 +1100 (AEDT)
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2214664f8f.3
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 12:24:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796675051; x=1797279851; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4CfBP31WoRMuwCYXzZ1omSIBfaKYjEo8hnfiWghXU5M=;
+        b=f4ozTDA+QluCxgHnZVG3ZwIBx+AEBXFJVFQcgijQ1RDespBk5tcXEt+EbwQOFlDD0x
+         je88T0vB9sbB8S4EOPzQQuowzBroZDhc38zEUGqG+1+rgn4JBBnrywZX1gF+wxRTDoY2
+         q/htUWjyZBYy3AusFWEp2v+xWiGyJqh5JTynsaJlZI83/kHyFL/Il1uNchJ5B+3W9hqJ
+         3Kaf4QB3Kno27E370atEO3cLWcfQQ6Ww8esF3jJIVGwyLHX3b/IYhBgINwjXcK9B42+F
+         Y2gR9OvFl7Za2qhxEIrATlGNzwFK6YTNeeYHjnq8+xG9NEWWqR0MvR7nbVvIDMC8/Xx1
+         ShzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796675051; x=1797279851;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4CfBP31WoRMuwCYXzZ1omSIBfaKYjEo8hnfiWghXU5M=;
+        b=KjvMierBjs3J0P9Cxet8VDRIvwYjb/oDQeUvFYRW6PxL+mvd4yhfV0eik6BEeSAAAJ
+         vJxkUqkbsENpmHvXoBDgmRFPhMXalMpvL5YINi4m5gHamgPotghKcZCcufo1ZDv4nb7Y
+         Qg6+kQbmNRqdNC6x5/3Naz/hybZRJmqgi30q/P1uNBKJNrrm31AnA3BQFAKEtqsjt5Rr
+         O2NK012bBovR2W6/Tv5JSb/JiEJo0/6bpjqPiccIh9LlypB1am7mipViWtW0TAgnoA/2
+         bRUMor0Z9o1q1ibl4wDPpPP77PTIxEd/bg3kj95TkJ8dfgcXy6PA8LDxsyodr5gjVEeB
+         1uqA==
+X-Forwarded-Encrypted: i=1; AL+hErH16dRli0inFslXgW/xdsdseQKffqH9lLxefY5rFxCtYV9awOrL6feNzdU+BF6pWcchyAn7i/yqw7Y+llU=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uH4BTEHxpMUaHQqQqrMdpq3zZ2bo19R7+wnCL+cBidNiGCNyBwi
+	1Za4inDF1bB5bxvJ7m8RRmr0d4brM11SDBrHZ4iogn3uQGdvbyFpEIRCBypoWDGAKQQ=
+X-Gm-Gg: AZFdTZdTzICsz3syeOyC4givbS0uZdrH73yTMlM3ZWBPx4/KWxkkfriSL9fIfD64P5L
+	xQ+TR5BW3Xd0yloITnuqnThe5jGHq6x2QRXT8zssSuLcsj2gUQufH7H6vgzMWOgzsIkyuMLAzq1
+	grUdZ2hInZn1bSnAhon4ymTsebbwoGcIz5eimq8Kkdgn4D5GbM5wOypu6BOaUP1aKvbc6szMcMs
+	l8LhAf5YdvrMoEHo8YbLjXi9xyCUWQrhinc3Hz6ZHs0HdcV4AGQ80aHOdKtydoICfQu8IFSs3M8
+	U9tuAgEhgn2iyBg8RgLAiEFHwxYRI9lrpl2vOcrLZ7XOdAMs56wNBvj/daAD9gEKH3ZkZP8iXyU
+	t5PxVFWn6yP9GFwKDaqcP7oMCJZsroq85quySVL1GMRLEyufqaOAdg7kRWi5pRobwOTZwkkdiYJ
+	ZhPNq1IYirvj028n1NfW2D5x3j9uAR2SNFn1TAYkH2IC5lEPzR65bwyrIvBJpRRJvRtvK+76m5k
+	3MUAxKVea6niEN3hNTdRN00tbqrJgxZXVfVo9fk3+ELeqaBUj1rivejUeeh/iXZIkA4+ex7jY/F
+	eZpuf7pVdY/1Vj1L18HwcLRBAIAI3Tyq9oN9nbbL/bPRnFUFb9o6i5y1/Khk/wZ66QKR7kgtbNw
+	=
+X-Received: by 2002:a05:6000:2012:b0:4af:e519:ccd1 with SMTP id ffacd0b85a97d-4d1eae45707mr22419203f8f.49.1796675051464;
+        Mon, 07 Dec 2026 12:24:11 -0800 (PST)
+Received: from localhost (ip-005-146-085-079.um05.pools.vodafone-ip.de. [5.146.85.79])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d16e29b89dsm28835773f8f.8.2026.12.07.12.24.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:24:11 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andreas Larsson <andreas@gaisler.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	sparclinux@vger.kernel.org
+Subject: [PATCH] vio: Don't include <linux/mod_devicetable.h>
+Date: Mon,  7 Dec 2026 21:24:01 +0100
+Message-ID: <20261207202401.1830399-2-u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -75,90 +102,71 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: D8B133C
-X-Stat-Signature: z1jfm31ss8qt73a9kfdjc6h7efafnqb9
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2586; i=u.kleine-koenig@baylibre.com; h=from:subject; bh=owDCkaPwFoxVFRnsodwpgaIlNSVUnzrTQRHRFEBjoLM=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrFxXi/jX0o0gR7DFgEKg28daNa9uXLiwi9mlMr geyOmQ0xSiJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxcV4gAKCRCPgPtYfRL+ TsYJB/490PmEUNDdfCPa/U0oeGuPiC0WZHhb2ruslGOsikUQDO9NGkg+Q/fG+kskINCGX/ROok8 Xo2btlqxFxUkwwBu2s5zxLC6j+i5bf3f0FlzI/hv4N9RkqYn+POj5orz+qXbHGkCM8vTWF6EWu4 w++3aSyXN/fuRw5U3O3JxeeTyrD2PfT4mr2Zzhs16Yd+zz1MblV0p5AmYc5gBXrVIbTFz3FFM1+ e7Mb/1/8bHEI/IMVr7m1F0kDnK3piMR7vTNStRI++5353hbGZ4PlrL3UvdPu/snHVBRNB+dd743 u86kxwWWb1SAeZN21eKRL4bvM6PI7JG2kCd6O8VhtIlGZzep
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/V/rhHtHpsvJFGJ0S7EOeHirjIrhRidYU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=b5wjGXb7rVOaZ2SnRLp7tHg+ub3rJXamL3wuJWMjFqU=; b=vdpNmdQN8g3W3IcBjTeYykAC+wvaBBA01WRGJhcpdtvtggBscdtKK6TcoBlC3h7jmqwVkykaHVuQjS4Vhglqk3+BKMvKNenZt1Fdja7+fAaMOXnmLb7d1tvd7Qzy7y0IYpPr6MLf0VaZx8VLuVAEi0sx8V2lNO6PLRtkdAj4vR4=
-X-HE-Tag: 1796674080-912907
-X-HE-Meta: U2FsdGVkX1/x6e9QuuDCJp/c67UJbvscE01RlN8Qvs0tDzgIOjU8uPmqhSlNUMZ8oSrlrvTqUIBXNfhQQBBD5V9tOkO0ArSoGBXCqv9qaOWCOku3QwsprIysgCdzbQEhWBF/fOOkKofc7nXCWbRNife5a7MyauUkDgozkPMNJFDw3NPNi8A1Ci8lUK227M7WmrqfQUprJxq2s0Q3+iHl2d2+HggkIziY8U2UJuOMrTrZyEHZJrvfdeOaPd65hGpBXP6p2wgiLEZcjDfZN1n9mQwenSN50c+WFuKuPAOxCbKr5iNMugb75nsbSZ/rTVCWA25xBXBLVlHnn19DpEpjCMQAsKGyNIzQX5Jm7i9vyMvqoewSi8Po4Fsx/s+tupEK
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 7 Dec 2026 10:47:16 -0800
-Song Liu <song@kernel.org> wrote:
+From the various *_device_id the consumers of <asm/vio.h> only need
+vio_device_id:
 
-> On Fri, Dec 4, 2026 at 7:42=E2=80=AFAM Masami Hiramatsu (Google)
-> <mhiramat@kernel.org> wrote:
-> >
-> > On Thu, 3 Dec 2026 20:44:17 -0800, Song Liu <song@kernel.org> wrote: =20
-> > > Hi Masami,
-> > >
-> > > On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
-> > > <mhiramat@kernel.org> wrote: =20
-> > [...] =20
-> > > > On the other hand, if notrace is removed from inline macro without =
-static
-> > > > verification, an un-inlined "inline" helper called from notrace or
-> > > > ftrace pre-recursion paths has no such safeguard. That is why I bel=
-ieve
-> > > > we need compile-time validation (similar to noinstr checks) before
-> > > > changing inline globally. =20
-> > >
-> > > However, it appears that we are using "inline" as "notrace", which
-> > > seems wrong. IIUC, recursion avoidance is the requirement for the
-> > > tracing subsystem, but "inline means notrace" applies to the whole
-> > > kernel.
-> > >
-> > > Shall we review all the "inline" uses in the tracing subsystem, and
-> > > add "notrace" to functions that cannot be traced. Then, we can
-> > > remove notrace from "inline". Would this work? AFAICT, we may
-> > > or may not need a static analysis tool for this. =20
-> >
+	$ git grep -ohE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxiliary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_device_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>" $(git grep -l asm/vio.h) arch/*/include/asm/vio.h | sort -u
+	vio_device_id
 
-Note, all of kernel/trace has notrace by default, unless you enable the new
-config CONFIG_FUNCTION_SELF_TRACING, which does selective enabling of files
-in the directory and makes sure all functions that should not be traced are
-marked with notrace.
+So the include of <linux/mod_devicetable.h> can get replaced by
+<linux/device-id/vio.h>.
 
-There are likely a few places in ftrace.h that needs no trace that
-currently has inline (like function_graph_enter()).
+This change brings us one step closer to the goal of removing
+<linux/mod_devicetable.h>.
 
-> > Yes, I think that approach should work. In any case, I believe it would
-> > be better to introduce a post-build tool that performs static analysis.
-> > Steve, what do you think? =20
->=20
-> Thanks Masami!
->=20
-> To ensure we are on the same page, the next step would be:
->=20
-> 1. Thoroughly review all instances of "inline" in the tracing subsystem.
->    Add necessary "notrace" to functions that should not be traced.
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+---
+Hello,
 
-You shouldn't need to look at the kernel/trace directory, as that's
-something that shouldn't be bothered with it.
+this patch can be split per arch without issues. Just tell me if this is
+desired then I can send a v2 containing two patches.
 
-> 2. Move notrace from "inline" to "__always_inline". This is just like the
->    set does now.
+Best regards
+Uwe
 
-Well, notrace shouldn't need to be part of __always_inline as an inlined
-function is never traced ;-)
+ arch/powerpc/include/asm/vio.h | 2 +-
+ arch/sparc/include/asm/vio.h   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
->=20
-> Did I missing anything?
->=20
-> Steven,
->=20
-> Does this plan look good to you?
+diff --git a/arch/powerpc/include/asm/vio.h b/arch/powerpc/include/asm/vio.h
+index 7c444150c5ad..0813ad777134 100644
+--- a/arch/powerpc/include/asm/vio.h
++++ b/arch/powerpc/include/asm/vio.h
+@@ -14,7 +14,7 @@
+ #include <linux/errno.h>
+ #include <linux/device.h>
+ #include <linux/dma-mapping.h>
+-#include <linux/mod_devicetable.h>
++#include <linux/device-id/vio.h>
+ #include <linux/scatterlist.h>
+ 
+ #include <asm/hvcall.h>
+diff --git a/arch/sparc/include/asm/vio.h b/arch/sparc/include/asm/vio.h
+index 0ca8c3463166..b837704cfc2c 100644
+--- a/arch/sparc/include/asm/vio.h
++++ b/arch/sparc/include/asm/vio.h
+@@ -4,7 +4,7 @@
+ 
+ #include <linux/kernel.h>
+ #include <linux/device.h>
+-#include <linux/mod_devicetable.h>
++#include <linux/device-id/vio.h>
+ #include <linux/timer.h>
+ #include <linux/spinlock.h>
+ #include <linux/completion.h>
 
-Yeah sure.
-
--- Steve
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.56.0.rc1
 
 
