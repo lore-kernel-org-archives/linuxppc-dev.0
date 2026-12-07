@@ -2,68 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765EC606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 10:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C407606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 10:47:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IueFRqKO
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eLK5zPCy
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjf0g19Lhz2xNC;
-	Mon, 07 Dec 2026 21:46:27 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjf1j09y2z2xNC;
+	Mon, 07 Dec 2026 21:47:21 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796640387;
-	cv=none; b=VKw5TXDPPNEqZU6lcQV5lcnt/Plv7wPzYDLAyuhtAc2VxtGf0htDr6ccuADBuV2xnuJ34OyKbKDp6j/5fGPCjHJdB3VwQi4KpE7hOSDxqLydj7+zzLmNk9BtitgELQXYqOp5oAIZEGzyJYpdmuJwwNdETl06nHgbEer5GOmMIErtDQO9ZVB3RFU+ZAU8+NWFXI4ZSSgnklFvQD3r4nW7jHxQ5UDmGPZGJVwZBUBJLVAQoeAD7I1/uJuN74r0EnIM/reDJmvnpO7uUYiWnnxcI9DqOEfRPQM+WKA5/AHJYJzdAORSwY4+lB6ZJG/sTMxgXOtLhf2Jh7jS8j7gPkIUfw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796640440;
+	cv=none; b=kSR3mbOMjGFiC9cG1KK2d4MBBL6q/WNwy+aEVfSCVHZgwasl3dL+gZy7oFPuTauJH+k2kMAxHT5Zd4HJ90dEPmOtzOghPSAMd78N6PKFOrzVibQiarmG8zvq1GxDgz9v3H8Ql3uJAyBr9dMQx1qAcUHDXt4c1XMy3/Qgl+8kGDlf22qCn6OpjaM92mGNZOfyKMuH1LKD4XqMF09sR7PxazeNzAFOcABHkpD1bWYQl2O5xCWsWeh5wHt9Yzb6T13SJldMgM/lxxZfnGv5WhUB7B/lvmGgsuf5wcNl8e7XpN61QlJ4UiXnvHANdYf5m3Q8Og7qdaFEAlZ5ntLAqJ3YoQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796640387; c=relaxed/relaxed;
-	bh=J8YsUuhpj7k0uoj6Ns/44DBk2gdveSIoYRplk9xmLKQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=khuqDuaV/LpnewEquvU8+M/cPsJtdGWnysUYn6g9Ejr4PAVESFqMT5B6a+Dt2MieffdctttJczQAj5sY+9+S8nNpEA3aJISz0PBWhnOZGZIt2FDYxLB+MgUl42kmj825714Lx3vv1jOeijHPKDDgDO2X0eqKkV//ziK+MEy2vJEyC7ILww0b8Lw1CtOzq6NxOyNG5oILNPLRvZnDSnDik+dKUhJXcwovxyUhAVkkx7fAS7QSUNvJUjuAaw59ZxPO0MeorSRX69RH2AP7om0g03ppxB9TGfbTXHaEvg3kak3RMsxfHh7R316OD+854iFsY8I/W4vPo2Xo3ia0K3LS3A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IueFRqKO; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=nnmlinux@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	t=1796640440; c=relaxed/relaxed;
+	bh=UOvHQBkmw2ffHX5i6C8Qc5MQfbTj7MV7VR1RxDsnkk4=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=JlJPy/Jgxqt/mdcSK9e31jDxcEKf32BQjJENQWtMJSAUa1ibZ7M5nOZkYPUJBwBQyJ3PEc65xKXtLOEYQ4EWFS7cyxRLsB+5nw7pn+x7HJNXc1TZY3OSl/SFq6oSJKHNUPI4TlqgnpsbeRiBs18aZoaQt8+xxrm9YhPAoFezhvjlLeU3+PtGTCX4aSofBUROsaPvsUlOfibKmlymsr9EkHzLPRiTDyyTeSOnIWvSKusE5o1VR6nEPX91GqZCuImnROja2i6KDIo5Lk0sK3QO9JFYSj5hBNm1PBzhAc6ntyb8VFvubywldstNDtiHzhYmoGmBmB8jqnP29W/lTcw7pw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eLK5zPCy; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=nnmlinux@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IueFRqKO;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eLK5zPCy;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=nnmlinux@linux.ibm.com; receiver=lists.ozlabs.org)
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjf0f285sz2xLq
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 21:46:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjf1h22GBz2xLq
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 21:47:20 +1100 (AEDT)
 Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUDL32048835;
-	Mon, 7 Dec 2026 10:46:04 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUmwf2049834;
+	Mon, 7 Dec 2026 10:47:03 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=J8YsUuhpj7k0uoj6Ns/44DBk2gdveSIoYRplk9xmL
-	KQ=; b=IueFRqKO+/ZLReVrC5ZjKIGniyZdFMGNWgBNSTN1OpKw48qr02ImFNhP5
-	8bLHHf63Tz2WNV7N0NYpoZsWIbfNm2ldr7iU9h3gOg5BzIbt2jOr6h7LvR78p/lp
-	IQStqvpD6eZ8UgiGIJs+2pcbZhf0fhJ/4IvxU4D5p+yGf7hrPuq41wTg7Hd+M+dO
-	5zaSo5fQ20xBIV9buamFXSpsrPBEkHCdNzbqf2meoI4Outuxolb0yQfSFjmh6QDe
-	aODJMWHdAaTmLaod6eDuUDiomaDgCkyyXxjbah30Brij0lc6gAPL+RWORn/sgcYw
-	FF4zgGXjM3h8yH1nKWyk8j4EcfyPQ==
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=UOvHQBkmw2ffHX5i6
+	C8Qc5MQfbTj7MV7VR1RxDsnkk4=; b=eLK5zPCydOQIfDCsjxZsqm2YeVcsOtIWl
+	S82H+/IYx+qUSBmJHmUQCwpKzL8LDx/ESjCE5QjjmcJKxR3NIyF3iFVbe+7eRSjl
+	DDr/QWxNYuSUX1RlWQt9F225XbZxDzDE9PazeyWUd5QyBSqgqFe75l++KCm3Ss+v
+	kaRixzWckExoup3Ok4tb5IJubxvquTfKkKooireevxaUQJefnFdkGh3CUmz9Hjny
+	+LN9IOi7NcrP0oLVoyZ+LGmiWrTjby1dcj4cA+esyLsq86QEfmu9SPfwQ2f46ipQ
+	sR/6uOWBcGeOjt9nFKwRfCWg3XS5ZJPzmRrfiIe9olE+yrLipDXCg==
 Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca430btg-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca430bw6-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:46:04 +0000 (GMT)
+	Mon, 07 Dec 2026 10:47:02 +0000 (GMT)
 Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYMwJ1243062;
-	Mon, 7 Dec 2026 10:46:03 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gvj77-1
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYMwQ1243062;
+	Mon, 7 Dec 2026 10:47:01 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gvj91-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:46:03 +0000 (GMT)
+	Mon, 07 Dec 2026 10:47:01 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7Ak2ns2163344
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7Al0jg17826430
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 10:46:02 GMT
+	Mon, 7 Dec 2026 10:47:00 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 619B75803F;
-	Mon,  7 Dec 2026 10:46:02 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id A5FC95805A;
+	Mon,  7 Dec 2026 10:47:00 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ED27E5805A;
-	Mon,  7 Dec 2026 10:45:52 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 368665803F;
+	Mon,  7 Dec 2026 10:46:51 +0000 (GMT)
 Received: from Narayanas-MacBook-Pro.bl1-in.ibm.com (unknown [9.123.0.66])
 	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 10:45:52 +0000 (GMT)
+	Mon,  7 Dec 2026 10:46:50 +0000 (GMT)
 From: Narayana Murty N <nnmlinux@linux.ibm.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>,
         Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>
@@ -85,10 +86,12 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
         Miles Krause <mileskrause5200@gmail.com>,
         Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
         linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] PCI/MSI: Allow opt-in domain teardown for pSeries RTAS
-Date: Mon,  7 Dec 2026 16:15:19 +0530
-Message-ID: <20261207104518.55726-4-nnmlinux@linux.ibm.com>
+Subject: [PATCH v2 2/2] powerpc/pseries/msi: Release RTAS MSI state with unused device domains
+Date: Mon,  7 Dec 2026 16:15:21 +0530
+Message-ID: <20261207104518.55726-6-nnmlinux@linux.ibm.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261207104518.55726-4-nnmlinux@linux.ibm.com>
+References: <20261207104518.55726-4-nnmlinux@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -105,23 +108,23 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX3dofJENukxri
- AbL7zAI02Dq0K6/YCsEnLrd85sAQE22cB63rKtvToB5djhPhR3gPmDcBFhZlvhIRmM9ZCfgtDyq
- ITNEQ9CPwfHRz5TBrQSYFXgwlGxUsLmpWbpJ3ZWnRPf/RjDZjadcaV73Oz9WMsxJupIx7ZBGYEp
- iZfwHMbp3brcRTPPzzwE5HR88XzYMzoHMCSyZehEx8pR0NelbkVgp1kuJ2C090HNn/PCQXKUmrB
- ZV/7BeFBkbD0bxlR26sMIjYaSLTFHHtCFIYpDtjJf0mWMMegc4B41qa9vOvkdEynXIHhfGqxFlU
- 8Bp8nMuQPRLh1SdLSustEWkekkyvBi8Mc8lHdcNS7xzNaqaFMzYEfBdtuK/PnQS8nUeOclge9SV
- lmYJD0I7teWek0TYvbp5Nv72BQjVitlrqtDS0uTH0Cu4AF/yHx4wVs7ygyD1FSB9bS2KwywoWo0
- wfjh8tb83GzXaE1dpYg==
-X-Proofpoint-GUID: b4uwXMpFSxh-AxqDn-oMdHWrE8UEVCGO
-X-Proofpoint-ORIG-GUID: pJGJ_CaiQHhrY7LIFeAQeX8FA0sr8d26
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b168e6c cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX+h/Ll8H73Hcn
+ TwgOP7dhid549/IaokVLkij/m0cbPd9APaRQiGsX/xY2n82exK9NJKtWnQqfFO3ASvEk38OSPky
+ EQ4moeSeKE6ScAN7VfHl5ce00RPmUmoqw8DqbgZWAGnMnLLDv+GTkfqaBWLQtRHDOkScWdrlAG5
+ L2ai2CR5xQxO7mncaiKdFEhC/N3Xc9kvj3znrvNoMs3PQjc/IvbzIs6abmACmWB3D3LBcqcoQzK
+ s/6DwKNvnntktkqYG+HuXVOuoNpieQDNUIp3ilHpdrsIyjmiLgb2h5DqSBdT75vPDeurTWd+DVj
+ 99ZJiXyetdmSn54yNnnuO2wU8V0SRYI6ghQA/ykXlRRpsQIpBNuZ0ocLdxDpFg1t6X/wHtPkkr/
+ Q2sAa7obSsESGah5uNs3pH5DXCI+VeEUd4c1ivp0w6fPoPFeL+hiNpC0aon8NGKVnaFJ/DDsbCa
+ SwDjrnrrSMdyM23UJ4Q==
+X-Proofpoint-GUID: WVTvXXfS3WsqXjE5yuJPJm0nRCmE_G7l
+X-Proofpoint-ORIG-GUID: dx3eWU7IUiECE8cLZbFLsdTSkLtJzf25
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b168ea7 cx=c_pps
  a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=Q2mGSSjlkzDRq4e419YA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX9I0pJuudGW5u
- v61/EIqxQJBaZChkPhXCnT9SbhYNjMcXmED8hEMEW+IGi7lT5jnJKckLu3q0KUxfjcXRQubNirj
- Ni73JnlHWJCaAcbCHmVzoK/gkVa8aXQ=
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=YblganyXgZ3xq8TGKwcA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX0vzeQB+gS1tK
+ mzJ5ZE8WoxBF4P0BOwAO3OJHnTVmB4ZpWnn7JBlkBZV+axpEe8LlcKswJKGUYEVKoVfBoXtv2PC
+ G1qBN+Y3TN51VlMOsZyWHdL2EEMZBxM=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
@@ -130,71 +133,53 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070031
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PCI per-device MSI domains normally remain in place after their
-MSI/MSI-X vectors are freed. This allows a later allocation to reuse
-the domain, but can leave firmware-managed MSI state out of sync with
-the device when the vectors are disabled and re-enabled across a reset
-or reconfiguration.
+Before commit daaa574aba6f ("powerpc/pseries/msi: Switch to
+msi_create_parent_irq_domain()"), pSeries released RTAS MSI resources
+from the MSI post-free callback when all vectors were freed.
 
-Commit daaa574aba6f ("powerpc/pseries/msi: Switch to
-msi_create_parent_irq_domain()") moved pSeries RTAS MSI release from
-the legacy msi_post_free() callback to the per-device domain's
-msi_ops->msi_teardown() callback. Freeing the vectors does not normally
-destroy that domain. Consequently, neither the firmware teardown nor a
-subsequent msi_ops->msi_prepare() is guaranteed to run across complete
-vector disable/re-enable cycles while the device remains present.
+The conversion moved RTAS cleanup to the per-device domain's
+msi_teardown() callback. As PCI/MSI normally retains the device domain
+after MSI/MSI-X vectors are disabled, the firmware configuration can
+remain in place and later allocations can reuse the domain without
+running msi_prepare() again.
 
-This series introduces MSI_FLAG_REMOVE_UNUSED_DOMAIN as a generic
-parent-provider requirement. PCI/MSI conditionally removes the device
-domain after successful vector disable or a terminal allocation failure,
-while retaining the domain during retry-with-fewer-vectors attempts.
-Other MSI providers are unaffected. pSeries opts in to restore RTAS MSI
-resource teardown and preparation across complete vector lifecycles.
+Require removal of unused MSI device domains on pSeries. The PCI/MSI
+core then invokes the existing domain teardown on complete vector
+disable or terminal allocation failure, allowing the next allocation
+to prepare RTAS MSI state afresh.
 
-The issue was investigated while debugging missing MSI-X delivery,
-NVMe timeouts and subsequent EEH recovery in a pSeries guest with
-a physical NVMe device assigned through VFIO. With the series applied,
-testing on Linux 7.4.0-rc5+ in QEMU/KVM pSeries using direct KVM MSI-X
-completed NVMe initialization and an XFS filesystem mount. The QEMU
-MSI-X shadow changes used during these tests were held in the test
-configuration; the result should not be interpreted as an isolated
-kernel-only A/B comparison.
+This restores the intended firmware resource lifecycle without changing
+other MSI providers. The issue was investigated with a physical NVMe
+controller assigned to a pSeries guest through VFIO; missing guest
+interrupts and subsequent timeouts were observed in the failing setup.
 
-The first patch provides the opt-in PCI/MSI infrastructure. The second
-selects it for pSeries to match the RTAS resource lifetime to the MSI
-vector lifetime.
+Fixes: daaa574aba6f ("powerpc/pseries/msi: Switch to msi_create_parent_irq_domain()")
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+---
+ arch/powerpc/platforms/pseries/msi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Changes log:
-v1:
-  - Followed Thomas Gleixner's suggested implementation.
-  - Replaced the PCI-specific flag with MSI_FLAG_REMOVE_UNUSED_DOMAIN.
-  - Read the required policy from the MSI parent domain.
-  - Removed the additional locked generic MSI helpers.
-  - Released the MSI descriptor lock before conditional domain removal.
-  - Split MSI/MSI-X allocation retry loops from terminal error cleanup.
-  - Relocated the conditional removal helper next to domain management.
-  - Updated device-domain lifetime documentation.
-  - Validated the updated series in two pSeries VFIO configurations.
-
-Narayana Murty N (2):
-  PCI/MSI: Allow opt-in removal of unused device MSI domains
-  powerpc/pseries/msi: Release RTAS MSI state with unused device domains
-
- arch/powerpc/platforms/pseries/msi.c |  3 +-
- drivers/pci/msi/api.c                | 16 +++--
- drivers/pci/msi/irqdomain.c          | 13 +++++
- drivers/pci/msi/msi.c                | 87 ++++++++++++++++------------
- drivers/pci/msi/msi.h                |  1 +
- include/linux/msi.h                  |  6 ++
- 6 files changed, 81 insertions(+), 45 deletions(-)
-
+diff --git a/arch/powerpc/platforms/pseries/msi.c b/arch/powerpc/platforms/pseries/msi.c
+index 8285b9a29fbf..736050fed2d0 100644
+--- a/arch/powerpc/platforms/pseries/msi.c
++++ b/arch/powerpc/platforms/pseries/msi.c
+@@ -517,7 +517,8 @@ static bool pseries_init_dev_msi_info(struct device *dev, struct irq_domain *dom
+ 
+ #define PSERIES_PCI_MSI_FLAGS_REQUIRED (MSI_FLAG_USE_DEF_DOM_OPS	| \
+ 					MSI_FLAG_USE_DEF_CHIP_OPS	| \
+-					MSI_FLAG_PCI_MSI_MASK_PARENT)
++					MSI_FLAG_PCI_MSI_MASK_PARENT	| \
++					MSI_FLAG_REMOVE_UNUSED_DOMAIN)
+ #define PSERIES_PCI_MSI_FLAGS_SUPPORTED (MSI_GENERIC_FLAGS_MASK		| \
+ 					 MSI_FLAG_PCI_MSIX		| \
+ 					 MSI_FLAG_MSIX_CONTIGUOUS	| \
 -- 
 2.54.0
 
