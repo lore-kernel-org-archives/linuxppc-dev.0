@@ -2,78 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F79606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 11:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E7A606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 11:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IAvAGDrr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIdMqjUx
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjgFF49l5z2yLY;
-	Mon, 07 Dec 2026 22:42:25 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjgFK5GH7z2yCR;
+	Mon, 07 Dec 2026 22:42:29 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::635"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796643745;
-	cv=none; b=a0m+ExUwaMkqE+BK3B1rA1wZu2huIJk9YcQwOvXK7nHp9thhdGEArXdDUrBs5L2u5OKByI7Zmx2YOAaUdcxXYWWN5IhPNvDiqXE0n5xZpUUEr1Fv3B7OuLd2ZlWb+FWZRpy5wtbk7aXhIKhIxqoJ0NfeFUcd1dAUwLetCj6euqTxaZ5aHd+C28PvTvTcvRP4sHUP58oPAGfULBEAVLUQ4oHTq+IiK/HR7mZOAz1nKla8cX8f2Sdwd/3pAMfdkxuZ7hzx0NNavfDy4yny+/mJekfbcMeEpXA9+m6UtoPOX9KvV++Dbq8NZlKo3m8GUJFjTAJOT220NTdEUhmQusFXDw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796643749;
+	cv=none; b=Ikk/yIX3FRdxsaLQf7or9zJCzm+71hG5/BBUty8652teqetLecEQXwQ7FYTTZSvGzo6PkKkuxHkQR3UyYuPGRUu+MCTdxs5kFoXXgLQ18urlxd7apu3mOtHtK1wHnAiBvzeYkhTxnMMdbXRGtz6Fucc/k3mLp2aRaJlLRjxPSM1bQrYb4zFXb3qUy3Yaq38h2aQffrjQpY+Prq3UqLM5jUyip6qiQy0wp7io25nDBdeED2IDmnKBIOAlRvGbK8ZfMLjL17UjdVsaFziKHF2JOudJn3BL03yd+3vhMluLt8VG8rRgfbxrCZkwkysNHloovk5O8elS9khHbgrlggnH7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796643745; c=relaxed/relaxed;
-	bh=v3TrNpbXPobUyxjoBapN3wLYqEBNB14OB+LYIKbxRSA=;
+	t=1796643749; c=relaxed/relaxed;
+	bh=rwcEG6PTLa2fNcDCUhcU3CucZG7RLxFAM3ZxYsH26y4=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=NuXIaxRbZZcqJle8gL/nG6i11wN4SvkEnSoP9vlC5nRVOllZGa/6PCRZpV9cA1EXlGArNyNnbPXZrL3ocWqrGreof360C4lZL5zdGeWHDcKuYZoARCYGdJtdRI8aHyqeq4/r9tcLp3NCbyuYLdvV6FlpKbP2Z3pYput8zfudNaRuvpNMJNBUXpIPqLc204+3Rz1A+1Bvl2hsnguqmRx7NZAkQHmLXFpsLCuzw9xy92lMV5nxcRbRka8sfsNPYLQ5EwnBndhuBUjReDkox41zmq/kvuEEVhidBDyGvZmaQ4/KF6r8HDgmt1KAcxIF8yFkcbw3NU5COn8nVkWuuLZcGw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IAvAGDrr; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::635; helo=mail-pl1-x635.google.com; envelope-from=phucduc.bui@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=MYT7hfs7CTabVL0ivYChyGbPyTm4GOCS6I9n5IkwV18RWy3zrUBiG3KibX7m46hPm2ososTozQ12rlq0Wg+k42GNlPoy1zGhTmX/woW5Ks0ijyzkdn38ektUjFU3TdV6zqanpi9zaX+0N6gGvHatkQs/0rkt1UHdpCr2PC93UMwm8pgL0TVv69i6h2MFpsZEigMW/O0Rmx0w990HMzudtWYwkb68DdHQXfXPID0jC+W9GmbaTlFl8N//iHBABCaeefKvRc+4+Ademu/5aPFUD6Yuxj2u46eMl1Qwk5KQBZwfLmAyvghmg0AzvyMriqN60apM9GeZ+qtagoBDFZowCQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIdMqjUx; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::635; helo=mail-pl1-x635.google.com; envelope-from=phucduc.bui@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IAvAGDrr;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIdMqjUx;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::635; helo=mail-pl1-x635.google.com; envelope-from=phucduc.bui@gmail.com; receiver=lists.ozlabs.org)
 Received: from mail-pl1-x635.google.com (mail-pl1-x635.google.com [IPv6:2607:f8b0:4864:20::635])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjgFD6mtSz2xNC
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 22:42:24 +1100 (AEDT)
-Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f0458cc9easo32131805ad.3
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 03:42:24 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjgFK0cjlz2xNC
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 22:42:29 +1100 (AEDT)
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f04b676219so20199395ad.0
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 03:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796643743; x=1797248543; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1796643747; x=1797248547; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v3TrNpbXPobUyxjoBapN3wLYqEBNB14OB+LYIKbxRSA=;
-        b=IAvAGDrr1cWtA/QLrGpdXWIQiNQr5Y8lqMoQizRwa4KW7kyjG33MM1wunX0JSxY8iE
-         wmqYyYKsK1dGs5S8mHmm04IggI6AJSjwl6C0oMYxAR1vsaPIMkSZXU3DSgVAo0NZe+i1
-         QfPWZkI7Y7lXaS10HBz8KEPTPZlHw+fUjt186Qq/55J2R2HAvsb8nCStrmoRmJh6rf9g
-         /LMFEbIC24svqWpkiqdyGFEWCETSlcnHgCm2OxhWDmP+GxXiuNoZkltx5/A2IH+a7HI5
-         ghaJRsPU9fz0A52kxFtjOg1yBybaE9AMOv/fsxVJDVrisJ32gt8ndmfDrJr+BGr4DHe1
-         WRcg==
+        bh=rwcEG6PTLa2fNcDCUhcU3CucZG7RLxFAM3ZxYsH26y4=;
+        b=xIdMqjUxLo6jULYdkqAy7zr4cIIx9YiCHEBlzu0dcZJ8Ykbq8Bt/XfovwPpIV9aJvw
+         UMoHDb39atce68X1hH+EX3LMw0SW4GlJHzd88Ov0miwUb2wmR/bf3NMLuk0fjSR/dhew
+         C0uxfMJohnnp6zi60MXvdFxNmprCazylixHEj5LSCcWiJo1ha42ba8U6C78mn7Ev8j+x
+         eDK8JJa51dj86779GkcfJDebdwrHHxEEqvXH1s+kUtSkxw+w3EvxL1/n6+5wtQCI0rsW
+         EjkUkC3Ews6QEHnZK8KNkV1QUeQckFJl50z0tpfryrfdA7b6dR0sKPOduWdVee7yT7yo
+         3liA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643743; x=1797248543;
+        d=1e100.net; s=20260707; t=1796643747; x=1797248547;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v3TrNpbXPobUyxjoBapN3wLYqEBNB14OB+LYIKbxRSA=;
-        b=b9Hc+Dxzj8ZF34aM7C0sT1b8dlFWef7tSEcc+cmb6X5Y24Gz3Sf4Nys2daU7a0M/fL
-         KmNAe8nN31yYuxSuc8YXVUlisETXos++i5tjuWaXlSN/zNmwiJ7hiL7MhUePg++SzonK
-         25vOnaDNW/cUF5U2bCIwxojbbBifyLIHtrqaheVzj6u4IDd/e+cdSAPdPCegT8oMI85N
-         WtuYhbnCrMSj3sW/VwsjW1+n5dJH+MD9lpnX/06n1iI42jJxuRc62JZIu53VHTclLAEF
-         X2z5a/SoH9HPsaIQlzzHjQIxDWoSeFXX8zifGYKDtETzmfawvL5dnIOnIGak09Yfi/b0
-         mR1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHPcYNtAuw4yFJWH9TK8NFJYeOJcyB6GG9m0AN4qDSqVBe/zuQh1piKV3c8w6vszQ2T+x6RH9jkHH5L4W8=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFDw+/E+y5B5SllkJdcElGFIF7WiMliZq/iiGbq4CpPHmyKWicT
-	ZBSDi9HqDRejTRct8ZU2Aeis8uMI4BzqpAcDwoWDk4bLV2iOXQ07cd6K
-X-Gm-Gg: AZFdTZcNPIAgNB1nZZ4Rq5Hp4kEk9xxQo/eE1iakmVpWco19ibYt6H4AWahL/BM3wT9
-	bxqGTG/pY2EQI5bpwnLYj04oaHyD1+AjZkqyR6k8jKIOKGE8vCTr+vHvcwQvyRtpaI8cYIJld2r
-	pWGB3JVg1ptPeHMIGGpwmeNyqBdlAhhzv+xK6RPIc3S42r28XfBHbZz7q1G03NjqQg2ePp2sSRf
-	9xdnz0+ILihMwbt1GvCXNQg2OIfyBlq1gZrMRpWt8KdCb5/6Wc3lPuiniDLuwnH/BDVRchjSxmW
-	ZjXAnO817ImJ582zdyxoV0EDluW3mtiAg9qp6uAV3EuTf+wLSnzR+IRze2c+v87B9ZBjZOnfpwd
-	ZdUuM372U8hRrL4PeuVx+1C4RfYvLn8dH4z7T4Tjts00/ZNWbBgHZlFq0oKxI8Ksir69qQveQLa
-	MU62U2jQ7h25aYkQglWgRLtnUh+uZoLthYI7h2GFOP+ZkQTo7hJPyb8mGGdEfhmUvvFP3EkpsgC
-	rnKFfo6/+vS0P1qbf3jwiV+OAzXFrtNPBEL99+AWLq79QYYYjMWWFD4Dk5EKP7IzZkKpH4li/zy
-	irnci2Yb8Q7oCflKh4eSM7b4zHFcMU8kMij5BOZgbWN/z7uSjPqSkQUEmQpxNJpR+kx8mAK5QKk
-	XWaSVz9eiAVmKOKgxq/ILw7achbONQssVyCm4Bjyje70ZN+zstgUpKBGv7uWbhIqHEA==
-X-Received: by 2002:a17:902:e5c2:b0:2f0:44b2:645c with SMTP id d9443c01a7336-2f1b9eb5361mr105171935ad.2.1796643742680;
-        Mon, 07 Dec 2026 03:42:22 -0800 (PST)
+        bh=rwcEG6PTLa2fNcDCUhcU3CucZG7RLxFAM3ZxYsH26y4=;
+        b=E4dfhPiACSqtfHMiM+1ZX0VNbICw8E0Do3KnWvi56pozGaulxjyVuOMWs1KwUPOxrd
+         dpSP+pLBgB/19Jo02kkxaDQKkKsKEhtrP9CRFyA+4bYFnTfmoIfbLoR3xZLoXxWfF2Et
+         MpkCjbbsFY4v8nb+KXWOeJmMveIzVrAzjEy/Q38EKmhwksj2vUzOSFHbh0FfGRBqmyaW
+         O2mW3+4me+rJZrp4xDrREtN2x528pP5+ENypNiFNJ8RBhX5jiMfvD5c7s2WQjxIAeE2F
+         cQHMmxIxudUkk2Ak92YzXxCOYlAhLkqH6EtXql95eS7pAloRqau3PUE7luiL1XaA8AGs
+         bOAA==
+X-Forwarded-Encrypted: i=1; AL+hErGJQxtEor5V4d2gaGmxd+B78PLojs+YFrPa661+Cj5waKhJjlf079E3SVRTa/CosI7VwrXUtcWPsRU7D4k=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEk9kYYXpBuQ9bdWZrSPCtuSMvMsi1RFe3mFJr71Zg4dnX0lRSZ
+	D9hdoRzqDdcFRkMOK6fdST4U+PBHOEPK0NCQZqXE4U/mJ/arZ7s65yFG
+X-Gm-Gg: AZFdTZfjR7sz8TC42Smme3K3aEjYxhYFqZ5Fs0FicAJleRgTW2Td+A3pEQUWCRdM5Gl
+	OoTyVAE0HgymiMevF/3ZttoTYeFWybOliR5n6whdqGCiUxmsISprQI/vPvIimazIaDx5p8aNqqm
+	CCNTt7Il5S+scsAqammgTaBB4ADEVGPmqMtQ/MY3IS2N6CjxXPWKuu+x/RrEJzXIpuJz7LBXc63
+	sAvwl++NuVpXESAJklkW959DSc2kvuRiR+xhGElVOIn0yJ6iThJMX5+/cG5sgDCuZh8zX2W6JE+
+	rNFDjL1eYtFC8QaNM0xb3mJf03HuPUNN6X2jR+WIcsoBG3jx+VjEtize/XXsYqQyEgigLEJ5MsF
+	4xMiT+FmezFhKv1Lm15PulsnTz99m0Tp3dSSj8GzVmqXMvxdv/JEaIYXQNy73qyRPt+GfhuTc8q
+	8kQDELTC5N5/zCGcx0cbTCp4grfEvR4nSNhHMncFMiiDnYeOwF6gyEDHtuWbIAliGNaW+R5Kc56
+	iEkEGVrQ167jlLwZqBnf6uXVa+FqBkvqfmVCqTqHsphuBNC0Ij4HgTbwCQqpTili2tFlidORp8L
+	r9Vq8kPpuHNfMhqLwFsOZtc2Yc9sT2XHfuxNBeoB1owScytjdR+gFkubQqLEDX7yihF5TLO7KnC
+	CRtz1dO+6e3iAX8a1AAxafZsgX9SqokZrKX93S+8FskNM
+X-Received: by 2002:a17:903:2304:b0:2e9:3f41:4212 with SMTP id d9443c01a7336-2f1ba12cf1emr100594535ad.13.1796643747095;
+        Mon, 07 Dec 2026 03:42:27 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da61sm48491605ad.1.2026.12.07.03.42.19
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da61sm48491605ad.1.2026.12.07.03.42.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:42:22 -0800 (PST)
+        Mon, 07 Dec 2026 03:42:26 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Shengjiu Wang <shengjiu.wang@nxp.com>,
@@ -89,9 +89,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 4/6] ASoC: fsl_micfil: Simplify probe error handling
-Date: Mon,  7 Dec 2026 18:41:41 +0700
-Message-ID: <20261207114143.491580-5-phucduc.bui@gmail.com>
+Subject: [PATCH 5/6] ASoC: fsl_micfil: Use devm_pm_runtime_enable()
+Date: Mon,  7 Dec 2026 18:41:42 +0700
+Message-ID: <20261207114143.491580-6-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207114143.491580-1-phucduc.bui@gmail.com>
 References: <20261207114143.491580-1-phucduc.bui@gmail.com>
@@ -119,90 +119,120 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-Use dev_err_probe() for clock errors and remove redundant
-error messages when requesting IRQs. The existing IRQ error
-messages also report incorrect IRQ numbers.
+Replace pm_runtime_enable() with devm_pm_runtime_enable(), register a
+devm action to runtime-suspend the device on teardown when not already
+suspended, and drop the redundant fsl_micfil_remove() callback.
 
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- sound/soc/fsl/fsl_micfil.c | 36 ++++++++++--------------------------
- 1 file changed, 10 insertions(+), 26 deletions(-)
+ sound/soc/fsl/fsl_micfil.c | 51 ++++++++++++++++++++------------------
+ 1 file changed, 27 insertions(+), 24 deletions(-)
 
 diff --git a/sound/soc/fsl/fsl_micfil.c b/sound/soc/fsl/fsl_micfil.c
-index e5eec68d0d91..206a587a0df3 100644
+index 206a587a0df3..972ddf3a81a6 100644
 --- a/sound/soc/fsl/fsl_micfil.c
 +++ b/sound/soc/fsl/fsl_micfil.c
-@@ -1523,18 +1523,14 @@ static int fsl_micfil_probe(struct platform_device *pdev)
- 	 * ipg_clk_app is used to operate the filter
- 	 */
- 	micfil->mclk = devm_clk_get(&pdev->dev, "ipg_clk_app");
--	if (IS_ERR(micfil->mclk)) {
--		dev_err(&pdev->dev, "failed to get core clock: %ld\n",
--			PTR_ERR(micfil->mclk));
--		return PTR_ERR(micfil->mclk);
--	}
-+	if (IS_ERR(micfil->mclk))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(micfil->mclk),
-+				     "failed to get core clock\n");
+@@ -1502,6 +1502,14 @@ static irqreturn_t hwvad_err_isr(int irq, void *devid)
+ static int fsl_micfil_runtime_suspend(struct device *dev);
+ static int fsl_micfil_runtime_resume(struct device *dev);
  
- 	micfil->busclk = devm_clk_get(&pdev->dev, "ipg_clk");
--	if (IS_ERR(micfil->busclk)) {
--		dev_err(&pdev->dev, "failed to get ipg clock: %ld\n",
--			PTR_ERR(micfil->busclk));
--		return PTR_ERR(micfil->busclk);
--	}
-+	if (IS_ERR(micfil->busclk))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(micfil->busclk),
-+				     "failed to get ipg clock\n");
++static void fsl_micfil_runtime_suspend_action(void *data)
++{
++	struct device *dev = data;
++
++	if (!pm_runtime_status_suspended(dev))
++		fsl_micfil_runtime_suspend(dev);
++}
++
+ static int fsl_micfil_probe(struct platform_device *pdev)
+ {
+ 	struct device_node *np = pdev->dev.of_node;
+@@ -1622,16 +1630,27 @@ static int fsl_micfil_probe(struct platform_device *pdev)
  
- 	fsl_asoc_get_pll_clocks(&pdev->dev, &micfil->pll8k_clk,
- 				&micfil->pll11k_clk);
-@@ -1596,41 +1592,29 @@ static int fsl_micfil_probe(struct platform_device *pdev)
- 	ret = devm_request_irq(&pdev->dev, micfil->irq[0],
- 			       micfil_isr, IRQF_SHARED,
- 			       micfil->name, micfil);
--	if (ret) {
--		dev_err(&pdev->dev, "failed to claim mic interface irq %u\n",
--			micfil->irq[0]);
+ 	platform_set_drvdata(pdev, micfil);
+ 
+-	pm_runtime_enable(&pdev->dev);
++	ret = devm_add_action(&pdev->dev, fsl_micfil_runtime_suspend_action,
++			      &pdev->dev);
 +	if (ret)
- 		return ret;
--	}
- 
- 	/* Digital Microphone interface error interrupt */
- 	ret = devm_request_irq(&pdev->dev, micfil->irq[1],
- 			       micfil_err_isr, IRQF_SHARED,
- 			       micfil->name, micfil);
--	if (ret) {
--		dev_err(&pdev->dev, "failed to claim mic interface error irq %u\n",
--			micfil->irq[1]);
++		return ret;
++
++	ret = devm_pm_runtime_enable(&pdev->dev);
 +	if (ret)
- 		return ret;
--	}
++		return ret;
+ 	if (!pm_runtime_enabled(&pdev->dev)) {
+ 		ret = fsl_micfil_runtime_resume(&pdev->dev);
+-		if (ret)
+-			goto err_pm_disable;
++		if (ret) {
++			devm_remove_action(&pdev->dev,
++					   fsl_micfil_runtime_suspend_action,
++					   &pdev->dev);
++			return ret;
++		}
+ 	}
  
- 	/* Digital Microphone interface voice activity detector event */
- 	ret = devm_request_threaded_irq(&pdev->dev, micfil->irq[2],
- 					hwvad_isr, voice_detected_fn,
- 					IRQF_SHARED, micfil->name, micfil);
--	if (ret) {
--		dev_err(&pdev->dev, "failed to claim hwvad event irq %u\n",
--			micfil->irq[0]);
-+	if (ret)
- 		return ret;
--	}
+ 	ret = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (ret < 0)
+-		goto err_pm_get_sync;
++		return ret;
  
- 	/* Digital Microphone interface voice activity detector error */
- 	ret = devm_request_irq(&pdev->dev, micfil->irq[3],
- 			       hwvad_err_isr, IRQF_SHARED,
- 			       micfil->name, micfil);
--	if (ret) {
--		dev_err(&pdev->dev, "failed to claim hwvad error irq %u\n",
--			micfil->irq[1]);
-+	if (ret)
- 		return ret;
--	}
+ 	/* Get micfil version */
+ 	ret = fsl_micfil_use_verid(&pdev->dev);
+@@ -1640,7 +1659,7 @@ static int fsl_micfil_probe(struct platform_device *pdev)
  
- 	micfil->dma_params_rx.chan_name = "rx";
- 	micfil->dma_params_rx.addr = res->start + REG_MICFIL_DATACH0 + micfil->soc->fifo_offset;
+ 	ret = pm_runtime_put_sync(&pdev->dev);
+ 	if (ret < 0 && ret != -ENOSYS)
+-		goto err_pm_get_sync;
++		return ret;
+ 
+ 	/*
+ 	 * Register platform component before registering cpu dai for there
+@@ -1649,7 +1668,7 @@ static int fsl_micfil_probe(struct platform_device *pdev)
+ 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to pcm register\n");
+-		goto err_pm_get_sync;
++		return ret;
+ 	}
+ 
+ 	fsl_micfil_dai.capture.formats = micfil->soc->formats;
+@@ -1659,25 +1678,10 @@ static int fsl_micfil_probe(struct platform_device *pdev)
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to register component %s\n",
+ 			fsl_micfil_component.name);
+-		goto err_pm_get_sync;
++		return ret;
+ 	}
+ 
+-	return ret;
+-
+-err_pm_get_sync:
+-	if (!pm_runtime_status_suspended(&pdev->dev))
+-		fsl_micfil_runtime_suspend(&pdev->dev);
+-err_pm_disable:
+-	pm_runtime_disable(&pdev->dev);
+-
+-	return ret;
+-}
+-
+-static void fsl_micfil_remove(struct platform_device *pdev)
+-{
+-	pm_runtime_disable(&pdev->dev);
+-	if (!pm_runtime_status_suspended(&pdev->dev))
+-		fsl_micfil_runtime_suspend(&pdev->dev);
++	return 0;
+ }
+ 
+ static int fsl_micfil_runtime_suspend(struct device *dev)
+@@ -1724,7 +1728,6 @@ static const struct dev_pm_ops fsl_micfil_pm_ops = {
+ 
+ static struct platform_driver fsl_micfil_driver = {
+ 	.probe = fsl_micfil_probe,
+-	.remove = fsl_micfil_remove,
+ 	.driver = {
+ 		.name = "fsl-micfil-dai",
+ 		.pm = pm_ptr(&fsl_micfil_pm_ops),
 -- 
 2.43.0
 
