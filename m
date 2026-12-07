@@ -1,64 +1,61 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2F5606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 13:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2960606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 13:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=libero.it header.i=@libero.it header.a=rsa-sha256 header.s=s2021 header.b=LPg0BttJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjjjv1BhYz2xNC;
-	Tue, 08 Dec 2026 00:33:55 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=213.209.10.33
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796650435;
-	cv=none; b=HgYRKKofDmGXvIcmbwED/QyJWy22JvE3CEjWLF1FGEAyUtZ6ogNwSodwQU35IXOQDYAswH3ygMuzcXT0zEPbLuZM69BHknRCWFfINy5AtBfjgYVcF9VR9X2LdWcMj3zZpOm7zUlTgxT1rcF39ExEUyWlqfn+agdYhFR4YZIdtiUCy10lD6SEexHLIqDXgdWUwSX0+BrFcT61RzxdhHwx7RfF/E5US4RtRvqN/mCr3xnR20THdmfylrlymFu9ugj0ki5R1MswAIZetB2i6udw/Ir2XpkaPIUHcHDDdq4rESpfjrAYV4WgscRe5Zrt31JJx1iz6LNYG5yrcl17hcyOnQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjk832Twsz2xNC;
+	Tue, 08 Dec 2026 00:53:07 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796651587;
+	cv=none; b=XSGvVPc0NW7HJ96xG0qBG6zYctXmuNXuVki9+kyV5InJXQIzrlhBo49wuqWJxQc0W7304JjwsV33qIsQqnRrgYOIyvB0JafXY6qTJmMEd0yWWJeFEdkAnYHjpuRnoChi1gEvh3b0SeQJDBLSh1jCEEO5SE288swLnTyeoyf8MQfed2JtKzt7L/oPMCsN5s4P0WL5+67CASZlIDmXq9TiRb+BUdT+LobbFjcMvSaAALaxMi2ubwY2cxSMzBCWkpYFy6pN9NDjkU8bOyf9Rn5yUhp5+8ktcia4QYHDCd1aYeYAK6F+TN3s1CGHkHvBLawWfmdG0ZipA/WfE8+3c6ykEw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796650435; c=relaxed/relaxed;
-	bh=Uakjz54AKOahI+DWKXq6EIkVXFc2Q6LBCougUAGiv+c=;
-	h=Subject:To:Cc:References:From:Message-ID:Date:MIME-Version:
-	 In-Reply-To:Content-Type; b=G9+4l6otHKUY63ytvlYeAabEIY98dM6iMQI1ZQg4p7BldCXoLINje3ufnwsDHKYp1CWzmkX4JPh0iUwh8irOKjcg0N4CVxpDSXxnh6r6F7t9goGAfU2O0hy+6CLUjiUp4o6fNlq69RQfdlQu1KcdIIHc6vq3BtPK6cB4o+X6Flfr7JtZ1JOsyiuKU6YgfcFEgwosI6SreqTd1A87IT17jnvcCUGQKagUrlhAiqOM1dsRwXJHhX6AT4eh9IsV2etEE8wAM8Z+nIo0r/kQMHQ5eRJaGuzjKBAxrnXdESoQuumH+DgpnSu82Ktq7iuvy6Dn2mQ3kPcJvwqs3x7IbrEfEA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=libero.it; dkim=pass (2048-bit key; unprotected) header.d=libero.it header.i=@libero.it header.a=rsa-sha256 header.s=s2021 header.b=LPg0BttJ; dkim-atps=neutral; spf=pass (client-ip=213.209.10.33; helo=libero.it; envelope-from=riccardo.mottola@libero.it; receiver=lists.ozlabs.org) smtp.mailfrom=libero.it
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=libero.it
+	t=1796651587; c=relaxed/relaxed;
+	bh=NRaMxRv5LafXuULOG7I9uRSSwg4vF0x+oKX7NskXuxc=;
+	h=Date:From:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition; b=kc5fK2AtSHfnNk66gQoU7ZVGqn2ctapG3NvjrhF3pG0cS2tF8Ms+dv5l3LQRbAzB/u4iJtIVEneT8RdrGtsiKVWKgu4IXzhnJhu7MWx+z5Y3Z++AXGKsoMP9Rk821ogQyGaUyUzNjwIZ3pNrp+k5LI0OgUE1aTlO+ey3F5WAyA4rq2oMKbfaEbHXy28wc4tjHOqZKRYvUZCJ8JuX5N2rFLQLiK8WU8PWJ/BXEzrCmkldE6IcVrhdybZUM/TAGwV15e557YFOmEgrx08lEBokRvYj9Zevs/gXS2CH0zoZLc03RGEfreTr6C9sUV2SplfGpy1uLI2X5XMR/J/XLFW15Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=libero.it header.i=@libero.it header.a=rsa-sha256 header.s=s2021 header.b=LPg0BttJ;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=libero.it (client-ip=213.209.10.33; helo=libero.it; envelope-from=riccardo.mottola@libero.it; receiver=lists.ozlabs.org)
-X-Greylist: delayed 288 seconds by postgrey-1.37 at boromir; Tue, 08 Dec 2026 00:33:52 AEDT
-Received: from libero.it (smtp-33.italiaonline.it [213.209.10.33])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjjjr4PXmz2xLh
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 00:33:52 +1100 (AEDT)
-Received: from [192.168.1.112] ([151.55.129.225])
-	by smtp-33.iol.local with ESMTPA
-	id aYk4xVjhuvwDqaYk4xY5lM; Mon, 07 Dec 2026 14:26:57 +0100
-x-libjamoibt: 1601
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2021;
-	t=1796650017; bh=Uakjz54AKOahI+DWKXq6EIkVXFc2Q6LBCougUAGiv+c=;
-	h=From;
-	b=LPg0BttJcDFLcm+1dSazci5sqUkWSyeU2788tERCvtcSX3FAWGJvxC1MMLzRpy951
-	 NkTiHlnXIeL50MaHrG1kSRrCPOZVv4FeSDngXRqsJRXX7eYfjcmdFKnWl14RopHYkY
-	 p0STAt0c3keVA8ocHsA1u/bgz8BKabN8EivpRWF2do1Oit8rrqxYCe3NMH0rxaG8q0
-	 ffohcwZiGberngUeX3T4XYLXnfutwSQRauRYSbkc5vv4l91Ej9K4tx9YJMgUst3uod
-	 zMT7yOr+agkg9OjwQHfyUCwboexm755ahydSPIJVvFen0cjSfh0AtaG+uIVd26VlBO
-	 FPYDZnha4WM8g==
-X-Hornet-Cause: gggruggvucftvghtrhhoucdtuddrgeefjedrtddugdeljeegkeculddtuddrgeefiedrtddvmdcutefuodetggdotefrodftvfcurfhrohhfihhlvgemucfkvfetnffktefqpffnkffpgfdpqfgfvfenuceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhepuffvvehfhffkffgfgggjtgfgsehtkeertddtfeejnecuhfhrohhmpeftihgttggrrhguohcuofhothhtohhlrgcuoehrihgttggrrhguohdrmhhothhtohhlrgeslhhisggvrhhordhitheqnecuggftrfgrthhtvghrnhepledujefgvddtfeejhedvudeukeelvedvtdeiffeggefgvdefkeffteehkeffkedunecukfhppeduhedurdehhedruddvledrvddvheenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepihhnvghtpeduhedurdehhedruddvledrvddvhedphhgvlhhopegludelvddrudeikedruddrudduvdgnpdhmrghilhhfrhhomheprhhitggtrghrughordhmohhtthholhgrsehlihgsvghrohdrihhtpdfovfetjfhoshhtpehsmhhtphdqfeefrdhiohhlrdhlohgtrghlpdhmohguvgepshhmthhpohhuthdpnhgspghrtghpthhtohepgedpghgvohfkrfepkffvpdhrtghpthhtoheplhhinhhugihpphgtqdguvghvsehlihhsthhsrdhoiihlrggsshdrohhrghdprhgtphhtthhopehgvghnthhoohdqphhofigvrhhptgeslhhishhtshdrghgvnhhtohhordhorhhgpdhrtghpth
-X-Hornet-Score: -100
-X-Hornet-Verdict: clean
-X-CNFS-Analysis: v=2.4 cv=B52JFutM c=1 sm=1 tr=0 ts=6b16b421 cx=a_exe
- a=Zq4px/d2jl9lmGq50TFaYA==:117 a=Zq4px/d2jl9lmGq50TFaYA==:17
- a=IkcTkHD0fZMA:10 a=X5U8b1Al2yWDP6zSH20A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-Subject: Re: Should the community reconsider their efforts on PowerPC?
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- debian-powerpc <debian-powerpc@lists.debian.org>
-Cc: gentoo-powerpc <gentoo-powerpc@lists.gentoo.org>,
- linuxppc-dev <linuxppc-dev@lists.ozlabs.org>
-References: <5793bff62d5995d322659d4a1d311bc4c795a829.camel@physik.fu-berlin.de>
-From: Riccardo Mottola <riccardo.mottola@libero.it>
-Message-ID: <5eedee0d-d958-2d68-8b7e-a4ccd44c65f1@libero.it>
-Date: Mon, 7 Dec 2026 14:26:51 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101
- Firefox/140.0 SeaMonkey/2.53.24
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjk825VY7z2xLh
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 00:53:06 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EFDF2400B0;
+	Mon,  7 Dec 2026 13:53:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28EB31F0093B;
+	Mon,  7 Dec 2026 13:53:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651584;
+	bh=NRaMxRv5LafXuULOG7I9uRSSwg4vF0x+oKX7NskXuxc=;
+	h=Date:From:Cc:Subject;
+	b=QeN9JVHvqfExl+dn3WwQUqToV2vQRSuYh/ZQLIkLalJaA3L4BCrjdvQqLx4+rABnj
+	 85wEONHHvDgPfaDZjMwxkA3X2BFc04wwgbsZg7CMfUTomtsXX+Rjt75hPYGj53CkDC
+	 xknN3YdQcPdwGVnroEOonyRaW4hjeqdvKbxrBIMCOjp761oyO+B/i5ESyE99fqg2wy
+	 jjWOOnmiWzzplFLcX1d/5K1oyJjID0Qm4MYx4wxW23fvqG0B5t5rAgGBadHIuwRbL0
+	 kcvnIQfGhNfr8sYd7Vwgp5nGNf9ht8dhwe/rL9xYVw6RarTTDkwWxbt75c796THyWO
+	 IMe8QO6FF4COA==
+Date: Mon, 7 Dec 2026 13:53:00 +0000
+From: Mark Brown <broonie@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	PowerPC <linuxppc-dev@lists.ozlabs.org>,
+	Thorsten Blum <blum@kernel.org>,
+	Thorsten Blum <thorsten.blum@linux.dev>
+Subject: linux-next: manual merge of the fs-next tree with the powerpc tree
+Message-ID: <axa6PEdeL1kMoX9p@sirena.org.uk>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -72,50 +69,77 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <5793bff62d5995d322659d4a1d311bc4c795a829.camel@physik.fu-berlin.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfAKRnAoNgdvgpMw2Zss/+fDE7CdSm5TuvVul1EktN7wCih1OlIwLZr8ksZZX4N/DGqd/ivL3+aS3279ydBpDHrhZI3LAalDf1qw/q6tjada96OOMILUR
- IyoGlblhxGvKfTb6D4EqHlq0EKIa78XbRWkDgip1lTHni3R6ruyS9XsI7f8OivpL1sNND+j96xaF/ntwR8PVMHLVIlzBKJgXiyJdFhavHdcmyp/BlnJrL5JH
- CTZ7P3IFvfYKqpEb0vdeKOfraVWdFVWuvwh6W3l6l+JQqTlcbZ9GubO0n3nbP/ZqadcbU1SvW6oXznylzrAI6EqF1B2Re+sQfLB5BwxQXJrdDP8Tsv3c9k+6
- J2C2AN2W
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="neFNrXgF21x/yxnf"
+Content-Disposition: inline
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MISSING_HEADERS,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
 
-John Paul Adrian Glaubitz wrote:
-> Recently, IBM engineers have remove JIT support in OpenJDK after sending
-> an email for feedback to a non-public, unmonitored Debian email address [1].
->
-> Since IBM engineers have also killed off support for big-endian PowerPC
-> in Golang, V8 and also don't look after LLVM on big-endian PowerPC anymore,
-> I wonder what is left for the community working on PowerPC.
+--neFNrXgF21x/yxnf
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I read this as a hard blow. OpenJDK and v8 are quite vital for a build 
-system, both desktop and server. Especially v8 given nodejs and the fact 
-that Mozilla now likes to rely on it (a decision I pretty much do not 
-share).
+Hi all,
 
-It would have been preferred to leave those part at least 
-"unmaintained"  or "unofficial" so that open source efforts could keep 
-them up. Now the situation is harder.
-Bad, since at the same time there were encouraging news.
+Today's linux-next merge of the fs-next tree got a conflict in:
 
-GCC is more oèpen there adn it should not happen that a company 
-single-handedly removes a target. It goes first in deprecated for a 
-release, eventually killed off though sooner or later.
+  arch/powerpc/kernel/rtas_flash.c
 
-We hope a lot in the rust support with GCC for exactly that reason.
+between commit:
 
-Personally, I hsare the discomfort with you but have no direct ideas on 
-what to do except going on with our work and hope.
-I hope that PPC's Tyche desktop will bring a little relief here.
+  1e39e928fdf37 ("powerpc/rtas_flash: Use scnprintf() in rtas_flash_read_nu=
+m()")
 
+=66rom the powerpc tree and commit:
 
-Riccardo
+  26b921a819466 ("powerpc/rtas: let procfs copy out reads")
+
+=66rom the fs-next tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc arch/powerpc/kernel/rtas_flash.c
+index b442937cda310,5ebaee7683efb..0000000000000
+--- a/arch/powerpc/kernel/rtas_flash.c
++++ b/arch/powerpc/kernel/rtas_flash.c
+@@@ -299,8 -298,8 +299,8 @@@ static ssize_t rtas_flash_read_num(stru
+  	mutex_unlock(&rtas_update_flash_mutex);
+ =20
+  	/* Read as number */
+ -	sprintf(msg, "%d\n", status);
+ -	return memory_read_from_buffer(buf, count, ppos, msg, strlen(msg));
+ +	len =3D scnprintf(msg, sizeof(msg), "%d\n", status);
+- 	return simple_read_from_buffer(buf, count, ppos, msg, len);
+++	return memory_read_from_buffer(buf, count, ppos, msg, len);
+  }
+ =20
+  /* We could be much more efficient here.  But to keep this function
+
+--neFNrXgF21x/yxnf
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWujsACgkQJNaLcl1U
+h9CEAwf/Wpt5tSdOKFvloqjvYJmgHZu0Zyfgd7wObV/Ly+8poy8Y9/cZILbNeckB
+XnaViPuGp9oCRtCCaTQ7qgTEyeWva0euXpljdyu6f2GI5v0K7hPVK6a+fqLZwSso
+63yVkYvAHzXPrLNlZ+qeUMpWJqlayFV0kQCTm/Gy6vdETkoy3D5OQa65AjzO0SjM
+9OHSTgX71GXqtHXoyiqCNesjSd4WEgCncohjc51UP1dJ8pQfR39/yzTwrrC/CAF/
+yZG50smWnLk1lknI7q0TRDa1BFaGzN18h6VAp0s4MVVDLh8+4EQDf6jByNdzOOE0
+HBcHYBBG3GbUd6tUXaX9tr5d7ZSq8Q==
+=xrey
+-----END PGP SIGNATURE-----
+
+--neFNrXgF21x/yxnf--
 
