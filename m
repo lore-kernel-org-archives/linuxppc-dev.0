@@ -2,90 +2,106 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB7D606A330
-	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 15:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D870606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Mon,  7 Dec 2026 15:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QY8aJQ0m
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AyZZM6Vd
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjmdQ6K9sz2y2T;
-	Tue, 08 Dec 2026 02:45:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::102c"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796658314;
-	cv=none; b=jKOTipdOFZPJGnOQW5DRuKYXoz3xCEHyaddkr3VGQLttOHOz7l71EcStVhqAkOeRoHdWl0dAywErLM6yQH5XhD9j4k21ApKSfGD9U6Sz4V1qEjoOVLWly6w2sqCLxsL9Y/wxsidm1v+qA4tXMX53jYxDBH5IDzJbRToVas6QFfhYmyiQX7uQQz+ho8uWe6IA+eDJAxV2AQpTZPw6klFZvsy8rJBf7oSJ9rx0g5vxDUCrYgrpjHZ5B5ex74K9Wdy9aJ1heYH8GCi5b6Uzvoh4WMWlVV+Gv+/ac7CxHjKYRsDjQMKtlsy5RPVeyjVZHvPCXT3AOnPyCIWZNrp4ug0TUw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjmkq0jdMz2yNj;
+	Tue, 08 Dec 2026 02:49:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796658595;
+	cv=none; b=B658qNlmry0a2S4caFUsFWPo/2u2vcHRguB599BOjF2w6S8cWZwXVkSgPvMAuE1Vq/oafbtLufpWEs4pOuFBPNtK3qRZ79nPuXMDbGBLn1of3rAqwSUCMWH4GNuZdOTRlhM9hVahqKM1MPcjldsQ7G1k6bBT24UlTymXmmUGg5W6Hey7moGYzDdqpNAj688lIdAGiP0bWc39I9Wl3KOVWf3LeNXMVsZ0fZRBi/1M9rdVxGJsyoFKfMMVMdlXnkLobIhUz4PPzwD79vRUIyxdVVD8Cz+j4nu+0LqA8c7msQanIcXWab9f+cV29yMQvT21AF7zZvt7YYoWLrsshFXf9w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796658314; c=relaxed/relaxed;
-	bh=7/SOPGYu9AsjRV0gNEhMqtLmgNe/QOugLjWPTyGyCC8=;
-	h=Subject:From:To:Cc:Date:Message-ID; b=WiM53huYe9Ml/dlDJ1ITd6uwN0K3SkU6++YHbYvuLk9qO9dKrtTGdcRrKFlnEOD4fH8RMuvvrVVVOpkHNUQDemrV0XEEl6b9CtesKSJnfXgd6kRnVHDVE6+dtuSO9WovuWk8hxMdJ2LIJYcfSholU8crhp36uUmGPghbRs6+F8TLRfBIQU899u2trQiTK/z/rNozGfoZqfbxG/GRrQBMCXYNEbY9rspaC18Pp3MkqPzsIJGBIS0UPAah2r+L7lWv9hJSq6TQYtQZmOlB7GVW/a/wEJdfHUE0S3ayckH/Jd5syQzRZ7by3kaeQwjsGtkUWoq8ryN0j5B7VSRdC0TrLg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QY8aJQ0m; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::102c; helo=mail-pj1-x102c.google.com; envelope-from=alexguo1023@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796658595; c=relaxed/relaxed;
+	bh=ZwphXG+lMY0nXpyLt84+IPz/lrIJhRBk5W7Me409zUY=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=BS3qldBARWUOl8wlzRj+oUmzlrcJ0bUgE3gpirs7u2lEBftHxgYscap2FdSLtOxAcQVHldAyN/e77ruR/+Qx5l6xAZ0TlBIW/+7tc3X0oQzfzEWE4EHs6XDD9j03jJE+fOlQrZLnFuHMJ6rp/Y8vf3efGASnfqYbcI+WFbJefO7Tr5U+OWz5n/zfJO2s7LMChDSDCKd1IvxMWOAJorUrs5dodRm72JOUpdJDcYz29UJNdMBhgYXOX5BkCPeZFsAhlNQoN2FLhm09c4D+WQ7lfOznJK8BD/BAZE06w3paYEYmft+LVt1dU31+h42BFaEBF6T/vV6y349cLc3Gr4YIZw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AyZZM6Vd; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=hca@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QY8aJQ0m;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AyZZM6Vd;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::102c; helo=mail-pj1-x102c.google.com; envelope-from=alexguo1023@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x102c.google.com (mail-pj1-x102c.google.com [IPv6:2607:f8b0:4864:20::102c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=hca@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjmdP6YSdz2xLh
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 02:45:13 +1100 (AEDT)
-Received: by mail-pj1-x102c.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso1835641a91.3
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 07:45:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796658311; x=1797263111; darn=lists.ozlabs.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7/SOPGYu9AsjRV0gNEhMqtLmgNe/QOugLjWPTyGyCC8=;
-        b=QY8aJQ0mmRoFC/D1KFjDCefA2JVTlXt25huvEIBxaaoXvJrbJNvIUTjPWXkw+ELJP8
-         TSU9HbszWrUvO4YJgAg2HajMUT0BYIlxHnMuC5WI6Avc5ui6eO2KycQG+lIHjm92Hjs3
-         H2YOqwjNQuq1hPyFgJG9Bu9wywnUNUgr8F9p9tSNkYKqlarrwSIZGBFYbBykhwFdxyWO
-         PC8oCEPDW/fka9BAevtUcr7AFsT2i3Wgjjm0jow33BeqeIHq41SKsXbBY7TUYdp4OwfC
-         DyucVJTNzZWgp2ZGQ0JNQGucVUpbQ2VaKFPlKDYVOfMWqlWXvGcgmcOll7e+QhhKAjBn
-         AUNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658311; x=1797263111;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7/SOPGYu9AsjRV0gNEhMqtLmgNe/QOugLjWPTyGyCC8=;
-        b=Hy2B5zeWH3SX/yXcA4VN77YfBLh0i6G/9ohgMqh47nqZH+InzXPuZ0DH5m4wKObb2U
-         LuMiIUGFOBiDSJmcjf35M61h3OBiuV7LkA8A6nI5rWWCbHbTCRZHaPgHSGTDurn9A6Xo
-         2+c/JpEm/SQOSHBJ4OHgZe9fJ7fBaRqfWkZtzsIce9kykCCquKWC5Q7CSEQledDuGPIm
-         QNsyRe3mvOzEKe6bVBbk76LVtEDY9w5gPh0AATn0jbixzxLQwqgLO69z0KyCAcgJmbqD
-         IucclFZ05dZoiRXKSLqTqg6OHzWjN66uXmxnJn2WtkyE+/Tss3PBJj2uT4PHuS7yE5RU
-         cpMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGDnuRS6lOWZopYLuOahdyUq2qe+3sTt7gujMBVAk0vLkV/+eFzjTdDVJ41MgpI4ioors72MM+44xxkJwU=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEfwl+/CWxKK1+l3FVONnFUSfz0TOTXd0BtVZpqVSm51yDb8FBa
-	HEKZZnsaZ7aElmfHVa1xfWAEgC/qgjkf57qWhRcwUYVePJrSRfiePL30
-X-Gm-Gg: AZFdTZdO12mbLG/cSYiiq6xBmjOxC73DsErew4+8fgq3/9ekcQT/IlghUCuEPduccGS
-	qpxdCZ8wvQNfpwtXoFM9Wb7YBVWFxJbX8pyWCm296uGva626BxHWxfgxTk5WWxdrme2TAoY6vId
-	WVqMWkKmjj2aSrKMxYE9WeINiM3X4KHULUqykWpSPPNn9KSuO+RO7z7eCCCw18mXhGICyR9YWxF
-	Lpy07NJnUHe3nh5KHvGloDN81waFzWJgHrSfSNkgVfZ/sENksL5WDSo0G12k2rmBbi/3MJ2YL51
-	WVQxf2/uSAq+oEML2Uzf/Bec4NCzrwmEnrHjkT9lzKtcHRROXeIBs/8ZlclQOaze/0P1c+4U/d5
-	4WqSszi2YhrxUyE+Rf3XRhYL/0oXFmgVPxZP7IczJ2XilkBWkggu70QJGcuRhAHKG0/jfXV5M+8
-	UZYYWc2G3LdlYINalyDtTrIVZHF6F8NVG+gkFndf5nhUoU1AlrR8nNKApFI1rLHDgTSMQVHwfA/
-	hi4dFmE0Law6y91DJyYbKX/PVAbYLF8Ow3pjNk0ToDbSsLm8zI1rgHgpc+GiWHUqqiHl4mXsqKP
-	v69Wds97a3bn09RoYAYMdNZZ2xQubA+jDwyLDtC3
-X-Received: by 2002:a17:90b:4a04:b0:3b0:9a1b:b708 with SMTP id 98e67ed59e1d1-3b5e06f12b6mr10915156a91.62.1796658310492;
-        Mon, 07 Dec 2026 07:45:10 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15bc2sm17409452a91.3.2026.12.07.07.45.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:45:10 -0800 (PST)
-Subject: [PATCH] USB: gadget: fsl-udc: allow high-bandwidth isoc requests up
- to mult packets
-From: Alex Guo <alexguo1023@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:45:05 +0000
-Message-ID: <179665830548.1186489.14097977826009512891@gmail.com>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjmkp1WxCz2y2T
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 02:49:53 +1100 (AEDT)
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FUcRw2536822;
+	Mon, 7 Dec 2026 15:49:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=ZwphXG+lMY0nXpyLt84+IPz/lrIJhR
+	Bk5W7Me409zUY=; b=AyZZM6VdTxWvI1Q1zdZaXjnntisAusb0XdrLPO++mV35xY
+	WKZSLow167f89LP5F3IBmSeVokLRn/UBS3/3wz3wcUuFxj8zi6tpMipvdb9+ieZb
+	QRgLBET2M3euQ4EC5qb+KcMSAyHSCMsWzsE7F/g6nG7NG6evwVtCfE/Q/z/0PUKW
+	BG7aWWlaFVGA5np8mZt3Gda1NO9esxfcGceTwLOn5MQVrhD7ekAW1eht/PueQwGQ
+	u5ucjRNMbvXhbBYzIKH8e7stlREhUVTbNkuhXF1rvdsGy0rg7LIBFNNr7VSU5CtW
+	LeptqAnBlcmGLnbGgWzjgJsbH1NuGalmh8FxxArQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1frp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:49:18 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FYKtF1982968;
+	Mon, 7 Dec 2026 15:49:18 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavnxyu-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:49:18 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7FnHMb31130160
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 15:49:17 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F420B58052;
+	Mon,  7 Dec 2026 15:49:16 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6685E5805A;
+	Mon,  7 Dec 2026 15:49:11 +0000 (GMT)
+Received: from osiris (unknown [9.87.150.138])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 15:49:11 +0000 (GMT)
+Date: Mon, 7 Dec 2026 16:49:05 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linux-mm@kvack.org,
+        Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Borislav Petkov <bp@alien8.de>,
+        Brendan Jackman <brendan.jackman@linux.dev>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        David Hildenbrand <david@kernel.org>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Suren Baghdasaryan <surenb@google.com>,
+        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <20261207154905.27838Ecc-hca@linux.ibm.com>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com>
+ <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+ <axasUJOknSdOWZfc@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -98,44 +114,54 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axasUJOknSdOWZfc@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16d57f cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=WvPB427MvLEKnGw25_YA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: UQ4jd3J9oLDq-_mt10TX8-MNWeBrR_J5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfXwOgN7H52hPjB
+ Vi87ruG3FHMP//xd7+F+0F156TbIhLKV1yXlF4yGhWJmj05tAz2qFJuOgZttMi8drEqLOoWux2u
+ YuooQsjMrWq3fbi+X9BslrpdVTIU7AJWGQTRVYbFt+F+r6dnLOdh3sduzj+8ouTBrarQWTl9VlM
+ wWs8Zv/ahdzUFGGJ5w5adBmvd8+cI99j6efHtF6/0mRzCBPGWxhB2c3cOvU7/agwsmI8jeHxIrG
+ +9ksxjHuiZRzKax4r9vXqv6T4XxIPYRe+SwBUZDm0X5XOjFzjI7zF01Ff8OLbSL3GDp3Z2/MyDO
+ 9b+Jr+z5KsS04GpTZMz6YTPHMHCZnr4rTtfCr7EcFWRkGggIsaMwheRBr6joM4tTVB3RHINoeKM
+ AlOU4jcfDF784VaHvJsMhVoGfqtPN+yxu9go658C4qVkgsOqGYPf3FUZxFAJlA+8E8lSHXFaaB5
+ UspnbF1SwS/TSV0+c7g==
+X-Proofpoint-ORIG-GUID: HHwq3ROejxvb8_O10jb1_7-hHstY7LlS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfX5Pxls9VQxhlv
+ I4+cjAJ8Krmq6sPTFhjX+hG2JPS+cGhpzx8OGCw5mct1bT+9777iRyEoQVgbopQoSc2NGBwD/d7
+ sGcPUEkyy56Kecp9iqI1xeo6ZJyesoQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070051
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-fsl_ep_enable() accepts a high-bandwidth isochronous descriptor (mult 2
-or 3) and programs mult into the queue head, but ep->ep.maxpacket only
-holds the low 11 bits of wMaxPacketSize. fsl_ep_queue() then rejects
-every isochronous request longer than one packet with -EMSGSIZE, so a
-function cannot queue the full mult * maxpacket payload per microframe
-that the endpoint was configured for.
+On Mon, Dec 07, 2026 at 02:53:36PM +0200, Mike Rapoport wrote:
+> On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+> > RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+> 
+> True, but the essence is the same :)
+> And I like RISCV name better.
 
-Compare the request length with maxpacket times the mult taken from
-the endpoint descriptor. For endpoints without extra transactions mult
-is 1 and nothing changes.
+s390 would have named it also set_memory_rw_nx() iff set_memory_rox()
+would have been named set_memory_ro_x().
 
-Fixes: b504882da539 ("USB: add Freescale high-speed USB SOC device controller driver")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-    
-Similar fixes:
-  11fb37998759 usb/gadget: Fix "high bandwidth" check in usb_gadget_ep_match_desc()
-  4250914d3a29 usb: gadget: udc: fsl: make use of new usb_endpoint_maxp_mult()
-
- drivers/usb/gadget/udc/fsl_udc_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/usb/gadget/udc/fsl_udc_core.c b/drivers/usb/gadget/udc/fsl_udc_core.c
-index 878d70b55530..b96eae462d5d 100644
---- a/drivers/usb/gadget/udc/fsl_udc_core.c
-+++ b/drivers/usb/gadget/udc/fsl_udc_core.c
-@@ -876,7 +876,8 @@ fsl_ep_queue(struct usb_ep *_ep, struct usb_request *_req, gfp_t gfp_flags)
- 		return -EINVAL;
- 	}
- 	if (usb_endpoint_xfer_isoc(ep->ep.desc)) {
--		if (req->req.length > ep->ep.maxpacket)
-+		if (req->req.length >
-+		    ep->ep.maxpacket * usb_endpoint_maxp_mult(ep->ep.desc))
- 			return -EMSGSIZE;
- 	}
- 
--- 
-2.43.0
-
+But maybe it is only me who sees some inconsisteny here :)
 
