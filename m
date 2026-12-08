@@ -1,73 +1,73 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A94606A336
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 09:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0ADD606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 09:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bHgJY8AX
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tG3VSvvG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkDVL60bMz2xSF;
-	Tue, 08 Dec 2026 20:40:42 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkDXh4kc9z2xSF;
+	Tue, 08 Dec 2026 20:42:44 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796722842;
-	cv=none; b=GftMo23jlVQbXN2nainu3ZbWAD7VW4t5dEIe0uxUbHBVP3Bq41bF2W/ry9fzPlGHO4zloVCdfr0agnIPcXtQ19aDUiXe/yX7c70j0PVU9BDrB7obhl3J1EXaF8WPr+es0q4HnJ3Dph4uWEXQyP2GyFL69hQa8vAhcdqu0jwyGzpeCFFTn4PtrCB82myT5I+DNepdEWmIInSMTjktjv0i6PTm3tJNlmdLXe7l7UBx94RS0mivRVvc+0liokBRnQAu5fUpC9DPi5STrNcEJ0WWXHnfBgBTKgjdVdrBABTJjzxxDWy1o4Ujj/mxwfA7LAV2dabZcFZ6EXd/pgdlQDhAsg==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796722964;
+	cv=none; b=HKkL9VGeFtREM5kxCzi6FnHG1Jrbr+2WaJM+1YpoBU6INyEnOomkiO1kOg/6K/Xwx155WLAwhmUbgUkqswks4XfyAKp7jPes964sg+q4OasUVyWFoM0qpmEP8M24eJNaKHoG4DnSshYNpGsY/TA0vbmroSPzqQIRfc/DA6clAjAhJuApoPcIUw5TipcxeaxdNNH5BM0umYeNKLJtyXyRBx/DV/ELxcMCpRYNFNlHFMLRiI7Ax5Yx3Ex9yGfCITqu7zYXCAPj6QKqcCEyhHi879jdGvh8Ue7Pe93V1+0qei3fQnGP1CBvhMWNOEPePbHpVpANmQKis6tSUwLo1Aw0gw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796722842; c=relaxed/relaxed;
-	bh=eWUB+394YsiJNY/i/ffhVwxQuqRrkPk5OuFhaHqwtuI=;
+	t=1796722964; c=relaxed/relaxed;
+	bh=GxMkCS5pHwWDGoNbXMGvTd7OSoWeqgVWZAbu2gIsOvY=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=n3vpz7+Tl6IyWzGhMha+fuB12AF4nKJZxtThKt9OB52IB/b5anwJuGgVJQTMM5Urro5od3/+kJ1ApqTH1nz6+Bt/ru3w7Fkk79T5T/Rzgdo3JaK7pPG837Exr8BhM0y4S2ZTha8Pd8CJ8QYrxBcc6Xw/qlC+42+hPYOeLR8yvaf+vJLFzIysIpQUj4p8FiSMC5X6kTRJvPPBKmjOIvx5v8qE8jU141IdcbYUGd/M403tqD6iS/YZLs9hw/erIpY8heZVpeCDN2FXxAk9tevBPX5hJ962N5buX+n3GHTAixHOhkuAP2nu/Jvlus2WIrqpsYWhc8sbpNK5+aeatP3WPg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bHgJY8AX; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 In-Reply-To:Content-Type; b=cjJ7SibIoOxe0xGmHkkswkFyQLaZYA3LmzhoTuQkLpcGzflvbHTeS+IR8TYNx7uxQUwGw5fZE0BrYin8qMwXiCU9Y5hU5/8/qGLZYi6cgDs1iy4Hs3qnsqGtASlcvNpe+IdZqVhFBFEk1smcXmFaFDVb1mOMe//oIo5vDtq0YdTF7WZSSckgFAXyCBKppJeBORXWcIN2B96CUlY9DtL8YYSqH5iP48BEzlLAbyUtKrvR1BNa1V/j4z/u7I4wPwGzw3EgR/d0KAetEim19s4eI+KfHHaEaQnLw2YxrZ4Q1Rk46Jq8A4I+aculuUi5LiBeyJ2/6FA6AZD7NbQUoW/E8g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tG3VSvvG; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bHgJY8AX;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tG3VSvvG;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkDVL0FWHz2xLf
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 20:40:41 +1100 (AEDT)
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B80LUPP3603682;
-	Tue, 8 Dec 2026 09:40:27 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkDXg64gMz2xLf
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 20:42:43 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUkLI1749196;
+	Tue, 8 Dec 2026 09:42:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=eWUB+3
-	94YsiJNY/i/ffhVwxQuqRrkPk5OuFhaHqwtuI=; b=bHgJY8AX+eqzlX2FfbQQ4k
-	+9tivme5+SYEOs7J9g2qNNwhdeuX5cmf2x+GeVLd43ROawIqwSXRDX77GKe0bmPl
-	nyGWsqCPEgjEecip+3KLpAVWsu0R3OqTHc0B9gZvcBG5vBvambTBa8M+oinK8d/q
-	vM7iqOeNsSfgwWjZKwUPBeQQMfKIgMQU/LwxfqV/O/uDtjUnMvjHqGvwBI/Z9efY
-	UBNeeKMVfdAzMo4prFrAFvT01qHmKldBh2gWNGhR5t7QTZcZFRIwPKYLlXHj54L3
-	Qfyufx4A6PHYbHrsoeUYA62X1IBY02JTyqUo+cUZ7Rsue3YgGRGWEGtW7RtMUgRQ
+	:message-id:mime-version:references:subject:to; s=pp1; bh=GxMkCS
+	5pHwWDGoNbXMGvTd7OSoWeqgVWZAbu2gIsOvY=; b=tG3VSvvGFGqz5fZv6t08ek
+	llwz9kq5s7HzHUJA1b+CyLy34f65q32Aor757pqetcBI+5civk0S+qmlE1a4u5lM
+	0C887bqE5pARASTInY+iyVtukE64Uu5ZnWELUDarTRjOkF2OZwlLfM9Y2lY0Hkbr
+	SxEXfAjc1+ryHkY2GGhBbYTmni/bfKak0lmMPI6xiBaMUiPwHrwNWO06TOJca+qD
+	mhuYNWE3OfLpj00Q83AYZ2pKjodzVqQ9ebdW7eWtCGhN21klFLEMcZXpePDM4XR/
+	3CV9ZdiEmC96+7d+iL68lJO1UFQC0NQYIUcfGS5KcXWnyEpUhWmm0EVmxcer9Fhw
 	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78u9tg7-1
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7jmyk-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:40:26 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88g3Ls3029615;
-	Tue, 8 Dec 2026 09:40:26 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxskr6-1
+	Tue, 08 Dec 2026 09:42:27 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88PT5p4102857;
+	Tue, 8 Dec 2026 09:42:26 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh9t0j-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:40:26 +0000 (GMT)
+	Tue, 08 Dec 2026 09:42:26 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89eMoH55968060
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89gMef37683588
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 09:40:22 GMT
+	Tue, 8 Dec 2026 09:42:23 GMT
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3BDAC2004B;
-	Tue,  8 Dec 2026 09:40:22 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D222720043;
+	Tue,  8 Dec 2026 09:42:22 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2F31220040;
-	Tue,  8 Dec 2026 09:40:20 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id DE9DE20040;
+	Tue,  8 Dec 2026 09:42:20 +0000 (GMT)
 Received: from [9.124.214.224] (unknown [9.124.214.224])
 	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 09:40:19 +0000 (GMT)
-Message-ID: <a2a4eea8-4573-4f69-948b-ba851fa5186e@linux.ibm.com>
-Date: Tue, 8 Dec 2026 15:10:19 +0530
+	Tue,  8 Dec 2026 09:42:20 +0000 (GMT)
+Message-ID: <b86d8f28-613c-42f8-9b5e-0e24be0f03ff@linux.ibm.com>
+Date: Tue, 8 Dec 2026 15:12:19 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -99,30 +99,30 @@ Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXwGVjhz22rg30
- +CRM6PwsJcIMskw99plJx2BsG9FSKSiPSQOcveMbFSadIv8Ez/UdUJ1O7u8NCgE7XLwhpb7OFfE
- Bdc1O4EZ4qfIAxM4lSbr20mOCin5Wlp2jm9axlSZ/iO5+dwR9wywRnAVCy3Pbul+cisxrQ8wj1j
- BjpFV2nRw4t7fO/6ofC+Mq09pEXnSPbPfWxfjeWcTc2Qx7pjWT5nOutecMYjTzEitXW9Mov5yIW
- nwuAV8Tk5H4q1OYdS4rlsSLlVLHihpBx3fYHpOgldyFC2t3NV23vMna8wqA2XhR3A0eGvJGfAfI
- shx+9NLzpC8ujh1t+RWyvpamiBnkTuXYyJDgrtKqMhT3T8+VwSvqX00810nUY+v//4c2fTQC8cc
- QGRkCNeLGico8AtlIA2VIUPjnMfQ11aDULjDUsm9I3Av3R3ftREaH1Bp7I9MeZ/7Qe1pc/M0rNq
- s+1n0qO/iGyzZvhQ2iw==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b17d08b cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX0F9BqJCkdKwu
+ ZaewMWIieJdcojnQGIYqO6AGWM6IPENMdPX6LxBF7qGx2hzGX8+k+eiybbWMR74trjUa4MlirRl
+ lREvcsehPks/A5VQoOAFP8bvS80YxFNjTRxD3yRPyGjtSzurzDNizgRkoHbD4doAoAQ5sWUpn2c
+ vW5e4bQGjleRM1Y9x0AEu//hY0Zk78G+FDUzf8VBsoI2pxU0sXTUMgQdpTRrAZxhTDeeSQjbfSV
+ G/Dzat9L0CTwjqLLuX5orXFQ2fyv8i/iSFVAUo6bjfZUwQXy8yvYdhp4ard5G3n9wHMqusibdP4
+ 0GBP8K5aGrmGJcMODDal7H7eb+JNS7L7KC5UtjIBjPvx/6Ur73RMVCWycUfNxSmzmg0/z5M1Fp8
+ OPlEwoFHdTLg7cYojkkKmbNFWUP6qQGZz6/E2tz1fINlIcQnO1Esqie+dUqpheV5ePak+Gv3ash
+ c88Wq4OCJ1p0AjQcLyA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX+qtT880QfRoG
+ CCTqRr4/34m2ki0aT9oxnDeCXiWJW1aO5zC7TKSzwiqch/09H4RjggPWmwmUikRtx6uWDGnVURT
+ sEWKwX2SgC1GAiL001dgSczeb4T7JdU=
+X-Proofpoint-GUID: hFgV-tCxgleUWxu4QSbwrCuXGG0bGkf2
+X-Proofpoint-ORIG-GUID: f-y0oyYzDZcBx3vW-qF1ITq6z7anpRmY
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17d103 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
  a=TWivORXz2jD2NQRf0P0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 6IZj90oJzSXap-5AXMh4IBO3yy43yi3R
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX4jpoRbrGMHWP
- TErQzivYugLKhv4/aixLAM8GbUC6sPtEjf/F4wuekVKP6/aC9+/++btO1wbbrxxbnXDkXZSffmf
- EsZH7XLxeD/x5XqvyYDcQsHAUpzo7qI=
-X-Proofpoint-ORIG-GUID: HIzN5kiWJNga6r3QdQxIC1QPq9MCrIsP
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -148,6 +148,11 @@ On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
 > No functional change in the initialization flow.
 > 
 > Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+
+I missed to give the tag in previous response.
+
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+
 > ---
 >   arch/powerpc/mm/numa.c | 65 +++++++++++++++++++++++-------------------
 >   1 file changed, 36 insertions(+), 29 deletions(-)
@@ -237,9 +242,6 @@ On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
 > +
 > +	/*
 > +	 * Even though we connect cpus to numa domains later in SMP
-
-s/cpus/CPUs
-
 > +	 * init, we need to know the node ids now. This is because
 > +	 * each node to be onlined must have NODE_DATA etc backing it.
 > +	 */
