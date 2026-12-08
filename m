@@ -2,80 +2,65 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5B3606A320
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 03:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6A3606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 03:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQlqaAnP
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ivCDmxr+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkhKC646Hz2yjV;
-	Wed, 09 Dec 2026 14:34:23 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip=172.105.4.254 arc.chain=kernel.org
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796768468;
-	cv=pass; b=FMeHRwWXndhqnuddJFOPSi9Qa7QDnAzinR+tHQC0xcjP/5/O0qyGVRhMpR80Je7c0XCrMDA+ywmIgwLB23SvFtwhYgjmP9+hygvH3uoRgppJIw+PkCdhYWw7Qj2pOu+oFbUiXmr/Wl2crjOKNV+7AvSWRu55cWFKXybGDt622AxYi/JzJDb3FD+Jd6BhkOs/7P4mZvLWvwU7q5Q8CBHZbVRWOWbcAUd/bQSgPJe2y2AcctL/Cz7CCIZTCjSGkao67MOtz5FAjCH8HjB2AiFcy5K2wtliTyNJElPjOvId8SaIS7s12dNPO9hAZekm/Qf3DoHEiw2ZQGM9rKE50DCitQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796768468; c=relaxed/relaxed;
-	bh=HV0MLaIjFOWIZBPT7MKWz9rS7dSdUDJIm5YPNuhmVjM=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc; b=EKqqaUi4icw3Crg6e2CzN3w9TM0VqE7VPabPCzQHoTt0QNFHzNIvLJ+s0jZZOPzsVfjDmrM7LUtiNvkva3xbevHY2BQccOkEbh7bzKRNlqR9Ujrq/2KTKuo12HIR6W7WqwH9cRxAXStxRMmlbm9EQOlHD5ASo/QbWMiHz/AxFIfpZ8aFSUZ+g09FMz1XaAbosQ7ym1h3bc2siYezllJzrcJniK0NClTZXGZ47tsF06eXzb1KMGdIyIPd0FnsiRAXALMGhPZ6im4UBEhlLz88HRhpIUgE0VbBb5p6wTPdkiMNJLBC3U+1ybgFBiruXriaNiRrfoVJy+S7sbxMCUJx2w==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQlqaAnP; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=devnull+shen497.purdue.edu@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkhPf0qzJz2yjg;
+	Wed, 09 Dec 2026 14:38:14 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1246"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796773658;
+	cv=none; b=JYJKi5YemFGLwDQQ7rIFgeh3VJkjoCJ65bWIJIVym8eA160E31ikrQl9Q/0Cx/u3Y639kZ+MQbO9URwOD2UeTRu85jp4mNxH6N4VMkWfpXoY88NZWgG80UVfCrp3+0CucWa21SDxIbfk7NLIuKAPftEy8QNJYbUbCFLF7b1c0O6QbIR+mb1pyLryVH0TzSySrvX3AjvB/KCN2IUxOoVAhiLCjQk3ZOL4LE/0ma22EUUdqk4222d+d2yj7ppIpD7B2LTXxbKCK7Vhlw7hdx9gIzWsIbithhcXVZbyJLUR1bJc1rAL2rMSD8lyWHvbB8rSC8RK1pWeH0CMhQU7MecrDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796773658; c=relaxed/relaxed;
+	bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=PxB40FDKxP007+e/mEm7qBu3CCsW2HpZdD4m4JBsU3UxU28+J48GeQcg0gLTdu77ypaFIHkViK7u3Dm74wyA/VgeFSSTJtpoDXC7qIt5HLYaFKhVqom9+1FIrIkQfOm0r5I+j2JT0jLQ1y3YZMv/Uk2ki2OF6W0iPY0lA2nj8sUDpXsA6OClbarkSr+oTnmEtNTaNm7iyVPTN3r0wsJ+0O5rdw9YRJvFJwfMT2bYJbDZFyA0himdtLk92yPG1Q50rI8vs/0BNJxAFS8NKfERaqd8pPn33LYltoQqSAQLg179j8k1PRIz3/hA+BOMwI9YhwDLahJ2FnteoLP5QaboEw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ivCDmxr+; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1246; helo=mail-dl1-x1246.google.com; envelope-from=3fjcyawukdaujqpnslttlqj.htrqnsz2uuh-ij0qnxyx.t4qfgx.twl@flex--elkin.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--elkin.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQlqaAnP;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ivCDmxr+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=devnull+shen497.purdue.edu@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--elkin.bounces.google.com (client-ip=2607:f8b0:4864:20::1246; helo=mail-dl1-x1246.google.com; envelope-from=3fjcyawukdaujqpnslttlqj.htrqnsz2uuh-ij0qnxyx.t4qfgx.twl@flex--elkin.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-dl1-x1246.google.com (mail-dl1-x1246.google.com [IPv6:2607:f8b0:4864:20::1246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkYMl5Hd7z2y8r
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 09:21:07 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C815060E45;
-	Tue,  8 Dec 2026 22:21:03 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796768463;
-	b=F4m8ygF6HBtxzMwtqSj/riuEZfbDq7aUyYusBosxGxDHOlF+HUR4FRui8B+FlQ++MdBV
-	 7qS6ydAaViC4uxTHM/5rrvC4ivqQEhHFrWKglAG3CYAGtn4TFUNsGWI9uOLCehs+S3Ci1
-	 HHMnuUBZpy3egA2pY/n/5ublMrKYi/GbL6PDrMHOqynCIIgj9D+r85OPv2MDoupm0IAzD
-	 ETcVOmSqegZ8GLzMqaBjteKO2nGwmgz1dUfB5YiKRKmHk6Z4HLVSi5jM26wMi4q2sak4z
-	 7FYxB76BbNqbHdIWozFFddJn5G94YTjG36UfpyDXFGz9AIuSq1xDVOGRHoJuulpcm3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796768463;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HV0MLaIjFOWIZBPT7MKWz9rS7dSdUDJIm5YPNuhmVjM=;
-	b=BlS2vgWvAjFOWN8pJcSeCGITydGb/LiWwcCqsKQ3yccSRStRtEs/SXBRoof2sZE2UHjF
-	 mJCD4qcTtluk7dqwgv89oUXX+8vpmqbyE7P/VfJIfykvd9ZDGkG7mnIEA/T2AHQRYmuJS
-	 sB/wONZMtU60J20ZX2OxGxV8RAhUuYoIv8F+kI477gs6wRMQs20lmK6LiYosNTQLgv2O4
-	 CBOh/BwFBxqmGteJrMjduLHsK7ONjrQWjKRkkxNjCO9Jo+uNNzvW1QABQ/8oU7Ut5mVjH
-	 8Zew2iP9l46JyO8CdDJvjmwwVUbq3zdFeTKhUPjRTwynPJ6OfZTNjiu6yC4SAkLEQ9g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E94111F00A04;
-	Tue,  8 Dec 2026 22:21:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768463;
-	bh=HV0MLaIjFOWIZBPT7MKWz9rS7dSdUDJIm5YPNuhmVjM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dQlqaAnPOGuzSuAX9dlRMmqeAHt18KM0TyJJDIgEWpAO414/hE0uHEAEAx3k+AZ01
-	 YU1p9eATQ18P08/1ZxOrrmtrzwiKpMXj8TOkAjfnWPpf4kcvslDDrNzU74EPAl6oiy
-	 xmMRY8WPLpTW+1WY8EhYvyO2be6HmAM+se+KtlOch/yv2oFyC5DkjeGwXkTxCVVxuB
-	 l7DKy6Q26IAgScHvA7moCtapxb9odX9WmaqbN43jin9zk4RJwVnBYqS7JuLS7avxtU
-	 qeKiyNoif4NV9S5YPEZcS2FHfaPUQGvotsBCSiqD0p+hrgiU9nPVIguh4aEPvXtoZS
-	 PfMG5lCG1YRIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 255F151603;
-	Tue,  8 Dec 2026 22:21:02 +0000 (UTC)
-From: Mingjie Shen via B4 Relay <devnull+shen497.purdue.edu@kernel.org>
-Date: Tue, 08 Dec 2026 17:20:28 -0500
-Subject: [PATCH] powerpc: Pass *p rather than its type to sizeof() and
- kzalloc_obj()
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkbHY29KWz2y2h
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 10:47:36 +1100 (AEDT)
+Received: by mail-dl1-x1246.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so784807c88.0
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 15:47:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796773653; x=1797378453; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
+        b=ivCDmxr+F99fTD/KmxHe+q4cx0CMlmFftw6wvhWyCT7t50PRpgzNwySvMikvb6Ptqj
+         0UlUhQB6RBY/NcUYN5N+7E0nIelfKNYWJ44Id/E2xAPaGEOJsXN4+O0bEo7aGyDpKdkT
+         W0Vvdm5z3ALOGS6X8CG1hdJ2Q0aVd9gxjGh2Mt4SJMSzFvrRxGn34kpcUygvGbA7RdLa
+         HlrJzCztNnb4mgwgxcl0Kk48Ox6XGMf/zYDALSUqzI1nfP1R4TmfEd2Cdb6KFOGNoOrc
+         p2wX63xZBbPnYncsS9G74qzXhOD2S21dCLMVCv+FCZLFy2DKR2nLPsdqfJOfHlhKAkdx
+         /kxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796773653; x=1797378453;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hepfasIIjIXAo+69FowwIOgO4l3KX5V9wHqR3BdCZj4=;
+        b=QpYCDXLuAUtnyN3TfmJVEsMRMZVGm8WVT+wrn0wEETAeKDIE4FEj7nnuUtQjQSWYAw
+         t7EApAqAjtXajxAm9jUWTBvyEqY5c9B3CK6vP+1oCD2xMY3HB77GEYvaHDhqIBxi0MAs
+         DZXh8c7yKqnrNOgkP6BKZiEoefAYjMCC/zLdFjTAjYBnlMFV6LNtDu5zyPdVi4KLGNvr
+         jv1Mhu5jCI5xyPfdqsBrONZh9ZIwVZ27UbuSHDIUTx/HTVj2TqFyQFkJCg2tACYMhHIm
+         R0loM678lC2axURDGOfGAR2YPp+P0nRB4Bz4RSw35HHc4UsWfhmLECGC+ALQu+grTSOL
+         fx2Q==
+X-Gm-Message-State: APuU4Z/zpig1EawgRowZ7IkB+ehpqpQuynP9Fa1FbWPW4i/mWhSKlvhB
+	1EyKoOU2cqnsUc77UiJqE2BEIbBd6/Lu2itqa4FBZLzA2gj3HTPtTV2Jm/+fKB2ZMEB3aO6yWFb
+	rIA==
+X-Received: from dleb3-n2.prod.google.com ([2002:a05:701b:4243:20b0:1b2:3edb:a716])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9dd:10b0:1b5:ed25:1252
+ with SMTP id a92af1059eb24-1b5fe8139admr588645c88.8.1796773652511; Tue, 08
+ Dec 2026 15:47:32 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:47:31 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -88,162 +73,136 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-powerpc-sizeof-ptr-v1-1-16c6044f2f44@purdue.edu>
-X-B4-Tracking: v=1; b=H4sIAKuCGGsC/yXMQQ6CQAxA0auQrm0CJYh6FeOCKQXrgpm0qATC3
- R11+Rb/b+BiKg6XYgOTl7rGKaM6FMD3bhoFtc8GKulYUXnCFN9iidF1lThgmg1D4J5aqs/cNZD
- DZDLo8pteb3/7MzyE5+8J9v0DLtbiq3YAAAA=
-X-Change-ID: 20261208-powerpc-sizeof-ptr-bbcd27239ca5
-To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: linuxppc-dev@lists.ozlabs.org, Mingjie Shen <shen497@purdue.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796768461; l=4411;
- i=shen497@purdue.edu; s=20261208; h=from:subject:message-id;
- bh=UllNejsd0nCuQHwJX+i+8N8XblruZbFumou5yeuPQWc=;
- b=Sr3LUndp5L9oF7CloiOetC68E7KZOeCPe7oGB8YQozOludQPOjNJ9GLqrWWgU0PglK7YsxC2x
- kuPMoNxwkt0DNRGR+oi2+ONbaC3B59cbWYSd1eWeU6wZ78vi1MvFIdy
-X-Developer-Key: i=shen497@purdue.edu; a=ed25519;
- pk=rs2rPQlpawFh2T+3EKQj3jd+QRFMHIBWwdxiQd1iiCA=
-X-Endpoint-Received: by B4 Relay for shen497@purdue.edu/20261208 with
- auth_id=1790
-X-Original-From: Mingjie Shen <shen497@purdue.edu>
-Reply-To: shen497@purdue.edu
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208234731.1916602-1-elkin@google.com>
+Subject: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL hvc_task
+From: Elkin Cruz <elkin@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	linux-serial@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mingjie Shen <shen497@purdue.edu>
+hvc_alloc() uses atomic_inc_not_zero(&hvc_needs_init) so only the first
+caller invokes hvc_init(), without serializing concurrent or subsequent
+callers. This exposes two crashes in hvc_kick():
 
-Commit a0828cf57acc ("powerpc: Use sizeof(*foo) rather than
-sizeof(struct foo)") converted one allocation in each of rack-meter.c,
-pci-ioda.c and low_i2c.c, but missed other places in these files that
-still name the type in sizeof() or kzalloc_obj():
+1. hvc_init() assigns the return value of kthread_run() directly to the
+   global hvc_task before checking IS_ERR(), leaving an ERR_PTR() in
+   hvc_task on failure (or briefly publishing a task that is then
+   stopped if tty_register_driver() fails). A concurrent hvc_alloc()
+   (or a later caller after hvc_init() fails, or an interrupt calling
+   hvc_kick() from virtio_console) then passes an ERR_PTR() or NULL
+   hvc_task to wake_up_process().
+2. While the first hvc_alloc() is still inside hvc_init(), a concurrent
+   hvc_alloc() skips hvc_init(), registers its console, and can reach
+   hvc_kick() while hvc_task is still NULL.
 
-- the size of the DMA buffer in rack-meter.c
-- the memset() in pnv_ioda_free_pe() of pci-ioda.c
-- two kzalloc_obj() calls and three memset() calls in low_i2c.c
+Create the kthread unstarted via kthread_create() into a local variable
+in hvc_init(), publish it with smp_store_release(&hvc_task, task) only
+after tty_register_driver() succeeds, and then wake it with
+wake_up_process(task) so khvcd cannot miss a concurrent hvc_kick()
+wakeup while hvc_task is still NULL (if tty_register_driver() fails,
+kthread_stop() cleanly terminates the unstarted kthread). In hvc_kick(),
+order WRITE_ONCE(hvc_kicked, 1) with smp_mb() before loading hvc_task
+via smp_load_acquire() and checking for NULL so Store-Load reordering
+cannot stall a wakeup.
 
-Convert them too.
-
-No functional change.
-
-Signed-off-by: Mingjie Shen <shen497@purdue.edu>
+Fixes: 3e6c6f630a52 ("Delay creation of khcvd thread")
+Fixes: f76a1cbed18c ("hvc: ensure hvc_init is only ever called once in hvc_console.c")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- arch/powerpc/platforms/powermac/low_i2c.c | 10 +++++-----
- arch/powerpc/platforms/powernv/pci-ioda.c |  2 +-
- drivers/macintosh/rack-meter.c            |  6 +++---
- 3 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/arch/powerpc/platforms/powermac/low_i2c.c b/arch/powerpc/platforms/powermac/low_i2c.c
-index a175a32a222b..c10bafb5369b 100644
---- a/arch/powerpc/platforms/powermac/low_i2c.c
-+++ b/arch/powerpc/platforms/powermac/low_i2c.c
-@@ -569,7 +569,7 @@ static void __init kw_i2c_add(struct pmac_i2c_host_kw *host,
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
+
+Thanks,
+Elkin
+
+ drivers/tty/hvc/hvc_console.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/tty/hvc/hvc_console.c b/drivers/tty/hvc/hvc_console.c
+index 45d090bf090e..cdacfc29b5d8 100644
+--- a/drivers/tty/hvc/hvc_console.c
++++ b/drivers/tty/hvc/hvc_console.c
+@@ -312,8 +312,19 @@ EXPORT_SYMBOL_GPL(hvc_instantiate);
+ /* Wake the sleeping khvcd */
+ void hvc_kick(void)
  {
- 	struct pmac_i2c_bus *bus;
+-	hvc_kicked = 1;
+-	wake_up_process(hvc_task);
++	struct task_struct *task;
++
++	WRITE_ONCE(hvc_kicked, 1);
++	/*
++	 * Order hvc_kicked = 1 before reading hvc_task so a concurrent
++	 * hvc_init() startup cannot miss the kick; pairs with
++	 * smp_store_release() / wake_up_process() in hvc_init().
++	 */
++	smp_mb();
++	/* Pairs with smp_store_release() in hvc_init(). */
++	task = smp_load_acquire(&hvc_task);
++	if (task)
++		wake_up_process(task);
+ }
+ EXPORT_SYMBOL_GPL(hvc_kick);
  
--	bus = kzalloc_obj(struct pmac_i2c_bus);
-+	bus = kzalloc_obj(*bus);
- 	if (bus == NULL)
- 		return;
+@@ -1014,6 +1025,7 @@ EXPORT_SYMBOL_GPL(hvc_remove);
+ /* Driver initialization: called as soon as someone uses hvc_alloc(). */
+ static int hvc_init(void)
+ {
++	struct task_struct *task;
+ 	struct tty_driver *drv;
+ 	int err;
  
-@@ -688,7 +688,7 @@ static int pmu_i2c_xfer(struct pmac_i2c_bus *bus, u8 addrdir, int subsize,
- 	init_completion(&comp);
+@@ -1035,10 +1047,10 @@ static int hvc_init(void)
  
- 	for (retry = 0; retry < 16; retry++) {
--		memset(req, 0, sizeof(struct adb_request));
-+		memset(req, 0, sizeof(*req));
- 		hdr->bus = bus->channel;
- 		hdr->count = len;
- 
-@@ -737,7 +737,7 @@ static int pmu_i2c_xfer(struct pmac_i2c_bus *bus, u8 addrdir, int subsize,
- 		return -EIO;
- 
- 	for (retry = 0; retry < 16; retry++) {
--		memset(req, 0, sizeof(struct adb_request));
-+		memset(req, 0, sizeof(*req));
- 
- 		/* I know that looks like a lot, slow as hell, but darwin
- 		 * does it so let's be on the safe side for now
-@@ -850,7 +850,7 @@ static int smu_i2c_xfer(struct pmac_i2c_bus *bus, u8 addrdir, int subsize,
- 	    ((!read) && len > SMU_I2C_WRITE_MAX))
- 		return -EINVAL;
- 
--	memset(cmd, 0, sizeof(struct smu_i2c_cmd));
-+	memset(cmd, 0, sizeof(*cmd));
- 	cmd->info.bus = bus->channel;
- 	cmd->info.devaddr = addrdir;
- 	cmd->info.datalen = len;
-@@ -1220,7 +1220,7 @@ static void* pmac_i2c_do_begin(struct pmf_function *func, struct pmf_args *args)
- 	 * near OOM that need to be resolved, the allocator itself should
- 	 * probably make GFP_NOIO implicit during suspend
- 	 */
--	inst = kzalloc_obj(struct pmac_i2c_pf_inst);
-+	inst = kzalloc_obj(*inst);
- 	if (inst == NULL) {
- 		pmac_i2c_close(bus);
- 		return NULL;
-diff --git a/arch/powerpc/platforms/powernv/pci-ioda.c b/arch/powerpc/platforms/powernv/pci-ioda.c
-index 728a5610d167..472f29c62b5d 100644
---- a/arch/powerpc/platforms/powernv/pci-ioda.c
-+++ b/arch/powerpc/platforms/powernv/pci-ioda.c
-@@ -188,7 +188,7 @@ void pnv_ioda_free_pe(struct pnv_ioda_pe *pe)
- 	unsigned int pe_num = pe->pe_number;
- 
- 	WARN_ON(pe->pdev);
--	memset(pe, 0, sizeof(struct pnv_ioda_pe));
-+	memset(pe, 0, sizeof(*pe));
- 
- 	mutex_lock(&phb->ioda.pe_alloc_mutex);
- 	clear_bit(pe_num, phb->ioda.pe_alloc);
-diff --git a/drivers/macintosh/rack-meter.c b/drivers/macintosh/rack-meter.c
-index 26cb93191ede..0afa53472482 100644
---- a/drivers/macintosh/rack-meter.c
-+++ b/drivers/macintosh/rack-meter.c
-@@ -450,7 +450,7 @@ static int rackmeter_probe(struct macio_dev* mdev,
+ 	/* Always start the kthread because there can be hotplug vty adapters
+ 	 * added later. */
+-	hvc_task = kthread_run(khvcd, NULL, "khvcd");
+-	if (IS_ERR(hvc_task)) {
++	task = kthread_create(khvcd, NULL, "khvcd");
++	if (IS_ERR(task)) {
+ 		printk(KERN_ERR "Couldn't create kthread for console.\n");
+-		err = PTR_ERR(hvc_task);
++		err = PTR_ERR(task);
+ 		goto put_tty;
  	}
  
- 	rm->dma_buf_v = dma_alloc_coherent(&macio_get_pci_dev(mdev)->dev,
--					   sizeof(struct rackmeter_dma),
-+					   sizeof(*rm->dma_buf_v),
- 					   &rm->dma_buf_p, GFP_KERNEL);
- 	if (rm->dma_buf_v == NULL) {
- 		printk(KERN_ERR
-@@ -506,7 +506,7 @@ static int rackmeter_probe(struct macio_dev* mdev,
- 	iounmap(rm->i2s_regs);
-  bail_free_dma:
- 	dma_free_coherent(&macio_get_pci_dev(mdev)->dev,
--			  sizeof(struct rackmeter_dma),
-+			  sizeof(*rm->dma_buf_v),
- 			  rm->dma_buf_v, rm->dma_buf_p);
-  bail_free_samples:
- 	free_page((unsigned long)rm->ubuf);
-@@ -545,7 +545,7 @@ static void rackmeter_remove(struct macio_dev *mdev)
+@@ -1048,6 +1060,10 @@ static int hvc_init(void)
+ 		goto stop_thread;
+ 	}
  
- 	/* Free DMA */
- 	dma_free_coherent(&macio_get_pci_dev(mdev)->dev,
--			  sizeof(struct rackmeter_dma),
-+			  sizeof(*rm->dma_buf_v),
- 			  rm->dma_buf_v, rm->dma_buf_p);
++	/* Pairs with smp_load_acquire() in hvc_kick(). */
++	smp_store_release(&hvc_task, task);
++	wake_up_process(task);
++
+ 	/*
+ 	 * Make sure tty is fully registered before allowing it to be
+ 	 * found by hvc_console_device.
+@@ -1057,8 +1073,7 @@ static int hvc_init(void)
+ 	return 0;
  
- 	/* Free samples */
-
----
-base-commit: 4de38631437e16bc20879135fe09902fec1e9d59
-change-id: 20261208-powerpc-sizeof-ptr-bbcd27239ca5
-
-Best regards,
---  
-Mingjie Shen <shen497@purdue.edu>
-
+ stop_thread:
+-	kthread_stop(hvc_task);
+-	hvc_task = NULL;
++	kthread_stop(task);
+ put_tty:
+ 	tty_driver_kref_put(drv);
+ out:
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
 
