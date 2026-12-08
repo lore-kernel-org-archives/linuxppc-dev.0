@@ -2,85 +2,71 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E4A606A333
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 16:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FE0606A336
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 17:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7Rs1/+f
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ej5u6E8T
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkPmn25JRz2ySJ;
-	Wed, 09 Dec 2026 03:38:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796747929;
-	cv=none; b=NsL198lwCGQRNT5sES7HiLjGpJzwjxfVbdREJI298kqhGvIAre9ANfTZqXCRRqU7Vr+e6S3toHzXTc+CXNWqunhMUe4CJvleBAi1H/LLliJPCQEY1KnAkCTw4G4OD7anClfmj77TsvLnE8Eo18zlasMF09DdoYRsKcB7cW0uyUIHrgQpslDtmygWCYzZEhPRLrgatdzO6QoYD1LC8804s7ojzu5O5ClAjlZYI4Hw8M4RbZuME6u+oIIE0I4ctVItVv0JRiVw/meV47YJqxrKL4V6r4wu9K9JXkddFyQNxdIdHqCbeYtjPmDjwJcD1523mwsfYQq5xri9kYZiDNhTwg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkQnW0XjTz2yRn;
+	Wed, 09 Dec 2026 04:24:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796750671;
+	cv=none; b=Zn0ZC/ml5JP5jOqLKgDnEraHzg9U28gPTsKgpJuLQvXEp0TRZbEwX1boT+bL0uIYjigyFfH+gAWHccnJKjo+FMMXzSuPs5CjHOPk0It6euo5dqIhat8UitzkyT21JSemuBL/6/eiOwv6TqNIbpOpwsHU6vgSEXMw6y4tSeJd8JkzcVP1dUYXHqiDEF35+r4fDBkqkR6BuWvDNsXI9vejIUwmaiUbKD1st4mXQwyD1LOxl8w+u3aRP9VqqfBrc55SitbtN4Q3M4wKifDzaxVmYe0W9QSSdPzkwKWFo+No5AuL9k2G+DiFjylgp9DgvQoDV30OTlzTtCVq1x1CuXeZ2Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796747929; c=relaxed/relaxed;
-	bh=aJyQtWNYRGHGZUjUHNS2O4aMtqFCVPYHVp4HXBeDnw4=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=EcKIEY6KGG2KZJmKXHLGemxKX+DelryNjgCtFGZh++Ga8JGsHspTiOhi4pLMDbPPiqHtXpSvvIJgenVS4G9G21iyo5+OV94WZRrD4tjjwzfN6JkF1WR1T5R/9bCzhOfoFNcg5XzDnNfTE6g0q3F7g+NVGtGkM32C23USSTNN3cjMgxfK5NzW6dKqpi5Bik/VqRvST60SW5G83yvEzZpOoba81Zw+8/gRqiPNJTY1EpnfS7jX8ntx08etV1yqRuYAvS4b7AuO6jQLJpBwLbIPMvdjV84tIfIHmYH2/K0d+MH86S03U99uwgJ7Scfpx50eKo123p04UVM4dLDXOuwx5w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7Rs1/+f; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796750671; c=relaxed/relaxed;
+	bh=Mn1jHUb1Qy21Xpl88DgdcECPkR0sv75Yzr7/L7sh5cU=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=CTzMu78tfJoGOXZ3kXnhai5/OAHRGzE+/MO0OhY2aRZkjcspmBGc0dS52oJkDqFUsseuuOPqPERdN2vUcAhMcAYjKnJ0CPQIEglEEQyxhwg/V9BmQPMyg/RprTQAuIiyCPfIqJi2UfgZ31sVbkG40OtGXnMN6LJi8CCiHklkeiIv4IS5FNX4go197MBVTCTRGAQYH7xGct1DQUYO77mSNX+EVpXzcZps8Y77R75CEfmGyJ5dZv8jsJKOpOkmChUZPjtjdXkDg3TBbjZusEaOTd4ePBzzuy82MbXyg+kOfqq421dwB7Sn8Ac5YCoJtjsaksIjOmRaImBi0Y+t8UlwlA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com; dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ej5u6E8T; dkim-atps=neutral; spf=pass (client-ip=170.10.133.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=thuth@redhat.com; receiver=lists.ozlabs.org) smtp.mailfrom=redhat.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7Rs1/+f;
+	dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ej5u6E8T;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=redhat.com (client-ip=170.10.133.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=thuth@redhat.com; receiver=lists.ozlabs.org)
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkPmm2L3cz2ySH
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 03:38:48 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B978340C40;
-	Tue,  8 Dec 2026 16:38:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 327301F00A10;
-	Tue,  8 Dec 2026 16:38:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747925;
-	bh=aJyQtWNYRGHGZUjUHNS2O4aMtqFCVPYHVp4HXBeDnw4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D7Rs1/+f670T5v1mDUJ1DibkJXj8lk3AdYOjeMd00TrHF/q1c89W4CiLv559srAPi
-	 RjbQXZE1bqbpa5F1DJx+orCIEpDVgBiJN07JL+R8AfS33wzdkimb9bbXc1YvPmI7cp
-	 KaqlbsVkK1A5pP+JZuh0Urqq748qlNuGS9ajJFx1dCvT86r+1Jj5OSqlQGu0CShsyv
-	 Ihyt04a81A7BA+wvQ+F5fhw41jtLNdTkRQ/J/cfHKKlm7NM4QVxiCVOzXg3LjRXZMF
-	 AY8J6xvf7jQyoz/uG2eDzJO/7VCwOInZnakJPEbkx8SWZ96/WVsaFkuHpF6ejVV5uW
-	 3t2LmEf1jMgIg==
-Date: Tue, 8 Dec 2026 18:38:33 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Rik van Riel <riel@surriel.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags from
- internal state
-Message-ID: <axgyiR2L3NJMBd_K@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
- <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkQnT4hrtz2yRP
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 04:24:27 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796750669;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Mn1jHUb1Qy21Xpl88DgdcECPkR0sv75Yzr7/L7sh5cU=;
+	b=ej5u6E8Tr2zG4cwixrujdiBiCU9Ks4QyI/Pubiywhy6dyd2NT8g56dINxksHraIhj84xe6
+	lLMQ0Dl6qK4Jgp6IF/j3/CH2iT60FaEorfSQzBhEJhZPlMGgEaEnWvne29rzagP9VpA7iM
+	od2hHPCOwsp3UI4GleYjfmkTC+Nw1q0=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-638-9Vx6oniuOtOOdDjUE42Evg-1; Tue,
+ 8 Dec 2026 17:24:18 +0000
+X-MC-Unique: 9Vx6oniuOtOOdDjUE42Evg-1
+X-Mimecast-MFC-AGG-ID: 9Vx6oniuOtOOdDjUE42Evg_1796750656
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 884C91920A51;
+	Tue,  8 Dec 2026 17:24:15 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9B7B31956054;
+	Tue,  8 Dec 2026 17:24:12 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: linux-kselftest@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Shuah Khan <shuah@kernel.org>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Subject: [PATCH v2] selftests/powerpc: Fix set-but-not-used errors with GCC v16.2 in ebb.c
+Date: Tue,  8 Dec 2026 18:24:11 +0100
+Message-ID: <20261208172411.894886-1-thuth@redhat.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -94,57 +80,65 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: akOAdwRYVxhYRaRqaoGrckT-gkViEDQ1JCxJh-6adZk_1796750656
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:21:53PM -0500, Rik van Riel wrote:
-> On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> > struct cpa_data has a mixture of flags stored in the flags field and
-> > in
-> > several bitfields, such as .force_split and .force_flush_all.
-> > 
-> > The use of plain flags and bitfields for caller-requested behaviour
-> > and
-> > internal state management is inconsistent: .force_split is a caller
-> > request, while the other bitfields are managed internally by CPA
-> > functions.
-> > 
-> > The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
-> > a TLB
-> > flush is required, while the other flags express the desired
-> > behaviour.
-> > 
-> > Keep caller requests in cpa_data.flags and move internal bookkeeping
-> > to
-> > cpa_data.state. Replace the bitfields with CPA_ flags.
-> > 
-> They could probably be a smaller data type and get
+When compiling the powerpc selftests with GCC v16.2, the compilation
+fails with:
 
-I keep the two unsigned ints :)
+ ebb.c: In function ‘ebb_child’:
+ ebb.c:352:18: error: variable ‘val’ set but not used [-Werror=unused-but-set-variable=]
+   352 |         uint64_t val;
+       |                  ^~~
+ cc1: all warnings being treated as errors
 
-> packed into the same unsigned long, but for cpa_data
+mfspr() is already an 'asm volatile' so it will be executed even if
+the result is not used, thus let's simply remove the variable here.
 
-I kept two members so that request and state bits would be separate without
-the need for accessors.
+Suggested-by: Christophe Leroy <chleroy@kernel.org>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ Split from the earlier patch here with the suggestion from Christophe:
+ https://lore.kernel.org/lkml/b2abcfcd-2d89-44a3-ac03-7354c3be2436@kernel.org/
 
-> it really doesn't matter, so ...
-> 
-> > No functional change intended.
-> > 
-> > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> > 
-> Reviewed-by: Rik van Riel <riel@surriel.com>
+ tools/testing/selftests/powerpc/pmu/ebb/ebb.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Thanks!
-
+diff --git a/tools/testing/selftests/powerpc/pmu/ebb/ebb.c b/tools/testing/selftests/powerpc/pmu/ebb/ebb.c
+index 21537d6eb6b7d..764c6b2a97e9f 100644
+--- a/tools/testing/selftests/powerpc/pmu/ebb/ebb.c
++++ b/tools/testing/selftests/powerpc/pmu/ebb/ebb.c
+@@ -349,7 +349,6 @@ void event_leader_ebb_init(struct event *e)
+ int ebb_child(union pipe read_pipe, union pipe write_pipe)
+ {
+ 	struct event event;
+-	uint64_t val;
+ 
+ 	FAIL_IF(wait_for_parent(read_pipe));
+ 
+@@ -388,9 +387,9 @@ int ebb_child(union pipe read_pipe, union pipe write_pipe)
+ 		FAIL_IF(core_busy_loop());
+ 
+ 		/* To try and hit SIGILL case */
+-		val  = mfspr(SPRN_MMCRA);
+-		val |= mfspr(SPRN_MMCR2);
+-		val |= mfspr(SPRN_MMCR0);
++		mfspr(SPRN_MMCRA);
++		mfspr(SPRN_MMCR2);
++		mfspr(SPRN_MMCR0);
+ 	}
+ 
+ 	ebb_global_disable();
 -- 
-Sincerely yours,
-Mike.
+2.56.1
+
 
