@@ -1,69 +1,91 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B49606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 01:15:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220E0606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 02:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Flhjmwh1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRZMhemh
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jk1Hg3gL8z2xqt;
-	Tue, 08 Dec 2026 12:15:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=216.40.44.10
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796692543;
-	cv=none; b=aYJjqnuPIl9NBWdGRV/4MaL/dXsuRTCKtYU/V8j7R1gZ4tSk+Sny7KVqYhGkRAaYUY9yfj+LcEA1iwDk2EyRRQiKVbi3oLnaw1JIfRK4AQoJod4Y2CW7s2KGpZxeusbONdbx5NIWD4NCutvDKyOJ7+0zolZP7cyxIVTI16mAzm64NlL3rcB3HzoDCPPYLZ/j9yN4IYrSrEbAJE3ohibebleDbp3hmn8qkZc4gRH/Fst+v4nNtAuUlFplEi0j4E/pogD5KEWUda/OH9dbi9+rrTZCzpgA9ix5poEMaGLrdScmTeRWu0VrdCVq6Q9kPVDQG1fJHZrC8wUEePCZofD8eQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jk2qJ1JqXz2y7W;
+	Tue, 08 Dec 2026 13:24:44 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1332"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796696684;
+	cv=none; b=hZADS3lDSv/vLCszuEY+rMIUj483IIJ8YchcvBYeh2/4EtEmBAjbQlpDhKE8guOY033jftyICCHA/tLf/oGHwuGucXqDeJpuTZZKq051uEZFD03ZSHUXTZtekmIHJUIBRt+U9BFLf4nAPg5bh+znt7DsWzIG/2fjnrfRuPyXlqUhl7Y5VwZ5ebV/zZIDKLDSy5fDQQZnBbry0ZiXdaAOGtKMYvaPTO48WR2HclHovgb7QZKBxQuBmSPLuWWQmCENLVdOiBmmx2TStwO6nmm5fCFVNASNDnVv29qkUCeUYoVsHXX6ZrnecbQkuhL0/tN/D466zNjAl/mYcb8dJq5L4Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796692543; c=relaxed/relaxed;
-	bh=jtgWlcO6gHTYTriwnFEkMFnOdwe8zuDpbeHKHWSLliY=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=h0YMu7b5e83QYgsBo5Q5hCiowXjJ1FNiySSjVe5aDG3xWyjp2OD2k254MDVkXWLtT8ijXNyF4wTctn7KI2QUt2fJC4O/tXjBZJ01v8YLEXoSlVC19tDgs7ZPsE++Gsg2uR0y57X6wjfRaUEYK1uFbFyFxE6OH0DJgSF0kZLkJSFU/mG65sDnwO4hKWU2WPb0OGzJWxitmnlSncweaTwFFBwq2k4CzCyhTn8SpikEs4EyzYpTINShCEcRD3FebFSHX4AsQ1829GzDeX4gCc7UgQn3CGpEcS8z2ry5KJKyl6ykRK4gRviE1TjKe6QKJ3pgkenoRHZBvBkSqwIU+Ge44w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org; dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Flhjmwh1; dkim-atps=neutral; spf=pass (client-ip=216.40.44.10; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org) smtp.mailfrom=goodmis.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+	t=1796696684; c=relaxed/relaxed;
+	bh=tR4KooWGL3uqtZvXeGFoW3ooxwT+AAp71tYfX6vDgxg=;
+	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=SYAalvsyEbNRUIhF4TKNfZAAD4NdJV4gai/OGlfxOzjeDhMrsObGyCJwMjzfQ+0KkDuc5PK0talofCKJd5rPq0cJmxwlt8HemUi0a00jwhVnSs94uH9I1KV/hYitCiduWldRaNmBCL7ioJeMJke7giovhIfiqmND/mEoEeGUI7883NBXX2JGlc61rq/cWyhWxhlAmuFK2tI1wPxqhJeI0ysrOJMFgqUQB2jyUYS+aYWrNusuxsrsbcDwYP5Wo/Ke4f4pi9cItAWjqbzQIo34xRbphLxSnSjtsjhdoB4WgqqvbTJhpqu5ZOZ0BvDWIB7fyNum5dWGQx/AdrwVMY25Lw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRZMhemh; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1332; helo=mail-dy1-x1332.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Flhjmwh1;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRZMhemh;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=goodmis.org (client-ip=216.40.44.10; helo=relay.hostedemail.com; envelope-from=rostedt@goodmis.org; receiver=lists.ozlabs.org)
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1332; helo=mail-dy1-x1332.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1332.google.com (mail-dy1-x1332.google.com [IPv6:2607:f8b0:4864:20::1332])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk1Hb2m6Yz2xSF
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 12:15:37 +1100 (AEDT)
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5244D120B11;
-	Tue,  8 Dec 2026 01:15:31 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id A13E820025;
-	Tue,  8 Dec 2026 01:15:24 +0000 (UTC)
-Date: Mon, 7 Dec 2026 20:15:21 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: song@kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org,
- tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
- catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
- kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261207201521.7db95063@robin>
-In-Reply-To: <undine-1796691122241716059-d89128f96377d57d@undined.local>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
-	<20261202121150.15e37fc8@gandalf.local.home>
-	<undine-1796261589185057774-8ff3144da289638c@undined.local>
-	<CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-	<undine-1796351292985256604-4bff1b4983af2813@undined.local>
-	<CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-	<undine-1796398914565982910-3410a3bada702b0f@undined.local>
-	<CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
-	<20261207150759.0c42485d@gandalf.local.home>
-	<CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
-	<undine-1796691122241716059-d89128f96377d57d@undined.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk2qG3mmBz2xqL
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 13:24:41 +1100 (AEDT)
+Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-386ab9ab619so619060eec.1
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 07 Dec 2026 18:24:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796696678; x=1797301478; darn=lists.ozlabs.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=tR4KooWGL3uqtZvXeGFoW3ooxwT+AAp71tYfX6vDgxg=;
+        b=xRZMhemh1pBQfOCU555kyEGnmtBp4UQo0V2OK4uV36K7uDNDdmxpgg719iyIvIOoqC
+         yPjSktRlGmogyO8aK2wdZd+FvVaiekEsqAc8hTfcRUVvVWWVSr4s1pwwdu0ZI5uC31/Z
+         PO8pAvtbCaTXWNqXQOAoyHvhKkO6M5/NBLZ3Q0Tli1Lt7NbX3phhd8stabF/NVjM95Zc
+         V7D7GKcvzJyuWr/r+R3OLixD69Yzo8B3a42k/YLcxInogBsablCATYQQLmVgCsQmFetM
+         vjZk8/V3a9Z5m9xe0oF6V636oEXy/1zp3pNaMQyek6tndHa3+S5xsIsOL0HErpmX58Um
+         WpUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796696678; x=1797301478;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tR4KooWGL3uqtZvXeGFoW3ooxwT+AAp71tYfX6vDgxg=;
+        b=GwcA2Q/WtAvX2rRA3zOxz0bgSLMzsRSBksq7wKsA0qgyRBTg/rjgBabc/XHkHLSCFB
+         L3zoTzWR9B99oHaheQaHmtieJrBirVu7u7OjtR8PT5K3+fPNLH8mV6fVP8/DdpH6cNCS
+         zKpO4G4Ds8RMsbS6VbnogO7Qzvze7axWFFa8x7qQnRNEDoSjV/c+HhaR6zNNuAMVj4qd
+         PaokX9vX6jMqNWF6CcuJBb2ib3DoeVQDpMq0NiHX7w82Oxfc33tw665LJ14DSCFWb9Kd
+         EA4S/uO+iI3SAcZ9wVbUB/H9X9FC0xmKskvZJy3EW8t++7jWKZb2imqXRCdi7BfetffY
+         BLgg==
+X-Forwarded-Encrypted: i=1; AL+hErFEsfa2IWHnsW5AOW7Y5q0s+yHnJSPrnigPkFcZKKsM6LUaxmhlYzPRCxX4YcYZrRRV1pWe0JfH3rnJxI8=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uF2uVDjAylpj3Cm0gwO5iwmJLNJRwz5/ka+TwvWBn8cZ25Lr9if
+	BhvbIbmPDGztKzqar6r3ds41Xb8MwkkTVV4t8E1DHdBMmU8MC75bjKil
+X-Gm-Gg: AZFdTZc4ddiGnx/iin1EVGmAqrJy/mTdMtMrKPK+QHe3Oh/RjulveL5Mho0uywOJXkU
+	jjcZ5VEBCisG/LFJP24X0J5nt7nrNfXF9+sBnsdnl7WRW9ct+aQYULzo1fOrz38lkGvHNRFnrvk
+	Rd2aWxiZn86UywRqdmflJjh4vESuCUpVqCisSjMq4J2ahHH7vzPjeCXUymlmshsomZDVXwn2Txw
+	qa9HHMCpOVqev7DM8rXRrykNKKzm0UQwx9lRNQicUyrtFtCzQnQFm+lDpY+ijZ6Ih8JqWUeZZhG
+	BzXXYjP6bbmFt57mVCnFy2VGeNPTsu1p0/fFfXnpQJjX3DrkMN7p3LMBGposMsJ82UrQsHxD4E9
+	LD8pihQftDYwCdZTt3BY1xvq+zstQtgM5IyC1gycWpgo1VGd8wg4yDExQlSj3WTLtIhHXc+x0d8
+	BRP8mHdD7zpra4qUADOn/DE9I3LGNKHoaDBfkotOb8UTQ1RCeYccM8LL6MzgKvXKfTisx1pAv6U
+	eRTEMsEL/EAVmg6LeBMZGn6TpZbYMKD3DPwdR9AUEhtNHHcOi54O+/Yns94AsNAQR7kQnGX8aa5
+	PfveG9dn9eTiLJuUMBTscNX8uI4=
+X-Received: by 2002:a05:7300:ed85:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-387520b0abbmr16406212eec.7.1796696678436;
+        Mon, 07 Dec 2026 18:24:38 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm54581315eec.21.2026.12.07.18.24.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 18:24:37 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Pengpeng Hou <hppiscas@163.com>, Scott Wood <oss@buserror.net>, Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org, Pengpeng Hou <hppiscas@163.com>
+Subject: Re: [PATCH] powerpc/85xx: mpc85xx_rdb: use IS_ENABLED() for UCC_GETH and SERIAL_QE
+In-Reply-To: <179635177244.74470.16169435946819783993@163.com>
+Date: Tue, 08 Dec 2026 07:53:22 +0530
+Message-ID: <pkvcv7c5.ritesh.list@gmail.com>
+References: <179635177244.74470.16169435946819783993@163.com>
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -76,75 +98,37 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: A13E820025
-X-Stat-Signature: tbnswgaqyeu5oaranqgab3n9fp54ck8x
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+wfrVGg3UrlcO1MF1hxxBusd9elSRLBcM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=jtgWlcO6gHTYTriwnFEkMFnOdwe8zuDpbeHKHWSLliY=; b=Flhjmwh1WNL7mp/dpOWo22QVkLd5l387t7Pjd8jgwB2R/Ho4hddTYkJC84N/gssv20gwhKLR595mibf9GNgxwjk7Qk+jr0viC8CzedfDVJhLozekSBekYTYD2W9DXdtOSI5WTpQjCVoZCJCXBrwOFNOstnVtLNJ/XZYffAwsUp8=
-X-HE-Tag: 1796692524-353732
-X-HE-Meta: U2FsdGVkX19HBpSp1tGrcpip3U/tG7QzRiskHiHxPrqEOWatRlVctsuHWrr2Z6XgmALsmLonZbLSYfVvfdKdeaXs1YJK/sJ/2eYGIcqaWHF1pM9xJqCBoncYan/93Y2pLbTRWl9xx3aoET+8/mPgd1QDYIxrHox2GPPaIu//g3rHU6IcnoSj78s5BmoW60peyosjOaPMD6wUU1L9ElGl/9wbRvkkCIyl6nJVtdFd6y4E9GsB8+Jqtu6U1CKlYv6ZMsSgfvBxx4a00102Xcy40lm2vTGyOd6hZh8PxtJsAJQFkWPI8NegY7vBLgd/0ICMcv39B4F6ReueN7NWl0dKDdNU7AboDuoA
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 09:52:02 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+Pengpeng Hou <hppiscas@163.com> writes:
 
-> Hi Song,
-> 
-> On Mon, 7 Dec 2026 14:56:45 -0800
-> Song Liu <song@kernel.org> wrote:
-> 
-> > > You shouldn't need to look at the kernel/trace directory, as that's
-> > > something that shouldn't be bothered with it.  
-> > 
-> > To confirm, we mostly need to look at ftrace.h and trace functions in
-> > arch/*. Is this correct?  
-> 
-> Not only ftrace.h and arch/* trace functions: we also need to cover the
-> inline helpers in non-tracing headers that are called from notrace code
-> or before ftrace's recursion protection is acquired.
-> 
-> For example:
-> - tracing_gen_ctx() / tracing_gen_ctx_flags() (used before
->   preempt_disable_notrace() and recursion checks) call
->   arch_local_save_flags() and arch_irqs_disabled_flags() in
->   arch/*/include/asm/irqflags.h.
-> - trace_test_and_set_recursion() uses current / current_thread_info()
->   before setting current->trace_recursion.
-> - is_kernel_text() (called via core_kernel_text() in MIPS
->   prepare_ftrace_return()) calls in_gate_area_no_mm().
+> On MPC85xx RDB the board configures QE pin multiplexing before the
+> Ethernet or serial driver probes. The setup is omitted when the
+> corresponding driver options are modular.
+>
+> Use IS_ENABLED for the board-side decision. Leave the machine and
+> register mapping checks intact.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: 04e358d896a7 ("powerpc/85xx: Add Quicc Engine support for p1025rdb")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> ---
+> The patch was prepared with Gemini and revised with Codex assistance
+> (Assisted-by: gpt 5).
+>
+> Built mpc85xx_rdb.o with Clang 18.1.3 and W=1, with UCC_GETH=m and
+> SERIAL_QE=m. The build used the CONFIG_TARGET_CPU=8548 make override
+> rather than the default 8540 CPU that this compiler rejects. With the
+> same resolved configuration the QE global-utilities block was absent
+> from the preprocessed setup function before the change and present
+> afterwards. No board registers or pins were tested.
+>
+>  arch/powerpc/platforms/85xx/mpc85xx_rdb.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Probably best to convert them all to __always_inline as they are
-usually done in very hot paths anyway and this would be a performance
-improvement.
+Thanks for catching this.
 
-> 
-> > > Well, notrace shouldn't need to be part of __always_inline as an inlined
-> > > function is never traced ;-)  
-> > 
-> > It appears to me that __always_inline doesn't guarantee there is no
-> > out-of-line version of the function. There are multiple reasons for this:
-> > 1. An __always_inline function can be called via a function pointer, for
-> >    example, tcp6_gro_receive.
-> > 2. An __always_inline function defined in .c file can be called from another
-> >    file, for example, current_obj_cgroup.
-> > 
-> > Therefore, I think we still need notrace in __always_inline. 22/22 of v2 here
-> > actually includes this change. WDYT?  
-> 
-> Agreed. If that happens, keeping notrace on __always_inline preserves the
-> existing guarantee that those helpers stay untraced.
+LGTM. Please feel free to add:
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-Sure, I have no qualms with adding notrace to __always_inline. Most of
-the time it's a nop anyway.
-
--- Steve
 
