@@ -2,86 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB82606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 06:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9BF606A333
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 06:40:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=p0GGr7en
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0G/ol7B
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jk8CK2RBhz2yR1;
-	Tue, 08 Dec 2026 17:27:25 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796711245;
-	cv=none; b=KESIZ3eSY1Y75OfN5/XxzfPOqP5vtqbVg41qlatOWOi/HAFYcRLqlQQPPJcWgKsyXCjgLQgoGvq+FMSPPMHid6gVmDdRooh9EAEHnSLy7AtvLba2UgTJ6plLnbEi4E/VxbCha3i1Bwsyt5NHAzcuJ31LyARVcsotKbQHhqSHiRA1S7xWYxMinFjzSYOsgX4R5SKQUVgmK9m8grXYq2Tlc/1WrGreWXsKU6AWj6iJH90Rt/s6HVHR0AhhtApi+GQX8xJAyPbJARwUmHgnNad4jXYZqgz3W28SFL8eyjQUbafTQLBcBNAZHrpu41nHSqqxyEoljA6ffxAz7ycVKUVJ9A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jk8Vs23jVz2y2B;
+	Tue, 08 Dec 2026 17:40:53 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796712053;
+	cv=none; b=iopd8DLwJ38ONXeclVkgvjKk52zOJVhAqYOys/q1nk90mRkT+7Fbjul++JUoETxT6ktdtAM9eI1Dd1IIc5MbOM+LvJW10qtBe11S/FX2LfgmYT/HkyHBHbj6sKERKrum9mWziYMUJwtwMV4yoo3uRvG4EQuy9+h8Ml+r7dHBHxpg3Jq4Kp7zqaFdmeGMvPrKKNLZT+uGYR5f0S2VJUxl9Wdcrpu4XbquthR6ydLi/gAATxXnvQCcg++4S7KtHGpwOI1thbB6TspnAsmq67SevEobcD8iSZARgImgI2ootXJXcciplPgSqGmT7dAwGSfA2fC398XLyoOQUi3prMs66g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796711245; c=relaxed/relaxed;
-	bh=TrwjEWJQSq6Wo7afQYeREUtwdbVKVExih6FMrEtkPl4=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=FVAtXdxoHwUdkoIkG2EMuVLft0wzW5k9AjSzUdKI6QT/gvyFEDhFZWvYMp2IKvJ5WGgF+Qr0erhVHtQ/1xG3VMGXiSprH9jGDnM21FV0di2m+of6B0Yuu1c5MpYJaJ21nTbD1WhC4LkZlypWr7xgIAokpkU3tau/NkE0uFFNJABIdUth5SfzeyIdTWj2SYvhvfWU8oRUejVfRYrf/IbYmQ4lJ0M1V2E3abyG6ctc2E4AYcBHZVXj8q9f384tnnL1mxRY7YZov5UI+vRZuyw1Dh1P1eOW6vPaXO9uJmW9rYG6O2yaeOCRq4f8WJcej8D4tT7OX9YhTnvo6zIaiQu88g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=p0GGr7en; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1796712053; c=relaxed/relaxed;
+	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=oQdL/cOHZXV9XzTIsVKw39UjJi5bfwfDg2Q5oVEGOlxSg+s86Lmp/dQulOgpHPBKUCSMqJ7tTF2VkBPI1BsLBP2QdhTW4P8vI7kXyzYnS+ochQEtDNIcTnTtxaz2gUNNkPc4nFEg8fzItVe2W042d/Hf/YMzF1iMq/LEeUo4ZAfdMnZ3vTGUTJNkjZk0cqzWzQZSR3GLCJr+imiLe0AGVxmOgJ8jh1btWH5BoHqiMpNxNj5+MCZX2d6J/vGy3pA1yfq09DZbrmhJaQ3AOUwqdanhViFzLEnChj0w5JMYFAbzr8hcNdd1wHYJjaoAFAP3MI1dpmQFSCJZw9wIE5b+eQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0G/ol7B; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=p0GGr7en;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0G/ol7B;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk8CJ3Y0fz2yl0
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 17:27:24 +1100 (AEDT)
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JV70s1749868;
-	Tue, 8 Dec 2026 06:27:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=TrwjEWJQSq6Wo7afQ
-	YeREUtwdbVKVExih6FMrEtkPl4=; b=p0GGr7eny92RItD97IOpH/GECkPFbFMTA
-	9g5Wqp0W85//dZSa8kd1t7YSCWW/DpFCTDQMtSCAcMwvsaUMfmJ605ZBTkPjpyx5
-	53RVw32PaT3bHYgA89dV1yBf7E5dcftfukfOg0d2DbiuBIPhkbxUwcUR5VGbvj3t
-	4kGb7upzK4fA3TeVP2ptCUmS+KYqv99bXYZkVC992b5KjMZCy9dvJ78ReLrPpMFr
-	NmBl/ozUsX9q3/65n8zKBHzZlH9+mz+hoOe6VQq+uVWoAGyM6dkRJfyrBnMJRHhq
-	rX74PghbSHldaukJdKODFKFZgoJWSgq0ffJULmb1uKeNk7DWd/gjw==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7hy03-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 06:27:04 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B831so52272483;
-	Tue, 8 Dec 2026 06:27:03 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavsc65-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 06:27:03 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B86Q9cC31064588
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 06:26:09 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 58B475805E;
-	Tue,  8 Dec 2026 06:27:02 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1B3C15805A;
-	Tue,  8 Dec 2026 06:26:58 +0000 (GMT)
-Received: from sapthagiri.in.ibm.com (unknown [9.111.76.189])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 06:26:57 +0000 (GMT)
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Dave Young <ruirui.yang@linux.dev>,
-        Hari Bathini <hbathini@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        kexec@lists.infradead.org
-Subject: [PATCH 4/5] powerpc/crash: Remove obsolete update_crash_fdt()
-Date: Tue,  8 Dec 2026 11:55:26 +0530
-Message-ID: <20261208062522.536576-11-srikar@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261208062522.536576-7-srikar@linux.ibm.com>
-References: <20261208062522.536576-7-srikar@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk8Vr10Svz2xqv
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 17:40:52 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9AE0A4161F;
+	Tue,  8 Dec 2026 06:40:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF621F0092B;
+	Tue,  8 Dec 2026 06:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796712049;
+	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j0G/ol7BPobwclH3/Lz5Z5KNI4bh7LyS1p6j/Js4vTFbNnbkFh9lG8ZwLdnRiB52x
+	 mlC8c11fO8SkNZip+O8AT+WJn/n+xaEq0lglHFM3grn+V3SZ2VxZ06RWKZDZNqWt0F
+	 slSoDkZE1kPY5NQONp3qMsQjTv2fziTmCnWSQDdBuDhT80KnekD8Sf5YqseznwEpVj
+	 Zr4LDjrv0hvzFzODgzFFjbzvS1uQe0BRBj0IrKpWJ40Qa+mZQj1eY7KMyiAPoTt+ZE
+	 /3V6esQlOgXBKH4b4BLDeumk7VbSGgix34xkLpUqzuZI10ESdpCKa2wtOSzZ8Kmjyh
+	 I7pB8kchjKdKQ==
+Message-ID: <eefbe298-44f4-4be9-a866-8ca61df206df@kernel.org>
+Date: Tue, 8 Dec 2026 07:40:39 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -95,171 +59,99 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
+ =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+ <axasUJOknSdOWZfc@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axasUJOknSdOWZfc@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfXz1g13FVtloj6
- vS/XHc7+G17Qtce+HJE/LEdZIHrc0rTQcU1/zOqPYzeRbHQ8JnnbMbOIUj7rdyYiiQFYYKf8BJB
- bhwMkDa9FlqiFI6t6lgO8xwYaEvc6L/SGK4fhUUKVGtEgpX0qDSg+OiF3KmvtJNZfXJLPVIOuYj
- g9Wr3Sr2QBlVr0dTHY8goHn/HCvfKr8173X10v3s2Aoj/K/Qma2e2QtAiTRO6TlnIA8JrUUGxqR
- qNIKhEEzscQCjuMxdEUm0ZYycwxQcOkE8iTQHr2OIY4W2OHkwadEuzM9oAqT3DdpwqFkbbwcdHs
- YTQPXjHNNKYjajF9Va15eCuBqrT0hJ2g6chCKWDHcNGJXevcA8xysRdn0X8A4IPRW+fZHgchRp1
- zOPcorKHjQCskogOKr1bAGEwWphis5WEDcssS7fjUFTeAf0JptHVoFzxguLBGCA9e1+dviJ1RE4
- JQBSThxLHcOcKEWD2Dg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfXwm40pwitklY6
- QFW2IEPCPdIlqYrE6x4fGv5X3gb3GGZsAbAdGoBfJXKfdwH98erelHBXs/1J4CvTsB7g1ydx5Nb
- 08m9MCKkueFullU266CFcsZm15CV854=
-X-Proofpoint-GUID: lk--xkblpLNikNXX7LOJTmV9TxWERbDk
-X-Proofpoint-ORIG-GUID: MRq2bMXspMb0yFnDmrR7yph3mTpJkbLw
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17a338 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=UiIhwAt2Cc2f1gSrlzkA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080022
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CPU online/offline transitions (which trigger KEXEC_CRASH_HP_ADD_CPU and
-KEXEC_CRASH_HP_REMOVE_CPU in arch_crash_handle_hotplug_event()) do not
-change the set of CPU nodes present in the device tree. FDT /cpus
-entries only change when CPU cores are added to or removed from the
-partition via DLPAR.
 
-Now that crash FDT CPU node additions and removals are handled directly
-during DLPAR CPU hotplug via crash_update_fdt(), remove the obsolete
-update_crash_fdt() and get_fdt_index() helpers from crash.c and skip
-CPU hotplug events in arch_crash_handle_hotplug_event().
 
-Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
----
- arch/powerpc/kexec/crash.c | 77 ++++----------------------------------
- 1 file changed, 8 insertions(+), 69 deletions(-)
+Le 07/12/2026 à 13:53, Mike Rapoport a écrit :
+> On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+>>
+>>
+>> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+>>> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+>>>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+>>>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+>>>>> inittext section writable").
+>>>>>
+>>>>> Remove it.
+>>>>>
+>>>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>>>>> ---
+>>>>>    arch/s390/include/asm/set_memory.h | 1 -
+>>>>>    1 file changed, 1 deletion(-)
+>>>>
+>>>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+>>>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+>>>> set_memory_rwnx().
+>>>>
+>>>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+>>>> architectures). Collapsing calls doesn't seem to be the worst idea.
+>>>
+>>> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+>>> added on x86 and maybe others as well.
+>>>
+>>> Since the rework is going to be slow, I can take it from here and post
+>>> a more general patch that updates other architectures too.
+>>
+>> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+> 
+> True, but the essence is the same :)
+> And I like RISCV name better.
+>   
+>>>> Something like the below maybe?
+>>
+>> Yes would be nice to just do like for set_memory_rox(), with a fallback in
+>> include/linux/set_memory.h
+> 
+> I'm rather thinking that all architectures that support set_memory should
+> have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
+> include/linux/set_memory.h will be empty.
 
-diff --git a/arch/powerpc/kexec/crash.c b/arch/powerpc/kexec/crash.c
-index 775895f31037..c965cbc61937 100644
---- a/arch/powerpc/kexec/crash.c
-+++ b/arch/powerpc/kexec/crash.c
-@@ -16,7 +16,6 @@
- #include <linux/delay.h>
- #include <linux/irq.h>
- #include <linux/types.h>
--#include <linux/libfdt.h>
- #include <linux/memory.h>
- 
- #include <asm/processor.h>
-@@ -555,63 +554,6 @@ static void update_crash_elfcorehdr(struct kimage *image, struct memory_notify *
- 	kvfree(elfbuf);
- }
- 
--/**
-- * get_fdt_index - Loop through the kexec segment array and find
-- *		   the index of the FDT segment.
-- * @image: a pointer to kexec_crash_image
-- *
-- * Returns the index of FDT segment in the kexec segment array
-- * if found; otherwise -1.
-- */
--static int get_fdt_index(struct kimage *image)
--{
--	void *ptr;
--	unsigned long mem;
--	int i, fdt_index = -1;
--
--	/* Find the FDT segment index in kexec segment array. */
--	for (i = 0; i < image->nr_segments; i++) {
--		mem = image->segment[i].mem;
--		ptr = __va(mem);
--
--		if (ptr && fdt_magic(ptr) == FDT_MAGIC) {
--			fdt_index = i;
--			break;
--		}
--	}
--
--	return fdt_index;
--}
--
--/**
-- * update_crash_fdt - updates the cpus node of the crash FDT.
-- *
-- * @image: a pointer to kexec_crash_image
-- */
--static void update_crash_fdt(struct kimage *image)
--{
--	void *fdt;
--	int fdt_index;
--
--	fdt_index = get_fdt_index(image);
--	if (fdt_index < 0) {
--		pr_err("Unable to locate FDT segment.\n");
--		return;
--	}
--
--	fdt = __va((void *)image->segment[fdt_index].mem);
--
--	/* Temporarily invalidate the crash image while it is replaced */
--	xchg(&kexec_crash_image, NULL);
--
--	/* update FDT to reflect changes in CPU resources */
--	if (update_cpus_node(fdt))
--		pr_err("Failed to update crash FDT");
--
--	/* The crash image is now valid once again */
--	xchg(&kexec_crash_image, image);
--}
--
- int arch_crash_hotplug_support(struct kimage *image, unsigned long kexec_flags)
- {
- #ifdef CONFIG_KEXEC_FILE
-@@ -622,16 +564,12 @@ int arch_crash_hotplug_support(struct kimage *image, unsigned long kexec_flags)
- }
- 
- /**
-- * arch_crash_handle_hotplug_event - Handle crash CPU/Memory hotplug events to update the
-+ * arch_crash_handle_hotplug_event - Handle crash Memory hotplug events to update the
-  *				     necessary kexec segments based on the hotplug event.
-  * @image: a pointer to kexec_crash_image
-- * @arg: struct memory_notify handler for memory hotplug case and NULL for CPU hotplug case.
-+ * @arg: struct memory_notify handler for memory hotplug.
-  *
-- * Update the kdump image based on the type of hotplug event, represented by image->hp_action.
-- * CPU add: Update the FDT segment to include the newly added CPU.
-- * CPU remove: No action is needed, with the assumption that it's okay to have offline CPUs
-- *	       part of the FDT.
-- * Memory add/remove: No action is taken as this is not yet supported.
-+ * Update the kdump image.
-  */
- void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
- {
-@@ -639,11 +577,12 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
- 
- 	switch (image->hp_action) {
- 	case KEXEC_CRASH_HP_REMOVE_CPU:
--		return;
--
- 	case KEXEC_CRASH_HP_ADD_CPU:
--		update_crash_fdt(image);
--		break;
-+		/*
-+		 * /cpus device-tree nodes only change via DLPAR, which is
-+		 * handled directly by crash_update_fdt().
-+		 */
-+		return;
- 
- 	case KEXEC_CRASH_HP_REMOVE_MEMORY:
- 	case KEXEC_CRASH_HP_ADD_MEMORY:
--- 
-2.52.0
+For powerpc I'm fine adding set_memory_rw_nx() , it already has 
+set_memory_rox() anyway. Make failure handling easier, avoiding partial 
+changes.
+
+Christophe
 
 
