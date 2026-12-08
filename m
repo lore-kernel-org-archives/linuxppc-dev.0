@@ -2,65 +2,98 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C39A606A33B
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 12:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DDE606A333
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 12:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEM40AUm
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkJPW6lCzz2xqL;
-	Tue, 08 Dec 2026 23:36:47 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796733407;
-	cv=none; b=IfT2gpxwkbbzrdZZKwMWEVetZYsncOkCe24Kt7drSnqJQXurz0HtXiWoIPyF79yoVZ6odwvRu4Xep3RBKfsafCNjXEOn/Q+PWCL/S6LDSMJVPlomkaJpqlgBBR3QDyeoESayPe18hLQIoC24eK+mHuBW+6kL4T8rHCbbJ8/m8PiPjicmp0fKRdfCL+IFuImRN9STujtAQN8jCAwmEudKVVxeEaJY3j7QFabhFbbwFa3hG9LBhiU5M11RT7Ragdg5UemRD65F2mLLwLSG0C3fT2qJx7yTNTDt+cABUYvhJxklgMABY+MJqU4WiUVLwc8Jfrcti97rW3Q4o4a4n4aWwA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkJPk1Nfdz2xqL;
+	Tue, 08 Dec 2026 23:36:58 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796733418;
+	cv=none; b=mCz5D0eYbpnbjdwSH0AxASgfr15+kwRS17dJuNsMRkyJjiCNzuJ2YRxuW3wO8avQDFylNpqYw5XAFk5l2udNvpWQSNJwzyEHyvgkFrKoLnl57LsXn9PE1UxsoKgUKVn+DpJV3Io7DF4XN+mF9FNHgG52bVNZMEkml3h89I8KpFaLRL6OqooTS9hJffIkvJT1/FNAcpcKGVcPS0wNPooInVKwweZvdh/fDg0up2StCyaMJzudQfU9rdMC2x7Mt/HDjuTZjEd1A+zVhKr2Ge+TzmlKmIgNuDnG0FrMmuIhafU8SxqGDyktadwuHl7TYCvKl8fKCSIU2jDRPcn407KACQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796733407; c=relaxed/relaxed;
-	bh=cKag641L2Fv3KfHNE24TUGPafJVWE4iKlXghO/lcZZ4=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=Ia5NHOsykEN3qK9peP4gu2R5FnlCRIOxIqpqL1Dc9goZuyjgz8hgjOScmkpcwYgYU5gxaor/eA2vd9eVXnMpXWQNxrtUY43Y4SAy9NjYKPWWMG2fWvBLNZ/WYlDPVRuS2By1z0edn9RnH2TP/Y8isyIytgeziR61BgD6sEp2MwfEKzCHqArSDLvnuawvQpeGIJMqiV1dnNGm9SQmwZ2ZepJ3Qyk8lafwhG2R1f8geL58zCwVm6bo1gaImoSbrb7pfB7PXEaJwplXhbxCy5tCb3rjS/PxHJuM+xDlMaKDOz7d90C8jyoL6cZTuTS7s5rwFSBm+RCkqv3ZR4QU7Dl/kA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEM40AUm; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ljs@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796733418; c=relaxed/relaxed;
+	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=eS2UJe8T6Z1lVBiJN0+UDZkkkrKcuLA/zUey4vWnNnQvacQqQDKVHqaQ1ke3ikfUyiTLQlLlkjwa/wJxyaErJ7/3X7UJdrEBN7OLNSvAYV6R0ra/NIpqwwewD52cg5RpuA+i+Uqb9jzbVuiHOYuRRD/zI6X3mr5KVMlwwmQqPByzbB/A4SW4czSULho/Z1BTQu/Qynh/KY7wtnV7p62UjQiSxHOumgTPx2YTBpP64Eo1BiZ/a5+2f3L4jnW9gc0qCdwgM/N9tD0PQ/R8rcO3iaJBTfkxbZzGL5iOP8S4uvP68V0Is+S+n6Au/gxmRnOK3qVCxtD9bUp5PKkPQjffLw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de; dkim=pass (2048-bit key; secure) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2; dkim-atps=neutral; spf=pass (client-ip=185.11.138.130; helo=gloria.sntech.de; envelope-from=heiko@sntech.de; receiver=lists.ozlabs.org) smtp.mailfrom=sntech.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEM40AUm;
+	dkim=pass (2048-bit key; secure) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ljs@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=sntech.de (client-ip=185.11.138.130; helo=gloria.sntech.de; envelope-from=heiko@sntech.de; receiver=lists.ozlabs.org)
+X-Greylist: delayed 2407 seconds by postgrey-1.37 at boromir; Tue, 08 Dec 2026 23:36:55 AEDT
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkJPW2J2Jz2xfK
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 23:36:47 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2C13E600DB;
-	Tue,  8 Dec 2026 12:36:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DACC31F0092B;
-	Tue,  8 Dec 2026 12:36:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796733404;
-	bh=cKag641L2Fv3KfHNE24TUGPafJVWE4iKlXghO/lcZZ4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mEM40AUmXy3rt2HIIrWimp6XTLt+dEiaR9RQusbBv6ClBVcW7I4YSSpXyzdECt6fm
-	 9l1gzFXuX763ejbpr6l0fl6DLGuawNL1NvRQMOCcyD3v4zAA30AWcJUp4CEcIXjx7/
-	 M7K4AWGilQUn7ya0erQrMGyQfRWGqLbhepOy1BQ+al+KuCeGePGyXVWa8bONxgqmsR
-	 DfUgabvI+qhjPxvzAGELpyd8KlQRMAaBMz2xsVdtRAcyFyKicm23wFuHyY4lVnb8B2
-	 Je1MJQOJj8rFxTiLJ+SMK0j56AUbpbCMnwllHqEvojOtULVFmWsSMAEjeTGms7VImm
-	 TpBUEKJjLYMuA==
-Date: Tue, 8 Dec 2026 12:36:39 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Ritesh Harjani <ritesh.list@gmail.com>
-Cc: linuxppc-dev@lists.ozlabs.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Venkat Rao Bagalkote <venkat88@linux.ibm.com>, 
-	linux-kernel@vger.kernel.org, chleroy@kernel.org, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, kvm@vger.kernel.org
-Subject: Re: [PATCH 2/2] KVM: PPC: BOOK3S HV: Use ksm_disable() for secure
- guests
-Message-ID: <axf5yInkmI6oQUt4@gremlin>
-References: <7510ddb55a34e8a669eb7c2624d652264701bfba.1794537345.git.ritesh.list@gmail.com>
- <0500fbfbb98776091c89584155368610095b4dd5.1794537345.git.ritesh.list@gmail.com>
- <aw7bdETexi6sYIdb@gremlin>
- <ld60uv4f.ritesh.list@gmail.com>
- <axfylkW0wUOBPu0C@gremlin>
- <jylkufnl.ritesh.list@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkJPg5ggVz2xfK;
+	Tue, 08 Dec 2026 23:36:52 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=; b=z4v7Rbc2MgJwbnSo2P1uIF2lal
+	pMyAlGAKdnmE6+eX9kFBYkvoOmrqUIfi1scIIAUBHmnmWHaxNIJmMJLXM3hFfxvsFxs1VEbswFf0k
+	cXE/BQZI0laem9aXPAck/6dKg1FGBWox7Lbu6RJ34a+FvV4Eu5v0ahB1M1phcbdCpyFOgAdntgn/u
+	iqueGvQFSFhXn5Zcb1bdY7oFeWwhLDVWkXBAjlxia6KfFPxEkOau9IS4HqwrdiBHH8ffwMEGc0bPT
+	pmkvG3br1diUv8r4+U1iIyDh+ZR20d6kCRW48TAHFuzCnTIw7VLJJOCwIF+jwC/o2S5Cw9AYAtLAx
+	N3/SXgCw==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Ajay Neeli <ajay.neeli@amd.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZyAoVGhlIENhcGFibGUgSHViKQ==?=
+ <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>,
+ Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>,
+ Andi Shyti <andi.shyti@kernel.org>,
+ Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, imx@lists.linux.dev,
+ openbmc@lists.ozlabs.org, linux-omap@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+ Michal Simek <michal.simek@amd.com>,
+ Thomas Richard <thomas.richard@bootlin.com>,
+ Jochen Friedrich <jochen@scram.de>, Bartosz Golaszewski <brgl@kernel.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>,
+ Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
+ Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>,
+ Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+ Alain Volmat <alain.volmat@foss.st.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Ard Biesheuvel <ardb@kernel.org>
+Subject:
+ Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in the
+ drivers
+Date: Tue, 08 Dec 2026 12:56:25 +0100
+Message-ID: <QRLNOIAkTvWMsW6lBlVBew@sntech.de>
+In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -74,27 +107,29 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <jylkufnl.ritesh.list@gmail.com>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 05:51:18PM +0530, Ritesh Harjani wrote:
-> I think this Patch-2/2 will cause merge conflicts with this change of yours [1].
-> Since both are making changes in the same file to the same function.
->
-> Since your patch will go via MM tree and this via PPC tree, so I thought
-> maybe I can wait for your patch to land in Linus's tree first.
->
-> [1]: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/arch/powerpc?id=73ddf791f24945b66114d520a33935548524d111
+Am Montag, 7. Dezember 2026, 18:46:35 Mitteleurop=C3=A4ische Normalzeit sch=
+rieb Andy Shevchenko:
+> The drivers may use predefined constants where it is appropriate.
+> Some of them are already using these under slightly different names.
+> We will convert them later to use newly introduced defines.
+>=20
+> While at it, replace the kernel.h with units.h.
+>=20
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> ---
+>  drivers/i2c/busses/i2c-rk3x.c              | 18 ++++++++---------
 
-Ack, OK seems reasonable.
+Reviewed-by: Heiko Stuebner <heiko@sntech.de> #busses/i2c-rk3x.c=20
 
---
-Cheers, Lorenzo
+
+
 
