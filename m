@@ -2,51 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE25606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 14:50:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC25606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 14:53:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+67GnIZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U++WQhgD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkMMd756yz2ySN;
-	Wed, 09 Dec 2026 01:50:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796741421;
-	cv=none; b=WldJRyi2cDTpGgtYbfZM+5Cy9eLPQANBjOGiDpryveWyk0VQjlWQ7Jk54kbkXGh3QpaysgFmK/re5HEG9X8HarGA/v78ElsMWKNLnI1o7CSJkmzjnyU/l/aSSkBvBA41E6G9w4j7TqWJGvS5QucaNjT76DTkV3aJ2zUMtBICVQdSWyDxNBqlPP3vzO4/uTKMONsSKJ3hRWxJihZf9SLdGePAO4q3YM5E7LLtFFSSgQizrYCN9UkmU7GKdTNjnFmaedweRfBmtIrOgUVOQnzmVXhO90KmA9u0PQ79p0o6zm/EMoBJojlA9zGewMXAVUvVrToKw9ECOfkonaaxvwrpfg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkMQf6JCZz2ySN;
+	Wed, 09 Dec 2026 01:52:58 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796741578;
+	cv=none; b=Y0Z667NeNNWp8XlikOxcCxv6RCGIx1/inMHLyjUZ5b87bcNeQVTJZqVnutVkFUZBwHoHShLjLaPKrybStFfGr1+yUAnM9s0fJdT8TibdQjMI1zQ2rQzHpmSOCyWCFhSFsGhaHoFqEFmJ13lh1/XsON+bwz+A3TbShe6ym0DGQrIb6sDJqJpJpBqG+zlcgjO9udLbj5MBnJiVe20M1yrbEpP2T4SHv3OqgKotBVoKHASlddExeh7kX3p6R2bjpJbjWSij5nzLo/2Z7/+MZ94L0CAGGasS6bYp5+JcGAv1gDR9xKGIo8sKWUD3KI2PWeh7mMY3ZWhlEfrHATLVfc6qoA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796741421; c=relaxed/relaxed;
-	bh=ad7B1P0CE9r56gFnIhIaKqO+/wTSZHVYq5FnC4SvRq0=;
-	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:Cc; b=X6mZO8ewfX4XYzF8ibt0mzmPMW4Q5twx9GFRVzPnctp+P8rRd4Tt4sJrCni3XP8dPtHlbwmk5fpwr+t83seLCNeZs0WJlY2iNgQwzhtqsb84rRktqNV9mLVmHn1Z7+iYqh05aj9vEwPi/zPUvzqca5F3HnRk7WzgSVMnF2ZZA+JPRDr4/pzGrAljeyd2igtWeutHDf2b3Whb7o0R3NIokIVCPWVhzsnFgTBXUvI2dhlq/vMv5oBkD/TVAE7w85YR+wLMJdHaetaEbFpUNOAf9masAcV6Xs561KZZQU0kQxaDLz9f+85ePplvykCwTnDujmBsBC/5+SEVoQursy2icA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+67GnIZ; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796741578; c=relaxed/relaxed;
+	bh=sg/qAzlnaPT13uu2OMdg+C+XF0iFmsBqfzIOlolCs+E=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
+	 In-Reply-To:To:Cc; b=mwhlsfgDtQjRcY33l+Xb1jQRkRn+ExwsgaeAA9c40AuqytJTlfwyG+FvLyTYmPhaOlCJiiwVNemBkTWWkA4X3OeR/ek5PS5JmLWC4nl2Uc6MlXL9xlkwD9t7zY60Z8I6aTM0TilSgARYvkKOJl9ECHpJkM+wln283kB6Cm3bcWhvyQFEcSzl5i7YqoO6ULildSKCXgawV7pCrlGYa2cjOOfQrZBmjh3TRWyTAwCu+Or7fpu07Wat+lqzl+Q7O/3bk759z8fuv98ZZialGgpRlNm1SOGd77y0aR/ntj/kOZs/ZNbn1MZjwGrGPuzFHdMQVLqVAL0PzffUmU+xK8NkaA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U++WQhgD; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+67GnIZ;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U++WQhgD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkMMc68Vtz2ySJ
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 01:50:20 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkMQd4gftz2ySJ
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 01:52:57 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2C203401D9;
-	Tue,  8 Dec 2026 14:50:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3711F00A12;
-	Tue,  8 Dec 2026 14:50:03 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D9AEA61FCE;
+	Tue,  8 Dec 2026 14:52:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117C31F00A12;
+	Tue,  8 Dec 2026 14:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741419;
-	bh=ad7B1P0CE9r56gFnIhIaKqO+/wTSZHVYq5FnC4SvRq0=;
-	h=From:Subject:Date:To:Cc;
-	b=N+67GnIZdqtQNHbRfgkYUDmr2TN7zmE5cdX7IQiGUGjQwftiBxrI0Ht7HZT0SVSBn
-	 ZFk4WUk29K63vNo0vNlOEOl4ZtafNOjA1dxucGF6FjWQILVgM3BMiG8pnoDe1SLcZa
-	 yRvSTyJ5M+Jkh0GRqzwHdn3klZtUmm9GbSZKhgfQInP5DmR0VA6L5cXqPYXKQ5TF8j
-	 vlG5C3LSWL16OrIKYyVg7NunpM1Oo/24exRk1LzMcsyJtB/ZFG6IqSgXnb30lVnrFW
-	 /er6kYqV8HJOi1Rjr6k0FuZ6mrJSYWjA5Hb/s/TXwnY5SvlxnBPOZFh6tRLML5XzSA
-	 BDBbOeRw8Wjog==
+	s=k20260515; t=1796741574;
+	bh=sg/qAzlnaPT13uu2OMdg+C+XF0iFmsBqfzIOlolCs+E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=U++WQhgD5/mRrWMVqqjgNb7iACEHjJARYnEgEdVnlYv6C8ZYaRL9kVBfxx48ahYSl
+	 cxNkuIwRzSQv25eeJ0Qlu2Zk5cQOlOrw61GcoHSJxDbms3fFVtvBcd156CsFSNVPBW
+	 hqVvgh2beICDBAiqhIk+xBTcldJtLEsFmxGteLVn3mj1ZeTg6N31VeGVY4K0jF8kla
+	 QsxzJLryiavQDZ58WU7Hsuc2VazEYQn5r5MfBoqHE1PJBTkc/ZakOwbf4qrEdZ5tYU
+	 o7bbLwr8ES7hb/9JSVzeQHTvVFDcNiHnPm18FaNbq2GXFupEVUVLzEakhJDJe74e0T
+	 b1pouIelEJAaQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH v3 00/33] mm/hugetlb: various fixes (2)
-Date: Tue, 08 Dec 2026 15:49:52 +0100
-Message-Id: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+Date: Tue, 08 Dec 2026 15:50:02 +0100
+Subject: [PATCH v3 10/33] mm/hugetlb_cma: reset hugetlb_cma_size if the
+ arch doesn't support it
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -62,11 +63,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XN0QqCMBgF4FcZ/3WL7depedV7RIjTX12JxqajE
- N89ZkSEl4dz+M4CjqwhBzlbwJI3zowD5Cw6MKi6cmiJmxpyBigwkRIF7+aWpl4XjXmSK5BjEit
- VqSxuYoIDg4elrYKcXa6f7GZ9o2oKTFh0xk2jfW2XXobdV1c73UsueK0xbWpsUllm5zvZgfrja
- FsIvMcfgCLaA8gFP2lNpdZKqRr/gHVd34KrMz8CAQAA
-X-Change-ID: 20261120-hugetlb_fixes_2-26455c584f4e
+Message-Id: <20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
  Oscar Salvador <osalvador@kernel.org>, 
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
@@ -105,226 +104,78 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- linuxppc-dev@lists.ozlabs.org, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9432; i=david@kernel.org;
- h=from:subject:message-id; bh=OWUMG0R/v5NK7bFqK17lxQaSschJEwVrbCDlo5xMOOU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJEVXnbl48OrxHbzfeFLr229N1DrjZ8Qpovg+cAE7u
- /zinQ/FO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIoQuMDCdMtnnu6mQS+TE7
- Wq+cUXfN7MTUXX4L9v7aEjL7ntLMw/WMDPP/OiUm3jp46aS/jMrdS1baBb9Ol55IEbzIp/3vd8J
- XPgYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2030; i=david@kernel.org;
+ h=from:subject:message-id; bh=DK/e/Ek8RirfV+edapiRM6ZCJe8ZsTcvmzyai5ALWh0=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCU6n7afyyox3by4sb23Rtm5u64gkiPUtfHLseBzn
+ /MdK/92lLIwiHEwyIopsgQF3zd4+XJdbbUbHzPMHFYmkCEMXJwCMBEOQUaGX1fkMx+G8LbfTBA2
+ 5/Fc/kFtue1vqRuZ1W6ON5f+vzHpByNDT9+9i78XqZ0+unnWFI66yBVtU5d4XFZ+Y8yvXTrv9fo
+ 0bgA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
+huge pages. If it ends up not reserving anything, it sets
+hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+the hugetlb CMA area exists.
 
-this is a bunch of hugetlb fixes, which I didn't want to send separately
-to not cause a mess on the list. Most of them are from Sashiko reports,
-and some found while working on them. Chris reported quite some as well.
+However, if the architecture does not support hugetlb CMA,
+hugetlb_cma_reserve() only warns and returns, but leaves
+hugetlb_cma_size as set by the command line.
 
-I was able to reproduce and test most of them.
+Consequently, we skip the boot-time allocation of gigantic huge pages,
+which matters on architectures where gigantic huge pages are allocated at
+boot, like powerpc with the hash MMU in an LPAR, where the firmware
+provides 16G pages. Further, we disable demotion of small huge pages and
+don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
+at all.
 
-Based on the same base as v1 and v2 for simplicity.
+This only affects architectures with gigantic huge pages but without
+hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
+an LPAR.
 
- - Patch #1: hotfix for v7.4 (already in v7.4-rc6)
- - Patch #2 - #6: reservation handling fixes
- - Patch #7 - #10: folio allocation and freeing fixes
- - Patch #11 - #12: userfaultfd and soft-dirty fixes
- - Patch #13 - #22: truncation, hole punching, fallocate() and inode fixes
- - Patch #23 - #28: PMD table sharing and VMA lock fixes
- - Patch #29 - #31: accounting fixes
- - Patch #32: a hugetlb cgroup fix
- - Patch #33: a cleanup / hardening patch
+The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+the other paths that don't reserve anything.
 
-Nothing here is urgent. A lot are low-priority issues, but we might just
-fix them in bulk instead of getting random fixes for these things
-upstream.
+This has low urgency, as it requires passing hugetlb_cma= on one of these
+architectures. No need to CC stable.
 
+Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-Changes in v3:
-- Collected tags (thanks!).
-- Dropped "mm/hugetlb: wait for deferred frees before failing an allocation".
- - Shaky and not worth it.
-- Dropped "hugetlbfs: don't skip private VMAs when unmapping on truncation"
-  and "mm/hugetlb: serialize private faults with truncation", I'll send
-  reworked versions separately.
-- "mm/hugetlb: return the reservation to the subpool on error"
-  - Fixed the Fixes: tag.
-  - Updated the HPG_restore_reserve comment.
-- "mm/hugetlb: free surplus folios of other nodes on free"
-  - Don't free surplus folios of other nodes when freeing hwpoisoned
-    folios or folios in isolated pageblocks.
-- "hugetlbfs: don't overflow the end of the unmap range on 32-bit"
-  - Updated the comment above vma_offset_start().
-- "mm/hugetlb: only check PMD table sharing for PMD-sized folios"
-  - Updated the folio_maybe_mapped_shared() documentation.
-- Added "mm/hugetlb: don't unshare PMDs without PMD table sharing".
-- Link to v2: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org
+ mm/hugetlb_cma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v2:
-- Collected tags (thanks!).
-- Dropped "mm/hugetlb: use the VMA lock to stabilize flags for PMD sharing".
-- "mm/hugetlb_cgroup: charge faults to mm->owner"
-  - Dropped the RFC label.
-  - Fall back to current->mm like memcg, and also charge reservations to
-    the mm of the VMA.
-- Minor patch description fixups.
-- Added new fixes:
-  - "mm/hugetlb: restore the reservation if vma_needs_reservation() fails"
-  - "mm/hugetlb: restore the reservation when racing with another reservation"
-  - "mm/hugetlb: return the reservation to the subpool on error"
-  - "mm/hugetlb: report reservations that we actually added from
-     hugetlb_reserve_pages()"
-  - "mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking"
-  - "mm/hugetlb: wait for deferred frees before failing an allocation"
-  - "mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it"
-  - "hugetlbfs: fix integer overflow when punching holes"
-  - "hugetlbfs: don't overflow the pseudo VMA address in fallocate()"
-  - "hugetlbfs: don't overflow the end of the unmap range on 32-bit"
-  - "hugetlbfs: don't skip private VMAs when unmapping on truncation"
-  - "mm/hugetlb: serialize private faults with truncation"
-  - "mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON"
-  - "hugetlbfs: zero all hugetlbfs-specific fields of new inodes"
-  - "mm/rmap: don't fail unmapping hugetlb folios from private VMAs"
-- Reordered the patches by topic.
-- Link to v1: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org
+diff --git a/mm/hugetlb_cma.c b/mm/hugetlb_cma.c
+index 3e5a30571524a..0a63197a9fc9c 100644
+--- a/mm/hugetlb_cma.c
++++ b/mm/hugetlb_cma.c
+@@ -249,6 +249,7 @@ void __init hugetlb_cma_reserve(void)
+ 	order = arch_hugetlb_cma_order();
+ 	if (!order) {
+ 		pr_warn("hugetlb_cma: the option isn't supported by current arch\n");
++		hugetlb_cma_size = 0;
+ 		return;
+ 	}
+ 
 
-To: Muchun Song <muchun.song@linux.dev>
-To: Oscar Salvador <osalvador@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-To: Hongfu Li <lihongfu@kylinos.cn>
-To: Jinmeng Zhou <jinmengzhou22@gmail.com>
-To: Mina Almasry <almasrymina@google.com>
-To: Davidlohr Bueso <dave@stgolabs.net>
-To: Naoya Horiguchi <nao.horiguchi@gmail.com>
-To: "Liam R. Howlett" <liam@infradead.org>
-To: Vlastimil Babka <vbabka@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-To: Michal Hocko <mhocko@suse.com>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-To: Vivek Kasireddy <vivek.kasireddy@intel.com>
-To: Mel Gorman <mgorman@suse.de>
-To: Hugh Dickins <hughd@google.com>
-To: Baolin Wang <baolin.wang@linux.alibaba.com>
-To: Dave Airlie <airlied@redhat.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-To: Andy Whitcroft <apw@canonical.com>
-To: Roman Gushchin <roman.gushchin@linux.dev>
-To: Barry Song <baohua@kernel.org>
-To: Andrea Arcangeli <aarcange@redhat.com>
-To: Lorenzo Stoakes <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-To: Pedro Falcato <pfalcato@suse.de>
-To: Jann Horn <jannh@google.com>
-To: Guillaume Morin <guillaume@morinfr.org>
-To: Yang Shi <shy828301@gmail.com>
-To: James Houghton <jthoughton@google.com>
-To: Rik van Riel <riel@surriel.com>
-To: Harry Yoo <harry@kernel.org>
-To: Lance Yang <lance.yang@linux.dev>
-To: Axel Rasmussen <axelrasmussen@google.com>
-To: Peter Xu <peterx@redhat.com>
-To: Sasha Levin <sashal@kernel.org>
-To: Kiryl Shutsemau <kas@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-To: "Steven Rostedt (Google)" <rostedt@goodmis.org>
-To: Hongbo Li <lihongbo22@huawei.com>
-To: Gregory Price <gourry@gourry.net>
-To: Zi Yan <ziy@nvidia.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Rakie Kim <rakie.kim@sk.com>
-To: Ying Huang <ying.huang@linux.alibaba.com>
-To: Matthew Brost <matthew.brost@intel.com>
-To: Byungchul Park <byungchul@sk.com>
-To: Alistair Popple <apopple@nvidia.com>
-To: Andi Kleen <ak@linux.intel.com>
-To: David Rientjes <rientjes@google.com>
-To: Joern Engel <joern@lazybastard.org>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org
-Cc: linux-doc@vger.kernel.org
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
-
----
-Chris Mason (8):
-      mm/hugetlb: fix truncated copy result in UFFDIO_COPY
-      hugetlbfs: fix deadlock between hole punching and memory failure
-      hugetlbfs: recheck the vma range after the lock wait
-      mm/hugetlb: don't zap non-present entries when unmapping a folio
-      hugetlbfs: seal SHM_HUGETLB files against growth
-      mm/hugetlb: unshare PMDs of a split VMA if allocating its lock fails
-      mm/hugetlb_cgroup: track in-use folios per cgroup
-      mm/hugetlb: resolve protnone faults without a uffd bit
-
-David Hildenbrand (Arm) (25):
-      mm/hugetlb: charge the copy made at fork to the parent
-      mm/hugetlb: restore the reservation if vma_needs_reservation() fails
-      mm/hugetlb: restore the reservation when racing with another reservation
-      mm/hugetlb: return the reservation to the subpool on error
-      mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
-      mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking
-      mm/hugetlb: always mark new page cache folios migratable
-      mm/memfd: mark new hugetlb folios migratable
-      mm/hugetlb: free surplus folios of other nodes on free
-      mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
-      fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
-      hugetlbfs: fix integer overflow when punching holes
-      hugetlbfs: don't zero poisoned pages in a hole punch
-      hugetlbfs: don't overflow the pseudo VMA address in fallocate()
-      hugetlbfs: don't overflow the end of the unmap range on 32-bit
-      mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
-      hugetlbfs: zero all hugetlbfs-specific fields of new inodes
-      mm/rmap: don't fail unmapping hugetlb folios from private VMAs
-      mm/hugetlb: only check PMD table sharing for PMD-sized folios
-      mm/migrate: check hugetlb PMD sharing in move_pages()
-      mm/hugetlb: don't share page tables of a VMA during mprotect()
-      mm/hugetlb: don't unshare PMDs without PMD table sharing
-      mm/hugetlb: count migration entries at fork and unmap
-      mm/hugetlb: stop accounting HugetlbPages once PMD tables were shared
-      mm/hugetlb_cgroup: charge faults to mm->owner
-
- Documentation/filesystems/proc.rst    |   3 +-
- Documentation/mm/hugetlbfs_reserv.rst |   4 +-
- fs/hugetlbfs/inode.c                  |  56 +++---
- fs/proc/task_mmu.c                    |   9 +-
- include/linux/hugetlb.h               |  26 ++-
- include/linux/hugetlb_cgroup.h        |  30 +++-
- include/linux/leafops.h               |  11 ++
- include/linux/mm.h                    |   4 +-
- mm/hugetlb.c                          | 310 +++++++++++++++++++++++-----------
- mm/hugetlb_cgroup.c                   |  66 +++++---
- mm/hugetlb_cma.c                      |   1 +
- mm/memfd.c                            |   1 +
- mm/mempolicy.c                        |   2 +-
- mm/migrate.c                          |  23 ++-
- mm/rmap.c                             |  10 +-
- mm/vma.c                              |   2 +-
- tools/testing/vma/include/stubs.h     |   3 +-
- 17 files changed, 377 insertions(+), 184 deletions(-)
----
-base-commit: c8117bff684306f5c1f959d055cc2b24dd67b1eb
-change-id: 20261120-hugetlb_fixes_2-26455c584f4e
-
-Best regards,
---  
-David Hildenbrand (Arm) <david@kernel.org>
+-- 
+2.56.1
 
 
