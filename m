@@ -1,69 +1,80 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65ED4606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 15:08:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62EF606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 15:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=COnTvMcK
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=JaPlVRJv
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkMn40yVGz2ySN;
-	Wed, 09 Dec 2026 02:08:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796742536;
-	cv=none; b=TCe23g3MzjztpwBq2QeehzT97StBFa8RFe9YMhscsEt+ESIv0oQOY/SROD6hl+S3i+KAbEt3Lw2Bh10yHstYVwIids2Sw5NEcK5WDvf+02/brdTEzzJ9qEA/lS1CfrtIObdTQDqp2BbeaFYHoYlXXvf2CLSJ1JKz7uR4RqWxQ8nxyLkzUfgWd4eScjJ1lRJWGcu3vJ1zgP429tM+aAWdLQsoe20gObxc4r5RwrBdIVeTWKJb4HOWHY4Ik8a0EygW7uPMRNTkz9VKGn5016MnD38E588+rzM+1qcThyx70X6S1I9mwCWIuya+xf06PeHM1koYMziwj1De/wgWLC3cZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796742536; c=relaxed/relaxed;
-	bh=Tb6V7BCIeqwMT8YvCuTl3ml6CUQS+EeDUBq7rD1gWh0=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:content-type; b=WUXHLPquD0l5qjtDe3G0q5V7nPP2hlIUVLkN/bZjkgLG7o24oUXWgiEVZ8aJ/ll9XSrfbl0cFWJXM3NdntQKajHgPfKmkRWBtrpiJj5KP+pjBCTYgsrg2XCixabk52dffkXQOYyurNeqSZ8qTA/POMJY4jDVkcT0TbJOWoI05XpKTam9gauYEBCYIJj6u1dni5PTurE8ociu31tjLxfixRt8neref/2ZUM7wfmZWdkKAcXsanzO5nxWc2rWtG0yoFoUUUGoEC2ptLWLVW1otxMUay3fIn6GcdthpJ39Am21AbshCQowAXZApUjF2wu5wI2/cO9lU5+rhtn7wm5aK9A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com; dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=COnTvMcK; dkim-atps=neutral; spf=pass (client-ip=170.10.129.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=thuth@redhat.com; receiver=lists.ozlabs.org) smtp.mailfrom=redhat.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkMsW4Hsbz2ySN;
+	Wed, 09 Dec 2026 02:12:47 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c20a::7" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796742767;
+	cv=pass; b=H/dr4C0fWgelzpumxUcu741h/MEs8BEWHQoh8IetWivVUf3QCLS1+Ui5lObMH28zFqhvSdHiIeYFKkGbIhtUpY4xP8egVZlBuUTnw58G7cQEd3gfzbINnhHTgOe5MAexMDotoPIvKlESYclUY6yoPadp9RxjKcu2XdygSro1mFbnAy0S4PgXu3hG//xlAg/l2EX59aiiq8+RRfiVB/q3bDzsJL7m+mFBYks3CNc3UZrgNzPvUQeF9J0HXq1raVNKBDWQpXUcBDoJL0RDmK93wEi0x18RWIDXl6UjmnctPtHfjZdOgoe6ZRzTymMBqK8FG5smrnxySXyLf9u2POfufg==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796742767; c=relaxed/relaxed;
+	bh=uX3H4J78I3Q5xyLXHCZ5Eesr81DzJDcF4IjT2UZ1qLY=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:Content-Type:
+	 Content-Disposition:In-Reply-To:MIME-Version; b=Ds97XhHT528T6ljTKnQI2eT7bP9+y4mrkWMMjIls7szxUCJLOUqd4FDorAP0YSJB/Bic5CjMskwkxcy6aT3dHTxEPIiFU67TvDCdrQkUwVQ5C4bwYeHbQVf4L1heVoX8R06athV9+bWBjZI76NyyWpECAqcrFZf+PLtBbgphB74MCHnbNQfd6YCye4lJ8bBVt7vi+NzCFzWS++eC+CmpoptSs4Dbx9vkMKM5pYEuQmKFRmDoGjrCF1JchhOORb8x6v6DxVPy0OA/6kSEqaEGTo7781H4oBhBd6so01in7/Sb7nkKUpxHC7/maYO3V1sUi7NpSTP3rDo0Snt9ra5V9g==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=nxp.com; dkim=pass (2048-bit key; unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=JaPlVRJv; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c20a::7; helo=pa4pr04cu001.outbound.protection.outlook.com; envelope-from=vladimir.oltean@nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=nxp.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=COnTvMcK;
+	dkim=pass (2048-bit key; unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=JaPlVRJv;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=redhat.com (client-ip=170.10.129.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=thuth@redhat.com; receiver=lists.ozlabs.org)
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=nxp.com (client-ip=2a01:111:f403:c20a::7; helo=pa4pr04cu001.outbound.protection.outlook.com; envelope-from=vladimir.oltean@nxp.com; receiver=lists.ozlabs.org)
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazlp170130007.outbound.protection.outlook.com [IPv6:2a01:111:f403:c20a::7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkMn23sBlz2ySJ
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 02:08:52 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796742534;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Tb6V7BCIeqwMT8YvCuTl3ml6CUQS+EeDUBq7rD1gWh0=;
-	b=COnTvMcK3bMETdk+NRJ9thzgmwYYsdBK1nxwloPvNlUpcmd44MEbSBpSZqU7GdpaYD8I/d
-	ne2d/+TIOoTC74dox4rrsR1bv+/6YmVr+zu14OtBiS9eSP0xssE8tlMAPo+S7idR74S2Ka
-	M8UXGj4UpuILmtEpTJFFefrgkWllJnQ=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-77-pEe33Y8EPfym-3-vY5y6Mw-1; Tue,
- 8 Dec 2026 15:08:45 +0000
-X-MC-Unique: pEe33Y8EPfym-3-vY5y6Mw-1
-X-Mimecast-MFC-AGG-ID: pEe33Y8EPfym-3-vY5y6Mw_1796742524
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8171D1977514;
-	Tue,  8 Dec 2026 15:08:43 +0000 (UTC)
-Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8121E67A;
-	Tue,  8 Dec 2026 15:08:41 +0000 (UTC)
-From: Thomas Huth <thuth@redhat.com>
-To: kvm@vger.kernel.org,
-	Amit Machhiwal <amachhiw@linux.ibm.com>
-Cc: linuxppc-dev@lists.ozlabs.org,
-	Laurent Vivier <lvivier@redhat.com>,
-	Chinmay Rath  <rathc@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>
-Subject: [kvm-unit-tests PATCH] powerpc: Avoid dynamic relocations in the read-only text segment
-Date: Tue,  8 Dec 2026 16:08:40 +0100
-Message-ID: <20261208150840.827278-1-thuth@redhat.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkMsV08x8z2ySJ
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 02:12:45 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Qjr97eHMY4sTMgzWg7N6zpa22s/+hAM3WCm1mz3rohvb0A8WMtEe4L3ivDXcKUeyB47/ef9PbT7kp7C6pPs3kG/R+iSSbIB3TnsotYx1mIc17EYRWP3Vx9IE9Hd7y2w7lPUfD+H52zCAyzOJRoRH1C56k95TtdjR8xdTvccAuaG/2R+m/E1apF3BRD8iP1uPXvwaIMyjFZ3Pn7g72wvwPvt46e+AzPm+cK8DdKPGMJ/nB+EHWf2g+R5jVF5sEZfo3ZGEqETL1XbITzhXM/yWaORI8ru2qmvQW9o/TZf6Mhc10s1is8x8Iilk1CMd8Ln5md1JTL9KSS5z5qwumGw8kQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uX3H4J78I3Q5xyLXHCZ5Eesr81DzJDcF4IjT2UZ1qLY=;
+ b=QgiCqdVsZ8sfqBYHm7MVLJ0v83hKhrfLAARI5el1R3wATCMEAghlHG2qkOojPWbEEcfGP/1u1+L4so+SePsTlTq1MpX7YFtr3CW3VUuICiB/7yPgimfDBMgabPQA+PvoFvthLpkAix6tnExuwuXsPc6TuusVBHuQw9ryTbHE7NCslavQebSm/WOr0sEZfnEI2sSofy+tYZY/cndFW6qWgMHQp8pZXaj2iDaPDoGnSIPkwSuUpbWG1egme1KRonB9J9nieYuZNj0sFmNDuHu3Gsq6JvWKMjsNxUgJNQpdL75ZDCQqu3BTpdFsz5B8unI7L002bAaWV/aqoVAUpd/U1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uX3H4J78I3Q5xyLXHCZ5Eesr81DzJDcF4IjT2UZ1qLY=;
+ b=JaPlVRJvkDh0dwODVWgUUpC4bAH6dsJFl6uH4Bw4zn3EqvZ59yTZMTpQoFuictfRP42EcJDXlJidHsBPqFkgzNZxEodTxphrnXEx5ynq/YVheB3ogpitc3BTD+az8qnd6NqHm26PKVrZull7VQ2ku8Vfqkh2ekjaMW4FdtAum+H353isOlSfbDvFAqtztemRwsGPzFBWu/vhg5HbL9vmrsQut6TnF1Prsa28Wm9eQqlKW2WqxvEiGvSRDkoJSd25iv7oZaWyztZaOMomoewm3ApsVGs8PGm+J/Kv5G4KO2Vy0u3Es4kcNnCgmMgrhDCq0mjCJt6CNfKgzC/oZo1eoQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM7PR04MB6902.eurprd04.prod.outlook.com (2603:10a6:20b:107::20)
+ by VI0PR04MB11746.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 15:12:24 +0000
+Received: from AM7PR04MB6902.eurprd04.prod.outlook.com
+ ([fe80::6d09:9d2a:f8c2:25e6]) by AM7PR04MB6902.eurprd04.prod.outlook.com
+ ([fe80::6d09:9d2a:f8c2:25e6%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
+ 15:12:23 +0000
+Date: Tue, 8 Dec 2026 17:12:20 +0200
+From: Vladimir Oltean <vladimir.oltean@nxp.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Anthony Pighin <anthony.pighin@nokia.com>, 
+	Madalin Bucur <madalin.bucur@nxp.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
+	Camelia Alexandra Groza <camelia.groza@nxp.com>, "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, 
+	lkml <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
+ enabling QMan and BMan
+Message-ID: <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+ <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+ <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+ <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
+ <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
+ <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
+X-ClientProxiedBy: AS4P251CA0001.EURP251.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5d2::19) To AM7PR04MB6902.eurprd04.prod.outlook.com
+ (2603:10a6:20b:107::20)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -77,93 +88,98 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-X-Mimecast-MFC-PROC-ID: yYGf0VWAYlQrTdYZ7-fsTtqAFyAZ2p8rxlMZ7Lhyjj4_1796742524
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-MS-TrafficTypeDiagnostic: AM7PR04MB6902:EE_|VI0PR04MB11746:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4ab28937-2f36-4ef3-a5c6-d50f69d92c4d
+request-id: b668feb1-d633-4e3d-d104-08df553da99a
+X-MS-Office365-Filtering-Correlation-Id: b668feb1-d633-4e3d-d104-08df553da99a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|19092799006|23010399003|366016|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261021121427099003|261022113327099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|5023799004|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	MhZI0nFKJ4XSYGX/zQ19T4j7IC/58NKGqRGgK4K6YVB4jldWBEyOLBPJg/flA43yG1uz0uudXkRoc+03S3LM5lXHGSjeOK1FsqnICPdZGgVRV9Uo0ytm3/FM9o2p07117YGf/Ec13i4YU0rc8ikko9qykVOuSTOgnDix3Ac+57EbDIZo7II/7b9ydPmzG+ziytA5kWEz28QcDUmXm2IDzw+djWBai0+P0/py3UtzSORqEy6NgOlu7Z4CZbTIb8ogVafk7h6BBSwCIKUf1sKTb99ptBADQIiA4Jjx0dKotmHgCuhDiM++/Re+fnjlIVd+YKJoFubfsxvgGfzevdvvkZFdM5nSGA7nvDlndM2nNA44sXR+fMxZonxLx3X56DerZKPmjJGlf9vkK0beC3mS4bqlOoI1jBLfTBL/BfWcuRYGDkoOhOo60xCqYPCISn2CQtMXvBz/Fg3xzzRws1wsOaQtCAW6HEF/4xTu7ONOSmMeQYGSZAOfuQGS2fUtGkG9Qwj/7eQq5c8uJNRBrURaoYJNe+AuoVlxHIMmSfUo+ikdX6yMOGekoWKdskEEsU0Ey9bEfG5gbH0yC5mltzjzu2nW0kxU2h1LAff/iYDBUIIa/PHPUUlk0i6IHeLVynjslgGHn3WZ0TnG7zXSZbKFNjqK6diHWI4Sz9c8JvKcBA8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(19092799006)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021121427099003)(261022113327099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(5023799004)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?yaDm9YfvbssTx/rxH9aWfVgmVUtcusuDRVNzdXartLIXMGl/KxW9mAEO7dyT?=
+ =?us-ascii?Q?H+4FVNWV1OjrOmYdC4+RZEImwjP4CVoYfSJkHKSmR9uyIJxtDHTbVAk+PPdM?=
+ =?us-ascii?Q?gsst2r8OX4NpnNLGgKIVNsn25ZTCHQwz+KGalFBvctjylZLpCjGAqMPYC5Lk?=
+ =?us-ascii?Q?KAkOyHZqtKv7KteHdSGsr0PgF168fcy0qhQot6vGWtWGB4B46Bys5fMbQGz3?=
+ =?us-ascii?Q?5KMq3QRDjMbgkmzw3dJSb8nlH2Z3uC6j4WdYDAXOpAfdlGfLLv+kQc/FLvYR?=
+ =?us-ascii?Q?MvzJihmprZH9wHiGSZc1aOnzCngZHMOZnZKK/c7TB2e5aSTB1fsuVvPcx0g2?=
+ =?us-ascii?Q?Z4T76rGPs/CTshE9xsBYH37Ju/QCAIV/IRAZG8spTKizV58wowEAus8aQL4k?=
+ =?us-ascii?Q?jr4Zt7mY6UDYcTgVyXxh5fi954MjwoVUsi5DJCdiOSCSDZ3x1dAhlxSTKRr0?=
+ =?us-ascii?Q?E3sO9BqCkb2PN//l+iuQHBObJKwKWLQE+jXg1wi7liSrM0CvvONEROIFCAyY?=
+ =?us-ascii?Q?Yo5gNSjbk2vREF3BxVO/9HQmomAh+8ZoWflKkPSARiCm1oG+qGEyww4EBAR5?=
+ =?us-ascii?Q?jzrAOY0NI8SrUQUvRDTScx0id9ban+SuQ+Co2WP1ZzMpBjJHiKnqZXF9LhjS?=
+ =?us-ascii?Q?Dp1ADQrr38mwXjQ2dDXnK+BhW1z3bU08o8YaFj6J7cstmdg0G7ksjThx2iUy?=
+ =?us-ascii?Q?Ac5uEPnw9ITedXIun9LhIiyutheKuunjkJRik3+PbqYmkYOsDbnfeRMGlEWB?=
+ =?us-ascii?Q?DZm5FwzYzjAEpWLT9Cg2PMH51WVf5VCKXV9s0SMP3lrQALIpF4gOUfp5L92z?=
+ =?us-ascii?Q?zQZHKpCXB1ySKkZ3hXw3+vzvPJqaqGeoTQLeuv1tQoGlPeCbsnOFkQK9l/xO?=
+ =?us-ascii?Q?/ot3lrn+IwvnJjF7Z4Z5zdVDlZkyTaXj4PFAikgqlQvQGyGyUM8pOvsTIy/I?=
+ =?us-ascii?Q?PrurmstjOd7FgLBCq8usGvdk1Bmm2vqvQlcgtGIvCuZcQIAEPJYy1TkPmGrl?=
+ =?us-ascii?Q?A7cSB9ZEb7VSGEncQqlwJId0/lmazlsNgReNZbo0acfddhAK6rCQ+LJOyA0E?=
+ =?us-ascii?Q?z6W7OmoTf30KjsqEqrH260D7QJwBTMCCsAodzaemBfotGa5iL7St+jvLxWwS?=
+ =?us-ascii?Q?VpNyzJJ72BmT+t3e9lJSnulFFh3JKESN6lieg40aWEPjgyV7evnQxXejkr9E?=
+ =?us-ascii?Q?lQmjbcpeqt//ehZXx+oA70z8RsKM/9OPUkQfe886ODiQ/8FkOgEsg+ysGuAS?=
+ =?us-ascii?Q?4ZX/g9tzEbLjiXGdPTYtNQtRCtqG/RyE2cU8N4PG6tQpA+a4IwkC2AbJxxM5?=
+ =?us-ascii?Q?WmsTQFKfjzsc7zQFL0B1ofGX5KH0nbc/rY5Ub6H9K9mGy8iH+ijDiP9Wgo3N?=
+ =?us-ascii?Q?yhdTRGV6cRaKtwqsqRWDBullYUbnrV1FYchPmnBeSZ9vbqwfk5eCWErmTwPg?=
+ =?us-ascii?Q?WXpBGBLs6dYRMCAWM1OQtBUMFhIPlmMhOo2Ehp9f298fJHcmoV1dnLVKk7K7?=
+ =?us-ascii?Q?q73ubIamZd2nV8hbTOyNrwT2O9pn7pnu81a7mxaJTOLsE4UjTOp8n8VPbDXD?=
+ =?us-ascii?Q?UETfsTzMbZGSHpb91F4lDdIhhDeBznC0N46ayLxHypv1zUgv5KnhkvqXR1rH?=
+ =?us-ascii?Q?YMkH/XLvG8TlWdNCyCmOTYX+XjFfN0yJ8OsUXnXs1/h6myy6KXWpwj7e8gyq?=
+ =?us-ascii?Q?pHBB9u8hkdKs2APrTarfKrpJl5qzGc2+a5YBl52iUSAbDzUozn1hs+owrqO3?=
+ =?us-ascii?Q?ZZyoNhHarw=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b668feb1-d633-4e3d-d104-08df553da99a
+X-MS-Exchange-CrossTenant-AuthSource: AM7PR04MB6902.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:12:23.9032
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BB1Lufuvl7ygS5IuftbpPpQpMy0jXBfybJWAnwgLspaE4FJ54QwsMtpgCS04KTTbFOWa3wI1MJKNvPyWXA6IpA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11746
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cstart64.S stores the absolute addresses of stackptr, tocptr and
-dynamic_start in the .init section, and of tocptr in the .text section.
-Since the tests are linked with -pie, each of these words needs an
-R_PPC64_RELATIVE dynamic relocation in the read-only text segment.
-Newer versions of GNU ld complain about this:
+On Tue, Dec 08, 2026 at 03:59:08PM +0100, Christophe Leroy (CS GROUP) wrote:
+> By the way, looking at all the discussion around this patch I understand
+> that it shall not be applied as is to soc/fsl tree, right ?
 
-  ld.bfd: powerpc/cstart64.o: warning: relocation against `stackptr'
-  in read-only section `.init'
+Yeah, the patch is wrong and should not be applied.
 
-or even fail with "read-only segment has dynamic relocations". So far
-this has been hidden by linking with "-z notext" (see commit a2891d95
-"powerpc: Link with -z notext").
+> Summary I get from b4 adds a Signed-off-by yourself which I think is
+> unrelated,
 
-Most of the code that loads p_stack, p_toc and p_dyn already adds the
-runtime address of "start" to the loaded values, so it treats them as
-offsets from "start" anyway (since the code runs before the "relocate"
-function is called). Store them as offsets from the local "start" label
-instead. The linker resolves these PC-relative values statically
-(R_PPC64_REL64), so no dynamic relocation is needed now.
+Yeah, this is because I pasted my own patch inline and b4 picked it up.
+I've been told not to do that before and attach them instead, but here I
+did it anyway because I was sure you wouldn't need to run 'b4' on it :)
 
-The users of p_toc in start_secondary and of p_toc_text in call_handler
-used to rely on the values being patched by relocate(), so they now have
-to add the runtime base address in r31 explicitly, too.
+> and I also noted you rejected the Tested-by: from Anthony, which
+> is also weird.
 
-With this change the powerpc binaries can be linked with -pie without
-"-z notext".
+Yeah. In context, Anthony's Tested-by could have been understood as
+"I have a bug, and your patch fixes it", which is not proven to be true
+and will take a long time to tell.
 
-Signed-off-by: Thomas Huth <thuth@redhat.com>
----
- This patch is required a prerequisite for:
- https://lore.kernel.org/kvm/20261113120101.145183-1-thuth@redhat.com/
+Given the time frame given by Anthony to reproduce the original problem,
+what I can do is resubmit the bug fix anyway, without any claims that it
+fixes his original problem (just the problem that's written on the tin)
+and time will tell whether the two problems are one and the same.
+Anthony can resend his Tested-by tag on the change for what it is. OK?
 
- powerpc/cstart64.S | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/powerpc/cstart64.S b/powerpc/cstart64.S
-index 86dfc7fc..70f6d623 100644
---- a/powerpc/cstart64.S
-+++ b/powerpc/cstart64.S
-@@ -142,6 +142,7 @@ start_secondary:
- 	subi	r31, r31, 0b - start	/* QEMU's kernel load address */
- 
- 	ld	r2, (p_toc - start)(r31)
-+	add	r2, r2, r31
- 
- 	LOAD_REG_ADDR(r9, cpus)
- 	li	r8,0
-@@ -169,14 +170,14 @@ start_secondary:
- 	b	halt
- 
- .align 3
--p_stack:	.llong  stackptr
--p_toc:		.llong  tocptr
--p_dyn:		.llong  dynamic_start
-+p_stack:	.llong  stackptr - start
-+p_toc:		.llong  tocptr - start
-+p_dyn:		.llong  dynamic_start - start
- 
- .text
- start_text:
- .align 3
--p_toc_text:	.llong	tocptr
-+p_toc_text:	.llong	tocptr - start_text
- 
- .align 3
- .globl hcall
-@@ -253,6 +254,7 @@ call_handler:
- 0:	mflr	r31
- 	subi	r31, r31, 0b - start_text
- 	ld	r2, (p_toc_text - start_text)(r31)
-+	add	r2, r2, r31
- 
- 	/* call generic handler */
- 
--- 
-2.56.1
-
+Then there's the other issue I was working on due to which Madalin CCed
+me - QMan PFDR corruption - which is in the same state: I found a bug
+which fits the symptoms, but testing hasn't fully confirmed that with it
+applied, QMan PFDR corruption stops. I'll also bundle that up and wait
+for time to tell, OK?
 
