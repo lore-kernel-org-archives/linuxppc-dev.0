@@ -1,99 +1,49 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DDE606A333
-	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 12:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71EB9606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Tue,  8 Dec 2026 13:16:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVklcooG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkJPk1Nfdz2xqL;
-	Tue, 08 Dec 2026 23:36:58 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.11.138.130
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796733418;
-	cv=none; b=mCz5D0eYbpnbjdwSH0AxASgfr15+kwRS17dJuNsMRkyJjiCNzuJ2YRxuW3wO8avQDFylNpqYw5XAFk5l2udNvpWQSNJwzyEHyvgkFrKoLnl57LsXn9PE1UxsoKgUKVn+DpJV3Io7DF4XN+mF9FNHgG52bVNZMEkml3h89I8KpFaLRL6OqooTS9hJffIkvJT1/FNAcpcKGVcPS0wNPooInVKwweZvdh/fDg0up2StCyaMJzudQfU9rdMC2x7Mt/HDjuTZjEd1A+zVhKr2Ge+TzmlKmIgNuDnG0FrMmuIhafU8SxqGDyktadwuHl7TYCvKl8fKCSIU2jDRPcn407KACQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkKH84pFhz2ySS;
+	Wed, 09 Dec 2026 00:16:20 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796735780;
+	cv=none; b=AqOJddrLT5RxXCyQESWnp7v4ZIj6GRmqZ8zXApYgXgyWgeg8VfA7sHbe8cGSSk4yJCfK4vtp83vzG+bulu5huFWssSFXVwP33yrULOyA5iuZh5CgIjR9p0nycYMPGhpq3VXHtJaBuwSQPkhC77LYJYfWQ6Ts86alxfL63cA/Y+/lamr4Y7jrc3HsmLuEREjNSJYqDgcUZeDtDTx8tNJJrfbXu2B+kOhV6p+/QsitfoNMy3rHHFRIfxKgdcjMQ8PaLDLv29rIhGaLQTAyA4007uLy2v3lDAmVr1aU+0dt9JvGjHDXpzD8gbPfASdl3c4KSaf3QnearNw7U08RPKzxoQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796733418; c=relaxed/relaxed;
-	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=eS2UJe8T6Z1lVBiJN0+UDZkkkrKcuLA/zUey4vWnNnQvacQqQDKVHqaQ1ke3ikfUyiTLQlLlkjwa/wJxyaErJ7/3X7UJdrEBN7OLNSvAYV6R0ra/NIpqwwewD52cg5RpuA+i+Uqb9jzbVuiHOYuRRD/zI6X3mr5KVMlwwmQqPByzbB/A4SW4czSULho/Z1BTQu/Qynh/KY7wtnV7p62UjQiSxHOumgTPx2YTBpP64Eo1BiZ/a5+2f3L4jnW9gc0qCdwgM/N9tD0PQ/R8rcO3iaJBTfkxbZzGL5iOP8S4uvP68V0Is+S+n6Au/gxmRnOK3qVCxtD9bUp5PKkPQjffLw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de; dkim=pass (2048-bit key; secure) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2; dkim-atps=neutral; spf=pass (client-ip=185.11.138.130; helo=gloria.sntech.de; envelope-from=heiko@sntech.de; receiver=lists.ozlabs.org) smtp.mailfrom=sntech.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+	t=1796735780; c=relaxed/relaxed;
+	bh=7I0V+4FKwNct6DpTDsjxD1hccYM7+PN6sJOG6eJqc5s=;
+	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id; b=DVqnB26ZjDcWXQFXUSR6ciZyfqEfu1+WFdmbJvcZUOYk0pocVOmB4qWluNhT45mKfJxe0QPFWnReo7jqjfDPHFUX4c1UgFQ7e1AaYHwgiuNSKYFj99lPoTh7RnrFP2tLGFgXImtav+up/1JhSOVaPtvY6rcfi5MGumFwGAd0WfV+qK3sJrQOLi60PaJoapqtuVibu1SOF1XW1FbGSOKXZL+FuvOuMPSDMWeLPMwis8AheowB8rk1xe3uYs0WNahiTKsT1+9TOreMD4pPRbwdz7PvLLRSIIWcOoNww5z1EeRI5jlqbY6FxO5O0ltXw8w7Su3V09tZGsQnWFnwOWwwhA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVklcooG; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z4v7Rbc2;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVklcooG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=sntech.de (client-ip=185.11.138.130; helo=gloria.sntech.de; envelope-from=heiko@sntech.de; receiver=lists.ozlabs.org)
-X-Greylist: delayed 2407 seconds by postgrey-1.37 at boromir; Tue, 08 Dec 2026 23:36:55 AEDT
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkJPg5ggVz2xfK;
-	Tue, 08 Dec 2026 23:36:52 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=TRSjlG5wKIeoQQqkCigwaFEPApszjByfCFNBshv0H/0=; b=z4v7Rbc2MgJwbnSo2P1uIF2lal
-	pMyAlGAKdnmE6+eX9kFBYkvoOmrqUIfi1scIIAUBHmnmWHaxNIJmMJLXM3hFfxvsFxs1VEbswFf0k
-	cXE/BQZI0laem9aXPAck/6dKg1FGBWox7Lbu6RJ34a+FvV4Eu5v0ahB1M1phcbdCpyFOgAdntgn/u
-	iqueGvQFSFhXn5Zcb1bdY7oFeWwhLDVWkXBAjlxia6KfFPxEkOau9IS4HqwrdiBHH8ffwMEGc0bPT
-	pmkvG3br1diUv8r4+U1iIyDh+ZR20d6kCRW48TAHFuzCnTIw7VLJJOCwIF+jwC/o2S5Cw9AYAtLAx
-	N3/SXgCw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Ajay Neeli <ajay.neeli@amd.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZyAoVGhlIENhcGFibGUgSHViKQ==?=
- <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>,
- Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>,
- Andi Shyti <andi.shyti@kernel.org>,
- Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, imx@lists.linux.dev,
- openbmc@lists.ozlabs.org, linux-omap@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
- Nicolas Ferre <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Claudiu Beznea <claudiu.beznea@tuxon.dev>,
- Michal Simek <michal.simek@amd.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Jochen Friedrich <jochen@scram.de>, Bartosz Golaszewski <brgl@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>,
- Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>,
- Aaro Koskinen <aaro.koskinen@iki.fi>,
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
- Alain Volmat <alain.volmat@foss.st.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Ard Biesheuvel <ardb@kernel.org>
-Subject:
- Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in the
- drivers
-Date: Tue, 08 Dec 2026 12:56:25 +0100
-Message-ID: <QRLNOIAkTvWMsW6lBlVBew@sntech.de>
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkKH74hgyz2ySN
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 00:16:19 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 62A0A60CE3;
+	Tue,  8 Dec 2026 13:16:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9711F0092B;
+	Tue,  8 Dec 2026 13:16:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796735776;
+	bh=7I0V+4FKwNct6DpTDsjxD1hccYM7+PN6sJOG6eJqc5s=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=QVklcooGZfzc2SKx07P8ee3/1wLC2IVqdPACYyQSpnhkPLiQPH4lBMKbPfFm1OKBl
+	 6c7IHH5gAwQcevRwz8wOnF5l1K7e8NKpEoAUyZjAjMlcaCGu8yrXGzSLJ+aEhyq0Ms
+	 q23p6Fqlmk/T1lHf9rbeO4WBUVh9DbpIs4WJhJ8lD+orz0CNwwL93JWhjP3x6qaZId
+	 Q+tr6vw/Lpgzvc85slu/8RdGykYsIjo1YJgHN8P06khqLPdHvl9e8Ssq1pF+kYyluB
+	 ihD4xuIuvH1YakC464ybsY9hiKRSK9k4FeplQn8GD+GEeHlN36CwgcG6v5z30JwgZR
+	 oJLuHOLEdqe/w==
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -107,29 +57,68 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 6/6] ASoC: fsl_micfil: Check regmap_read() return
+ value in IRQ handlers
+From: Mark Brown <broonie@kernel.org>
+To: phucduc.bui@gmail.com
+Cc: Mark Brown <broonie@kernel.org>, Shengjiu Wang <shengjiu.wang@nxp.com>, 
+ Xiubo Li <Xiubo.Lee@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Shengjiu Wang <shengjiu.wang@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
+ Nicolin Chen <nicoleotsuka@gmail.com>, Viorel Suman <viorel.suman@nxp.com>, 
+ Chancel Liu <chancel.liu@nxp.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org
+In-Reply-To: <20261208111208.58926-7-phucduc.bui@gmail.com>
+References: <20261208111208.58926-1-phucduc.bui@gmail.com>
+ <20261208111208.58926-7-phucduc.bui@gmail.com>
+Date: Tue, 08 Dec 2026 13:16:10 +0000
+Message-Id: <179673577059.6344.4425470136811015300.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1319; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=+6+TuXIvls0dYqeaSHmlEHMbXoPZ+lFjiwUM9/ukUn0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlmKX13zQeZY6weD9Hiv+peM7p13ubWwxnf7+SZ3ha+
+ AjzgncHOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRsCRGhmXHM16/Umle/6Uu
+ q05r/vRppmVHvi1TeJEgfv9UfYLpq2sM/+tz6v5uu8deZ3dw/8tz3esKZ/189/fDhr3ME/2/tNU
+ qhvEAAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Montag, 7. Dezember 2026, 18:46:35 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Andy Shevchenko:
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
->=20
-> While at it, replace the kernel.h with units.h.
->=20
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> ---
->  drivers/i2c/busses/i2c-rk3x.c              | 18 ++++++++---------
+> The IRQs are shared, so the MICFIL interrupt handlers may run
+> while the device is runtime suspended. The regmap is then in
+> cache-only mode, so regmap_read() may fail and the status
+> register values are used uninitialized.
+> 
+> Check the return value of regmap_read() and return IRQ_NONE
+> on failure.
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de> #busses/i2c-rk3x.c=20
+> -	regmap_read(micfil->regmap, REG_MICFIL_FIFO_STAT, &fifo_stat_reg);
+> +	if (regmap_read(micfil->regmap, REG_MICFIL_FIFO_STAT, &fifo_stat_reg))
+> +		return IRQ_NONE;
+>  	regmap_write_bits(micfil->regmap, REG_MICFIL_FIFO_STAT,
+>  			  fifo_stat_reg, fifo_stat_reg);
+>  
+> -	regmap_read(micfil->regmap, REG_MICFIL_OUT_STAT, &out_stat_reg);
+> +	if (regmap_read(micfil->regmap, REG_MICFIL_OUT_STAT, &out_stat_reg))
+> +		return IRQ_NONE;
 
+At this point we've started acknowledging interrupts in the hardware so
+IRQ_NONE might not be appropriate, and if something suddenly causes the
+regmap to transition to cache only in the middle of the interrupt
+handler that seems like an issue that needs some more careful
+consideration.  Note also that we're not checking the writes we're using
+to acknowledge the interrupts which 
 
+I think you need to hold a runtime PM reference over the interrupt
+handler, anything else is liable to get too complicated.
 
+-- 
+Mark Brown <broonie@kernel.org>
 
