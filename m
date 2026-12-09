@@ -2,90 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1F2606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 05:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67419606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 06:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5yjQCmO
+	dkim=pass (2048-bit key, unprotected) header.d=buserror.net header.i=@buserror.net header.a=rsa-sha256 header.s=rsa_sel header.b=d0vOhNp+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkktY3QH2z2y7W;
-	Wed, 09 Dec 2026 16:29:57 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1233"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796794197;
-	cv=none; b=EJyU+GXiQPFYRRb0BTG/9Os127UbERKNoVAufLxnQyZBst4csPWNv9qGcGwAs8fsHyrsTDa4ArFfj2jVzMW7/8GV4idf8QPr22VYXSYV/mGWzgTSa/s3r1O2xReTdh9zgf/ia548SK8xZdy6q0WScy6SfF48+uc7UdMiRIfdWFpHOev6A4t/97lbrZ1qKbtShKZN5jM1GPFzoaI/lYjiz8z8h61XKRj350/Oy070W+h6jwokBMMO5lwzjQPEvBYeWlw4Vt3wnvsgkUJ8dI9J4l4JoteDFhZsh2l3ZOY3sgCEBjRbeq161qI9CmaJHFRmt8/YGmodPVd6JWOZo0aMDA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkmlB10qRz2y7W;
+	Wed, 09 Dec 2026 17:53:42 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=165.227.176.147
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796799222;
+	cv=none; b=jz4pwdddfIFSchWEp87D3uGbKV+CvzgVrqiOUl2Di0qdLIbMIpB4a3J1NwodaatNKsdzCT6jvqjnWM33phjghj5EA9UrdVTJt93JTd+65UmP931w20VQeflbcoQ7dvXPjK3C3qwpUo+4bkBOwzd9lHK3Wo+hl1ZHlBfCofMVETFujyw/KWfY2c0GQJvNWoNKk9ZLA93/pA4lHrnXNh+I0/YFxKZBqOyMFVTkj2OxDVKifUo59sJ9qxBV9KacxNETA47QxcysMOdAx2lCieXDY0iQDAic03Chv9LmE6IF0VhdeFSYSF+fVHw76k9n7/jzw0gy+7CDhoAZ73DbxfZUnA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796794197; c=relaxed/relaxed;
-	bh=T4mCY3T4Mz38x1QN7YFC1KuhIEfXLkmP89Ap53zm3/I=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=XnAi9SNCxC4b6uGsn0qI3MYCrUXVcjvNAQX3U0TqRzhW+7YnWqMrg5QdpiA55IgjpWWtE/IynxFgc/kdY4FdrAIRuGDyrdklPjA0CbOqGJyTRRQ6EogXPEtce5axEIbQNrnapnWm6W+4L3kmczGKT+B6md2kY3Y1alN+5fsslpJAEwu88SCb/L+KAbKRWGUa8RZMhgVL5cjYXHi8oI1XETHU1O78Utvk11X9sQVYDB4xavMkRdKDROcdWV/4PB5MdxQ0ng/d6Y1hIVxnQxPIxRDF8h86z+CIEzsJ6+NLv/z3xbQzIXkvtv7To7wCIIC57Nbn/j6L464mzcrI4SEmoQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5yjQCmO; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1233; helo=mail-dl1-x1233.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796799222; c=relaxed/relaxed;
+	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=G+sUBiVTpJpsaeAXN0QFjL/st2Sj/XnH+QSUYOtpJl1/D7Tb4CxlQqF8iDZceX/PYESA7d7vlKZtekPWq4vO+UyUgA5IO9qZpp05LvXQhXO33Kgb/lcSQRA3gD8vHSHvmGdjDqKwElj40cAjScL6L/QuAFFd/8t3iXdo2qrmSjHtmePZY3H5hLi64P6GxY3xYsTfjvCuw/SdSOEL2y7PZN8NkXyXl/bjA/oCQ9UW7+e+59owM9xrXHCWLkf5PgRpChzbRMKhR2jseZSGJ1LhzVjvjvTegenY/RJkfnSeLejWQ6/bUW51jZPL0oluX/+6b7V8eT+PpOfyFNabqpmd6g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=buserror.net; dkim=pass (2048-bit key; unprotected) header.d=buserror.net header.i=@buserror.net header.a=rsa-sha256 header.s=rsa_sel header.b=d0vOhNp+; dkim-atps=neutral; spf=pass (client-ip=165.227.176.147; helo=baldur.buserror.net; envelope-from=oss@buserror.net; receiver=lists.ozlabs.org) smtp.mailfrom=buserror.net
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=buserror.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5yjQCmO;
+	dkim=pass (2048-bit key; unprotected) header.d=buserror.net header.i=@buserror.net header.a=rsa-sha256 header.s=rsa_sel header.b=d0vOhNp+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1233; helo=mail-dl1-x1233.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1233.google.com (mail-dl1-x1233.google.com [IPv6:2607:f8b0:4864:20::1233])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=buserror.net (client-ip=165.227.176.147; helo=baldur.buserror.net; envelope-from=oss@buserror.net; receiver=lists.ozlabs.org)
+X-Greylist: delayed 2504 seconds by postgrey-1.37 at boromir; Wed, 09 Dec 2026 17:53:41 AEDT
+Received: from baldur.buserror.net (baldur.buserror.net [165.227.176.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkktX3n5rz2xyj
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 16:29:56 +1100 (AEDT)
-Received: by mail-dl1-x1233.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1056615c88.1
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 08 Dec 2026 21:29:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796794194; x=1797398994; darn=lists.ozlabs.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=T4mCY3T4Mz38x1QN7YFC1KuhIEfXLkmP89Ap53zm3/I=;
-        b=Y5yjQCmOrVLiP2TMtOGR4Lvnw/YG/4Mh73ssrOmNFIwpvvbZXDgVbLOtW2qvRorkZ+
-         q3QFVk/BMQqWUcM5oyO2WOQgbk5Y+FiKG5xL3FQMDjRMQLXk4q67FdC5vI7DVlV6fGcC
-         RczYJXHZpy/M9vXgWdXeT4jz7RHPBxDaD54aDx3SpLi0BSXAt7RysLx8zVPQHGrQ6xXS
-         tL5CNWrEntxCDyUi+w8P26eV6qY+RQ38mMZZaOgQhUunR9UmFhdKR4EvmnmVtfUc2U7F
-         8CX0CufKMaEL+HrFF2Dsd7OT5oz0LtfjZFA8jXNXUl34eeotQzYtnpvWcGqRv7HuijAc
-         Bsng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796794194; x=1797398994;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T4mCY3T4Mz38x1QN7YFC1KuhIEfXLkmP89Ap53zm3/I=;
-        b=bDQUFB/7RUlClkFvs3TWFAgkGpFJq9lPm77WNM8D4Lg4EUroabfj9FSDOzplrg22CI
-         N2B6gswcQuO6dp+adDUzSH1LX4sc7xmojICnuvCv+edPwAV/7Y327pugi1t3RYhqUAfM
-         15M8ZI+XkYeeEUqO2lrm9D/4BE8yidFWYSDk7SWQIq9IgwcX5iFUdk0SGuoeYQHxFqSM
-         pi24i5+oaZ4bsNBZ1J6tZb906hIyYV5hCF+PeBgu6Io4hLEGVV0EvFPD0n6etmVV1/f3
-         4oMk3jPSwuerW3UOJCAI2Xev6epHS+DvFmdq9MdYNmDQEvYT+SVrx3DUnPjBkRrdDPp8
-         5Zgg==
-X-Forwarded-Encrypted: i=1; AL+hErHax0AV8focN7dOyq34xeJdEqo+vJ/vVEHh59DPmXoYT+S1xCbcS7E+1D/KZsA9LdKNXZHBYDPL0rZixHU=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEXHbKXPwB8p23wcdMP0OcIJxhUuuhe5AB6hXK8G+xZEHUtbs+S
-	SUCMoGF57lB7p+6ftfjmn2tojI5x9Bxp85vOOYO1CoBmerG+I89U8q/P
-X-Gm-Gg: AZFdTZfBS6wAP6b8ZGgxe/pddRdM2PPBcvqaFgSZtzUb7fTQDVdUhyROLd4teZ+PcCG
-	IErerm+fzuN+Hl7dzydmKWzF3xS58xldkIuH41qAJ/2CP5+yL1KvONYfPxVRyjyIhSOr4/b1fXA
-	ebzFkBYr/kuQLWXCUnKr63La6c/uRnEhJJHrV0l/4JnE45qY9IG8W5Lk1Rr/GY7Mo7CG/3C9/Yf
-	NYcuI35FjtOmeRoVT5SU/cISqxrwEeQXo/O86uz3Vgu/uZzs0Syn5bupdpbJzIc8yBoRnJPeofz
-	FQwpJN9Bd44jCmc++FC36dEawMDWpyQIEAyXjfHDddOFsHs5ZbWo5Hda+CAb5GxGhOhhhdHVPfg
-	lceIa/GnTmfgRexkRm7BUoHEM1WCbasfVaL4czNOEpsVod43A18K/Gy9ZvfOKrJL6sCAmMfH8O7
-	it6RgdL9RkLldXGqYlOeE7RJzv7ZvSJMnx4ZeiVeaGxAC6NX+bLRlo+odGAWeJAeN7rmFab8jk8
-	ixCtaG+WdNYvUoazmJ73tR6uTU+Bae4dXROvcAJXrYpnb9soQkbWEbQ04gsEq3EAk2XecWUZuTQ
-	Vjr2N0CqhzTTny5zsKVgh7rVz18=
-X-Received: by 2002:a05:693c:415a:20b0:386:a0cc:b97d with SMTP id 5a478bee46e88-389bc2085famr1810662eec.4.1796794193806;
-        Tue, 08 Dec 2026 21:29:53 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef2683fsm4275063eec.9.2026.12.08.21.29.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 21:29:53 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Thomas Fourier <fourier.thomas@gmail.com>
-Cc: Thomas Fourier <fourier.thomas@gmail.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, Olof Johansson <olof@lixom.net>, Jeff Garzik <jeff@garzik.org>, "open list:LINUX FOR POWERPC (32-BIT AND 64-BIT)" <linuxppc-dev@lists.ozlabs.org>, open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] powerpc/pasemi: Remove pasemi_dma_alloc_buf() and pasemi_dma_free_buf()
-In-Reply-To: <20261127091206.13045-2-fourier.thomas@gmail.com>
-Date: Wed, 09 Dec 2026 10:57:42 +0530
-Message-ID: <ecbruipd.ritesh.list@gmail.com>
-References: <20261127091206.13045-2-fourier.thomas@gmail.com>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkml91FTFz2xqv
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 17:53:41 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=buserror.net; s=rsa_sel; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Reply-To:Content-ID:Content-Description;
+	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=; b=d0vOhNp+cvSdJLOFd85o6WJAyY
+	0tb8ZUaYLXOIR0AbsPbkOMCQNpmg/DAo6DhLgWRvnxdqk46gXEI8DaP/l+QhAAltkNWApUKqKbt8p
+	nCIXIFdJ1gtonB/Yrgx5RovCoghzJ6H7kARNDj31OrWVBE7Tb1JaipduXneTgbYOboa8OcRtRS97x
+	bkbo0Vako+Pvpq+CNMZsup/713/wxGuwlBojQYCb0fm5M1oMuEypr6vjecuVAhJHa2bM/ozPl7Qzv
+	9YDwIaG70h0x86l8+TrIUV7Wk3uvVLXfTmpBd3shEG2sSLQ2woe2RKY8v/6JFRK65xUCnSuooICF6
+	SdtT0a6g==;
+Received: from 71-34-16-191.mpls.qwest.net ([71.34.16.191] helo=[192.168.0.8])
+	by baldur.buserror.net with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.98.2)
+	(envelope-from <oss@buserror.net>)
+	id 1xbAit-00000002azs-0ySY;
+	Wed, 09 Dec 2026 00:00:15 -0600
+Message-ID: <20ee81ba-d265-4ef3-8ad7-0d6b5c861276@buserror.net>
+Date: Wed, 9 Dec 2026 00:00:11 -0600
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -98,35 +60,100 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v3 04/10] powerpc: kvm: allow flexible PAGE_OFFSET
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
+ linux-mm@kvack.org
+Cc: Andreas Larsson <andreas@gaisler.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Linus Walleij <linusw@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Malin Jonsson <malin.jonsson@est.tech>, Matthew Wilcox
+ <willy@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
+ Michal Simek <monstr@monstr.eu>, Mike Rapoport <rppt@kernel.org>,
+ Nicholas Piggin <npiggin@gmail.com>, Nishanth Menon <nm@ti.com>,
+ Richard Weinberger <richard@nod.at>, Russell King <linux@armlinux.org.uk>,
+ Thomas Gleixner <tglx@linutronix.de>, linux-arm-kernel@lists.infradead.org,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+References: <20261116124832.662455-1-arnd@kernel.org>
+ <20261116124832.662455-5-arnd@kernel.org>
+ <afebfaf5-f3ee-4234-875d-e5ebf1ee64fd@kernel.org>
+ <83495d02-4e09-40f0-94fe-e57a1e73d1a3@app.fastmail.com>
+ <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
+Content-Language: en-US
+From: Crystal Wood <oss@buserror.net>
+In-Reply-To: <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 71.34.16.191
+X-SA-Exim-Rcpt-To: chleroy@kernel.org, arnd@arndb.de, arnd@kernel.org, linux-mm@kvack.org, andreas@gaisler.com, akpm@linux-foundation.org, dave.hansen@linux.intel.com, david@kernel.org, hpa@zytor.com, mingo@redhat.com, jgg@nvidia.com, linusw@kernel.org, ljs@kernel.org, l.stach@pengutronix.de, maddy@linux.ibm.com, malin.jonsson@est.tech, willy@infradead.org, mpe@ellerman.id.au, monstr@monstr.eu, rppt@kernel.org, npiggin@gmail.com, nm@ti.com, richard@nod.at, linux@armlinux.org.uk, tglx@linutronix.de, linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+X-SA-Exim-Mail-From: oss@buserror.net
+X-SA-Exim-Scanned: No (on baldur.buserror.net); SAEximRunCond expanded to false
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-Thomas Fourier <fourier.thomas@gmail.com> writes:
+On 11/17/26 9:11 AM, Christophe Leroy (CS GROUP) wrote:
+> 
+> 
+> Le 16/11/2026 à 23:54, Arnd Bergmann a écrit :
+>> On Mon, Nov 16, 2026, at 14:38, Christophe Leroy (CS GROUP) wrote:
+>>> Le 16/11/2026 à 13:48, Arnd Bergmann a écrit :
+>>>> @@ -115,7 +115,8 @@ static u32 get_host_mas0(unsigned long eaddr)
+>>>>        mtspr(SPRN_MAS6, 0);
+>>>>        mas4 = mfspr(SPRN_MAS4);
+>>>>        mtspr(SPRN_MAS4, mas4 & ~MAS4_TLBSEL_MASK);
+>>>> -    asm volatile("tlbsx 0, %0" : : "b" (eaddr & ~CONFIG_PAGE_OFFSET));
+>>>> +    asm volatile("tlbsx 0, %0" :
+>>>> +        : "b" (eaddr & (rounddown_pow_of_two(PAGE_OFFSET)-1)));
+>>>
+>>> I think this is not valid.
+>>>
+>>> With PAGE_OFFSET equal to 0xc0000000,
+>>>
+>>> Before:
+>>>
+>>> eaddr & 0x3fffffff
+>>>
+>>> Now:
+>>>
+>>> eaddr & (0x80000000 - 1) = eaddr & 0x7fffffff
+>>
+>> I'm probably still misunderstanding the intention of this code then,
+>> my reading of the comment was that both 0x3fffffff and 0x7fffffff
+>> would be valid choices here as both are below PAGE_OFFSET and
+>> large enough to alias the correct set.
+>>
+>> What are the actual requirements for the mask?
 
-> dma_free_coherent() is called with the wrong arguments. The two last
-> arguments must be the virtual address and the DMA address but the
-> DMA address and the allocation flags are passed. If this function were
-> called, it would call kfree() on a DMA address and dma_unmap() on the
-> allocation flag.
->
+I think the patch is fine (though I haven't tested it).  We just want a
+user address with the right set.
 
-I don't think we need any of the above. 
+> I'm also struggling to understand this so I might be wrong. My 
+> understanding at the moment is that here we are looking for the physical 
+> address matching that effective addr in order to find the 1:1 MMU 
+> mapping. The particularity of booke is that you cannot turn off the MMU, 
+> so to simulate MMU off you have to have a MMU translation to translate 
+> logical address 0 to physical address 0.
+> 
+> Therefore IIUC the correct calculation should be (eaddr - PAGE_OFFSET)
 
-> Remove pasemi_dma_alloc_buf() and pasemi_dma_free_buf() as these
-> functions are not used.
->
+Besides the issue that Arnd pointed out, eaddr isn't a kernel address.
+It could be any guest address.
 
-This is good enough to justify that we are removing unused functions.
+> I guess we need some feedback from Scott Cristal Wood, but I have not 
+> seen this person recently on the lists.
 
-> Fixes: 8ee9d8577935 ("pasemi: DMA engine management library")
-> Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
-> ---
-> v1->v2:
->   - remove the functions instead of fixing them
->
->  arch/powerpc/include/asm/pasemi_dma.h   |  5 ----
->  arch/powerpc/platforms/pasemi/dma_lib.c | 31 -------------------------
->  2 files changed, 36 deletions(-)
+I'm just "Crystal Wood" now.
 
-With that, LGTM. Feel free to add:
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-
+-Crystal
 
