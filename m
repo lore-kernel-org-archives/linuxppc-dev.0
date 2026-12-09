@@ -2,50 +2,86 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F26606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 06:59:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38659606A685
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 07:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejuVbxts
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkmtB6sm6z2yjg;
-	Wed, 09 Dec 2026 17:59:46 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796799586;
-	cv=none; b=NkYuI9+QS7opdVW7akBJzlPeyhG1S5AvNaUnxcJUTptta963qOBL/+/fju2U/IbaN2ywf2dfyJQO9QAxbczOa8Gx/P/w+MYgGT88euIGxiEZR7/f9TTc4LN+Czzw5uRN2iY3xrNm/lN4lRe+DeRB4zcYJBIuijIVGbQVf8+P4KEr3pj+auN7wNq5zYaUsL/gM57pdaiJYrenq10WseBB4G6usxSxGfdLOJIYp+TCWWXvGZRS+sOuOGsI1IkTup7aVigRI1pCTS1viQjuD6Q1tI0OzJQDV/hGbDtaCCmVaVR4xUV6jiRSDGbPG5BwqeL0YAAFOrnlJhr7eeRyH72N0Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jknB22Cf6z2xyj;
+	Wed, 09 Dec 2026 18:13:30 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796800410;
+	cv=none; b=Um9BDiGsnEi0yKMMNXtnn1NcnRyIXjETOFYdffqDG7+lDrjCkr19hxGctCpF1hZkdpG3Ivuc/buuUZXwPjeKT7x96qkdZ0mnMW9vIhT/DOMIfWmmnWpwFAysFui8TPL5H4BgrnYWjzNgta0Mnmkvdd94V2pbGakpsA/MlMZU+q8VVw1wuuI3um/QqGjNVhNPe8tOicP4pLdl4NC9Tc+Q4pABK2W06i+Zgkr1MC1Lzr9G/dgPNiiMHCfFx+PqwSMInyCDTcgAH5Da28O0qkN2h/e0MZoQSj59uVqTU9ZdmZw3XRu6HgNoYpcty/0WFGswr7rBJmqB9jNSyvJu741MMA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796799586; c=relaxed/relaxed;
-	bh=RUq90tY8eTy5SEAJOfo+nywqAj3xUagrnKJPus1Zcqg=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=CAixXmk7DMYh8EVbgd0kdkKqanCbht0Xov0m745IdjQmdUbcOWiVpRIi+md17gtYtFB7Xdq64Gp74+bHazxCK1kHcdw/FWUIUrte59KstW4XVOponUnuy9iUGlbdr2MFVJmIsvn/g4+uiBm74Dppu8XdyK+ct7cYmQKAoSlo/A/nGQIZmDV1AOA4Ji3MEgu8w6OwGFK5uJS11xodInm8pYXOG8lrTN1nYwCqb7R+U4HjTC6w01gzedY4pxWOD2VdTzurAWLVRExbiYVM0HD25ISQMLmHVBxQ/XrvCKfB5BpSqAOXyyGDWEIlVN2awIcmEJr7exZ5X2tqiL6N0vjFSQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejuVbxts; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796800410; c=relaxed/relaxed;
+	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=U4yEjMZWu9RcVnbfke2hFSZSYdtVd3/yUUnwI3G8NfUFps5+FuUxP+IQZ5ilCEANKvwwp/uEU7xpI/bXTTVuIrDkQiWpG26TlOX8/sei8GorXEFseNO+sWkZ7NQe7eHtX97FQmmITMf0tQJB3J462/VpCpMJOmHy4e1x+/qlhv5P1mqmY4uIoMaWeB26kb2rAlVuk4h4hONWo8odRs68w7oV5XeChavkERWbmcacG7em01kzQATUl/zyhX2mniRatBGKizIK3f4UPVZkWr3g/49fUVSkkPMI4lccxWDWVrTBN6IzTd79VeLouhlFqL1tVuTnUTlb22bjU6xuUZ3t1A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejuVbxts;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkmt96ZfQz2y7W
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 17:59:45 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jknB117WJz2xLf;
+	Wed, 09 Dec 2026 18:13:29 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D6A9D61DF0;
-	Wed,  9 Dec 2026 06:59:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D581A1F00A1C;
-	Wed,  9 Dec 2026 06:59:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2B59A6061F;
+	Wed,  9 Dec 2026 07:13:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09021F00936;
+	Wed,  9 Dec 2026 07:13:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799582;
-	bh=RUq90tY8eTy5SEAJOfo+nywqAj3xUagrnKJPus1Zcqg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ejuVbxtsBYeo2oVqT/v5cc7DL4DQIGISAK6KMRMtBPQKQ5VIYsx6PBc7PX89+KdIi
-	 xtqMOMRTWaEaZ/jJmkXpMfKRcAk8gDbhy/1d1+GE+jxdxsAwG7chROc98Wzdw0u0+E
-	 q5eWpetyhGvSNSxqu7iOsjQgyk7aQ3i0IIkC3rnaPT6xhSo50iXfkq1RodECf1gWaO
-	 JWYepLvx2mwpPhmDsdIzq6lOuDcg7/JxDkAaYqIn64y1hShF8ip/Jlzyd7W12DEC+I
-	 7kElI6Jh8QaVvQSZUHvG4bXrjmMxQWZqmYQAv7K1qI4z8OHiymmRbZXSYhWxV3Kip4
-	 Q/7iH2Jp8gNvA==
-Message-ID: <51da26a4-4a12-4e59-946d-3f54a9ded957@kernel.org>
-Date: Wed, 9 Dec 2026 07:59:38 +0100
+	s=k20260515; t=1796800405;
+	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nr3wbQwWzLkEOBUwoYHeDCrYgFR/HS/ba5uHhQmNZc1zumNfrTQhlf9qkgDoyCbSh
+	 UvgVu8Rw7evRxq+WXLjitWLRv0vl4CtjwNpZ6Y/1j9SUDKJXf3sdGMtdjxCIhhrNSZ
+	 64/4B4JCb2fuG+bCGm5yNJHZ76hZ+LLHSDY856IsQyuOMl3NJq1vrXfeEHeQe3OMAh
+	 lGfOsOJ+IHn2tHljvhJX7yFpCOLd2/Mt8LBBZLjbFq8ziMPjfTJtqPj287nH6CRTQo
+	 mX4z9Nsii/HdyZCk3Pyz1cAg0qyykaaArhSxMI6XU/LT2RGaBqHxILrli3Jm+ffIc3
+	 rCwTg6EKjfUzA==
+Date: Wed, 9 Dec 2026 08:13:22 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Ajay Neeli <ajay.neeli@amd.com>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
+	Andi Shyti <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>, 
+	linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
+	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
+	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
+	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Alain Volmat <alain.volmat@foss.st.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
+ the drivers
+Message-ID: <20261209-great-bald-dugong-2e9cdb@quoll>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,127 +95,28 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] soc: fsl: qbman: fix OF node leak in
- qbman_init_private_mem()
-To: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>, Li Yang <leoyang.li@nxp.com>
-Cc: Roy Pledge <Roy.Pledge@nxp.com>, linuxppc-dev@lists.ozlabs.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com>
- <20261209015356.508-1-zhaofeng2@cmss.chinamobile.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261209015356.508-1-zhaofeng2@cmss.chinamobile.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-23.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
+> The drivers may use predefined constants where it is appropriate.
+> Some of them are already using these under slightly different names.
+> We will convert them later to use newly introduced defines.
+> 
+> While at it, replace the kernel.h with units.h.
+> 
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-Le 09/12/2026 à 02:53, zhaofeng2 a écrit :
-> From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
-> 
-> qbman_init_private_mem() obtains a reference to the reserved-memory
-> node via of_parse_phandle() (falling back to
-> of_find_compatible_node()), but never releases it: the
-> of_reserved_mem_lookup() failure path, all the reg-property
-> insertion error paths and the successful return all leak the
-> reference.
-> 
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com> # s3c2410
 
-I have the feeling this is already fixed by 
-https://git.kernel.org/pub/scm/linux/kernel/git/chleroy/linux.git/commit/?h=soc_fsl&id=a8404977c6f938435e88f6d3e17a21c1b4c05413
-
-Please confirm.
-
-Christophe
-
-
-> Converge the failure paths on a common out_put label that drops the
-> reference, and let the successful path fall through to the same
-> cleanup.
-> 
-> Fixes: 42d0349784c7 ("soc/fsl/qbman: Add common routine for QBMan private allocations")
-> Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
-> ---
-> v2: rebase onto v7.4-rc1 (devm_kzalloc_obj() was converted back to
->      devm_kzalloc() treewide); no functional change.
-> 
-> Verified against v7.4-rc1.  Leak found by code inspection (OF
-> reference-counting audit of qbman_init_private_mem()).
-> 
->   drivers/soc/fsl/qbman/dpaa_sys.c | 29 ++++++++++++++++++++---------
->   1 file changed, 19 insertions(+), 10 deletions(-)
-> 
-> --- a/drivers/soc/fsl/qbman/dpaa_sys.c
-> +++ b/drivers/soc/fsl/qbman/dpaa_sys.c
-> @@ -39,7 +39,7 @@
->   {
->          struct device_node *mem_node;
->          struct reserved_mem *rmem;
-> -       int err;
-> +       int err = 0;
->          __be32 *res_array;
-> 
->          mem_node = of_parse_phandle(dev->of_node, "memory-region", idx);
-> @@ -55,7 +55,8 @@
->          rmem = of_reserved_mem_lookup(mem_node);
->          if (!rmem) {
->                  dev_err(dev, "of_reserved_mem_lookup() returned NULL\n");
-> -               return -ENODEV;
-> +               err = -ENODEV;
-> +               goto out_put;
->          }
->          *addr = rmem->base;
->          *size = rmem->size;
-> @@ -70,24 +71,32 @@
->                  struct property *prop;
-> 
->                  prop = devm_kzalloc(dev, sizeof(*prop), GFP_KERNEL);
-> -               if (!prop)
-> -                       return -ENOMEM;
-> +               if (!prop) {
-> +                       err = -ENOMEM;
-> +                       goto out_put;
-> +               }
->                  prop->value = res_array = devm_kzalloc(dev, sizeof(__be32) * 4,
->                                                         GFP_KERNEL);
-> -               if (!prop->value)
-> -                       return -ENOMEM;
-> +               if (!prop->value) {
-> +                       err = -ENOMEM;
-> +                       goto out_put;
-> +               }
->                  res_array[0] = cpu_to_be32(upper_32_bits(*addr));
->                  res_array[1] = cpu_to_be32(lower_32_bits(*addr));
->                  res_array[2] = cpu_to_be32(upper_32_bits(*size));
->                  res_array[3] = cpu_to_be32(lower_32_bits(*size));
->                  prop->length = sizeof(__be32) * 4;
->                  prop->name = devm_kstrdup(dev, "reg", GFP_KERNEL);
-> -               if (!prop->name)
-> -                       return -ENOMEM;
-> +               if (!prop->name) {
-> +                       err = -ENOMEM;
-> +                       goto out_put;
-> +               }
->                  err = of_add_property(mem_node, prop);
->                  if (err)
-> -                       return err;
-> +                       goto out_put;
->          }
-> 
-> -       return 0;
-> +out_put:
-> +       of_node_put(mem_node);
-> +       return err;
->   }
-> 
-> 
+Best regards,
+Krzysztof
 
 
