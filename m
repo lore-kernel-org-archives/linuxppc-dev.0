@@ -1,79 +1,87 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C23606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 07:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F7A606A338
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 08:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ob2dOEnD
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jknGm3srLz2yjq;
-	Wed, 09 Dec 2026 18:17:36 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c207::3" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796800656;
-	cv=pass; b=nlu5eXQ41+l8P/QiimmTJATOrczKQdEAb+ZJlv9ymXRJg8lCw9WfrGrijczcfuIiLha1q3CQXnXpy10AOqTdiwrZMtHnov6/ckp4upaFY+w+FxsdqD8O8JMshEoHUx26qlpRBdcFFnPyet214a3R0P9d6xWtrEytb+y8zKm0aWd7c1FZcUBhqdaAY8XtozpB6W/S3Ni/tOBBLDb1t1TnmO374e6ExXdtLXszcjw26GP8OQP6DczSG1agx3/FSq4QZ0Qb0CkcKhfqNJsTRyCl6FvyyJLsQUvKcR+5q3dWF00CZNzQMMCEZ8g4PcjtUYFgFdefCiA2ZgZ13AhVt4H1lw==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796800656; c=relaxed/relaxed;
-	bh=Favy8xigv+XCMnndw/ub+unxAa1vwBZhRvROpUbcZ1U=;
-	h=From:To:Cc:Subject:Date:Message-Id:Content-Type:MIME-Version; b=gL+OStjMuZn9bmrHy+Q0Bq/8oaY7Tt1LqraaBcva/PA3rOYFfaBHL7G4b/497Deres3idZxZjXIvHKylhi5VHc3HXrt/tZwhmi7K7P0NwUXEhHiTiKsWcgKDIdqjVfXR1J21hn4Kbk40zVpVOwRktOTqZtBdwC3dKVE83IWAyLBJ752cdmhGvmj/neUSTNMdRXyFaboijti4hOg205iBpbDEdm3TupoYj/YN843K7uGp6HTe8dXVegAonp5u+guP3Etkaz33nerJTxDghINe2XxF67cdcZ7bh1zAj4jbpmKeN7LygT2C5Up2AtXT/RmHgpSI82gTux+Pa1rwbYVFeA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com; dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ob2dOEnD; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c207::3; helo=mrwpr03cu001.outbound.protection.outlook.com; envelope-from=shengjiu.wang@oss.nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.nxp.com
-Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkqPF2XTTz2y7W;
+	Wed, 09 Dec 2026 19:53:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796806401;
+	cv=none; b=AtGE6AbYhdnNtEuvl6/qj1B6tKqhu87mUwwRF5I+jWwPmNc5EuuoidTBDrrxhDoJZbWv94pEOxb+mzc+psu3bpyAGmPSrmTOhbuxpFbuXNz0WEkjO6IaAVTdbW6O9QjOKsmOgSzVLegyxszAm3Zwwd+wAhGTHNoX9OVPiMe1TeqBrrRcH9RTmk4oOnkHxhvnzVas2f4yjkqmoL71UL6hRtZVLnThDUkjLHNu5RP5ygCW+A23cRoTtmp4qXGV3vpD9JWxk9Fcls/c8wssuTYLlyTEVJZbJbzyfy+SreR4YiCAuRpFxNOOLKEhjK/tqFGQZnrDY/njalKcVNu3Jl/+0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796806401; c=relaxed/relaxed;
+	bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2mCq0lXnKiOjSVm8=;
+	h=Message-ID:Subject:From:To:Cc:Date:Content-Type:MIME-Version; b=QIINmrBPI/8WDGw2L3+lBSP0gdut8gWmJzJ5G7f5SMjZhy0dhOXHgeqmjqkycvHlt26dRITpwyavd1P3tUZLpJnOBFOZL387HH72YqaDCDdU+f4LaTDAm54nztqK9Kw1e4FbOywDhvP1isANY/4UL+u+Z/dhdHq9WjH0wzGplgl3HC3SrfSGL99gqC475l02yIZwk5GBgLTtz/PZzWQRgTEOMotOS60+U2SAcjwO5rp6xD+7YhBl2st+HrPca7/iU+j8uDQTcXMk9d5CRLXRHfatU/m7zOSUc40+EN5B+GDG4IHvil5OfGOZRpwrh7+5ersXB67s8BW6lk1Lo1oQiQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ob2dOEnD;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=oss.nxp.com (client-ip=2a01:111:f403:c207::3; helo=mrwpr03cu001.outbound.protection.outlook.com; envelope-from=shengjiu.wang@oss.nxp.com; receiver=lists.ozlabs.org)
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c207::3])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jknGl2yYHz2yjV
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 18:17:35 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qqnFx85imJ6d0VDVKCMOJ3CkNl+4YzlBYL6skKWBJHlRG/aUPcFCsZvx6iOWbZKu8Xs+FrcnkVJYQdnQiIiIVVm3X2elxxEK8fkWwpvqzRT860MedltTTySZe5XqlV/ox0QYYwSVyP+W5iRLyzVWYtUxVD2GHfgMY2Dra+6MGnjvSIJMZk9rNd+VW0CvK9S6ufnXjrjsnzDeEluZS75zrs0t+EwbVx+WrKEKoD0weMiPePkuktKZRPok47VVkqEJwaKCvdOasVBClD8XgXbWYPgr0YWmFsSA5V2l5mn9DXrHuc1fNYRNW5fbGIKCFLBglMogiBUph3AxADDdrtcxDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Favy8xigv+XCMnndw/ub+unxAa1vwBZhRvROpUbcZ1U=;
- b=XGv1jQBZBg6E92GYn3TegyLXFNuzaBlhP6LXEtwzULKWjZZwNSD8++z/4V0lhT0241aQdOx+VHAKxtwyk83W8ipyh+HU72slbxz6a5Xy0tn2IroMLFMkyl/pjRfHLJdBRuO5H1vt0b9n90hlF80tr1tphJCLvdt7SrsdFjTLSkZpeazcFnYCi0VcG+MIWsGW21kdWVbLzG/rCbTTsBDOvi/XhBSLbjucw9rVx0hmiSSFAagfL6ggVjRgq4Kaqqn9jKshE1j7eQgGmeiSRDvepIFn8zRO4hlwuiJ5ebsdmG3b1KSdVy4MMRdBoENeg+4mUxyBh6moI+wnE8BCNKyxzA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Favy8xigv+XCMnndw/ub+unxAa1vwBZhRvROpUbcZ1U=;
- b=ob2dOEnD0oqsLfZSDnDKMfvX6XS90DYCVAgy9/T8AZoEdCWWi9z4bWDAMFrh9XaQQtYuV756ej04MbYBFp6qJEDPEzrKk4tXdt8cDE1K+sRGiVWi43iGGLjmkJ8mDTL8InI2w6h6snpKPEGltWpEAgeV6tj1eTTh4Y5AU4bKTmpBzS6pn/2PLGu27roTwoZM2pyq8XQVWvMpoWCDL/Osj2dcbpiHvXpU+ZQDyQPtiKs/IUlAt/IepskRkOA0CF8uHqOemM5eYc/cbEXZ62UkwRh9umQ6Vlnmgr46rp3NCFacDohS984WVKIsy+nvv1EQ2Bl/nLBXKIGxSOgP3bpq8Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
- by DB9PR04MB11660.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
- 2026 07:17:17 +0000
-Received: from PAXPR04MB9351.eurprd04.prod.outlook.com
- ([fe80::1058:a430:52c1:5aa]) by PAXPR04MB9351.eurprd04.prod.outlook.com
- ([fe80::1058:a430:52c1:5aa%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 07:17:17 +0000
-From: shengjiu.wang@oss.nxp.com
-To: Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cosmin-Gabriel Samoila <cosmin.samoila@nxp.com>,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-Subject: [PATCH] ASoC: fsl_easrc: retain and release the firmware image
-Date: Wed,  9 Dec 2026 15:18:53 +0800
-Message-Id: <20261209071854.2456609-1-shengjiu.wang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SIAPR04CA0012.apcprd04.prod.outlook.com
- (2603:1096:4:28a::26) To PAXPR04MB9351.eurprd04.prod.outlook.com
- (2603:10a6:102:2b6::17)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkqPD2wy9z2xyh
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 19:53:19 +1100 (AEDT)
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980Ass3192444;
+	Wed, 9 Dec 2026 08:53:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pp1; bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2
+	mCq0lXnKiOjSVm8=; b=kNxQQu4dsawbSE3DlyNzlEivwm2ygzjwT4q6a1u/oOKP
+	0iU2ji3plwd6/bkkWO9rjZmpJmEXsK4Hp3WFOexhlI909JVAOA0QSkC/g+lNDaxj
+	76j1baZxa8FZkpqUQA9nMLaQ0Oh7pRQolvijo5bOU4dgmMUGIWfFjSjZUuzgW2Sy
+	w0vJRUhO7r2hfFYKQfzxX2DiK4nBlisOfyThdJQ3huRE0EyjyJEt5Z7U0Jx30llj
+	HYfImlkYcCW7EPS07KcO56cg7GuITmJ03Qt1qK6lqHHxVIuyAwdtFH7Er+9dox5/
+	RoySonMnsfPUjY84WRtKXeKBxdfPRk0IJAAm2rSk9g==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab42pvs-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 08:53:16 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YgGY1084958;
+	Wed, 9 Dec 2026 08:53:15 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjm5t3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 08:53:15 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B98rDjR31720150
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 08:53:14 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A0D6458061;
+	Wed,  9 Dec 2026 08:53:13 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7559658058;
+	Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
+Received: from shivang.upadyay (unknown [9.123.11.24])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
+Message-ID: <6dadf5573f837c6c8fd5d90d65c0dc68c5989a0d.camel@linux.ibm.com>
+Subject: [BUG] i40e: i40e_remove() hangs forever after EEH permanent failure
+From: Shivang Upadhyay <shivangu@linux.ibm.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+        Przemek Kitszel
+	 <przemyslaw.kitszel@intel.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org,
+        Sourabh Jain <sourabhjain@linux.ibm.com>,
+        "Oliver O'Halloran"
+	 <oohall@gmail.com>,
+        Narayana Murty N <nnmlinux@linux.ibm.com>,
+        Tasmiya
+	 <tasmiya@linux.ibm.com>
+Date: Wed, 09 Dec 2026 14:23:09 +0530
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -87,133 +95,131 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9351:EE_|DB9PR04MB11660:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 1c493fd9-ca61-4f84-96ed-f234a48b406f
-request-id: 63bc79c0-db28-4e0d-824e-08df55c47458
-X-MS-Office365-Filtering-Correlation-Id: 63bc79c0-db28-4e0d-824e-08df55c47458
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|23010399003|366016|376014|19092799006|921020|261026140227099003|56012099006|261022105027099003|261009223027099003|261021121427099003|261102123227099003|261022115727099003|261022075727099003|261028144727099003|18002099003|11063799006|6133799003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	IeYxg2GI/EKupTKadkcR7kMX8gFVqlgxVqmba4x3f0wjUyhNTLh/i+UPt4RE/MHsB+Zf0XHKOj06K1F35vS4jIikPNygmq6kquNPuN2tgdhXvq8S6MBLT8ahflwRoRtzoJmAgkNoo2E6MA1n8jqcFFx0ByKS2ZNOM0T3NcSs2eHJ9+4WgkhFJk+BTip6vLwdR0cSxRZzPu5entoTUT2Kz0koLCyHvA5ADSiWafSjFEgcQUYc6QPEMwbyCboCPxXodV/0upigHjIyNlrhFKa1I8hhXWz78wN6ySiNNa+clPCqhQ6kJuuFi5K2wxUs4C7cH44RUFnoOoLi0L3szj5OqfTPiQ4PFCPZTINyyQbIcyA1mljPrW41QQqMQrKkYHIzB/Uwym1cWxQ6sMdnNnBD4SRSuUxGa6a6otkWJVU68RwSNNYG8nQ6FUYxYpbDSHlNj5ds0O+YQjXT8CEwEDTYllPzvPmMHcDNQ+cFizRiWGSox4arWE8i2/TkQkFWI5UHTTooHkpZRVvt+IpxD8Qn+4DJ8KlOCK7tV8PIjmHllo/c+ZmNh8l5E6KUDjurBQ/a96GPCU4g75YRCHmddB4gEsfOmgueU+9RiLSsbARgB8V7zuq+X4HKzgPF83kLNsMTcFRsSK/N4Li/kc1RlzfAG3QaxMD71rKujuvCl9NoCtAXlG5FP6t270jhYbIwWE9rEao3EVuf+NWtYpcF1DYeJA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(366016)(376014)(19092799006)(921020)(261026140227099003)(56012099006)(261022105027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261022115727099003)(261022075727099003)(261028144727099003)(18002099003)(11063799006)(6133799003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Sd0PhrPcTl92WAnOFXVPH2QxobShi6ZBzCc65xW5CrLXayZN78saO3uFv7Q1?=
- =?us-ascii?Q?QTRgeJI6vfzLJHhOixr0PGRv5QV3pFr/cn4T3+MG71Lyt5YPoC1AZyZcLo02?=
- =?us-ascii?Q?OqUM1nbqGa7vE5RK3zU/70hm4+LEpXMAA6AsKnz8mxEErave7kEUi+1wMaTm?=
- =?us-ascii?Q?/kI1jsp+wA8Tsg4p3fYN8knfzPnRFHn8oU55kxSjkTbXKw1IgIci1lOCDvsv?=
- =?us-ascii?Q?iewtA034bqBXWaOCWbeL/inr+BYmWa4L3mpCee4NAA+B8X2DrmpDwLHNSrVm?=
- =?us-ascii?Q?5oCEr2ZUpKjn18pCTu02ZHUq8EhBj3wxJqAw40jC1Nm9f9S2fbwFroPywdAD?=
- =?us-ascii?Q?r7qYPuBFdx+epPwKceS1cK63VhjteehcibAe551Ef9JFiTAksFg681AkGnbg?=
- =?us-ascii?Q?Xr8rT/RauWOHaPXwUU5xnXXKKJLA4yTqFyzh4vxb8dmHmS3LD+HaVmYHQ9Lg?=
- =?us-ascii?Q?VlgC+nWpmL6UyiVuDa/oV0+W4lEO4Yt9mGsgYbrZe/OdjC57Rml6Z1xCOTLQ?=
- =?us-ascii?Q?NWio8ECRt9aA0XJOBS8oyuaEB5irtGc29bCG+AeXd7WEiZc5Gu70Moc4zgXW?=
- =?us-ascii?Q?anBOAbIFgmP+OjfFvcYodXFhJuOajN8y15o47rzN2B9kyhwylcp9E+SCCdkc?=
- =?us-ascii?Q?F18OBrIKwedYRn4DOlYp/a1hPNs/ez5bGhwW4544J0TEJ7ouoPJeSxGiJpN0?=
- =?us-ascii?Q?88Y6DrS7Msc4E2KKe5PajRJ23HThVu6WIqKuZvjD3DpTjg8Wp+lPftSCGNoK?=
- =?us-ascii?Q?XGKDQEE+CufaNl7e6qm7uTSqCG8DKfVlp0gr8IlCZKKY309EApG0IT6C+zOQ?=
- =?us-ascii?Q?mPpEz1CZjysrYt0utifchNPG7VGcOn+uAYv0KDK4E8yEb2ZG1V9hQa2hiS1r?=
- =?us-ascii?Q?7GvTIrsHvC/b4VmZfOTUsbCtfKbjCkgdzPmK/6tuU0xC8X5G7eU16FJ/pQJS?=
- =?us-ascii?Q?+uabcJ6/XMpZ5YfGKJQGe427CeOrt9k9Zt4lsPz+k45ELfkoZIBguN9AGNEX?=
- =?us-ascii?Q?F+lAqlHK92d6rn1nUzT4ywxrummF6LEhFAoaQrkM11D4St9W2naTwFKaFGta?=
- =?us-ascii?Q?DcvZMtxFOHRR1QQJ+s1qf3Kry9SBIN/1a3G6c7tS3+R3igjyBXtez9X4UOVB?=
- =?us-ascii?Q?WBnq315fBS9T6FqL0j+9H8msLUG1/+EYUbhRBuhQTXdRIY2F+Se6he+AKXhX?=
- =?us-ascii?Q?ov5fjr0QfuR/1uDk/Lqbjn2877I9opGzYCB+RvYA6dd5mFB1VP0XWUwhNsiM?=
- =?us-ascii?Q?br6CXqrZaceWYejRj6p46n/tj0CgoIUm+iAycke4tcN/IkXdWhUJRDsDuAvi?=
- =?us-ascii?Q?+UEEATcfLZ4W+JwzJXHy0UmchQMA0f1VX0voGRJsE0Tzu2gnsKgD86k/r5VZ?=
- =?us-ascii?Q?0uaq0pXJwBXHWwDDFtge+jG88QLTqG7MW6y0NZUdWXrJ1OsI5BVg05XrvPV7?=
- =?us-ascii?Q?Gih523vfNz7DIbbwVuAr8ykKYzxCKOOwJ/unMiQ+p/1wVcQOPRWXFg8CsMIC?=
- =?us-ascii?Q?T2cwVKKca1HBObZQKwOFwWzW+liyFJEkpm8sXgC/EqSyfRj+o4MT8GB4yE6V?=
- =?us-ascii?Q?VMNr4H4tust6s8aBB/EErg59PKh9My0SNEb/5VTmOfl1iY9m21RApUmOZ2JJ?=
- =?us-ascii?Q?592GEdpnNVxgLdPON7jPEhJBAgpBGGfYmham8c4+HZKjqfcpnCbHWqKakPF6?=
- =?us-ascii?Q?A+LFwSD+MNI6iVC8Aut1WtHlVCMNOIIqI5UjREvFpCc1K7JiH7xROtT+L8G9?=
- =?us-ascii?Q?UWNJbYnKP8Cn96eRel3xcbWwWZTWat+NLpflL9XDDxd8si9BVlNr?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63bc79c0-db28-4e0d-824e-08df55c47458
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9351.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:17:17.1319
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: a5xkIHLHhpvvh5GTX1MMLQ8vApoDb9AYGNeGwOkqF0vwoR7hqydOmc/cruI/Hq6Fc9AVXG5WulGBs0xcy3VL3Kc84HkcSRtCQvKRFjlv2AhxGz+pWKi9YIbgPLgma3xq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB11660
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX2YEuEfT41NKT
+ BEbrfipgEESqSPEQXcj2tNY64rELIhVvTexPfkX+2JTXUJwi1xzv7wE3/EBNOYLJx+WpgMn8n9c
+ QlMzpF6kt0vBDHMIjwd2nRpQizzdwuOGhPIwKB9lrsszc7sBnbmRLFJp76ldcwnhAed9uCXJOkZ
+ s9QupA2rkzHzELHOX+cdTMwdF8f8SyKtKQbwMF3CwcJZHC4Akdk9c+YDa+gZKnT/R/sTgt+NU4/
+ Iz/4GiUwC0m//KNobPCMRcC6Yu27yGNT1Y0VJC9H5/o78B9RzM44IFzAb7YWx9SRkjeZoulde3T
+ lenthOuXOfRXGcSqkftyDb84j2QPwqN5+3mWX/qevGfFXmPt5b/iZuduIeesR0wp0kAWAoDwMVf
+ zOwX91fiEh/9UUqvMoid3oMvSBx4Yv1Bd9w5c8ROgI9CjxuWGhm04ueyG221TbzV57cMsBcpa5y
+ 34jo3mq42qOHbIDrb8w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX9Z7lX+7eDOBq
+ CnkTRoWd5zGWANPzkz0+nMpJok4rR/W5pnSz5ThLfsxTCUnLmpnxmsWLKhIoE+kffFbmrm+onWt
+ WvK1Ev7ts8NvcI+2DvQaaOK2RQ8+e9A=
+X-Proofpoint-GUID: UB2YC9iMWG3hbdTgiAgdHZME5eIRbX6U
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1916fc cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=lfrbxbBNlMuemeIUDmMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: YE2LiF8PBSzsN9LgAJfsx2vGdDH-txyM
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090030
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shengjiu Wang <shengjiu.wang@nxp.com>
+Reported-by: Tasmiya <tasmiya@linux.ibm.com>
 
-Runtime suspend clears firmware_loaded, so each subsequent resume calls
-fsl_easrc_get_firmware() and requests the firmware again. Overwriting
-easrc_priv->fw leaks the previous firmware object and its reference to
-the backing data. The driver also never releases the firmware on removal.
+On powerpc (pseries), when an i40e adapter exceeds
+eeh_max_freezes, EEH never finishes removing the device. eehd hangs in
+i40e_remove() while holding pci_rescan_remove_lock.
 
-Request the firmware only if no image is retained, while continuing to
-reload the hardware coefficients on resume. Keep the image alive across
-suspend because the parsed tables and active contexts' coefficient
-pointers refer into its data.
+Kernel: 7.4.0-rc5+  Arch: ppc64le   Driver: i40e
 
-Register a devres action before component registration to release the
-firmware on probe failure or removal, after the components have been
-unregistered.
+Reproduce:
+  for i in $(seq 6); do
+      # 0041:01:00.0 being the bdf of card
+      echo 0041:01:00.0 > /sys/kernel/debug/powerpc/eeh_dev_break
+      sleep 5
+  done
 
-Fixes: 955ac624058f ("ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers")
-Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
----
- sound/soc/fsl/fsl_easrc.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Events 1-5 recover normally. On event 6 EEH logs
+"permanently disabled" and tries to remove the device. eehd then
+sleeps forever:
 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index 36e519f384aa..5cd73d361996 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1924,6 +1924,13 @@ static void fsl_easrc_dump_firmware(struct fsl_asrc *easrc)
- }
- #endif
- 
-+static void fsl_easrc_release_firmware(void *data)
-+{
-+	struct fsl_easrc_priv *easrc_priv = data;
-+
-+	release_firmware(easrc_priv->fw);
-+}
-+
- static int fsl_easrc_get_firmware(struct fsl_asrc *easrc)
- {
- 	struct fsl_easrc_priv *easrc_priv;
-@@ -1936,6 +1943,9 @@ static int fsl_easrc_get_firmware(struct fsl_asrc *easrc)
- 		return -EINVAL;
- 
- 	easrc_priv = easrc->private;
-+	if (easrc_priv->fw)
-+		return 0;
-+
- 	fw_p = &easrc_priv->fw;
- 
- 	ret = request_firmware(fw_p, easrc_priv->fw_name, &easrc->pdev->dev);
-@@ -2313,6 +2323,12 @@ static int fsl_easrc_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
-+	/* Release firmware after the components have been unregistered. */
-+	ret = devm_add_action_or_reset(dev, fsl_easrc_release_firmware,
-+				       easrc_priv);
-+	if (ret)
-+		return ret;
-+
- 	platform_set_drvdata(pdev, easrc);
- 	pm_runtime_enable(dev);
- 
--- 
-2.34.1
+  # cat /proc/114/stack
+  i40e_remove+0xc8/0x790 [i40e]
+  pci_device_remove+0x6c/0x100
+  device_release_driver_internal+0x290/0x330
+  pci_stop_and_remove_bus_device+0x88/0xa0
+  pci_hp_remove_devices+0xa4/0x170
+  eeh_handle_normal_event
+  kthread+0x194/0x1b0
 
+bpftrace shows pci_hp_remove_devices() entered and never returning,
+and pci_unlock_rescan_remove() never reached.
+
+Cause:
+Each normal EEH recovery calls the driver twice:
+
+  ->error_detected(frozen)   i40e_io_suspend() sets
+                             __I40E_RESET_RECOVERY_PENDING
+  ... slot reset ...
+  ->resume()                 i40e_io_resume() rebuilds and clears
+                             __I40E_RESET_RECOVERY_PENDING
+
+So after each successful recovery the bit is clear again. That is why
+events 1-5 are fine.
+
+The eeh_max_freezes check runs before the "frozen" callback
+(eeh_handle_normal_event(), freeze_count > eeh_max_freezes). On the 6th
+error EEH skips the normal sequence and goes straight to
+->error_detected(pci_channel_io_perm_failure), then removes the device.
+There is no slot reset and no ->resume().
+
+i40e_pci_error_detected() ignores its "error" argument. It treats the
+permanent-failure call like a normal "frozen" one. Because the previous
+recovery finished cleanly (__I40E_SUSPENDED is clear), it runs
+i40e_io_suspend() -> i40e_prep_for_reset() and sets
+__I40E_RESET_RECOVERY_PENDING. Nothing ever clears it, because the
+->resume() that would do so is never called.
+
+i40e_remove() then waits for that bit:
+
+  while (test_and_set_bit(__I40E_RESET_RECOVERY_PENDING, pf->state))
+          usleep_range(1000, 2000);
+
+and spins forever. eehd holds pci_rescan_remove_lock throughout, so
+all PCI rescan/remove is blocked.
+
+Suggested Fix:=20
+Return early for permanent failure in i40e_pci_error_detected():
+
+  +	if (error =3D=3D pci_channel_io_perm_failure)
+  +		return PCI_ERS_RESULT_DISCONNECT;
+
+Result with this change:
+The device is removed correctly and no task stays stuck. However,
+removal takes about 40 seconds. During that time the console is
+flooded with errors from i40e_remove() accessing the failed device, for
+each of the four functions, e.g.:
+
+  i40e 0041:01:00.0: ARQ: Unknown event 0x0000 ignored
+  i40e 0041:01:00.3: VSI seid 403 Tx ring 383 disable timeout
+  i40e 0041:01:00.3: Error LIBIE_AQ_RC_OK, forcing overflow promiscuous
+on PF
+  i40e 0041:01:00.3: ignoring delete macvlan error on PF, err -EIO,
+aq_err LIBIE_AQ_RC_OK
+  i40e 0041:01:00.3: set unicast promisc failed, err -EIO, aq_err
+LIBIE_AQ_RC_OK
+  i40e 0041:01:00.3: set multicast promisc failed, err -EIO, aq_err
+LIBIE_AQ_RC_OK
+  i40e 0041:01:00.3: Setting promiscuous on failed on PF, err -EIO
+aq_err LIBIE_AQ_RC_OK
+
+I can send this as a patch if acceptable.
+
+Regards.
+~Shivang
 
