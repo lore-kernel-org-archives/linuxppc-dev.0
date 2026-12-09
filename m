@@ -2,56 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E86606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 21:09:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B786606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 21:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfEBHfWw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coZsqpsb
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jl7kL3Q4Hz2xlq;
-	Thu, 10 Dec 2026 08:09:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796850554;
-	cv=none; b=bMW3ZmWlsKn2v3TnmJ7SxJuDBdjWqDvTR4OCYRbQAg+rAVbNJoAdd6ymX/t+Sg/8zKXp028G3xidrcVI6Y+Lm5UHJCKRv5rD+BEynSAaXFd/nYOouuLmlRZ+7CQYeODG9uH3YJ17XUvDNtiH65JZ2wJHA1CY4HohYlmCRVx1o3q+Wbj7wZh6SEActfXQUgPAjPhL91scZFGJvdzMLMftuf3H0lAbfx+T3N15YtiBzO2tgeIIkbjn3YzvEWSLRYxW74zEYKALA8q+ccpVzNIsK9aaemiyeYt70iq5XtmDZrP1qP2byBhqQxWBEwBTpj+SFlU0VMYII/e1IRWHzJawbg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jl7tJ6KwPz2xsW;
+	Thu, 10 Dec 2026 08:16:08 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796850968;
+	cv=none; b=ZEFQp3pU3Bf1NnWGKrxmoxysOBebRyccOPBzq7tm/FwA+pEZgrUuDW2ORq7B603oh7LBapH0jMkiSm9vGGsB4E3CXFFp3Lq1o5Jl+yifbG5tpzpPnwsjdaDwwRzBUF94KTZSShBYjViaGjTK6ktwo7wcm3BRpEpq+EWoXfx+vv/rSp35IK/ax/fUqy9RWTdwtWFQGSeC0RDE+Env8Xvgubr1elLl/f3EvGQzMzpS+M7WwtM4yi7IVTplr2m5fyPIB44TmOYueMwAHgHbT9d6oW0gx9+PwxVjE2A+TeF7WLqZYeDgEpuLPUFpxcYy/dO2rEYIVMhI5JVQvivP36rnGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796850554; c=relaxed/relaxed;
-	bh=7uURJGsp2hMwOX2v9qIcapdlLQ4GRJnDQb0l5XneYOI=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=letdX1eFieH8Nz/BcUqsZfWu4fnKK6jknzgsVLBWQ/YQCFqtLMfZv6iQfPDnZCLsb1y3bK9STCcBaSvVKa5R5JqvpQTBgPk0Yp3V4PN466oxYhfhWFsxD8pBXt28XeV+Ck02WZqGJE45xWJs3Edd5sacq7rHswp2rmQWpOWyLT7Ha0Ff0+m30oRb/FQyzOeGlZQ2PkTm3qlv1ooG4nWf5gRmHrqs1qENEOicl1NQwWAer7U13yKiZhlxa6GhywObzq3o3xB3FNrfzL+NutqN/TdxnZ7V9ccewwWzAX8Qxoqk7+u0RDbGLPE1NDJz/0qPB27Ei/WYrU3kw1wZuvlo+Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfEBHfWw; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796850968; c=relaxed/relaxed;
+	bh=UFJjiB+9iyHyE6APjE17BJ308Q4WDwE41GhwRpLQx2I=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=TegdZC6owt42utmmxeHByQV24ZoayCSYKoc4l2W/6b+tCjazm245IO1L830ZSTJ9K8go/uI9ldP9ZBWSsrISgr/XceJg5mGtvuTFSuaZiVANHCUO/7AewB2+pLZwQ5CowWZwrtphRejdm6j8/xWhQ7YqDT/6km4AMXLavR7Pn3gooOrBhfunM6tF4aFaBA2NfL0FooyV03aijaTcouvheF3PVPmK63D20q7+AXYaOppgl8tdUTy7fd82l91HvPGNwqh3Fw2Wq/hiyyHm47VvbrA1cjc/hpUO9tgQUZ0yDT5QAVk9J5CQaSS3lk71V3c+K+FwZ/tvLABBZw/fgtjyUw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coZsqpsb; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfEBHfWw;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coZsqpsb;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jl7kK4N6Wz2xlh
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 08:09:13 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jl7tJ1JnSz2xnW
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 08:16:08 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B9FBB41215;
-	Wed,  9 Dec 2026 21:09:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720CF1F0092B;
-	Wed,  9 Dec 2026 21:09:10 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7009C61153;
+	Wed,  9 Dec 2026 21:16:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3794C1F00A04;
+	Wed,  9 Dec 2026 21:16:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850551;
-	bh=7uURJGsp2hMwOX2v9qIcapdlLQ4GRJnDQb0l5XneYOI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OfEBHfWwy+pq6XC8jjmUP4vAxTdbWTxTdDeIFFKu+6IA9UX2UNXVxmBV6dTWwXg6a
-	 OWBOA87iSJQbdJzdSb+IUQt37v1BatZ2V9oVk2Zx3B5grrj53qtUqTMNPsyciK/D3h
-	 EQxleVzYOgNsuzQeI5CUTb7jKqGC4hE6uzT2XBWda4ICxwJospcJpzGrOXWNQkEyJn
-	 VCoWk8AEJ3vo2hfv/7M/cu95J4BV27zU9DN2cjFNlcJlpY4kyPm8QD9xJcBavj60DX
-	 4o4qLfLenpdecyXbWRsB4Ur//Y8lp2o28pNIRiPvNjlN1Lf1Ky8UK0+PpaVRw3rjC1
-	 +KTFRv4C2t6Cw==
-Date: Wed, 9 Dec 2026 22:09:07 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Anthony Iliopoulos <ailiop@suse.com>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] powerpc: remove unused profile.h includes
-Message-ID: <axnDc2TSuKHJhwJe@kernel.org>
-References: <20260820131225.13848-1-ailiop@suse.com>
+	s=k20260515; t=1796850965;
+	bh=UFJjiB+9iyHyE6APjE17BJ308Q4WDwE41GhwRpLQx2I=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=coZsqpsbRzib3V7YKndBb5e8n408F5rvrmnunnZfG+QjBh2CMeHnoA5eFLcezOmiC
+	 XxanTmKksoydA7hVUr/D9aYF6LgPElT9y9cVaPhtmEujnNBXpr6Av1gD1y9nAdNGDU
+	 iZe1xMW8zQV1XS6r2+TfX2huL1mfyggPe8c/rGDKKe8tyOKBP7nJ6t+LTirMx0okrC
+	 I8wkd3xAosYQbB4z/cR98QjTFpXGjeQF2ygFVTvxxs2hMmVZsHf9/CtR6DKN9wZl+R
+	 /N43JJlOo30VB2tAA2p5woUoKlibZ0O8l/eP52kZZMukbk+n8VJrRRxILbh5fyLCT/
+	 wFcBc/BFC+KdQ==
+From: Mark Brown <broonie@kernel.org>
+To: Shengjiu Wang <shengjiu.wang@nxp.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ phucduc.bui@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Shengjiu Wang <shengjiu.wang@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+In-Reply-To: <20261207114322.491638-1-phucduc.bui@gmail.com>
+References: <20261207114322.491638-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH 0/2] ASoC: fsl: fsl_aud2htx: Simplify resource
+ management and error handling
+Message-Id: <179684280915.65207.13567673868567982370.b4-ty@b4>
+Date: Wed, 09 Dec 2026 19:00:09 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -65,28 +70,64 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260820131225.13848-1-ailiop@suse.com>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1461; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=3+qpwL7D+hCxqv03lZIQ4qS0pWkujRFzarvVVN40qbA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIljwqeWrJaQ3lP7y2rkwtCj5ao1t685iSXGaTeZHTqG
+ dvrsNS9HaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiITA4jw2s7/vOCJ588ZfKf
+ L/mJ51s/J9uKBl2+k1YPe2/8KfX56MDI0NP1e5m6RNL8LlervRa1Ir3LsmVPHr+xV36veNhizwR
+ BHgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Aug 20, 2026 at 03:12:22PM +0200, Anthony Iliopoulos wrote:
-> None of the code in these files uses declarations provided by profile.h.
-> Remove the unnecessary header includes across the various files to clean
-> up dependencies and reduce include bloat.
+On Mon, 07 Dec 2026 18:43:20 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: fsl: fsl_aud2htx: Simplify resource management and error handling
 > 
-> Signed-off-by: Anthony Iliopoulos <ailiop@suse.com>
-> ---
->  arch/powerpc/kernel/irq.c    | 1 -
->  arch/powerpc/kernel/irq_64.c | 1 -
->  arch/powerpc/kernel/smp.c    | 1 -
->  arch/powerpc/kernel/time.c   | 1 -
->  4 files changed, 4 deletions(-)
+> From: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Hi all,
+> 
+> Use devm_pm_runtime_enable() to handle runtime PM cleanup
+> automatically and simplify probe error handling.
+> 
+> [...]
 
-Reviewed-by: Thorsten Blum <blum@kernel.org>
+Applied to
+
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/2] ASoC: fsl: fsl_aud2htx: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/22cebd48f093
+[2/2] ASoC: fsl: aud2htx: Simplify probe error handling
+      https://git.kernel.org/broonie/sound/c/697eead7a423
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
 
