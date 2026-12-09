@@ -1,87 +1,103 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F7A606A338
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 08:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF45606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 09:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=II0jW0dC
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkqPF2XTTz2y7W;
-	Wed, 09 Dec 2026 19:53:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796806401;
-	cv=none; b=AtGE6AbYhdnNtEuvl6/qj1B6tKqhu87mUwwRF5I+jWwPmNc5EuuoidTBDrrxhDoJZbWv94pEOxb+mzc+psu3bpyAGmPSrmTOhbuxpFbuXNz0WEkjO6IaAVTdbW6O9QjOKsmOgSzVLegyxszAm3Zwwd+wAhGTHNoX9OVPiMe1TeqBrrRcH9RTmk4oOnkHxhvnzVas2f4yjkqmoL71UL6hRtZVLnThDUkjLHNu5RP5ygCW+A23cRoTtmp4qXGV3vpD9JWxk9Fcls/c8wssuTYLlyTEVJZbJbzyfy+SreR4YiCAuRpFxNOOLKEhjK/tqFGQZnrDY/njalKcVNu3Jl/+0Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkqz90SM5z2y7W;
+	Wed, 09 Dec 2026 20:19:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::532"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796807957;
+	cv=none; b=HlI9bqnA+tuZ3ufs9c4ByuvN+B+x/t91aNv8XYdG6PczQFX4Y5OVKYZ2MzyANaSOBzTUs8S/nzH3vgXgB5rIoIM+/qPOrAkWOQDQlqz5rTP5gMTj2ploMAOFjfnuZtsR24Qr24/XoztURwy75SSt+vXKFPeSGNeIAnNTkhDcI2XMhkjBFhbfHA6w5pLdelJNWWpb7I1Uh0XxpzLvo188qt7lj6j9GKlN3NIKasMw0Si1GXVtiBYQAnWbvf+pU9nHCGtHa5f9L2AWYI08TRciMbUWH5bAsrbiKYNrXklty7JUTBKUaLSDng4owknzFA1KD7Y6mqX8nwnrSSvnfk2tdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796806401; c=relaxed/relaxed;
-	bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2mCq0lXnKiOjSVm8=;
-	h=Message-ID:Subject:From:To:Cc:Date:Content-Type:MIME-Version; b=QIINmrBPI/8WDGw2L3+lBSP0gdut8gWmJzJ5G7f5SMjZhy0dhOXHgeqmjqkycvHlt26dRITpwyavd1P3tUZLpJnOBFOZL387HH72YqaDCDdU+f4LaTDAm54nztqK9Kw1e4FbOywDhvP1isANY/4UL+u+Z/dhdHq9WjH0wzGplgl3HC3SrfSGL99gqC475l02yIZwk5GBgLTtz/PZzWQRgTEOMotOS60+U2SAcjwO5rp6xD+7YhBl2st+HrPca7/iU+j8uDQTcXMk9d5CRLXRHfatU/m7zOSUc40+EN5B+GDG4IHvil5OfGOZRpwrh7+5ersXB67s8BW6lk1Lo1oQiQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1796807957; c=relaxed/relaxed;
+	bh=+iFgkYELU0jYxLF8WQjZzKXr9HsBo7/iIVjZfOlvr6M=;
+	h=From:Date:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=og9U3vwOXw6eNwhssteIYonL3qx32EIBIbIea6QGl+kk4OWrvhLBCoStmgYw5GIUsTTr5G8iH5ADkuRach1ugk2Sj2N1aeqqJrRb5gg1bwJV3YDNiplYoXtGoB1vcIStOmWb5VTq85JVsek9wfC7PeQqbCJqEHu7UH4YdRu+KmaGrOBy2ejylKKo2R2xVQNFkOV7IKYk5oJ6WXfh+QuHDJbybqmkx5mqzNcR//nSes5inCU+L9E3GTKTc7TwsFCrCiQQCld8BvNoJ7QlaBNcgChCDPZ0z+48VvT2rh9vvqF8MrBtK3Ib+Y+CZMygutnLq9pYevM6+MKRmXia/3exCg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=II0jW0dC; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::532; helo=mail-ed1-x532.google.com; envelope-from=urezki@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=II0jW0dC;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=shivangu@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::532; helo=mail-ed1-x532.google.com; envelope-from=urezki@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ed1-x532.google.com (mail-ed1-x532.google.com [IPv6:2a00:1450:4864:20::532])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkqPD2wy9z2xyh
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 19:53:19 +1100 (AEDT)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980Ass3192444;
-	Wed, 9 Dec 2026 08:53:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pp1; bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2
-	mCq0lXnKiOjSVm8=; b=kNxQQu4dsawbSE3DlyNzlEivwm2ygzjwT4q6a1u/oOKP
-	0iU2ji3plwd6/bkkWO9rjZmpJmEXsK4Hp3WFOexhlI909JVAOA0QSkC/g+lNDaxj
-	76j1baZxa8FZkpqUQA9nMLaQ0Oh7pRQolvijo5bOU4dgmMUGIWfFjSjZUuzgW2Sy
-	w0vJRUhO7r2hfFYKQfzxX2DiK4nBlisOfyThdJQ3huRE0EyjyJEt5Z7U0Jx30llj
-	HYfImlkYcCW7EPS07KcO56cg7GuITmJ03Qt1qK6lqHHxVIuyAwdtFH7Er+9dox5/
-	RoySonMnsfPUjY84WRtKXeKBxdfPRk0IJAAm2rSk9g==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab42pvs-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:53:16 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YgGY1084958;
-	Wed, 9 Dec 2026 08:53:15 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjm5t3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:53:15 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B98rDjR31720150
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 08:53:14 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A0D6458061;
-	Wed,  9 Dec 2026 08:53:13 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7559658058;
-	Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
-Received: from shivang.upadyay (unknown [9.123.11.24])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
-Message-ID: <6dadf5573f837c6c8fd5d90d65c0dc68c5989a0d.camel@linux.ibm.com>
-Subject: [BUG] i40e: i40e_remove() hangs forever after EEH permanent failure
-From: Shivang Upadhyay <shivangu@linux.ibm.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-        Przemek Kitszel
-	 <przemyslaw.kitszel@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        "Oliver O'Halloran"
-	 <oohall@gmail.com>,
-        Narayana Murty N <nnmlinux@linux.ibm.com>,
-        Tasmiya
-	 <tasmiya@linux.ibm.com>
-Date: Wed, 09 Dec 2026 14:23:09 +0530
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkqz768xjz2xsW
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 20:19:15 +1100 (AEDT)
+Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so867550a12.2
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 01:19:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796807949; x=1797412749; darn=lists.ozlabs.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+iFgkYELU0jYxLF8WQjZzKXr9HsBo7/iIVjZfOlvr6M=;
+        b=II0jW0dCqeU/s/5mYrJ2AdTEEU4efnyPJdO4Bh3Kp3AKT6+IkxZZE/JC4D3ZtxlKnn
+         1voIhVvDad3YxLaA25UB6y9GJQbXxOmz1Kh1GlPGNlbbNNdNhxBwfNqC6jhdu5KhhmUR
+         oFwPIgyOnPB8kgDsxoGBn9Dn53zlPu/Jp9Nm+ocElpN96t1cZl/7QGpaAwPcGD25smgg
+         Jg0JUuk9jWybO1apsrKNWdQyuM4upigJZsNFPP4bbEqg6MvRk8DCw7RSdZ7MmmhOMb2g
+         hrPl0aQ3EuwL/5PwvQMKs4SHthxYoPonE4UsHShlc0hdNMsVAAVIKTYu11q9WRQIwQZt
+         XupA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796807949; x=1797412749;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+iFgkYELU0jYxLF8WQjZzKXr9HsBo7/iIVjZfOlvr6M=;
+        b=tFqt9KWGF2ut6WFFsI7+KhXGhxgWi5xElMlD1YJm6TVZMBMQCkHyTv/rHsaGgWgau6
+         HKYsc6bhbBrb1PA0Cm4oQ8b08mK3Smw/cyaiKKzQTY6kn7+q41/ScrGei3e8cpLDftRy
+         2H8B6WRnE3gCHLw+3unBMj7/zcdp7fyeIFyBaF6BMh9mg2njINTKj0+lnGZmF+8l6Dfz
+         W1tFqhVg+xg1UYDb8h9WxI0u93uZHnUEjri/uG7/BcW9vm/87R/IheynRYLjGZ9WTaHd
+         FKDxg+wTuRNgD1aonkfGsCseS5tK2pB4xsqjKQWGO4VfUt0NN5osp1RZ6MNLZX+mkVnI
+         O1xQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtiaHOZBR4lvZ5s/voJmzjCKzTjIrnXjE9VZ+VEJCz5hYtgP9BMC3THu4UZZnnKwYAnf3gkY46su4lQfo=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGyDFuCI5YixlfVkDVuIU6ZalEhBCwKxCaGV2PibNH5EQJwHGp1
+	VHD6wW7G8pSd72BL6jdBuGKWl3r+PYfppWBdjCObINY1QDdyrQ1wR4Wl
+X-Gm-Gg: AZFdTZety2d6/Hu5kMNQhwu5VLOztOnDP4323a4NoVFmTaMXEU44nfgKA6kHuGMOPsb
+	rJcyNChTeN3G3M7wIkud8egOqFTEk5YNx8IJ4nlfHZv0xERhp7QlyOdiBFk0tgBPRsKftNsturv
+	xdep+VdHcqyK9pcwJxVdMjx3A0iGz4OW2Exn93HxefUWZ+j0/u9Uf+yFqwsG67cdMF7n2jQRpjh
+	RaAJrbEm7j/Ky8X10a8N3It6dMXbm1CQ12MoY0leXJ6LzML0GvgA6Q5jNT6loc8GgcZTaF6N6pi
+	jYJffgN7e0C7CMbxAhn7n8XPResTKJzqLusjqsRHtzVQlvtwrfeWq8osAkKlrbXT2XSmWq55zdY
+	eQKzMoBEcFqg6jYpECbzM86QQ+h2whGGbxGiTmDm2ZWl9UiPmj/UIQElDhFbhQ/1Ao5Go910UL1
+	wpjUD/NdjxuWTVMmr61oEJgUBxhOCx7R9RCAIdj9ixtvENwRfMQnqkWlES9Uczg+1oqE5MzxKEq
+	zdDYW9E0KGCNDFOxxXeXL/IeNQuffRZFNeJFZIu7nnE+cPzpsfwd/gQwLKQVDhk1W01
+X-Received: by 2002:a05:6402:c6c3:10b0:6bc:9242:fa82 with SMTP id 4fb4d7f45d1cf-6be65fa06ddmr718160a12.34.1796807948656;
+        Wed, 09 Dec 2026 01:19:08 -0800 (PST)
+Received: from milan ([2001:9b1:d5a0:a500::24b])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6662fa53sm544647a12.12.2026.12.09.01.19.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:19:08 -0800 (PST)
+From: Uladzislau Rezki <urezki@gmail.com>
+X-Google-Original-From: Uladzislau Rezki <urezki@milan>
+Date: Wed, 9 Dec 2026 10:19:05 +0100
+To: Hao Ge <hao.ge@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>,
+	Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Potapenko <glider@google.com>,
+	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>,
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
+	Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org,
+	kasan-dev@googlegroups.com, linux-mm@kvack.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v6 01/10] mm/vmalloc: allow the vmap unmap paths to run
+ in atomic context
+Message-ID: <axkdCVlPJpsJuCj3@milan>
+References: <20261203092728.157806-1-hao.ge@linux.dev>
+ <20261203092728.157806-2-hao.ge@linux.dev>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -95,131 +111,209 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX2YEuEfT41NKT
- BEbrfipgEESqSPEQXcj2tNY64rELIhVvTexPfkX+2JTXUJwi1xzv7wE3/EBNOYLJx+WpgMn8n9c
- QlMzpF6kt0vBDHMIjwd2nRpQizzdwuOGhPIwKB9lrsszc7sBnbmRLFJp76ldcwnhAed9uCXJOkZ
- s9QupA2rkzHzELHOX+cdTMwdF8f8SyKtKQbwMF3CwcJZHC4Akdk9c+YDa+gZKnT/R/sTgt+NU4/
- Iz/4GiUwC0m//KNobPCMRcC6Yu27yGNT1Y0VJC9H5/o78B9RzM44IFzAb7YWx9SRkjeZoulde3T
- lenthOuXOfRXGcSqkftyDb84j2QPwqN5+3mWX/qevGfFXmPt5b/iZuduIeesR0wp0kAWAoDwMVf
- zOwX91fiEh/9UUqvMoid3oMvSBx4Yv1Bd9w5c8ROgI9CjxuWGhm04ueyG221TbzV57cMsBcpa5y
- 34jo3mq42qOHbIDrb8w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX9Z7lX+7eDOBq
- CnkTRoWd5zGWANPzkz0+nMpJok4rR/W5pnSz5ThLfsxTCUnLmpnxmsWLKhIoE+kffFbmrm+onWt
- WvK1Ev7ts8NvcI+2DvQaaOK2RQ8+e9A=
-X-Proofpoint-GUID: UB2YC9iMWG3hbdTgiAgdHZME5eIRbX6U
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1916fc cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=lfrbxbBNlMuemeIUDmMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: YE2LiF8PBSzsN9LgAJfsx2vGdDH-txyM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090030
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203092728.157806-2-hao.ge@linux.dev>
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reported-by: Tasmiya <tasmiya@linux.ibm.com>
+On Thu, Dec 03, 2026 at 05:27:19PM +0800, Hao Ge wrote:
+> The vmap failure paths can be reached with GFP_ATOMIC or GFP_NOWAIT
+> since commit b186a94227b7 ("kmsan: remove hard-coded GFP_KERNEL
+> flags") and commit 8da89ba18ed4 ("mm/vmalloc: handle non-blocking
+> GFP in __vmalloc_area_node()"). An undo of a partially installed
+> mapping has to run in atomic context there, and the cond_resched()
+> in vunmap_pmd_range() cannot schedule.
+> 
+> Give __vunmap_range_noflush() and kmsan_vunmap_range_noflush() a
+> can_resched argument and skip the cond_resched() when it is false.
+> The existing callers are on sleepable paths and pass true, so nothing
+> changes for them.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-178439@kernel.org/
+> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+> ---
+>  include/linux/kmsan.h |  8 ++++++--
+>  mm/kmsan/hooks.c      | 14 +++++++++-----
+>  mm/vmalloc.c          | 24 ++++++++++++++----------
+>  mm/vmalloc.h          |  3 ++-
+>  4 files changed, 31 insertions(+), 18 deletions(-)
+> 
+> diff --git a/include/linux/kmsan.h b/include/linux/kmsan.h
+> index 08fb79566235..e071c33abded 100644
+> --- a/include/linux/kmsan.h
+> +++ b/include/linux/kmsan.h
+> @@ -152,11 +152,14 @@ int __must_check kmsan_vmap_pages_range_noflush(unsigned long start,
+>   * kmsan_vunmap_kernel_range_noflush() - Notify KMSAN about a vunmap.
+>   * @start: start of vunmapped range.
+>   * @end:   end of vunmapped range.
+> + * @can_resched: whether the unmap walk may call cond_resched(); pass
+> + * false from atomic context.
+>   *
+>   * KMSAN unmaps the contiguous metadata ranges created by
+>   * kmsan_map_kernel_range_noflush().
+>   */
+> -void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end);
+> +void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end,
+> +				bool can_resched);
+>  
+>  /**
+>   * kmsan_ioremap_page_range() - Notify KMSAN about a ioremap_page_range() call.
+> @@ -357,7 +360,8 @@ static inline int __must_check kmsan_vmap_pages_range_noflush(
+>  }
+>  
+>  static inline void kmsan_vunmap_range_noflush(unsigned long start,
+> -					      unsigned long end)
+> +					      unsigned long end,
+> +					      bool can_resched)
+>  {
+>  }
+>  
+> diff --git a/mm/kmsan/hooks.c b/mm/kmsan/hooks.c
+> index a706666db097..69008b085658 100644
+> --- a/mm/kmsan/hooks.c
+> +++ b/mm/kmsan/hooks.c
+> @@ -136,10 +136,13 @@ static unsigned long vmalloc_origin(unsigned long addr)
+>  						 KMSAN_META_ORIGIN);
+>  }
+>  
+> -void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end)
+> +void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end,
+> +				bool can_resched)
+>  {
+> -	__vunmap_range_noflush(vmalloc_shadow(start), vmalloc_shadow(end));
+> -	__vunmap_range_noflush(vmalloc_origin(start), vmalloc_origin(end));
+> +	__vunmap_range_noflush(vmalloc_shadow(start), vmalloc_shadow(end),
+> +			       can_resched);
+> +	__vunmap_range_noflush(vmalloc_origin(start), vmalloc_origin(end),
+> +			       can_resched);
+>  	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
+>  	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
+>  }
+> @@ -168,8 +171,9 @@ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
+>  		if (origin)
+>  			__free_pages(origin, KMSAN_IOREMAP_META_ORDER);
+>  	}
+> -	__vunmap_range_noflush(shadow_start, shadow_end);
+> -	__vunmap_range_noflush(origin_start, origin_end);
+> +	/* ioremap metadata mappings are always GFP_KERNEL, so resched is safe. */
+> +	__vunmap_range_noflush(shadow_start, shadow_end, true);
+> +	__vunmap_range_noflush(origin_start, origin_end, true);
+>  	flush_tlb_kernel_range(shadow_start, shadow_end);
+>  	flush_tlb_kernel_range(origin_start, origin_end);
+>  }
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index ee722162da7c..1fe81a7e617b 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+> @@ -429,7 +429,7 @@ static void vunmap_pte_range(pmd_t *pmd, unsigned long addr, unsigned long end,
+>  }
+>  
+>  static void vunmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
+> -			     pgtbl_mod_mask *mask)
+> +			     pgtbl_mod_mask *mask, bool can_resched)
+>  {
+>  	pmd_t *pmd;
+>  	unsigned long next;
+> @@ -451,12 +451,14 @@ static void vunmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
+>  			continue;
+>  		vunmap_pte_range(pmd, addr, next, mask);
+>  
+> -		cond_resched();
+> +		/* The undo path may run in atomic context. */
+> +		if (can_resched)
+> +			cond_resched();
+>  	} while (pmd++, addr = next, addr != end);
+>  }
+>  
+>  static void vunmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
+> -			     pgtbl_mod_mask *mask)
+> +			     pgtbl_mod_mask *mask, bool can_resched)
+>  {
+>  	pud_t *pud;
+>  	unsigned long next;
+> @@ -476,12 +478,12 @@ static void vunmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
+>  		}
+>  		if (pud_none_or_clear_bad(pud))
+>  			continue;
+> -		vunmap_pmd_range(pud, addr, next, mask);
+> +		vunmap_pmd_range(pud, addr, next, mask, can_resched);
+>  	} while (pud++, addr = next, addr != end);
+>  }
+>  
+>  static void vunmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
+> -			     pgtbl_mod_mask *mask)
+> +			     pgtbl_mod_mask *mask, bool can_resched)
+>  {
+>  	p4d_t *p4d;
+>  	unsigned long next;
+> @@ -496,7 +498,7 @@ static void vunmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
+>  
+>  		if (p4d_none_or_clear_bad(p4d))
+>  			continue;
+> -		vunmap_pud_range(p4d, addr, next, mask);
+> +		vunmap_pud_range(p4d, addr, next, mask, can_resched);
+>  	} while (p4d++, addr = next, addr != end);
+>  }
+>  
+> @@ -512,7 +514,8 @@ static void vunmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
+>   *
+>   * This is an internal function only. Do not use outside mm/.
+>   */
+> -void __vunmap_range_noflush(unsigned long start, unsigned long end)
+> +void __vunmap_range_noflush(unsigned long start, unsigned long end,
+> +			    bool can_resched)
+>  {
+>  	unsigned long next;
+>  	pgd_t *pgd;
+> @@ -527,7 +530,7 @@ void __vunmap_range_noflush(unsigned long start, unsigned long end)
+>  			mask |= PGTBL_PGD_MODIFIED;
+>  		if (pgd_none_or_clear_bad(pgd))
+>  			continue;
+> -		vunmap_p4d_range(pgd, addr, next, &mask);
+> +		vunmap_p4d_range(pgd, addr, next, &mask, can_resched);
+>  	} while (pgd++, addr = next, addr != end);
+>  
+>  	if (mask & ARCH_PAGE_TABLE_SYNC_MASK)
+> @@ -536,8 +539,9 @@ void __vunmap_range_noflush(unsigned long start, unsigned long end)
+>  
+>  void vunmap_range_noflush(unsigned long start, unsigned long end)
+>  {
+> -	kmsan_vunmap_range_noflush(start, end);
+> -	__vunmap_range_noflush(start, end);
+> +	/* The unmap paths are sleepable, keep the resched point. */
+> +	kmsan_vunmap_range_noflush(start, end, true);
+> +	__vunmap_range_noflush(start, end, true);
+>  }
+>  
+>  /**
+> diff --git a/mm/vmalloc.h b/mm/vmalloc.h
+> index d8372a4f65c4..4ec114a75f04 100644
+> --- a/mm/vmalloc.h
+> +++ b/mm/vmalloc.h
+> @@ -44,6 +44,7 @@ int __must_check __vmap_pages_range_noflush(unsigned long addr,
+>  
+>  void vunmap_range_noflush(unsigned long start, unsigned long end);
+>  
+> -void __vunmap_range_noflush(unsigned long start, unsigned long end);
+> +void __vunmap_range_noflush(unsigned long start, unsigned long end,
+> +			    bool can_resched);
+>  
+>  #endif /* __MM_VMALLOC_H */
+> -- 
+> 2.25.1
+> 
+> 
+Looks good to me:
 
-On powerpc (pseries), when an i40e adapter exceeds
-eeh_max_freezes, EEH never finishes removing the device. eehd hangs in
-i40e_remove() while holding pci_rescan_remove_lock.
+Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 
-Kernel: 7.4.0-rc5+  Arch: ppc64le   Driver: i40e
-
-Reproduce:
-  for i in $(seq 6); do
-      # 0041:01:00.0 being the bdf of card
-      echo 0041:01:00.0 > /sys/kernel/debug/powerpc/eeh_dev_break
-      sleep 5
-  done
-
-Events 1-5 recover normally. On event 6 EEH logs
-"permanently disabled" and tries to remove the device. eehd then
-sleeps forever:
-
-  # cat /proc/114/stack
-  i40e_remove+0xc8/0x790 [i40e]
-  pci_device_remove+0x6c/0x100
-  device_release_driver_internal+0x290/0x330
-  pci_stop_and_remove_bus_device+0x88/0xa0
-  pci_hp_remove_devices+0xa4/0x170
-  eeh_handle_normal_event
-  kthread+0x194/0x1b0
-
-bpftrace shows pci_hp_remove_devices() entered and never returning,
-and pci_unlock_rescan_remove() never reached.
-
-Cause:
-Each normal EEH recovery calls the driver twice:
-
-  ->error_detected(frozen)   i40e_io_suspend() sets
-                             __I40E_RESET_RECOVERY_PENDING
-  ... slot reset ...
-  ->resume()                 i40e_io_resume() rebuilds and clears
-                             __I40E_RESET_RECOVERY_PENDING
-
-So after each successful recovery the bit is clear again. That is why
-events 1-5 are fine.
-
-The eeh_max_freezes check runs before the "frozen" callback
-(eeh_handle_normal_event(), freeze_count > eeh_max_freezes). On the 6th
-error EEH skips the normal sequence and goes straight to
-->error_detected(pci_channel_io_perm_failure), then removes the device.
-There is no slot reset and no ->resume().
-
-i40e_pci_error_detected() ignores its "error" argument. It treats the
-permanent-failure call like a normal "frozen" one. Because the previous
-recovery finished cleanly (__I40E_SUSPENDED is clear), it runs
-i40e_io_suspend() -> i40e_prep_for_reset() and sets
-__I40E_RESET_RECOVERY_PENDING. Nothing ever clears it, because the
-->resume() that would do so is never called.
-
-i40e_remove() then waits for that bit:
-
-  while (test_and_set_bit(__I40E_RESET_RECOVERY_PENDING, pf->state))
-          usleep_range(1000, 2000);
-
-and spins forever. eehd holds pci_rescan_remove_lock throughout, so
-all PCI rescan/remove is blocked.
-
-Suggested Fix:=20
-Return early for permanent failure in i40e_pci_error_detected():
-
-  +	if (error =3D=3D pci_channel_io_perm_failure)
-  +		return PCI_ERS_RESULT_DISCONNECT;
-
-Result with this change:
-The device is removed correctly and no task stays stuck. However,
-removal takes about 40 seconds. During that time the console is
-flooded with errors from i40e_remove() accessing the failed device, for
-each of the four functions, e.g.:
-
-  i40e 0041:01:00.0: ARQ: Unknown event 0x0000 ignored
-  i40e 0041:01:00.3: VSI seid 403 Tx ring 383 disable timeout
-  i40e 0041:01:00.3: Error LIBIE_AQ_RC_OK, forcing overflow promiscuous
-on PF
-  i40e 0041:01:00.3: ignoring delete macvlan error on PF, err -EIO,
-aq_err LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: set unicast promisc failed, err -EIO, aq_err
-LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: set multicast promisc failed, err -EIO, aq_err
-LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: Setting promiscuous on failed on PF, err -EIO
-aq_err LIBIE_AQ_RC_OK
-
-I can send this as a patch if acceptable.
-
-Regards.
-~Shivang
+--
+Uladzislau Rezki
 
