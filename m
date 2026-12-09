@@ -2,101 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0696E606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 10:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230C0606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 10:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYoY0g8p
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KcEBWI3I
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jksP35GGXz2xqv;
-	Wed, 09 Dec 2026 21:23:19 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::634"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796811799;
-	cv=none; b=X+5l80iEPVO40wUZSnpO/kbYWsoqWVmYvtNAWcXXDJkR8SAtARE+U1JmSFNodZQSRSMqvS1YdGIMbqJa3VIciVgzd/ZxxFCRK5YDUurTa9IRbOXRPsZQJXfpFlrOsORBR7gjbdLQQldzBWniL01SJiwgToz0GPuOx+OUpeA5w7x9n98EFqMxkS6yOQhgowysP8GWaw61L6fFK2TXx/AYXl16EeTS8mP46UviR0nIsOqOGyqK80Yry13nzoHx78yZsNRTAGIOnA8I4Md+5VcxR8eTnPBPU1qgKkIwgQ7WfPFM5AFLSvCttHyE2e7bdlSj+01E/HNfUJXi56iUqY5Xrw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jksdC2Q8Kz2xlq;
+	Wed, 09 Dec 2026 21:33:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=111.22.67.151
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796812431;
+	cv=none; b=ONkX4DR2W1TLZxMHCWS7l9v8D+ogIJ58ZCP/cab0/+0zKuViR52dzjxkDrvC8NVtiD6FeM2KGLoTRiKVPZ80vIs7IYuP58GgC6MMwLgPlODtgUcc5DBo8XCldrgkCZfDR18RldBzQE/eVlmZ0ju0A552m+A2YC4bI/mp9LHwQQuV1vG0s9pBMn8EMvHgMKv58Je5RpqegV3SpMkjzhKr1Xc0oVAYyHKnDisEdyGMf3Z9nShxLUarKDufpyz4Nz/2GEvTp+VB985V9kn1m485PG1tQbO4kD6aTB5pCIt/gYvv3owxFYSh+i/5BYJJKQLaWXRlgQ5cgQNLCkxgGs+62g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796811799; c=relaxed/relaxed;
-	bh=jEf71iT1XX5iFlF5WXp6x1cJF2yGkid9NcyH7TVBGQ4=;
-	h=From:Date:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=iZNjb6B62N8h9iq71R+vBw6xGSiiYw7OW4bgUxFgTdIlNQ9e71sqHK8ieJF8lu1C29iUbmI4f6e8ZZG8AZCf1ynUCxUJ3o39TJpZPapJ4E8gTOdbTJ/9jJIVuGpRXdhGG5NZQPYfLMJl+vnuSf1jHxlNOIpfNbBdX5ZtvgMv1oD9V2xUofY2FUqPiGkM179HR/yYfknkbQ7Y1e1ntjuiRv+4kkiZnvIs8fuKjVTMM+bMsgsqlk6iLgsoc/E3tomX0G9yqoIZW4kL80eU5K/VfEYseYtJeQ2I/lgRKKZeDf8XbNV37uVQGU2UbVfqH2f9QWpUpdB51DTcNAR3DOgJNA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYoY0g8p; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com; envelope-from=urezki@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796812431; c=relaxed/relaxed;
+	bh=oqVhZ1hGs/z0YJ4Jn4x6BSxV0oeBaTLsAtslau5N3ZU=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=ZFx297TQPWJyT4o3db8IeL8oUphFZlSrC+ULimfTb1vvlxCH1oKEF8b0rEfPs8BR3VFPRlnddxER5spNlTdIxIzhmo+noi30txP+vQ8ek7vboyexf1ftZM5v/YfjQsiSYumsM3RsgqeNaPpSMfFdsn2aOWQTBs5CJXgeKnKFXOCYK9Lv5qTh3LpN0DCSL9lS1Zec7lxIO9OqlWrJpDHU3T7qlp70ODjMZuB+8kfGPxHX/GEbRBrFPCLOaOt8YV992Gmpk2KmivDvogvUh2yuJkVO+8MycLtJ13tsQ78S/3NeCQx6awS8BV3ET3CWHz4aa0SQKN+w7KesvDQVGvO9cg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com; dkim=pass (1024-bit key; unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KcEBWI3I; dkim-atps=neutral; spf=pass (client-ip=111.22.67.151; helo=cmccmta8.chinamobile.com; envelope-from=zhaofeng2@cmss.chinamobile.com; receiver=lists.ozlabs.org) smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYoY0g8p;
+	dkim=pass (1024-bit key; unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KcEBWI3I;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com; envelope-from=urezki@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com [IPv6:2a00:1450:4864:20::634])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jksP24zDSz2xlk
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 21:23:18 +1100 (AEDT)
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c5198302d38so111291966b.0
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 02:23:18 -0800 (PST)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cmss.chinamobile.com (client-ip=111.22.67.151; helo=cmccmta8.chinamobile.com; envelope-from=zhaofeng2@cmss.chinamobile.com; receiver=lists.ozlabs.org)
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jksd73kKKz2xlk
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 21:33:45 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796811795; x=1797416595; darn=lists.ozlabs.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jEf71iT1XX5iFlF5WXp6x1cJF2yGkid9NcyH7TVBGQ4=;
-        b=eYoY0g8pLq4lt/yeO/CXfIisLcgDK/LnPKwlzONTmG7k7AFEBmkuMMMQHyVZpHHj7o
-         oaBYyj2+Ix8aRPur1M2o0ZBeYSUwzjEwU+sLmgQqJcGDcj5TJZINljeRHCXOoYGDIB9y
-         YN7EnlzJVKJxMofiyeqMGwMsZE2YtJjqlq8ojWVWwvKAUtXYlVTdGbMmKlGS1zqLI83B
-         m03D9TaLtviZTk9nhsxR37z1ZJKV4OS6RtevBqayJCPJOTnIfoU5dponSI6x+yzN/muh
-         ll2N4nHb6JFle0Eplf5EYJPsfwUJTPkoVJvh8Hy7GojQDa2QhxzxOaQRqWfhkNsfws6U
-         6Qmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796811795; x=1797416595;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jEf71iT1XX5iFlF5WXp6x1cJF2yGkid9NcyH7TVBGQ4=;
-        b=R73us8pflGlU9PEo8rZOFkzkzz82N67JpBCo3M+CjMMa/9IruMvh37tvygNJ/L126h
-         QCQJtWFYUAQtayKAVjmDcEXdbALvD8I5BM9NIoLCmrnhIADiz092b1TR21SbQfZNtVMK
-         ywnlJsvdKQt+qgwdxzCNmZSTg21Ya8XloZOCsyCoJ02LC5HL5i0TZPnrVl5jhzA3cutA
-         rIWN1t82RO7T3/+w+EarQj0n6Z2TQWM0WiEsG1VyPuNgAvayKZcAcJZBYEyQBo1egO/Q
-         AsjF/yCCJAusRR3PK/p3+/W47DFmVL7r4oW38PAOl4hKZFyktN9ESwLSu/pmqfgB36hm
-         pN4g==
-X-Forwarded-Encrypted: i=1; AL+hErGmA4gS5AzazQCOhCRQGxKg+sw4nSaa/pgwCF7B15eESsMVlM6Tk72036jjb+AI13uYuWPo3dsQNXJ45KM=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uESz4PfxkxhNSKmHgS3P/PW3KmpuJpxGYqOMzW7DjpZhKqj5ck6
-	craJcIGKmTnnnKtDpe+ssyMu8r2+2sR20VfxlrtKcYIv53nws6Uq/yn3
-X-Gm-Gg: AZFdTZex9FjAZWlXfVntDHe7YAJMqJvRmcefVNjQlRtTSBo10b2O7Ik5/FRVt/uTyKf
-	8M/7sjdL4fpyT/Tn9xuMsL2rOcruBstJXbliIn50MiL1zpNjzRwC7jGyf0HG6iYfqyfFbvXdAzS
-	gHC2KtxBcUiFrgjFzfMH8ekAO14ZK9gslvK1s0ugCQi3SyIUJddDgYkQs8eMyJgardxAH/W/VAP
-	F5mA5pwwSWdjpiQ7h1+f/up1tZ38bFx0bHzan2JJ522GNnKHB3xJRVUNqpva0OiMCS7JFugFHpP
-	sJy0LocT9JE9orzWJWd75B9kM/1u9UxWqdPEV/ibGIxM1a4vWkZvramOJ/CKEPnCfvq3HXvbAnf
-	Vh62jQSRw82EbwQYpdkwjmDc8O7scbLzYgJjw/9KF2HU+tWAgWcGLp4krADGKCEILTN/pebTvab
-	1jdhuohbq3Fe7VdTgrV0rCSJnCsAATVchjduVpO4qHeVLQcXKcsGappP8xxErhuyhRXz+aFlX+N
-	ygqUlzQvyBg8g478V+xALBNyOCR4tOB9/z4m+BVykU2KeMF9hEsKBaO8Gct0CFiLbW4
-X-Received: by 2002:a17:907:3da3:b0:c55:93b8:9deb with SMTP id a640c23a62f3a-c55964789damr181180166b.20.1796811794776;
-        Wed, 09 Dec 2026 02:23:14 -0800 (PST)
-Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c8dfbfsm64768166b.74.2026.12.09.02.23.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:23:14 -0800 (PST)
-From: Uladzislau Rezki <urezki@gmail.com>
-X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Wed, 9 Dec 2026 11:23:11 +0100
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Suren Baghdasaryan <surenb@google.com>,
-	Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Potapenko <glider@google.com>,
-	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>,
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
-	Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org,
-	kasan-dev@googlegroups.com, linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v6 04/10] mm/kmsan: fix the metadata cache flush ordering
-Message-ID: <axksD0r1AqjKsBUx@milan>
-References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-5-hao.ge@linux.dev>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=KcEBWI3Ico+YpQXoI6ckEfYugaX09j9Sxgejzpz9JOkACLEb5jDTCsmM7W6fhR0XAEExizLTkBG2L
+	 l90uWnYmbGFXe6qctaXdNO8OeKZ4DfyImR36yTEUIf5VS+atfyqxS8OPHYqOWfLib/wmtJKVggKSLg
+	 aykvRi2GBhUdJwbY=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b192e81dd1-9ddc7;
+	Wed, 09 Dec 2026 18:33:39 +0800 (CST)
+X-RM-TRANSID:2ee66b192e81dd1-9ddc7
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from Z04181456177947 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b192e81096-56c90;
+	Wed, 09 Dec 2026 18:33:39 +0800 (CST)
+X-RM-TRANSID:2ee36b192e81096-56c90
+From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+To: Christophe Leroy <chleroy@kernel.org>
+Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
+	Li Yang <leoyang.li@nxp.com>,
+	Roy Pledge <Roy.Pledge@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] soc: fsl: qbman: fix OF node leak in qbman_init_private_mem()
+Date: Wed,  9 Dec 2026 18:33:35 +0800
+Message-ID: <20261209103336.95-1-zhaofeng2@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <51da26a4-4a12-4e59-946d-3f54a9ded957@kernel.org>
+References: <51da26a4-4a12-4e59-946d-3f54a9ded957@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -110,110 +72,34 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203092728.157806-5-hao.ge@linux.dev>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 05:27:22PM +0800, Hao Ge wrote:
-> kmsan_vunmap_range_noflush(), kmsan_iounmap_page_range() and the
-> error cleanup of kmsan_ioremap_page_range() all call
-> flush_cache_vmap() after the page tables were cleared.
-> Documentation/core-api/cachetlb.rst is explicit about the order.
-> 
->     6) void flush_cache_vmap(unsigned long start, unsigned long end)
->        void flush_cache_vunmap(unsigned long start, unsigned long end)
-> 
->        The first of these two routines is invoked after vmap_range()
->        has installed the page table entries.  The second is invoked
->        before vunmap_range() deletes the page table entries.
-> 
-> Switch the teardown paths to flush_cache_vunmap() before clearing
-> the PTEs, and before the metadata pages are freed: a dirty cache line of
-> a freed page may be written back after the page has been handed out to
-> somebody else. The iounmap side does the flush inside
-> kmsan_iounmap_pages(). The successful install path of
-> kmsan_ioremap_page_range() keeps its flush_cache_vmap(), as it runs
-> after the install.
-> 
-> Fixes: b073d7f8aee4 ("mm: kmsan: maintain KMSAN metadata for page operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hao Ge <hao.ge@linux.dev>
-> ---
->  mm/kmsan/hooks.c | 16 ++++++++++------
->  1 file changed, 10 insertions(+), 6 deletions(-)
-> 
-> diff --git a/mm/kmsan/hooks.c b/mm/kmsan/hooks.c
-> index 69008b085658..f2d6a598ad3c 100644
-> --- a/mm/kmsan/hooks.c
-> +++ b/mm/kmsan/hooks.c
-> @@ -139,12 +139,12 @@ static unsigned long vmalloc_origin(unsigned long addr)
->  void kmsan_vunmap_range_noflush(unsigned long start, unsigned long end,
->  				bool can_resched)
->  {
-> +	flush_cache_vunmap(vmalloc_shadow(start), vmalloc_shadow(end));
-> +	flush_cache_vunmap(vmalloc_origin(start), vmalloc_origin(end));
->  	__vunmap_range_noflush(vmalloc_shadow(start), vmalloc_shadow(end),
->  			       can_resched);
->  	__vunmap_range_noflush(vmalloc_origin(start), vmalloc_origin(end),
->  			       can_resched);
-> -	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
-> -	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
->  }
->  
->  #define KMSAN_IOREMAP_META_ORDER 1
-> @@ -162,6 +162,10 @@ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
->  	nr = (end - start) / PAGE_SIZE;
->  	v_shadow = shadow_start;
->  	v_origin = origin_start;
-> +
-> +	flush_cache_vunmap(shadow_start, shadow_end);
-> +	flush_cache_vunmap(origin_start, origin_end);
-> +
->  	for (int i = 0; i < nr;
->  	     i++, v_shadow += PAGE_SIZE, v_origin += PAGE_SIZE) {
->  		shadow = kmsan_vmalloc_to_page_or_null((void *)v_shadow);
-> @@ -171,6 +175,7 @@ static void kmsan_iounmap_pages(unsigned long start, unsigned long end)
->  		if (origin)
->  			__free_pages(origin, KMSAN_IOREMAP_META_ORDER);
->  	}
-> +
->  	/* ioremap metadata mappings are always GFP_KERNEL, so resched is safe. */
->  	__vunmap_range_noflush(shadow_start, shadow_end, true);
->  	__vunmap_range_noflush(origin_start, origin_end, true);
-> @@ -235,9 +240,10 @@ int kmsan_ioremap_page_range(unsigned long start, unsigned long end,
->  
->  		if (mapped_end > start)
->  			kmsan_iounmap_pages(start, mapped_end);
-> +	} else {
-> +		flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
-> +		flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
->  	}
-> -	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
-> -	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
->  	kmsan_leave_runtime();
->  	return err;
->  }
-> @@ -249,8 +255,6 @@ void kmsan_iounmap_page_range(unsigned long start, unsigned long end)
->  
->  	kmsan_enter_runtime();
->  	kmsan_iounmap_pages(start, end);
-> -	flush_cache_vmap(vmalloc_shadow(start), vmalloc_shadow(end));
-> -	flush_cache_vmap(vmalloc_origin(start), vmalloc_origin(end));
->  	kmsan_leave_runtime();
->  }
->  
-> -- 
-> 2.25.1
-> 
-It would be good to get some input from KMSAN maintenance.
+On Wed, Dec 09, 2026 at 07:59:38AM +0100, Christophe Leroy (CS GROUP) wrote:
+> I have the feeling this is already fixed by
+> https://git.kernel.org/pub/scm/linux/kernel/git/chleroy/linux.git/commit/?h=soc_fsl&id=a8404977c6f938435e88f6d3e17a21c1b4c05413
+>
+> Please confirm.
 
---
-Uladzislau Rezki
+Confirmed.
+
+Commit a8404977c6f9 ("soc: fsl: qbman: Release the private memory node
+reference") fixes the exact same leak in qbman_init_private_mem(): the
+mem_node reference obtained via of_parse_phandle() /
+of_find_compatible_node(). The __free(device_node) annotation covers
+every path my v2 handled with the out_put label: the
+of_reserved_mem_lookup() failure, the reg-property insertion errors
+and the successful return.
+
+Please drop my v2; your soc_fsl branch already carries the fix.
+
+Thanks,
+Zhao Feng
+
+
 
