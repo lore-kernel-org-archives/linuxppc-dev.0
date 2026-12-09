@@ -2,95 +2,92 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819C2606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 13:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB64606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 14:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HUqvWM9S
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0cqF7w5Q
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jky9m1ngSz30DY;
-	Thu, 10 Dec 2026 00:58:52 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::122f" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796824732;
-	cv=pass; b=ibNR9prsT1EE0jdeNYctqkuyZ7+p+m8lAbQ3mC7vhlDQmKUG+TV0vgsvoVhEs9CdUrxo+PYxe44/j9+/oeZjXFQt2Wm1nrIgA1DaG3CRzqFRj3WJPZ4Xn6fxEnlzO6xSVtX2QoNCSVHiAxefStOESLRhuU6TRnUbZY3UFHBsDrR3lw1LjKjk2M19XmYTsEwrxIYPB7wTv+LUOl2YZpQzMJ+HsCcDbbmLMQFwMRnGCQtkLVQhPthoPVmIOTAcyYKfbtlOo4NZA9TCZhxFy3ykhak99yTNzIM9M7qZ0HENBCqfrs6+wvLTjeB2ytzbh2bREu2fziHiBvaNq9mRuqlvzg==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796824732; c=relaxed/relaxed;
-	bh=KqnnWuYYYSbKH0g3q9eun95aLv/PyMmWXLajJgE7Qyw=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=ObkVyW6+3hB8b5pjmbeDw+bllajzh+4XFrkBaxdM9nLG82t1sx2DU3KgZWwGFPaF9U/rvUzNaksUaa9JNmpjhkRPZcv6yOE1UFAXunOddIwiqbQvgsW3FMu5JDqV3QMe+M79Pn8/J2Gf8cYJHuKNICYU7oBM4GaJwp5vZZZjZpJW8/aoN7933UP31Kpeyo3bA+SDPbnF5nW9NXsK+7V3qE1p0BLjP6mvy75WK6Tt1w4ISg1XhdyKNGV05/8VGea6//thfnAVVbAYEFzXH7OPoFb/OtYDzDStKnHzs51s+6agJqGg/cL7fzfaXjF91s10Zz6Z4aeAwxb5no/kqXF1Yw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HUqvWM9S; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::122f; helo=mail-dl1-x122f.google.com; envelope-from=glider@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkyM56qmkz309w;
+	Thu, 10 Dec 2026 01:06:57 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::335"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796825217;
+	cv=none; b=U1g7ZjFTMYf3mEiIalP5JV16BGRPG92wCz5PZFvnfbwBYHK/9qGUYfvDQDu7Pu36tpvPi56Ef8tT6UsdBJRUoC4vvKRd61CxJ1l5Z2AbgXw/70urKNpYp4PNeb2TzxuN77M8YlNHYC1g+j5ST/96JwKwq6qUhNprM1CXJvv+jVvgSKFCFlzCJezDUIULdFGjiYW6vdQS1t+Qa8jg3WYP649VbBGJ6HBXWpZgBiU8Yw4PmO9Hn+/9KALCL706H/lggZ0tuGvcdI37ifM+MtT/46n7ius/Jp184CBbxrSCBRNj+y/gJ3hIBFs5OlMdmfCLA5SIeEFFS4JuMDZkBD65/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796825217; c=relaxed/relaxed;
+	bh=wmlWUEWwZL1RFhbFOSbFxyEBusPyvYTK0yq1n5dC6M0=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=jse3Q4+y8h7aq4zjruGP+ToEY3ICZ/kB9GU6wa2KUTG7sK/xIfYy5/wm7IJE2tqDjQi+9SD5mxV1WTSoS31oCBxE8yTpUCEjeV6b/XAuSiFMBg8U+UbvpFy+QRlliEgomwd/vGUOvF7e5iw6eZFXDQqJ6tSUjtZgYVPyN/IIvf6dCAWdUU6yq/YHFkLP4yshYt7jyUIlCWiKU4dHq2ysdILHzEQVFR0cV8Irs2AMiT4A1YGPfPFpaS8fOx5uKwlr8oLrJ2biLhg8d6elHNI2/uDXjlTcvb1iskOfKiEcZAbGqnGao/ETaZsxc/I5603HNvfSP4p1sh4m90bh2GZOwA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0cqF7w5Q; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com; envelope-from=fourier.thomas@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HUqvWM9S;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0cqF7w5Q;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::122f; helo=mail-dl1-x122f.google.com; envelope-from=glider@google.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x122f.google.com (mail-dl1-x122f.google.com [IPv6:2607:f8b0:4864:20::122f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com; envelope-from=fourier.thomas@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x335.google.com (mail-wm1-x335.google.com [IPv6:2a00:1450:4864:20::335])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jky9k5J9Cz30Cj
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 00:58:50 +1100 (AEDT)
-Received: by mail-dl1-x122f.google.com with SMTP id a92af1059eb24-1b5cd9b3131so397752c88.1
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 05:58:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796824728; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CFhSsvacYeb045WwMrIfzGLTYwc0dJHDvlk5X/LJ9gf6BsF3SYvy0AGmKsQS0CPwx/
-         WXigmwaRITWb8EX5DQrGD+Stpoqeg2YbzR+svfs+tW6aQj/VLl9mQ+w5hKYmfLTFvqkJ
-         PCjMWTetK1LU8Q5ka1R/U1ZrVH3wi8Vm6bz4OI3qnRXD3CcD8+tb++FWiHTOUY5gHCg2
-         mCi/bgaNkyhDwUXVd8ilKoFMSiaTX4r7d8lHLs+op0P07boyLB151Kh+bKGQsOq4eufp
-         yzK4o6MgO1odDaFm25Z3Yqf6cK5OR7Dd67PKWXkspgFGeqfaGFXfgSIsDiEIUqS/2vL8
-         4R6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KqnnWuYYYSbKH0g3q9eun95aLv/PyMmWXLajJgE7Qyw=;
-        fh=mGHFjG573nv3v3Gt1kWnIY1dpEhUm1buPQHa7ZCQRGM=;
-        b=LFooblmTI0K6KhG5aKMSVGx/axuzumErPyMX6wpZx05M7jydU5I3EVoP0yfE1ZYJXH
-         WqcZzUQYMx+fciXiwVVBfI5vwGp0Fu6YI8Ud+YQQu43Nr3YkBF3j5qWfaeUnN7mCMmu9
-         6ei0vAChXGKCa5Zc98d8caAsdvB4/pe/WOFF9R9EAUJMUP8STxvq34u6EBW6wUXUaAKD
-         nTdAc8LkYCJdlzmvcsfJNNcJWSWz3GXwkh5xfnqS9aaALqdM6lp1v7G4PfMeBOFWkF10
-         mnmlIYGDXIv67Q8qAXG4J+qGR95AAYQgp15t3WBMJvY82L7t8DLlvnjzCqawSkR6PBl3
-         tifg==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkyM4231zz308j
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 01:06:55 +1100 (AEDT)
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so1080555e9.0
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 09 Dec 2026 06:06:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796824728; x=1797429528; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KqnnWuYYYSbKH0g3q9eun95aLv/PyMmWXLajJgE7Qyw=;
-        b=HUqvWM9ScbnqLu+006QdCjbMwa5EMELCmGvz30a5Ij9jUnfdy2BUzgaEEcDzhrHvCj
-         SvpposlQ9vKZKOI6CgOdB80o29cr1nbKVc4FkG7F9BdAdbNc4p2B+I7vKHeIKCDRZZa9
-         g4XZnvjDSkBQGu/2dFnrFeL5S2RhQiiR6i+NFUzWtpeV0+v8kH0NQVPq5mvHESJ5Xp6V
-         t0r2sukET98mwUPpSP3i6rK1wt97ymdTPQEK4MMocDWKHwpJaKkO5nqttVL1ZNOPomoj
-         xtWY0sSt5oqH0ZZPh9Qer3yHvJRG6Lq50iTSzPkVV2KR8AC+qc+Lhg+u2UUkbV4kwvcw
-         wIgg==
+        d=gmail.com; s=20260707; t=1796825212; x=1797430012; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wmlWUEWwZL1RFhbFOSbFxyEBusPyvYTK0yq1n5dC6M0=;
+        b=0cqF7w5Qq2tAuq66hOhS9gmZBit5nJ0BYYYHqC2zN0okGunIaIkw9BZz0E4KYBtl6a
+         N5nu84U1rpn9qfU4IhhrLt8Saw74HMXIiVDi3Whjt5xTsERLU4aXUhQwx/wjHOmSBfnP
+         Dfh6GnJd9bRCFE6pGnplBakagaB2E27FrGQvav+AaaS/JTxjqNJWCX5uYtNTaxTUHjUv
+         lhr13niB77AKRrhQVHrKq/iuSQ3jc/3zFkz7RNQQm5tbOSjJQVek4R+n0Fd25+IuMbxq
+         AAAit5/SFWctYZuYsPr97l1deniNI6Shkq46JUOdm9pryJ/9s0Gzwc+GBuZiEy4zTcw2
+         sLkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824728; x=1797429528;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KqnnWuYYYSbKH0g3q9eun95aLv/PyMmWXLajJgE7Qyw=;
-        b=y81kf9yHKijyTtepkzMlJFpPbm916T6bgKE8il4U039T9vgYq+cf86sUyzfVU7jl75
-         AjbXuT6SPFFHWViBKzUZcXC32sXjncn9v6y5XUygrp6mHykoLs2u3HzE1Kpv8SZ+wh1X
-         wYLO9xDlWbRpTtACIlU+SbdAZnDtp+qpQ6qtlvLKnBjkceLZxBQ+QTHjHtf/Dof6svMJ
-         cIvrmebw5iLDsqHWbxCW4D1jFWNq5A3/waVLv5a2ic7EhKlZVHpYkihMcEzAqulNkRxe
-         tulQSQarVtr8kf71ZMOFU8gyIcA96vButmp+Ucbq5Nzo1ciN+48kyTJxjCva+AhqtVxY
-         +uBw==
-X-Forwarded-Encrypted: i=1; AL+hErHgSacPsUa12JZDRvkDGo7YFBR0Ch5AHEvIRzF9ufT9FXceDSs1lOUw2YyNjsIesYdZ9wI9IB+/gd4sznk=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/RZba0UQb6qpQmJSsQRGi5XMCb54YzZGW0yHZ6CUIOiVCHWTDy
-	x2e7Q4Fq9SyOiZnx0lVTeLAVIwYdHI47RJ2dxVnttOXXsenSkOvBVrezQnVdqCUYd1XTH5AyNPG
-	qE5vEMMk+MWm6YCGGgfwhPya5yRWYZw7rnSxQokD0
-X-Gm-Gg: AZFdTZfrAmzeh6YMWBVd56NEux+iRIkFzzoHrtwMXyLe0KaC+AsXVgS4D3yoSWFrj5f
-	fvRAsbZuPGuQ0BfZQjm9QSyP7ch6jaoYL4aLtOSsprSsZszn9gFkWg9PxEMlbGTB7uI3Ci3NRLX
-	Xq6O0hTNzfWSI7QRsGugVQHRWL4KcZCA9/z1uHlJuDT9Atwv6x/vnqaLMqP9qPPDKKb5MCG0ZyX
-	DNYC6p7xTTbApa0xii/3pWfMYed9dTHzUm9bbYD6Vf+cMEmc8GVl0kuOa3+/DhdXgSLKkMgt9Vd
-	kgrsLS8lUUvQ0b24OPDv2dMIrx3de0gkIWEnAfL2knZgwtCoOoskqGDXO7kH+jqJGzbsdX282iN
-	rWmRHh3K7mc8vaS0Ry3IphAD+kGZRQMydTpuvkWkhVRI7OzyUyb9J80iF4YmkRzUFyQ6foPE7us
-	QZay4UWeBgWf8x
-X-Received: by 2002:a05:7023:e62:10b0:1ab:90a8:87a2 with SMTP id
- a92af1059eb24-1b5f3822d89mr4988238c88.11.1796824727533; Wed, 09 Dec 2026
- 05:58:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796825212; x=1797430012;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wmlWUEWwZL1RFhbFOSbFxyEBusPyvYTK0yq1n5dC6M0=;
+        b=G2cdHKppivrBMfdzwlZ8AjvsbKZFgE8WZU/rmSXpWbnt3LOGJZa3C7lpzWy8uIJvsu
+         wjTEKqBDX5C3jVNHLIte+0UA8FPa65TF9gAgiFzzKmwLO30BK94Cb8gZxsABE4camwyW
+         0jCXY+nojgtKl6+qaHqeNpWoLmRaYuBu4HqfbF0I+BCd0GkIICCcrN9BS2y3BG2ftdPf
+         LmhylFmmjjjIQcTARh/+FwjgrlS4wSe55PhrqKJV4G1A/Waw4Vb2DHeaVKcq1EPQ+cnW
+         /3uPRcQT5yiADPu5mqC+8pNCDncQNSqgHX1jN2JMlFhc0unakius2A+FcLFqt8dCuGZr
+         JBlA==
+X-Forwarded-Encrypted: i=1; AL+hErHBuOTap5RdqZqNUEk29cEjmuatXV9As6CCPuhZyQPwp6iV1IeeyISvy2XeYjbGR9qJOvR9LkRJqdPeQdw=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uELsWMmwrfosxjiGU0oXtcbwcPfkMzk+ElqWOa/9G8jEqYNALv9
+	qifBoy3JLoKHxJje5sShYQ2S4M7ow70HWe+RTKM5Y3R79pAT1IRJXmVc
+X-Gm-Gg: AZFdTZfjgTyWval0nh0zIb9WzNmYX1NFOptlRmOU8Jc5LVxE20Xws0BEEre8qER8OMK
+	2PdgaAi9GoE0ukV5z31InY20Dbgljz8dvsb+5k1br2bFH0AkfrL1htdJQ3bzq45ot9XgPEpJlC3
+	KZ0dVL45+HFPYHfpE3jfQtsG6CkTbCj9Vtbuw6TImkQR4oHHKIXCKh0gkkmxlf5hESWuhrxRXaN
+	CmW6tdggHtJSQDA7itdHtYO0IxNEQs1Us26ZKR/P9Z2xEmLa3rcKv1QN8R5lJnVqaS5MHUyfH0b
+	ZcYnFHgET4x9KnTSR2MpJFEzjDSSPOb8v6r5BqOvabV5A9cbMDMItqEUaQEkRyoDrjP3BncCEQt
+	jB/M+ZkmsyDiubhTIKgOyU60lJ+dDsb+Qfw9Aywn4LsARc8PPuqAMKNfSLm1DIC7VOBWk7wNkDq
+	vnNhb17bR5vYu4P/9E3G4/E45U3kO2fseFyOigBiqbq6NbPIsqUbjn1UzSJW0wsuLDy7QwBjpBb
+	D2HQbn1o90yFvpjeZAO6qEvC7BEkV5HcEvJycygNOjfU0BF9srRTQrcV4ZLI7IgFSad5BBB8AW2
+	g0q+8gOwijRx+XaZavO2quTaxynqA0EO0YZVX+Wk17sDsRW3lHYlbLJ6K8xSyCGDrVMK8UK2gMQ
+	a4YrpTS4F248GW3+Qz5J/
+X-Received: by 2002:a05:6000:2201:b0:4d1:fd7d:27fb with SMTP id ffacd0b85a97d-4e0f7d609cemr3152305f8f.5.1796825211688;
+        Wed, 09 Dec 2026 06:06:51 -0800 (PST)
+Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm6377160f8f.28.2026.12.09.06.06.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:06:51 -0800 (PST)
+From: Thomas Fourier <fourier.thomas@gmail.com>
+To: 
+Cc: Thomas Fourier <fourier.thomas@gmail.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Olof Johansson <olof@lixom.net>,
+	Jeff Garzik <jeff@garzik.org>,
+	linuxppc-dev@lists.ozlabs.org (open list:LINUX FOR POWERPC (32-BIT AND 64-BIT))
+Subject: [PATCH v3] powerpc/pasemi: Remove pasemi_dma_alloc_buf() and pasemi_dma_free_buf()
+Date: Wed,  9 Dec 2026 15:05:47 +0100
+Message-ID: <20261209140558.84970-2-fourier.thomas@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,72 +101,91 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203092728.157806-1-hao.ge@linux.dev> <20261203092728.157806-2-hao.ge@linux.dev>
-In-Reply-To: <20261203092728.157806-2-hao.ge@linux.dev>
-From: Alexander Potapenko <glider@google.com>
-Date: Wed, 9 Dec 2026 14:58:10 +0100
-X-Gm-Features: Aa3M54qos8fkUO7yD9uaqv-2zZrdljLlADAKs-E_70NwPJP818pphsq5fCYQzWY
-Message-ID: <CAG_fn=VE4OEzL=qVa4xBzrDmOVxWcGSV8SUep0cobND1eBtmTA@mail.gmail.com>
-Subject: Re: [PATCH v6 01/10] mm/vmalloc: allow the vmap unmap paths to run in
- atomic context
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Suren Baghdasaryan <surenb@google.com>, Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>, 
-	Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org, 
-	kasan-dev@googlegroups.com, linux-mm@kvack.org, 
-	Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-23.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 10:27=E2=80=AFAM Hao Ge <hao.ge@linux.dev> wrote:
->
-> The vmap failure paths can be reached with GFP_ATOMIC or GFP_NOWAIT
-> since commit b186a94227b7 ("kmsan: remove hard-coded GFP_KERNEL
-> flags") and commit 8da89ba18ed4 ("mm/vmalloc: handle non-blocking
-> GFP in __vmalloc_area_node()"). An undo of a partially installed
-> mapping has to run in atomic context there, and the cond_resched()
-> in vunmap_pmd_range() cannot schedule.
->
-> Give __vunmap_range_noflush() and kmsan_vunmap_range_noflush() a
-> can_resched argument and skip the cond_resched() when it is false.
-> The existing callers are on sleepable paths and pass true, so nothing
-> changes for them.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-178439@kernel.org/
-> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+Remove pasemi_dma_alloc_buf() and pasemi_dma_free_buf() as these
+functions are not used.
 
-I agree with Sashiko, we need to CC/not CC stable consistently here
-and in patch 02.
+Fixes: 8ee9d8577935 ("pasemi: DMA engine management library")
+Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+---
+v2->v3:
+  - shorten the commit message
 
-For the KMSAN parts (but see two nits below)
+v1->v2:
+  - remove the functions instead of fixing them
 
-Acked-by: Alexander Potapenko <glider@google.com>
+ arch/powerpc/include/asm/pasemi_dma.h   |  5 ----
+ arch/powerpc/platforms/pasemi/dma_lib.c | 31 -------------------------
+ 2 files changed, 36 deletions(-)
 
-> @@ -152,11 +152,14 @@ int __must_check kmsan_vmap_pages_range_noflush(uns=
-igned long start,
->   * kmsan_vunmap_kernel_range_noflush() - Notify KMSAN about a vunmap.
+diff --git a/arch/powerpc/include/asm/pasemi_dma.h b/arch/powerpc/include/asm/pasemi_dma.h
+index 712a0b32120f..bb2c347dfec2 100644
+--- a/arch/powerpc/include/asm/pasemi_dma.h
++++ b/arch/powerpc/include/asm/pasemi_dma.h
+@@ -505,11 +505,6 @@ extern int pasemi_dma_stop_chan(const struct pasemi_dmachan *chan);
+ extern int pasemi_dma_alloc_ring(struct pasemi_dmachan *chan, int ring_size);
+ extern void pasemi_dma_free_ring(struct pasemi_dmachan *chan);
+ 
+-extern void *pasemi_dma_alloc_buf(struct pasemi_dmachan *chan, int size,
+-				  dma_addr_t *handle);
+-extern void pasemi_dma_free_buf(struct pasemi_dmachan *chan, int size,
+-				dma_addr_t *handle);
+-
+ /* Routines to allocate flags (events) for channel synchronization */
+ extern int  pasemi_dma_alloc_flag(void);
+ extern void pasemi_dma_free_flag(int flag);
+diff --git a/arch/powerpc/platforms/pasemi/dma_lib.c b/arch/powerpc/platforms/pasemi/dma_lib.c
+index 1be1f18f6f09..d6ce553c53bf 100644
+--- a/arch/powerpc/platforms/pasemi/dma_lib.c
++++ b/arch/powerpc/platforms/pasemi/dma_lib.c
+@@ -336,37 +336,6 @@ int pasemi_dma_stop_chan(const struct pasemi_dmachan *chan)
+ }
+ EXPORT_SYMBOL(pasemi_dma_stop_chan);
+ 
+-/* pasemi_dma_alloc_buf - Allocate a buffer to use for DMA
+- * @chan: Channel to allocate for
+- * @size: Size of buffer in bytes
+- * @handle: DMA handle
+- *
+- * Allocate a buffer to be used by the DMA engine for read/write,
+- * similar to dma_alloc_coherent().
+- *
+- * Returns the virtual address of the buffer, or NULL in case of failure.
+- */
+-void *pasemi_dma_alloc_buf(struct pasemi_dmachan *chan, int size,
+-			   dma_addr_t *handle)
+-{
+-	return dma_alloc_coherent(&dma_pdev->dev, size, handle, GFP_KERNEL);
+-}
+-EXPORT_SYMBOL(pasemi_dma_alloc_buf);
+-
+-/* pasemi_dma_free_buf - Free a buffer used for DMA
+- * @chan: Channel the buffer was allocated for
+- * @size: Size of buffer in bytes
+- * @handle: DMA handle
+- *
+- * Frees a previously allocated buffer.
+- */
+-void pasemi_dma_free_buf(struct pasemi_dmachan *chan, int size,
+-			 dma_addr_t *handle)
+-{
+-	dma_free_coherent(&dma_pdev->dev, size, handle, GFP_KERNEL);
+-}
+-EXPORT_SYMBOL(pasemi_dma_free_buf);
+-
+ /* pasemi_dma_alloc_flag - Allocate a flag (event) for channel synchronization
+  *
+  * Allocates a flag for use with channel synchronization (event descriptors).
+-- 
+2.53.0
 
-While you're at it, can you please correct the stale function names in
-the kernel-doc?
-(kmsan_vunmap_kernel_range_noflush -> kmsan_vunmap_range_noflush,
-kmsan_map_kernel_range_noflush -> kmsan_vmap_pages_range_noflush)
-
->   * @start: start of vunmapped range.
->   * @end:   end of vunmapped range.
-> + * @can_resched: whether the unmap walk may call cond_resched(); pass
-> + * false from atomic context.
-
-Optional: please indent "false" below "whether".
 
