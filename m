@@ -1,59 +1,80 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2422E606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 22:46:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C65606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed,  9 Dec 2026 23:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nv6wSzp1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5wljixm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jl9tB3Pb4z2xnh;
-	Thu, 10 Dec 2026 09:46:10 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796856370;
-	cv=none; b=BVhagGVFcEF7LQecPyibA3xsKIy7qJ+bF0i/6VCU5YLtBlXPrr1dFP73qGp0xFRGmC+wxlwiAeDIKcC8ZjQvmOMf15DZQG9QZsd9kt3lwbE4x/qawvuTGOBIFjs5Xq4/dYN98saay//FkWItDlhbCBNmk8dMH4jQRAwwmzplONW5ysWrE/DTpSKdVae3P+m8n8SuzCDGnLOuj99MyB7tHNIAl1VxriD3xcBn08lTcfMmo9FTcz14OTz0uiU6TaSR7jLAKNMVywS46+KDOg6kla56rNhO+a/8D4V3/RTPOLQOvs5E5uYAj4xwoSeNifxNRyejtPddYOcWsLfRMIOKjw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlBqR4dsYz2xwN;
+	Thu, 10 Dec 2026 10:28:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796858931;
+	cv=none; b=ZpoYYxlAVZaM/m9deYpf4+Bn2OvOC4U6f3lU5fbhj9qAK02dbJQNV6oUDx/GPZc6WzsY1vV0o+grjKM2tyqFe6hn+Qo0jP1FR+2pOuUtdTyANgnFVQtv/G75NAI7RbFF+Q6dI/aX1FLpIEvXxuBwE96s33mtx4Na1PRYSPHUn/GrCs0K/unGXjmMAKSQuZfpoL9jv+K8oQKqnMutEmMDXKA0PboaqibEJ4yr7b+dKy2TMbd6bHuvQp4KecEU3w2Z+lHn+G+z0rgSHeFSZ3+1dp4LSLxJ+iQ75aC510vmNx7QJ68M57pXVDRd9JXtQ0QE4fXGETVFw0INvEFyn3OGxA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796856370; c=relaxed/relaxed;
-	bh=beQ0+rXEMehN+1qQuwGmWmdGfy23ybXKpdt0nm2xSXw=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=VFLIGDN+JCQGLjdAeJF/e6M+er8U67KozMnaeKvA074UPXILAysmjVfZrVgybr2uuAdSHkJwYlrhL/WhH4tpGUdkXhva+JLJnX66pqzm0wOCfHx2GVXesrpdXoptCf1fOJDpG/QZGd61tTTBZMVBUgeh4SnvK3AJGVl9q4CLDdMZwhA0zwJMnz5EqBH7156yMZ7E1ebWLHjmr9jlVxC5bP1GFCI2p19frPbAzZjzsqn1fG+qXA0RlFZJvQdzfD5Vq4LB4jKzLp9TG8C9A6USUa8XE54eTP7f9baZmt2RJcV/ol27N+PFiOYwWRiNiaXVKRlYfPkh5XC7vcTSIQ3eAg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nv6wSzp1; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796858931; c=relaxed/relaxed;
+	bh=MuZn343Ofxtaf1cL5gFD+fAt9AZl7QVRu63AXv0Lkmk=;
+	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=kIltSaS6LToXz9jj3rSmcznM/IrQ8X8wziHU4NuSWP2nCi3HdNn/VKo6kJbG16xpNFoSwyFyPv60rK3BnMDozdCT1B2nUnnmEsDGKcCcZsW32Iw85suTN7BD79+QsQIlZlcvyBVaLp+0D6w/huKXhm1SrvJ/2XPzerSw+V/H1/uHwLyVWVldpYvatW+F3hYnSBBLJt7oTUv7Xovo4Utjy0sy4hfrpUFhxDf36HiBL8MizD1sVi61vDN4ScVf0KnfvIepAoXkHCXCkJ6pmO4760sdag9bz8RMjH7XwlHYdp/jfg/3vLF+rI3Y8dgMCRyPMXGX1mxoBRzkbtUOuTQOIQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5wljixm; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nv6wSzp1;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5wljixm;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jl9t93T6mz2xmV
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 09:46:09 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlBqQ1MjJz2xqv
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 10:28:50 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1AA99434AD;
-	Wed,  9 Dec 2026 22:46:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8311F0092B;
-	Wed,  9 Dec 2026 22:46:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id ABBD7600CF;
+	Wed,  9 Dec 2026 23:28:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D4C1F0092B;
+	Wed,  9 Dec 2026 23:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796856367;
-	bh=beQ0+rXEMehN+1qQuwGmWmdGfy23ybXKpdt0nm2xSXw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nv6wSzp1X4Z+z21NYzQE+cs/SanR7bL1DnZmU2BGFs3oAgJyzUGb5ZEO4BL+zsue/
-	 r7KediaEJTqm4DfjOQqWIj2zL6QZABP0W17X+VxroyYmHIKWuqMfNQ0A5Gt4EP+beC
-	 C399wTa9FN5eDx9eUBgnnG9Tg7cDfXzVtd/Zx/EwwKQSWnqGQwguyY/OcMY07uAqji
-	 P12wzlclsaRKPSHLi3Wo7y8r1lqSUW9YVRCSQaFvD3UwtLuahbPEPJQhOXC2rbbN1V
-	 nGtD45o+lE8yCFWobWHutokmvUbno+3nC7n9+dLOZYeNLcdpk3gmr+Qd4OOzliDHlx
-	 l33fV1hNdmghA==
-Date: Wed, 9 Dec 2026 23:46:01 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-	chleroy@kernel.org, geoff@infradead.org,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] powerpc/boot: avoid overflowing the bootwrapper printf
- buffer with bootargs
-Message-ID: <axnaKV4FVPRtEQ6W@kernel.org>
-References: <20260401160312.88459-1-pengpeng@iscas.ac.cn>
+	s=k20260515; t=1796858927;
+	bh=MuZn343Ofxtaf1cL5gFD+fAt9AZl7QVRu63AXv0Lkmk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=S5wljixmG7sruGC7Ux/QRvXWw29NwwbcQifp1MHb45Ig52MJ2ayhwBhSbSpFdp6jW
+	 1qIlAfxMF+rFrmKDmPJQecHQYaLSlxOkyIm39OxW2YColL4RT5dwc2KsjVN4vR+S/V
+	 t/cLlNLqgjfJkLku7RkHdAB1Dud5T9zW6pqsW/tnK/a7W4PKpRWPEuTXLaVRdrapSI
+	 YPlicF6YhpzCzkFovfbPpFH4nOCKrCFMz08eESV0uMkjXZxTo3F7gDInZfMYhXnhPj
+	 2Fze5W5Iq/FX/WPPBnfBhxGaZ12QKTKHrUiz44paYjgdqBxsBDa0i3PykJAkzavtkU
+	 hppSZS4sX2grA==
+Date: Wed, 9 Dec 2026 23:28:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 01/22] ACPI: APEI: GHES: wait for RCU readers before
+ unmapping
+Message-ID: <20261209232832.2b13afe6@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-1-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-1-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -67,68 +88,72 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260401160312.88459-1-pengpeng@iscas.ac.cn>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pengpeng,
+On Thu, 03 Dec 2026 13:40:06 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-On Thu, Apr 02, 2026 at 12:03:12AM +0800, Pengpeng Hou wrote:
-> The bootwrapper printf path formats strings through a fixed 1024-byte
-> scratch buffer in arch/powerpc/boot/stdio.c.
+> ghes_has_active_errors() walks the SEA and NMI source lists under RCU
+> and reads the mapped error status register for each source. The
+> corresponding removal paths delete the source from the list, but unmap
+> the register before waiting for existing RCU readers.
 > 
-> Both prep_cmdline() in main.c and ps3.c print the full bootargs string
-> with a %s conversion even though the command line buffer itself is 2048
-> bytes. A long firmware-provided or built-in command line can therefore
-> overrun the bootwrapper printf staging buffer while the kernel is still
-> starting.
+> A reader that obtained the source before list_del_rcu() can therefore
+> dereference the mapping after it has been released. Keep the mapping
+> valid until synchronize_rcu() has drained those readers.
 > 
-> Print the command line through console_ops.write() in bounded chunks
-> instead of passing it to printf() as a single %s argument.
-> 
-> Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
+> Fixes: f2edc1fb9c81 ("ACPI: APEI: GHES: Improve ghes_notify_nmi() status check")
+> Fixes: b73cf7eaa6ee ("ACPI: APEI: GHES: Improve ghes_notify_sea() status check")
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+Looks like a correct fix to me.
+
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+
 > ---
->  arch/powerpc/boot/main.c | 12 +++++++++++-
->  arch/powerpc/boot/ps3.c  | 12 +++++++++++-
->  2 files changed, 22 insertions(+), 2 deletions(-)
+>  drivers/acpi/apei/ghes.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 > 
-> diff --git a/arch/powerpc/boot/main.c b/arch/powerpc/boot/main.c
-> [...]
-> @@ -207,7 +217,7 @@ static void prep_cmdline(void *chosen)
->  	if (cmdline[0] == '\0')
->  		getprop(chosen, "bootargs", cmdline, BOOT_COMMAND_LINE_SIZE-1);
+> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+> index 5d888c82efea..18dc77491277 100644
+> --- a/drivers/acpi/apei/ghes.c
+> +++ b/drivers/acpi/apei/ghes.c
+> @@ -1598,8 +1598,10 @@ static void ghes_sea_remove(struct ghes *ghes)
+>  	mutex_lock(&ghes_list_mutex);
+>  	list_del_rcu(&ghes->list);
+>  	mutex_unlock(&ghes_list_mutex);
+> -	ghes_unmap_error_status(ghes);
+> +
+> +	/* Wait for RCU readers before unmapping the error status. */
+>  	synchronize_rcu();
+> +	ghes_unmap_error_status(ghes);
+>  }
+>  #else /* CONFIG_ACPI_APEI_SEA */
+>  static inline int ghes_sea_add(struct ghes *ghes) { return -EINVAL; }
+> @@ -1660,13 +1662,12 @@ static void ghes_nmi_remove(struct ghes *ghes)
+>  		unregister_nmi_handler(NMI_LOCAL, "ghes");
+>  	mutex_unlock(&ghes_list_mutex);
 >  
-> -	printf("\n\rLinux/PowerPC load: %s", cmdline);
-> +	print_cmdline("\n\rLinux/PowerPC load: ", "");
->  
->  	/* If possible, edit the command line */
->  	if (console_ops.edit_cmdline && getline_timeout)
+> -	ghes_unmap_error_status(ghes);
+> -
+>  	/*
+>  	 * To synchronize with NMI handler, ghes can only be
+>  	 * freed after NMI handler finishes.
+>  	 */
+>  	synchronize_rcu();
+> +	ghes_unmap_error_status(ghes);
+>  }
+>  #else /* CONFIG_HAVE_ACPI_APEI_NMI */
+>  static inline int ghes_nmi_add(struct ghes *ghes) { return -EINVAL; }
+> 
 
-The overflow is real, but this is the helper's only caller in main.c and
-it passes an empty suffix. I'd write the command line directly to the
-console as follows:
-
--       printf("\n\rLinux/PowerPC load: %s", cmdline);
-+       printf("\n\rLinux/PowerPC load: ");
-+       if (console_ops.write && cmdline[0])
-+               console_ops.write(cmdline, strlen(cmdline));
-
-> diff --git a/arch/powerpc/boot/ps3.c b/arch/powerpc/boot/ps3.c
-
-On PS3, the console write callback is empty, so the printf() calls don't
-print anything. I recently sent a patch that removes the dead printf()
-calls from the bootwrapper:
-
-https://lore.kernel.org/r/20261105152737.359236-2-blum@kernel.org/
-
-If that lands before yours, you can drop the PS3 hunk.
-
-Thanks,
-Thorsten
 
