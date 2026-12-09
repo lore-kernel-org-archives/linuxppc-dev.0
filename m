@@ -1,49 +1,63 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A035E606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 11:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0920606A680
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 11:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PMH/KrPO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/y89skj
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlVw84VF8z2ygn;
-	Thu, 10 Dec 2026 22:34:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::49"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796902440;
-	cv=none; b=j6Ge8ktzgzijzk51UKyy5HeyBaZCOra0GoWfHbi2HqgBLH05QG6g3aylSOJce+Bt5kDwXbB8lUNzzEbrEXShIHWfmdrxSZDBtEuPEUq8xQFhYSfUUlcndb9Ise012JudTwRoNEokhyZgyvv+M/M/jiH8peMriC1x/n7cIGRdBEaHGNldtrg8TsBqNOeSjZFdQNOiFhSMiPMnK0FvIcCubzpCsNWUMvHlZSgToPdHKkWAAluMx4XW0yf7aR3+WH8KbWVIvb2JEjaDeMR3H+c8duONycVge1Z13QAzKKhWdM3ZDfefLSXuVpi7DPgQ7UqjqZ1TyaDdsH8K3sHZ98luFA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlVzQ3rBGz30TQ;
+	Thu, 10 Dec 2026 22:36:50 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796902610;
+	cv=none; b=T8bm3orqj9q+6T3etLcWLzeyvbxXCsbyEW5Nnr0gRpT1HBJ0fQB7L1/XAKGd6kMGIVkSwTR5i7bI9qV8EX+h6w5rILAC5FnXgv4uq76NCuOV7tjuUENsGf4aOWPgVG8tSIspPfwOdrYqf4gLZxKTueTkL95xltqx++lS5oo//jTOG/rpyqLYamKf7tVYYJElYH8+9GRv9IGuOG4FoKc2YxKXnmnw+el7uXh5vbKDcq3pGiWiVcQPOwZdqo28IwdLbymh/5SiivUC2KcHEfjchTNxJrMaVYUfwxIAyIejQx4F3k959UysARuSSlqIlNIlMhqT+kFuTJlpUzfTfDbEUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796902440; c=relaxed/relaxed;
-	bh=10yjlOeQKYb2T/88GmJ0Qr7pAtMOFSrGiWUgI5A2Ufg=;
-	h=Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Message-Id:References:To; b=nTkPbKF+UIR2KnI+B0fC4p2eEMl6Y+bMlKQH4dpca0Ua00CpHHbblPD+4VBml193yehiaqbVY9YXTFnbrRUAU2IOQJmUWrxDGC+TF2GmOgb3HFncFLXVhucJmJIPykDnZp7OUloQpTT/EbgOiRAeBVnrNr+TSUz2m1vCUVkEq8NAWbzUo+wsEW7f1TFZTbmnXD8l1d9QXYXLWW+5popmyRHUYyKPulUi6fquwUV67mnnNmnXb7T4TKmUGjNPwhI48Ahmj3KKRuVbneFeFfr+DMubCevZlXOjpMmjOmc68FHdGJtCyjvqmqLtswUm645aPv8anvZijBaV5iWlxB/v8Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PMH/KrPO; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::49; helo=mta1.migadu.com; envelope-from=muchun.song@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	t=1796902610; c=relaxed/relaxed;
+	bh=D/loiDVQ8oaElf0ZEUPeJ3Mf/J9vnzKUHcZHqdsIhNc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=lSTwNNshtbIS3yve8qYj46ZjZK//ml55r0/NEqROuReb7nayZnRZVa/GKLtrZrsUui7ym+y5I1Z/R6A3wuO+2PWIDgr8JWHFO2SkxgOxIL/O1/yeaLY2thsnxsX9qUmoM/CH9GcAETf53JDTJXgWTUNhZafXiJ6tH4J3/JKiRlAnaNZ0XAES9Y2DJxrolVJ5pK3FplvYW9G4o/+Z+Mm7zAbKbts8qwqAmmsEBnMw6IBzh51wlY4hCd+APh2z7Wa/sM23lC7HHO/fFD67FfyWvuZswRRXVfK57SC0BPNSZehCcxC7n/SFPCTk1LiR/M5WR3jnsB00P2glZw+ztJMYjw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/y89skj; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PMH/KrPO;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/y89skj;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::49; helo=mta1.migadu.com; envelope-from=muchun.song@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta1.migadu.com (out-73.mta1.migadu.com [IPv6:2001:41d0:203:375::49])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlVw50Nfdz2yXj
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 22:33:54 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=ofKi4DqORpGZ5R5mxWUqBOvWj6P+gkLAuBpO9T2UTqM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796902415; v=1; x=1797507215;
- b=PMH/KrPO993fCc2fQbdiSY3VH2DbH2DC5fqVGyMsMnMYkgThNta0ypoDD5RN1phcnoGFd39o
- Pl2n3RwJEnsmRKUpFHG+GaKlVxevWPjKw6evXtWC+w0ZmRaCaMOw+CgxoGO2DZJsJBitFuZ49qo
- H+i+AIRTxEr+ZH6pfWl+lhBg=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id b9b9f884ad27ffb6;
-	Thu, 10 Dec 2026 11:33:34 +0000
-X-Mizu-Trace-ID: b9b9f884ad27ffb6
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlVzP6gQJz2yhY
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 22:36:49 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7051E41170;
+	Thu, 10 Dec 2026 11:36:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B4B1F00A04;
+	Thu, 10 Dec 2026 11:36:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796902607;
+	bh=D/loiDVQ8oaElf0ZEUPeJ3Mf/J9vnzKUHcZHqdsIhNc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=A/y89skjPN3PVfRIGTZ5QKCO+srxyMJCeksyDw/cqPM4DcZeJuxFpfdPabRLyQph1
+	 PGYYzYyJMRrJDVFBaPtxlKmi8QuxwnFHwHWF3Ylk1pz76VxO8HCTHQWNSExwHExmcH
+	 pemfA5mjylokR6Brv3/scI0Lee+qJiYdPPIiO+VLrA01YXE93NOkPJBt8RaKrAQBVt
+	 PeR0h9Q3IlVxU5UJE8WlTmcO2VBLujsx3iA9jZhMdjZoW0mbOzZjtdpNIkS6hPcPXt
+	 sbIYzIq3o5GsZrKDif1LcLmQo7WYJ14PgF2/uOI0pUm5jOeVjiBEHfQvnayLh8L8zJ
+	 HheYR1T4SiGpw==
+From: Mark Brown <broonie@kernel.org>
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Cosmin-Gabriel Samoila <cosmin.samoila@nxp.com>, 
+ linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ shengjiu.wang@oss.nxp.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+In-Reply-To: <20261203031044.2079126-1-shengjiu.wang@oss.nxp.com>
+References: <20261203031044.2079126-1-shengjiu.wang@oss.nxp.com>
+Subject: Re: [PATCH] ASoC: fsl_easrc: check interrupt status read errors
+Message-Id: <179685731868.65207.5458127005660147510.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:01:58 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -56,132 +70,55 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 0/7] mm: Generalize HVO vmemmap population
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <5wx1v9aj.ritesh.list@gmail.com>
-Date: Thu, 10 Dec 2026 19:33:18 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Muchun Song <songmuchun@bytedance.com>,
- Mike Rapoport <rppt@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- David Hildenbrand <david@kernel.org>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
- Pavithra Prakash <pavrampu@linux.ibm.com>,
- Lance Yang <lance.yang@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>,
- linux-mm@kvack.org,
- linuxppc-dev@lists.ozlabs.org,
- Chris Down <chris@chrisdown.name>,
- Alison Schofield <alison.schofield@intel.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <1E705344-0E1D-41C5-8A95-6D7A658C1959@linux.dev>
-References: <20261205032627.4745-1-songmuchun@bytedance.com>
- <20261209215512.dab363645ef8b957c52b845f@linux-foundation.org>
- <5wx1v9aj.ritesh.list@gmail.com>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=jRH02JYkdpu727VL7q5K4/EL5SwEC2gzcmXrix8aAJc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKl+k6nWtq6HzvEU+x2snbeiaLa9pNWh3fcvDVTIfntS
+ t5jCU62HaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIcjAjw3+dB9xeW8ucnCfx
+ nlzjebetSlSiU2Fv6I2VAgde27/wNmL4H/Niz53+rs6gJPmO7rC5VZuqdc5zefk+n/OCi1fKx9i
+ QAwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 03 Dec 2026 11:10:44 +0800, shengjiu.wang@oss.nxp.com wrote:
+> ASoC: fsl_easrc: check interrupt status read errors
 
+Applied to
 
-> On Dec 10, 2026, at 16:17, Ritesh Harjani (IBM) =
-<ritesh.list@gmail.com> wrote:
->=20
-> Andrew Morton <akpm@linux-foundation.org> writes:
->=20
->> On Sat,  5 Dec 2026 11:26:20 +0800 Muchun Song =
-<songmuchun@bytedance.com> wrote:
->>=20
->>> PowerPC radix currently uses a private HVO vmemmap population path =
-because
->>> the generic path lacks several properties it requires. This =
-duplicates the
->>> generic sparse-vmemmap page-table walk even though the HVO layout =
-itself
->>> does not require architecture-specific handling.
->>>=20
->>> First, PowerPC uses the regular page-table allocators for runtime =
-vmemmap
->>> tables, while the generic path uses vmemmap_alloc_block() for =
-intermediate
->>> tables, bypassing the normal page-table constructor and destructor
->>> lifecycle.
->>>=20
->>> Second, with 64 KiB base pages, multiple sparsemem sections can =
-share one
->>> vmemmap PTE. The generic HVO path rejects an existing PTE even when =
-it maps
->>> the expected shared tail page.
->>>=20
->>> Third, a PMD-sized vmemmap mapping can also span multiple sections. =
-An
->>> HVO-capable section can therefore encounter an ordinary mapping =
-created
->>> for a neighboring section. The generic path rejects it instead of =
-reusing
->>> it and disabling HVO for the current section.
->>>=20
->>> Fourth, the HVO path maps the vmemmap with PTEs, and PowerPC needs a
->>> ptesync once they are set. Its radix__vmemmap_pte_populate() issued =
-one
->>> for every PTE, while the generic vmemmap_pte_populate() did not. The
->>> generic path now calls flush_cache_vmap() after population, which is =
-a
->>> ptesync on PowerPC, so the per-PTE ptesync can be removed.
->>>=20
->>> This series removes these restrictions. Patches 1 and 2 address the =
-first
->>> issue, patch 3 the second, patch 4 the third, and patch 5 the =
-fourth.
->>=20
->> Tested, thanks.  tl;dr: I tried hard but couldn't break it.
->>=20
->=20
-> Hi Andrew,
->=20
-> Last week I was on a week-long work trip and and have only now caught =
-up
-> on my review backlog. As you may know - I have worked with Muchun in =
-the
-> past on reviewing & testing the powerpc MM side of these changes.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Yeah, your reviewing & testing is really helpful.
+Thanks!
 
->=20
-> Please note that I do intend to go through this series to review and
-> test it on our internal PowerPC systems.
-> I hope we still have time for this?
+[1/1] ASoC: fsl_easrc: check interrupt status read errors
+      https://git.kernel.org/broonie/sound/c/96672158b759
 
-Merging into the MM branch doesn't mean this is the final version; it's =
-just
-for testing. Feel free to run your tests, and if you run into any =
-issues, I'll
-push a new version to fix them.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
 Thanks,
-Muchun
-
->=20
-> Just a small request - for such large changes affecting powerpc MM,
-> please feel free to nudge us (/me), in case if I have missed it. =
-Although
-> IIUC, a series landing in mm-unstable itself is a signal. But feel =
-free
-> to correct me about how the patches move through various MM trees, if =
-I
-> am mistaken here.
->=20
-> Thanks a lot for your help!
->=20
-> -ritesh
-
+Mark
 
 
