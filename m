@@ -2,82 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82662606A33F
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 07:02:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683A1606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 07:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=X98rtnfJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ThU8H9FT
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlNtT1nTQz2xqv;
-	Thu, 10 Dec 2026 18:02:09 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796886129;
-	cv=none; b=iqVv/x8nffpbKRV1GICIsZvwnSzsxkijn8L7kziFw8LtQd0W2MN5afBxqF4c7rdsvS5FV+CW5dTbMrcFeGwI4AJuya+AJRtiMpZMJcCo5LlzOmkO9OjBGr4sMW1wMqbGpq5qdST4efbTsIKJNBOV6/V332+6Qw9W/JCCF3hybFY7C0zgXyJurSe5ydmhTnfBBgB4Yh2NmJWOOl93sI0YSUd6AZGkzWX72sqZ/0hiTC39GI6bxa5g1wSEE4gNMZvMfILOtO+8ok1YkK+0mA0dkG8DAdHK6VcyiCCS9e52wcJ29cCXZ2Yww6ectKKP5BVs7U9NoZSUFq0yYh5pe5ANDA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlPFd0dcYz2xqL;
+	Thu, 10 Dec 2026 18:18:45 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::d0"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796887124;
+	cv=none; b=Ac+AjzS998DnC1Ah/0yD6/+BBV1FOhB0eZ/O4F9rSl2gQ9t++pIDtv+u5SnvIXgAvDFSUMPpVtZHPDipHKX3v74N8B6Ym1JAVL6dbXeTAiMJEkhaL2qgpdZ4KkrEq3lVA27IERfF2znPJ9JW9zmALyXUvIdTYvATtYxHkT0/5U8hJszpmT0FbKnCgDbKVIT2zMGubunOIrjjMfuLdyPxTEkS7C9/PjF4qynKbDzCInCVE71LrqNFXu4e27UhhQiFrHLTslnZx+wVXh086SzMK9xEjpfrduz0u3VsY0HPR2kMZuJHqsOJfQmcistRnDCHtSn9TyweGRlOEFKVSe2+EQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796886129; c=relaxed/relaxed;
-	bh=QiHOW5Jt+x16XC2ieaF+HYeJ41/SzRp+5l4DPziGP6s=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=VBL34x0p1RB1716LMAnmNh29qRvlHejibdRTlREHcVqGt0Iy0Wl0Xtx5m2s9Z2v57cTJPJ1KD0hvaMQgGvLPLy1LWcmrFK9LY4qlg/kEv1/Q7Ujn1RUsa9syA1PQl4E6r1ZF+QKIlR6sgfmzOOuJBxlMBv2bctS0KmoiezJW/uaIR0OJu5lVYwUre8oXnoiJ7D04zYbIw+dabV3IA4cGSVmkI6BHBGWlf8Huxlo2LeBYcZOw/0+myxA5mdahln9e6GJ6rtbGx7/P4oE5M1QHZDYsonb2YFC32wrCNOAQISXT3x+lIC18l4v8zIOooz6jFLsFp2kCCa0sRn6VIjrfkg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=X98rtnfJ; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1796887124; c=relaxed/relaxed;
+	bh=oGNEruStR4G3LX2VL4DkPS5XsS90NX5kS9UCmdj/rlo=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=IKQsMcEJ+GXBWeJ/vsOWCztDzMxETvDaw0D8rEIBcWmc5taTN/jpl+2cqCLbomOv642PtEtwxZZnHmDipy0Bf4Z3mI+hv6s25aYU92M7INu3aZxDZ9DLoMSalyLWuMx4zPolXyTNGTUGMiresmWfnKCDPSW0LsKOhMjBS3srv4tk1mLZckMgJ9cBA9fBgPrbzaOL3tqm/YUYLc0gZzm7VxDjB7CSd8rvMRsRxNQYldKmUQxHbTvAhTC33PSF9cESXlHdp54NfWVz+Tu9pLsFzX2xkOvRuuQXw3dKo6FbJjN10CCeuzNRMkgC47a3RtxbRuL5busL9lAH9RnzI/bGsg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ThU8H9FT; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::d0; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=X98rtnfJ;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ThU8H9FT;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::d0; helo=mta1.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta1.migadu.com (out-208.mta1.migadu.com [IPv6:2001:41d0:203:375::d0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlNtS2q3Fz2xnW
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 18:02:08 +1100 (AEDT)
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9MuePu3494977;
-	Thu, 10 Dec 2026 06:59:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=QiHOW5
-	Jt+x16XC2ieaF+HYeJ41/SzRp+5l4DPziGP6s=; b=X98rtnfJF/NwosKai2q2+A
-	/4CcAIyPTxvtH2v7YE/AgSQyn73h+qZaudeE2t+eLU5Gdatsaor/V0lhDF5UALqh
-	CLbvUtau2Nj2YPeT8cpkbB6LJcM64mXfl17PTJ63QIfDhkkeHf8hrfhDjjyERuEC
-	UEFNvjcxm5Gg2M1lpZP6m23r+eqeQMAq6YD576A3sp8/OcCTDpRmsOH7Wm5ESWaa
-	UeSH/yXPT59jpsRfg9VLW7GGD/qeJd3f/3i4f/cfgcSW5dR3kaslacgjSZNjwtXf
-	gGFhz5G4z/WLZk9Zf09x5iFCjm7Zs2BW74gPdhls/xsZlRUR0g/2LnqoG/otDeNg
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qmdtf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 06:59:56 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA22QNU3523609;
-	Thu, 10 Dec 2026 06:59:55 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxurtmu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 06:59:55 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA6x1r629098728
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 06:59:01 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 70B2C5805C;
-	Thu, 10 Dec 2026 06:59:54 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7DEEC58058;
-	Thu, 10 Dec 2026 06:59:48 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.115.185])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 06:59:48 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: npiggin@gmail.com, mpe@ellerman.id.au, chleroy@kernel.org,
-        ritesh.list@gmail.com, sshegde@linux.ibm.com, hollisb@us.ibm.com,
-        avi@redhat.com, yu.liu@freescale.com,
-        Haoxiang Li <haoxiang_li2024@163.com>
-Cc: kvm@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH] KVM: PPC: Fix a memory leak in kvmppc_e500_init()
-Date: Thu, 10 Dec 2026 12:29:46 +0530
-Message-ID: <179688591764.472712.9149717183997824807.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202091701.9062-1-haoxiang_li2024@163.com>
-References: <20261202091701.9062-1-haoxiang_li2024@163.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlPFX2fZLz2xnW
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 18:18:38 +1100 (AEDT)
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+DKIM-Signature: a=rsa-sha256; bh=PYmAyqyPRFQfrO/XAqV94Am8rNNzMmsomYG899b/n2w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796887098; v=1; x=1797491898;
+ b=ThU8H9FTnUNqg4MnWrvPu60eQwi3lK9I8YPypOzelY0cbCwBjvbITbhhPfZi8ewH3PxEda0k
+ S2cWZhA0lUIlSRZ0V61FrRzyU3BD+WqIpmhp8Yr2Ttz3I1/6tFkjiVu7muCPokk9ZqRjGs1U7K9
+ M4q6RoWzn8qjIcnJzJif3Nug=
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+Received: by smtp.migadu.com with ESMTPS id ba70d2869575fa7d;
+	Thu, 10 Dec 2026 07:18:18 +0000
+X-Mizu-Trace-ID: ba70d2869575fa7d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <405ea098-b9c7-4c8c-98c9-fd864c5398ca@linux.dev>
+Date: Thu, 10 Dec 2026 15:18:13 +0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -91,56 +57,134 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 02/10] mm/kmsan: undo the shadow mapping when the
+ origin mapping fails
+To: Alexander Potapenko <glider@google.com>,
+ Suren Baghdasaryan <surenb@google.com>
+Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Marco Elver <elver@google.com>,
+ Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261203092728.157806-1-hao.ge@linux.dev>
+ <20261203092728.157806-3-hao.ge@linux.dev>
+ <CAG_fn=Xde25JscXTXTMjMAOKJySOtUFGYxeYJdhEtngq_Tax5g@mail.gmail.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <CAG_fn=Xde25JscXTXTMjMAOKJySOtUFGYxeYJdhEtngq_Tax5g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: 5hf8HmyRho0sjt43kEKSHl_cJsq-Jrey
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyNyBTYWx0ZWRfX9OxmO5+5tR9R
- SwYaWhwyCEVhGXVXVt2rlffudnOzWu2evjTsY4VoZEpQfFT0Iu0qrSf/hIXFzPBB1wJY4vmrsLH
- 9IcdIKjGNeOEZtlu4vtUA8wt8RxcxqjPrYaZkHPB8fSqLKZ3dKXL1R1bEKCgzZrJGLHQu5kfBXi
- aSj4UJzoSg9GeHk5yWMUsj+PwhebwNnYyN0gUQ9EsVqy6HmSsyUPpPGEsWKv6cOx3qtCKq5BKUl
- UcwDQvGnHOGURCdPJxKyaOIdmVg/+MQWuX9EFcouh1kDKm47d1S/QEKouXcgLuF5jXp5r5v/Njp
- QVljKZuv9EK9q7381k7DnvlThfcZE9x3s7zBXDO/KNbU8VSNcEaDXX+L5HDZN02QAVrtckzIhmO
- ISPkFAm7SciKt3cdhUuz1/Wcg9gh8oLb7ApM50UFS/QGPjcv9dJyuISEdON/7aeo3S/XboC2EuH
- JE/a0IFkB5KsSKcg53w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyNyBTYWx0ZWRfX13rs/URja05L
- QpY7kM7WJnUt6BFkt0u8X+KtmJLrhOEeYqj0VZL9kPoRgzMMqyMLRTg7oseCj6nEez+8SzNSm2L
- 7Xsv4XB67QrCmGYXAsxhU4j5fDQDjko=
-X-Proofpoint-GUID: 53c-p0TA0UkAeSAePPPkYCiMZiJP_clK
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1a4dec cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=kXUi7gpmu497MhX9SfUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100027
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 17:17:01 +0800, Haoxiang Li wrote:
-> kvmppc_booke_init() allocates pages for the Book E exception
-> handlers. If the kvm_init() call fails, kvmppc_e500_init()
-> returns without freeing those pages. Free the pages on this
-> error path.
+Hi Alexander and Suren
+
+Thanks a lot for both of your guidance. I've learned a lot.
+
+On 2026/12/10 00:59, Alexander Potapenko wrote:
+> On Thu, Dec 3, 2026 at 10:27 AM Hao Ge <hao.ge@linux.dev> wrote:
 > 
+> Hi Hao,
 > 
+> To confirm Suren's reply on the v5 thread, skipping the metadata TLB
+> flush in kmsan_vunmap_range_noflush() on the lazy-purge path is
+> intentional. Vmalloc shadow/origin pages are permanent per-page
+> metadata (we do carve them out), and kmsan_vmap_pages_range_noflush()
+> flushes both metadata ranges at map time.
+> (FWIW, kmsan_ioremap_page_range() is missing a matching post-map TLB
+> flush when ioremap reuses a lazily freed vmalloc VA after a small
+> INVLPG purge; feel free to send a separate follow-up patch for that if
+> you'd like, no need to add it to this series.)
+>
 
-Applied to powerpc/next.
+Sorry Suren, my bad. I just realized I missed replying to your insightful mail.
 
-[1/1] KVM: PPC: Fix a memory leak in kvmppc_e500_init()
-      https://git.kernel.org/powerpc/c/b25681ba764f7a8761c25b0e1da995c24e1c4366
+I've done a walkthrough of the KMSAN code. I can confirm this is the
+case. KMSAN reserves and binds shadow and origin pages for each page
+once the buddy system takes over memory management. These pages are
+not managed by the buddy allocator, so they are neither allocated
+nor reclaimed. The allocator hooks just zero or poison their
+contents in sync with allocation and freeing of the corresponding
+page, and since the buddy allocator never hands these pages out, no
+other code can ever own them.
 
-cheers
+Back to our vmalloc example, when we call vmalloc, we map the
+underlying physical pages into the corresponding virtual address
+range. Likewise, we also reserve shadow and origin address space
+for the vmalloc region, and we use kmsan_vmap_pages_range_noflush()
+to map the shadow and origin address ranges for the vmalloc virtual
+range onto the shadow and origin physical pages of those underlying
+pages.
+
+I also tried to think of the worst case here. After vfree, the
+underlying page goes back to the buddy allocator, somebody else
+gets it and uses it through the linear map. We clear the metadata
+PTEs together with the main ones, but we do not flush the metadata
+TLB, so some CPU may still hold the old translations for the
+shadow/origin VAs. Now if a driver has a use-after-free and reads
+the freed vmalloc range on that CPU, its shadow lookup goes
+through the old translation and lands on the metadata pages of
+that page. Those pages are still the metadata of the same page,
+they are just serving the new owner now, so the load is just a
+misread. This does not affect subsequent UAF behaviour.
+
+So for KMSAN, flushing the TLB at reuse time is acceptable and safe from my
+perspective.
+
+Thanks again to both of you for helping me sort this out.
+
+Regarding the fix for kmsan_ioremap_page_range(), I'd be glad to
+take it. It's a good chance to solidify what I've just learned,
+but I'll get to it only after I wrap up my current patches.
+
+>> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
+>> the origin pages. If the second mapping fails, the first one is left
+>> mapped, and the callers do not roll it back. The next vmap of the
+>> same metadata range hits the stale PTEs again and fails with a
+>> WARN_ON() and -EBUSY in vmap_pages_pte_range().
+>>
+>> Undo the shadow mapping on that error path and flush the cache and the
+>> TLB for the shadow range.  The mapping may still be cached even though
+>> nothing accessed it, and Documentation/core-api/cachetlb.rst requires
+>> the cache flush to happen before the page table change and the TLB
+>> flush after it.
+>>
+>> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
+>> Cc: stable@vger.kernel.org
+> 
+> We need to consistently CC stable on all the dependencies.
+> I think it actually makes little sense for these patches, as KMSAN is
+> a debugging tool, but feel free to keep the CC.
+
+I will drop the Cc: stable tag in the next version.
+
+> 
+>> Suggested-by: Suren Baghdasaryan <surenb@google.com>
+>> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+> With the stable tag sorted out:
+> 
+> Acked-by: Alexander Potapenko <glider@google.com>
+
+Thanks.
+
+Thanks to you and Suren for helping me work through the KMSAN logic.
+I benefited a lot from this discussion.
+
+Thanks
+Best Regards
+Hao
+
 
