@@ -2,60 +2,67 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC466606A325
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 21:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF493606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 21:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql9fRcPi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1zEuH62
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlmSV2yTrz2xjP;
-	Fri, 11 Dec 2026 08:44:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlmW03dylz2xjP;
+	Fri, 11 Dec 2026 08:46:36 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796939066;
-	cv=none; b=Pb5rqp1yDST5AYQttdBjPri0s4GhEVYK8l8Rwg5ius7QZ4ebtYD4UFtI3dvKViEjwIZN5MSdiwR3DpFHATESZG/l3MPLjVYF3OH1p+sQOGoAHDjaD8ZJNCTmll4CiyxWlRl6MrXYw/AdSACoIROfaEmFCL1bnYLKhUxXEc9sHjHqMxUjvladU7Jaj69xNfyMw4CXmssI42uY0ppTz6Be+RmsScidLxs8vL1p29jzOPaHMSUZDkuuqLTMAZ51mOfUnkwlh9a2Idqvds1Zcj2w9psmYRMhxpzbZekZqFaaeSoAZfGYNrpgL0t+eZKP3JyxdEYqvEhXBfkW/pvcnO9oVg==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796939196;
+	cv=none; b=SDFGnL3RmiWzdTihr7ZivIDBiGeNop60ZV/yCsb15ecjPNtsSJFF/ofRN1XeGT+9vRpvMAfgFKbbGbAB6MVQlEypHRpuXVSW68rX13Ze/lZHdDZNMf58lZR2yCpPgXdGYGwtHCXEH0d+h1C4jLmPOY/6a8i8fJWNaD7527rJJ380EKuo6daD/xUT+cy0S3QGiz6ZegcdL3+enZY+X9EAvNOkVvYlmBxwqMDs05VOXEsGrDS6GbrfzRaG//yZ0tdyK0er/Zj/VdPTg9MIrkbXrz27oIIPpyM5pOmWx+R+0pBdcXZ1jln+vD9v0zYRvSLi8Y8RKj1d6EAq3Scc9/bAxA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796939066; c=relaxed/relaxed;
-	bh=64CQo3YKdKxDdLUt4kB0A90EvNK+5vVRk9Sdcd8YX5Q=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type; b=SoxOY7iDDpXRelASv17eRlVSKwlEa10Fk9OHOmWB51ngKJtzw6q0ABWE7rT7VUj4JFZ2iL3agLfcQjzD/wG5id9GqPv/pOcII0tUG37jOkvZjPZ7hbg6Eivv1vsN3ohycDTXSrwIM0kaIBzIQ31YtWknCmJ/lNsgJU0LEUvpfLD0t71yBzG9yHDQQxGLvhrlqL1y/6rBmLwNLle3bZQ+DTr/mfksNCYBfkrU8HrFLBZB5xqkiRxsu3S9yGNFNa4ozScZYQqsMBzwILxq2WOpOs+DNB1pFBi2sfLu097+fjNYm5bghLqbgqRhj4b3vbHgL+9/f86Jm5PfK+mWWAaSIw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql9fRcPi; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796939196; c=relaxed/relaxed;
+	bh=/HXw4ulMnCgnpplX/AywNZZL0oHQdNi9pEFipLmrI1E=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=nphmdOyuKn6UdoI3m+e3WwedBRXRWno8ZP9mlKe75V6puofxyPYua5fVp61Y9lqkhyFO7feOinndqKNltCKXP+D9Jsh2g6NP0YKAl8z5k076LfuCMoEdHfd289cu+3g/sFRFmXl/pwmFTduVwiU0fV82j7Yka5BQdmdxaXBFxe/qB4eIaXBPdZUxXEQCCzV9k9LtruHqO/H8EGgy/aUaMpqWlsWLDh+mJpes360p5EsdoS0y/v5jH6Sn52i5TTRlLs7zhAWVhFvjv7b2EZltzvWFo8kAcHjW0MlyEcM7WdmsY8s8aEKqT80R+caGjQTJ+ydWSU8p/TzOkaFpEUv9YQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1zEuH62; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql9fRcPi;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1zEuH62;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlmST5yysz2xjN
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 08:44:25 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlmVz4c9Hz2xjN
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 08:46:35 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D6A8943E62;
-	Thu, 10 Dec 2026 21:44:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DB31F0092B;
-	Thu, 10 Dec 2026 21:44:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EC386443DF;
+	Thu, 10 Dec 2026 21:46:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 133B81F0092B;
+	Thu, 10 Dec 2026 21:46:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796939063;
-	bh=64CQo3YKdKxDdLUt4kB0A90EvNK+5vVRk9Sdcd8YX5Q=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Ql9fRcPi9gCHcI+lB/FzEml90tNkIdkddeKcOtsN6i2tLoKvPmQsAWMZXqdB7mT0n
-	 UgEq05r/nrhmcNGWMursgoNkeBYDnyH1qynXOX+860/KzkLpIIkf3XGs/vnT7TiX8b
-	 R+3lXGfEiDAeC07rYYsjsCExGMj0GtjJ0k3rd/Jh8zlbIoRZr31LnXmCG7pu8CnoR4
-	 JtFWABoLy6pRR5TS82hQqbGzFFl4IJkZw5b2eyork368p6boqWkFy4vjzNeArfhf7o
-	 U2r55HtwZrhSARe6DuOk0VP5HXnM3XzLQK4GyrSgsv8EuAdYQMZJ+NDs8nPBnOYEqI
-	 oV4xOOdMumWGg==
-From: Mark Brown <broonie@kernel.org>
-To: shengjiu.wang@gmail.com, Xiubo.Lee@gmail.com, festevam@gmail.com, 
- nicoleotsuka@gmail.com, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- shengjiu.wang@oss.nxp.com
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-In-Reply-To: <20261210020957.2465166-1-shengjiu.wang@oss.nxp.com>
-References: <20261210020957.2465166-1-shengjiu.wang@oss.nxp.com>
-Subject: Re: [PATCH] ASoC: fsl_sai: Enter cache-only mode before disabling
- clocks
-Message-Id: <179692980484.176092.14732964597555037883.b4-ty@b4>
-Date: Thu, 10 Dec 2026 19:10:04 +0000
+	s=k20260515; t=1796939193;
+	bh=/HXw4ulMnCgnpplX/AywNZZL0oHQdNi9pEFipLmrI1E=;
+	h=From:To:Cc:Subject:Date;
+	b=D1zEuH62zv+LLaB4HQQ22juCjJ1tJesTRoIeM/xhbSPfz70pjmuZMH0EouzVjVvFQ
+	 6fSMx4mXMjHJQTQUV/WNI71gE0lAN52EaW3qqXHVJKyVi4BTw6B4bcYgx7mSk9SfpY
+	 pT6fcJeAklhGff22Un0Eg3nsNsj53QbPtM5kUFhawk+2+H4Q5QJfwPAqHHT+7fV6cU
+	 nlfT9WhU6VmXqIkaWKo7cbV15ML6zvzTBuzwt0jN2o0KJ1lExLqk8TA5eSCqwduIfX
+	 qWDp+htn/RAWBI5WELFRouLda0ckotHeFs3sQ0JLK5CHyTO/qAKphhvqdGK09e4Eea
+	 R6sF0RF5I/c8A==
+From: Thorsten Blum <blum@kernel.org>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Nicolas Schier <nsc@kernel.org>,
+	Thomas Huth <thuth@redhat.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Helge Deller <deller@gmx.de>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Masahiro Yamada <yamada.masahiro@socionext.com>
+Cc: linuxppc-dev@lists.ozlabs.org,
+	Thorsten Blum <blum@kernel.org>,
+	Andrew Delgadillo <adelg@google.com>
+Subject: [PATCH] powerpc/boot: Avoid creating arch/powerpc/boot/arch and subdirs
+Date: Thu, 10 Dec 2026 22:46:22 +0100
+Message-ID: <20261210214621.85392-2-blum@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -69,53 +76,68 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1151; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EbcJa+/Nz6VtAomioUwJFxr91W6Qv2i537nTEEziVCc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlZU0MOvesP8/j8P1gvuE0bt+dK9rXVPRzvO55wyvQr
- bR6yb1rHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIQhXDPxuH8/Vlsv8kfFkq
- qzO+yJUvsEuedH9Srx9byMG5X+frcDIyzH8Xe2fvxKkesYws5RprrkiJ5W8P6z9mb7Pu8IIkD3M
- NfgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2454; i=blum@kernel.org; h=from:subject; bh=Z0rKb8nuUtnDMrITO9h7UrBLGQf9frzrj99IwPg1bSI=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNnSsmuZ41uOluw633Vukt/kzvRNFysvb/y5/p/pN4a/e wItAvKSOkpZGMS4GGTFFFkezPoxw7e0pnKTScROmDmsTCBDGLg4BWAizZ2MDIsdctzuOYvar/M1 VvrXEysxQSR1gvTXC45XtqyJ35nhqc7IsL48fZqvzk5116m+zg6x1cUTPLc01V97XGdybmbvsu0 arAA=
+X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 10:09:57 +0800, shengjiu.wang@oss.nxp.com wrote:
-> ASoC: fsl_sai: Enter cache-only mode before disabling clocks
+The boot Makefile includes $(obj)/ in its always-y entries. Kbuild adds
+the prefix again, creating an empty arch/powerpc/boot/arch/powerpc/boot
+directory.
 
-Applied to
+Use paths relative to $(obj) in always-y so Kbuild adds the prefix once.
+In wrapperbits, reuse hostprogs for the host tools and prefix both lists
+with $(obj)/. Prefix the always-y entries in extra-installed with
+$(DESTDIR)$(WRAPPER_OBJDIR)/.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+Fixes: 8a78756eb545 ("kbuild: create object directories simpler and faster")
+Reported-by: Andrew Delgadillo <adelg@google.com>
+Closes: https://lore.kernel.org/r/20210124223012.63762-1-adelg@google.com
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+---
+Andrew Delgadillo previously reported that mrproper doesn't clean up the
+directory and proposed removing it via clean-files [1]. This patch
+prevents the directory from being created, so [1] can be marked as
+superseded if this one is applied.
 
-Thanks!
+[1] https://lore.kernel.org/r/20210124223012.63762-1-adelg@google.com
 
-[1/1] ASoC: fsl_sai: Enter cache-only mode before disabling clocks
-      https://git.kernel.org/broonie/sound/c/c187bb58a2ca
+ arch/powerpc/boot/Makefile | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+diff --git a/arch/powerpc/boot/Makefile b/arch/powerpc/boot/Makefile
+index 7ee0fa2d3371..985ad459ee54 100644
+--- a/arch/powerpc/boot/Makefile
++++ b/arch/powerpc/boot/Makefile
+@@ -243,13 +243,13 @@ $(obj)/wrapper.a: $(obj-wlib) FORCE
+ hostprogs	:= addnote hack-coff mktree
+ 
+ targets		+= $(patsubst $(obj)/%,%,$(obj-boot) wrapper.a) zImage.lds
+-always-y	:= $(obj)/wrapper.a $(obj-plat) $(obj)/empty.o \
+-		   $(obj)/zImage.lds $(obj)/zImage.coff.lds $(obj)/zImage.ps3.lds
++always-y	:= wrapper.a $(patsubst $(obj)/%,%,$(obj-plat)) empty.o \
++			zImage.lds zImage.coff.lds zImage.ps3.lds
+ 
+ dtstree		:= $(src)/dts
+ 
+ wrapper		:= $(src)/wrapper
+-wrapperbits	:= $(always-y) $(addprefix $(obj)/,addnote hack-coff mktree) \
++wrapperbits	:= $(addprefix $(obj)/,$(always-y) $(hostprogs)) \
+ 			$(wrapper) FORCE
+ 
+ #############
+@@ -456,7 +456,7 @@ WRAPPER_DTSDIR := /usr/lib/kernel-wrapper/dts
+ WRAPPER_BINDIR := /usr/sbin
+ INSTALL := install
+ 
+-extra-installed		:= $(patsubst $(obj)/%, $(DESTDIR)$(WRAPPER_OBJDIR)/%, $(always-y))
++extra-installed		:= $(addprefix $(DESTDIR)$(WRAPPER_OBJDIR)/, $(always-y))
+ hostprogs-installed	:= $(patsubst %, $(DESTDIR)$(WRAPPER_BINDIR)/%, $(hostprogs))
+ wrapper-installed	:= $(DESTDIR)$(WRAPPER_BINDIR)/wrapper
+ dts-installed		:= $(patsubst $(dtstree)/%, $(DESTDIR)$(WRAPPER_DTSDIR)/%, $(wildcard $(dtstree)/*.dts))
 
