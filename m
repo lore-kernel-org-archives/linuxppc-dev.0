@@ -1,67 +1,56 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3B3606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 13:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07A1606A6B2
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 14:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jog74Bvu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9MQalNI
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlZ553zFBz3bVh;
-	Fri, 11 Dec 2026 00:56:57 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796911017;
-	cv=none; b=mChrmcV5sW89tfr0IVuwszjv5/b+knX5p4YcOXzR3S7tyQ6CJzcX1BsT/k9Huzqe6cwXhtid8wGKgITr9PuZv6lsnK9/SNHm/mpgVJEfTzNPyhRdymOsVfOT7Ou8MJIwcsgXjRkIKO7a6b36Tf5XR8yu+6SOo2G3zuPIgkqW+uUMBXoSq654S9Xui2SjNHOnCAGs0HTAB2HD1c/CFJ148L3YfotodcWPL3Qv3cAZFq5hciobGrFgOipFd9VKSwCgYNn3PMZu+BnKAENvjvF4rJnOYWfNMI4J6gB8arcdQWQnnKJVl7J4k+gb7s3oDgnwbpcDTzInutBgO4x4d5e/Hw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlZdZ3DWkz2xlh;
+	Fri, 11 Dec 2026 01:21:38 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796912498;
+	cv=none; b=fFXclBA/fEu24r37TdwhhRQ/zGTqn+Zux/4tBUa3RiS4/WUe4Ovm5hb1DcCF+QSG+pNd5BZb7kVbZQr+pnvSSugcGmwY8a6YUyBb53X+qapQrmqTztxAeufGp3p0huwRjIDjjjHr3TRwbUJUW4Y1u4kTgdPIc8uYZOk+RN4c9OGvMILcQPT/RLX4Q0h4tWLsXMXYsj4pgGUwScuxv/X10HdNZZEpxp5G7XKKYUFk/J7+pSBJJe9j8pmNjP1YzNdDoEWe2FPJdhBCteKKrqrVhlfFpRD56Wa59k7vo3dbkP3lMMqClvfmLlBJyGCgeKoYl63VgHkHx6dMNFmtCuSw0g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796911017; c=relaxed/relaxed;
-	bh=77hULErqUXTKZNVGl9zbIM8OQfFo5tFRMFFOYWx367Q=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=IHj/7lePj2K/CyaUn4LmHGAKv3W8E6lptcQd1VMjToloV3v2ZXsqMTQn6OwYtQB+FK2K7TDOBJI0m0x+Vrr/gteT1F+G3eLqLdJc5XjT67smNnd7fhafcD/y77nwdQlv7lX4i/K0PQcoQy6c6zAQ04qL6AUNMhJz0vG3RYxVadUpFemcTEsOqJUIFopK/mqXZRviVXgumm43d60aMtYcno7CGdMvFZjQIC6bk0fbWF8xzORBblyj0JFH/hLoWLWZtBQKpoz7xF/IMiZK8Ob0ois+8Wzmy/7LnjciIVBraenMQvVrV6mFgvPXdpdfwfSdsLxqCxXFTTYEMnsiflSiiQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jog74Bvu; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796912498; c=relaxed/relaxed;
+	bh=s5A0AgReUBavmaXPxaVdjhWUO09c0mtp2MZQLTo87mQ=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=IUaRNigV5J5Mxly6XkQCFdHPbGR7nYJSmf1iJG9BG/j/IGZVB1NoZpphiT3DTk+bx2sGfEaOE5X+2TGcKVN1JbUHoYhBPO5FjHQCwkVkK84a16Momwg5RVd3UyLroMUDgqZmZ0wyMWfW7Uv3HtcXypgR/t2+iAcZgbIoMpnQQFWs7Olg6zlTWXlViPJL3NaEbOzXQ9rJKMGc5gnW6Nt2DD6nOtFXnIXxPPrttX+Q+GMn5CMyhu7sX88bqAI42MqZCk6XHhYjumXkWPW9Ev4rNE2Qf5i2FinTd4/tgZT3vd2Tewp4KlUPnZFjoY97kyHXvPOgg+w1WZlnoM1+q0RZ+g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9MQalNI; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jog74Bvu;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9MQalNI;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlZ5505Jtz30Vn
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 00:56:57 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlZdY4FR2z2xLf
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 01:21:37 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 817E441E7C;
-	Thu, 10 Dec 2026 13:56:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24031F00936;
-	Thu, 10 Dec 2026 13:56:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EC00B618B8;
+	Thu, 10 Dec 2026 14:21:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841781F00A1E;
+	Thu, 10 Dec 2026 14:21:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911015;
-	bh=77hULErqUXTKZNVGl9zbIM8OQfFo5tFRMFFOYWx367Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jog74Bvu9Rw+J199qDE0AcaJ+Afo4Kbzh8FMG51ETtBg9e7SOqAf2M74DIYmpmZJ7
-	 YZrFTdpbZiYyZZm5ADIV4tAefnNw6brIaPUY1VV3l8/RhMSOOEs32syi3kZ5H9kZEU
-	 oOpYWGjlYGUpkfKZoiUc/yxgaol4NL5RKkyrdivTNb+4XD+s96hbu6O7RifzZx2+8s
-	 fDAzrUVO6FUcSyNq0yI5dF86B0Aw3WEjZqJgh2c/Cqp0ih4e7EvnSx9NhP00skZGif
-	 YKadH6P9MYt+xJxO5yEUWp9Znu5v2+e86BjcycGoL8xqYCV4a9ShbdBmArRN4SfKc8
-	 WrhnQo/o4em2A==
+	s=k20260515; t=1796912494;
+	bh=s5A0AgReUBavmaXPxaVdjhWUO09c0mtp2MZQLTo87mQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q9MQalNIEiRCpVrWvqrYdXfJaxa4jHQLSru284bHNCuYYCOE0TnB/eYqcJIVYkKN2
+	 yegr233r8hc/cZ/6rb15/1oV3U+lldKXuzIsDwCLYGGF6F1bZdJV+r+7gHfE/7fPjb
+	 cb4phSLs/lY9SH85jSVzTaP096ioTEAnDbUCTiBtJJH2GmcRZxVvbr9jO9bibVU9NC
+	 l3lrvLfggvw9PCmjC+Mt8O9w6uresgljrEz0fRAbfZbB/S2GBRDcO5gcfJTNx3qSDk
+	 0Z0uXLJ2/rCe9BpJu2fAZ4+pXV2ddEh2Wq83kMJiQJ6s1TF9rsbk9u05s8tdSyPY3J
+	 nA+aBtmvi9W9g==
+Date: Thu, 10 Dec 2026 15:21:30 +0100
 From: Thorsten Blum <blum@kernel.org>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Roese <sr@denx.de>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	Josh Boyer <jwboyer@linux.vnet.ibm.com>
-Cc: Thorsten Blum <blum@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 11/11] powerpc/44x: Ignore truncated PCIe bus-range
-Date: Thu, 10 Dec 2026 14:55:17 +0100
-Message-ID: <20261210135505.4738-24-blum@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210135505.4738-13-blum@kernel.org>
-References: <20261210135505.4738-13-blum@kernel.org>
+To: Denis Kirjanov <kirjanov@gmail.com>
+Cc: linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, mpe@ellerman.id.au
+Subject: Re: [PATCH] powerpc/powermac: Drop the unused debug macro
+Message-ID: <axq1aoaGgT2LJLY1@kernel.org>
+References: <20250125094651.70708-1-kirjanov@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -75,52 +64,30 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1548; i=blum@kernel.org; h=from:subject; bh=ypcjKLCUMBD9wr5ZXzo9o1uuxae/zher1TkN7Zg3rVg=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNlS6/1tE9w9KnjaQl4GT+5I/eiqsmV6bVGr4+8Poi11f qXTBF90lLIwiHExyIopsjyY9WOGb2lN5SaTiJ0wc1iZQIYwcHEKwES4vzH8Zp8dc+BI60T+pe7r rk4X2Mj57nrgiZB814WZWVkxcX4nNjD8s9jxpoGvXaNSk6GRRyHvYJZVNx+PvrnDjqN+i+ZMKzr ICwA=
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20250125094651.70708-1-kirjanov@gmail.com>
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ppc4xx_pciex_port_setup_hose() reads both bus-range cells without
-checking the property length. A truncated property can cause an
-out-of-bounds read.
+Hi Denis,
 
-Check the length before reading the cells. Warn and use the default bus
-range if the property is truncated.
+On Sat, Jan 25, 2025 at 04:46:51AM -0500, Denis Kirjanov wrote:
+> Drop the unused DBG macro
+> 
+> Signed-off-by: Denis Kirjanov <kirjanov@gmail.com>
+> ---
+>  arch/powerpc/platforms/powermac/feature.c | 8 --------
+>  arch/powerpc/platforms/powermac/smp.c     | 8 --------
+>  arch/powerpc/platforms/powermac/time.c    | 8 --------
+>  3 files changed, 24 deletions(-)
 
-Fixes: a2d2e1ec07a8 ("[POWERPC] 4xx: PLB to PCI Express support")
-Signed-off-by: Thorsten Blum <blum@kernel.org>
----
- arch/powerpc/platforms/44x/pci.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Reviewed-by: Thorsten Blum <blum@kernel.org>
 
-diff --git a/arch/powerpc/platforms/44x/pci.c b/arch/powerpc/platforms/44x/pci.c
-index 34f22d770f8e..66a100c4da52 100644
---- a/arch/powerpc/platforms/44x/pci.c
-+++ b/arch/powerpc/platforms/44x/pci.c
-@@ -1817,6 +1817,7 @@ static void __init ppc4xx_pciex_port_setup_hose(struct ppc4xx_pciex_port *port)
- 	struct pci_controller *hose = NULL;
- 	const int *bus_range;
- 	int primary, busses;
-+	int len;
- 	void __iomem *mbase = NULL, *cfg_data = NULL;
- 	const u32 *pval;
- 	u32 val;
-@@ -1825,7 +1826,11 @@ static void __init ppc4xx_pciex_port_setup_hose(struct ppc4xx_pciex_port *port)
- 	primary = of_property_read_bool(port->node, "primary");
- 
- 	/* Get bus range if any */
--	bus_range = of_get_property(port->node, "bus-range", NULL);
-+	bus_range = of_get_property(port->node, "bus-range", &len);
-+	if (bus_range && len < 2 * sizeof(*bus_range)) {
-+		pr_warn("%pOF: truncated bus-range, using default\n", port->node);
-+		bus_range = NULL;
-+	}
- 
- 	/* Allocate the host controller data structure */
- 	hose = pcibios_alloc_controller(port->node);
+Thanks,
+Thorsten
 
