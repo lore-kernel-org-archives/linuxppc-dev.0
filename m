@@ -1,50 +1,50 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A70606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 00:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C40606A325
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 00:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSDFthXV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2Wte0Ll
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlDdW02rrz2xwN;
-	Thu, 10 Dec 2026 11:50:23 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796863822;
-	cv=none; b=ELUtqKw0HKbHe3Qwu0H9T8Sw1BEhRAA3vJUVQO5JlEXwyQRR/lrr8kyUaLSBjeKo/+8rcY/pMJfbnkJK+CPM3UnWyF9+vaF20d7BafTCznGgtwenRRwdhH8m2tFHs/9vMnJg4PnmmCVMNjYB5xyVrmP9OzGXv+cdUW8jhfaGSaHoRC3+WkIDuUpk2ZYA0WztdI5Q0iNFO11GRLxjfog69uMSkby7JvJ1+pbTKd0rB7BE6wAlcKfFpVdilxqdrF+236YLdOkmnrucgjaSufkqvvDAufJRanZN5yUsz/o00MGwJ6aXuhz6Bo2TLPHS3lD2Fhji8rvWPyDiUcGY+Vbl4w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlDls3b1Jz30DZ;
+	Thu, 10 Dec 2026 11:55:53 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796864153;
+	cv=none; b=T+D0g42dwi00uh4C2MiXwKoQu/u6kHQDlbL4BOLaRqD8AdaD/c5NYHhd9/CzKyD+qiMAFxviE+H2vkona/Xpffv9Fk+vyhbFpCfI1PHIkxaF0e2Me0JAzin1OwXjBxAOFPrdr1CsywXkRmO66pTXwPX37n8d3wu2mVCamct38k2bwN2zUuMZa0ro63nBSrXvaEsX1m56Mvs3lQomA1SwZWuMq+lBvHCWlg62MNNEi06T/MaGr7HBQ6c0hXn/QsWjNKlFwLU7Uz1eR+lQEXbl9kbrppN5ZzaFj5u1wCXBsU0wPrJ2KlzShIRzz+RcIyCj1lUHJCxXE5s/4XLH6zm+Og==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796863822; c=relaxed/relaxed;
-	bh=Z9lNO6TcwrMExGvFOKu6QYOHsr5NXS78s8mIEqdHTvo=;
+	t=1796864153; c=relaxed/relaxed;
+	bh=EJ8I6noW/Lowuzn6kEtmMshkaXRdBT8UVpoa30Pv7H0=;
 	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=Hg31zkjMFodcjCtdTSqA5L3XGNwUxpr5rWBN1jL2CeeFH0VHZCPYO3dgT2nSZ7SGr7mChUfPQ2zhrVcwwg4zqzUWuXbsY7wh1OZ9bX9JGHjueq278Uu2r308s4iw8Xtlw142R6biWdJTqZ5wknIYSHpmzp02QNN3n17Y4yuTpqyx156OaipsiSCYgJ/Jr6forURYYL/xlcLwoEhGIdohKjw61g229Dx8kE6iZxf+1leHcPNERMSAjb71BkVu+NYUbi6kwrl4Iz88TTQB2bjyMEY6ONxIwX76eTR4BOKnKgdGr14WJpuB/h8IaQPocmHTbeiX5T63JRG3L2wnGkGykA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSDFthXV; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=LCxc/3rkb1Wo+DrYh/ldKtNLgoHmTs2CTeckJHNIRamTsf83PuZ18lVMpmau5uuPuyZ/x9p9zvlcxJbRiEKIti8QinKkbRdD2tNoxdqAHQdHx23K/5QrLh3LBzYB2y3B8QHDxGQ0GqjVf/K8NcaY2qpWI0Y0IVzJZnfDB9s5NKfNmaG1xqSd/rrn+y26JdKJfA+Fvmht+9u7nTCyFwQimeYBO4OYXdlqmzq9/SdrwfhNXeqmjNx/LwrJBrqJ3ESABcMSDus0V5zpxzkMe/4Pk5vAv0pnRya9nqfzFenwGGnN3O2P4oKV/EwW46FRsBNdw2nujrIWyiRLottu4Kbk1Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2Wte0Ll; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSDFthXV;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2Wte0Ll;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlDdT6bWVz2xnh
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 11:50:21 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlDlr2yrWz2xnh
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 11:55:52 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C262062170;
-	Thu, 10 Dec 2026 00:50:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC60E1F00A10;
-	Thu, 10 Dec 2026 00:50:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 471A643C0D;
+	Thu, 10 Dec 2026 00:55:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F116C1F0092B;
+	Thu, 10 Dec 2026 00:55:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796863819;
-	bh=Z9lNO6TcwrMExGvFOKu6QYOHsr5NXS78s8mIEqdHTvo=;
+	s=k20260515; t=1796864150;
+	bh=EJ8I6noW/Lowuzn6kEtmMshkaXRdBT8UVpoa30Pv7H0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZSDFthXVcfkSlW5eHM5OU8GGRp3WBDLDnx0ozD1nU9mQwgI7FF2hB2euthTvVGa3a
-	 /v4dsiz4XpxLKfKu4n3P5QaESHxpTD17uquYVssaPxBKskmwq+c8zHTICcGk6i0AfG
-	 aqH1rZ4oqTkWAU4UhUSoVoOQR8Bnx5MrHzHpkVij0fD/e289dJeeTyc8TjrxRTyKFU
-	 q1bIbHzRGJnIg+78gKww5uBKAWODfy6pixpb3txr3wAyqUuVZgGirqWjr19WMILd4z
-	 6LbvZPjOU0rVHDBELowDDh4kJhz7hDaFffTeHLHM32+j9DFJy/YNKbZxSsDIo+baBP
-	 PttL9rKHsFSeg==
-Date: Thu, 10 Dec 2026 00:50:08 +0000
+	b=S2Wte0LlmhM0gJ/2TenmiBUliopu+i6IJrwK6neo35kv8KIbRy3SGXCj8tGyHTkCw
+	 tGqkNznXGAN/EoA778jv3CKOnnFSTAm3nxFlnq1xN4gD8BazhSvqtuFspgEAY+P0ET
+	 +h9Xe2yQanKjUFLJcQ/GnsWhISZ6D++zijYW0QI3Qi0UnGa/DrCI4A8JLzJaNWCEaj
+	 geWz/tHk4BSOoWEkWtxjMiFiWiFAH4vwXCPWgnLAc8ltsI9ChDrqTYZQTvu4+dEeIc
+	 6DGOjO13AHCA8R2T3qnK/s9IpHsrF3/suuzKilUWA8zOSiW39hf4yN6vW1aYPFF1Lh
+	 jT5wM0NzlcIBA==
+Date: Thu, 10 Dec 2026 00:55:36 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ahmed Tiba <ahmed.tiba@arm.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
@@ -68,12 +68,12 @@ Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
  David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
  Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
  sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 06/22] ACPI: APEI: GHES: revalidate the error status
- length after copying
-Message-ID: <20261210005008.1ffd8f84@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-6-157aac88560b@arm.com>
+Subject: Re: [PATCH v8 07/22] ACPI: APEI: GHES: free an estatus cache entry
+ when no slot is found
+Message-ID: <20261210005536.5608eb13@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-7-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-6-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-7-157aac88560b@arm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -98,59 +98,44 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 13:40:11 +0000
+On Thu, 03 Dec 2026 13:40:12 +0000
 Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-> GHES first reads an error status header to validate its length and size the
-> destination buffer, then copies the complete status block. Firmware can
-> change the header between those operations. If the second header reports a
-> larger length, cper_estatus_check() can walk beyond the copied buffer.
-> 
-> Recalculate the length after the full copy and reject records that are
-> shorter than the status header or larger than the supplied buffer.
+> ghes_estatus_cache_add() allocates a new cache entry before looking for a
+> slot. If every populated slot has a zero average period, the selection loop
+> can leave slot at -1. The unpublished entry and its allocation counter are
+> then leaked.
+I'm going to guess in practice that never happens, but the code is easy
+to understand and perhaps easier than reasoning about why it can't happen.
 
-Similar to earlier, I'm not convinced that defending against malicious firmware
-is really a problem we want to solve.  But if we do I'd check for a precise match
-not a 'did it fit.
-
-
-
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 > 
-> Fixes: e00a6e3392cb ("ACPI / APEI: Split ghes_read_estatus() to allow a peek at the CPER length")
+> Return the entry to ghes_estatus_pool and balance the allocation counter
+> when no slot is selected.
+> 
 > Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.kernel.org
+> Link: https://sashiko.dev/#/message/20260617141000.8392A1F000E9%40smtp.kernel.org
 > Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 > ---
->  drivers/acpi/apei/ghes.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
+>  drivers/acpi/apei/ghes.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 > diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index 6344bfc15a50..d4ddf3c79216 100644
+> index d4ddf3c79216..b38806d205ab 100644
 > --- a/drivers/acpi/apei/ghes.c
 > +++ b/drivers/acpi/apei/ghes.c
-> @@ -421,7 +421,21 @@ static int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
->  			       u64 buf_paddr, enum fixed_addresses fixmap_idx,
->  			       size_t buf_len)
->  {
-> +	u32 len;
-> +
->  	ghes_copy_tofrom_phys(estatus, buf_paddr, buf_len, 1, fixmap_idx);
-> +
-> +	len = cper_estatus_len(estatus);
-> +	if (len < sizeof(*estatus)) {
-> +		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
-> +		return -EIO;
-> +	}
-> +
-> +	if (len > buf_len) {
-> +		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
-> +		return -EIO;
-> +	}
-> +
->  	if (cper_estatus_check(estatus)) {
->  		pr_warn_ratelimited(FW_WARN GHES_PFX
->  				    "Failed to read error status block!\n");
+> @@ -1233,6 +1233,10 @@ ghes_estatus_cache_add(struct acpi_hest_generic *generic,
+>  		if (victim)
+>  			call_rcu(&unrcu_pointer(victim)->rcu,
+>  				 ghes_estatus_cache_rcu_free);
+> +	} else {
+> +		gen_pool_free(ghes_estatus_pool, (unsigned long)new_cache,
+> +			      GHES_ESTATUS_CACHE_LEN(new_cache->estatus_len));
+> +		atomic_dec(&ghes_estatus_cache_alloced);
+>  	}
+>  }
+>  
 > 
 
 
