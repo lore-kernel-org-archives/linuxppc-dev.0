@@ -2,85 +2,85 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02981606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 21:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC3D606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 21:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7RFGBCN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jkGSYgNh
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlmHj61sxz3byF;
-	Fri, 11 Dec 2026 08:36:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::c31"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796938609;
-	cv=none; b=WncV0xyeoWZw/Bhk/e1EtQCe/srB4dsRoE08rdcTT7ku6HrNw7GzB6VBScWwo9GQZ9u6GG0uEtw0HLx16BZbSX0jvQKD9W3GFS4qIBGnKf36YblN6rvDZppTbqNGngnKAxVrJt/EmiMhP+w8QHgJkL8/b8edVyWPvFOE3kTwjgTUbYAyHyPwIyvZF1kLRUPqB3soR9ud6JB947W9PcJjC6u24LeoNTJvlAIAg1CF8HgXGMstAXOrQrpiZfJ1S+0msHa/uSHrrTX5VZBtKWepzZCJvGYbZsj84VTS7ylli7+f/h3Fd8RatwWod8BKkwZyBmzIbpwdvbddWT9G0tdnpw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlmHk1ldMz2xjN;
+	Fri, 11 Dec 2026 08:36:50 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::c29"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796938610;
+	cv=none; b=cfkMFbXJAvgVQettmtSNuCgidNnodK0B+XgOEV6DPE5nEJSSWZWcUrL+FdhAvc5VQMUXv8efTKrIXa/XiFgTCM66CNAYAxo8AUVcFcwA1g7V+CqQMyoQco6MAWZ+N1al3bHMfqN6Xquzq6Nty71S2x4WIXywlxM160h0tkEwudiVHf466Aa9nO+K5d/JyvXF9OFYYxv2LBdCgEl8tMJeEKfQaO11CyydOVDcExJgm5p2HYNjewUcIy8btCczR/Cd+Ic8HK3pUtc3E1EyvbSs2BPdmE64tcbLx5LJt/J7KDsD1v9vlyxH1498k9e9hsX5JVvOF6Zu8nydxJf0mmJP/Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796938609; c=relaxed/relaxed;
-	bh=n4KzuBQL2OBEjlaiM4WpC9WEqbAk94B0MOgM9V/ZYUE=;
+	t=1796938610; c=relaxed/relaxed;
+	bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=F8/+7jqDf7WHcOInYCQ8qA2wR7vYXYIMSHF+sa6z0WQN+YfZ0YP3dW1lJUyJO/N7sYOmGLGOMDDmj7443vhO3fEYD0DBMrXP5mEoK40OCnRVrdKz8iHbpxZNUBylXHvnjewIGI26nLVtyHQBU5sUNs59ndCKtFd8lUo7+z7WrY3oEaiKtArDk2OWzKi/nPj767fBWbdB06xF0S0Gm/oZYc3mCOXSc4Y5HvG/vf9HngR38gmyZSJm0sJ18jgMILxzRshGClcA2FqHs43u1uEtKZH6Kf3AOoht6+g4eAzhpNmy/20OCB6xCug4W1uzSLG2WDe2egjOBcMrCjIr4E2sYg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7RFGBCN; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::c31; helo=mail-oo1-xc31.google.com; envelope-from=james.hilliard1@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 In-Reply-To:To:Cc; b=VAesKKJmk6mrxepbt907t3oI8mrzwhapTcrbOW1NdGvR/A4EElJ7KXSKxNhZUnEA1wBJrOC+5DeGVlFHbiLXl4NQBG/Z92Q9rvNihr2SRsOp/mgFxUKUUdyBpWH3pGMcZesuEpybuLik+WN7Ha42A/rkuzevBJnEsuZMrW+8ddPyvd5Rc5Q/yWsyauNgtVMSiPKrsacuJitc+92IbdXb0cy2m8f8T25RWSKKVcCwMZtMVJgRcUfoUgrZvQmy4inJvR+sAARmyJ9V6sbtR7cWL1P1p16ji3nhkAzVr24vifab5R9OBBtZTYgKziT2UKCsD/vQeDD1lohlghiXusFu/Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jkGSYgNh; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::c29; helo=mail-oo1-xc29.google.com; envelope-from=james.hilliard1@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7RFGBCN;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jkGSYgNh;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::c31; helo=mail-oo1-xc31.google.com; envelope-from=james.hilliard1@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-oo1-xc31.google.com (mail-oo1-xc31.google.com [IPv6:2607:f8b0:4864:20::c31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::c29; helo=mail-oo1-xc29.google.com; envelope-from=james.hilliard1@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-oo1-xc29.google.com (mail-oo1-xc29.google.com [IPv6:2607:f8b0:4864:20::c29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlmHc53tFz30hq
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 08:36:44 +1100 (AEDT)
-Received: by mail-oo1-xc31.google.com with SMTP id 006d021491bc7-71ad2c6491fso36752eaf.0
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 13:36:44 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlmHf4Sj0z2xjP
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 08:36:46 +1100 (AEDT)
+Received: by mail-oo1-xc29.google.com with SMTP id 006d021491bc7-70b875f6f13so81831eaf.0
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 13:36:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796938601; x=1797543401; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1796938604; x=1797543404; darn=lists.ozlabs.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n4KzuBQL2OBEjlaiM4WpC9WEqbAk94B0MOgM9V/ZYUE=;
-        b=c7RFGBCNQQlth6ClJ30wTgixuTYa7P1HiOjIVoIS/eJyavXCO8pPdvu2Esy+qY+VMX
-         Ws+8PodjYB5BvVpm9TukW5goGnyXobG/Rolv8W5g47PdUQNOmihsWN13AzMsyyFIipj1
-         yeG61FQmlNnnd5NOh19shmRHs8NruQVu9qBjxaJETpc3qr/JJnFH5/hIYmO1YCS7j8jg
-         RpniR04+jwwQQYpgoQitQUJh+RVwQ/lgb54Uy49UJziHlwSqjet0XFx8XWZOXdowAJnd
-         DHqpe7/11q2NQOo/9flc1nH6BrUNRCHr6BVto/gCBpfsbIn1uZF3B7XrKXSwwsjYdsg1
-         0myw==
+        bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
+        b=jkGSYgNheUTbG4rOccQ1cyY4K4ZWg+hc9qXUlV86hNO3oazToJZl5Vi2wnDfL4/z30
+         ZaRVq9FNu4NFNQApmyZtCOCmPN0ziKGaEZq6AF/PTQ6e1hOQHCwsjsXV9FLAPzQ2xlDD
+         l/a85ZepgKpqEwYNsk0gGd5+QSxTVOyZxG8n5uXcYjmqs27xI5ia/zqXVjnZ+3TCgi+4
+         36zDSkHlVS4T6nDnM8Enbogrlei36uf6qT9SnJfsPrWrTbYeTn82CWZRwzTf7lTSjRaK
+         Yk9xU1PpQBzJrkS5kIQXxwlSHfYK865M4k6nsWF1UkLRCPdJ1qzy2rfwGZEXYRzQHrCb
+         IoQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938601; x=1797543401;
+        d=1e100.net; s=20260707; t=1796938604; x=1797543404;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=n4KzuBQL2OBEjlaiM4WpC9WEqbAk94B0MOgM9V/ZYUE=;
-        b=UoV+zP6fgMlSmuQRijJM2TSV9Yzd6cl5Z7oZH80GPDSu/yUtdg5C7h3jiFY0uASfgK
-         SKQ8/IofeynVh87NejFp0PUCaA+/A16+kHCNUqbpEeu0xgH9ID8mc63pf+Md20EUyKpz
-         fQqZwYZC03BJz1/NkAqMgQ+ZtLNAII6xJPj+1raDNoB5TNtKbzVB2mOsYYEOisUjVu22
-         6nVTQilZYyBXzMXtx1OM4H4v5718UQQ+E1FLEOTw8g6ER6BrVzE/DwE77oIbH2eTftCL
-         5W6XouWVjpS/d5lAUwLYQlLFxNoIei1ITUKZ+X0NZTHqgRsbvRQTbnGTtAz4TbVxNuYz
-         TDMA==
-X-Forwarded-Encrypted: i=1; AL+hErGDZ5sEzT3Bi0vQF91xmRruOuoGoa4h4pYGyRJfYw21k6ZEopYvBiEj50eSo2by6lgGoas8N0R0FDHQlcM=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/n3NSVjJtzD6KikSSJtvp5hyvi6DBFQ+eZrX4bv0LWOQHb+pcE
-	YFTrJ8/Z0oYYMztz+iwFbgX0S7PxbCP/wLmp3X0McpDbVUt+EZ0Nyjub
-X-Gm-Gg: AZFdTZdjTofF3KlNq1qDO76kumFmJBYLbrqkl3d6+f87YDYnhqc4Q/ieQGUpLh1bYe6
-	iUoOzaQK+d+4yT9a1G4yyJubXe6el7GOQq+qjfc3iYQdLijvpg4OOHEfsJXapAlrtiKyCwUjzqV
-	XTkaNkcMXdMVvSgqSEPr2q9oP1XkRgIWMk7P/IAQZMBZSGifFL4/iT2jm5ECgeRTkiW5yGYnsg4
-	KZk/M7uafAc/tXWzE7r/wTl4pQFe9c5c4reryLT8ePJZpsM5eY+Y/gFbDZkXw6Z1fJv8/h6TxNT
-	dpfdy3l5LB5iRQKwkV5rgffxIJyMYZkbBxTetWYs5CgTJjehZhUnuB+QMLUYLL3gf1+CiqQeUje
-	U65k9Op/A0BKfD6+8EKfC0jjpdQ5TA2yw++RgAL0EA4ksux060bPw1/Prmtmk5Eumm4s63mSPYY
-	kGEZDWQHcDT5+oBq5oqQVYFYdBrh8cQRTK5n1BAT/QuILgDLvyUmaVT1n2ScBvqWT4JrbeImsGr
-	ysVdX0iwcDETHGw7U/oPIbDiQJK7cUyiEhXZeH7BpdfFsaaSIcAVkCLED0NFQW1th7oPVUsI3p9
-	SWQ4gAt/esFPg9NjwWAkjQn2s/wSYGHzt1nW+CH7f+e1blkJ53G0EJUF37LMraS0/lJsBtlnR1q
-	sYkcDhRJtCtJOU2Rm8pLvzoBxS89Gnhm+1lGncVvUsheNxuRogdkNHM9mtdkMCJ5ozNwn7GlC21
-	EPdMaIoQ6a06Pvu7qpS/64f8+mSHscU6RuWtO5+zjlK7y1klAG7yRipK6vhtV0kfaj6L3oN5MTM
-	mqMUw==
-X-Received: by 2002:a05:6820:f026:b0:719:1803:311f with SMTP id 006d021491bc7-71c4cef23ccmr243720eaf.11.1796938601485;
-        Thu, 10 Dec 2026 13:36:41 -0800 (PST)
+        bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
+        b=UJUYWdYhUr8CfVcRwG5FQr1DidnPZmKNenH4LSapin5Te1qsU5sQweGpEfDQ/87bSK
+         HPoMzjphLMr1LvIn/5dtzcPHtaqbRb4dfCn/qshZnUKIBR3jfFN/JWj5q87RCsBNNxkf
+         rNX+lcHocMp92LhwSWolFaLEGv58ry8BioB4gtaTv0fP+yqTh1kmL1daB2d7ZZ8JV1x5
+         woBCHxreXi7GQ8x0bZ3VyeafdjEYjd2YtLYmG0fFH4rTLYVn2g/e6m8f6q+IfDcfiwga
+         Fs2n47eLxc2nH+V7aqMfT/kjsyWgQyL1lqMR6SHkv9ACbDrKUy27aLldpBxBEexNQrup
+         sPYg==
+X-Forwarded-Encrypted: i=1; AL+hErFHqdZJFXmSv/HVcXnrQwXrqgUc6tP9St6Xdza8+IQI8qJA0h3mp0nK633//ryse2aRPnT1j63/Jky9gmg=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+AvJ0E83nVD4LbY7+BvdFXqWGBZNuTntYsWHgGixcr0floUa4p
+	fs0pTNigttgAdcmci1XwSFx4IyHnW/q/RwDAeO9fslIclAYvc1ly6O38
+X-Gm-Gg: AZFdTZdflzu74r0CpnzlJ2mW83hIXJ7X7GGCtCRFYoc/Dd52vKEYet9Bgilt62Z87yO
+	dH9mHkfhXeU+P5688Ioy+/VLd5D0y0/5cES7lwrqDrSCtqWdaNxYLlQym7hyQ6jiago4K2Jmw5o
+	u9DaG60htds2px/TQGO9LHncpMj1qw/oW6Jk00hEZ7ZMqrhmjHaAFhOBeGCLic14UkvtbQLp5ce
+	sHA/RS2qBlVqj7KJWbemgp3aE7xKIG1hs5dLtsGZ3QwrUO7dyPyX/URgXCS3670ZT5nGgNF1MZv
+	8RTIVFDOdlMzNxoa5OAAl5MZIPqG3nR/vKs1PdzC2ZUiXyUpHgM11zg5UnBLYaZXbpVfvjMQZY5
+	vGMPL1pfbibl2OToIY42oIrlEe+XrnnjK1qNp0PmrdECfAJg3UDRmQOdF7VqgCGu9XzRGrJut+8
+	x1B6kzRQ/VCcdwpeN4G5KYWngf3laG6VRWY/hbZEPPjZOZiXzgn1CuFDTau2b/kRGHaKt5duSjF
+	YllNuNoYEg1odmzHnshOHjoggInAgush6DhEMtkE5TFolOzbPb4Lmn9yhTp3tSZVZbPWv6OXPwO
+	9c+UFEgP6wHJLJcZm1u1Mqa6aXfQCsz01Vpk4ffomt1VUQtwdPN0WCCBrzC5J6LYnZbPELik8qF
+	+AWzTTeiZlB/I/eiRsgW2+d42G0BtTRZsRhZl+SG3eBP4jg9W/va5oaUfk2sZ9XW/V6JjVmkweD
+	ufoZ0Lk5SEjuLPl2ac/KJrvqGMUVCovCQJn+SsK7DpucykJYYqEytrghFxWAjgnIuZmcHAzygzf
+	JIY
+X-Received: by 2002:a05:6820:1889:b0:71b:7a02:9597 with SMTP id 006d021491bc7-71c4cf62d7emr297355eaf.50.1796938604425;
+        Thu, 10 Dec 2026 13:36:44 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4d400549sm173286eaf.1.2026.12.10.13.36.39
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4d400549sm173286eaf.1.2026.12.10.13.36.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:36:40 -0800 (PST)
+        Thu, 10 Dec 2026 13:36:43 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 14:36:29 -0700
-Subject: [PATCH v16 6/8] serial: 8250: drain canceled TX DMA before reusing
- its buffer
+Date: Thu, 10 Dec 2026 14:36:31 -0700
+Subject: [PATCH v16 8/8] serial: 8250: retain DMA resources when
+ termination fails
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -96,7 +96,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-8250-dma-cancel-v1-v16-6-1c9fbfa68c5e@gmail.com>
+Message-Id: <20261210-submit-serial-8250-dma-cancel-v1-v16-8-1c9fbfa68c5e@gmail.com>
 References: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
 In-Reply-To: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -130,430 +130,118 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-uart_flush_buffer() resets the transmit kfifo before calling the driver.
-serial8250_tx_dma_flush() terminates DMA asynchronously and clears
-tx_running, allowing a new write to replace tx_size while a detached
-callback has not yet run. That callback can then consume bytes
-from the new transmission. Reusing the reset kfifo can also overwrite the
-source of a transfer that has not stopped yet.
+serial8250_release_dma() ignores the return from dmaengine_terminate_sync()
+before freeing the coherent RX buffer, unmapping the TX FIFO and releasing
+the channels. If the provider fails to stop a channel, the DMAengine
+wrapper returns the error without synchronizing its callbacks. Hardware
+or a detached callback can then access the released storage and state.
 
-Reserve the flushed FIFO storage through serial core before returning
-from the flush callback. Keep tx_running set until a worker synchronizes
-the terminated channel, suppressing old callbacks and new submissions
-during that interval. Return the mapping to CPU ownership before releasing
-the reservation and waking writers. Normal transfers continue to use the
-FIFO directly.
+Checking the error and returning early would not preserve their lifetime:
+serial core frees the TX FIFO after the driver's shutdown callback returns,
+and port removal can then release the callback context as well.
 
-Reuse the locked completion processing after retirement, including OMAP
-delayed register restoration and transmitter-empty handling. Take a runtime
-PM reference around worker UART accesses and drain the worker before
-releasing the channels. Shutdown releases the FIFO reservation after
-stopping DMA and unmapping its source. Serial core keeps writes and wakeups
-gated until startup or resume makes the port ready again.
+Require successful synchronous termination of both channels before
+releasing any DMA resources. Retry failed channels after a sleep outside
+the port lock, leaving channels that have already stopped and drained
+alone. Keep the shutdown gate and storage reservation in place throughout
+the retries.
 
-Track a flushed FIFO separately from the transfer length. If termination
-fails, retain the reservation until normal completion and account the
-completed bytes without advancing the reset FIFO. After successful
-cancellation, process a zero-length completion once callbacks have drained.
+Start retries with a 1 ms sleep and double it up to one second. This
+makes short-lived failures responsive while bounding sustained retry
+activity; neither delay is a hardware timeout. Report the initial failure
+and ongoing failures with the elapsed time and current RX/TX error codes.
+Track the five-second progress-report interval separately for each
+teardown, so failures on different ports are reported independently.
+Report recovery once both channels have stopped and drained.
 
-The race was found by inspecting cancellation and restart while preparing
-H616 UART DMA support.
+A channel that never stops can block close, hangup or system suspend. If
+this happens during unregister, the caller also holds the serial port
+registration mutex, so unrelated UART registrations can block. Returning
+after a timeout would let the caller free the TX FIFO, power down the UART
+or reuse the port before DMA and its callbacks are finished.
 
-Retain the tx_running check in both completion callbacks. Releasing the
-reservation relies on the DMA provider draining detached callbacks when
-dmaengine_synchronize() returns; provider callback-lifetime fixes supply
-that guarantee for controllers which previously lacked it.
-
-Fixes: a424a34b8fad ("serial: 8250: Fix TX deadlock when using DMA")
+Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
 Reviewed-by: Raul E Rangel <rrangel@chromium.org>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250.h      |  20 +++++-
- drivers/tty/serial/8250/8250_dma.c  | 133 +++++++++++++++++++++++++-----------
- drivers/tty/serial/8250/8250_omap.c |  24 ++++---
- 3 files changed, 128 insertions(+), 49 deletions(-)
+ drivers/tty/serial/8250/8250_dma.c | 48 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 46 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index b68ab233520f..b964f49c0718 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -11,6 +11,7 @@
- #include <linux/serial_8250.h>
- #include <linux/serial_core.h>
- #include <linux/dmaengine.h>
-+#include <linux/workqueue.h>
- 
- #include "../serial_mctrl_gpio.h"
- 
-@@ -19,6 +20,10 @@ struct uart_8250_dma {
- 	int (*rx_dma)(struct uart_8250_port *p);
- 	void (*prepare_tx_dma)(struct uart_8250_port *p);
- 	void (*prepare_rx_dma)(struct uart_8250_port *p);
-+	/* Completion processing with the port lock held. */
-+	void (*tx_complete)(struct uart_8250_port *p);
-+	struct work_struct tx_flush_work;
-+	struct uart_8250_port *port;
- 
- 	/* Filter function */
- 	dma_filter_fn		fn;
-@@ -52,7 +57,9 @@ struct uart_8250_dma {
- 	unsigned char		tx_err;
- 	unsigned char		rx_running;
- 	/* Protected by the UART port lock. */
--	bool			shutting_down;
-+	bool			shutting_down:1;
-+	bool			tx_terminating:1;
-+	bool			tx_flushed:1;
- };
- 
- struct old_serial_port {
-@@ -368,8 +375,15 @@ static inline int is_omap1510_8250(struct uart_8250_port *pt)
- #endif
- 
- #ifdef CONFIG_SERIAL_8250_DMA
-+static inline bool serial8250_tx_dma_blocked(struct uart_8250_dma *dma)
-+{
-+	return dma->shutting_down || dma->tx_terminating;
-+}
-+
- extern int serial8250_tx_dma(struct uart_8250_port *);
- extern void serial8250_tx_dma_flush(struct uart_8250_port *);
-+void serial8250_tx_dma_sync_buffer(struct uart_8250_port *p,
-+				   struct scatterlist *sgl, unsigned int nents);
- extern int serial8250_rx_dma(struct uart_8250_port *);
- extern void serial8250_rx_dma_flush(struct uart_8250_port *);
- extern int serial8250_request_dma(struct uart_8250_port *);
-@@ -402,7 +416,7 @@ static inline void serial8250_tx_dma_pause(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
- 
--	if (!dma->tx_running)
-+	if (serial8250_tx_dma_blocked(dma) || !dma->tx_running)
- 		return;
- 
- 	dmaengine_pause(dma->txchan);
-@@ -412,7 +426,7 @@ static inline void serial8250_tx_dma_resume(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
- 
--	if (!dma->tx_running)
-+	if (serial8250_tx_dma_blocked(dma) || !dma->tx_running)
- 		return;
- 
- 	dmaengine_resume(dma->txchan);
 diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 43c55cb991a5..02225f88fa55 100644
+index 768193845734..bad7a0a3e5c7 100644
 --- a/drivers/tty/serial/8250/8250_dma.c
 +++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -11,34 +11,78 @@
- 
- #include "8250.h"
- 
--static void __dma_tx_complete(void *param)
-+static void serial8250_tx_dma_complete(struct uart_8250_port *p)
- {
--	struct uart_8250_port	*p = param;
- 	struct uart_8250_dma	*dma = p->dma;
--	unsigned long	flags;
- 	int		ret;
- 
--	uart_port_lock_irqsave(&p->port, &flags);
--	if (dma->shutting_down)
--		goto out;
--
- 	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 				UART_XMIT_SIZE, DMA_TO_DEVICE);
- 
- 	dma->tx_running = 0;
- 
--	uart_xmit_advance(&p->port, dma->tx_size);
--
--	uart_write_wakeup_if_needed(&p->port);
-+	if (dma->tx_flushed) {
-+		p->port.icount.tx += dma->tx_size;
-+		uart_xmit_unblock(&p->port);
-+	} else {
-+		uart_xmit_advance(&p->port, dma->tx_size);
-+		uart_write_wakeup_if_needed(&p->port);
-+	}
- 
- 	ret = serial8250_tx_dma(p);
- 	if (ret || !dma->tx_running)
- 		serial8250_set_THRI(p);
-+}
- 
--out:
--	uart_port_unlock_irqrestore(&p->port, flags);
-+static void __dma_tx_complete(void *param)
-+{
-+	struct uart_8250_port *p = param;
-+	struct uart_8250_dma *dma = p->dma;
-+
-+	guard(uart_port_lock_irqsave)(&p->port);
-+
-+	if (serial8250_tx_dma_blocked(dma) || !dma->tx_running)
-+		return;
-+	serial8250_tx_dma_complete(p);
+@@ -577,6 +577,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
  }
+ EXPORT_SYMBOL_GPL(serial8250_request_dma);
  
-+static void serial8250_tx_dma_flush_work(struct work_struct *work)
-+{
-+	struct uart_8250_dma *dma = container_of(work, struct uart_8250_dma, tx_flush_work);
-+	struct uart_8250_port *p = dma->port;
-+
-+	/* Neither the channel nor its buffer may be reused before this returns. */
-+	dmaengine_synchronize(dma->txchan);
-+
-+	guard(serial8250_rpm)(p);
-+
-+	guard(uart_port_lock_irqsave)(&p->port);
-+
-+	dma->tx_terminating = false;
-+	dma->tx_size = 0;
-+	if (dma->shutting_down)
-+		return;
-+	dma->tx_complete(p);
-+}
-+
-+void serial8250_tx_dma_sync_buffer(struct uart_8250_port *p,
-+				   struct scatterlist *sgl, unsigned int nents)
++static void serial8250_terminate_dma(struct uart_8250_port *p)
 +{
 +	struct uart_8250_dma *dma = p->dma;
-+	struct device *dev = dmaengine_get_dma_device(dma->txchan);
-+	struct scatterlist *sg;
-+	unsigned int i;
++	unsigned int delay_us = 1 * USEC_PER_MSEC;
++	ktime_t start = 0, last_report = 0;
++	bool first = true;
++	int rx_ret = 0, tx_ret = 0;
 +
-+	/* DMA reads the FIFO directly; its occupied ranges remain reserved. */
-+	for_each_sg(sgl, sg, nents, i) {
-+		size_t offset = sg_dma_address(sg) - dma->tx_addr;
++	/*
++	 * Shutdown cannot return while DMA owns storage or callback state:
++	 * close can free the TX FIFO and removal can release port-private data.
++	 * Retry outside the port lock. A permanent failure can block system
++	 * suspend or, during unregister, other serial port registrations.
++	 */
++	do {
++		if (first || rx_ret)
++			rx_ret = dmaengine_terminate_sync(dma->rxchan);
++		if (first || tx_ret)
++			tx_ret = dmaengine_terminate_sync(dma->txchan);
++		if (rx_ret || tx_ret) {
++			ktime_t now = ktime_get();
 +
-+		dma_sync_single_range_for_device(dev, dma->tx_addr, offset,
-+						 sg_dma_len(sg), DMA_TO_DEVICE);
-+	}
++			if (first) {
++				start = now;
++				last_report = now;
++				first = false;
++				dev_err(p->port.dev,
++					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
++					rx_ret, tx_ret);
++			} else if (ktime_ms_delta(now, last_report) >= 5 * MSEC_PER_SEC) {
++				dev_err(p->port.dev,
++					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
++					ktime_ms_delta(now, start), rx_ret, tx_ret);
++				last_report = now;
++			}
++			fsleep(delay_us);
++			/* Retry promptly at first, then limit sustained retry activity. */
++			delay_us = min(delay_us * 2, 1 * USEC_PER_SEC);
++		}
++	} while (rx_ret || tx_ret);
++	if (!first)
++		dev_info(p->port.dev, "DMA termination recovered after %lld ms\n",
++			 ktime_ms_delta(ktime_get(), start));
 +}
-+EXPORT_SYMBOL_GPL(serial8250_tx_dma_sync_buffer);
 +
- static void __dma_rx_complete(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma	*dma = p->dma;
-@@ -99,7 +143,7 @@ int serial8250_tx_dma(struct uart_8250_port *p)
- 	int i;
- 	int ret;
- 
--	if (dma->shutting_down)
-+	if (serial8250_tx_dma_blocked(dma))
- 		return 0;
- 
- 	if (dma->tx_running) {
-@@ -129,24 +173,25 @@ int serial8250_tx_dma(struct uart_8250_port *p)
- 		dma->tx_size += sg_dma_len(sg);
- 
- 	serial8250_do_prepare_tx_dma(p);
-+	serial8250_tx_dma_sync_buffer(p, sgl, ret);
- 
- 	desc = dmaengine_prep_slave_sg(dma->txchan, sgl, ret,
- 				       DMA_MEM_TO_DEV,
- 				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
- 	if (!desc) {
-+		dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
-+					UART_XMIT_SIZE, DMA_TO_DEVICE);
- 		ret = -EBUSY;
- 		goto err;
- 	}
- 
- 	dma->tx_running = 1;
-+	dma->tx_flushed = false;
-+	dma->tx_complete = serial8250_tx_dma_complete;
- 	desc->callback = __dma_tx_complete;
- 	desc->callback_param = p;
- 
- 	dma->tx_cookie = dmaengine_submit(desc);
--
--	dma_sync_single_for_device(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
--				   UART_XMIT_SIZE, DMA_TO_DEVICE);
--
- 	dma_async_issue_pending(dma->txchan);
- 	serial8250_clear_THRI(p);
- 	dma->tx_err = 0;
-@@ -160,32 +205,31 @@ int serial8250_tx_dma(struct uart_8250_port *p)
- void serial8250_tx_dma_flush(struct uart_8250_port *p)
+ void serial8250_release_dma(struct uart_8250_port *p)
  {
  	struct uart_8250_dma *dma = p->dma;
-+	int ret;
+@@ -586,9 +631,9 @@ void serial8250_release_dma(struct uart_8250_port *p)
  
--	if (!dma->tx_running)
-+	if (serial8250_tx_dma_blocked(dma) || !dma->tx_running)
- 		return;
+ 	cancel_work_sync(&dma->tx_flush_work);
+ 	cancel_work_sync(&dma->rx_flush_work);
++	serial8250_terminate_dma(p);
  
- 	/*
- 	 * kfifo_reset() has been called by the serial core, avoid
--	 * advancing and underflowing in __dma_tx_complete().
-+	 * advancing the reset FIFO when the old transfer completes.
- 	 */
--	dma->tx_size = 0;
-+	dma->tx_flushed = true;
-+	/* The core reset the FIFO indices, but DMA may still read its storage. */
-+	uart_xmit_block(&p->port);
- 
- 	/*
- 	 * We can't use `dmaengine_terminate_sync` because `uart_flush_buffer` is
- 	 * holding the uart port spinlock.
- 	 */
--	dmaengine_terminate_async(dma->txchan);
--
--	/*
--	 * The callback might or might not run. If it doesn't run, we need to ensure
--	 * that `tx_running` is cleared so that we can schedule new transactions.
--	 * If it does run, then the zombie callback will clear `tx_running` again
--	 * and perform a no-op since `tx_size` was cleared above.
--	 *
--	 * In either case, we ASSUME the DMA transaction will terminate before we
--	 * issue a new `serial8250_tx_dma`.
--	 */
--	dma->tx_running = 0;
-+	dma->tx_terminating = true;
-+	ret = dmaengine_terminate_async(dma->txchan);
-+	if (ret) {
-+		/* Keep the buffer owned by the transfer until its callback runs. */
-+		dma->tx_terminating = false;
-+		return;
-+	}
-+	schedule_work(&dma->tx_flush_work);
- }
- 
- int serial8250_rx_dma(struct uart_8250_port *p)
-@@ -310,21 +354,28 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto err;
- 	}
- 
--	/* TX buffer */
-+	/* Normal TX uses serial core's FIFO; flush reserves it until retirement. */
- 	dma->tx_addr = dma_map_single(tx_dev, p->port.state->port.xmit_buf,
- 				      UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	if (dma_mapping_error(tx_dev, dma->tx_addr)) {
--		dma_free_coherent(rx_dev, dma->rx_size,
--				  dma->rx_buf, dma->rx_addr);
- 		ret = -ENOMEM;
--		goto err;
-+		goto free_rx;
- 	}
-+	dma_sync_single_for_cpu(tx_dev, dma->tx_addr, UART_XMIT_SIZE, DMA_TO_DEVICE);
-+
-+	dma->port = p;
-+	INIT_WORK(&dma->tx_flush_work, serial8250_tx_dma_flush_work);
- 
--	scoped_guard(uart_port_lock_irqsave, &p->port)
-+	scoped_guard(uart_port_lock_irqsave, &p->port) {
-+		dma->tx_terminating = false;
-+		dma->tx_flushed = false;
- 		dma->shutting_down = false;
-+	}
- 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
- 
- 	return 0;
-+free_rx:
-+	dma_free_coherent(rx_dev, dma->rx_size, dma->rx_buf, dma->rx_addr);
- err:
- 	dma_release_channel(dma->txchan);
- release_rx:
-@@ -340,6 +391,8 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 	if (!dma)
- 		return;
- 
-+	cancel_work_sync(&dma->tx_flush_work);
-+
  	/* Release RX resources */
- 	dmaengine_terminate_sync(dma->rxchan);
- 	dma->rx_running = 0;
-@@ -354,7 +407,11 @@ void serial8250_release_dma(struct uart_8250_port *p)
+-	dmaengine_terminate_sync(dma->rxchan);
+ 	scoped_guard(uart_port_lock_irqsave, &p->port) {
+ 		dma->rx_running = 0;
+ 		dma->rx_terminating = false;
+@@ -600,7 +645,6 @@ void serial8250_release_dma(struct uart_8250_port *p)
+ 	dma->rxchan = NULL;
+ 
+ 	/* Release TX resources */
+-	dmaengine_terminate_sync(dma->txchan);
+ 	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
  			 UART_XMIT_SIZE, DMA_TO_DEVICE);
  	dma_release_channel(dma->txchan);
- 	dma->txchan = NULL;
--	dma->tx_running = 0;
-+	scoped_guard(uart_port_lock_irqsave, &p->port) {
-+		dma->tx_running = 0;
-+		dma->tx_terminating = false;
-+		uart_xmit_unblock(&p->port);
-+	}
- 
- 	dev_dbg_ratelimited(p->port.dev, "dma channels released\n");
- }
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index 0da804b92a78..dcba14a18ead 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -1093,14 +1093,20 @@ static void omap_8250_tx_dma_complete(struct uart_8250_port *p)
- 
- 	dma->tx_running = 0;
- 
--	uart_xmit_advance(&p->port, dma->tx_size);
-+	if (dma->tx_flushed)
-+		p->port.icount.tx += dma->tx_size;
-+	else
-+		uart_xmit_advance(&p->port, dma->tx_size);
- 
- 	if (priv->delayed_restore) {
- 		priv->delayed_restore = 0;
- 		omap8250_restore_regs(p);
- 	}
- 
--	uart_write_wakeup_if_needed(&p->port);
-+	if (dma->tx_flushed)
-+		uart_xmit_unblock(&p->port);
-+	else
-+		uart_write_wakeup_if_needed(&p->port);
- 
- 	if (!kfifo_is_empty(&tport->xmit_fifo) && !uart_tx_stopped(&p->port)) {
- 		int ret;
-@@ -1125,7 +1131,7 @@ static void omap_8250_tx_dma_complete_cb(void *param)
- 
- 	guard(uart_port_lock_irqsave)(&p->port);
- 
--	if (dma->shutting_down)
-+	if (serial8250_tx_dma_blocked(dma) || !dma->tx_running)
- 		return;
- 	omap_8250_tx_dma_complete(p);
- }
-@@ -1140,7 +1146,7 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
- 	int skip_byte = -1;
- 	int ret;
- 
--	if (dma->shutting_down || dma->tx_running)
-+	if (serial8250_tx_dma_blocked(dma) || dma->tx_running)
- 		return 0;
- 	if (uart_tx_stopped(&p->port) || kfifo_is_empty(&tport->xmit_fifo)) {
- 
-@@ -1199,24 +1205,26 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
- 		goto err;
- 	}
- 
-+	serial8250_tx_dma_sync_buffer(p, &sg, 1);
-+
- 	desc = dmaengine_prep_slave_sg(dma->txchan, &sg, 1, DMA_MEM_TO_DEV,
- 			DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
- 	if (!desc) {
-+		dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
-+					UART_XMIT_SIZE, DMA_TO_DEVICE);
- 		ret = -EBUSY;
- 		goto err;
- 	}
- 
- 	dma->tx_size = sg_dma_len(&sg);
- 	dma->tx_running = 1;
-+	dma->tx_flushed = false;
-+	dma->tx_complete = omap_8250_tx_dma_complete;
- 
- 	desc->callback = omap_8250_tx_dma_complete_cb;
- 	desc->callback_param = p;
- 
- 	dma->tx_cookie = dmaengine_submit(desc);
--
--	dma_sync_single_for_device(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
--				   UART_XMIT_SIZE, DMA_TO_DEVICE);
--
- 	dma_async_issue_pending(dma->txchan);
- 	if (dma->tx_err)
- 		dma->tx_err = 0;
 
 -- 
 2.53.0
