@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DD3606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 13:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA13606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 13:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laeWb5tj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlyxOWY7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlZ4926jCz30hr;
-	Fri, 11 Dec 2026 00:56:09 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796910969;
-	cv=none; b=gBEg+mTWu+VhM+jFftykHNXhXvwndsHK5M9I9quWWxwQ1DRpfzHBlkvjVQYiJN9zFUxsfDgKOSRci46eXivK5ytNm2zNJAgaVJn5BZNU9gJTd8JOxCWVG3gEC9jEcU2AU/0Y1EUIgdH/gVhL7IrEQyaBiyzSe8SlHog8tQtsUIgqk7aOcx9ejDdJecphnCMy0zFTLx2XPhpcIh6QCL96XxFLFKaHcRY3j5mEx8yVNFGMTdpOPz1cyOqShsvqEm4sIM6uoGibfK76ACGr/A6MLnpUHBDkpdQnpGW/uflwlTHoYMtcrgTYfkzeIm/WZJ12q7pAmtn8kHucss2x3ghgdQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlZ4F5Pv5z3bcy;
+	Fri, 11 Dec 2026 00:56:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796910973;
+	cv=none; b=Ip8ukQGe44C2u5zUnc/+zuZ+GHorf0GogR5skMGGIlEABvG9Z4CXme9zIQNE55MIMrOreNUgvRL0BJlrgFpgDoA24kxzzb+/EQlWj/T+6R7WwG0TgwzNGBWl/7FXTlE3FrIa+ktiEw6lKErW/QsKpvKUN3wD8VdBjIgRiwDN1OxrZTMDzKBrVOLGMgNSMhUU9n5MgKJ3SThpTt0Mcaui2QKzsHMLba+ugF2Y8Xi405m/tgSN7jR/WdN4YuPbtOU450ceaHPa6RKcubvfCOzgtuZ6elQdy9beUcj3GclXSafVQvV2xLOl4uoR6Y2ZasjLUo6lkFdCTj+L996OFumqFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796910969; c=relaxed/relaxed;
-	bh=J3C+KOZtNwi+/bOHIkIUJgX22hPU2GZVfx6dTbTWUXE=;
+	t=1796910973; c=relaxed/relaxed;
+	bh=lATZjgLxmCaRvJIuFBXjYdbxIH49q7jmALNh7FvVNF0=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=G18yXCA9MUMi2uvpiaVWgOaL37PaXJHyqm+vI1wBss21Zc3+pgLCfFJ81FmWRKf9yn1OAH0qmENwzQXoGFxixxDFCJi6/2PgUZOGHhbp2085CJXw3yzm15DXH7U4BwbO2URnDKY6WWuTN0wrtQABy4pPZOQtzUnLZLvrIlQfjBFnC1tFFlc/f3bbt29F6ypVzNVsjUAOaCDA/auE6jnZxp6H48zCwikN+U0Cs07gwoTWXcQpmLbVJ1vz+wJumcjNzNyB1A7/vLIDz6L5h4z8y2ko/3n8dpVM5BoaWAFP4F5KfF3yISJdR5Ni1bs3IlbbRXUwMa2KNShgjLTDjdPQIQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laeWb5tj; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=WkNfcuDf2PWC4TYTWHd3YpdCjSJ25wUzf7YEseWck9FwCUTlqnPG5gYy9t2EOh+Jps5MqGMD5YGAHtqyLeI7mFNpFRiSNg9Elt9Ndg5uGR9VJ5VOK9f/fDyrRZFP41cpiFwDNZUZk235EPk8nvaoAo4eGBT1obQ8vY9iVmG3gaV2C1OiaDpTt7TU4HJyfA6orP+Jl7K6WNcaUxB1LtSv9woQK+UT3Z0hxLqoU3ummgpsBDY8LiKZaiSd5qkLF8Zce7TeVIO3/VXA8TofWZgTohWDbvsCDAxTzbg/61zssTMM3Dtan/DpOj6l4zwNOIuOyY7OK3qsSH9/yTN0cFCgDg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlyxOWY7; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laeWb5tj;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlyxOWY7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlZ4850ksz30Vf
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 00:56:08 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlZ4D6NdKz30Vf
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 00:56:12 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E6FEF628D2;
-	Thu, 10 Dec 2026 13:56:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2309A1F00A04;
-	Thu, 10 Dec 2026 13:56:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9FF87628D7;
+	Thu, 10 Dec 2026 13:56:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6A81F00936;
+	Thu, 10 Dec 2026 13:56:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910965;
-	bh=J3C+KOZtNwi+/bOHIkIUJgX22hPU2GZVfx6dTbTWUXE=;
+	s=k20260515; t=1796910970;
+	bh=lATZjgLxmCaRvJIuFBXjYdbxIH49q7jmALNh7FvVNF0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=laeWb5tjtRVicy5W769NkCzHGbkGUbY3hF+O/IxIhFlhWcnbJPiW/KSBpZN0jHoDD
-	 wOoZe+16PihRK1/EdP4Wd47SdcWnZFHOMqyfH9xBbgwh2KhgkS5BCA+DaQaUuQcHNf
-	 cT0yDpYSnlVOObh6t20lRfmRUJvC70iy4eZs9GoK0ELZQU9lX4exwow3RQzX9tN1a9
-	 2xopdQZ3BynfQyD0x3ExWiZfYEVzjE5lbY79rn7bTp1h1S5nuQ8W4qihXtSFdCSEfJ
-	 +9Ed8w79jAMCv5cS1d3UQ9qCNOSmQnjPK1L/1FdHt3tBSShxJbyW+DnlGaeMCgbOm7
-	 +v09gN7NRIIhw==
+	b=WlyxOWY7YwvbPx2AfIrCTLS3ucMhIk+ctoZOR9FdkRTNillyq319mpFNW6tmKagQM
+	 mirNFt3/+qTQt5kZdp8ucJqjUvXgSihLNuLMCN2B6/+x9iNkZkmrf1UQw0iVSk3hZy
+	 6et0r/+SEqV/1UWSZGCzfPPEKr6UMrKuxuiCr/ETnQjnskqIV5iZOdcBm3ZNaaVN1n
+	 0Z48jwvMWuZmAuNPEjUtm/zCCt0DW3oYkQycut/04iBhWIsqXo6wlh0SAJ+IJCRSn4
+	 iET4GxMjIBl8tpbDx/O4UPNciD4Fw4rnBTDV6JYeMgnt9HbGlgtcmGHlirPaDQyHkD
+	 WwQcWVKG75DwQ==
 From: Thorsten Blum <blum@kernel.org>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Michael Ellerman <mpe@ellerman.id.au>,
@@ -51,13 +51,14 @@ To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	Gerhard Pircher <gerhard_pircher@gmx.net>
+	Paul Mackerras <paulus@ozlabs.org>,
+	Kumar Gala <galak@kernel.crashing.org>,
+	Guennadi Liakhovetski <g.liakhovetski@gmx.de>
 Cc: Thorsten Blum <blum@kernel.org>,
 	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 01/11] powerpc/amigaone: Ignore truncated PCI bus-range
-Date: Thu, 10 Dec 2026 14:55:07 +0100
-Message-ID: <20261210135505.4738-14-blum@kernel.org>
+Subject: [PATCH 02/11] powerpc/embedded6xx/linkstation: Ignore truncated PCI bus-range
+Date: Thu, 10 Dec 2026 14:55:08 +0100
+Message-ID: <20261210135505.4738-15-blum@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210135505.4738-13-blum@kernel.org>
 References: <20261210135505.4738-13-blum@kernel.org>
@@ -74,7 +75,7 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1169; i=blum@kernel.org; h=from:subject; bh=XzC6o7OZxDrGoGrWAd3hOTpKqR0FKpTY3H6UTqhZnxA=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNlS660jOybL2Tt1CGnptHXLP5HbozrpwIJ7D6bcDoi/I T/v//7yjlIWBjEuBlkxRZYHs37M8C2tqdxkErETZg4rE8gQBi5OAZiIUSwjw8/izec5AstXtR9J ixB5dqY2arVC5NLLz2Qn7+GTSlZf68zIcNZiB+PuVO+5Nou3c9vKTT5nzDr56cS1V3Kne/y+t+Y WFycA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1228; i=blum@kernel.org; h=from:subject; bh=dCg6WSwGmnEGwAikhsQy5haRu7ZbBr1gAqwL8jmBMis=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNlS6225FPRkdZMZrU7rZkYteDVh7b7PR9/NXa8ZtVXSt /DMmrMMHaUsDGJcDLJiiiwPZv2Y4VtaU7nJJGInzBxWJpAhDFycAjCRhiCG/zHCVuf9VwkbqPZ5 SLulOIbXV8zMZJWffDJCzG/fd+8zIgy/mKLuTBPZ1nrvYG19R/yUP4vMuWaU313+TmqOZ1VTK1s 3LwA=
 X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -84,31 +85,31 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amigaone_add_bridge() reads both bus-range cells even after warning that
-the property is too short. A truncated property can cause an
+linkstation_add_bridge() reads both bus-range cells even after warning
+that the property is too short. A truncated property can cause an
 out-of-bounds read.
 
 Clear bus_range if the length check fails so the host bridge uses the
 default bus range.
 
-Fixes: 54b318aa5211 ("powerpc/amigaone: Add platform support for AmigaOne")
+Fixes: 04d76b937bdf ("[POWERPC] Linkstation / kurobox support")
 Signed-off-by: Thorsten Blum <blum@kernel.org>
 ---
- arch/powerpc/platforms/amigaone/setup.c | 4 +++-
+ arch/powerpc/platforms/embedded6xx/linkstation.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/platforms/amigaone/setup.c b/arch/powerpc/platforms/amigaone/setup.c
-index 33f852a7625f..0803c165dc0c 100644
---- a/arch/powerpc/platforms/amigaone/setup.c
-+++ b/arch/powerpc/platforms/amigaone/setup.c
-@@ -45,9 +45,11 @@ static int __init amigaone_add_bridge(struct device_node *dev)
- 		return -ENODEV;
+diff --git a/arch/powerpc/platforms/embedded6xx/linkstation.c b/arch/powerpc/platforms/embedded6xx/linkstation.c
+index 4012f206ec63..985d3ca43601 100644
+--- a/arch/powerpc/platforms/embedded6xx/linkstation.c
++++ b/arch/powerpc/platforms/embedded6xx/linkstation.c
+@@ -44,9 +44,11 @@ static int __init linkstation_add_bridge(struct device_node *dev)
+ 	printk("Adding PCI host bridge %pOF\n", dev);
  
  	bus_range = of_get_property(dev, "bus-range", &len);
--	if ((bus_range == NULL) || (len < 2 * sizeof(int)))
+-	if (bus_range == NULL || len < 2 * sizeof(int))
 +	if (!bus_range || len < 2 * sizeof(*bus_range)) {
  		printk(KERN_WARNING "Can't get bus-range for %pOF, assume"
- 		       " bus 0\n", dev);
+ 				" bus 0\n", dev);
 +		bus_range = NULL;
 +	}
  
