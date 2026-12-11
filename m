@@ -2,57 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFA2606A682
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 06:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7134606A6A9
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 06:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ll8OiBdv
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dPz/4NYF
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlzm22K6Hz2yVF;
-	Fri, 11 Dec 2026 17:13:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c201::1" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796969618;
-	cv=pass; b=L8AFyCM8RrqvkEi/GTBiVI1CI0Nsvs/yJcMAXf3jUGnPB49zs5408ec3kukpYZZgegbnw72GTCX0T0Mqe4zhRTWNC38/oapuFrdvS3UdkgFfk9DJxMblh+D6uFcmAhugRhrsuENypwiZYZ5XLR9sQzbBNBq3taBzUaV3FDIQcKr406fSZZ9vG92Zmdm6aQO175kslF2+qoSmA80xBK/TQwB95vvyz3XD4pXVn6BjCgjl+dUKB5WMkiMN5b5clEAMBP9+qAZLpPipOWKgNg48q6aKdpFuZ25bEAc2KxwvsrXYvGExoJNuLo5vINEGvO6dGYxeY3xulXQfWdDHlG7gtQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlzm53zFqz3bcr;
+	Fri, 11 Dec 2026 17:13:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c20a::7" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796969621;
+	cv=pass; b=fD+CwGWILfiforJN1ADp7Rk7Zo6n/BGGWEzY/+hZ5th8iK06RMoHGpO5PmfMdnV+bMEQZWBFRH8c1rYGRWR5CAmK0RJVtrP1v1/Rp8zMYAtAdpjh+ic0VUYVoBRUGl0WNmGBNVCtBC/T4xmJTsEHsUOZ34GdxtqzH4rW162fUCSMeToQC4yObtp/0ZZu8GlkvtGaMDLOy0bSuJPLsjw1RM2EjNkXQzKD8iepY7jcF1aYrxmzIT3dYm8y432ej30qk+JzLgya9Q4fpm0u1PSXiADCrPBG0SaynXfhLme8xJxh3w3OscdFl/NLwvAl0dkRFaGr9S3vdZpo0ltuXoaVtg==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796969618; c=relaxed/relaxed;
-	bh=obltR0vqlo5G5315xNeyGdvdN5i1WPmjiEW7KpVXkrQ=;
+	t=1796969621; c=relaxed/relaxed;
+	bh=Lyb2TTg7HOQ+jnPq1TSX3IgUmhI8SW6EzfXQI3V11Ec=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=oUBPLVDXI2TnvjtyFwSB0AqI8UwzAvcoZigMK2E9zjq+wuF90et7FKzL7Hh85x2YJ9WuNl02x15Vo1yAWHeqTQtSh+ZvvbKAhdd1CARvlifPxMiDqXpTyBWSo/Q0Zh30UNlwVBsbcsDjaIvJRM7E40ajzVo5JJamvAF2/bj5c1OPPMTFgLGut+Rj97oSPsXZpw1ajPHtGieR//gRAO8Ls+2eG/mAN88kI33FOwDGFRK3jLlbZu7UwodrhxOmqCXkTeEZl4+k5EhRpvXRwbkMUpuIwORkWSQ9ErZnG8WhsC2u4LRdZ+s+D7/rHagJlJjETLAoZXURjplU0VULzYSAcA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com; dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ll8OiBdv; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c201::1; helo=am0pr83cu005.outbound.protection.outlook.com; envelope-from=wei.fang@oss.nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.nxp.com
+	 Content-Type:MIME-Version; b=RHo3hlG4pV5azXq4gZcrPEu+UWHitg8/P4yn46U3cLQ0O7Zdn/nWNN8W3yNRF62CNo1xbOyxZxaqvNQ3/V8K4XrdC5sLH7J3leUkhwgtK+zXqIXLGOFNDJLYsAQ2HLNBhA9auT5DTPLzfWs8ZyjIhUBtXckVLNXbg0dGLFyEjDwXLAHCyriQmN99FjDQ9cQTHAPyv1f/UZMzpJbpMMPsRsMZtBoOCWlYZ/mcIPMW4yuUnW0Ot69pMbbLMU0yGle0WbzPpEzxsYrjp3nV1sRmWb6VqmFsGaLC2UCoEwPqb+V81zF3ubKx4kNrrnQy16q6jG2euGDQtN3S2XWHeNjf0Q==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com; dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dPz/4NYF; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c20a::7; helo=pa4pr04cu001.outbound.protection.outlook.com; envelope-from=wei.fang@oss.nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.nxp.com
 Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ll8OiBdv;
+	dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dPz/4NYF;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=oss.nxp.com (client-ip=2a01:111:f403:c201::1; helo=am0pr83cu005.outbound.protection.outlook.com; envelope-from=wei.fang@oss.nxp.com; receiver=lists.ozlabs.org)
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazlp170100001.outbound.protection.outlook.com [IPv6:2a01:111:f403:c201::1])
+Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=oss.nxp.com (client-ip=2a01:111:f403:c20a::7; helo=pa4pr04cu001.outbound.protection.outlook.com; envelope-from=wei.fang@oss.nxp.com; receiver=lists.ozlabs.org)
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazlp170130007.outbound.protection.outlook.com [IPv6:2a01:111:f403:c20a::7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlzm112JJz2xfX
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 17:13:36 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlzm31Zjxz30hr
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 17:13:38 +1100 (AEDT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WPE59GNAuJY617YmuUuBmHJXTws5jKiYUmpUCu487QZjjPCqZVoCSfzYwAiPtRaXzU1ew7C71RRlAp3x+pk1OZ+wp0pI5JXrwIAaJg37FKAR/0SWy8aORBedgnsVLqaYvT/8qv9GE/8Z8uxODjBMYxbEITEuM0IEHxuJ6d6ZYABZ8GmaG1a6bnXpmEU7PHevd8uDl/FMka7yIhig96sRKDU5tjBksP/7F8eZWHOTj8UjnkBwp7Z5xe+3Vxr9R0glOqkhmsYsdmHD6lDrbEZEQzKHY7+jaXVbCGRClZSKNL7RCxqSEGFQZDFfPEQzMbD1Ec4zl3PfBiUPTFu0Her6rA==
+ b=D2Swk6jaMKpRhCWytdLvWjtU7VoCwPlTtozdJVhTBLWNxmfH2lkjg2rXKFAAniSBsy8kICcWakBqx4LTPdK7iZaakj+yi1Quxpv8f+y1Yu7q8RNwogWY1zop0QGfraAkbS6Nn63qSNGNIhAyXn6zs/JHZAIQnL/Q0GIBOLCOMocCuWhCDnyBluydGjD9MH6qq//mjBdrofqL1L7pCb/GlXaOYglv8Q6hZu8qYH4yhrNPAfDfLxQv9Dh5K5jp1ofQ33A0sW39FeKNbbopS3jkfHNRw3WMaFQN7ajNxJmwVJcUba8WibEiZmfZW0kQRiwfJL3JRFVJ8rsguzqancVOEQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=obltR0vqlo5G5315xNeyGdvdN5i1WPmjiEW7KpVXkrQ=;
- b=KQifj+kZxl5n9fqXSqE9qKpO7QcGmMU9BqhV9tlT7qJq23H8rwXcrt0uSk7Ke/1o8sMelKayHsu7uFdYu2wNgKqhQwOkEMqBiHVVB5w4HXsHcqzURNxeIXmJ2tD0glEVmGeWWiE0dnfxy+FUa/jPlXZnyjTanb3iJnz42b6x8sNGALoryuIRBsYqpVQV6351zKhpmxyrc9VfjTlLTI6ol8sK7rQnJEXn8xMDn2s9OXsjhHVebMaBS+ozKqQNjUZ1GncGW6eXaBWENFI1Nz1aOP9flZH00A5a6D+qmMtv71hcfFNmD273FWDvqkz8++J4vwinxvWyMIuhY8TCY2QgKw==
+ bh=Lyb2TTg7HOQ+jnPq1TSX3IgUmhI8SW6EzfXQI3V11Ec=;
+ b=c6gCpJTMK90YQVmsSB4hgIaIFk1Ass+SULjs4s+1AUvma+s8AcAbp/Vt4T8pTsYWWE7WbNzEn1BPpKWInaSftt/wLPaprdpSDxno7tFpQD2iot76Fm7yoWpb8FpbPlRZTgT1EU0DlDfSyh9VN1Jx5tsyiMIi7w9HXcHaglHjkyYWeyJlLG/4CSP/hQP7wemNLZrMcP18e7I3ul9kG5mZOyvakcA42jPlyE6+VOkZqZ6i41gLP7/Rwl49ViW5Vns362puR/zEF17clxxRdfS91fEDMjqfgLTIv1CPG719HB6marCd/NCP58XUZmTfWuriRDYQkrv5w74u/a1QM4y1zA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=obltR0vqlo5G5315xNeyGdvdN5i1WPmjiEW7KpVXkrQ=;
- b=ll8OiBdvLTUawJsllyrpvL4wwgDzc905jQv5cnm4Wee2otmiB0nZZwvejf6v1TrJb/uaOUQvB7vSpPRRqOFyUrrziXYlchl4rpF3gfQHJxm2ZPGzDAt7z7EK2klJEZUWNVTl1bgmuQ8R7x1mJ3Rnl0u0IXggomix2OnJfV95dLy4JlzW7yCquGLHfMYbD3/oGo9c1HlY/1D3CAKjtGs39MIviMl4MnxOsGhnnS9qf/F+LGxrbmkV5qgqt53dPJipjp5Ojfkcx0bJxqxWColYfKxBsiN6iQCbSZYbCZHaAmw7+aUo1yAzGP3q81HHSnkTeA2Z3xLge91kI/odXyKkVA==
+ bh=Lyb2TTg7HOQ+jnPq1TSX3IgUmhI8SW6EzfXQI3V11Ec=;
+ b=dPz/4NYFVHIz7N/wLQHvByVyaHGIH4XGwrp9lOfK+4bDb+qTOb9Nf0u5k7mGDH2eSGEQ2g0p2tNsGuc5XaqkPXXdtCLZ3pVsX/PSQLencoNrWCdJDZ4ZDeCPnDMd+Kz0nCunyKdF09qIGB2sCee2uQlb3eHmxqHDpH/m/mVIQkZhEMs1Wf9hZYeu3cFvYy/lGMH3rbfzdbLbep1DVQECtBQkfwWDKuQMJ+HgUA7Jw0xJ9uhoLhh1TE1bt6erUuaj08bm1wGnDaK44oi8xoFSZalYr+C3F4mH5rNcoQP0njzjdEHFYgcuHt09/x3rWs2fZG7/fcBkNHykDmtxjq60+Q==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by GVXPR04MB10780.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 06:13:19 +0000
+ by VI6PPFEB5EBC5BB.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 06:13:24 +0000
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 06:13:19 +0000
+ 06:13:24 +0000
 From: wei.fang@oss.nxp.com
 To: xiaoning.wang@nxp.com,
 	claudiu.manoil@nxp.com,
@@ -71,16 +71,16 @@ Cc: wei.fang@nxp.com,
 	netdev@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 net-next 02/14] net: enetc: decouple MAFT logical config from hardware wire format
-Date: Fri, 11 Dec 2026 14:18:04 +0800
-Message-Id: <20261211061817.597311-3-wei.fang@oss.nxp.com>
+Subject: [PATCH v3 net-next 03/14] net: enetc: decouple IPFT logical config from hardware wire format
+Date: Fri, 11 Dec 2026 14:18:05 +0800
+Message-Id: <20261211061817.597311-4-wei.fang@oss.nxp.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211061817.597311-1-wei.fang@oss.nxp.com>
 References: <20261211061817.597311-1-wei.fang@oss.nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SG2PR01CA0181.apcprd01.prod.exchangelabs.com
- (2603:1096:4:189::13) To VE1PR04MB7216.eurprd04.prod.outlook.com
+X-ClientProxiedBy: SI2PR04CA0001.apcprd04.prod.outlook.com
+ (2603:1096:4:197::12) To VE1PR04MB7216.eurprd04.prod.outlook.com
  (2603:10a6:800:1b0::22)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -95,215 +95,337 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|GVXPR04MB10780:EE_
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|VI6PPFEB5EBC5BB:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 163cc985-fc47-4abb-bb70-19ff7e97cc6d
-request-id: 17c1b760-5ffd-476b-f240-08df574dd9c8
-X-MS-Office365-Filtering-Correlation-Id: 17c1b760-5ffd-476b-f240-08df574dd9c8
+client-request-id: cc9d0115-0c6b-49dc-be9e-1b69e430a967
+request-id: a75a0ab4-d08e-4a09-fcee-08df574ddd0a
+X-MS-Office365-Filtering-Correlation-Id: a75a0ab4-d08e-4a09-fcee-08df574ddd0a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|19092799006|23010399003|366016|7416014|11063799006|6133799003|261009223027099003|10067099003|921020|22082099003|18002099003|261026130827099003|261022113327099003|261028144727099003|261021121427099003|261021123027099003|56012099006|261102123227099003|261021135927099003|261102130727099003|261026140227099003|261026135527099003|261022115727099003|261022105027099003|261026121527099003|261022075727099003|261021130227099003|261021133027099003;
+	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|19092799006|22082099003|18002099003|921020|10067099003|261021123027099003|261022075727099003|261021121427099003|261022105027099003|261021135927099003|261021133027099003|261009223027099003|261022113327099003|261021130227099003|261022115727099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261102130727099003|261026135527099003|261026130827099003|11063799006|56012099006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	Qo+YOu8vVBZR6rB6Zyn4ogc85Vc6q3AXZ6iWpTbIrH2O6KOHCbq1H1Bp/rvWo+tP9T80TwZeiFvjLiHcGqchsu0ZF+/f9gBpkbanEWPDtSZNwso6GPIljkWGKJLyGW6rMV/7XQA6PsTzu0YlaORTII1D58qzlynEGVdbPjP0DtTUVe6ayqBYh8BCNa9+WdT8U/eMuJRrcGvF7H+r0UXtnQe8fGyyeHcU+9Jv1sAjz6KMe0pCnJGIbVGzlm8kKGXulkwGf0CUmkx0z5T24lPEv2a/JiR1ldpqjs6QcsObzGMy0v5+HCESgMbT+5+N8VCOy0iYE2UISB74YWpPy5GNxLYcT7befmTWdrX93qEPkuvamYnm3kjV4EQxUyP3PVFsGu+XsjTEC+vBix5ngnv8OhOkpA1M0YdGxIg4kGSjo0dWQK6QWfQpMLDTSfyNSM7zafW9Wze8r++vCRLgrl271kpq7oVKgZyHtWgKRil9LbenWPyLghquFp1G/ZQoX4qzQqMzO6EXe7AHo9Smu/Q/Ghs3IDz+q9aMAfszUeogj2m3b9mUU4dZpVLYypJzTBUvIw56Q5RzCIfOdcDSKp8bQxseCAofm7yosAm9dEJabHQ955OI7hFSF80rFmnMjQcbYvwKCkpLZ1qrpQGs34GUnZ2ArsRoiHyOXc81RAquJeRachExjBNvzq7OwPNbsIO8aOl8M99f1xg7wJllprK2Nw==
+	IsEiIDd8Ppaxu5nDJg3QEOJGu9iuVroYBdnX3F7vt9wIX7p11WdiK6hjAhxiS7g1tPth9slY7WPmCEgEtA4tCg7Sa/4LcXcv+omi7VH2z962oeMhp43tE322iaVZlc9MI1nG53VClTLBgZV7IgyrSYXNLjpSLsIi+xJkmcUNA05jEBHH9BJj2lsGIIe2jnOFzJRm3wTBObWoxRQYM9jMeXUQH3iXvP77UrRgE5Tfke60Yy+DIOxpXPUD3sWyHKKPieB+fT32wYiMiwuHGtoxXV3D4WwTFyBZAejR6H8i+9fwaiWLIXjQENUCwWouLiLsOVm4q03vxWD6d5tgCdpP1oDPUxNQK78t4yNlVP4DmHTo/VhXOykwhGZU+1tmQH3/FJ/U5y7duEs8p82NPTmKKw3LdCS8c8op0540K+nOLd+pXB/Cqi3fjePMNZgPso+ZG8aMEi+3vH8SqS0SPlS0j2yDyDEIlYEa35t9eSLw3qjH5lxgMZjhUcCaw7/pJU+fuQWYY1anw6elVvN9PSN7gwQFlL4wbm65WYQDSZ8Aom2D72jfpl4GwzpQ5P6Zp0tvAxiG94rn2X9F5we9zO8XsLqsy6ZDy10mbk/K/4Ewy2rSNZlfmaTrILZrbSHzOEnTZ9izawPCrBxO3yvdY/bESDOV51cTaTrpbR2P0LQ7oDCTnMPy9z3smDlGQnV3AQqpz9OuwnBVRUJIIfq51q10aw==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(19092799006)(23010399003)(366016)(7416014)(11063799006)(6133799003)(261009223027099003)(10067099003)(921020)(22082099003)(18002099003)(261026130827099003)(261022113327099003)(261028144727099003)(261021121427099003)(261021123027099003)(56012099006)(261102123227099003)(261021135927099003)(261102130727099003)(261026140227099003)(261026135527099003)(261022115727099003)(261022105027099003)(261026121527099003)(261022075727099003)(261021130227099003)(261021133027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(19092799006)(22082099003)(18002099003)(921020)(10067099003)(261021123027099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021135927099003)(261021133027099003)(261009223027099003)(261022113327099003)(261021130227099003)(261022115727099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261102130727099003)(261026135527099003)(261026130827099003)(11063799006)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?yEHIOA2x/3UtJug4/K6Xauwm9CtWV3OcCXG55VQ4fGjfmBF9eLCGhgCO+tzp?=
- =?us-ascii?Q?xCNFa57jNAgo6qN7t/eloAjPxYapyKlwmnhlYETW69UqG/cnMQkUZuvAoidv?=
- =?us-ascii?Q?gBzmv6ZBogNWAM6R5OHhHMVK89sIWtet5gSNT6GLX8/rH2V4641wfv0fwIYg?=
- =?us-ascii?Q?E1ise0kRsvmQToy0PWU+R9qLJNdgTz9l5i85W3tTgWea/ygNctE2DueshdU4?=
- =?us-ascii?Q?g+Bh30Z8UjWijrjSokVZcoQ7V9I2KIUpOm6owm9rd5eikhdQHDqEe40FRJUg?=
- =?us-ascii?Q?25TUrooqnGtuSOTP1O2P+bz8PrvWrY+15c17f70aOtOBo8HU9vwVKSbUANUg?=
- =?us-ascii?Q?ugWq9iJBuPpQgTY9n77XEClEDyhBVBiNxQ1NQi+ZzrsZYXbSCVPNAO4VBM4H?=
- =?us-ascii?Q?/oT0gkJxGn+iW7U2r+mV9/U6jnyNxwf58Awvp2UQWLDMW1utt9/S9tc2yiti?=
- =?us-ascii?Q?UTgCWJXXRBAfKJmlSgBLu/ZFrZE6+ePU9bIVk/+obt5MudjCF0gVA/+I4PgA?=
- =?us-ascii?Q?WoUL+mHcg0KSvvEOD2NLPLUf/8siMx0FfbYDdjNEBhit7KlHm66XqPIccKFS?=
- =?us-ascii?Q?QSjGb6MY8ou+UpKztEojX+gUpwpOY76GkUcMXGa1WmMi/bh7vpeKrJtOPPnI?=
- =?us-ascii?Q?ZcNFyRT3kgbxjhgWuBo4jLcbLZ+oi52IjnDIzm1I3r+1MJ70/r5ZYvnIn1QW?=
- =?us-ascii?Q?aPe/DA8o95/lItbC0msRjNg7m9GZDA81KiDEsPTGoYpjdR63FATkgU9Xfe+7?=
- =?us-ascii?Q?+iJTTrBuscalBzXdhwEx++NDMlVz0Dq7+a8AqIzatYpRXm59QWqFZAN1u7Xw?=
- =?us-ascii?Q?0R0FAOEL74/9XJY50Nc/hAVZzk5qCJGAkgSXv0APULVGiWuSn/E0MBrKZ4pM?=
- =?us-ascii?Q?KwmneN+CSyQS7rwJ+CkHhrPobNMT4uPUWZDSKAog0MqUsho/mGBo4gBTO8aO?=
- =?us-ascii?Q?oveV7NNp5waV2JzX4/zSYDGd9pcqXw5lgbQsJj0urHYrpg0NOcSVx6/beHJb?=
- =?us-ascii?Q?dOfaoHZeE5fV0PH510bka9itCszmerBXrGtLxJxPROcmDIu1qrJG6jmwGvg6?=
- =?us-ascii?Q?3eN3YCrcW28+tbzfL8UFBjpVxYz1kDiHVS3nEYmXieTlsIsoB4VeUqnfj8yZ?=
- =?us-ascii?Q?JjlmzHYNVtrrPC9TNXfekF7VdyPqG9zRQ+9Qr3JJAG8qP2AhH+gPchBPM+1l?=
- =?us-ascii?Q?8kIcpiqRwsJ+bxf6b2RhinjgZkjYVB2iaYelL4csnISIO5hmKf7+h0t9i48l?=
- =?us-ascii?Q?7nmCf92GhY5IApA+S9nx5SIrjIYrz9S4erp3wjZiwMJlPR2MLpMaR0HS+vYZ?=
- =?us-ascii?Q?JfHzmIkAMS4QpU6xilF0pjFWr5awbzfZBykr71IAMq41d1IM823i+yeK7Q3p?=
- =?us-ascii?Q?6ubYz4PdyTy10zTqK80wwwIP1Nm7FzpG24YfQ8IAt1BwrkoUxSEZykzQM2Jh?=
- =?us-ascii?Q?oavWQuLJBaqorW80ZRpqdypPsYDotzCyjeVFrf6BLX7gqARLyXV9VQOvWzbu?=
- =?us-ascii?Q?lJd+Ik0w7PIdIsbEg8kiJmxsA73jehcP54uadK+hmxffuQ96CRQf7hVpFF6K?=
- =?us-ascii?Q?qmEJHjxdMHMhuYwFZsMAiratNm8sb4gMXMiwxGc2h1YCbWKiK+jw1lLlxESW?=
- =?us-ascii?Q?/MsSKd+QYgMD++w6ZTgIk9tpAFY2elVaPqhNsKLl198qWBob6MnjVbqpNQFR?=
- =?us-ascii?Q?kurZRb7tkXkCRjNaaQBD7pYZmIwNoj//KXrt9fmhTA72Nh+16eoCmLuComQ0?=
- =?us-ascii?Q?0h3l3lwg48f/EambV8DFfVoxiwvHQvIBENtTjbiRgaXfOJl75ug1?=
+	=?us-ascii?Q?ejd4hU8S9gYD1fr5Xmhk1cw4X6x2PcMRFU7SJqo5AHJ9jHODLCIBtb4yfddV?=
+ =?us-ascii?Q?JTZoX226x04L/xW9qgCVVnampLb44eHUDfE34Sp27NRfIwPXSpfD5m3RNU2A?=
+ =?us-ascii?Q?jicJen2TE+Hfd0RCcH7Kf00bmvqWDaQpbcBbhY/1gBKlE7W+Yma+jnd0BBQ7?=
+ =?us-ascii?Q?eM/fRv7VqtKisJI+8wxL0Jf6q86Mveq9OsXdRa5Yco1n7qXjn6QdFvpitQ9J?=
+ =?us-ascii?Q?1k3m4qGJHEMAu1tV5N21yasxpGWnpJxAIDX5wgEF0Zvg+5cwPnX/2ukTjS+U?=
+ =?us-ascii?Q?bTYxjz1IGqPkzQ5lhyRVdW3BuwK9vMW8DH62ktfLILKsXBHrf2XrNKjnbeUq?=
+ =?us-ascii?Q?HOrc4JGXS92x/IQStmgOmKsOOHKs8gmKLsCo6Dt/6DI1AP6BZ8luSYSm4d47?=
+ =?us-ascii?Q?6BsqknjCNBVivQ4PdWZx5GiS2TzoujTdqWiAEkU9X4jKIWN/aWA1edcoy/6i?=
+ =?us-ascii?Q?UWbaMFmJ5okq410lH2zYYBFE7HcZkcghbwPpdXjMBNZnXaY82dGmdTGvoi96?=
+ =?us-ascii?Q?RfjXi9RQUGnWe8DwBpFpJtPYR5RXT8ab2syrKW0e/uqCSACnwMBojxQYAnHJ?=
+ =?us-ascii?Q?8UdKisMxG+IFPB7lTPz3enCr1xC7/Wa6HHiQZoPMHjB3cCSDqY/fvbw9c1IN?=
+ =?us-ascii?Q?Zf9yadIvgCCeqtD3ord3Z7+91QlbF2UByJdHD5S0yOYaeIHNM+wLwiW7hiBQ?=
+ =?us-ascii?Q?rd3ujWZYFFBuZeWSBUSZbk9/fBZP82h+SL9r2zLaX4vlqa/QXiz+H1uKzyLA?=
+ =?us-ascii?Q?tWoZguzn0slyHMMr+ksF8oEgHR3xYd3CkGxwnk3nWsJUh/q5Uto6ra0SP1t0?=
+ =?us-ascii?Q?p1F5aYu/U0xzyIFr97lmYWrRnctr9lN0VKcQo/D5emerYgTtNcMnKJeLpwpA?=
+ =?us-ascii?Q?8pFkDwpCmmfHJaCQuEHN/o16GW8RV9uC3pQQK/EoCqqOJXbY30fbgq6cn3y0?=
+ =?us-ascii?Q?7S52t0QyXwwpZdcnntpANApdAuaHEnA521FwGpjLDPaTC/9M/SB4ic5UQJSk?=
+ =?us-ascii?Q?m0hp28nFYC0VanMXxPUSb9HIu7RYd6ImRGi7k/h0JtSbvA9jJ/fl4dprybpA?=
+ =?us-ascii?Q?QobSunheKhfHrubLPtZAau++kAyQzKvW7KrYy+7oxr/Xuoo7uNKIYKAeMUDm?=
+ =?us-ascii?Q?g5gQipwemZNWt92ImmdAsfV4kp4vhlttdqBMuK28jV6x6MR6zdtTEVUvCcAG?=
+ =?us-ascii?Q?473BuuFBxVuaGyqAkPRQBFUKvR/8A5cmq510llX2SLqX6NYn8kUgjnRkSb6S?=
+ =?us-ascii?Q?n4nD8anbsgdM2rNiITkJJz2017T6yHf4rXw4nd4+u0CSZmLxKj9LIkdE1Mav?=
+ =?us-ascii?Q?Zj8DMFMUBvnNxaxRpia/wyRgA3t/yj7k5ECbtDjW8HJX1G8MfIZsTQMTw8mf?=
+ =?us-ascii?Q?lwkKKIAQKLKUzqGECaFg4Htk6DDfdd/MaKa+/oAEjTu4stzmsV5mTG9xviq1?=
+ =?us-ascii?Q?EFzxiPHAFEPvyQPCtjqIhqS5x3ZvUdBE46K3205ELuVmboyjQ7/Ui9zyD5MR?=
+ =?us-ascii?Q?1mXg3QtZESDBKnNfIEkuHhujCBpZrz589d3ZLtorKyJzMwgv9kIXJhy091IT?=
+ =?us-ascii?Q?8SsEj1iDXABg8k/DlW3qk0Y6rjOn6i9hLAOr5ccE//s4Fd3UlP459PbtV90k?=
+ =?us-ascii?Q?24TE8Fz0LUfEF8dc/hL1DJPOTeK8FKJ7nlCHwg1Yi4a+h4hCjo2fBK4SVAdh?=
+ =?us-ascii?Q?ZnBToly4VyjyfV95nRCzYjOn76Zr4WY51jh+cBGmTO+esYY5+7gV+qMFdjAL?=
+ =?us-ascii?Q?rDAK+QlQPG/I+EvNezlltIDF2DOeB984v5T0A3xc57qkvnVwxq7k?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 17c1b760-5ffd-476b-f240-08df574dd9c8
+X-MS-Exchange-CrossTenant-Network-Message-Id: a75a0ab4-d08e-4a09-fcee-08df574ddd0a
 X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:13:18.9733
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:13:24.4247
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Lml936mDJUmJ/zT2nY3OBXpuNGXznJmTTNpqjjvaf5VvzK+K8KX51COYaC1b+sLGdG9fg6xzDg0PxDNLNrxQyJ9CUruW/XJDiAxxfcaaRGtnPaHqut4j68oUlghLOf3X
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10780
+X-MS-Exchange-CrossTenant-UserPrincipalName: Igxee0R7/ksWxw7Z0JPpE6YE/6y3DygXAXSKMtaAl6K1aaqofUfc3rjoZp0KPT67p7nAFUDPohLFCp5S9JBqWTHhcDgRN/uXfE+8B4ciVBivdor1J/7xE4fGiVm2cy/S
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI6PPFEB5EBC5BB
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Wei Fang <wei.fang@nxp.com>
 
-Current SoCs only implement MAFT version 0, but future versions may
+Current SoCs only implement IPFT version 0, but future versions may
 extend the table with a different buffer layout and size. Today struct
-maft_entry_data embeds the version 0 hardware KEYE/CFGE structures
+ipft_entry_data embeds the version 0 hardware KEYE/CFGE structures
 directly, so callers must know the wire format and open-code endianness
 conversions. This interface is hard to extend: once a new version
 changes the buffer layout or size, updating the callers becomes
 cumbersome.
 
-Turn struct maft_entry_data into a version-agnostic config using native
-CPU types, and move the wire structures into ntmp_private.h to keep them
-internal to the NTMP layer. Add a generic struct ntmp_tbl_ops holding
-the buffer sizes and pack()/unpack() callbacks, and select the MAFT
-version instance via ntmp_get_maft_ops(). ntmp_maft_add_entry() and
-ntmp_maft_query_entry() now marshal through the ops, so callers work
-with the logical config and no longer touch the hardware format.
+Turn struct ipft_entry_data into a version-agnostic logical config, and
+move the wire structures into ntmp_private.h to keep them internal to
+the NTMP layer. The packet header fields (VLAN TCI, EtherType, IP
+addresses and L4 ports) use network byte order to match the kernel
+structures the caller copies them from; the remaining control fields
+use native CPU types. Add a MAFT-style struct ntmp_tbl_ops instance
+holding the buffer sizes and pack()/unpack() callbacks, and select it
+via ntmp_get_ipft_ops(). ntmp_ipft_add_entry() now marshals through the
+ops, so the caller works with the logical config and no longer touches
+the wire format.
 
 A future version can then be added within the NTMP layer by providing
-its wire structure, pack/unpack helpers and ops instance. Callers may
-still need small adjustments, but they no longer deal with the wire
-format or endianness.
-
-It's worth noting that some inline functions were removed from ntmp.h
-because these functions are only used in the nxp-enetc4 driver, which
-selects NXP_NTMP and FSL_ENETC_CORE, so ultimately NXP_NETC_LIB will
-also be selected. Therefore, these inline functions have no purpose.
+its wire structure, pack/unpack helpers and ops instance.
 
 Signed-off-by: Wei Fang <wei.fang@nxp.com>
 ---
- .../ethernet/freescale/enetc/enetc4_debugfs.c | 10 +-
- .../net/ethernet/freescale/enetc/enetc4_pf.c  | 17 ++--
- drivers/net/ethernet/freescale/enetc/ntmp.c   | 92 +++++++++++++------
- .../ethernet/freescale/enetc/ntmp_private.h   | 42 +++++++++
- include/linux/fsl/ntmp.h                      | 44 +++------
- 5 files changed, 133 insertions(+), 72 deletions(-)
+ drivers/net/dsa/netc/netc_main.c              |  18 +--
+ drivers/net/dsa/netc/netc_ptp.c               |  28 ++--
+ drivers/net/ethernet/freescale/enetc/ntmp.c   | 148 ++++++++++++++++--
+ .../ethernet/freescale/enetc/ntmp_private.h   |  42 +++++
+ include/linux/fsl/ntmp.h                      |  36 ++---
+ 5 files changed, 210 insertions(+), 62 deletions(-)
 
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc4_debugfs.c b/drivers/net/ethernet/freescale/enetc/enetc4_debugfs.c
-index c73722e2285f5..dd8689ad1696d 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc4_debugfs.c
-+++ b/drivers/net/ethernet/freescale/enetc/enetc4_debugfs.c
-@@ -55,7 +55,7 @@ static int enetc_mac_filter_show(struct seq_file *s, void *data)
- 	struct enetc_pf *pf = enetc_si_priv(s->private);
- 	struct enetc_hw *hw = &pf->si->hw;
- 	int num_si = pf->total_vfs + 1;
--	struct maft_entry_data maft;
-+	struct maft_entry_data entry;
- 	struct ntmp_user *user;
- 	u32 val, entry_id;
- 	int err = 0;
-@@ -86,14 +86,14 @@ static int enetc_mac_filter_show(struct seq_file *s, void *data)
- 	seq_puts(s, "MAC address filter table\n");
- 	for_each_set_bit(entry_id, user->maft_eid_bitmap,
- 			 user->maft_num_entries) {
--		memset(&maft, 0, sizeof(maft));
--		err = ntmp_maft_query_entry(user, entry_id, &maft);
-+		memset(&entry, 0, sizeof(entry));
-+		entry.entry_id = entry_id;
-+		err = ntmp_maft_query_entry(user, &entry);
- 		if (err)
- 			goto unlock_rtnl;
- 
- 		seq_printf(s, "Entry %d, MAC: %pM, SI bitmap: 0x%04x\n",
--			   entry_id, maft.keye.mac_addr,
--			   le16_to_cpu(maft.cfge.si_bitmap));
-+			   entry_id, entry.mac_addr, entry.si_bitmap);
- 	}
- 
- unlock_rtnl:
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc4_pf.c b/drivers/net/ethernet/freescale/enetc/enetc4_pf.c
-index 3074b8aac556f..756ead4719ae3 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc4_pf.c
-+++ b/drivers/net/ethernet/freescale/enetc/enetc4_pf.c
-@@ -96,11 +96,9 @@ static int enetc4_pf_add_maft_entries(struct enetc_pf *pf,
- {
- 	struct ntmp_user *user = &pf->si->ntmp_user;
- 	int mac_cnt = netdev_hw_addr_list_count(uc);
--	struct maft_entry_data maft = {};
-+	struct maft_entry_data entry = {};
- 	struct netdev_hw_addr *ha;
- 	u32 available_entries;
--	u16 si_bit = BIT(0);
--	u32 entry_id;
+diff --git a/drivers/net/dsa/netc/netc_main.c b/drivers/net/dsa/netc/netc_main.c
+index b071c0c1e46a5..9529eb66571c2 100644
+--- a/drivers/net/dsa/netc/netc_main.c
++++ b/drivers/net/dsa/netc/netc_main.c
+@@ -1883,10 +1883,7 @@ static int netc_port_add_host_flood_rule(struct netc_port *np,
+ 	const u8 dmac_mask[ETH_ALEN] = {0x1, 0, 0, 0, 0, 0};
+ 	struct netc_switch *priv = np->switch_priv;
+ 	struct ipft_entry_data *host_flood;
+-	struct ipft_keye_data *keye;
+-	struct ipft_cfge_data *cfge;
+-	u16 src_port;
+-	u32 cfg;
++	struct ipft_entry_keye *keye;
  	int err;
  
- 	available_entries = user->maft_num_entries -
-@@ -110,14 +108,15 @@ static int enetc4_pf_add_maft_entries(struct enetc_pf *pf,
- 	if (mac_cnt > available_entries)
- 		return -ENOSPC;
+ 	if (!uc && !mc)
+@@ -1897,11 +1894,10 @@ static int netc_port_add_host_flood_rule(struct netc_port *np,
+ 		return -ENOMEM;
  
--	maft.cfge.si_bitmap = cpu_to_le16(si_bit);
-+	entry.si_bitmap = BIT(0);
- 	netdev_hw_addr_list_for_each(ha, uc) {
--		entry_id = ntmp_lookup_free_eid(user->maft_eid_bitmap,
--						user->maft_num_entries);
--		ether_addr_copy(maft.keye.mac_addr, ha->addr);
--		err = ntmp_maft_add_entry(user, entry_id, &maft);
-+		entry.entry_id = ntmp_lookup_free_eid(user->maft_eid_bitmap,
-+						      user->maft_num_entries);
-+		ether_addr_copy(entry.mac_addr, ha->addr);
-+		err = ntmp_maft_add_entry(user, &entry);
- 		if (unlikely(err)) {
--			ntmp_clear_eid_bitmap(user->maft_eid_bitmap, entry_id);
-+			ntmp_clear_eid_bitmap(user->maft_eid_bitmap,
-+					      entry.entry_id);
- 			goto clear_maft_entries;
- 		}
+ 	keye = &host_flood->keye;
+-	cfge = &host_flood->cfge;
+-
+-	src_port = FIELD_PREP(IPFT_SRC_PORT, np->dp->index);
+-	src_port |= IPFT_SRC_PORT_MASK;
+-	keye->src_port = cpu_to_le16(src_port);
++	keye->src_port = FIELD_PREP(IPFT_SRC_PORT, np->dp->index) |
++			 IPFT_SRC_PORT_MASK;
++	host_flood->cfg = FIELD_PREP(IPFT_FLTFA, IPFT_FLTFA_REDIRECT) |
++			  FIELD_PREP(IPFT_HR, NETC_HR_HOST_FLOOD);
+ 
+ 	/* If either only unicast or only multicast need to be flooded
+ 	 * to the host, we always set the mask that tests the first MAC
+@@ -1918,10 +1914,6 @@ static int netc_port_add_host_flood_rule(struct netc_port *np,
+ 		ether_addr_copy(keye->dmac_mask, dmac_mask);
  	}
+ 
+-	cfg = FIELD_PREP(IPFT_FLTFA, IPFT_FLTFA_REDIRECT);
+-	cfg |= FIELD_PREP(IPFT_HR, NETC_HR_HOST_FLOOD);
+-	cfge->cfg = cpu_to_le32(cfg);
+-
+ 	err = ntmp_ipft_add_entry(&priv->ntmp, host_flood);
+ 	if (err)
+ 		goto free_host_flood;
+diff --git a/drivers/net/dsa/netc/netc_ptp.c b/drivers/net/dsa/netc/netc_ptp.c
+index 46aa3b7ba2d2e..b27674486c8d3 100644
+--- a/drivers/net/dsa/netc/netc_ptp.c
++++ b/drivers/net/dsa/netc/netc_ptp.c
+@@ -454,15 +454,15 @@ static int netc_port_del_ptp_filter(struct netc_port *np)
+ 	return ret;
+ }
+ 
+-static int netc_build_ptp_ipft_keye(struct ipft_keye_data *keye, int port,
++static int netc_build_ptp_ipft_keye(struct ipft_entry_data *entry, int port,
+ 				    enum netc_ptp_type type)
+ {
+-	u16 src_port, frm_attr_flags;
++	struct ipft_entry_keye *keye = &entry->keye;
++	u16 frm_attr_flags;
+ 
+-	keye->precedence = cpu_to_le16(NETC_IPFT_PTP_PRECEDENCE);
+-	src_port = FIELD_PREP(IPFT_SRC_PORT, port);
+-	src_port |= IPFT_SRC_PORT_MASK;
+-	keye->src_port = cpu_to_le16(src_port);
++	keye->precedence = NETC_IPFT_PTP_PRECEDENCE;
++	keye->src_port = FIELD_PREP(IPFT_SRC_PORT, port) |
++			 IPFT_SRC_PORT_MASK;
+ 
+ 	switch (type) {
+ 	case NETC_PTP_L2:
+@@ -479,11 +479,11 @@ static int netc_build_ptp_ipft_keye(struct ipft_keye_data *keye, int port,
+ 		    type == NETC_PTP_L4_IPV6_GENERAL)
+ 			frm_attr_flags |= IPFT_FAF_IP_VER6;
+ 
+-		keye->frm_attr_flags = cpu_to_le16(frm_attr_flags);
++		keye->frm_attr_flags = frm_attr_flags;
+ 
+ 		/* Update frm_attr_flags to reuse it as the mask */
+ 		frm_attr_flags |= IPFT_FAF_IP_VER6 | IPFT_FAF_L4_CODE;
+-		keye->frm_attr_flags_mask = cpu_to_le16(frm_attr_flags);
++		keye->frm_attr_flags_mask = frm_attr_flags;
+ 		keye->ip_protocol = IPPROTO_UDP;
+ 		keye->ip_protocol_mask = 0xff;
+ 
+@@ -507,23 +507,19 @@ static int netc_port_add_ipft_ptp_entry(struct netc_port *np,
+ {
+ 	struct netc_switch *priv = np->switch_priv;
+ 	struct ipft_entry_data *entry;
+-	struct ipft_keye_data *keye;
+-	u32 cfg;
+ 	int err;
+ 
+ 	entry = kzalloc_obj(*entry);
+ 	if (!entry)
+ 		return -ENOMEM;
+ 
+-	keye = &entry->keye;
+-	err = netc_build_ptp_ipft_keye(keye, np->dp->index, type);
++	err = netc_build_ptp_ipft_keye(entry, np->dp->index, type);
+ 	if (err)
+ 		goto free_entry;
+ 
+-	cfg = FIELD_PREP(IPFT_FLTFA, IPFT_FLTFA_REDIRECT);
+-	cfg |= FIELD_PREP(IPFT_HR, NETC_HR_PTP_TRAP);
+-	cfg |= IPFT_TIMECAPE | IPFT_RRT;
+-	entry->cfge.cfg = cpu_to_le32(cfg);
++	entry->cfg = FIELD_PREP(IPFT_FLTFA, IPFT_FLTFA_REDIRECT) |
++		     FIELD_PREP(IPFT_HR, NETC_HR_PTP_TRAP) |
++		     IPFT_TIMECAPE | IPFT_RRT;
+ 
+ 	err = ntmp_ipft_add_entry(&priv->ntmp, entry);
+ 	if (err)
 diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 1fb7aa7a6e62e..21174bf2320a6 100644
+index 21174bf2320a6..6143e8b5c6b1f 100644
 --- a/drivers/net/ethernet/freescale/enetc/ntmp.c
 +++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -312,6 +312,41 @@ static const char *ntmp_table_name(int tbl_id)
+@@ -347,6 +347,127 @@ static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
  	}
  }
  
-+static void ntmp_maft_pack_v0(const void *entry, void *buf, int access_method)
++static void ntmp_ipft_pack_v0(const void *entry, void *buf, int access_method)
 +{
-+	const struct maft_entry_data *e = entry;
-+	struct maft_req_add *req = buf;
++	const struct ipft_entry_data *e = entry;
++	struct ipft_req_ua *req = buf;
++	struct ipft_cfge_data *cfge;
 +
-+	memcpy(req->keye.mac_addr, e->mac_addr, ETH_ALEN);
-+	req->cfge.si_bitmap = cpu_to_le16(e->si_bitmap);
++	if (access_method == NTMP_AM_TERNARY_KEY) {
++		struct ipft_keye_data *keye = &req->ak.keye;
++		const struct ipft_entry_keye *k = &e->keye;
++
++		keye->precedence = cpu_to_le16(k->precedence);
++		keye->frm_attr_flags = cpu_to_le16(k->frm_attr_flags);
++		keye->frm_attr_flags_mask = cpu_to_le16(k->frm_attr_flags_mask);
++		keye->dscp = cpu_to_le16(k->dscp);
++		keye->src_port = cpu_to_le16(k->src_port);
++		keye->outer_vlan_tci = k->outer_vlan_tci;
++		keye->outer_vlan_tci_mask = k->outer_vlan_tci_mask;
++
++		memcpy(keye->dmac, k->dmac, ETH_ALEN);
++		memcpy(keye->dmac_mask, k->dmac_mask, ETH_ALEN);
++		memcpy(keye->smac, k->smac, ETH_ALEN);
++		memcpy(keye->smac_mask, k->smac_mask, ETH_ALEN);
++
++		keye->inner_vlan_tci = k->inner_vlan_tci;
++		keye->inner_vlan_tci_mask = k->inner_vlan_tci_mask;
++		keye->ethertype = k->ethertype;
++		keye->ethertype_mask = k->ethertype_mask;
++		keye->ip_protocol = k->ip_protocol;
++		keye->ip_protocol_mask = k->ip_protocol_mask;
++
++		for (int i = 0; i < 4; i++) {
++			keye->ip_src[i] = k->ip_src[i];
++			keye->ip_src_mask[i] = k->ip_src_mask[i];
++			keye->ip_dst[i] = k->ip_dst[i];
++			keye->ip_dst_mask[i] = k->ip_dst_mask[i];
++		}
++
++		keye->l4_src_port = k->l4_src_port;
++		keye->l4_src_port_mask = k->l4_src_port_mask;
++		keye->l4_dst_port = k->l4_dst_port;
++		keye->l4_dst_port_mask = k->l4_dst_port_mask;
++		memcpy(keye->byte, k->byte, sizeof(keye->byte));
++	} else { /* NTMP_AM_ENTRY_ID */
++		req->ak.eid.entry_id = cpu_to_le32(e->entry_id);
++	}
++
++	cfge = &req->cfge;
++	cfge->cfg = cpu_to_le32(e->cfg);
++	cfge->flta_tgt = cpu_to_le32(e->flta_tgt);
 +}
 +
-+static void ntmp_maft_unpack_v0(const void *buf, void *entry, bool only_eid)
++static void ntmp_ipft_unpack_v0(const void *buf, void *entry, bool only_eid)
 +{
-+	const struct maft_resp_query *resp = buf;
-+	struct maft_entry_data *e = entry;
++	const struct ipft_resp_query *resp = buf;
++	const struct ipft_cfge_data *cfge;
++	const struct ipft_keye_data *keye;
++	struct ipft_entry_data *e = entry;
++	struct ipft_entry_keye *k;
++	int i;
 +
-+	memcpy(e->mac_addr, resp->keye.mac_addr, ETH_ALEN);
-+	e->si_bitmap = le16_to_cpu(resp->cfge.si_bitmap);
++	e->entry_id = le32_to_cpu(resp->entry_id);
++	if (only_eid)
++		return;
++
++	keye = &resp->keye;
++	k = &e->keye;
++	k->precedence = le16_to_cpu(keye->precedence);
++	k->frm_attr_flags = le16_to_cpu(keye->frm_attr_flags);
++	k->frm_attr_flags_mask = le16_to_cpu(keye->frm_attr_flags_mask);
++	k->dscp = le16_to_cpu(keye->dscp);
++	k->src_port = le16_to_cpu(keye->src_port);
++	k->outer_vlan_tci = keye->outer_vlan_tci;
++	k->outer_vlan_tci_mask = keye->outer_vlan_tci_mask;
++
++	memcpy(k->dmac, keye->dmac, ETH_ALEN);
++	memcpy(k->dmac_mask, keye->dmac_mask, ETH_ALEN);
++	memcpy(k->smac, keye->smac, ETH_ALEN);
++	memcpy(k->smac_mask, keye->smac_mask, ETH_ALEN);
++
++	k->inner_vlan_tci = keye->inner_vlan_tci;
++	k->inner_vlan_tci_mask = keye->inner_vlan_tci_mask;
++	k->ethertype = keye->ethertype;
++	k->ethertype_mask = keye->ethertype_mask;
++	k->ip_protocol = keye->ip_protocol;
++	k->ip_protocol_mask = keye->ip_protocol_mask;
++
++	for (i = 0; i < 4; i++) {
++		k->ip_src[i] = keye->ip_src[i];
++		k->ip_src_mask[i] = keye->ip_src_mask[i];
++		k->ip_dst[i] = keye->ip_dst[i];
++		k->ip_dst_mask[i] = keye->ip_dst_mask[i];
++	}
++
++	k->l4_src_port = keye->l4_src_port;
++	k->l4_src_port_mask = keye->l4_src_port_mask;
++	k->l4_dst_port = keye->l4_dst_port;
++	k->l4_dst_port_mask = keye->l4_dst_port_mask;
++	memcpy(k->byte, keye->byte, sizeof(k->byte));
++
++	cfge = &resp->cfge;
++	e->cfg = le32_to_cpu(cfge->cfg);
++	e->flta_tgt = le32_to_cpu(cfge->flta_tgt);
 +}
 +
-+static const struct ntmp_tbl_ops maft_ops_v0 = {
-+	.req_ua_len = sizeof(struct maft_req_add),
-+	.resp_query_len = sizeof(struct maft_resp_query),
-+	.pack = ntmp_maft_pack_v0,
-+	.unpack = ntmp_maft_unpack_v0,
++static const struct ntmp_tbl_ops ipft_ops_v0 = {
++	.req_ua_len = sizeof(struct ipft_req_ua),
++	.resp_query_len = sizeof(struct ipft_resp_query),
++	.pack = ntmp_ipft_pack_v0,
++	.unpack = ntmp_ipft_unpack_v0,
 +};
 +
-+static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
++static const struct ntmp_tbl_ops *ntmp_get_ipft_ops(u8 version)
 +{
 +	switch (version) {
 +	case NTMP_TBL_V(0):
-+		return &maft_ops_v0;
++		return &ipft_ops_v0;
 +	default:
 +		return NULL;
 +	}
@@ -312,233 +434,204 @@ index 1fb7aa7a6e62e..21174bf2320a6 100644
  static int ntmp_delete_entry_by_id(struct ntmp_user *user, int tbl_id,
  				   u32 entry_id, u32 req_len, u32 resp_len)
  {
-@@ -386,26 +421,28 @@ static int ntmp_query_entry_by_id(struct netc_cbdr *cbdr, int tbl_id,
- 	return 0;
- }
- 
--int ntmp_maft_add_entry(struct ntmp_user *user, u32 entry_id,
--			struct maft_entry_data *maft)
-+int ntmp_maft_add_entry(struct ntmp_user *user, struct maft_entry_data *entry)
+@@ -586,8 +707,8 @@ EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
+ /**
+  * ntmp_ipft_add_entry - add an entry into the ingress port filter table
+  * @user: target ntmp_user struct
+- * @entry: the entry data, entry->cfge (configuration element data) and
+- * entry->keye (key element data) are used as input. Since the entry ID
++ * @entry: the entry data, the configuration element data (CFGE_DATA) and
++ * the key element data (KEYE_DATA) are used as input. Since the entry ID
+  * is assigned by the hardware, so entry->entry_id is a returned value
+  * for the driver to use, the driver can update/delete/query the entry
+  * based on the entry_id.
+@@ -597,16 +718,21 @@ EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
+ int ntmp_ipft_add_entry(struct ntmp_user *user,
+ 			struct ipft_entry_data *entry)
  {
--	struct netc_swcbd swcbd = {
--		.size = sizeof(struct maft_req_add),
--	};
--	struct maft_req_add *req;
-+	u8 version = user->tbl_ver[NTMP_MAFT_ID];
+-	struct ipft_resp_query *resp;
+-	struct ipft_req_ua *req;
++	u8 version = user->tbl_ver[NTMP_IPFT_ID];
 +	const struct ntmp_tbl_ops *ops;
-+	struct netc_swcbd swcbd;
+ 	struct netc_swcbd swcbd;
  	struct netc_cbdr *cbdr;
  	union netc_cbd cbd;
 +	void *buf;
+ 	u32 len;
  	int err;
  
+-	swcbd.size = sizeof(*resp);
 -	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
-+	ops = ntmp_get_maft_ops(version);
++	ops = ntmp_get_ipft_ops(version);
 +	if (!ops)
 +		return -EOPNOTSUPP;
 +
-+	swcbd.size = ops->req_ua_len;
++	swcbd.size = max(ops->req_ua_len, ops->resp_query_len);
 +	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
  	if (err)
  		return err;
  
- 	/* Set mac address filter table request data buffer */
--	ntmp_fill_crd_eid(&req->rbe, user->tbl_ver[NTMP_MAFT_ID], 0, 0,
--			  entry_id);
--	req->keye = maft->keye;
--	req->cfge = maft->cfge;
-+	ntmp_fill_crd_eid(buf, version, 0, 0, entry->entry_id);
-+	ops->pack(entry, buf, 0);
+@@ -614,12 +740,11 @@ int ntmp_ipft_add_entry(struct ntmp_user *user,
+ 	 * the entry. The STSE_DATA is not present in the request data for
+ 	 * 'Add' operation.
+ 	 */
+-	ntmp_fill_crd(&req->crd, user->tbl_ver[NTMP_IPFT_ID], NTMP_QA_ENTRY_ID,
++	ntmp_fill_crd(buf, version, NTMP_QA_ENTRY_ID,
+ 		      NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU);
+-	req->ak.keye = entry->keye;
+-	req->cfge = entry->cfge;
++	ops->pack(entry, buf, NTMP_AM_TERNARY_KEY);
  
- 	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
- 			      NTMP_MAFT_ID, NTMP_CMD_ADD, NTMP_AM_ENTRY_ID);
-@@ -413,39 +450,42 @@ int ntmp_maft_add_entry(struct ntmp_user *user, u32 entry_id,
- 	ntmp_select_and_lock_cbdr(user, &cbdr);
- 	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
- 	if (err)
--		dev_err(user->dev, "Failed to add MAFT entry 0x%x, err: %pe\n",
--			entry_id, ERR_PTR(err));
-+		dev_err(user->dev, "Failed to add %s entry 0x%x, err: %pe\n",
-+			ntmp_table_name(NTMP_MAFT_ID), entry->entry_id,
-+			ERR_PTR(err));
- 	ntmp_unlock_cbdr(cbdr);
+-	len = NTMP_LEN(sizeof(*req), swcbd.size);
++	len = NTMP_LEN(ops->req_ua_len, swcbd.size);
+ 	ntmp_fill_request_hdr(&cbd, swcbd.dma, len, NTMP_IPFT_ID,
+ 			      NTMP_CMD_AQ, NTMP_AM_TERNARY_KEY);
  
- 	return err;
- }
- EXPORT_SYMBOL_GPL(ntmp_maft_add_entry);
- 
--int ntmp_maft_query_entry(struct ntmp_user *user, u32 entry_id,
--			  struct maft_entry_data *maft)
-+int ntmp_maft_query_entry(struct ntmp_user *user,
-+			  struct maft_entry_data *entry)
- {
--	struct netc_swcbd swcbd = {
--		.size = sizeof(struct maft_resp_query),
--	};
--	struct maft_resp_query *resp;
--	struct ntmp_req_by_eid *req;
-+	u8 version = user->tbl_ver[NTMP_MAFT_ID];
-+	const struct ntmp_tbl_ops *ops;
-+	struct netc_swcbd swcbd;
- 	struct netc_cbdr *cbdr;
-+	void *buf;
- 	int err;
- 
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
-+	ops = ntmp_get_maft_ops(version);
-+	if (!ops)
-+		return -EOPNOTSUPP;
-+
-+	swcbd.size = ops->resp_query_len;
-+	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
- 	if (err)
- 		return err;
- 
--	ntmp_fill_crd_eid(req, user->tbl_ver[NTMP_MAFT_ID], 0, 0, entry_id);
-+	ntmp_fill_crd_eid(buf, version, 0, 0, entry->entry_id);
- 
- 	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = ntmp_query_entry_by_id(cbdr, NTMP_MAFT_ID, req, &swcbd, true);
-+	err = ntmp_query_entry_by_id(cbdr, NTMP_MAFT_ID, buf, &swcbd, true);
- 	if (err)
+@@ -632,8 +757,7 @@ int ntmp_ipft_add_entry(struct ntmp_user *user,
  		goto unlock_cbdr;
+ 	}
  
--	resp = (struct maft_resp_query *)req;
--	maft->keye = resp->keye;
--	maft->cfge = resp->cfge;
-+	ops->unpack(buf, entry, false);
+-	resp = (struct ipft_resp_query *)req;
+-	entry->entry_id = le32_to_cpu(resp->entry_id);
++	ops->unpack(buf, entry, true);
  
  unlock_cbdr:
  	ntmp_unlock_cbdr(cbdr);
 diff --git a/drivers/net/ethernet/freescale/enetc/ntmp_private.h b/drivers/net/ethernet/freescale/enetc/ntmp_private.h
-index 531ea7ddd1452..4d372dcc6ca31 100644
+index 4d372dcc6ca31..5dcfc98b51066 100644
 --- a/drivers/net/ethernet/freescale/enetc/ntmp_private.h
 +++ b/drivers/net/ethernet/freescale/enetc/ntmp_private.h
-@@ -79,6 +79,48 @@ struct ntmp_req_by_eid {
- 	__le32 entry_id;
+@@ -141,6 +141,48 @@ struct rsst_req_update {
+ 	u8 groups[];
  };
  
-+/**
-+ * struct ntmp_tbl_ops - Generic per-table buffer pack/unpack operations
-+ * @req_ua_len: The request data buffer length of add or update operation
-+ * @resp_query_len: The response data buffer length of query operation
-+ * @pack: Pack a logical *_entry_data into the hardware request data buffer.
-+ *     Used by the add or update operation. access_method selects how the
-+ *     entry is accessed. Besides entry_id, some tables also support other
-+ *     access methods such as Exact key or Ternary key, and the format of
-+ *     the ACCESS_KEY field in the request data differs per method. It has
-+ *     no effect for tables that only support entry_id access.
-+ * @unpack: Unpack the hardware response data buffer into a logical
-+ *     *_entry_data. Used by the query operation. Note that some tables have
-+ *     entry IDs assigned by the hardware, the "Add followed by a Query"
-+ *     command is usually used to get the hardware-generated entry ID. So
-+ *     only_eid means only unpacking the entry_id responded by the hardware.
-+ *     It has no effect for tables whose entry IDs are assigned by software.
-+ *
-+ * This is a generic structure that most NTMP tables can reuse. The buffer
-+ * layout of a table may differ between hardware versions, so each table
-+ * provides one instance of these operations per supported version. @pack
-+ * and @unpack take void pointers because the generic NTMP helpers are
-+ * table-agnostic; type safety is enforced by each table's own wrappers,
-+ * which cast to the concrete *_entry_data and *_req_add / *_req_ua /
-+ * *_resp_query types.
-+ */
-+struct ntmp_tbl_ops {
-+	u32 req_ua_len;
-+	u32 resp_query_len;
-+	void (*pack)(const void *entry, void *buf, int access_method);
-+	void (*unpack)(const void *buf, void *entry, bool only_eid);
++/* Ingress Port Filter Table Key Element Data */
++struct ipft_keye_data {
++	__le16 precedence;
++	__le16 resv0[3];
++	__le16 frm_attr_flags;
++	__le16 frm_attr_flags_mask;
++	__le16 dscp;
++	__le16 src_port; /* This field is reserved for ENETC */
++	__be16 outer_vlan_tci;
++	__be16 outer_vlan_tci_mask;
++	u8 dmac[ETH_ALEN];
++	u8 dmac_mask[ETH_ALEN];
++	u8 smac[ETH_ALEN];
++	u8 smac_mask[ETH_ALEN];
++	__be16 inner_vlan_tci;
++	__be16 inner_vlan_tci_mask;
++	__be16 ethertype;
++	__be16 ethertype_mask;
++	u8 ip_protocol;
++	u8 ip_protocol_mask;
++	__le16 resv1[7];
++	__be32 ip_src[4];
++	__le32 resv2[2];
++	__be32 ip_src_mask[4];
++	__be16 l4_src_port;
++	__be16 l4_src_port_mask;
++	__le32 resv3;
++	__be32 ip_dst[4];
++	__le32 resv4[2];
++	__be32 ip_dst_mask[4];
++	__be16 l4_dst_port;
++	__be16 l4_dst_port_mask;
++	__le32 resv5;
++	struct ipft_pld_byte byte[IPFT_MAX_PLD_LEN];
 +};
 +
-+struct maft_keye_data {
-+	u8 mac_addr[ETH_ALEN];
-+	__le16 resv;
++/* Ingress Port Filter Table Configuration Element Data */
++struct ipft_cfge_data {
++	__le32 cfg;
++	__le32 flta_tgt;
 +};
 +
-+struct maft_cfge_data {
-+	__le16 si_bitmap;
-+	__le16 resv;
-+};
-+
- /* MAC Address Filter Table Request Data Buffer Format of Add action */
- struct maft_req_add {
- 	struct ntmp_req_by_eid rbe;
+ /* Ingress Port Filter Table Response Data Buffer Format of Query action */
+ struct ipft_resp_query {
+ 	__le32 status;
 diff --git a/include/linux/fsl/ntmp.h b/include/linux/fsl/ntmp.h
-index d21218ad33395..558577c052e77 100644
+index 558577c052e77..226c672c845af 100644
 --- a/include/linux/fsl/ntmp.h
 +++ b/include/linux/fsl/ntmp.h
-@@ -10,15 +10,8 @@
- #define NTMP_NULL_ENTRY_ID		0xffffffffU
- #define IPFT_MAX_PLD_LEN		24
- 
--struct maft_keye_data {
--	u8 mac_addr[ETH_ALEN];
--	__le16 resv;
--};
--
--struct maft_cfge_data {
--	__le16 si_bitmap;
--	__le16 resv;
--};
-+/* NTMP table version */
-+#define NTMP_TBL_V(x)			(x)
- 
- struct netc_cbdr_regs {
- 	void __iomem *pir;
-@@ -85,8 +78,13 @@ struct ntmp_user {
+@@ -92,10 +92,9 @@ struct ipft_pld_byte {
+ 	u8 mask;
  };
  
- struct maft_entry_data {
--	struct maft_keye_data keye;
--	struct maft_cfge_data cfge;
-+	u32 entry_id;
+-struct ipft_keye_data {
+-	__le16 precedence;
+-	__le16 resv0[3];
+-	__le16 frm_attr_flags;
++struct ipft_entry_keye {
++	u16 precedence;
++	u16 frm_attr_flags;
+ #define IPFT_FAF_OVLAN		BIT(2)
+ #define IPFT_FAF_IVLAN		BIT(3)
+ #define IPFT_FAF_IP_HDR		BIT(7)
+@@ -105,12 +104,12 @@ struct ipft_keye_data {
+ #define  IPFT_FAF_UDP_HDR	2
+ #define  IPFT_FAF_SCTP_HDR	3
+ #define IPFT_FAF_WOL_MAGIC	BIT(12)
+-	__le16 frm_attr_flags_mask;
+-	__le16 dscp;
++	u16 frm_attr_flags_mask;
++	u16 dscp;
+ #define IPFT_DSCP		GENMASK(5, 0)
+ #define IPFT_DSCP_MASK		GENMASK(11, 6)
+ #define IPFT_DSCP_MASK_ALL	0x3f
+-	__le16 src_port; /* This field is reserved for ENETC */
++	u16 src_port; /* This field is reserved for ENETC */
+ #define IPFT_SRC_PORT		GENMASK(4, 0)
+ #define IPFT_SRC_PORT_MASK	GENMASK(9, 5)
+ #define IPFT_SRC_PORT_MASK_ALL	0x1f
+@@ -126,24 +125,25 @@ struct ipft_keye_data {
+ 	__be16 ethertype_mask;
+ 	u8 ip_protocol;
+ 	u8 ip_protocol_mask;
+-	__le16 resv1[7];
+ 	__be32 ip_src[4];
+-	__le32 resv2[2];
+ 	__be32 ip_src_mask[4];
+ 	__be16 l4_src_port;
+ 	__be16 l4_src_port_mask;
+-	__le32 resv3;
+ 	__be32 ip_dst[4];
+-	__le32 resv4[2];
+ 	__be32 ip_dst_mask[4];
+ 	__be16 l4_dst_port;
+ 	__be16 l4_dst_port_mask;
+-	__le32 resv5;
+ 	struct ipft_pld_byte byte[IPFT_MAX_PLD_LEN];
+ };
+ 
+-struct ipft_cfge_data {
+-	__le32 cfg;
++struct ipft_entry_data {
++	u32 entry_id; /* hardware assigns entry ID */
 +
 +	/* KEYE_DATA */
-+	u8 mac_addr[ETH_ALEN];
++	struct ipft_entry_keye keye;
 +
 +	/* CFGE_DATA */
-+	u16 si_bitmap;
++	u32 cfg;
+ #define IPFT_IPV		GENMASK(3, 0)
+ #define IPFT_OIPV		BIT(4)
+ #define IPFT_DR			GENMASK(6, 5)
+@@ -166,13 +166,7 @@ struct ipft_cfge_data {
+ #define IPFT_RRT		BIT(23)
+ #define IPFT_BL2F		BIT(24)
+ #define IPFT_EVMEID		GENMASK(31, 28)
+-	__le32 flta_tgt;
+-};
+-
+-struct ipft_entry_data {
+-	u32 entry_id; /* hardware assigns entry ID */
+-	struct ipft_keye_data keye;
+-	struct ipft_cfge_data cfge;
++	u32 flta_tgt;
  };
  
- struct ipft_pld_byte {
-@@ -290,10 +288,9 @@ u32 ntmp_lookup_free_eid(unsigned long *bitmap, u32 size);
- void ntmp_clear_eid_bitmap(unsigned long *bitmap, u32 entry_id);
- 
- /* NTMP APIs */
--int ntmp_maft_add_entry(struct ntmp_user *user, u32 entry_id,
--			struct maft_entry_data *maft);
--int ntmp_maft_query_entry(struct ntmp_user *user, u32 entry_id,
--			  struct maft_entry_data *maft);
-+int ntmp_maft_add_entry(struct ntmp_user *user, struct maft_entry_data *entry);
-+int ntmp_maft_query_entry(struct ntmp_user *user,
-+			  struct maft_entry_data *entry);
- int ntmp_maft_delete_entry(struct ntmp_user *user, u32 entry_id);
- int ntmp_rsst_update_entry(struct ntmp_user *user, const u32 *table,
- 			   int count);
-@@ -338,23 +335,6 @@ static inline void ntmp_free_cbdr(struct netc_cbdr *cbdr)
- {
- }
- 
--static inline int ntmp_maft_add_entry(struct ntmp_user *user, u32 entry_id,
--				      struct maft_entry_data *maft)
--{
--	return 0;
--}
--
--static inline int ntmp_maft_query_entry(struct ntmp_user *user, u32 entry_id,
--					struct maft_entry_data *maft)
--{
--	return 0;
--}
--
--static inline int ntmp_maft_delete_entry(struct ntmp_user *user, u32 entry_id)
--{
--	return 0;
--}
--
- static inline int ntmp_rsst_update_entry(struct ntmp_user *user,
- 					 const u32 *table, int count)
- {
+ struct fdbt_keye_data {
 -- 
 2.34.1
 
