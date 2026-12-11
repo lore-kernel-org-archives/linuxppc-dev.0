@@ -1,77 +1,79 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609B0606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 01:55:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AF7606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 01:55:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViHiEGeV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NQM7qkCs
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlt1s6Rjnz2ykn;
-	Fri, 11 Dec 2026 12:55:13 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::72c"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796954113;
-	cv=none; b=Xa96BGoB2vKoUhtO4VykNmWMsNn9Lya4bPBHTM8TzjHSG6HUUyi4XnoGnxmI4OgpG7T4faRXLOZ9zu/ynp/4F7BLplMD9rmob4yG8J/IVSApUTy31s0t0N6nJ/9D0TIl5Gj4MnVYbMm2jh1K6Vhbn0ua9R3/SBYv45tk/e4MwU5l1oVhGQ2mPPbQutomJoJbjSIvJrue/TXktOoDad7RfYIDe8hA1OQ1FX4LlPK2/7DQVlX70TyUjkNhX9/7f1otwM4CYpHAYdPIsKvUxVSLhuNWevjhF7Fz4kMV5ceR51R4AHroXYMIKpXpqWZoVol0Re7o0wU2K74WaGc/dYKgpA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlt216bbsz2ykn;
+	Fri, 11 Dec 2026 12:55:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::72a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796954121;
+	cv=none; b=KdoTlCmtDXHb7thianbVynKquJ5c9xwV4OJkyGu+icxX0Xt8HYJyYBOl/bhggVsL1xSP6UQYyxPOKOoFlfeKYK1Wubl2hs1ngwVT4jymNK5gaYURfAnvrflRzRQ9+MPK2hAb9qXDucuy4rMQL70PtP8FEGw/YyQO9Ee9+y1tSNiTh2o5zpuMLVPc0CIiT4iNDk/ZmLXAmweq/gDqKlUtJCbIjohbKQaktvtjef+6sCBB6p9mz+u9uerw7Poc3PU2Wgh9yMbAz8TOw/JdfbkBmgmd7Ntw6zRmvLvQMkiH+rkDaTz5NlWg8XNk5BIqLtthaij6RB2M5vKS9ocMXm1cFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796954113; c=relaxed/relaxed;
-	bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=mncmF7UzjbcPNcXgB+M64BKtW11XhMMi/IgB02ngGihYQsmO+yxnuRgvTuO2m61/iQtNaOsKQp8wg99MVJ7o4pSm82WYK/ETPu7BJQxQQMTLd+2RCalvDqo1kK7hGgnB9Yy8x5MF/gzMvM2Tjn6Psp097rMuZj7iOg7riAd2IODC2uj47wzGR4RYAW4iuyoDPhVxKZA8yCqxLMcffEzMlx0IdhpghMUZuttOWGl6CsReYf3xEoQYay0zzlkV9cjy7jy7Q2u+LyV/khoxtboEBqiTp8uetWJsS888sDyk/EkO5tPed7xFdLNPUl08bxtex03hh0BqQEL8WnSKlyGehQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViHiEGeV; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::72c; helo=mail-qk1-x72c.google.com; envelope-from=evanfengff@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1796954121; c=relaxed/relaxed;
+	bh=/h3lQ+Cml8FJThiEp7M3+AmIuqvhbWJPBiy3KfLN7Ko=;
+	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 MIME-Version; b=cF+ZwUXp6m6Pej0dXANfLxJrsS/BJBVvRXX0bKaV/s6OvNedM2Gn+7Er3k6rSYlO7yiltfDi9N5eFAVi2K6E+EmSbOeZoIoJhT6I5zlcnzCEI7nCsNNOYGCwqJd3prYoIfCme6QU8o/S0hAJ92Vn0h8kDLDw069JQtsHN3VKh9PfRcQZFlUUHTY/ie0vHTV6OEQNYXSgLOu6mYlwNp/ygjVoZ15AKilMQmpig1ItR9ootKzKHtZU2kqCzLHmdBJHP/7L4c8f7oktZIKcPVrP4OyPx0GqnA6G63OMy4iAzEjRSFjKO3wzuHBrMf9IDigzOwKt2jwlImBEpvnhEMSFdw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NQM7qkCs; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::72a; helo=mail-qk1-x72a.google.com; envelope-from=evanfengff@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViHiEGeV;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NQM7qkCs;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::72c; helo=mail-qk1-x72c.google.com; envelope-from=evanfengff@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-qk1-x72c.google.com (mail-qk1-x72c.google.com [IPv6:2607:f8b0:4864:20::72c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::72a; helo=mail-qk1-x72a.google.com; envelope-from=evanfengff@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-qk1-x72a.google.com (mail-qk1-x72a.google.com [IPv6:2607:f8b0:4864:20::72a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlt1r1YyTz2yYY
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 12:55:11 +1100 (AEDT)
-Received: by mail-qk1-x72c.google.com with SMTP id af79cd13be357-949dcf80821so42132685a.0
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 17:55:11 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlt210bxMz2yYY
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 12:55:20 +1100 (AEDT)
+Received: by mail-qk1-x72a.google.com with SMTP id af79cd13be357-94965745d92so18434985a.2
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 17:55:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796954109; x=1797558909; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
-        b=ViHiEGeVvrB9exNsnJJ4P/wC6hO3xwhcTb1inEF2j9NvjKbWXlEdqQuJVJamOwEuCr
-         hHGCnu5c67+wwrplfzQDpqc/vHEyFmq7iG/9MKfLfBRJ48b+QA0CWWOv9CF2zgEB011w
-         0ndc1ehPUdZ1CAnbXvmrRyjCctGV4KB3QbLIe8I/Q4CDDZ8C2tl8L4vO7ZGlUr6rwgPW
-         /Ncw5dYnwx6OkqB5Qx4VpNbeViHoRtiEOvS/uR/Ps8e27kgkyWftm5cPMuP9xYo90/2b
-         eMkS9M5A5Y8G0VHH71qVmUGZijZpirmRsHRVHLnOBdFmryal3/vtmOhXifi7cN9XGWn4
-         fz+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796954109; x=1797558909;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796954118; x=1797558918; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
-        b=EZXyUo6JqPJVdSoLRaeYcNppBMJlxKgcNahZMoWlu/4uOVwbKxNjsV3GRvhESpEtnW
-         GEjZp42w3a+g2+nlaTy8x/vTQUJiPcAUr6Qb/GzbT+xWOurtvRLMZF3PeuQKXKVJxNFc
-         4DIySeK2CLEekna9QmpORR/ZNVXeqaVTZKIk0Egk9oB1BZcnDITEBSxYa95V99zMJnGK
-         M3nJaHlscwJt2Zu6t94Qs9kpWVUM0VUbGK/49TlH847V6XZmlXbJEqxuWYJvyc578Zwq
-         oFKC65pLvi25gIv/WVzhOb50kAeC1UAqlB/0UUCgsrKa/CLx5ws7CIYWMKFntYobJBi7
-         A9PQ==
-X-Forwarded-Encrypted: i=1; AL+hErF7uBf9ggMsthU3LO9OUIk+B8x/ZC/cyn9UsFCJtFqAjPw0nX41qnM32JsvJuWwJdX8j+r5kUj9BWF/qwI=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+YItZqOZOGkvg3qcJwoR4BbkH8IL6irOUmeLFGOJ98S+WXzuCX
-	f586B2FugPrKsxQZME1cuejLYq3aEzMOr5nm2O6CAG6ygg2rXED6wxSb
-X-Gm-Gg: AZFdTZf59EHinj2QD8BgfkNHnow0v4j9cD+KjLlcszpqV5W1TUZBqOplWRxKeSM7Xhd
-	x37gqpbVJRrvjr8uM6SUwMo1ZLSnXCyf8L5rJDI645xTTCInRBhA9iONadfbj6iNsGeqlInvZr5
-	ezydyzxT81zEtAJSouAgx9QRq3mvGllaunfDbbQjBl18ZxYSVU6kTsE2WswkQsLsoEozpf07mqJ
-	3j5soMgSlBWzfkgvjA++qzbBfOXEUTFCX5h2myxs4vMSDQDj2fP6OrkdDohph3EgZQyHLFYE1mn
-	83o6jbcMBAU3pXihiMjj6nvc1M+RwOF0+SwBYGs4z3Wx5vdRxHSIjN9xWw1K+OuKaeal2B6Z07g
-	3MbvvsZblvMs/SGWGRfMrRi3D/e/TBk1cYJI6vEyXaBVK4nxB5iVYDZTTqMSWu+ZXZEoRNoWw2S
-	c4P2dYZQiaQw4eAuCfINcLyHUtpPyipwx6+lf7y33vKe+VNWDbBvgh/JsTUU4Uh0v4yrS/Dq6y4
-	66DxBX9PDpl+7RstHv5jdhIYpphOyj6fc4jMAHaXn/HxiSO0cLmRXUKK5g1gDnlmkMDPBPw2ask
-	40IzNWuAhXqtqowNSRz2U7cQfxR7DDVse8hA5Sbdf1Vfmpmdjn55zGJa509NN8HpQzqidVSsASR
-	ww/t8XYeDwzWv9kvakDJl3kG4xwBawh1ztVLCxkuvMhRQVj8oMADgn/0=
-X-Received: by 2002:a05:620a:7084:b0:947:90cc:f151 with SMTP id af79cd13be357-94ae6b0c64emr156422785a.7.1796954109158;
-        Thu, 10 Dec 2026 17:55:09 -0800 (PST)
+        bh=/h3lQ+Cml8FJThiEp7M3+AmIuqvhbWJPBiy3KfLN7Ko=;
+        b=NQM7qkCsOWFEjS3AHxeiRKxZGOr6gwfSnaTNMxG/eV0msx0/ia0q14qpjB0KfWTp6b
+         VObly69gt+26dDmSpfa5jBB2sFG4RrBj0sTxP0vZtLhzUjIBLXrCkm/i68Xzq70+2a8k
+         8pdCmXjQE0TXrAa3X+e3q/Y3SXq27KoOA4+NmuK31529/N0uqQFZSs6AsVCWDEC0ApOr
+         zqjy2VQxem7Lqbyq6RLaD//zEytyQi6+mu8qYYBqpagU5Qc0H9lPAZ81QaBAGc1pzZeM
+         ZxK7362ZAtPndBfoT067jrQaIMFnwW8G47AIzCJPU2/kd3sIrlc0G0rO0Vj26eM2gsXB
+         XbcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796954118; x=1797558918;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/h3lQ+Cml8FJThiEp7M3+AmIuqvhbWJPBiy3KfLN7Ko=;
+        b=Mj8V0i9gx5vd/NE+IZ7XkbEsLEk2FxyWv+uHZ4Gzl7c3yG7whmwpgVU45pG1kUt063
+         df/+PMaF7K6+/B5O2r4lgM7aUFHv4lxeK3eA5EJCTjuTkMpg9ZQnjDRJbyAv8ItfsvlS
+         PjnKkCIWmkPBVtZwg8m/WYkTm4mi0W20rI99UCocXnVSO74yDaNo/vaxafGvjHsOHqZ+
+         fxn1yenoaEOwm1ZvQst1wi0wiRwxh2oXFPlUPlAerBe3t8yT0WlHhROcnfzGq1bXsQ1y
+         bCKlZVt1iouff/u8BFK6uMD1XiRdmH061Lrv8XvALA9L5vLxCtT0w5xRUMjl40zcBnXl
+         WzqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTXqr7jExWXxQ4/DIeaZaU1tyWwg9WRvnKNMvi4ox+LZhwSPejcX/TDfphpHm2JFxqB17k1rYpmEXGYoc=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+RGkFxM1VKen6HBnQR0O7ytgGn/Qklm6LUDAyrtqNzBD/rAX09
+	ldVndbrSQFXMP4VOruw74tAWb9nYyVnQHd1qkwTPQRzYyxtQ5Svas+6G
+X-Gm-Gg: AZFdTZfvrEqdx9yGiCCoEJyt9gVOxZLv4ksKIWolR2XgYq1bKietz55alIcIwpg+rzO
+	7v3A88POrchMWRsF7ZAssIYiS5cx9HBTFUfd57ftwttQm0Et/Kg7OYgYQ1wCAAJB6FskGCtyfoE
+	DmMtmoOW4CFFZlaC6RWxGJIFFPkGpGOY3QpulqHI2AuBJG7ygW93SZ5+b+1P572knOZ0KznMECz
+	OMSeZVC+9C34QRK/Yo+uXZx9Ot5Rf+Ffp1qfikkEQDymvyp4TWGomZIIXoSk5UORfq21zyxxb6W
+	CU4zhJha9b+yjyClmftKSVaQubllt0KLi0p1QYQZUuvvQic9Vgqw9e+tdwDpzxugEf/A6ePxg20
+	j7OurlhTMcpj7pXEk/OEpeydCbuDCZ6zkD6es2hrbJxdcOY5L0sIRn5xcHyPbi9mvS0b10Utk5b
+	it2kAm9m7Vq7d0xOj7QQhzUC/2oyNKaDp1csdhrwiHO1J+pt0ZxR6xv1/zZHNB1aMy/1/hX0jVq
+	hG/oaNof6Z5GGyU+WG7gho+vxf5qGqZIM2TV9Xg6I3GLVH0Ed1AWXqarNee9TbrOECyVbiH0vXT
+	hNQmfCBUTN22a2ixu+BYJWflUNcYNqLC95Dhs2PqHMdTKD3qqdDUTVAjPbBcUT7xX9ntrzBpqTN
+	FNP5sCFmSeF/gUPl1O2pVOgxQV+0UZ70D7yuTPuFifOg6Bzmx59M1Ug8=
+X-Received: by 2002:a05:620a:1720:b0:944:6d8:9c52 with SMTP id af79cd13be357-94ae6db111emr159348585a.57.1796954118545;
+        Thu, 10 Dec 2026 17:55:18 -0800 (PST)
 Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm106127685a.24.2026.12.10.17.55.06
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm106127685a.24.2026.12.10.17.55.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 17:55:08 -0800 (PST)
+        Thu, 10 Dec 2026 17:55:18 -0800 (PST)
 From: Yifan Feng <evanfengff@gmail.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
@@ -93,10 +95,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v3 0/2] rethook: link the node before replacing the return address
-Date: Thu, 10 Dec 2026 17:55:00 -0800
-Message-Id: <20261211015502.55084-1-evanfengff@gmail.com>
+Subject: [PATCH v3 1/2] llist: add __llist_add_local()
+Date: Thu, 10 Dec 2026 17:55:01 -0800
+Message-Id: <20261211015502.55084-2-evanfengff@gmail.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261211015502.55084-1-evanfengff@gmail.com>
+References: <20261211015502.55084-1-evanfengff@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -111,83 +115,68 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rethook_hook() replaces the return address of the probed function with
-arch_rethook_trampoline before the node that holds the real address is
-on current->rethooks.  A stack unwinder that runs in between, from an
-interrupt or an NMI, finds the trampoline address but no node for it,
-and the stack trace ends at the probed function.
+__llist_add() adds an entry with two plain stores, which the compiler
+may reorder.  That is fine as long as nothing else looks at the list
+meanwhile, but not when an interrupt or NMI handler on the same CPU
+walks it: the handler could reach the new entry before its next pointer
+is set.
 
-The fix follows the order that Masami Hiramatsu asked for [1]: save the
-real return address in the node, link the node with ordered stores, and
-only then replace the return address.
+Add __llist_add_local(), which sets the next pointer of the new entry
+and only then makes the head point to it, with WRITE_ONCE() and a
+barrier() in between.  This orders the two stores for code that
+interrupts the writer on the same CPU.  It is not a memory barrier and
+does nothing for readers on other CPUs.
 
-  Patch 1 adds __llist_add_local() to llist.h.
-  Patch 2 is the fix.  It moves the store of the trampoline address out
-          of arch_rethook_prepare() into a new arch_rethook_set_return(),
-          on the five architectures that have rethook, and links the
-          node between the two calls.
+rethook_hook() will use it for current->rethooks, which the stack
+unwinders walk from interrupt and NMI context.
 
-Testing, on v7.4-rc5 without and with the series:
+Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+ include/linux/llist.h | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-x86-64 (KVM guest): return probes on 44 functions, call chains sampled
-by a cycles perf event for 60 seconds.  Chains cut short in
-rethook_hook(): 415 of 120527 without the series, 0 of 121677 with it.
-The kprobes KUnit test and the kprobe, dynevent and ftrace selftests
-give the same results without and with the series.  A KASAN and lockdep
-kernel with the series reports nothing under the same load.
-
-riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
-(TCG).  The kprobes KUnit test passes without and with the series.
-riscv64 and ppc64le were booted with v2; kernel/trace/rethook.o,
-kprobes.o and the arch rethook.o compile to the same code with v3
-there.
-
-loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
-QEMU that I have.
-
-Changes in v3:
-- Patch 1: the helper is renamed to __llist_add_local(), has a
-  kernel-doc comment that states its rules, and returns bool like
-  __llist_add() (Steven Rostedt, Masami Hiramatsu, Sashiko).
-- Patches 2 and 3 of v2 are one patch (Masami Hiramatsu).
-- __rethook_find_ret_addr() reads the list pointers with READ_ONCE(),
-  which the comment of the helper asks of a reader.
-
-Changes in v2:
-- New approach, as suggested by Masami Hiramatsu.  The placeholder
-  values of v1 are gone, and the stores are ordered with WRITE_ONCE()
-  and barrier(), which the Sashiko review of v1 had asked for.
-
-v2: https://lore.kernel.org/r/20261207195038.15302-1-evanfengff@gmail.com
-v1: https://lore.kernel.org/r/20261127184037.71903-1-evanfengff@gmail.com
-[1] https://lore.kernel.org/r/undine-1796530688909648146-b5c7d6691b4b3d6f@undined.local
-
-Found and written with the help of an AI coding assistant.
-
-Yifan Feng (2):
-  llist: add __llist_add_local()
-  rethook: link the node before replacing the return address
-
- arch/loongarch/kernel/rethook.c    |  8 ++++++--
- arch/powerpc/kernel/rethook.c      |  8 ++++++--
- arch/riscv/kernel/probes/rethook.c |  9 +++++++--
- arch/s390/kernel/rethook.c         |  8 ++++++--
- arch/x86/kernel/rethook.c          | 10 ++++++++--
- include/linux/llist.h              | 22 ++++++++++++++++++++++
- include/linux/rethook.h            |  1 +
- kernel/trace/rethook.c             |  9 +++++----
- 8 files changed, 61 insertions(+), 14 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/include/linux/llist.h b/include/linux/llist.h
+index 413249764f7b..705c7dc7c14a 100644
+--- a/include/linux/llist.h
++++ b/include/linux/llist.h
+@@ -270,6 +270,28 @@ static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
+ 	return __llist_add_batch(new, new, head);
+ }
+ 
++/**
++ * __llist_add_local - add a new entry to a list that same-CPU interrupts walk
++ * @new:	new entry to be added
++ * @head:	the head for your lock-less list
++ *
++ * Like __llist_add(), but @new->next is set before @head points to @new, so
++ * an interrupt or NMI handler on the same CPU can walk the list if it reads
++ * the pointers with READ_ONCE().  Not safe for readers on other CPUs.
++ *
++ * Return: true if the list was empty prior to adding this entry.
++ */
++static inline bool __llist_add_local(struct llist_node *new,
++				     struct llist_head *head)
++{
++	struct llist_node *first = head->first;
++
++	WRITE_ONCE(new->next, first);
++	barrier();
++	WRITE_ONCE(head->first, new);
++	return !first;
++}
++
+ /**
+  * llist_del_all - delete all entries from lock-less list
+  * @head:	the head of lock-less list to delete all entries
 -- 
 2.39.3 (Apple Git-146)
 
