@@ -1,75 +1,55 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16136606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 08:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE7460A2638
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 08:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Bk7ASD5Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elNd849b
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jm2ps273pz2yVF;
-	Fri, 11 Dec 2026 19:31:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=103.168.172.139
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796977877;
-	cv=none; b=JUFfY6u7kTDyiSbWr5i6uIwXDmrtFgbMxOGJ046hRx9Fw+Me0tqmopixRyAil6oLi7ZjUF/U4y8JuBhZc2vfOFUk48Z0+SeiE0jvaBpnBy/G05oGSVObT11g61cJjaBFA10FBlIGP6WYVny9mm4likWciyGHWsMkv7j6PJnyS9tqnevENnq5OVWQ5NBlaN52tiUdDVwKXDNwuPA4GXngckxy4a0bNPbjmBi5fWTAJ13E7msFaV9Lt+m6U+eV5hiUl+SXiFt8v8N9VvUFF1dukFVOsVEYvYJ8/r8ZAmjEHqC9IwiFNmS6qg9P0j8V2L9z/bdhNW+/TE1R84d1sRsj0A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jm2tJ6R3gz30VF;
+	Fri, 11 Dec 2026 19:34:16 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796978056;
+	cv=none; b=ChU8b8QUasRI9vgR5BJ82TRc9VnKKadtuxe8oV68Kav7tD9iibeSWbKd3jjHYhY0OEkA6HWfPX5N5aDMzKmJ8XGXzWyjoIRYy+IcJNu+tdRVq0iI1z+uMN8ujDmnI1nK7doLHHKqPZziLTWJPCsFGORZZwyjSIKa/g/jGiafClj5umJQVrCi8oMCSIsBp+YMR+0jBT71B5+9i1mfBXjwMoJ8DVV2n8puof6rJKaAgK4bjFCDDWv4WdgRGHttpQZebNFpLLYc+q96V6Gb/DOqftBVVrg11hCChCOE2y74BJoyDLhi7lbpzL9434HpF20w0+UpaSnQDmCXvM0Fvt9dvg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796977877; c=relaxed/relaxed;
-	bh=xvMhuowrtTVTcWOQtAG4T4YVrD23AmXpjCBkSJLfZrA=;
-	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type; b=M6Ec/IP9IxCbntiMi/hxi5r7QUWu6nu0YwdigeBhBMD+gJ55oxAC87FJNM8/3nGY9UwcM2X0E1z/VJNz/EV/l8/hp134sLdFO81oA3cmfM+s6qmtgsG3RdX4d0m/WM7Zj60/bX+ER3U6uHiu+avr9knrW6+fzXeLmU1b0h+zbfLtOLMulT/Z/tbeaDYnvX5GrdGr9AdPbp1WugW4d33bc2+E8vIMJZuSUHmY/vH2sP9WUlYYbSk2wQZxceNOnrAELVGdmnPuQaLXHjYLLlZ/mL4TpqSarPmlwSnMSto7BrffJMq2fIpyyJ3K1GAsktdHe/eUsWLuX+SNZ30pUgxbmw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Bk7ASD5Q; dkim-atps=neutral; spf=pass (client-ip=103.168.172.139; helo=flow-a4-smtp.messagingengine.com; envelope-from=geert@linux-m68k.org; receiver=lists.ozlabs.org) smtp.helo=flow-a4-smtp.messagingengine.com
-Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+	t=1796978056; c=relaxed/relaxed;
+	bh=dnspEFAKeAY2Cjls9chL0k1OPbqlNEZDvtdbMMzf1Vk=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=PrS9ofVeZrsAJ91vSh7SkW0hVP90jNzgHsrpWPzzuJQGNcGy0i1xgjqaxy93D8cy6vdHQN4UXvn6fHE0yYsyN/OqOkVdfxNGi9XsexcmELd6jPk738KeNyN7pgll8FAIz//zHxoPr1bEKU1tbSNI2eOH3w06QZbb6kTYCOdHZH24DV0Kblkmm7OwMdLzL5/KRDNLMJ8pwFddvLKqaYBPV6Xxgv5sz+XJWXj95+P9Yr+ZK827lNWQ0ESYjMOlXv5oBriBg4np+U/Xa3WESw8cRQEQKvZUrzQLQYrMjL9sehQwHegB/hUfpp8394al8rXUOmPLZyW8ClmqHZ2B23RhWQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elNd849b; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Bk7ASD5Q;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elNd849b;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.helo=flow-a4-smtp.messagingengine.com (client-ip=103.168.172.139; helo=flow-a4-smtp.messagingengine.com; envelope-from=geert@linux-m68k.org; receiver=lists.ozlabs.org)
-X-Greylist: delayed 541 seconds by postgrey-1.37 at boromir; Fri, 11 Dec 2026 19:31:15 AEDT
-Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm2pq3F3jz2xcB
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 19:31:15 +1100 (AEDT)
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id F206E13803E6;
-	Fri, 11 Dec 2026 03:22:04 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 03:22:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796977324; x=
-	1796980924; bh=xvMhuowrtTVTcWOQtAG4T4YVrD23AmXpjCBkSJLfZrA=; b=B
-	k7ASD5Q1pbz/zWpwUl8EzAeduYB8qPYqb/OHGyY4jiBS582wiSlUjUJhF2sAY/Qm
-	6M2rAmdWmRvh+B2+V8PXYre+8OexftOlX1vSuBjwfj9Lq33oaYViptRhID+nj12M
-	vo1HccSshZh4c2le7PQe574GiG2SNlQIcTAWULD+Xt/NEnJKVcDo9gSm6m7o6v5F
-	L9uksLZyCTN1oYhMkP9BA+HQy7XZxJbc1yIwsF0IJ4/hKX2YM6XQVmFl31CjIBVJ
-	zK+XM6AGqY3cLBnAF1oyBPSF3u/BIHDS3bVGVyIc8EojUWjMK1/9kpwMf5aZ7dF9
-	Z4mX085lwcL7sDa5UuxuA==
-X-ME-Sender: <xms:mrIbawXJ8F990Il8GrsxfbxXsuh1LWaT0ReKCJGHzyIPHL42OSQUrg>
-    <xme:mrIba_boSrBqcuZgVcRwU4WnFrdhQmuZ-8X7oUUAKqyEDUhUrhv1KhEzVtwC8G3Us
-    LV5vMA5FemXxB4QOX8YAyrF80nEKidkoplXIVyCfa2XN6ZsFzy2Y01m>
-X-ME-Proxy-Cause: dmFkZTFrS5VG+TRruEgIbA2tTILTHn9EfbZ9VTpYCYFQhKGnb2z/+ra/ZqkGIgYdhBp7LH
-    vDaPsfGOhQ0pf/FYr0VJOWF4IhXbLpK9VF45N9ahij7ekYO4Yw3ckvKkvcPIW4eus5QMT8
-    VIhbcAnPN08uvkLLj5iAhHwaEXgiwDkxS6R5UgCi+NLcNVi05GHSeUnxc1Deuyl9u34a9u
-    RYQLVql7vViwNXE22y/udekFQDG3N1mqqWAuV5SwwvJvq0z3IjHm/rKEn4al8TBUhc/Jjv
-    PuKru3R8biiZoKuQqo3A3h1kquYWIjzUPXDBKtF2fUZuS34evo6fgvm0/mjmrNdyc3s+HP
-    vuhHphKITibevF+9qgCu1k5TTROeCYKtsL85eMjO7kKZ2sK3f0EiywwwatHiY+Y/19mVbS
-    Xkz+NIQN1M9yNYb3YkFlkLVh4o3lOGLAGLJmRqr28okqvQlDGUVUEqzqcV1W0hgKDBpCIk
-    +Z3oD46NQkeFNP7hdvWGbXdhhBRiA1K0XzeLJW+GF6Vn/htmvkVWbddN4D9alHhk9JpKTQ
-    d7aCXBQCL2Au8esZYi13NOsetPcKUcgjId7+zhDSVinkwA0MBahvhZ9rcaWKObFgPHbVy4
-    3cslUjlFdCqb9XLHuaoTOW+COcrllmhw/eXhIFoqI49Qpi+orM3XYZSO7vXQ
-X-ME-Proxy: <xmx:orIba66yJzY2DxxRTffWH4X1SiRTsBbJMvKhwLO4y7ees7_PfprICQ>
-    <xmx:orIba_BYvsxSwtGmRwYkP2I-IOnWAZutkvOcmVQugZqhYREw9H85nQ>
-    <xmx:orIbazyupyXM4c-NTCJG0nenaHA6jfpYjqxkM9k7jeoBHReoyDhmRA>
-    <xmx:orIbazsPCPVdeCex1Y6m3b101dYfimNNUTQyZnkz9Vavzkl_E_xZiQ>
-    <xmx:rLIbaz6sqR7Mzmn1h5ujZK3JeVa1N3BItvtI8zicW3qxKhpVURdDA8Eh>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id C8446F8009C; Fri, 11 Dec 2026 03:21:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm2tH5ryDz30V1
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 19:34:15 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C034B605E8;
+	Fri, 11 Dec 2026 08:34:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6F21F00A07;
+	Fri, 11 Dec 2026 08:34:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796978052;
+	bh=dnspEFAKeAY2Cjls9chL0k1OPbqlNEZDvtdbMMzf1Vk=;
+	h=From:To:Cc:Subject:Date;
+	b=elNd849bWOGyD6oYcNOej9xIx3HJubYQYZL09ORr2IbgjnqV7oIxikEbxONi/Mx+G
+	 E8vrMEJ/z6x1MY1+cnxSVv5ypBytDQOmduTSp8ty0CGtapEIrn0KBy5D5jAWehgvBi
+	 fl3+K47GsOEwC1sBGrRl4RHlOJIxrTAwUr/IualGFQld25s8vusK4fFxDQZPXyMcpV
+	 VQAw6l/c2CcexuSA7PuFA6lRmrEfDA5jDgv1qwmq6SGkwE6nvxzAL8UEZVgWpTPA8r
+	 dL5p13G9XrjB4AQjQ5i2JiTrlbUJ8JEVSCY6XI7Pt3nTrcm9z7Yummh/kYgTUez4Xb
+	 gxf43xP55apzg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v4 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Fri, 11 Dec 2026 17:34:08 +0900
+Message-ID: <20261210225710.74479-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -83,157 +63,94 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AxgH15-eQlSk
-Date: Fri, 11 Dec 2026 09:21:26 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Qingfang Deng" <qingfang.deng@linux.dev>
-Cc: "Paul Mackerras" <paulus@ozlabs.org>, "Jaco Kroon" <jaco@uls.co.za>,
- "James Carlson" <carlsonj@workingcode.com>,
- =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
- "Guillaume Nault" <gnault@redhat.com>,
- "Julius Bairaktaris" <julius@bairaktaris.de>,
- "Roman Smirnov" <r.smirnov@omp.ru>, "Sergey Shtylyov" <s.shtylyov@omp.ru>,
- "Linux Verification Center" <lvc-project@linuxtesting.org>,
- "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
- "Simon Horman" <horms@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>,
- "Russell King" <linux@armlinux.org.uk>,
- "Aaro Koskinen" <aaro.koskinen@iki.fi>,
- "Janusz Krzysztofik" <jmkrzyszt@gmail.com>,
- "Tony Lindgren" <tony@atomide.com>, "Andreas Kemnade" <andreas@kemnade.info>,
- "Kevin Hilman" <khilman@baylibre.com>, "Roger Quadros" <rogerq@kernel.org>,
- "Huacai Chen" <chenhuacai@kernel.org>, "WANG Xuerui" <kernel@xen0n.name>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- "Helge Deller" <deller@gmx.de>, "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Michael Ellerman" <mpe@ellerman.id.au>,
- "Nicholas Piggin" <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- "Shrikanth Hegde" <sshegde@linux.ibm.com>,
- "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>,
- "Alexander Gordeev" <agordeev@linux.ibm.com>,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Sven Schnelle" <svens@linux.ibm.com>,
- "Yoshinori Sato" <ysato@users.sourceforge.jp>,
- "Rich Felker" <dalias@libc.org>,
- "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>,
- "Andreas Larsson" <andreas@gaisler.com>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>, "Linus Walleij" <linusw@kernel.org>,
- "Arnd Bergmann" <arnd@arndb.de>,
- "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
- "Alexander Sverdlin" <alexander.sverdlin@siemens.com>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Nicolas Ferre" <nicolas.ferre@microchip.com>,
- "Eric Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
- "Thomas Zimmermann" <tzimmermann@suse.de>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
- "Nicolai Buchwitz" <nb@tipi-net.de>,
- "Birger Koblitz" <mail@birger-koblitz.de>,
- "Herbert Xu" <herbert@gondor.apana.org.au>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Ryota Sakamoto" <sakamo.ryota@gmail.com>, "Kir Chou" <note351@hotmail.com>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Fernando Fernandez Mancera" <fmancera@suse.de>,
- "Paolo Pisati" <p.pisati@gmail.com>,
- "Carlos Bilbao" <carlos.bilbao@kernel.org>,
- "Catalin Iacob" <iacobcatalin@gmail.com>,
- "Stephen Hemminger" <stephen@networkplumber.org>, "Jan Kara" <jack@suse.cz>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jes Sorensen" <jes@trained-monkey.org>,
- "Mingyu Wang" <25181214217@stu.xidian.edu.cn>,
- "Nikolay Aleksandrov" <razor@blackwall.org>,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- "Ard Biesheuvel" <ardb@kernel.org>,
- "Niklas Schnelle" <schnelle@linux.ibm.com>,
- "Halil Pasic" <pasic@linux.ibm.com>, "Mete Durlu" <meted@linux.ibm.com>,
- "Sabrina Dubroca" <sd@queasysnail.net>,
- "Julian Braha" <julianbraha@gmail.com>, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
- linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
- linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
- sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <5823b925-52ef-462c-b0ab-d5673c2e9e42@app.fastmail.com>
-In-Reply-To: <20261211040148.10675-1-qingfang.deng@linux.dev>
-References: <20261211040148.10675-1-qingfang.deng@linux.dev>
-Subject: Re: [PATCH net-next v2] ppp: retire BSD-Compress
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026, at 05:01, Qingfang Deng wrote:
-> On an x86-64 PPP-over-PTY test link, bsd_decompress() rejects the first
-> compressed packet with DECOMP_FATALERROR. pppd logs
-> "Lost compression sync: disabling compression" and the link continues
-> uncompressed.
->
-> The decoder extracts each LZW code with accm >> (32 - n_bits), then
-> shifts accm left by n_bits to discard it. On 64-bit kernels the
-> unsigned long accumulator retains the consumed bits above bit 31 and
-> the next extraction reads them back. With a fresh dictionary, the 9-bit
-> literals 0x21 and 0x45 yield 0x4245 for the second code, outside the
-> valid range.
->
-> bsd_compress() stores and compares the full BSD_KEY() value in f.fcode,
-> an unsigned long with the prefix and suffix in its low 24 bits. On
-> big-endian 64-bit kernels the four-byte f.hs member of the same union
-> overlays the zero upper half of f.fcode. When bsd_decompress() expands
-> a dictionary code, it reads zero for both fields.
->
-> The core decoder has been unchanged since Linux 1.3.33 and the encoder
-> since Linux 2.1.67. A 2024 review of a related sign-extension problem
-> suggested making accm an unsigned int.
->
-> Retire the unmaintained codec on all architectures and remove its build,
-> configuration and documentation references. Keep the UAPI option
-> definitions and compressor registration interface for out-of-tree modules.
->
-> pppd prefers Deflate when both methods are available. With the
-> BSD-Compress module absent, PPPIOCSCOMPRESS returns -EINVAL for that
-> method and pppd omits it from negotiation.
->
-> OpenAI Codex assisted with the commit message, cleanup, and reproduction.
->
-> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
-> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+Hi,
 
-Thanks for your patch!
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (`kernel/kprobes.c`), followed by O(1) optprobe queue-state
+tracking and inlining of dummy `arch_trampoline_kprobe()` definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
 
->  arch/m68k/configs/amiga_defconfig            |    1 -
->  arch/m68k/configs/apollo_defconfig           |    1 -
->  arch/m68k/configs/atari_defconfig            |    1 -
->  arch/m68k/configs/bvme6000_defconfig         |    1 -
->  arch/m68k/configs/hp300_defconfig            |    1 -
->  arch/m68k/configs/mac_defconfig              |    1 -
->  arch/m68k/configs/multi_defconfig            |    1 -
->  arch/m68k/configs/mvme147_defconfig          |    1 -
->  arch/m68k/configs/mvme16x_defconfig          |    1 -
->  arch/m68k/configs/q40_defconfig              |    1 -
->  arch/m68k/configs/sun3_defconfig             |    1 -
->  arch/m68k/configs/sun3x_defconfig            |    1 -
+Here is the previous version:
+ https://lore.kernel.org/all/20261210152924.65352-1-mhiramat@kernel.org/
 
-Acked-by: Geert Uytterhoeven <geert@linux-m68k.org> # m68k
+Changes in v4:
+ - Patch 3/5: flush cur->unoptimizing_list synchronously in
+   disarm_all_kprobes() via flush_unoptimizing_kprobes() before
+   releasing kprobe_mutex in wait_for_kprobe_optimizer_locked(),
+   closing both the enable_kprobe() and register_aggr_kprobe() races
+   without modifying opt_pre_handler() or arch/x86/kernel/kprobes/core.c.
+ - Patch 5/5: update commit message to drop the reference to
+   opt_pre_handler().
 
-Gr{oetje,eeting}s,
+Summary of changes:
 
-                                                Geert
+1. Cool optprobes when dequeuing from `optimizing_list` in
+   `unoptimize_kprobe()`, and promote already-unused `cooling_list`
+   entries to `freeing_list` on dispatch for single-grace-period
+   reclamation.
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+2. Fix `reuse_unused_kprobe()`, `do_unoptimize_kprobes()`, and
+   `unoptimize_kprobe()` when kprobes are globally disarmed or when the
+   reused probe cannot stay optimized, preserving PowerPC's trampoline
+   kprobe and disabled-first perf/tracefs reuse without calling
+   `arch_disarm_kprobe()` twice.
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+3. Clear `KPROBE_FLAG_DISABLED` on the target probe (or aggregator) in
+   `enable_kprobe()` even when `kprobes_all_disarmed` is true, and
+   synchronously flush `cur->unoptimizing_list` in `disarm_all_kprobes()`
+   before releasing `kprobe_mutex` in `wait_for_kprobe_optimizer_locked()`.
+
+4. Track optprobe queue membership in `struct optimized_kprobe` so
+   `optprobe_queued_*()` checks are O(1) instead of scanning all
+   generation lists.
+
+5. Introduce `CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE` so architectures
+   without a kprobe-based trampoline inline `arch_trampoline_kprobe()`
+   as `return 0`.
+
+The patch 1-3 are actual bugfixes, and patch 4 and 5 are follow-up
+patches for performance. So the last 2 will not go to fixes branch.
+
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+  kprobes: Cool optprobe when dequeuing from optimizing_list
+  kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+  kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+  kprobes: Track optprobe queue state in struct optimized_kprobe
+  kprobes: Inline dummy arch_trampoline_kprobe() implementations
+
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 284 +++++++++++++++++++++--------
+ 16 files changed, 235 insertions(+), 121 deletions(-)
+
+
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
 
