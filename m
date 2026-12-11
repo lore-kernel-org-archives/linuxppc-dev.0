@@ -1,49 +1,73 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF08606A687
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 06:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78F9606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 06:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uJawSWRf
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KoJsf+L0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jm0470t5Dz2yYs;
-	Fri, 11 Dec 2026 17:27:35 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::90"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796970455;
-	cv=none; b=XkluCjOnRkkrqbful3AIEGEC9snV1k8J8BEszKtzTjboXu9WN3YXjwreqlrBepAcEn9So5z8NIr6Ed8Z6ZKJkHEwEc7S/a3sCqnfOKbAF8k3f4gM24kucl2AJw8eCTbFl4uxcvDVF/fJ4vxua0Qp0UYXUb+tCuiGZpmicYY1bkkU1/27rIBYrmlHrzCdmQCiWxa3qwvN3Dsn4vayustczTVxTliNpvTC5kPryVPzplwuU4eLUYT4BSS9VyNYnCNJJTg5rFp49g2HPHivmpcLrp9na/uVHeETtftnP6QwnZVi4K0KfroypUsqSnRfUiAPFkRbr4R9g0pGXDW/jal9Dw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jm0YV4XXmz2y2f;
+	Fri, 11 Dec 2026 17:49:34 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796971774;
+	cv=none; b=LOMMS0O4+NODOLUm5KUVP+QbAvcMqnE4acN2SyIC42czttliOBPEKv2uctJ/11izukcVespOjtDSEc5sTOAo4eNiLWjGtEGUjv219w9y2HBnigiDdYXqNLgU2BU+GFbD0tohDE1Ppo2YBdykx7nLpDiOXiog4aS7Hs1jym1dMjBTBk00eehDjGPezeZIKmpWpXyzRRcltJWHUCkNbG+2Xqbprmp8mVqRpzXYxVyz9TalgY1G9mZPCk7NtxtS3+WCNuS8CZ3/m0r+njf5RpGuo4pCsFcYLQqAyId+eJ9DZyf9Kpx+9UoLPW2Zy+K71GXpmw84Xe5WZnTdBYw1H5hXfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796970455; c=relaxed/relaxed;
-	bh=7sIAjqHsqIXG1st4xevBDaJOnHBBg2xSEGPeJLegICc=;
+	t=1796971774; c=relaxed/relaxed;
+	bh=IRfa0urld/enTZE+Etqh5g5b0d32XG5M+kMVaNGozOQ=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=PRG5YGkTgjRXCSYILy/sbgbW84cUxP4vuuMKZpCmsbX6N5ypwq++g7lA6zt/sjSbBsHQagasuXk+vMeaL+WKtgY7MWdFKoquwcxaulCZmIywPg6pTiAvAWtPke0lcslF6jDb/V3LaU/Mzolc/alvGBpYTkw2xDEHFzR7Mr8M9IQ4KYHHiCt6RhPVIS48g79rxnHtbEGW8v9vyqupIwFpfOd6ibbNDpjLyXL0/b/+EOj9TFl+VO8WapfgPlEghsm+TYEl+Cusc0rP31G+b7aNbHWPJYTwJsir6Y6VjEVCWM7rM2OabFUMnTQj7KqoKOLoD1D+Cur3LE4Q2dOGTJEL7g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uJawSWRf; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::90; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	 In-Reply-To:Content-Type; b=jNeIqZvCHAPWjiA3NzSm6GXwYj0A3CFKziuFZC1TdLqwQPizJcU0SLDw8n0UENkfx+GBlFzN7tge6XI7F5FxPB3G4MftV5b+1Qc3JXsZ1XUqoWCQnc1SCnTIZRBqcAUC+Zdu/6rx34Rt3cSBcVKtmfehTk0Yn/Uybv2Hba9c1jYDIEPiOD5RpEXTfL2oj/diK3tmVFoCGuGD1Ty2MVIWy726SfGX+HNY6j04cnc7uTQD+0x4b3CiamC+omXB0vjN69kKTFmQao3ClesKmQ3JpyPpTS0lhiwR+Cm9kErm8vTmwFiYP1yljxxY8NTDMXM83pp1ulWxZALhbSB0m20ipQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KoJsf+L0; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uJawSWRf;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KoJsf+L0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::90; helo=mta0.migadu.com; envelope-from=hao.ge@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-144.mta0.migadu.com [IPv6:2001:41d0:1004:224b::90])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm0413PGBz2y2f
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 17:27:26 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=42/DsMOGA8M8wy/zHshi60UrAE72A46g28wVJnf8liE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796970426; v=1; x=1797575226;
- b=uJawSWRfV3rqAxTHwziOnl7sIYwPh6PaADtVuyKBOacLI2I8dcLkIgr6V5vYF6e9dCYl7q7o
- UP2rcjIk9vBWP3aN3fqSCx76L8tpatBjwo8QGWnMxit3/LxcZj5q510UtvqPxrGjFJqF0gCF0TJ
- WkWiedb1ADhQhx7/pwEKwbOw=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 742bd4feabc48bf9;
-	Fri, 11 Dec 2026 06:27:06 +0000
-X-Mizu-Trace-ID: 742bd4feabc48bf9
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8682ec45-d1c1-4c4c-b77f-b3794a5bb5f3@linux.dev>
-Date: Fri, 11 Dec 2026 14:26:50 +0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm0YT4zv8z2xfX
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 17:49:32 +1100 (AEDT)
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB508NT440593;
+	Fri, 11 Dec 2026 06:49:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=IRfa0u
+	rld/enTZE+Etqh5g5b0d32XG5M+kMVaNGozOQ=; b=KoJsf+L0NLe/20e0PY4t1c
+	Tqf2WoPh6pC5rc2/17RgrjesNQnyefANUf4Hm8oR3CUGFClSVdnErQ5UAy4mokIL
+	1rWP8BQ/wW50tcYD8xN6JSRjnyS2utZqlJeHKwLxh5lHV1gvfnedthfpdrIW5XQM
+	qBepCTyfS0oFewwJYNwyq8u2cvm1+wtjpVQdnlr2HXxlwwOEOCslnfMrY7QLX84y
+	uPGMHKGVyCJamBA2DdS8emZdrX+NMPR5EsUmHKSNpmaZdPmo4kY2QzaUaUB2/3Jt
+	Dvkv03HdaBVuOZolxgSCcBDj5PhcYZ7WbJa5jYS9i+dCwWoe98Akn2gXq9UPexuw
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4dt79-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 06:49:06 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB54D1k023115;
+	Fri, 11 Dec 2026 06:49:05 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jfwhebnqx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 06:49:05 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BB6n1d839780662
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 11 Dec 2026 06:49:02 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D8D942004B;
+	Fri, 11 Dec 2026 06:49:01 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5153620040;
+	Fri, 11 Dec 2026 06:48:55 +0000 (GMT)
+Received: from [9.39.29.254] (unknown [9.39.29.254])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 11 Dec 2026 06:48:55 +0000 (GMT)
+Message-ID: <af36ee7d-c079-42db-827f-ac21f5188a4e@linux.ibm.com>
+Date: Fri, 11 Dec 2026 12:18:54 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -58,144 +82,202 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 07/10] mm/vmalloc: undo what a failed vmap_page_range()
- installed
-To: Uladzislau Rezki <urezki@gmail.com>
-Cc: Suren Baghdasaryan <surenb@google.com>, Dev Jain <dev.jain@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com,
- linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-8-hao.ge@linux.dev> <axmSYSASzxsGQLou@milan>
- <2f703c03-fe7e-4eb3-b39d-2c80f79d0cfd@linux.dev> <axp9dfB6gVAGu0UH@milan>
- <axrc9EENNEUQMr7m@milan>
+Subject: Re: [PATCH v3 0/6] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: blum@kernel.org, mattst88@gmail.com
+Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
+        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
+        tglx@kernel.org, sudeep.holla@kernel.org,
+        Haren Myneni <haren@linux.ibm.com>
+References: <20261209141544.388107-1-sshegde@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
 Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <axrc9EENNEUQMr7m@milan>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261209141544.388107-1-sshegde@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNSBTYWx0ZWRfX7ft2U7j6MBvs
+ lWUnvAlyWHH+7bcxjvsNPYxj1068j85A5k4aYk47B2tNl+OKcM/63PZCQYpDitMWuioxSrdo6Zu
+ QaFP/uu5Vhte2RK+bcn0lN5nuyBoWeWlUnUBGWKtRfDmIgWpmavpFvk8tgXKJMlnHxZQ4Ys/m90
+ PD0zilY3I6qdghc/GYwxLytC7H1p2jk0ONFu0wu10sPJqRGuQ7v80zW0ltF2fqUndvAHVmwvccM
+ EOHSLx0eLQSKfFcyVMRhZVLO2F2KDRkJlnFIR3JQIgnBknGUZV8cLbNPKZXC+MwOXmpZiO5gnXh
+ 2XvIOfHnzL/lG1/2QEl6Gubi6OfCHu0heQaF+8fo8niDGoecCY2xQtW0DI7dar38oVNGeh3+/BC
+ JgcFHtRqq/xjK0wKZL/7ot+qVCKw4lLpYN03at8oOQKsMzaJJ5QK8i3vFcMuOrk2YaCsKC7aKGG
+ QJ8BKozJK2Ng03pkt9A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNSBTYWx0ZWRfX5P+lnd7yhcCL
+ +9h3LzSxvpq8+MFLi2n+KXsXNFD7cYd6uP1bsnRH0hOBsL5k4u8nycJm8M+4jeN7hySwtCzm3TL
+ sle5FC+ub05RrVLzySlWjJ2vl8HT/NI=
+X-Proofpoint-GUID: yWsA_EricwF6WZ2n1MBWpYs9pzh2jxz0
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1b9ce3 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=KviIwKix2jSTcQRzjlUA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: OZBHRLJ2zInsr6f5Li0MvFV0J3Eb0rBM
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110025
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ulad
+Hi Thorsten, Matt,
 
-On 2026/12/11 01:10, Uladzislau Rezki wrote:
-> Hello, Hao.
->>
->>>>>  int vmap_page_range(unsigned long addr, unsigned long end,
->>>>>  		    phys_addr_t phys_addr, pgprot_t prot)
->>>>>  {
->>>>> +	unsigned long mapped_end = addr;
->>>>>  	int err;
->>>>>  
->>>>>  	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
->>>>> @@ -372,11 +384,26 @@ int vmap_page_range(unsigned long addr, unsigned long end,
->>>>>  		return -EINVAL;
->>>>>  
->>>>>  	err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
->>>>> -				 ioremap_max_page_shift);
->>>>> -	flush_cache_vmap(addr, end);
->>>>> -	if (!err)
->>>>> +				 ioremap_max_page_shift, &mapped_end);
->>>>> +	if (err) {
->>>>> +		/* Undo the part the walk installed before it failed. */
->>>>> +		if (mapped_end > addr)
->>>>> +			vunmap_range_nokmsan(addr, mapped_end, true);
->>>>>
->>>> Why do we use vunmap_range_nokmsan() here? Shall we just remove PTEs
->>>> without flushing? Since the mapping failed and should not have been
->>>> used.
->>>>
->>>> Just __vunmap_range_noflush()? Why do we need to flush the caches and TLB?
->>>
->>> Yes, the mapping failed and should not have been used. But we
->>> cannot guarantee that nobody maps the same address with different
->>> pages later and then accesses it. We do not flush the TLB when
->>> mapping, so the stale entries stay wrong until somebody flushes
->>> them.
->>>
->>> This is based on my limited understanding; I may well be wrong.
->>>
->> No problem, i also may be wrong.
->>
->> We have a reserved vmap address space, i.e. via allocator. If we
->> fail to setup PTEs. Do you have a real example how, when and whom
->> it can be reused?
+Sashiko says it could break powermac if it has Split L2/L3 caches.
+i.e it may not even boot.
 
-Yes, back when I dug deep into vmalloc, I was already impressed
-by how well designed this whole vmap logic is. For the users
-that go through the allocator you are right, the lazy purge
-covers the reuse. But there is another kind of user: it takes
-its VA once and then manages it itself. alloc_tag is the
-example, let me show how it works.
+Generic cacheinfo handles only split L1 caches so far. Review is quite
+confident of it. But i want to make a change only if there is real world
+platform being actively used
+(not just a legacy one residing in arch/powerpc/boot/dts)
 
-At boot:
-	vm_module_tags = execmem_vmap(MODULE_ALLOC_TAG_VMAP_SIZE);
-	module_tags.start_addr = (unsigned long)vm_module_tags->addr;
+Let me know if it works or break for the systems you have.
 
-execmem_vmap() is a __get_vm_area_node() over the EXECMEM_MODULE_DATA window.
+compare the /sys/devices/system/cpu/cpu<N>/cache contents
+if it boots to check. the script in v2 essentially does the same.
+But it could trigger fails on powernv due to additional files with 0
+content being present.
 
-So the whole tag region is one vm_area, allocated once. It is never returned:
-there is no vfree() in its life at all, the area sits in the busy tree until reboot.
+Fix is likely below if you run into boot failure:
+---
 
-It grows on demand as modules load: module_tags.size tracks how far the reservations reached,
-vm_module_tags->nr_pages how far the mapping got.
+diff --git a/drivers/base/cacheinfo.c b/drivers/base/cacheinfo.c
+index cbeb4805ef19..f650d6afdb67 100644
+--- a/drivers/base/cacheinfo.c
++++ b/drivers/base/cacheinfo.c
+@@ -325,6 +325,7 @@ static int cache_setup_of_node(unsigned int cpu)
+  {
+         struct cacheinfo *this_leaf;
+         unsigned int index = 0;
++       unsigned int level = 1;
+  
+         struct device_node *np __free(device_node) = of_cpu_device_node_get(cpu);
+         if (!np) {
+@@ -338,11 +339,12 @@ static int cache_setup_of_node(unsigned int cpu)
+  
+         while (index < cache_leaves(cpu)) {
+                 this_leaf = per_cpu_cacheinfo_idx(cpu, index);
+-               if (this_leaf->level != 1) {
++               if (this_leaf->level != level) {
+                         struct device_node *prev __free(device_node) = np;
+                         np = of_find_next_cache_node(np);
+                         if (!np)
+                                 break;
++                       level = this_leaf->level;
+                 }
+                 cache_of_set_props(this_leaf, np, cpu);
+                 this_leaf->fw_token = np;
 
-For brevity, I'm not going into the code, just describing the concept.
-When a reservation extends past the mapped region, vm_module_tags_populate() needs to set up
-mappings for it.
 
-vm_module_tags_populate
-    alloc_pages...
-        vmap_pages_range...
-            fail halfway
 
-Even though alloc_tag disables further population when vmap_pages_range() fails, it will not
-attempt to call vmap_pages_range() again later. But some other module might adopt the same approach
-to manage its own memory region someday. If that module does not disable the feature after a
-vmap_pages_range() failure, a subsequent vmap_pages_range() call could trigger the issue I described.
-
-So to sum up: callers may grow and shrink their privately reserved address range via vmap/vunmap,
-and we should do our best to support them.
-
->>
-> OK.
+On 12/9/26 7:45 PM, Shrikanth Hegde wrote:
+> Please refer to v2's cover letter for all the details on context,
+> why it is necessary for llc_override to work, extention to generic
+> cacheinfo, cacheinfo leaves destroy/create necessary due to LPM/DLPAR,
+> scripts used to validate and test scenarios covered.
 > 
-> <snip>
-> 5.10.2.3 Details of TLB Use
-> ===========================
-> ...
-> Subject to the limitations given in the previous paragraph, the processor may cache a translation for any linear
-> address, even if that address is not used to access memory. For example, the processor may cache translations
-> required for prefetches and for accesses that result from speculative execution that would never actually occur in
-> the executed code path.
-> ...
-> <snip>
+> drivers/base/* maintainers, Sudeep,
+> can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
+> should I split it up? (which may be confusing without
+> context)
 > 
-> So, TLB has to be flushed.
-
-Right. make sense.
-
-Let's think about how to fix the issue reported by Sashiko.
-
-Thanks
-Best Regards
-Hao
-
+> Thomas, Peter,
+> A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
+> setup the of_node referrence at the correct place. i.e part PATCH 4.
+> It is for powerpc only. can it go via powerpc tree?
 > 
-> --
-> Uladzislau Rezki
+> Peter, Ingo,
+> There is removal of powerpc comment in sched/topology.c.
+> i.e PATCH 6. Can that change go via powerpc tree? or should I send it
+> out later separately?
+> 
+> v2->v3:
+> - Don't take the write lock across device tree update since it
+>    can run potentially for a long time.
+> - Also use cache-size for calculating unified leaves (sashiko)
+> - stale dev->of_node for CPU never onlined and potentially DLPAR
+>    removed/added with different FW node.
+>    Check and update the of_node referrence on before online (sashiko)
+> - Use of_cpu_device_node_get instead of of_get_cpu_node since the
+>    new hotplug state always sets it before cache_info hotplug handler.
+> 
+Please don't strain in reviewing this v3 series, i will send out v4 with the
+below change. Mainly around DLPAR stale offline node referrence and simplified
+locking in LPM code.
+
+Sashiko has pointed out few edge cases due to complicated locking introduced
+in post_mobility_fixup. Some are real, while some are very hypothetical since
+DLPAR has moved on from using ofdt for any operations.
+
+But i went through if we really need that complicated sync stuff. All I wanted was to
+stop any concurrent readers from accessing cache leave's info_list. write_lock
+would prevent any existing readers so went with that. But upon inspecting all the current
+callsites, i see almost all of them are called during hotplug which is serialized already
+under lock. i.e it cannot be called when that read lock is held.
+
+Only sched_ext is accessing it without that context and maybe a issue. But i think it
+should instead use llc_mask which is correct one to do. I will send a patch for it soon.
+Without that, just using read_lock is enough to cover all cases.
+
+
+All the api which could end up accessing info_list.
+===================================================
+Users of per_cpu_cacheinfo which access info_list.
+1. per_cpu_cacheinfo_idx
+	i. last_level_cache_is_valid
+		a. last_level_cache_is_shared - called in arch_topology.c - not on powerpc.
+		b. cpu_coregroup_mask - 	called in arch_topology.c - not on powerpc.
+		c. get_cpu_cacheinfo_llc - 	scheduler path in CPUHP_AP_BASE_CACHEINFO_ONLINE state.
+		d. detect_cache_attributes - 	called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
+		e. cpu_map_shared_cache - 	called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
+		f. update_per_cpu_data_slice_size - called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+	ii. get_cpu_cacheinfo_llc - 		scheduler path in CPUHP_AP_BASE_CACHEINFO_ONLINE state.
+
+	iii. last_level_cache_is_shared - 	called in arch_topology.c - not on powerpc.
+
+	iv. cache_shared_cpu_map_setup - 	called via CPUHP_AP_BASE_CACHEINFO_ONLINE
+
+	v. cache_shared_cpu_map_remove - 	via free_cache_attributes through CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+	vi. cache_add_dev - 			via cacheinfo_cpu_online i.e CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+	vii. cpu_map_shared_cache - 		called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+	viii. update_per_cpu_data_slice_size_cpu - via update_per_cpu_data_slice_size - via CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+2. allocate_cache_info  - 	called via detect_cache_attributes - called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+3. init_level_allocate_ci - 	called via detect_cache_attributes - called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+4. cpu_cache_sysfs_init - 	cache_add_dev - via cacheinfo_cpu_online i.e CPUHP_AP_BASE_CACHEINFO_ONLINE.
+
+
+Users of get_cpu_cacheinfo_level
+1. get_cpu_cacheinfo_id - called mostly in non-powerpc code drivers/resctrl/mpam_resctrl.c, drivers/edac/intel-bff.c, arch/x86/kernel/cpu/resctrl/core.c
+2. update_rmid_limits - called in non-powerpc drivers/resctrl/mpam_resctrl.c - Not powerpc
+3. rdtgroup_mondata_show in fs/resctrl/ctrlmondata.c -  Not powerpc
+4. pseudo_lock_region_init in fs/resctrl/pseudo_lock.c. - Not powerpc
+5. rdtgroup_cbm_to_size in fs/resctrl/rdtgroup.c - Not powerpc
+
+Users of get_cpu_cacheinfo
+1. fetch_cache_info - called in arch_topology.c - not on powerpc.
+2. hybrid_has_l3 - drivers/cpufreq/intel_pstate.c
+3. cpu_llc_mask - scx_cid_init - scx_enable - I doubt any sane user will enable sched_ext during LPM.
+4. zone_pcp_update_cacheinfo - but doesn't access info_list.
+5. other callers are in arch/x86/kernel/cpu/cacheinfo.c, drivers/acpi/pptt.c
+
 
