@@ -1,50 +1,50 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83575606A33F
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 22:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A225F606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 22:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqPPb8/+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIwz5dGW
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmPsp3pnqz2yjV;
-	Sat, 12 Dec 2026 09:50:06 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797029406;
-	cv=none; b=MazhGpzOB4dQZAOtniNhfF5clhJnpTxOMCZrkijZEkzb589LcPniCKGzdxRQoaPEmuF5SiJbVtV7DGx6Z1xeuXgQKWfWu6t0fgPxDkBxnO8jG3lf0oPxs0LmBM0mdJPM3+GP+0cx0eK5H2LK/dVZI9WzWoBTRlxLAeZ/AXQSXw+kZbbmlwdftwvG9mZ5a1BIOnveb2cU/wgCev1vL44U0aGOSsl6+/DVtiVMqQ8UeK9dIUW3QxFv/n0gXSF4/z7EgDGRpUM6XVgUMnm6ednlDMKwxHqFdLvORe728yGexAzAwHJnrVCsDYAr0VRsiHfSmqZylo/gCqvcXviU16kSbQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmPyC2kdDz30Tf;
+	Sat, 12 Dec 2026 09:53:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797029635;
+	cv=none; b=OkQ4gm+TFG3tTrIOiMjqkxBUCNbWvXrIhHSZMnaHKn5FwXyCtchXsWPU3uBikARJZZNX8drH7F5go0ycAwGbGEhXS5iYW2intb339tGoTRDzOydbvDFUCfrkiT93d8AeSZD8PL1HDQF0Qy1GXvzaey3TLUiIEvo+DnRqs++8YN4eSQPZb1qNPH1FyMkYIXPVTb02y2lVJ8jNuS+6pttxhW3ZxHzxmdPC2BIz9P5ycVTZpITfssoXUCM/J7wDSfArWBDCfw3qbJYlblCfR9mWjEHcLz7N98hXI47+NALS/8PqylV70WH/xmA18fQKkJvWwsaGlBP1qGN/bJ99OEWjfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797029406; c=relaxed/relaxed;
-	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
+	t=1797029635; c=relaxed/relaxed;
+	bh=kYVkSz99KxDnHi+UguFYh6lKIRKwOlcYc3ULK4TwzpE=;
 	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=G/iuw1IAmQtEh+b+FyrqD3510wvmFwA2c9ULELsoIP5pXsKKpgxymes38tjDepLr2sqwYBv4jx6GfCteZLNYamQvVAiArNHyUXWv9bfuaJQ2g5oBeELnHv0Jlh1Yf3kLXePWEgbWWjgYZ1TK5WWBLYBH2jzwEsBk6GL+tBQ6nj6nz+DQglYIzdAUa9Fmi87ptjlmlksXSEn0rfe3PDhbBNFn2D5TRY3Cwwzc44dSQq7bd/9VUYOuZjWpea48DuK365rizpo89mRRRnxWlz6wscQ7zcNPhGv53UgVxgZ76bpG3Med49YarPhzsnCwmMtaTgdo1mYHQwBRW+j0uO0vXw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqPPb8/+; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=ZA32QK8Br0uetO7RWIBG+YeYEz2/3YgWPjHBcF2muRUYbi+XSUxpnjUlTiSNO1AU3jRZAkIYP3hkDLogWZ3MmhD8dfjgluxOo7C1rIcad0vxBRo1vimAtHWag4xjSNYkOtRLCJxWJ0HT2TjfaH4vtMzKMddx6+ZCMiSZEB5/auAZLVohTlIcaWa7O/rjYFHiQGvB1L2oAIS7BijllQx0jfX6iZg2vHcCPWl5KcCrqgOWjGROiSQ4bm091KqHwpZK0Sa8pdLAdH99kY49MpzOsZYsdL5IAB6kJWNiiH9eNI3AeG2ZND8L0aoUZlS5cHGwrP2lW2rsxZ8Jnr00Lwbm9g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIwz5dGW; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqPPb8/+;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIwz5dGW;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=jic23@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmPsn2xLXz2xlq
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 09:50:05 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmPyB29kVz2yjV
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 09:53:54 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5DD2C62315;
-	Fri, 11 Dec 2026 22:50:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7A41F01568;
-	Fri, 11 Dec 2026 22:49:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5641141910;
+	Fri, 11 Dec 2026 22:53:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995E01F01562;
+	Fri, 11 Dec 2026 22:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029402;
-	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
+	s=k20260515; t=1797029631;
+	bh=kYVkSz99KxDnHi+UguFYh6lKIRKwOlcYc3ULK4TwzpE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VqPPb8/+GJhvloQxwsY/UDV4JSZFrb37uO6KM+PH/hcHmHtvW+cBnFCU4k3Zar1Qx
-	 kDd8rwFZ51IRO7mp/bTnkMlSA7EiVcyiNnMNKaPP1HVCh3APGu9EmWlknQg6YD3m/f
-	 yYC2fnEC+9QpOkQxbLS6KBIKsxww6h3w/fQviK4SdZjQskjc8sceMitbJeJeO7w/3N
-	 hRtdMAGrM4G70J2b+w7fYEDXwXXFrTQp/gmxpV2KEnr+SaKAIKXW6a52lEK48Z95e1
-	 ZehJF3GM2IlVo95JJZMw1I8onvD+SHYUMk4jgsN7fRh3HNKCani97YEILibuwV3yZD
-	 dJ2iqSGDb+Mog==
-Date: Fri, 11 Dec 2026 22:49:48 +0000
+	b=YIwz5dGWJ9ivQQh0XzZwtGOIzyjgrwJ636nXFukp1BoGIP0ghotpYlfZztlaqJYWE
+	 2pqPeaEXdqN3GsD9z5p+wQWWwxRR6rtKPyIp/pVSviRr43Ctc23IKoiELPyCORxFOH
+	 9kIVfPuQC5ZgeiTBiBe82faFjQ1j9lzwmdwxxpsqw3Jt/h+wGBTa8azNloN0KUbNU2
+	 LFaWv31CPOlLrjc5Eqe1MEwGnC55PFgozpOVOsfw9gEyR3zGCw4ZtuoJ7eO3rdksig
+	 T9Wxtp2al6+bPTVfIBEz/ho47U96cWhV9nJiDoAxAOYw63cH7bZawzwv69AIX8W3Mp
+	 Sx3sdnIS0EqtQ==
+Date: Fri, 11 Dec 2026 22:53:35 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ahmed Tiba <ahmed.tiba@arm.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
@@ -68,12 +68,12 @@ Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
  David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
  Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
  sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 11/22] ACPI: APEI: GHES: reset FRU metadata for each
- CPER section
-Message-ID: <20261211224948.46986fab@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
+Subject: Re: [PATCH v8 12/22] efi/cper: validate the remaining length before
+ reading a section
+Message-ID: <20261211225335.75c0a259@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-12-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-12-157aac88560b@arm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -98,51 +98,45 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 13:40:16 +0000
+On Thu, 03 Dec 2026 13:40:17 +0000
 Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-> ghes_do_proc() initializes the FRU ID and text only once before walking
-> all sections in an error status block. A section without FRU validation
-> bits therefore inherits metadata from an earlier section and reports the
-> wrong FRU through the non-standard event tracepoint.
-
-Not ideal but anything using the tracepoint 'should' be checking the
-validation bits.
-
-None the less, nice to cleanup.  However, there are neater ways to do it.
-
-
+> cper_estatus_check() enters the section loop whenever any data remains.
+> When a malformed status block leaves fewer than sizeof(*gdata) trailing
+> bytes, acpi_hest_get_size() reads gdata->revision beyond the valid buffer
+> before the existing record-size check can reject it.
 > 
-> Reset both values at the start of every section before applying the
-> validation bits from the current section.
+> Require a complete generic data header before dereferencing the section.
 > 
-> Fixes: 297b64c74385 ("ras: acpi / apei: generate trace event for unrecognized CPER section")
+> Fixes: c4335fdd3822 ("ACPI: APEI: fix the wrong iteration of generic error status block")
 > Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
+> Link: https://sashiko.dev/#/message/20260708143557.91D601F000E9%40smtp.kernel.org
 > Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+
+Might be nice to get a few of these fixes / hardening changes upstream
+even if the rest isn't quite ready yet (or hasn't had enough review).
+
+Jonathan
+
 > ---
->  drivers/acpi/apei/ghes.c | 3 +++
+>  drivers/firmware/efi/cper.c | 3 +++
 >  1 file changed, 3 insertions(+)
 > 
-> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index 94f539f5d676..84a8b7ee911f 100644
-> --- a/drivers/acpi/apei/ghes.c
-> +++ b/drivers/acpi/apei/ghes.c
-> @@ -998,6 +998,9 @@ static void ghes_do_proc(struct ghes *ghes,
+> diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
+> index 13b3e72c3b62..118953d41cc2 100644
+> --- a/drivers/firmware/efi/cper.c
+> +++ b/drivers/firmware/efi/cper.c
+> @@ -793,6 +793,9 @@ int cper_estatus_check(const struct acpi_hest_generic_status *estatus)
 >  	apei_estatus_for_each_section(estatus, gdata) {
->  		sec_type = (guid_t *)gdata->section_type;
->  		sec_sev = ghes_severity(gdata->error_severity);
-> +		fru_id = &guid_null;
-> +		fru_text = "";
-Move the declarations in here so the scoping is obvious.
-
-Ah. I see sashiko got this one.  Anyhow, seconded!
-
-
-> +
->  		if (gdata->validation_bits & CPER_SEC_VALID_FRU_ID)
->  			fru_id = (guid_t *)gdata->fru_id;
+>  		int record_size;
 >  
+> +		if (data_len < sizeof(*gdata))
+> +			return -EINVAL;
+> +
+>  		/*
+>  		 * The <acpi/ghes.h> helpers sum these as a signed int, so a
+>  		 * huge error_data_length wraps small rather than large and the
 > 
 
 
