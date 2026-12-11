@@ -2,64 +2,101 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199F1606A327
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 10 Dec 2026 23:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609B0606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 01:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLcHQHvh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViHiEGeV
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlpB51ftjz2yVP;
-	Fri, 11 Dec 2026 10:02:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796943725;
-	cv=none; b=FjM8p4llQ29TrrtNJUvYjk20cr7aqcCx/i3o8XLuIAwllzDo20bL1Jv4l9WaI+js2PJtSaV8aHih4pEJt22jgyOi1UZpbTTn+rQ5FWVDzS3Z/pn+iV58aC6JGdX3RotFVcCREytmB8ETTSfqj3u1Ce7R7AhjqKoQ3ugKiAeQR20Kabny9piRm5y+NaFn7k0uSkXWuP5MofHUspufJmDUDXXe2Faiswf+5cwgqU9GY8pwYgO8+xv9rrQMwKvZVHq2/fSyI37GDA1Ruhw86WFhji6bUp4uSUSWv6HAhNm8tasFV5mD/NKf+P5gjmvwsXaN+fj4rpDVgQp3Mgjz8mm/lw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlt1s6Rjnz2ykn;
+	Fri, 11 Dec 2026 12:55:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::72c"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796954113;
+	cv=none; b=Xa96BGoB2vKoUhtO4VykNmWMsNn9Lya4bPBHTM8TzjHSG6HUUyi4XnoGnxmI4OgpG7T4faRXLOZ9zu/ynp/4F7BLplMD9rmob4yG8J/IVSApUTy31s0t0N6nJ/9D0TIl5Gj4MnVYbMm2jh1K6Vhbn0ua9R3/SBYv45tk/e4MwU5l1oVhGQ2mPPbQutomJoJbjSIvJrue/TXktOoDad7RfYIDe8hA1OQ1FX4LlPK2/7DQVlX70TyUjkNhX9/7f1otwM4CYpHAYdPIsKvUxVSLhuNWevjhF7Fz4kMV5ceR51R4AHroXYMIKpXpqWZoVol0Re7o0wU2K74WaGc/dYKgpA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796943725; c=relaxed/relaxed;
-	bh=kbtp1xEKP+T+yqV68F7xXFkiJPjNflvP3fC2LWVga2k=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=CimVDLisPya31DUaIwIH0lQFuJZu34gElFpWuRE7TJIDFWpadoWCXFSpU2GM51OfHN3JaBcq+vydMuwkuM/yyzYGDmncNEbF1ZIda/cE9gcG9b/TI9TtT8+7dAJxXHwkSoHeLdzoC1AnwuT1DdK9HFI0ErJbOjLlRdnRh585YZx9oSRVI05TZF0X220y7T2WT9y3BADdHk6OZyCvZ3wpDBOq7h83RttzP8oTTOWtxxfaa9YOt3i/XJpLB9YE/YNIkECAEcM3EmTrpBkt0IzOyOZce3p7GPIBjzkv0T7cLNSGdsnvUuTZ6s5S5KV72DIycbhuRK5k0XIFKT93Frqsrw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLcHQHvh; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796954113; c=relaxed/relaxed;
+	bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=mncmF7UzjbcPNcXgB+M64BKtW11XhMMi/IgB02ngGihYQsmO+yxnuRgvTuO2m61/iQtNaOsKQp8wg99MVJ7o4pSm82WYK/ETPu7BJQxQQMTLd+2RCalvDqo1kK7hGgnB9Yy8x5MF/gzMvM2Tjn6Psp097rMuZj7iOg7riAd2IODC2uj47wzGR4RYAW4iuyoDPhVxKZA8yCqxLMcffEzMlx0IdhpghMUZuttOWGl6CsReYf3xEoQYay0zzlkV9cjy7jy7Q2u+LyV/khoxtboEBqiTp8uetWJsS888sDyk/EkO5tPed7xFdLNPUl08bxtex03hh0BqQEL8WnSKlyGehQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViHiEGeV; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::72c; helo=mail-qk1-x72c.google.com; envelope-from=evanfengff@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLcHQHvh;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViHiEGeV;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::72c; helo=mail-qk1-x72c.google.com; envelope-from=evanfengff@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-qk1-x72c.google.com (mail-qk1-x72c.google.com [IPv6:2607:f8b0:4864:20::72c])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jlpB42fcDz2ySk
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 10:02:04 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id C147C60CC9;
-	Thu, 10 Dec 2026 23:02:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E9C3F1F00936;
-	Thu, 10 Dec 2026 23:02:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943721;
-	bh=kbtp1xEKP+T+yqV68F7xXFkiJPjNflvP3fC2LWVga2k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DLcHQHvhViP5cCPh4xea6kLvi/vFWDoUbOFeuiEkGRHPrzHztuCitODPIHqjrGKHO
-	 dZ5Lkm57ZtwAUwykcUlaDujV2zQFgz1pKUbhTAvXpXL08WdQINlwvp+NxGRWJG+Kq9
-	 9Jdhge7NerDe7v+Zg5CxEClh3JF0+D0MsDeixYyd5+kYkVyAOav657smXDsqHks8Y0
-	 qyZgF7rgtXpkq4WkIrJeAXVAVyND9R5GHeTqnXYkivKXnhMm2Ikh6NiqraOGQePzg6
-	 2isQrOjJpwBBYdSZM407aPAk7Zii979tGSgyUXDQ6Sl1LCgaag3aEfBkMng2KDw2tZ
-	 6prHkiShJe57w==
-Date: Fri, 11 Dec 2026 01:01:57 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Peter Huewe <peterhuewe@gmx.de>, linuxppc-dev@lists.ozlabs.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlt1r1YyTz2yYY
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 11 Dec 2026 12:55:11 +1100 (AEDT)
+Received: by mail-qk1-x72c.google.com with SMTP id af79cd13be357-949dcf80821so42132685a.0
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 10 Dec 2026 17:55:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796954109; x=1797558909; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+        b=ViHiEGeVvrB9exNsnJJ4P/wC6hO3xwhcTb1inEF2j9NvjKbWXlEdqQuJVJamOwEuCr
+         hHGCnu5c67+wwrplfzQDpqc/vHEyFmq7iG/9MKfLfBRJ48b+QA0CWWOv9CF2zgEB011w
+         0ndc1ehPUdZ1CAnbXvmrRyjCctGV4KB3QbLIe8I/Q4CDDZ8C2tl8L4vO7ZGlUr6rwgPW
+         /Ncw5dYnwx6OkqB5Qx4VpNbeViHoRtiEOvS/uR/Ps8e27kgkyWftm5cPMuP9xYo90/2b
+         eMkS9M5A5Y8G0VHH71qVmUGZijZpirmRsHRVHLnOBdFmryal3/vtmOhXifi7cN9XGWn4
+         fz+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796954109; x=1797558909;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PRanIbnR3hDKXDqF2sjaTsV+z06KtG7Egr5U+ihPVUE=;
+        b=EZXyUo6JqPJVdSoLRaeYcNppBMJlxKgcNahZMoWlu/4uOVwbKxNjsV3GRvhESpEtnW
+         GEjZp42w3a+g2+nlaTy8x/vTQUJiPcAUr6Qb/GzbT+xWOurtvRLMZF3PeuQKXKVJxNFc
+         4DIySeK2CLEekna9QmpORR/ZNVXeqaVTZKIk0Egk9oB1BZcnDITEBSxYa95V99zMJnGK
+         M3nJaHlscwJt2Zu6t94Qs9kpWVUM0VUbGK/49TlH847V6XZmlXbJEqxuWYJvyc578Zwq
+         oFKC65pLvi25gIv/WVzhOb50kAeC1UAqlB/0UUCgsrKa/CLx5ws7CIYWMKFntYobJBi7
+         A9PQ==
+X-Forwarded-Encrypted: i=1; AL+hErF7uBf9ggMsthU3LO9OUIk+B8x/ZC/cyn9UsFCJtFqAjPw0nX41qnM32JsvJuWwJdX8j+r5kUj9BWF/qwI=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+YItZqOZOGkvg3qcJwoR4BbkH8IL6irOUmeLFGOJ98S+WXzuCX
+	f586B2FugPrKsxQZME1cuejLYq3aEzMOr5nm2O6CAG6ygg2rXED6wxSb
+X-Gm-Gg: AZFdTZf59EHinj2QD8BgfkNHnow0v4j9cD+KjLlcszpqV5W1TUZBqOplWRxKeSM7Xhd
+	x37gqpbVJRrvjr8uM6SUwMo1ZLSnXCyf8L5rJDI645xTTCInRBhA9iONadfbj6iNsGeqlInvZr5
+	ezydyzxT81zEtAJSouAgx9QRq3mvGllaunfDbbQjBl18ZxYSVU6kTsE2WswkQsLsoEozpf07mqJ
+	3j5soMgSlBWzfkgvjA++qzbBfOXEUTFCX5h2myxs4vMSDQDj2fP6OrkdDohph3EgZQyHLFYE1mn
+	83o6jbcMBAU3pXihiMjj6nvc1M+RwOF0+SwBYGs4z3Wx5vdRxHSIjN9xWw1K+OuKaeal2B6Z07g
+	3MbvvsZblvMs/SGWGRfMrRi3D/e/TBk1cYJI6vEyXaBVK4nxB5iVYDZTTqMSWu+ZXZEoRNoWw2S
+	c4P2dYZQiaQw4eAuCfINcLyHUtpPyipwx6+lf7y33vKe+VNWDbBvgh/JsTUU4Uh0v4yrS/Dq6y4
+	66DxBX9PDpl+7RstHv5jdhIYpphOyj6fc4jMAHaXn/HxiSO0cLmRXUKK5g1gDnlmkMDPBPw2ask
+	40IzNWuAhXqtqowNSRz2U7cQfxR7DDVse8hA5Sbdf1Vfmpmdjn55zGJa509NN8HpQzqidVSsASR
+	ww/t8XYeDwzWv9kvakDJl3kG4xwBawh1ztVLCxkuvMhRQVj8oMADgn/0=
+X-Received: by 2002:a05:620a:7084:b0:947:90cc:f151 with SMTP id af79cd13be357-94ae6b0c64emr156422785a.7.1796954109158;
+        Thu, 10 Dec 2026 17:55:09 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm106127685a.24.2026.12.10.17.55.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 17:55:08 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	x86@kernel.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kent Yoder <key@linux.vnet.ibm.com>,
-	Ashley Lai <adlai@linux.vnet.ibm.com>
-Subject: Re: [PATCH] tpm: ibmvtpm: free irq on probe error paths
-Message-ID: <axsvZaSHPfS7f5p2@kernel.org>
-References: <20261210075521.4174162-1-yuanfuxie@stu.pku.edu.cn>
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v3 0/2] rethook: link the node before replacing the return address
+Date: Thu, 10 Dec 2026 17:55:00 -0800
+Message-Id: <20261211015502.55084-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -73,60 +110,85 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210075521.4174162-1-yuanfuxie@stu.pku.edu.cn>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 03:55:18PM +0800, Yuanfu Xie wrote:
-> request_irq(vio_dev->irq, ibmvtpm_interrupt, 0, tpm_ibmvtpm_driver_name,
-> ibmvtpm) in tpm_ibmvtpm_probe() (drivers/char/tpm/tpm_ibmvtpm.c:648)
-> registers the interrupt handler with a pointer to the driver's
-> struct ibmvtpm_dev. When probe fails after this point -- failed
-> vio_enable_interrupts() at :655, failed ibmvtpm_crq_send_init(),
-> ibmvtpm_crq_get_version() or ibmvtpm_crq_get_rtce_size(), or the CRQ
-> response timeout at :681 -- the error paths jump to init_irq_cleanup
-> (:694), which frees crq_addr and kfree()s ibmvtpm (:704-705) without
-> ever calling free_irq(vio_dev->irq, ibmvtpm). The handler therefore
-> stays registered while holding a dangling pointer. A failed
-> tpm_chip_register() at :693 is worse in a different way: probe returns
-> directly without releasing anything, so the irq, the CRQ mapping, the
-> allocated rtce_buf and ibmvtpm itself are all left behind. The remove
-> path does call free_irq() (:353); only these probe failure paths miss
-> it.
-> 
-> An interrupt delivered after such a probe rollback reaches
-> ibmvtpm_interrupt() (tpm_ibmvtpm.c:569), which dereferences the freed
-> ibmvtpm_dev while draining the CRQ queue. With KASAN this reports a
-> slab-use-after-free read whose allocation and free stacks both land in
-> tpm_ibmvtpm_probe() and whose use stack starts at ibmvtpm_interrupt().
-> 
-> Add a free_irq_cleanup label that calls free_irq(vio_dev->irq,
-> ibmvtpm) and route the five failure paths after a successful
-> request_irq() there. Route a failed tpm_chip_register() there as well,
-> which also makes probe roll back on that path for the first time; that
-> is why the cleanup: label now releases ibmvtpm->rtce_buf and its DMA
-> mapping, which can already be allocated when that failure happens.
-> This mirrors what tpm_ibmvtpm_remove() already does and leaves the
-> successful probe path unchanged.
-> 
-> Gaosheng Cui posted a fix for this in November 2022, but it was not
-> merged; the error paths still lack free_irq() as of v7.4-rc6.
+rethook_hook() replaces the return address of the probed function with
+arch_rethook_trampoline before the node that holds the real address is
+on current->rethooks.  A stack unwinder that runs in between, from an
+interrupt or an NMI, finds the trampoline address but no node for it,
+and the stack trace ends at the probed function.
 
-Should there be co-developed-by or why this is relevant? The same
-fix?
+The fix follows the order that Masami Hiramatsu asked for [1]: save the
+real return address in the node, link the node with ordered stores, and
+only then replace the return address.
 
-> 
-> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
-> Link: https://lore.kernel.org/r/20221119104642.3964551-1-cuigaosheng1@huawei.com
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+  Patch 1 adds __llist_add_local() to llist.h.
+  Patch 2 is the fix.  It moves the store of the trampoline address out
+          of arch_rethook_prepare() into a new arch_rethook_set_return(),
+          on the five architectures that have rethook, and links the
+          node between the two calls.
 
-The commit message is too obfuscated to say anything. Address that.
+Testing, on v7.4-rc5 without and with the series:
 
-Br, Jarkko
+x86-64 (KVM guest): return probes on 44 functions, call chains sampled
+by a cycles perf event for 60 seconds.  Chains cut short in
+rethook_hook(): 415 of 120527 without the series, 0 of 121677 with it.
+The kprobes KUnit test and the kprobe, dynevent and ftrace selftests
+give the same results without and with the series.  A KASAN and lockdep
+kernel with the series reports nothing under the same load.
+
+riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
+(TCG).  The kprobes KUnit test passes without and with the series.
+riscv64 and ppc64le were booted with v2; kernel/trace/rethook.o,
+kprobes.o and the arch rethook.o compile to the same code with v3
+there.
+
+loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
+QEMU that I have.
+
+Changes in v3:
+- Patch 1: the helper is renamed to __llist_add_local(), has a
+  kernel-doc comment that states its rules, and returns bool like
+  __llist_add() (Steven Rostedt, Masami Hiramatsu, Sashiko).
+- Patches 2 and 3 of v2 are one patch (Masami Hiramatsu).
+- __rethook_find_ret_addr() reads the list pointers with READ_ONCE(),
+  which the comment of the helper asks of a reader.
+
+Changes in v2:
+- New approach, as suggested by Masami Hiramatsu.  The placeholder
+  values of v1 are gone, and the stores are ordered with WRITE_ONCE()
+  and barrier(), which the Sashiko review of v1 had asked for.
+
+v2: https://lore.kernel.org/r/20261207195038.15302-1-evanfengff@gmail.com
+v1: https://lore.kernel.org/r/20261127184037.71903-1-evanfengff@gmail.com
+[1] https://lore.kernel.org/r/undine-1796530688909648146-b5c7d6691b4b3d6f@undined.local
+
+Found and written with the help of an AI coding assistant.
+
+Yifan Feng (2):
+  llist: add __llist_add_local()
+  rethook: link the node before replacing the return address
+
+ arch/loongarch/kernel/rethook.c    |  8 ++++++--
+ arch/powerpc/kernel/rethook.c      |  8 ++++++--
+ arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+ arch/s390/kernel/rethook.c         |  8 ++++++--
+ arch/x86/kernel/rethook.c          | 10 ++++++++--
+ include/linux/llist.h              | 22 ++++++++++++++++++++++
+ include/linux/rethook.h            |  1 +
+ kernel/trace/rethook.c             |  9 +++++----
+ 8 files changed, 61 insertions(+), 14 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.3 (Apple Git-146)
+
 
