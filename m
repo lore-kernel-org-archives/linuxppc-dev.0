@@ -2,52 +2,95 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262AF606A688
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 16:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2598F606A325
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 11 Dec 2026 17:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy9lLQ5V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmFRS6G9dz30T9;
-	Sat, 12 Dec 2026 03:30:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797006612;
-	cv=none; b=iZIsgvFHdykhr4Et4R2C6XbIwEcixoT85tCnYnRdKKm8y/tcu5A/2j3iu9V8HI4Uw48wNLhDdaRqmFk5e1Osrq/JHmJ/HXagyEkO4hcfJytIq7eLHNQjdHMUEGOze5eHgqq0GvCKruaCdb+uWiI6WcxD1XeZQFaj3Fqzfdeph9xcEGfGdc11G4s9lx0ao84TnQ+IwxXJQTcejhAg9PY3cE2DGomElJZcnXJYNCqWtdIULw4pf7LvD/RNnfck6hPJGZ60ggu5MWJ2mRn6tiamoI1FLAx2ztxk2pUwl7oz6bygVhzj6C2NPxGmFWqCOv5wvGO31mCOdbcMlN0tTvrYiw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmGRq3r7Vz30Lw;
+	Sat, 12 Dec 2026 04:15:35 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797009335;
+	cv=none; b=iuZLIy4l2n/R3ClFA4Hw6ZgOl4sMBb9dXLNGzOcNdILNBZwQ3ZO3G2GRDocggzXj1ph6pWHAuSoFh211tKkezz0pspUkuLObuvRYcIi18uPAa96LOS3ylA4De0xKV1Fnl1yCxmIJiC9+AebKDVfaHRFVQMPG5jNcB8uVHh40NRtZsOg4xGcaR3a2Mb7FjKaSwxAugvlvyDCAuysg7O0TFktO44uYyXbraGqjDwf+Y4ImooWQIULyYC8rxh9XTX/YqQh9ld6XSY4i3V+jI0pyPYIAftxuW+Es36itK+tB9i/BEcty91JCaQ83UOd8/MS7ZxYgja9Ial9JAv+IW+duRw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797006612; c=relaxed/relaxed;
-	bh=NHz0sjxgw/ljKhkDLnZvi01TCqS3nn+Ak67h5VOjiR8=;
-	h=Content-Type:MIME-Version:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc; b=SU6gF15yJghC0NHRvNoMDFkNM3zUVRDwe3qKyn34kIKA0A9omlSnCGTHpWbhSynBdyjVEl9mEg43KUyXMYAPFmxi6AC3AG7jiN/fnrumvDUzlU3AI8arTH7BKujAs+HMRyB4IB7DpM5pRqWuCAleItG9NRti8Z1QUMjeo+McEnVXY6z/fSv6DUmlHiVHnxY/sx4lR5Czf+VJSGmJw1qjl1iRtK0riZ0uGkPGHbPqVYilk+W9r/gYIgBGK1D3/OVEHzAf42gSO84j7OLCfcDVUEtPG1aPD76VSV4fQQvPFizC6hSjD3mf2ion+VFvjBxpbLpFugh6tLiboRWQ7lkyTA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy9lLQ5V; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797009335; c=relaxed/relaxed;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=Pymbk4o7AuzEyxgfY7lyjpluspEFYIeL//24YIx5QAuX7NhOv7kTf2ZYQCXi4UPyh/NlvonbufTkmS9NT/SwKkKD1lK3EDekHGI57O1l8z0Y2X1vkh4npKF4/XZ7MgWNnvWVTD/XE4g1wNXOPihjoZc1lh48TRI4feoKpLa5ODkj3R9wLkOK5iSMpBsumlZ24ih0fBh7N6yfOTPToHTnGB472tBAuqo7VMBVnmHdhcQz2752RAXeJliQiW3a5FPzT2qdcGiiKcMZXmx5KbHqwnNukgojsqFOiay6a93FkvrE3biW0Wr3B8jl4q9eWHq89iNpBAg9FatyQHqdm5d62Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy9lLQ5V;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmFRS0Rzwz2ygJ
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 03:30:12 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmGRp2wCdz2xjv;
+	Sat, 12 Dec 2026 04:15:34 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C97084346C;
-	Fri, 11 Dec 2026 16:30:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C711F01563;
-	Fri, 11 Dec 2026 16:30:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A390063734;
+	Fri, 11 Dec 2026 17:15:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B961F01568;
+	Fri, 11 Dec 2026 17:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006609;
-	bh=NHz0sjxgw/ljKhkDLnZvi01TCqS3nn+Ak67h5VOjiR8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Sy9lLQ5VTFRsBjxGAXpT+NrA0pQSrWGmuPDynZCYwkldAg5U5jfHLt26I7eqOZULg
-	 MGZ7TURcwbwDVKopHV6ThbyKgQU/tK7/LDPKXvg4O5YswQuQFwXLS/tLB3MI7CY8BI
-	 rk2fevGzGRUwgTl3P2GzXuTCNi/Ca2vM1WMozE4SssBUdQ0Q3K778ITA9MHPlV6Rjk
-	 EGnV7ftSPOwRddX00BLhaN2OacZqtKAZxFxYJ9FObJJrNFZz+RdpVbcq1sHNOJFnLe
-	 FsTZOf4NcYAKRBABPNpo8xhxKOsRaW3X6Tlf3xPPsT8DzUyhNYqgUogiFYUmx0TDrU
-	 qZ8mlIbzaHRxQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BCC391B055;
-	Fri, 11 Dec 2026 16:30:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797009331;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
+	h=From:To:Cc:Subject:Date;
+	b=cIv8IeK7hmmHGnEFe0sRlLwqJDU7RsvK7+VAlSQXqqzqh+yXWSNBCWeRXCjW6Hvix
+	 05tBbDZrLvtLHMGUEuOxANOsFEwPSvkfPMvbKdcQCACK2DIZeEJ2VxU9mWbprUFoX+
+	 U/J2LDnE2AQjfLOC1St4PPIDpM1GcPdvEhyXfior/BwPqK29TFLnx507FLEQZhZg3w
+	 LSRth27kUDqRk27J4HijI/kENXjoC2huto6vXai+BOIbSkOMfWGeYncLJYVBuYjnYy
+	 DaD0n1zu/CNNddqw5Nh/m4HSujA5XB60zXa1AnGGXLHYHs5MJx2l/oKCz8s1/KFzhG
+	 iLBPcWhGZJNqQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	=?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Brijesh Singh <brijesh.singh@amd.com>,
+	Bulent Abali <abali@us.ibm.com>,
+	Changwei Zou <changwei.zou@canonical.com>,
+	Dan Streetman <ddstreet@ieee.org>,
+	Dhananjay Phadke <dphadke@linux.microsoft.com>,
+	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
+	Gary R Hook <gary.hook@amd.com>,
+	Haren Myneni <haren@us.ibm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Joel Stanley <joel@jms.id.au>,
+	Johnny Huang <johnny_huang@aspeedtech.com>,
+	Kim Phillips <kim.phillips@freescale.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Neal Liu <neal_liu@aspeedtech.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Pankaj Gupta <pankaj.gupta@nxp.com>,
+	Paul Louvel <paul.louvel@bootlin.com>,
+	Robert Jennings <rcj@linux.vnet.ibm.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Seth Jennings <sjenning@linux.vnet.ibm.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Thara Gopinath <thara.gopinath@linaro.org>,
+	Thomas Huth <thuth@redhat.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
+Subject: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path issues (batch 2)
+Date: Fri, 11 Dec 2026 17:14:07 +0000
+Message-ID: <20261211171522.144882-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -61,82 +104,91 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v9 00/13] ibmveth: Add multi-queue RX support
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179700660815.784872.7116764625298730350.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 16:30:08 +0000
-References: <20261201190216.62407-1-mmc@linux.ibm.com>
-In-Reply-To: <20261201190216.62407-1-mmc@linux.ibm.com>
-To: mingming cao <mmc@linux.ibm.com>
-Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
- npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
- sshegde@linux.ibm.com, nnac123@linux.ibm.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linuxppc-dev@lists.ozlabs.org, horms@kernel.org, davemarq@linux.ibm.com,
- haren@linux.ibm.com, ricklind@linux.ibm.com, bjking1@linux.ibm.com,
- shaik.abdulla1@ibm.com, willemb@google.com
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+These issues were reported by Sashiko.
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+This second crypto batch fixes twelve DMA-mapping, bounds-checking,
+buffer-lifetime, and error-unwind bugs across crypto drivers.
 
-On Tue,  1 Dec 2026 11:02:03 -0800 you wrote:
-> ibmveth receives on a single RX queue with one interrupt, so all of a
-> virtual ethernet adapter's receive processing runs on one CPU. On
-> Power11, PHYP (the PowerVM hypervisor) can give the adapter several RX
-> queues, each with its own interrupt and buffers. TX is already
-> multi-queue; this series is about RX.
-> 
-> This is v9 of "ibmveth: Add multi-queue RX support" [3]. v8 patches
-> 2-9 became "ibmveth: prepare the RX path for multi-queue" [1], now in
-> net-next, which made open/close, buffer pools, interrupts, replenish
-> and poll take a queue index, with IBMVETH_MAX_RX_QUEUES still 1. This
-> series is the rest of v8, reworked after Jakub's review [4], and turns
-> on multi-queue (MQ) RX on top of [1].
-> 
-> [...]
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Horia Geantă" <horia.geanta@nxp.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ashish Kalra <ashish.kalra@amd.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Brijesh Singh <brijesh.singh@amd.com>
+Cc: Bulent Abali <abali@us.ibm.com>
+Cc: Changwei Zou <changwei.zou@canonical.com>
+Cc: Dan Streetman <ddstreet@ieee.org>
+Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
+Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
+Cc: Gary R Hook <gary.hook@amd.com>
+Cc: Haren Myneni <haren@us.ibm.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Joel Stanley <joel@jms.id.au>
+Cc: Johnny Huang <johnny_huang@aspeedtech.com>
+Cc: Kim Phillips <kim.phillips@freescale.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-aspeed@lists.ozlabs.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Neal Liu <neal_liu@aspeedtech.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
+Cc: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
+Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Tan Siewert <tan.siewert@9elements.com>
+Cc: Thara Gopinath <thara.gopinath@linaro.org>
+Cc: Thomas Huth <thuth@redhat.com>
+Cc: Tom Lendacky <thomas.lendacky@amd.com>
+Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
 
-Here is the summary with links:
-  - [net-next,v9,01/13] ibmveth: Keep a buffer pool enabled after its allocation fails
-    https://git.kernel.org/netdev/net-next/c/5866e76321e5
-  - [net-next,v9,02/13] ibmveth: Keep TX statistics per queue
-    https://git.kernel.org/netdev/net-next/c/6b7a6698cd50
-  - [net-next,v9,03/13] powerpc/pseries: Add hcall numbers for multi-queue virtual ethernet
-    https://git.kernel.org/netdev/net-next/c/377031ad9d7f
-  - [net-next,v9,04/13] ibmveth: Add RX queue handles
-    https://git.kernel.org/netdev/net-next/c/ea5e7f338628
-  - [net-next,v9,05/13] ibmveth: Register subordinate RX queues
-    https://git.kernel.org/netdev/net-next/c/f8abef2eb8db
-  - [net-next,v9,06/13] ibmveth: Add subordinate RX queue interrupt control
-    https://git.kernel.org/netdev/net-next/c/5f4cb9bd4741
-  - [net-next,v9,07/13] ibmveth: Add the MQ RX buffer submit hypercall
-    https://git.kernel.org/netdev/net-next/c/292dbad86c3d
-  - [net-next,v9,08/13] ibmveth: Start every RX queue on open and resume
-    https://git.kernel.org/netdev/net-next/c/f3a2d857f34a
-  - [net-next,v9,09/13] ibmveth: Keep RX statistics per queue
-    https://git.kernel.org/netdev/net-next/c/704db97abc50
-  - [net-next,v9,10/13] ibmveth: Keep rx_no_buffer across ifdown/up
-    https://git.kernel.org/netdev/net-next/c/a39eb84eeaa7
-  - [net-next,v9,11/13] ibmveth: Report per-queue statistics through netdev_stat_ops
-    https://git.kernel.org/netdev/net-next/c/be6dc4f77194
-  - [net-next,v9,12/13] ibmveth: Enable multi-queue RX
-    https://git.kernel.org/netdev/net-next/c/e2a2365dc223
-  - [net-next,v9,13/13] ibmveth: Allow changing the RX queue count
-    https://git.kernel.org/netdev/net-next/c/85732021e62e
+Lee Jones (12):
+  crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
+  crypto: aspeed - Use software fallback when cryptlen exceeds DMA
+    buffer size
+  crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
+    path
+  crypto: nx - Account for hdrsize when sizing compress() bounce output
+  crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
+    check
+  crypto: ccp - Validate firmware-returned blob lengths before
+    copy_to_user()
+  crypto: talitos - Include eptr upper bits in
+    unmap_single_talitos_ptr()
+  crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
+  crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
+  crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
+  crypto: talitos - Check dma_map_sg() return values in
+    common_nonsnoop()
+  crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
 
-You are awesome, thank you!
+ drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
+ drivers/crypto/caam/caampkc.c              |   5 +
+ drivers/crypto/ccp/sev-dev.c               |  30 +++++-
+ drivers/crypto/nx/nx-842.c                 |   5 +-
+ drivers/crypto/qce/aead.c                  |   2 +-
+ drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
+ 6 files changed, 124 insertions(+), 22 deletions(-)
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.56.1.987.g2ec0ab4260-goog
 
 
