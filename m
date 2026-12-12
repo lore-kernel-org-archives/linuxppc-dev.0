@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98E6606A329
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C500C606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tqphc4mv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIrRptoG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhvJ3Pwyz3c8h;
-	Sat, 12 Dec 2026 21:07:24 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:36::9"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797070044;
-	cv=none; b=HXSHCJvdqdFXzPbN8nwWqaK3Q760Lb39SAZeJAkZsORjiVjrRTR9QZU+HyvuHtSF5FVSzi9h5gxNBIAnNXD2V9ALQUy5/DF4KJAC/A702gGSJLcpc760/AtD56U1VBbWNZKEx0hFBM6R58mja1BnavZPlPlZnlMYyMVJYupA0YGFbC0dBKijERWrhbJVQ7ceevYFqjm3g775FfUazM0VGS/RTBE7zXNsP9jwtkeobJDNnxDhXCzlOhBIKUHN66fN5umane7bO1/kjS6oSGksLO2+Mflnfs0JKVM2Se6u4c9IulV+IxGGmoZsdt0UzyMul55bibzi/A5Ib9N5mJQsrg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhvc37dqz3c98;
+	Sat, 12 Dec 2026 21:07:40 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:36::a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797070060;
+	cv=none; b=l3matELEf9S7jrOGw3+6fTqCBEh6bNkVKzCxxeMGYtdrTDNoDSHKvlfHI/zvNzD9K6tTScjDXEkq6jR3Mo1tRgPoLICpSle9NooLcFI3cGOcToWlEKL8/y6NdPFYNZMz91kjh80qO7KIlIcH/kri/C80zhyXzcv32zOLSXNusU3X3whALwQPQRGqAeXtwVsEV63BBeIW1K0B5BE5hdWTRLwjP+THYVt1PL3ZlMvqolKnioNr5vY5nw0aF4skJGN34eN34k13yzcS3iCcupgJ6970Ysl7qjnsEnrtJHijPGHILhSDU7svuGmeAubuZiodzqqV5qBHumztn44twrvj9w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797070044; c=relaxed/relaxed;
-	bh=Kx0PzVFcfc2S1nLwtE4U5J0mY8V6kIDlUtK48C14WrY=;
+	t=1797070060; c=relaxed/relaxed;
+	bh=eOkw13S60FLbEzu78LkOxVn5QYvx4AnwTesmFxWLmdc=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=fhGOCM9s6hZasMYxoXKxfW1Nvwr07rUJjpegcz1KG0c85sDVbONroBtD92ZbMrlywlK5f34s1xwQVWUoFi/cl4yDA+FcfrOoGbXAHj+4lYamxo+AXC6E7mmv+eDT9gsrVCno2wd7H2sjUr3bmYjtdv5051/zJHWP5ulB6Nuu1oepAOAOHDCBB3W87iqk3fsQf/jQDf2k7m8GVmrdj4hJ/I9+f9haP/25osEdtAC2fU/UEurZ0egwOYvBUAJ9/XX3Vhq9/x/epTr3s5kFu2EzI0VigJOeT/9dRPFMR/oP8yRrOiz+NTBSv5jk2UwffYbjighbTJzBSbMYqcauN7sa1Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tqphc4mv; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:36::9; helo=mail-dy2-x09.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=e4vk0nJLG4WhEkqk7vqZ8t7FLk0vbd+LQJ0BBkPZJSWqSDNzxwmvnRA5A91nmcTDy5KzLlSyt42uLfeJrCH0KwtxwarDlZep9P5Jo397hDy5F2qSza+QXtrrd18wdb32EjVM8E/m2XIB/0NId5BY2pIBeE1HVLWDGKsbtgNkCJ/pCrntCxd2482focKYnM3r+aYDLrG7zMRQnBA9Zf66VWpmd2DGX5hQTrD12cXcqTrBnafO6ccXlhXz3u3IuHFa8vLQMI6jG7nEjudPePpxSZ53gQ6dzJgDdB9zwwRg4ToY+stlTuWOO8XKhWRsaUugibPsJbbk03ni6K6gDAEx+w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIrRptoG; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:36::a; helo=mail-dy2-x0a.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tqphc4mv;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIrRptoG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:36::9; helo=mail-dy2-x09.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy2-x09.google.com (mail-dy2-x09.google.com [IPv6:2607:f8b0:4864:36::9])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:36::a; helo=mail-dy2-x0a.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy2-x0a.google.com (mail-dy2-x0a.google.com [IPv6:2607:f8b0:4864:36::a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhvH5YrPz3c8g
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:07:23 +1100 (AEDT)
-Received: by mail-dy2-x09.google.com with SMTP id 5a478bee46e88-35adc681e1aso2125210eec.0
-        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:07:23 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhvY6JgJz3c2L
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:07:37 +1100 (AEDT)
+Received: by mail-dy2-x0a.google.com with SMTP id 5a478bee46e88-33e48934fa8so382961eec.0
+        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:07:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797070042; x=1797674842; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797070056; x=1797674856; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Kx0PzVFcfc2S1nLwtE4U5J0mY8V6kIDlUtK48C14WrY=;
-        b=tqphc4mvOIbaE+Asnwt+dQp5LDs9V6KsUn6Ycqg9c6kVyDsCjU2TqH8FdFBaWv7bMf
-         vdzXF8UoVoD/5HIvJbrAiKF5BkH/AJ/eLd0FCO/I69VUGHJDIjux3trkZbbHSqvzAwYR
-         wUzXljMdH/GFks2XYMg5ym/SDygnt+tT4844caY3GW6h0gt4Zf9fuO636aeuvyvgjghC
-         Ype4PuLge75Qft3BiWNMrZgIgMxJAF9lx0J1z/cY/8jpxrGIjaC4EMxcZkEO5SVcI5GW
-         ADGvoLpZgtVL+lPupmFcqiPNvmXHjpHpJCFq4y/h3Ln0tNoCvley+8emqr2LqV4LmwnX
-         ysPA==
+        bh=eOkw13S60FLbEzu78LkOxVn5QYvx4AnwTesmFxWLmdc=;
+        b=zIrRptoGrTkJAAzgASrV942vg+h7xxy2nXp0Y/eqa2YIy3oDXVe8UtuDGBh3WvCr7L
+         8YgUseVXFdtqhjgwmsw9AIMg/4sCu1sFecFo6ah/XaMCYYugM8ab7QuOsdFZUPlo7v8g
+         nZHFgc2ugKu6XYzcUIfFfX3dV9ZTXwENQkAoULba2d3oTNRgL/SDR8aJgqSlL1NqHPpX
+         UabaazxwQluG8J5+oMDHU2zQe/UdS/S2wO5Dnj7UfieQmfbQOZRo7V2tbr3bO0ydLJOG
+         9n5Uoj+yO3JKy8GqM7SZsgsHFXlc/LZzrhhRxpbhETTI0VLR1m0BzZF92TTx5cXLLbBD
+         r16w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070042; x=1797674842;
+        d=1e100.net; s=20260707; t=1797070056; x=1797674856;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kx0PzVFcfc2S1nLwtE4U5J0mY8V6kIDlUtK48C14WrY=;
-        b=Dpr8PP9Q3CggSM8J54V64j0CJFDtwiX9sROzUL0Bn3vuKzW0WiNUcCAUXEZuMUc7IX
-         iRX2zoMkB9BHDoql70Yn1Pcm/Sa2iRFwFZSuBCCVPDtOA7WwNbzWfjNRFDBnYep8p1+R
-         ckN2y5DJF4Y4IGmsHlZZ8mrpf4os2xaZZZYljvFartjzb4NyWk5f2xvz1gWN8LRXDaIV
-         5NaON/O16RdroDn/4ANDa9SFjirVVzuXrg9uyIZ2o6eRWnABy1AQBCSLwHrDPWvJeJ8Q
-         /C6iyNt7+2cs4fvxojdorhG+k5LJQ0VJC7vN6XTaeCWltpB0lAEWmypofinfI4lMBu5O
-         Miyw==
-X-Forwarded-Encrypted: i=1; AL+hErFGdUK4waIJJ2UFppZLL1vn/pnO37CmL24DVw/y8MxllrAo/+3MwDMSBytRGKuIvOHE+sk25zD7aNIOxaY=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/38/bl6f5FYo+4cNmd0mb0S1a9udqAoagcMYkSyRj1q6o1LsR0
-	GKoW0FotK3dYWKwwtaFUpc5xdLVn8EETOqErlBrT2bH31LdnL2jkMfVE
-X-Gm-Gg: AZFdTZcPP9o8XndsS3bbKjS8se62Qhz3hAbcvKPFCk9athZsfVzVlT2CaEiVPE2bhmD
-	WcGI57IgvuI0qIlB3DYWenU3cYEFBRbkF9kRiVbOcBC4/EKt+8CreOhE0pzASCW53uiLaxaLZUm
-	zjgVw53zzF301a+h3uF9OCsWg2qABcPGDLFCVK+dDPPUPcsFHu9vz2hXGgTA3MT6EDwZhF1whK+
-	kqpYgCjtUs+lL5flBm7c3vIr2APneB7H/O2b2C6afHYgOGcK4pSmz4sdi32lCK1dLnNQFKy2yA+
-	vFQBoDeJu4QmyqmDng+UHehDJVY3azdxFmOh06bLuIV+RZTCStBatTpx89TxAAKP+riQlhMDl7x
-	SGMDCBEqhm5udSn42Kq3GG4vMiIcitYiQM/aPqb4fJcgsJNoxgE7Nvt2W2od79xLs2WOUKLBt6W
-	pjUogSuyfbrErSEg7ztTeaY8cvgHTks+tNu4FYxrh3hRhav0lTzNWiHCaFPHv17j0+FS6T8YDBv
-	HRqHMaJs7d7n4aDaV23gh+VRdu+2E5N3qidMHfAw5jUQ5UqJlQvZZKdvEo6Y9/q2Ph1uz2ynaFc
-	RqzM4G5HqpKTrqf4sjK8qu4inoVHklG07MB5iwlOKG+0kSS81WL9SVT+qyr9Rk5TvkB72ZxL8vX
-	/7uROndOpRBeM0XQBQjNQ8mwsRErV1cj+DIFxr/lkPU5WwuxYn92jpcaRBU88m9x5WMrfw6inxB
-	9RYwVk5wtRXhpP1J1n5WI=
-X-Received: by 2002:a05:7022:299:10b0:1b5:d768:4ca4 with SMTP id a92af1059eb24-1b62532bce7mr312512c88.24.1797070041813;
-        Sat, 12 Dec 2026 02:07:21 -0800 (PST)
+        bh=eOkw13S60FLbEzu78LkOxVn5QYvx4AnwTesmFxWLmdc=;
+        b=Dg7JAChkOgNp0JaLNYPewUijm8fNRApRt7AiTdWkCBFLMziWEHPgBO5fBUFozwV92s
+         9/ZelvddTbwQit5TO0OMrsi5wjAQ8+8qOE7ab0oWDgSVKJL4IKA1h5k0yoT8DAND6ext
+         HdzpywTzz74LTbxCHhNmfOspmBZWOi9TS7zePSsE+ntYuUZjUGz3m3B8htkxFA8ljun3
+         RQx1wFGkr/Yc1bR7WGAeQkZc52FcnSuy5BOLkuam4y+N+g2hB7CBrp9dAmJD/GXUCCnO
+         Z2NGLDMiYOkL/nONnu5PSmUhYPbm37Uv+N4qDb64vvNmnS8LViNJxJxJGex8Ac5NNzJV
+         Pzzw==
+X-Forwarded-Encrypted: i=1; AL+hErEqeZP7ISdoeUxg4T2e6qV9edWCfGhd/8R+wn0CJf80g7dwCbbNKlBFq3DsoaqVbhmRgaaTW30cCCRAbFM=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z80Umfrmc3dcFffDJ+iqND/cPk/bG0gcGEkgkZxH72EWmVeFotW
+	9s/ijQDxD509Ofgq4v5vKHv5R/MKl9yOsvhB3cOxEkxTm9bxFl5/YJZT
+X-Gm-Gg: AZFdTZcrLceMx6mRQHJmw7kG1o6Our1Dk+wpVkeKa5FyL0aUFlNa8U5OF+nWv42vdj1
+	nSqRe5yuS5ucNIuorqJ9XT2mDRhh61vgsu7AyKIixBj/LQyCzs7K7wETnmaUyJ1NpzRwUKzfTZ9
+	QeWpeJQobeqKsYF/6JmMobKZtvVSWy2ofmgB7z2aLQNjXg+Oky87LJn03hceJUwghQPYSbmJs8t
+	Zd8Co1ujAJ+PByb5arfejfzBIhEZSc2q6H8uFoU023wdnKX2NklhNzMMFqOAfz6pU3N8kyXZHhO
+	4ph7rTXiKa3chcRnmG1BolOa8UZJ5yHpB1ZQ7zgzKBNDlWqAfX8AGzy+8oXrsYpiRZRa+XbIrUi
+	vq3qq2vhIdzCuRzAIN1387RBGBtcSKM46cWCbx6FplKCm4GjxZVdto/wEx3oMbhHrqoHowKNptg
+	BNEMaiE+mXeL1KEw7njSVTHhSBehxkp4quk5t/uc0rxhTScq4fHZ3pVVoOk3I3vOFDivmvQEVxW
+	lvj1n6y1/zuUaOTzyX/JF8XR9aPHbxpUlujvOhQc8r0qKafxCwTT1+YPuj884fvbOqOUdACNRWJ
+	/TPcHJEaSzT8YmV0vWxOxs3k2EONGrCbrIWuT3BuV9qTJ5tn8FZh3Y7/slDNWprp4TwJg8asgXm
+	DOWtR9tQAe2zcp2Y9W1KkRQVjA6LzgWV2xMKDKwvnB5BilDyN8Iqa6cKKxVyHiMyoyWFJDAu3ht
+	AHu8PH6OGcc8A/E5dUyxY=
+X-Received: by 2002:a05:7022:7f0f:b0:185:fd0c:4585 with SMTP id a92af1059eb24-1b621bc9950mr923492c88.33.1797070054743;
+        Sat, 12 Dec 2026 02:07:34 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.07.19
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.07.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:07:21 -0800 (PST)
+        Sat, 12 Dec 2026 02:07:33 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -124,9 +124,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 27/30] ALSA: remove gameport-related code from <sound/core.h>
-Date: Sat, 12 Dec 2026 02:02:32 -0800
-Message-ID: <20261212100235.42454-28-enelsonmoore@gmail.com>
+Subject: [PATCH 28/30] Input: remove all drivers for gameport joysticks
+Date: Sat, 12 Dec 2026 02:02:33 -0800
+Message-ID: <20261212100235.42454-29-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -159,32 +159,6038 @@ heyday, and it is unlikely that many people are choosing to use it over
 a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
-Now that gameport support has been removed from all ALSA drivers,
-remove all gameport-related code from <sound/core.h>.
+As part of removing gameport support entirely from the kernel, remove
+all drivers for gameport joysticks.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- include/sound/core.h | 7 -------
- 1 file changed, 7 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |   8 -
+ Documentation/input/joydev/joystick.rst       | 291 +------
+ Documentation/sound/cards/index.rst           |   1 -
+ Documentation/sound/cards/joystick.rst        |  91 --
+ drivers/input/joystick/Kconfig                | 128 ---
+ drivers/input/joystick/Makefile               |  12 -
+ drivers/input/joystick/a3d.c                  | 396 ---------
+ drivers/input/joystick/adi.c                  | 548 ------------
+ drivers/input/joystick/analog.c               | 705 ---------------
+ drivers/input/joystick/cobra.c                | 244 ------
+ drivers/input/joystick/gf2k.c                 | 358 --------
+ drivers/input/joystick/grip.c                 | 408 ---------
+ drivers/input/joystick/grip_mp.c              | 691 ---------------
+ drivers/input/joystick/guillemot.c            | 264 ------
+ drivers/input/joystick/interact.c             | 294 -------
+ drivers/input/joystick/joydump.c              | 142 ---
+ drivers/input/joystick/sidewinder.c           | 810 ------------------
+ drivers/input/joystick/tmdc.c                 | 420 ---------
+ 18 files changed, 3 insertions(+), 5808 deletions(-)
+ delete mode 100644 Documentation/sound/cards/joystick.rst
+ delete mode 100644 drivers/input/joystick/a3d.c
+ delete mode 100644 drivers/input/joystick/adi.c
+ delete mode 100644 drivers/input/joystick/analog.c
+ delete mode 100644 drivers/input/joystick/cobra.c
+ delete mode 100644 drivers/input/joystick/gf2k.c
+ delete mode 100644 drivers/input/joystick/grip.c
+ delete mode 100644 drivers/input/joystick/grip_mp.c
+ delete mode 100644 drivers/input/joystick/guillemot.c
+ delete mode 100644 drivers/input/joystick/interact.c
+ delete mode 100644 drivers/input/joystick/joydump.c
+ delete mode 100644 drivers/input/joystick/sidewinder.c
+ delete mode 100644 drivers/input/joystick/tmdc.c
 
-diff --git a/include/sound/core.h b/include/sound/core.h
-index d6584967fd49..05ece5b91f52 100644
---- a/include/sound/core.h
-+++ b/include/sound/core.h
-@@ -411,13 +411,6 @@ void release_and_free_resource(struct resource *res);
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 62868c746143..a980c5aa94fb 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -506,11 +506,6 @@ Kernel parameters
+ 			Format: <a>,<b>
+ 			See also Documentation/input/joydev/joystick.rst
  
- #define SNDRV_OSS_VERSION         ((3<<16)|(8<<8)|(1<<4)|(0))	/* 3.8.1a */
+-	analog.map=	[HW,JOY] Analog joystick and gamepad support
+-			Specifies type or capabilities of an analog joystick
+-			connected to one of 16 gameports
+-			Format: <type1>,<type2>,..<type16>
+-
+ 	apc=		[HW,SPARC]
+ 			Power management functions (SPARCstation-4/5 + deriv.)
+ 			Format: noidle
+@@ -2896,9 +2891,6 @@ Kernel parameters
+ 			  PCI device ID 00:14.5, write the parameter as:
+ 				ivrs_acpihid[0001:00:14.5]=AMD0020:0
  
--/* for easier backward-porting */
--#if IS_ENABLED(CONFIG_GAMEPORT)
--#define gameport_set_dev_parent(gp,xdev) ((gp)->dev.parent = (xdev))
--#define gameport_set_port_data(gp,r) ((gp)->port_data = (r))
--#define gameport_get_port_data(gp) (gp)->port_data
+-	js=		[HW,JOY] Analog joystick
+-			See Documentation/input/joydev/joystick.rst.
+-
+ 	kasan_multi_shot
+ 			[KNL] Enforce KASAN (Kernel Address Sanitizer) to print
+ 			report on every invalid memory access. Without this
+diff --git a/Documentation/input/joydev/joystick.rst b/Documentation/input/joydev/joystick.rst
+index 6d721396717a..e1da6fb4d6e2 100644
+--- a/Documentation/input/joydev/joystick.rst
++++ b/Documentation/input/joydev/joystick.rst
+@@ -65,28 +65,14 @@ module in kernel, either loaded or compiled in::
+ 
+ 	modprobe joydev
+ 
+-For gameport joysticks, you'll have to load the gameport driver as well::
+-
+-	modprobe ns558
+-
+-And for serial port joysticks, you'll need the serial input line
++For serial port joysticks, you'll need the serial input line
+ discipline module loaded and the inputattach utility started::
+ 
+ 	modprobe serport
+ 	inputattach -xxx /dev/tts/X &
+ 
+-In addition to that, you'll need the joystick driver module itself, most
+-usually you'll have an analog joystick::
+-
+-	modprobe analog
+-
+-For automatic module loading, something like this might work - tailor to
+-your needs::
+-
+-	alias tty-ldisc-2 serport
+-	alias char-major-13 input
+-	above input joydev ns558 analog
+-	options analog map=gamepad,none,2btn
++In addition to that, you'll need the joystick driver module itself,
++which will usually be loaded automatically.
+ 
+ Verifying that it works
+ -----------------------
+@@ -138,277 +124,6 @@ Hardware-specific driver information
+ 
+ In this section each of the separate hardware specific drivers is described.
+ 
+-Analog joysticks
+-----------------
+-
+-The analog.c driver uses the standard analog inputs of the gameport, and thus
+-supports all standard joysticks and gamepads. It uses a very advanced
+-routine for this, allowing for data precision that can't be found on any
+-other system.
+-
+-It also supports extensions like additional hats and buttons compatible
+-with CH Flightstick Pro, ThrustMaster FCS or 6 and 8 button gamepads. Saitek
+-Cyborg 'digital' joysticks are also supported by this driver, because
+-they're basically souped up CHF sticks.
+-
+-However the only types that can be autodetected are:
+-
+-* 2-axis, 4-button joystick
+-* 3-axis, 4-button joystick
+-* 4-axis, 4-button joystick
+-* Saitek Cyborg 'digital' joysticks
+-
+-For other joystick types (more/less axes, hats, and buttons) support
+-you'll need to specify the types either on the kernel command line or on the
+-module command line, when inserting analog into the kernel. The
+-parameters are::
+-
+-	analog.map=<type1>,<type2>,<type3>,....
+-
+-'type' is type of the joystick from the table below, defining joysticks
+-present on gameports in the system, starting with gameport0, second 'type'
+-entry defining joystick on gameport1 and so on.
+-
+-	========= =====================================================
+-	Type      Meaning
+-	========= =====================================================
+-	none      No analog joystick on that port
+-	auto      Autodetect joystick
+-	2btn      2-button n-axis joystick
+-	y-joy     Two 2-button 2-axis joysticks on an Y-cable
+-	y-pad     Two 2-button 2-axis gamepads on an Y-cable
+-	fcs       Thrustmaster FCS compatible joystick
+-	chf       Joystick with a CH Flightstick compatible hat
+-	fullchf   CH Flightstick compatible with two hats and 6 buttons
+-	gamepad   4/6-button n-axis gamepad
+-	gamepad8  8-button 2-axis gamepad
+-	========= =====================================================
+-
+-In case your joystick doesn't fit in any of the above categories, you can
+-specify the type as a number by combining the bits in the table below. This
+-is not recommended unless you really know what are you doing. It's not
+-dangerous, but not simple either.
+-
+-	==== =========================
+-	Bit  Meaning
+-	==== =========================
+-	 0   Axis X1
+-	 1   Axis Y1
+-	 2   Axis X2
+-	 3   Axis Y2
+-	 4   Button A
+-	 5   Button B
+-	 6   Button C
+-	 7   Button D
+-	 8   CHF Buttons X and Y
+-	 9   CHF Hat 1
+-	10   CHF Hat 2
+-	11   FCS Hat
+-	12   Pad Button X
+-	13   Pad Button Y
+-	14   Pad Button U
+-	15   Pad Button V
+-	16   Saitek F1-F4 Buttons
+-	17   Saitek Digital Mode
+-	19   GamePad
+-	20   Joy2 Axis X1
+-	21   Joy2 Axis Y1
+-	22   Joy2 Axis X2
+-	23   Joy2 Axis Y2
+-	24   Joy2 Button A
+-	25   Joy2 Button B
+-	26   Joy2 Button C
+-	27   Joy2 Button D
+-	31   Joy2 GamePad
+-	==== =========================
+-
+-Microsoft SideWinder joysticks
+-------------------------------
+-
+-Microsoft 'Digital Overdrive' protocol is supported by the sidewinder.c
+-module. All currently supported joysticks:
+-
+-* Microsoft SideWinder 3D Pro
+-* Microsoft SideWinder Force Feedback Pro
+-* Microsoft SideWinder Force Feedback Wheel
+-* Microsoft SideWinder FreeStyle Pro
+-* Microsoft SideWinder GamePad (up to four, chained)
+-* Microsoft SideWinder Precision Pro
+-* Microsoft SideWinder Precision Pro USB
+-
+-are autodetected, and thus no module parameters are needed.
+-
+-There is one caveat with the 3D Pro. There are 9 buttons reported,
+-although the joystick has only 8. The 9th button is the mode switch on the
+-rear side of the joystick. However, moving it, you'll reset the joystick,
+-and make it unresponsive for about a one third of a second. Furthermore, the
+-joystick will also re-center itself, taking the position it was in during
+-this time as a new center position. Use it if you want, but think first.
+-
+-The SideWinder Standard is not a digital joystick, and thus is supported
+-by the analog driver described above.
+-
+-Logitech ADI devices
+---------------------
+-
+-Logitech ADI protocol is supported by the adi.c module. It should support
+-any Logitech device using this protocol. This includes, but is not limited
+-to:
+-
+-* Logitech CyberMan 2
+-* Logitech ThunderPad Digital
+-* Logitech WingMan Extreme Digital
+-* Logitech WingMan Formula
+-* Logitech WingMan Interceptor
+-* Logitech WingMan GamePad
+-* Logitech WingMan GamePad USB
+-* Logitech WingMan GamePad Extreme
+-* Logitech WingMan Extreme Digital 3D
+-
+-ADI devices are autodetected, and the driver supports up to two (any
+-combination of) devices on a single gameport, using a Y-cable or chained
+-together.
+-
+-Logitech WingMan Joystick, Logitech WingMan Attack, Logitech WingMan
+-Extreme and Logitech WingMan ThunderPad are not digital joysticks and are
+-handled by the analog driver described above. Logitech WingMan Warrior and
+-Logitech Magellan are supported by serial drivers described below.  Logitech
+-WingMan Force and Logitech WingMan Formula Force are supported by the
+-I-Force driver described below. Logitech CyberMan is not supported yet.
+-
+-Gravis GrIP
+------------
+-
+-Gravis GrIP protocol is supported by the grip.c module. It currently
+-supports:
+-
+-* Gravis GamePad Pro
+-* Gravis BlackHawk Digital
+-* Gravis Xterminator
+-* Gravis Xterminator DualControl
+-
+-All these devices are autodetected, and you can even use any combination
+-of up to two of these pads either chained together or using a Y-cable on a
+-single gameport.
+-
+-GrIP MultiPort isn't supported yet. Gravis Stinger is a serial device and is
+-supported by the stinger driver. Other Gravis joysticks are supported by the
+-analog driver.
+-
+-FPGaming A3D and MadCatz A3D
+-----------------------------
+-
+-The Assassin 3D protocol created by FPGaming, is used both by FPGaming
+-themselves and is licensed to MadCatz. A3D devices are supported by the
+-a3d.c module. It currently supports:
+-
+-* FPGaming Assassin 3D
+-* MadCatz Panther
+-* MadCatz Panther XL
+-
+-All these devices are autodetected. Because the Assassin 3D and the Panther
+-allow connecting analog joysticks to them, you'll need to load the analog
+-driver as well to handle the attached joysticks.
+-
+-The trackball should work with USB mousedev module as a normal mouse. See
+-the USB documentation for how to setup a USB mouse.
+-
+-ThrustMaster DirectConnect (BSP)
+---------------------------------
+-
+-The TM DirectConnect (BSP) protocol is supported by the tmdc.c
+-module. This includes, but is not limited to:
+-
+-* ThrustMaster Millennium 3D Interceptor
+-* ThrustMaster 3D Rage Pad
+-* ThrustMaster Fusion Digital Game Pad
+-
+-Devices not directly supported, but hopefully working are:
+-
+-* ThrustMaster FragMaster
+-* ThrustMaster Attack Throttle
+-
+-If you have one of these, contact me.
+-
+-TMDC devices are autodetected, and thus no parameters to the module
+-are needed. Up to two TMDC devices can be connected to one gameport, using
+-a Y-cable.
+-
+-Creative Labs Blaster
+----------------------
+-
+-The Blaster protocol is supported by the cobra.c module. It supports only
+-the:
+-
+-* Creative Blaster GamePad Cobra
+-
+-Up to two of these can be used on a single gameport, using a Y-cable.
+-
+-Genius Digital joysticks
+-------------------------
+-
+-The Genius digitally communicating joysticks are supported by the gf2k.c
+-module. This includes:
+-
+-* Genius Flight2000 F-23 joystick
+-* Genius Flight2000 F-31 joystick
+-* Genius G-09D gamepad
+-
+-Other Genius digital joysticks are not supported yet, but support can be
+-added fairly easily.
+-
+-InterAct Digital joysticks
+---------------------------
+-
+-The InterAct digitally communicating joysticks are supported by the
+-interact.c module. This includes:
+-
+-* InterAct HammerHead/FX gamepad
+-* InterAct ProPad8 gamepad
+-
+-Other InterAct digital joysticks are not supported yet, but support can be
+-added fairly easily.
+-
+-PDPI Lightning 4 gamecards
+---------------------------
+-
+-PDPI Lightning 4 gamecards are supported by the lightning.c module.
+-Once the module is loaded, the analog driver can be used to handle the
+-joysticks. Digitally communicating joystick will work only on port 0, while
+-using Y-cables, you can connect up to 8 analog joysticks to a single L4
+-card, 16 in case you have two in your system.
+-
+-Trident 4DWave / Aureal Vortex
+-------------------------------
+-
+-Soundcards with a Trident 4DWave DX/NX or Aureal Vortex/Vortex2 chipset
+-provide an "Enhanced Game Port" mode where the soundcard handles polling the
+-joystick.  This mode is supported by the pcigame.c module. Once loaded the
+-analog driver can use the enhanced features of these gameports..
+-
+-Crystal SoundFusion
+--------------------
+-
+-Soundcards with Crystal SoundFusion chipsets provide an "Enhanced Game
+-Port", much like the 4DWave or Vortex above. This, and also the normal mode
+-for the port of the SoundFusion is supported by the cs461x.c module.
+-
+-SoundBlaster Live!
+-------------------
+-
+-The Live! has a special PCI gameport, which, although it doesn't provide
+-any "Enhanced" stuff like 4DWave and friends, is quite a bit faster than
+-its ISA counterparts. It also requires special support, hence the
+-emu10k1-gp.c module for it instead of the normal ns558.c one.
+-
+-SoundBlaster 64 and 128 - ES1370 and ES1371, ESS Solo1 and S3 SonicVibes
+-------------------------------------------------------------------------
+-
+-These PCI soundcards have specific gameports. They are handled by the
+-sound drivers themselves. Make sure you select gameport support in the
+-joystick menu and sound card support in the sound menu for your appropriate
+-card.
+-
+ Amiga
+ -----
+ 
+diff --git a/Documentation/sound/cards/index.rst b/Documentation/sound/cards/index.rst
+index e68bbb13c384..d4f158380c00 100644
+--- a/Documentation/sound/cards/index.rst
++++ b/Documentation/sound/cards/index.rst
+@@ -4,7 +4,6 @@ Card-Specific Information
+ .. toctree::
+    :maxdepth: 2
+ 
+-   joystick
+    cmipci
+    sb-live-mixer
+    audigy-mixer
+diff --git a/Documentation/sound/cards/joystick.rst b/Documentation/sound/cards/joystick.rst
+deleted file mode 100644
+index 488946fc1079..000000000000
+--- a/Documentation/sound/cards/joystick.rst
++++ /dev/null
+@@ -1,91 +0,0 @@
+-=======================================
+-Analog Joystick Support on ALSA Drivers
+-=======================================
+-
+-Oct. 14, 2003
+-
+-Takashi Iwai <tiwai@suse.de>
+-
+-General
+--------
+-
+-First of all, you need to enable GAMEPORT support on Linux kernel for
+-using a joystick with the ALSA driver.  For the details of gameport
+-support, refer to Documentation/input/joydev/joystick.rst.
+-
+-The joystick support of ALSA drivers is different between ISA and PCI
+-cards.  In the case of ISA (PnP) cards, it's usually handled by the
+-independent module (ns558).  Meanwhile, the ALSA PCI drivers have the
+-built-in gameport support.  Hence, when the ALSA PCI driver is built
+-in the kernel, CONFIG_GAMEPORT must be 'y', too.  Otherwise, the
+-gameport support on that card will be (silently) disabled.
+-
+-Some adapter modules probe the physical connection of the device at
+-the load time.  It'd be safer to plug in the joystick device before
+-loading the module.
+-
+-
+-PCI Cards
+----------
+-
+-For PCI cards, the joystick is enabled when the appropriate module
+-option is specified.  Some drivers don't need options, and the
+-joystick support is always enabled.  In the former ALSA version, there
+-was a dynamic control API for the joystick activation.  It was
+-changed, however, to the static module options because of the system
+-stability and the resource management.
+-
+-The following PCI drivers support the joystick natively.
+-
+-==============	=============	============================================
+-Driver		Module Option	Available Values
+-==============	=============	============================================
+-als4000		joystick_port	0 = disable (default), 1 = auto-detect,
+-	                        manual: any address (e.g. 0x200)
+-au88x0		N/A		N/A
+-azf3328		joystick	0 = disable, 1 = enable, -1 = auto (default)
+-ens1370		joystick	0 = disable (default), 1 = enable
+-ens1371		joystick_port	0 = disable (default), 1 = auto-detect,
+-	                        manual: 0x200, 0x208, 0x210, 0x218
+-cmipci		joystick_port	0 = disable (default), 1 = auto-detect,
+-	                        manual: any address (e.g. 0x200)
+-cs4281		N/A		N/A
+-cs46xx		N/A		N/A
+-es1938		N/A		N/A
+-es1968		joystick	0 = disable (default), 1 = enable
+-sonicvibes	N/A		N/A
+-trident		N/A		N/A
+-via82xx [#f1]_	joystick	0 = disable (default), 1 = enable
+-ymfpci		joystick_port	0 = disable (default), 1 = auto-detect,
+-	                        manual: 0x201, 0x202, 0x204, 0x205 [#f2]_
+-==============	=============	============================================
+-
+-.. [#f1] VIA686A/B only
+-.. [#f2] With YMF744/754 chips, the port address can be chosen arbitrarily
+-
+-The following drivers don't support gameport natively, but there are
+-additional modules.  Load the corresponding module to add the gameport
+-support.
+-
+-=======	=================
+-Driver	Additional Module
+-=======	=================
+-emu10k1	emu10k1-gp
+-fm801	fm801-gp
+-=======	=================
+-
+-Note: the "pcigame" and "cs461x" modules are for the OSS drivers only.
+-These ALSA drivers (cs46xx, trident and au88x0) have the
+-built-in gameport support.
+-
+-As mentioned above, ALSA PCI drivers have the built-in gameport
+-support, so you don't have to load ns558 module.  Just load "joydev"
+-and the appropriate adapter module (e.g. "analog").
+-
+-
+-ISA Cards
+----------
+-
+-ALSA ISA drivers don't have the built-in gameport support.
+-Instead, you need to load "ns558" module in addition to "joydev" and
+-the adapter module (e.g. "analog").
+diff --git a/drivers/input/joystick/Kconfig b/drivers/input/joystick/Kconfig
+index 7755e5b454d2..e3cc72a30a52 100644
+--- a/drivers/input/joystick/Kconfig
++++ b/drivers/input/joystick/Kconfig
+@@ -16,33 +16,6 @@ menuconfig INPUT_JOYSTICK
+ 
+ if INPUT_JOYSTICK
+ 
+-config JOYSTICK_ANALOG
+-	tristate "Classic PC analog joysticks and gamepads"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have a joystick that connects to the PC
+-	  gameport. In addition to the usual PC analog joystick, this driver
+-	  supports many extensions, including joysticks with throttle control,
+-	  with rudders, additional hats and buttons compatible with CH
+-	  Flightstick Pro, ThrustMaster FCS, 6 and 8 button gamepads, or
+-	  Saitek Cyborg joysticks.
+-
+-	  Please read the file <file:Documentation/input/joydev/joystick.rst> which
+-	  contains more information.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called analog.
+-
+-config JOYSTICK_A3D
+-	tristate "Assassin 3D and MadCatz Panther devices"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have an FPGaming or MadCatz controller using the
+-	  A3D protocol over the PC gameport.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called a3d.
+-
+ config JOYSTICK_ADC
+ 	tristate "Simple joystick connected over ADC"
+ 	depends on IIO
+@@ -54,96 +27,6 @@ config JOYSTICK_ADC
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called adc-joystick.
+ 
+-config JOYSTICK_ADI
+-	tristate "Logitech ADI digital joysticks and gamepads"
+-	select GAMEPORT
+-	depends on ADI!=m # avoid module name conflict
+-	help
+-	  Say Y here if you have a Logitech controller using the ADI
+-	  protocol over the PC gameport.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called adi.
+-
+-config JOYSTICK_COBRA
+-	tristate "Creative Labs Blaster Cobra gamepad"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have a Creative Labs Blaster Cobra gamepad.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called cobra.
+-
+-config JOYSTICK_GF2K
+-	tristate "Genius Flight2000 Digital joysticks and gamepads"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have a Genius Flight2000 or MaxFighter digitally
+-	  communicating joystick or gamepad.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called gf2k.
+-
+-config JOYSTICK_GRIP
+-	tristate "Gravis GrIP joysticks and gamepads"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have a Gravis controller using the GrIP protocol
+-	  over the PC gameport.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called grip.
+-
+-config JOYSTICK_GRIP_MP
+-	tristate "Gravis GrIP MultiPort"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have the original Gravis GrIP MultiPort, a hub
+-	  that connects to the gameport and you connect gamepads to it.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called grip_mp.
+-
+-config JOYSTICK_GUILLEMOT
+-	tristate "Guillemot joysticks and gamepads"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have a Guillemot joystick using a digital
+-	  protocol over the PC gameport.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called guillemot.
+-
+-config JOYSTICK_INTERACT
+-	tristate "InterAct digital joysticks and gamepads"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have an InterAct gameport or joystick
+-	  communicating digitally over the gameport.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called interact.
+-
+-config JOYSTICK_SIDEWINDER
+-	tristate "Microsoft SideWinder digital joysticks and gamepads"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have a Microsoft controller using the Digital
+-	  Overdrive protocol over PC gameport.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called sidewinder.
+-
+-config JOYSTICK_TMDC
+-	tristate "ThrustMaster DirectConnect joysticks and gamepads"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you have a ThrustMaster controller using the
+-	  DirectConnect (BSP) protocol over the PC gameport.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called tmdc.
+-
+ source "drivers/input/joystick/iforce/Kconfig"
+ 
+ config JOYSTICK_WARRIOR
+@@ -280,17 +163,6 @@ config JOYSTICK_AS5011
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called as5011.
+ 
+-config JOYSTICK_JOYDUMP
+-	tristate "Gameport data dumper"
+-	select GAMEPORT
+-	help
+-	  Say Y here if you want to dump data from your joystick into the system
+-	  log for debugging purposes. Say N if you are making a production
+-	  configuration or aren't sure.
+-
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called joydump.
+-
+ config JOYSTICK_XPAD
+ 	tristate "Xbox gamepad support"
+ 	depends on USB_ARCH_HAS_HCD
+diff --git a/drivers/input/joystick/Makefile b/drivers/input/joystick/Makefile
+index 9976f596a920..e040c4eae491 100644
+--- a/drivers/input/joystick/Makefile
++++ b/drivers/input/joystick/Makefile
+@@ -5,23 +5,13 @@
+ 
+ # Each configuration option enables a list of files.
+ 
+-obj-$(CONFIG_JOYSTICK_A3D)		+= a3d.o
+ obj-$(CONFIG_JOYSTICK_ADC)		+= adc-joystick.o
+-obj-$(CONFIG_JOYSTICK_ADI)		+= adi.o
+ obj-$(CONFIG_JOYSTICK_AMIGA)		+= amijoy.o
+ obj-$(CONFIG_JOYSTICK_AS5011)		+= as5011.o
+-obj-$(CONFIG_JOYSTICK_ANALOG)		+= analog.o
+-obj-$(CONFIG_JOYSTICK_COBRA)		+= cobra.o
+ obj-$(CONFIG_JOYSTICK_DB9)		+= db9.o
+ obj-$(CONFIG_JOYSTICK_FSIA6B)		+= fsia6b.o
+ obj-$(CONFIG_JOYSTICK_GAMECON)		+= gamecon.o
+-obj-$(CONFIG_JOYSTICK_GF2K)		+= gf2k.o
+-obj-$(CONFIG_JOYSTICK_GRIP)		+= grip.o
+-obj-$(CONFIG_JOYSTICK_GRIP_MP)		+= grip_mp.o
+-obj-$(CONFIG_JOYSTICK_GUILLEMOT)	+= guillemot.o
+ obj-$(CONFIG_JOYSTICK_IFORCE)		+= iforce/
+-obj-$(CONFIG_JOYSTICK_INTERACT)		+= interact.o
+-obj-$(CONFIG_JOYSTICK_JOYDUMP)		+= joydump.o
+ obj-$(CONFIG_JOYSTICK_MAGELLAN)		+= magellan.o
+ obj-$(CONFIG_JOYSTICK_MAPLE)		+= maplecontrol.o
+ obj-$(CONFIG_JOYSTICK_N64)		+= n64joy.o
+@@ -30,11 +20,9 @@ obj-$(CONFIG_JOYSTICK_PXRC)		+= pxrc.o
+ obj-$(CONFIG_JOYSTICK_QWIIC)		+= qwiic-joystick.o
+ obj-$(CONFIG_JOYSTICK_SEESAW)		+= adafruit-seesaw.o
+ obj-$(CONFIG_JOYSTICK_SENSEHAT)	+= sensehat-joystick.o
+-obj-$(CONFIG_JOYSTICK_SIDEWINDER)	+= sidewinder.o
+ obj-$(CONFIG_JOYSTICK_SPACEBALL)	+= spaceball.o
+ obj-$(CONFIG_JOYSTICK_SPACEORB)		+= spaceorb.o
+ obj-$(CONFIG_JOYSTICK_STINGER)		+= stinger.o
+-obj-$(CONFIG_JOYSTICK_TMDC)		+= tmdc.o
+ obj-$(CONFIG_JOYSTICK_TURBOGRAFX)	+= turbografx.o
+ obj-$(CONFIG_JOYSTICK_TWIDJOY)		+= twidjoy.o
+ obj-$(CONFIG_JOYSTICK_WARRIOR)		+= warrior.o
+diff --git a/drivers/input/joystick/a3d.c b/drivers/input/joystick/a3d.c
+deleted file mode 100644
+index 48a1457961ef..000000000000
+--- a/drivers/input/joystick/a3d.c
++++ /dev/null
+@@ -1,396 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1998-2001 Vojtech Pavlik
+- */
+-
+-/*
+- * FP-Gaming Assassin 3D joystick driver for Linux
+- */
+-
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/slab.h>
+-#include <linux/gameport.h>
+-#include <linux/input.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"FP-Gaming Assassin 3D joystick driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define A3D_MAX_START		600	/* 600 us */
+-#define A3D_MAX_STROBE		80	/* 80 us */
+-#define A3D_MAX_LENGTH		40	/* 40*3 bits */
+-
+-#define A3D_MODE_A3D		1	/* Assassin 3D */
+-#define A3D_MODE_PAN		2	/* Panther */
+-#define A3D_MODE_OEM		3	/* Panther OEM version */
+-#define A3D_MODE_PXL		4	/* Panther XL */
+-
+-static char *a3d_names[] = { NULL, "FP-Gaming Assassin 3D", "MadCatz Panther", "OEM Panther",
+-			"MadCatz Panther XL", "MadCatz Panther XL w/ rudder" };
+-
+-struct a3d {
+-	struct gameport *gameport;
+-	struct gameport *adc;
+-	struct input_dev *dev;
+-	int axes[4];
+-	int buttons;
+-	int mode;
+-	int length;
+-	int reads;
+-	int bads;
+-	char phys[32];
+-};
+-
+-/*
+- * a3d_read_packet() reads an Assassin 3D packet.
+- */
+-
+-static int a3d_read_packet(struct gameport *gameport, int length, char *data)
+-{
+-	unsigned long flags;
+-	unsigned char u, v;
+-	unsigned int t, s;
+-	int i;
+-
+-	i = 0;
+-	t = gameport_time(gameport, A3D_MAX_START);
+-	s = gameport_time(gameport, A3D_MAX_STROBE);
+-
+-	local_irq_save(flags);
+-	gameport_trigger(gameport);
+-	v = gameport_read(gameport);
+-
+-	while (t > 0 && i < length) {
+-		t--;
+-		u = v; v = gameport_read(gameport);
+-		if (~v & u & 0x10) {
+-			data[i++] = v >> 5;
+-			t = s;
+-		}
+-	}
+-
+-	local_irq_restore(flags);
+-
+-	return i;
+-}
+-
+-/*
+- * a3d_csum() computes checksum of triplet packet
+- */
+-
+-static int a3d_csum(char *data, int count)
+-{
+-	int i, csum = 0;
+-
+-	for (i = 0; i < count - 2; i++)
+-		csum += data[i];
+-	return (csum & 0x3f) != ((data[count - 2] << 3) | data[count - 1]);
+-}
+-
+-static void a3d_read(struct a3d *a3d, unsigned char *data)
+-{
+-	struct input_dev *dev = a3d->dev;
+-
+-	switch (a3d->mode) {
+-
+-		case A3D_MODE_A3D:
+-		case A3D_MODE_OEM:
+-		case A3D_MODE_PAN:
+-
+-			input_report_rel(dev, REL_X, ((data[5] << 6) | (data[6] << 3) | data[ 7]) - ((data[5] & 4) << 7));
+-			input_report_rel(dev, REL_Y, ((data[8] << 6) | (data[9] << 3) | data[10]) - ((data[8] & 4) << 7));
+-
+-			input_report_key(dev, BTN_RIGHT,  data[2] & 1);
+-			input_report_key(dev, BTN_LEFT,   data[3] & 2);
+-			input_report_key(dev, BTN_MIDDLE, data[3] & 4);
+-
+-			input_sync(dev);
+-
+-			a3d->axes[0] = ((signed char)((data[11] << 6) | (data[12] << 3) | (data[13]))) + 128;
+-			a3d->axes[1] = ((signed char)((data[14] << 6) | (data[15] << 3) | (data[16]))) + 128;
+-			a3d->axes[2] = ((signed char)((data[17] << 6) | (data[18] << 3) | (data[19]))) + 128;
+-			a3d->axes[3] = ((signed char)((data[20] << 6) | (data[21] << 3) | (data[22]))) + 128;
+-
+-			a3d->buttons = ((data[3] << 3) | data[4]) & 0xf;
+-
+-			break;
+-
+-		case A3D_MODE_PXL:
+-
+-			input_report_rel(dev, REL_X, ((data[ 9] << 6) | (data[10] << 3) | data[11]) - ((data[ 9] & 4) << 7));
+-			input_report_rel(dev, REL_Y, ((data[12] << 6) | (data[13] << 3) | data[14]) - ((data[12] & 4) << 7));
+-
+-			input_report_key(dev, BTN_RIGHT,  data[2] & 1);
+-			input_report_key(dev, BTN_LEFT,   data[3] & 2);
+-			input_report_key(dev, BTN_MIDDLE, data[3] & 4);
+-			input_report_key(dev, BTN_SIDE,   data[7] & 2);
+-			input_report_key(dev, BTN_EXTRA,  data[7] & 4);
+-
+-			input_report_abs(dev, ABS_X,        ((signed char)((data[15] << 6) | (data[16] << 3) | (data[17]))) + 128);
+-			input_report_abs(dev, ABS_Y,        ((signed char)((data[18] << 6) | (data[19] << 3) | (data[20]))) + 128);
+-			input_report_abs(dev, ABS_RUDDER,   ((signed char)((data[21] << 6) | (data[22] << 3) | (data[23]))) + 128);
+-			input_report_abs(dev, ABS_THROTTLE, ((signed char)((data[24] << 6) | (data[25] << 3) | (data[26]))) + 128);
+-
+-			input_report_abs(dev, ABS_HAT0X, ( data[5]       & 1) - ((data[5] >> 2) & 1));
+-			input_report_abs(dev, ABS_HAT0Y, ((data[5] >> 1) & 1) - ((data[6] >> 2) & 1));
+-			input_report_abs(dev, ABS_HAT1X, ((data[4] >> 1) & 1) - ( data[3]       & 1));
+-			input_report_abs(dev, ABS_HAT1Y, ((data[4] >> 2) & 1) - ( data[4]       & 1));
+-
+-			input_report_key(dev, BTN_TRIGGER, data[8] & 1);
+-			input_report_key(dev, BTN_THUMB,   data[8] & 2);
+-			input_report_key(dev, BTN_TOP,     data[8] & 4);
+-			input_report_key(dev, BTN_PINKIE,  data[7] & 1);
+-
+-			input_sync(dev);
+-
+-			break;
+-	}
+-}
+-
+-
+-/*
+- * a3d_poll() reads and analyzes A3D joystick data.
+- */
+-
+-static void a3d_poll(struct gameport *gameport)
+-{
+-	struct a3d *a3d = gameport_get_drvdata(gameport);
+-	unsigned char data[A3D_MAX_LENGTH];
+-
+-	a3d->reads++;
+-	if (a3d_read_packet(a3d->gameport, a3d->length, data) != a3d->length ||
+-	    data[0] != a3d->mode || a3d_csum(data, a3d->length))
+-		a3d->bads++;
+-	else
+-		a3d_read(a3d, data);
+-}
+-
+-/*
+- * a3d_adc_cooked_read() copies the acis and button data to the
+- * callers arrays. It could do the read itself, but the caller could
+- * call this more than 50 times a second, which would use too much CPU.
+- */
+-
+-static int a3d_adc_cooked_read(struct gameport *gameport, int *axes, int *buttons)
+-{
+-	struct a3d *a3d = gameport->port_data;
+-	int i;
+-
+-	for (i = 0; i < 4; i++)
+-		axes[i] = (a3d->axes[i] < 254) ? a3d->axes[i] : -1;
+-	*buttons = a3d->buttons;
+-	return 0;
+-}
+-
+-/*
+- * a3d_adc_open() is the gameport open routine. It refuses to serve
+- * any but cooked data.
+- */
+-
+-static int a3d_adc_open(struct gameport *gameport, int mode)
+-{
+-	struct a3d *a3d = gameport->port_data;
+-
+-	if (mode != GAMEPORT_MODE_COOKED)
+-		return -1;
+-
+-	gameport_start_polling(a3d->gameport);
+-	return 0;
+-}
+-
+-/*
+- * a3d_adc_close() is a callback from the input close routine.
+- */
+-
+-static void a3d_adc_close(struct gameport *gameport)
+-{
+-	struct a3d *a3d = gameport->port_data;
+-
+-	gameport_stop_polling(a3d->gameport);
+-}
+-
+-/*
+- * a3d_open() is a callback from the input open routine.
+- */
+-
+-static int a3d_open(struct input_dev *dev)
+-{
+-	struct a3d *a3d = input_get_drvdata(dev);
+-
+-	gameport_start_polling(a3d->gameport);
+-	return 0;
+-}
+-
+-/*
+- * a3d_close() is a callback from the input close routine.
+- */
+-
+-static void a3d_close(struct input_dev *dev)
+-{
+-	struct a3d *a3d = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(a3d->gameport);
+-}
+-
+-/*
+- * a3d_connect() probes for A3D joysticks.
+- */
+-
+-static int a3d_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct a3d *a3d;
+-	struct input_dev *input_dev;
+-	struct gameport *adc;
+-	unsigned char data[A3D_MAX_LENGTH];
+-	int i;
+-	int err;
+-
+-	a3d = kzalloc_obj(*a3d);
+-	input_dev = input_allocate_device();
+-	if (!a3d || !input_dev) {
+-		err = -ENOMEM;
+-		goto fail1;
+-	}
+-
+-	a3d->dev = input_dev;
+-	a3d->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, a3d);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	i = a3d_read_packet(gameport, A3D_MAX_LENGTH, data);
+-
+-	if (!i || a3d_csum(data, i)) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	a3d->mode = data[0];
+-
+-	if (!a3d->mode || a3d->mode > 5) {
+-		printk(KERN_WARNING "a3d.c: Unknown A3D device detected "
+-			"(%s, id=%d), contact <vojtech@ucw.cz>\n", gameport->phys, a3d->mode);
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, a3d_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	snprintf(a3d->phys, sizeof(a3d->phys), "%s/input0", gameport->phys);
+-
+-	input_dev->name = a3d_names[a3d->mode];
+-	input_dev->phys = a3d->phys;
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_MADCATZ;
+-	input_dev->id.product = a3d->mode;
+-	input_dev->id.version = 0x0100;
+-	input_dev->dev.parent = &gameport->dev;
+-	input_dev->open = a3d_open;
+-	input_dev->close = a3d_close;
+-
+-	input_set_drvdata(input_dev, a3d);
+-
+-	if (a3d->mode == A3D_MODE_PXL) {
+-
+-		int axes[] = { ABS_X, ABS_Y, ABS_THROTTLE, ABS_RUDDER };
+-
+-		a3d->length = 33;
+-
+-		input_dev->evbit[0] |= BIT_MASK(EV_ABS) | BIT_MASK(EV_KEY) |
+-			BIT_MASK(EV_REL);
+-		input_dev->relbit[0] |= BIT_MASK(REL_X) | BIT_MASK(REL_Y);
+-		input_dev->absbit[0] |= BIT_MASK(ABS_X) | BIT_MASK(ABS_Y) |
+-			BIT_MASK(ABS_THROTTLE) | BIT_MASK(ABS_RUDDER) |
+-			BIT_MASK(ABS_HAT0X) | BIT_MASK(ABS_HAT0Y) |
+-			BIT_MASK(ABS_HAT1X) | BIT_MASK(ABS_HAT1Y);
+-		input_dev->keybit[BIT_WORD(BTN_MOUSE)] |= BIT_MASK(BTN_RIGHT) |
+-			BIT_MASK(BTN_LEFT) | BIT_MASK(BTN_MIDDLE) |
+-			BIT_MASK(BTN_SIDE) | BIT_MASK(BTN_EXTRA);
+-		input_dev->keybit[BIT_WORD(BTN_JOYSTICK)] |=
+-			BIT_MASK(BTN_TRIGGER) | BIT_MASK(BTN_THUMB) |
+-			BIT_MASK(BTN_TOP) | BIT_MASK(BTN_PINKIE);
+-
+-		a3d_read(a3d, data);
+-
+-		for (i = 0; i < 4; i++) {
+-			if (i < 2)
+-				input_set_abs_params(input_dev, axes[i],
+-					48, input_abs_get_val(input_dev, axes[i]) * 2 - 48, 0, 8);
+-			else
+-				input_set_abs_params(input_dev, axes[i], 2, 253, 0, 0);
+-			input_set_abs_params(input_dev, ABS_HAT0X + i, -1, 1, 0, 0);
+-		}
+-
+-	} else {
+-		a3d->length = 29;
+-
+-		input_dev->evbit[0] |= BIT_MASK(EV_KEY) | BIT_MASK(EV_REL);
+-		input_dev->relbit[0] |= BIT_MASK(REL_X) | BIT_MASK(REL_Y);
+-		input_dev->keybit[BIT_WORD(BTN_MOUSE)] |= BIT_MASK(BTN_RIGHT) |
+-			BIT_MASK(BTN_LEFT) | BIT_MASK(BTN_MIDDLE);
+-
+-		a3d_read(a3d, data);
+-
+-		if (!(a3d->adc = adc = gameport_allocate_port()))
+-			printk(KERN_ERR "a3d: Not enough memory for ADC port\n");
+-		else {
+-			adc->port_data = a3d;
+-			adc->open = a3d_adc_open;
+-			adc->close = a3d_adc_close;
+-			adc->cooked_read = a3d_adc_cooked_read;
+-			adc->fuzz = 1;
+-
+-			gameport_set_name(adc, a3d_names[a3d->mode]);
+-			gameport_set_phys(adc, "%s/gameport0", gameport->phys);
+-			adc->dev.parent = &gameport->dev;
+-
+-			gameport_register_port(adc);
+-		}
+-	}
+-
+-	err = input_register_device(a3d->dev);
+-	if (err)
+-		goto fail3;
+-
+-	return 0;
+-
+- fail3:	if (a3d->adc)
+-		gameport_unregister_port(a3d->adc);
+- fail2:	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	input_free_device(input_dev);
+-	kfree(a3d);
+-	return err;
+-}
+-
+-static void a3d_disconnect(struct gameport *gameport)
+-{
+-	struct a3d *a3d = gameport_get_drvdata(gameport);
+-
+-	input_unregister_device(a3d->dev);
+-	if (a3d->adc)
+-		gameport_unregister_port(a3d->adc);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(a3d);
+-}
+-
+-static struct gameport_driver a3d_drv = {
+-	.driver		= {
+-		.name	= "adc",
+-		.owner	= THIS_MODULE,
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= a3d_connect,
+-	.disconnect	= a3d_disconnect,
+-};
+-
+-module_gameport_driver(a3d_drv);
+diff --git a/drivers/input/joystick/adi.c b/drivers/input/joystick/adi.c
+deleted file mode 100644
+index e07b71978509..000000000000
+--- a/drivers/input/joystick/adi.c
++++ /dev/null
+@@ -1,548 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1998-2005 Vojtech Pavlik
+- */
+-
+-/*
+- * Logitech ADI joystick family driver for Linux
+- */
+-
+-#include <linux/delay.h>
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/string.h>
+-#include <linux/slab.h>
+-#include <linux/input.h>
+-#include <linux/gameport.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"Logitech ADI joystick family driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-/*
+- * Times, array sizes, flags, ids.
+- */
+-
+-#define ADI_MAX_START		200	/* Trigger to packet timeout [200us] */
+-#define ADI_MAX_STROBE		40	/* Single bit timeout [40us] */
+-#define ADI_INIT_DELAY		10	/* Delay after init packet [10ms] */
+-#define ADI_DATA_DELAY		4	/* Delay after data packet [4ms] */
+-
+-#define ADI_MAX_LENGTH		256
+-#define ADI_MIN_LENGTH		8
+-#define ADI_MIN_LEN_LENGTH	10
+-#define ADI_MIN_ID_LENGTH	66
+-#define ADI_MAX_NAME_LENGTH	64
+-#define ADI_MAX_CNAME_LENGTH	16
+-#define ADI_MAX_PHYS_LENGTH	64
+-
+-#define ADI_FLAG_HAT		0x04
+-#define ADI_FLAG_10BIT		0x08
+-
+-#define ADI_ID_TPD		0x01
+-#define ADI_ID_WGP		0x06
+-#define ADI_ID_WGPE		0x08
+-#define ADI_ID_MAX		0x0a
+-
+-/*
+- * Names, buttons, axes ...
+- */
+-
+-static char *adi_names[] = {	"WingMan Extreme Digital", "ThunderPad Digital", "SideCar", "CyberMan 2",
+-				"WingMan Interceptor", "WingMan Formula", "WingMan GamePad",
+-				"WingMan Extreme Digital 3D", "WingMan GamePad Extreme",
+-				"WingMan GamePad USB", "Unknown Device %#x" };
+-
+-static char adi_wmgpe_abs[] =	{ ABS_X, ABS_Y, ABS_HAT0X, ABS_HAT0Y };
+-static char adi_wmi_abs[] =	{ ABS_X, ABS_Y, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, ABS_HAT2X, ABS_HAT2Y };
+-static char adi_wmed3d_abs[] =	{ ABS_X, ABS_Y, ABS_THROTTLE, ABS_RZ, ABS_HAT0X, ABS_HAT0Y };
+-static char adi_cm2_abs[] =	{ ABS_X, ABS_Y, ABS_Z, ABS_RX, ABS_RY, ABS_RZ };
+-static char adi_wmf_abs[] =	{ ABS_WHEEL, ABS_GAS, ABS_BRAKE, ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, ABS_HAT2X, ABS_HAT2Y };
+-
+-static short adi_wmgpe_key[] =	{ BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z,  BTN_TL, BTN_TR, BTN_START, BTN_MODE, BTN_SELECT };
+-static short adi_wmi_key[] =	{ BTN_TRIGGER,  BTN_TOP, BTN_THUMB, BTN_TOP2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4, BTN_EXTRA };
+-static short adi_wmed3d_key[] =	{ BTN_TRIGGER, BTN_THUMB, BTN_THUMB2, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2 };
+-static short adi_cm2_key[] =	{ BTN_1, BTN_2, BTN_3, BTN_4, BTN_5, BTN_6, BTN_7, BTN_8 };
+-
+-static char* adi_abs[] = { adi_wmi_abs, adi_wmgpe_abs, adi_wmf_abs, adi_cm2_abs, adi_wmi_abs, adi_wmf_abs,
+-			   adi_wmgpe_abs, adi_wmed3d_abs, adi_wmgpe_abs, adi_wmgpe_abs, adi_wmi_abs };
+-
+-static short* adi_key[] = { adi_wmi_key, adi_wmgpe_key, adi_cm2_key, adi_cm2_key, adi_wmi_key, adi_cm2_key,
+-			    adi_wmgpe_key, adi_wmed3d_key, adi_wmgpe_key, adi_wmgpe_key, adi_wmi_key };
+-
+-/*
+- * Hat to axis conversion arrays.
+- */
+-
+-static struct {
+-	int x;
+-	int y;
+-} adi_hat_to_axis[] = {{ 0, 0}, { 0,-1}, { 1,-1}, { 1, 0}, { 1, 1}, { 0, 1}, {-1, 1}, {-1, 0}, {-1,-1}};
+-
+-/*
+- * Per-port information.
+- */
+-
+-struct adi {
+-	struct input_dev *dev;
+-	int length;
+-	int ret;
+-	int idx;
+-	unsigned char id;
+-	char buttons;
+-	char axes10;
+-	char axes8;
+-	signed char pad;
+-	char hats;
+-	char *abs;
+-	short *key;
+-	char name[ADI_MAX_NAME_LENGTH];
+-	char cname[ADI_MAX_CNAME_LENGTH];
+-	char phys[ADI_MAX_PHYS_LENGTH];
+-	unsigned char data[ADI_MAX_LENGTH];
+-};
+-
+-struct adi_port {
+-	struct gameport *gameport;
+-	struct adi adi[2];
+-	int bad;
+-	int reads;
+-};
+-
+-/*
+- * adi_read_packet() reads a Logitech ADI packet.
+- */
+-
+-static void adi_read_packet(struct adi_port *port)
+-{
+-	struct adi *adi = port->adi;
+-	struct gameport *gameport = port->gameport;
+-	unsigned char u, v, w, x;
+-	int t[2], s[2], i;
+-	unsigned long flags;
+-
+-	for (i = 0; i < 2; i++) {
+-		adi[i].ret = -1;
+-		t[i] = gameport_time(gameport, ADI_MAX_START);
+-		s[i] = 0;
+-	}
+-
+-	local_irq_save(flags);
+-
+-	gameport_trigger(gameport);
+-	v = gameport_read(gameport);
+-
+-	do {
+-		u = v;
+-		w = u ^ (v = x = gameport_read(gameport));
+-		for (i = 0; i < 2; i++, w >>= 2, x >>= 2) {
+-			t[i]--;
+-			if ((w & 0x30) && s[i]) {
+-				if ((w & 0x30) < 0x30 && adi[i].ret < ADI_MAX_LENGTH && t[i] > 0) {
+-					adi[i].data[++adi[i].ret] = w;
+-					t[i] = gameport_time(gameport, ADI_MAX_STROBE);
+-				} else t[i] = 0;
+-			} else if (!(x & 0x30)) s[i] = 1;
+-		}
+-	} while (t[0] > 0 || t[1] > 0);
+-
+-	local_irq_restore(flags);
+-
+-	return;
+-}
+-
+-/*
+- * adi_move_bits() detects a possible 2-stream mode, and moves
+- * the bits accordingly.
+- */
+-
+-static void adi_move_bits(struct adi_port *port, int length)
+-{
+-	int i;
+-	struct adi *adi = port->adi;
+-
+-	adi[0].idx = adi[1].idx = 0;
+-
+-	if (adi[0].ret <= 0 || adi[1].ret <= 0) return;
+-	if (adi[0].data[0] & 0x20 || ~adi[1].data[0] & 0x20) return;
+-
+-	for (i = 1; i <= adi[1].ret; i++)
+-		adi[0].data[((length - 1) >> 1) + i + 1] = adi[1].data[i];
+-
+-	adi[0].ret += adi[1].ret;
+-	adi[1].ret = -1;
+-}
+-
+-/*
+- * adi_get_bits() gathers bits from the data packet.
+- */
+-
+-static inline int adi_get_bits(struct adi *adi, int count)
+-{
+-	int bits = 0;
+-	int i;
+-	if ((adi->idx += count) > adi->ret) return 0;
+-	for (i = 0; i < count; i++)
+-		bits |= ((adi->data[adi->idx - i] >> 5) & 1) << i;
+-	return bits;
+-}
+-
+-/*
+- * adi_decode() decodes Logitech joystick data into input events.
+- */
+-
+-static int adi_decode(struct adi *adi)
+-{
+-	struct input_dev *dev = adi->dev;
+-	char *abs = adi->abs;
+-	short *key = adi->key;
+-	int i, t;
+-
+-	if (adi->ret < adi->length || adi->id != (adi_get_bits(adi, 4) | (adi_get_bits(adi, 4) << 4)))
+-		return -1;
+-
+-	for (i = 0; i < adi->axes10; i++)
+-		input_report_abs(dev, *abs++, adi_get_bits(adi, 10));
+-
+-	for (i = 0; i < adi->axes8; i++)
+-		input_report_abs(dev, *abs++, adi_get_bits(adi, 8));
+-
+-	for (i = 0; i < adi->buttons && i < 63; i++) {
+-		if (i == adi->pad) {
+-			t = adi_get_bits(adi, 4);
+-			input_report_abs(dev, *abs++, ((t >> 2) & 1) - ( t       & 1));
+-			input_report_abs(dev, *abs++, ((t >> 1) & 1) - ((t >> 3) & 1));
+-		}
+-		input_report_key(dev, *key++, adi_get_bits(adi, 1));
+-	}
+-
+-	for (i = 0; i < adi->hats; i++) {
+-		if ((t = adi_get_bits(adi, 4)) > 8) t = 0;
+-		input_report_abs(dev, *abs++, adi_hat_to_axis[t].x);
+-		input_report_abs(dev, *abs++, adi_hat_to_axis[t].y);
+-	}
+-
+-	for (i = 63; i < adi->buttons; i++)
+-		input_report_key(dev, *key++, adi_get_bits(adi, 1));
+-
+-	input_sync(dev);
+-
+-	return 0;
+-}
+-
+-/*
+- * adi_read() reads the data packet and decodes it.
+- */
+-
+-static int adi_read(struct adi_port *port)
+-{
+-	int i;
+-	int result = 0;
+-
+-	adi_read_packet(port);
+-	adi_move_bits(port, port->adi[0].length);
+-
+-	for (i = 0; i < 2; i++)
+-		if (port->adi[i].length)
+-			 result |= adi_decode(port->adi + i);
+-
+-	return result;
+-}
+-
+-/*
+- * adi_poll() repeatedly polls the Logitech joysticks.
+- */
+-
+-static void adi_poll(struct gameport *gameport)
+-{
+-	struct adi_port *port = gameport_get_drvdata(gameport);
+-
+-	port->bad -= adi_read(port);
+-	port->reads++;
+-}
+-
+-/*
+- * adi_open() is a callback from the input open routine.
+- */
+-
+-static int adi_open(struct input_dev *dev)
+-{
+-	struct adi_port *port = input_get_drvdata(dev);
+-
+-	gameport_start_polling(port->gameport);
+-	return 0;
+-}
+-
+-/*
+- * adi_close() is a callback from the input close routine.
+- */
+-
+-static void adi_close(struct input_dev *dev)
+-{
+-	struct adi_port *port = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(port->gameport);
+-}
+-
+-/*
+- * adi_init_digital() sends a trigger & delay sequence
+- * to reset and initialize a Logitech joystick into digital mode.
+- */
+-
+-static void adi_init_digital(struct gameport *gameport)
+-{
+-	static const int seq[] = { 4, -2, -3, 10, -6, -11, -7, -9, 11, 0 };
+-	int i;
+-
+-	for (i = 0; seq[i]; i++) {
+-		gameport_trigger(gameport);
+-		if (seq[i] > 0)
+-			msleep(seq[i]);
+-		if (seq[i] < 0) {
+-			mdelay(-seq[i]);
+-			udelay(-seq[i]*14);	/* It looks like mdelay() is off by approx 1.4% */
+-		}
+-	}
+-}
+-
+-static void adi_id_decode(struct adi *adi, struct adi_port *port)
+-{
+-	int i, t;
+-
+-	if (adi->ret < ADI_MIN_ID_LENGTH) /* Minimum ID packet length */
+-		return;
+-
+-	if (adi->ret < (t = adi_get_bits(adi, 10))) {
+-		printk(KERN_WARNING "adi: Short ID packet: reported: %d != read: %d\n", t, adi->ret);
+-		return;
+-	}
+-
+-	adi->id = adi_get_bits(adi, 4) | (adi_get_bits(adi, 4) << 4);
+-
+-	if ((t = adi_get_bits(adi, 4)) & ADI_FLAG_HAT) adi->hats++;
+-
+-	adi->length = adi_get_bits(adi, 10);
+-
+-	if (adi->length >= ADI_MAX_LENGTH || adi->length < ADI_MIN_LENGTH) {
+-		printk(KERN_WARNING "adi: Bad data packet length (%d).\n", adi->length);
+-		adi->length = 0;
+-		return;
+-	}
+-
+-	adi->axes8 = adi_get_bits(adi, 4);
+-	adi->buttons = adi_get_bits(adi, 6);
+-
+-	if (adi_get_bits(adi, 6) != 8 && adi->hats) {
+-		printk(KERN_WARNING "adi: Other than 8-dir POVs not supported yet.\n");
+-		adi->length = 0;
+-		return;
+-	}
+-
+-	adi->buttons += adi_get_bits(adi, 6);
+-	adi->hats += adi_get_bits(adi, 4);
+-
+-	i = adi_get_bits(adi, 4);
+-
+-	if (t & ADI_FLAG_10BIT) {
+-		adi->axes10 = adi->axes8 - i;
+-		adi->axes8 = i;
+-	}
+-
+-	t = adi_get_bits(adi, 4);
+-
+-	for (i = 0; i < t; i++)
+-		adi->cname[i] = adi_get_bits(adi, 8);
+-	adi->cname[i] = 0;
+-
+-	t = 8 + adi->buttons + adi->axes10 * 10 + adi->axes8 * 8 + adi->hats * 4;
+-	if (adi->length != t && adi->length != t + (t & 1)) {
+-		printk(KERN_WARNING "adi: Expected length %d != data length %d\n", t, adi->length);
+-		adi->length = 0;
+-		return;
+-	}
+-
+-	switch (adi->id) {
+-		case ADI_ID_TPD:
+-			adi->pad = 4;
+-			adi->buttons -= 4;
+-			break;
+-		case ADI_ID_WGP:
+-			adi->pad = 0;
+-			adi->buttons -= 4;
+-			break;
+-		default:
+-			adi->pad = -1;
+-			break;
+-	}
+-}
+-
+-static int adi_init_input(struct adi *adi, struct adi_port *port, int half)
+-{
+-	struct input_dev *input_dev;
+-	char buf[ADI_MAX_NAME_LENGTH];
+-	int i, t;
+-
+-	adi->dev = input_dev = input_allocate_device();
+-	if (!input_dev)
+-		return -ENOMEM;
+-
+-	t = adi->id < ADI_ID_MAX ? adi->id : ADI_ID_MAX;
+-
+-	snprintf(buf, ADI_MAX_PHYS_LENGTH, adi_names[t], adi->id);
+-	snprintf(adi->name, ADI_MAX_NAME_LENGTH, "Logitech %s [%s]", buf, adi->cname);
+-	snprintf(adi->phys, ADI_MAX_PHYS_LENGTH, "%s/input%d", port->gameport->phys, half);
+-
+-	adi->abs = adi_abs[t];
+-	adi->key = adi_key[t];
+-
+-	input_dev->name = adi->name;
+-	input_dev->phys = adi->phys;
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_LOGITECH;
+-	input_dev->id.product = adi->id;
+-	input_dev->id.version = 0x0100;
+-	input_dev->dev.parent = &port->gameport->dev;
+-
+-	input_set_drvdata(input_dev, port);
+-
+-	input_dev->open = adi_open;
+-	input_dev->close = adi_close;
+-
+-	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-	for (i = 0; i < adi->axes10 + adi->axes8 + (adi->hats + (adi->pad != -1)) * 2; i++)
+-		set_bit(adi->abs[i], input_dev->absbit);
+-
+-	for (i = 0; i < adi->buttons; i++)
+-		set_bit(adi->key[i], input_dev->keybit);
+-
+-	return 0;
+-}
+-
+-static void adi_init_center(struct adi *adi)
+-{
+-	int i, t, x;
+-
+-	if (!adi->length)
+-		return;
+-
+-	for (i = 0; i < adi->axes10 + adi->axes8 + (adi->hats + (adi->pad != -1)) * 2; i++) {
+-
+-		t = adi->abs[i];
+-		x = input_abs_get_val(adi->dev, t);
+-
+-		if (t == ABS_THROTTLE || t == ABS_RUDDER || adi->id == ADI_ID_WGPE)
+-			x = i < adi->axes10 ? 512 : 128;
+-
+-		if (i < adi->axes10)
+-			input_set_abs_params(adi->dev, t, 64, x * 2 - 64, 2, 16);
+-		else if (i < adi->axes10 + adi->axes8)
+-			input_set_abs_params(adi->dev, t, 48, x * 2 - 48, 1, 16);
+-		else
+-			input_set_abs_params(adi->dev, t, -1, 1, 0, 0);
+-	}
+-}
+-
+-/*
+- * adi_connect() probes for Logitech ADI joysticks.
+- */
+-
+-static int adi_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct adi_port *port;
+-	int i;
+-	int err;
+-
+-	port = kzalloc_obj(*port);
+-	if (!port)
+-		return -ENOMEM;
+-
+-	port->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, port);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	adi_init_digital(gameport);
+-	adi_read_packet(port);
+-
+-	if (port->adi[0].ret >= ADI_MIN_LEN_LENGTH)
+-		adi_move_bits(port, adi_get_bits(port->adi, 10));
+-
+-	for (i = 0; i < 2; i++) {
+-		adi_id_decode(port->adi + i, port);
+-
+-		if (!port->adi[i].length)
+-			continue;
+-
+-		err = adi_init_input(port->adi + i, port, i);
+-		if (err)
+-			goto fail2;
+-	}
+-
+-	if (!port->adi[0].length && !port->adi[1].length) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, adi_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	msleep(ADI_INIT_DELAY);
+-	if (adi_read(port)) {
+-		msleep(ADI_DATA_DELAY);
+-		adi_read(port);
+-	}
+-
+-	for (i = 0; i < 2; i++)
+-		if (port->adi[i].length > 0) {
+-			adi_init_center(port->adi + i);
+-			err = input_register_device(port->adi[i].dev);
+-			if (err)
+-				goto fail3;
+-		}
+-
+-	return 0;
+-
+- fail3: while (--i >= 0) {
+-		if (port->adi[i].length > 0) {
+-			input_unregister_device(port->adi[i].dev);
+-			port->adi[i].dev = NULL;
+-		}
+-	}
+- fail2:	for (i = 0; i < 2; i++)
+-		input_free_device(port->adi[i].dev);
+-	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	kfree(port);
+-	return err;
+-}
+-
+-static void adi_disconnect(struct gameport *gameport)
+-{
+-	int i;
+-	struct adi_port *port = gameport_get_drvdata(gameport);
+-
+-	for (i = 0; i < 2; i++)
+-		if (port->adi[i].length > 0)
+-			input_unregister_device(port->adi[i].dev);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(port);
+-}
+-
+-static struct gameport_driver adi_drv = {
+-	.driver		= {
+-		.name	= "adi",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= adi_connect,
+-	.disconnect	= adi_disconnect,
+-};
+-
+-module_gameport_driver(adi_drv);
+diff --git a/drivers/input/joystick/analog.c b/drivers/input/joystick/analog.c
+deleted file mode 100644
+index b6f7bce1c14f..000000000000
+--- a/drivers/input/joystick/analog.c
++++ /dev/null
+@@ -1,705 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1996-2001 Vojtech Pavlik
+- */
+-
+-/*
+- * Analog joystick and gamepad driver for Linux
+- */
+-
+-#include <linux/delay.h>
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/slab.h>
+-#include <linux/bitops.h>
+-#include <linux/init.h>
+-#include <linux/input.h>
+-#include <linux/gameport.h>
+-#include <linux/jiffies.h>
+-#include <linux/seq_buf.h>
+-#include <linux/timex.h>
+-#include <linux/timekeeping.h>
+-
+-#define DRIVER_DESC	"Analog joystick and gamepad driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-/*
+- * Option parsing.
+- */
+-
+-#define ANALOG_PORTS		16
+-
+-static char *js[ANALOG_PORTS];
+-static unsigned int js_nargs;
+-static int analog_options[ANALOG_PORTS];
+-module_param_array_named(map, js, charp, &js_nargs, 0);
+-MODULE_PARM_DESC(map, "Describes analog joysticks type/capabilities");
+-
+-/*
+- * Times, feature definitions.
+- */
+-
+-#define ANALOG_RUDDER		0x00004
+-#define ANALOG_THROTTLE		0x00008
+-#define ANALOG_AXES_STD		0x0000f
+-#define ANALOG_BTNS_STD		0x000f0
+-
+-#define ANALOG_BTNS_CHF		0x00100
+-#define ANALOG_HAT1_CHF		0x00200
+-#define ANALOG_HAT2_CHF		0x00400
+-#define ANALOG_HAT_FCS		0x00800
+-#define ANALOG_HATS_ALL		0x00e00
+-#define ANALOG_BTN_TL		0x01000
+-#define ANALOG_BTN_TR		0x02000
+-#define ANALOG_BTN_TL2		0x04000
+-#define ANALOG_BTN_TR2		0x08000
+-#define ANALOG_BTNS_TLR		0x03000
+-#define ANALOG_BTNS_TLR2	0x0c000
+-#define ANALOG_BTNS_GAMEPAD	0x0f000
+-
+-#define ANALOG_HBTN_CHF		0x10000
+-#define ANALOG_ANY_CHF		0x10700
+-#define ANALOG_SAITEK		0x20000
+-#define ANALOG_EXTENSIONS	0x7ff00
+-#define ANALOG_GAMEPAD		0x80000
+-
+-#define ANALOG_MAX_TIME		3	/* 3 ms */
+-#define ANALOG_LOOP_TIME	2000	/* 2 * loop */
+-#define ANALOG_SAITEK_DELAY	200	/* 200 us */
+-#define ANALOG_SAITEK_TIME	2000	/* 2000 us */
+-#define ANALOG_AXIS_TIME	2	/* 2 * refresh */
+-#define ANALOG_INIT_RETRIES	8	/* 8 times */
+-#define ANALOG_FUZZ_BITS	2	/* 2 bit more */
+-#define ANALOG_FUZZ_MAGIC	36	/* 36 u*ms/loop */
+-
+-#define ANALOG_MAX_NAME_LENGTH  128
+-#define ANALOG_MAX_PHYS_LENGTH	32
+-
+-static short analog_axes[] = { ABS_X, ABS_Y, ABS_RUDDER, ABS_THROTTLE };
+-static short analog_hats[] = { ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, ABS_HAT2X, ABS_HAT2Y };
+-static short analog_pads[] = { BTN_Y, BTN_Z, BTN_TL, BTN_TR };
+-static short analog_exts[] = { ANALOG_HAT1_CHF, ANALOG_HAT2_CHF, ANALOG_HAT_FCS };
+-static short analog_pad_btn[] = { BTN_A, BTN_B, BTN_C, BTN_X, BTN_TL2, BTN_TR2, BTN_SELECT, BTN_START, BTN_MODE, BTN_BASE };
+-static short analog_joy_btn[] = { BTN_TRIGGER, BTN_THUMB, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2,
+-				  BTN_BASE3, BTN_BASE4, BTN_BASE5, BTN_BASE6 };
+-
+-static unsigned char analog_chf[] = { 0xf, 0x0, 0x1, 0x9, 0x2, 0x4, 0xc, 0x8, 0x3, 0x5, 0xb, 0x7, 0xd, 0xe, 0xa, 0x6 };
+-
+-struct analog {
+-	struct input_dev *dev;
+-	int mask;
+-	short *buttons;
+-	char name[ANALOG_MAX_NAME_LENGTH];
+-	char phys[ANALOG_MAX_PHYS_LENGTH];
+-};
+-
+-struct analog_port {
+-	struct gameport *gameport;
+-	struct analog analog[2];
+-	unsigned char mask;
+-	char saitek;
+-	char cooked;
+-	int bads;
+-	int reads;
+-	int loop;
+-	int fuzz;
+-	int axes[4];
+-	int buttons;
+-	int initial[4];
+-	int axtime;
+-};
+-
+-/*
+- * analog_decode() decodes analog joystick data and reports input events.
+- */
+-
+-static void analog_decode(struct analog *analog, int *axes, int *initial, int buttons)
+-{
+-	struct input_dev *dev = analog->dev;
+-	int i, j;
+-
+-	if (analog->mask & ANALOG_HAT_FCS)
+-		for (i = 0; i < 4; i++)
+-			if (axes[3] < ((initial[3] * ((i << 1) + 1)) >> 3)) {
+-				buttons |= 1 << (i + 14);
+-				break;
+-			}
+-
+-	for (i = j = 0; i < 6; i++)
+-		if (analog->mask & (0x10 << i))
+-			input_report_key(dev, analog->buttons[j++], (buttons >> i) & 1);
+-
+-	if (analog->mask & ANALOG_HBTN_CHF)
+-		for (i = 0; i < 4; i++)
+-			input_report_key(dev, analog->buttons[j++], (buttons >> (i + 10)) & 1);
+-
+-	if (analog->mask & ANALOG_BTN_TL)
+-		input_report_key(dev, analog_pads[0], axes[2] < (initial[2] >> 1));
+-	if (analog->mask & ANALOG_BTN_TR)
+-		input_report_key(dev, analog_pads[1], axes[3] < (initial[3] >> 1));
+-	if (analog->mask & ANALOG_BTN_TL2)
+-		input_report_key(dev, analog_pads[2], axes[2] > (initial[2] + (initial[2] >> 1)));
+-	if (analog->mask & ANALOG_BTN_TR2)
+-		input_report_key(dev, analog_pads[3], axes[3] > (initial[3] + (initial[3] >> 1)));
+-
+-	for (i = j = 0; i < 4; i++)
+-		if (analog->mask & (1 << i))
+-			input_report_abs(dev, analog_axes[j++], axes[i]);
+-
+-	for (i = j = 0; i < 3; i++)
+-		if (analog->mask & analog_exts[i]) {
+-			input_report_abs(dev, analog_hats[j++],
+-				((buttons >> ((i << 2) + 7)) & 1) - ((buttons >> ((i << 2) + 9)) & 1));
+-			input_report_abs(dev, analog_hats[j++],
+-				((buttons >> ((i << 2) + 8)) & 1) - ((buttons >> ((i << 2) + 6)) & 1));
+-		}
+-
+-	input_sync(dev);
+-}
+-
+-/*
+- * analog_cooked_read() reads analog joystick data.
+- */
+-
+-static int analog_cooked_read(struct analog_port *port)
+-{
+-	struct gameport *gameport = port->gameport;
+-	ktime_t time[4], start, loop, now;
+-	unsigned int loopout, timeout;
+-	unsigned char data[4], this, last;
+-	unsigned long flags;
+-	int i, j;
+-
+-	loopout = (ANALOG_LOOP_TIME * port->loop) / 1000;
+-	timeout = ANALOG_MAX_TIME * NSEC_PER_MSEC;
+-
+-	local_irq_save(flags);
+-	gameport_trigger(gameport);
+-	now = ktime_get();
+-	local_irq_restore(flags);
+-
+-	start = now;
+-	this = port->mask;
+-	i = 0;
+-
+-	do {
+-		loop = now;
+-		last = this;
+-
+-		local_irq_disable();
+-		this = gameport_read(gameport) & port->mask;
+-		now = ktime_get();
+-		local_irq_restore(flags);
+-
+-		if ((last ^ this) && (ktime_sub(now, loop) < loopout)) {
+-			data[i] = last ^ this;
+-			time[i] = now;
+-			i++;
+-		}
+-
+-	} while (this && (i < 4) && (ktime_sub(now, start) < timeout));
+-
+-	this <<= 4;
+-
+-	for (--i; i >= 0; i--) {
+-		this |= data[i];
+-		for (j = 0; j < 4; j++)
+-			if (data[i] & (1 << j))
+-				port->axes[j] = ((u32)ktime_sub(time[i], start) << ANALOG_FUZZ_BITS) / port->loop;
+-	}
+-
+-	return -(this != port->mask);
+-}
+-
+-static int analog_button_read(struct analog_port *port, char saitek, char chf)
+-{
+-	unsigned char u;
+-	int t = 1, i = 0;
+-	int strobe = gameport_time(port->gameport, ANALOG_SAITEK_TIME);
+-
+-	u = gameport_read(port->gameport);
+-
+-	if (!chf) {
+-		port->buttons = (~u >> 4) & 0xf;
+-		return 0;
+-	}
+-
+-	port->buttons = 0;
+-
+-	while ((~u & 0xf0) && (i < 16) && t) {
+-		port->buttons |= 1 << analog_chf[(~u >> 4) & 0xf];
+-		if (!saitek) return 0;
+-		udelay(ANALOG_SAITEK_DELAY);
+-		t = strobe;
+-		gameport_trigger(port->gameport);
+-		while (((u = gameport_read(port->gameport)) & port->mask) && t) t--;
+-		i++;
+-	}
+-
+-	return -(!t || (i == 16));
+-}
+-
+-/*
+- * analog_poll() repeatedly polls the Analog joysticks.
+- */
+-
+-static void analog_poll(struct gameport *gameport)
+-{
+-	struct analog_port *port = gameport_get_drvdata(gameport);
+-	int i;
+-
+-	char saitek = !!(port->analog[0].mask & ANALOG_SAITEK);
+-	char chf = !!(port->analog[0].mask & ANALOG_ANY_CHF);
+-
+-	if (port->cooked) {
+-		port->bads -= gameport_cooked_read(port->gameport, port->axes, &port->buttons);
+-		if (chf)
+-			port->buttons = port->buttons ? (1 << analog_chf[port->buttons]) : 0;
+-		port->reads++;
+-	} else {
+-		if (!port->axtime--) {
+-			port->bads -= analog_cooked_read(port);
+-			port->bads -= analog_button_read(port, saitek, chf);
+-			port->reads++;
+-			port->axtime = ANALOG_AXIS_TIME - 1;
+-		} else {
+-			if (!saitek)
+-				analog_button_read(port, saitek, chf);
+-		}
+-	}
+-
+-	for (i = 0; i < 2; i++)
+-		if (port->analog[i].mask)
+-			analog_decode(port->analog + i, port->axes, port->initial, port->buttons);
+-}
+-
+-/*
+- * analog_open() is a callback from the input open routine.
+- */
+-
+-static int analog_open(struct input_dev *dev)
+-{
+-	struct analog_port *port = input_get_drvdata(dev);
+-
+-	gameport_start_polling(port->gameport);
+-	return 0;
+-}
+-
+-/*
+- * analog_close() is a callback from the input close routine.
+- */
+-
+-static void analog_close(struct input_dev *dev)
+-{
+-	struct analog_port *port = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(port->gameport);
+-}
+-
+-/*
+- * analog_calibrate_timer() calibrates the timer and computes loop
+- * and timeout values for a joystick port.
+- */
+-
+-static void analog_calibrate_timer(struct analog_port *port)
+-{
+-	struct gameport *gameport = port->gameport;
+-	unsigned int i, t, tx;
+-	ktime_t t1, t2, t3;
+-	unsigned long flags;
+-
+-	tx = ~0;
+-
+-	for (i = 0; i < 50; i++) {
+-		local_irq_save(flags);
+-		t1 = ktime_get();
+-		for (t = 0; t < 50; t++) {
+-			gameport_read(gameport);
+-			t2 = ktime_get();
+-		}
+-		t3 = ktime_get();
+-		local_irq_restore(flags);
+-		udelay(i);
+-		t = ktime_sub(t2, t1) - ktime_sub(t3, t2);
+-		if (t < tx) tx = t;
+-	}
+-
+-        port->loop = tx / 50;
+-}
+-
+-/*
+- * analog_name() constructs a name for an analog joystick.
+- */
+-
+-static void analog_name(struct analog *analog)
+-{
+-	struct seq_buf s;
+-
+-	seq_buf_init(&s, analog->name, sizeof(analog->name));
+-	seq_buf_printf(&s, "Analog %d-axis %d-button",
+-		 hweight8(analog->mask & ANALOG_AXES_STD),
+-		 hweight8(analog->mask & ANALOG_BTNS_STD) + !!(analog->mask & ANALOG_BTNS_CHF) * 2 +
+-		 hweight16(analog->mask & ANALOG_BTNS_GAMEPAD) + !!(analog->mask & ANALOG_HBTN_CHF) * 4);
+-
+-	if (analog->mask & ANALOG_HATS_ALL)
+-		seq_buf_printf(&s, " %d-hat",
+-			       hweight16(analog->mask & ANALOG_HATS_ALL));
+-
+-	if (analog->mask & ANALOG_HAT_FCS)
+-		seq_buf_printf(&s, " FCS");
+-	if (analog->mask & ANALOG_ANY_CHF)
+-		seq_buf_printf(&s, (analog->mask & ANALOG_SAITEK) ? " Saitek" : " CHF");
+-
+-	seq_buf_printf(&s, (analog->mask & ANALOG_GAMEPAD) ? " gamepad" : " joystick");
+-}
+-
+-/*
+- * analog_init_device()
+- */
+-
+-static int analog_init_device(struct analog_port *port, struct analog *analog, int index)
+-{
+-	struct input_dev *input_dev;
+-	int i, j, t, v, w, x, y, z;
+-	int error;
+-
+-	analog_name(analog);
+-	snprintf(analog->phys, sizeof(analog->phys),
+-		 "%s/input%d", port->gameport->phys, index);
+-	analog->buttons = (analog->mask & ANALOG_GAMEPAD) ? analog_pad_btn : analog_joy_btn;
+-
+-	analog->dev = input_dev = input_allocate_device();
+-	if (!input_dev)
+-		return -ENOMEM;
+-
+-	input_dev->name = analog->name;
+-	input_dev->phys = analog->phys;
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_ANALOG;
+-	input_dev->id.product = analog->mask >> 4;
+-	input_dev->id.version = 0x0100;
+-	input_dev->dev.parent = &port->gameport->dev;
+-
+-	input_set_drvdata(input_dev, port);
+-
+-	input_dev->open = analog_open;
+-	input_dev->close = analog_close;
+-
+-	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-	for (i = j = 0; i < 4; i++)
+-		if (analog->mask & (1 << i)) {
+-
+-			t = analog_axes[j];
+-			x = port->axes[i];
+-			y = (port->axes[0] + port->axes[1]) >> 1;
+-			z = y - port->axes[i];
+-			z = z > 0 ? z : -z;
+-			v = (x >> 3);
+-			w = (x >> 3);
+-
+-			if ((i == 2 || i == 3) && (j == 2 || j == 3) && (z > (y >> 3)))
+-				x = y;
+-
+-			if (analog->mask & ANALOG_SAITEK) {
+-				if (i == 2) x = port->axes[i];
+-				v = x - (x >> 2);
+-				w = (x >> 4);
+-			}
+-
+-			input_set_abs_params(input_dev, t, v, (x << 1) - v, port->fuzz, w);
+-			j++;
+-		}
+-
+-	for (i = j = 0; i < 3; i++)
+-		if (analog->mask & analog_exts[i])
+-			for (x = 0; x < 2; x++) {
+-				t = analog_hats[j++];
+-				input_set_abs_params(input_dev, t, -1, 1, 0, 0);
+-			}
+-
+-	for (i = j = 0; i < 4; i++)
+-		if (analog->mask & (0x10 << i))
+-			set_bit(analog->buttons[j++], input_dev->keybit);
+-
+-	if (analog->mask & ANALOG_BTNS_CHF)
+-		for (i = 0; i < 2; i++)
+-			set_bit(analog->buttons[j++], input_dev->keybit);
+-
+-	if (analog->mask & ANALOG_HBTN_CHF)
+-		for (i = 0; i < 4; i++)
+-			set_bit(analog->buttons[j++], input_dev->keybit);
+-
+-	for (i = 0; i < 4; i++)
+-		if (analog->mask & (ANALOG_BTN_TL << i))
+-			set_bit(analog_pads[i], input_dev->keybit);
+-
+-	analog_decode(analog, port->axes, port->initial, port->buttons);
+-
+-	error = input_register_device(analog->dev);
+-	if (error) {
+-		input_free_device(analog->dev);
+-		return error;
+-	}
+-
+-	return 0;
+-}
+-
+-/*
+- * analog_init_devices() sets up device-specific values and registers the input devices.
+- */
+-
+-static int analog_init_masks(struct analog_port *port)
+-{
+-	int i;
+-	struct analog *analog = port->analog;
+-	int max[4];
+-
+-	if (!port->mask)
+-		return -1;
+-
+-	if ((port->mask & 3) != 3 && port->mask != 0xc) {
+-		printk(KERN_WARNING "analog.c: Unknown joystick device found  "
+-			"(data=%#x, %s), probably not analog joystick.\n",
+-			port->mask, port->gameport->phys);
+-		return -1;
+-	}
+-
+-
+-	i = analog_options[0]; /* FIXME !!! - need to specify options for different ports */
+-
+-	analog[0].mask = i & 0xfffff;
+-
+-	analog[0].mask &= ~(ANALOG_AXES_STD | ANALOG_HAT_FCS | ANALOG_BTNS_GAMEPAD)
+-			| port->mask | ((port->mask << 8) & ANALOG_HAT_FCS)
+-			| ((port->mask << 10) & ANALOG_BTNS_TLR) | ((port->mask << 12) & ANALOG_BTNS_TLR2);
+-
+-	analog[0].mask &= ~(ANALOG_HAT2_CHF)
+-			| ((analog[0].mask & ANALOG_HBTN_CHF) ? 0 : ANALOG_HAT2_CHF);
+-
+-	analog[0].mask &= ~(ANALOG_THROTTLE | ANALOG_BTN_TR | ANALOG_BTN_TR2)
+-			| ((~analog[0].mask & ANALOG_HAT_FCS) >> 8)
+-			| ((~analog[0].mask & ANALOG_HAT_FCS) << 2)
+-			| ((~analog[0].mask & ANALOG_HAT_FCS) << 4);
+-
+-	analog[0].mask &= ~(ANALOG_THROTTLE | ANALOG_RUDDER)
+-			| (((~analog[0].mask & ANALOG_BTNS_TLR ) >> 10)
+-			&  ((~analog[0].mask & ANALOG_BTNS_TLR2) >> 12));
+-
+-	analog[1].mask = ((i >> 20) & 0xff) | ((i >> 12) & 0xf0000);
+-
+-	analog[1].mask &= (analog[0].mask & ANALOG_EXTENSIONS) ? ANALOG_GAMEPAD
+-			: (((ANALOG_BTNS_STD | port->mask) & ~analog[0].mask) | ANALOG_GAMEPAD);
+-
+-	if (port->cooked) {
+-
+-		for (i = 0; i < 4; i++) max[i] = port->axes[i] << 1;
+-
+-		if ((analog[0].mask & 0x7) == 0x7) max[2] = (max[0] + max[1]) >> 1;
+-		if ((analog[0].mask & 0xb) == 0xb) max[3] = (max[0] + max[1]) >> 1;
+-		if ((analog[0].mask & ANALOG_BTN_TL) && !(analog[0].mask & ANALOG_BTN_TL2)) max[2] >>= 1;
+-		if ((analog[0].mask & ANALOG_BTN_TR) && !(analog[0].mask & ANALOG_BTN_TR2)) max[3] >>= 1;
+-		if ((analog[0].mask & ANALOG_HAT_FCS)) max[3] >>= 1;
+-
+-		gameport_calibrate(port->gameport, port->axes, max);
+-	}
+-
+-	for (i = 0; i < 4; i++)
+-		port->initial[i] = port->axes[i];
+-
+-	return -!(analog[0].mask || analog[1].mask);
+-}
+-
+-static int analog_init_port(struct gameport *gameport, struct gameport_driver *drv, struct analog_port *port)
+-{
+-	int i, t, u, v;
+-
+-	port->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, port);
+-
+-	if (!gameport_open(gameport, drv, GAMEPORT_MODE_RAW)) {
+-
+-		analog_calibrate_timer(port);
+-
+-		gameport_trigger(gameport);
+-		t = gameport_read(gameport);
+-		msleep(ANALOG_MAX_TIME);
+-		port->mask = (gameport_read(gameport) ^ t) & t & 0xf;
+-		port->fuzz = (NSEC_PER_MSEC * ANALOG_FUZZ_MAGIC) / port->loop / 1000 + ANALOG_FUZZ_BITS;
+-
+-		for (i = 0; i < ANALOG_INIT_RETRIES; i++) {
+-			if (!analog_cooked_read(port))
+-				break;
+-			msleep(ANALOG_MAX_TIME);
+-		}
+-
+-		u = v = 0;
+-
+-		msleep(ANALOG_MAX_TIME);
+-		t = gameport_time(gameport, ANALOG_MAX_TIME * 1000);
+-		gameport_trigger(gameport);
+-		while ((gameport_read(port->gameport) & port->mask) && (u < t))
+-			u++;
+-		udelay(ANALOG_SAITEK_DELAY);
+-		t = gameport_time(gameport, ANALOG_SAITEK_TIME);
+-		gameport_trigger(gameport);
+-		while ((gameport_read(port->gameport) & port->mask) && (v < t))
+-			v++;
+-
+-		if (v < (u >> 1)) { /* FIXME - more than one port */
+-			analog_options[0] |= /* FIXME - more than one port */
+-				ANALOG_SAITEK | ANALOG_BTNS_CHF | ANALOG_HBTN_CHF | ANALOG_HAT1_CHF;
+-			return 0;
+-		}
+-
+-		gameport_close(gameport);
+-	}
+-
+-	if (!gameport_open(gameport, drv, GAMEPORT_MODE_COOKED)) {
+-
+-		for (i = 0; i < ANALOG_INIT_RETRIES; i++)
+-			if (!gameport_cooked_read(gameport, port->axes, &port->buttons))
+-				break;
+-		for (i = 0; i < 4; i++)
+-			if (port->axes[i] != -1)
+-				port->mask |= 1 << i;
+-
+-		port->fuzz = gameport->fuzz;
+-		port->cooked = 1;
+-		return 0;
+-	}
+-
+-	return gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-}
+-
+-static int analog_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct analog_port *port;
+-	int i;
+-	int err;
+-
+-	port = kzalloc_obj(*port);
+-	if (!port)
+-		return -ENOMEM;
+-
+-	err = analog_init_port(gameport, drv, port);
+-	if (err)
+-		goto fail1;
+-
+-	err = analog_init_masks(port);
+-	if (err)
+-		goto fail2;
+-
+-	gameport_set_poll_handler(gameport, analog_poll);
+-	gameport_set_poll_interval(gameport, 10);
+-
+-	for (i = 0; i < 2; i++)
+-		if (port->analog[i].mask) {
+-			err = analog_init_device(port, port->analog + i, i);
+-			if (err)
+-				goto fail3;
+-		}
+-
+-	return 0;
+-
+- fail3: while (--i >= 0)
+-		if (port->analog[i].mask)
+-			input_unregister_device(port->analog[i].dev);
+- fail2:	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	kfree(port);
+-	return err;
+-}
+-
+-static void analog_disconnect(struct gameport *gameport)
+-{
+-	struct analog_port *port = gameport_get_drvdata(gameport);
+-	int i;
+-
+-	for (i = 0; i < 2; i++)
+-		if (port->analog[i].mask)
+-			input_unregister_device(port->analog[i].dev);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	printk(KERN_INFO "analog.c: %d out of %d reads (%d%%) on %s failed\n",
+-		port->bads, port->reads, port->reads ? (port->bads * 100 / port->reads) : 0,
+-		port->gameport->phys);
+-	kfree(port);
+-}
+-
+-struct analog_types {
+-	char *name;
+-	int value;
+-};
+-
+-static struct analog_types analog_types[] = {
+-	{ "none",	0x00000000 },
+-	{ "auto",	0x000000ff },
+-	{ "2btn",	0x0000003f },
+-	{ "y-joy",	0x0cc00033 },
+-	{ "y-pad",	0x8cc80033 },
+-	{ "fcs",	0x000008f7 },
+-	{ "chf",	0x000002ff },
+-	{ "fullchf",	0x000007ff },
+-	{ "gamepad",	0x000830f3 },
+-	{ "gamepad8",	0x0008f0f3 },
+-	{ NULL, 0 }
+-};
+-
+-static void analog_parse_options(void)
+-{
+-	int i, j;
+-	char *end;
+-
+-	for (i = 0; i < js_nargs; i++) {
+-
+-		for (j = 0; analog_types[j].name; j++)
+-			if (!strcmp(analog_types[j].name, js[i])) {
+-				analog_options[i] = analog_types[j].value;
+-				break;
+-			}
+-		if (analog_types[j].name) continue;
+-
+-		analog_options[i] = simple_strtoul(js[i], &end, 0);
+-		if (end != js[i]) continue;
+-
+-		analog_options[i] = 0xff;
+-		if (!strlen(js[i])) continue;
+-
+-		printk(KERN_WARNING "analog.c: Bad config for port %d - \"%s\"\n", i, js[i]);
+-	}
+-
+-	for (; i < ANALOG_PORTS; i++)
+-		analog_options[i] = 0xff;
+-}
+-
+-/*
+- * The gameport device structure.
+- */
+-
+-static struct gameport_driver analog_drv = {
+-	.driver		= {
+-		.name	= "analog",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= analog_connect,
+-	.disconnect	= analog_disconnect,
+-};
+-
+-static int __init analog_init(void)
+-{
+-	analog_parse_options();
+-	return gameport_register_driver(&analog_drv);
+-}
+-
+-static void __exit analog_exit(void)
+-{
+-	gameport_unregister_driver(&analog_drv);
+-}
+-
+-module_init(analog_init);
+-module_exit(analog_exit);
+diff --git a/drivers/input/joystick/cobra.c b/drivers/input/joystick/cobra.c
+deleted file mode 100644
+index ffa6d49c81fe..000000000000
+--- a/drivers/input/joystick/cobra.c
++++ /dev/null
+@@ -1,244 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1999-2001 Vojtech Pavlik
+- */
+-
+-/*
+- * Creative Labs Blaster GamePad Cobra driver for Linux
+- */
+-
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/slab.h>
+-#include <linux/gameport.h>
+-#include <linux/input.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"Creative Labs Blaster GamePad Cobra driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define COBRA_MAX_STROBE	45	/* 45 us max wait for first strobe */
+-#define COBRA_LENGTH		36
+-
+-static int cobra_btn[] = { BTN_START, BTN_SELECT, BTN_TL, BTN_TR, BTN_X, BTN_Y, BTN_Z, BTN_A, BTN_B, BTN_C, BTN_TL2, BTN_TR2, 0 };
+-
+-struct cobra {
+-	struct gameport *gameport;
+-	struct input_dev *dev[2];
+-	int reads;
+-	int bads;
+-	unsigned char exists;
+-	char phys[2][32];
+-};
+-
+-static unsigned char cobra_read_packet(struct gameport *gameport, unsigned int *data)
+-{
+-	unsigned long flags;
+-	unsigned char u, v, w;
+-	__u64 buf[2];
+-	int r[2], t[2];
+-	int i, j, ret;
+-
+-	int strobe = gameport_time(gameport, COBRA_MAX_STROBE);
+-
+-	for (i = 0; i < 2; i++) {
+-		r[i] = buf[i] = 0;
+-		t[i] = COBRA_MAX_STROBE;
+-	}
+-
+-	local_irq_save(flags);
+-
+-	u = gameport_read(gameport);
+-
+-	do {
+-		t[0]--; t[1]--;
+-		v = gameport_read(gameport);
+-		for (i = 0, w = u ^ v; i < 2 && w; i++, w >>= 2)
+-			if (w & 0x30) {
+-				if ((w & 0x30) < 0x30 && r[i] < COBRA_LENGTH && t[i] > 0) {
+-					buf[i] |= (__u64)((w >> 5) & 1) << r[i]++;
+-					t[i] = strobe;
+-					u = v;
+-				} else t[i] = 0;
+-			}
+-	} while (t[0] > 0 || t[1] > 0);
+-
+-	local_irq_restore(flags);
+-
+-	ret = 0;
+-
+-	for (i = 0; i < 2; i++) {
+-
+-		if (r[i] != COBRA_LENGTH) continue;
+-
+-		for (j = 0; j < COBRA_LENGTH && (buf[i] & 0x04104107f) ^ 0x041041040; j++)
+-			buf[i] = (buf[i] >> 1) | ((__u64)(buf[i] & 1) << (COBRA_LENGTH - 1));
+-
+-		if (j < COBRA_LENGTH) ret |= (1 << i);
+-
+-		data[i] = ((buf[i] >>  7) & 0x000001f) | ((buf[i] >>  8) & 0x00003e0)
+-			| ((buf[i] >>  9) & 0x0007c00) | ((buf[i] >> 10) & 0x00f8000)
+-			| ((buf[i] >> 11) & 0x1f00000);
+-
+-	}
+-
+-	return ret;
+-}
+-
+-static void cobra_poll(struct gameport *gameport)
+-{
+-	struct cobra *cobra = gameport_get_drvdata(gameport);
+-	struct input_dev *dev;
+-	unsigned int data[2];
+-	int i, j, r;
+-
+-	cobra->reads++;
+-
+-	if ((r = cobra_read_packet(gameport, data)) != cobra->exists) {
+-		cobra->bads++;
+-		return;
+-	}
+-
+-	for (i = 0; i < 2; i++)
+-		if (cobra->exists & r & (1 << i)) {
+-
+-			dev = cobra->dev[i];
+-
+-			input_report_abs(dev, ABS_X, ((data[i] >> 4) & 1) - ((data[i] >> 3) & 1));
+-			input_report_abs(dev, ABS_Y, ((data[i] >> 2) & 1) - ((data[i] >> 1) & 1));
+-
+-			for (j = 0; cobra_btn[j]; j++)
+-				input_report_key(dev, cobra_btn[j], data[i] & (0x20 << j));
+-
+-			input_sync(dev);
+-
+-		}
+-}
+-
+-static int cobra_open(struct input_dev *dev)
+-{
+-	struct cobra *cobra = input_get_drvdata(dev);
+-
+-	gameport_start_polling(cobra->gameport);
+-	return 0;
+-}
+-
+-static void cobra_close(struct input_dev *dev)
+-{
+-	struct cobra *cobra = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(cobra->gameport);
+-}
+-
+-static int cobra_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct cobra *cobra;
+-	struct input_dev *input_dev;
+-	unsigned int data[2];
+-	int i, j;
+-	int err;
+-
+-	cobra = kzalloc_obj(*cobra);
+-	if (!cobra)
+-		return -ENOMEM;
+-
+-	cobra->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, cobra);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	cobra->exists = cobra_read_packet(gameport, data);
+-
+-	for (i = 0; i < 2; i++)
+-		if ((cobra->exists >> i) & data[i] & 1) {
+-			printk(KERN_WARNING "cobra.c: Device %d on %s has the Ext bit set. ID is: %d"
+-				" Contact vojtech@ucw.cz\n", i, gameport->phys, (data[i] >> 2) & 7);
+-			cobra->exists &= ~(1 << i);
+-		}
+-
+-	if (!cobra->exists) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, cobra_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	for (i = 0; i < 2; i++) {
+-		if (~(cobra->exists >> i) & 1)
+-			continue;
+-
+-		cobra->dev[i] = input_dev = input_allocate_device();
+-		if (!input_dev) {
+-			err = -ENOMEM;
+-			goto fail3;
+-		}
+-
+-		snprintf(cobra->phys[i], sizeof(cobra->phys[i]),
+-			 "%s/input%d", gameport->phys, i);
+-
+-		input_dev->name = "Creative Labs Blaster GamePad Cobra";
+-		input_dev->phys = cobra->phys[i];
+-		input_dev->id.bustype = BUS_GAMEPORT;
+-		input_dev->id.vendor = GAMEPORT_ID_VENDOR_CREATIVE;
+-		input_dev->id.product = 0x0008;
+-		input_dev->id.version = 0x0100;
+-		input_dev->dev.parent = &gameport->dev;
+-
+-		input_set_drvdata(input_dev, cobra);
+-
+-		input_dev->open = cobra_open;
+-		input_dev->close = cobra_close;
+-
+-		input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-		input_set_abs_params(input_dev, ABS_X, -1, 1, 0, 0);
+-		input_set_abs_params(input_dev, ABS_Y, -1, 1, 0, 0);
+-		for (j = 0; cobra_btn[j]; j++)
+-			set_bit(cobra_btn[j], input_dev->keybit);
+-
+-		err = input_register_device(cobra->dev[i]);
+-		if (err)
+-			goto fail4;
+-	}
+-
+-	return 0;
+-
+- fail4:	input_free_device(cobra->dev[i]);
+- fail3:	while (--i >= 0)
+-		if (cobra->dev[i])
+-			input_unregister_device(cobra->dev[i]);
+- fail2:	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	kfree(cobra);
+-	return err;
+-}
+-
+-static void cobra_disconnect(struct gameport *gameport)
+-{
+-	struct cobra *cobra = gameport_get_drvdata(gameport);
+-	int i;
+-
+-	for (i = 0; i < 2; i++)
+-		if ((cobra->exists >> i) & 1)
+-			input_unregister_device(cobra->dev[i]);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(cobra);
+-}
+-
+-static struct gameport_driver cobra_drv = {
+-	.driver		= {
+-		.name	= "cobra",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= cobra_connect,
+-	.disconnect	= cobra_disconnect,
+-};
+-
+-module_gameport_driver(cobra_drv);
+diff --git a/drivers/input/joystick/gf2k.c b/drivers/input/joystick/gf2k.c
+deleted file mode 100644
+index 1d843115d674..000000000000
+--- a/drivers/input/joystick/gf2k.c
++++ /dev/null
+@@ -1,358 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1998-2001 Vojtech Pavlik
+- */
+-
+-/*
+- * Genius Flight 2000 joystick driver for Linux
+- */
+-
+-#include <linux/delay.h>
+-#include <linux/kernel.h>
+-#include <linux/slab.h>
+-#include <linux/module.h>
+-#include <linux/input.h>
+-#include <linux/gameport.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"Genius Flight 2000 joystick driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define GF2K_START		400	/* The time we wait for the first bit [400 us] */
+-#define GF2K_STROBE		40	/* The time we wait for the first bit [40 us] */
+-#define GF2K_TIMEOUT		4	/* Wait for everything to settle [4 ms] */
+-#define GF2K_LENGTH		80	/* Max number of triplets in a packet */
+-
+-/*
+- * Genius joystick ids ...
+- */
+-
+-#define GF2K_ID_G09		1
+-#define GF2K_ID_F30D		2
+-#define GF2K_ID_F30		3
+-#define GF2K_ID_F31D		4
+-#define GF2K_ID_F305		5
+-#define GF2K_ID_F23P		6
+-#define GF2K_ID_F31		7
+-#define GF2K_ID_MAX		7
+-
+-static char gf2k_length[] = { 40, 40, 40, 40, 40, 40, 40, 40 };
+-static char gf2k_hat_to_axis[][2] = {{ 0, 0}, { 0,-1}, { 1,-1}, { 1, 0}, { 1, 1}, { 0, 1}, {-1, 1}, {-1, 0}, {-1,-1}};
+-
+-static char *gf2k_names[] = {"", "Genius G-09D", "Genius F-30D", "Genius F-30", "Genius MaxFighter F-31D",
+-				"Genius F-30-5", "Genius Flight2000 F-23", "Genius F-31"};
+-static unsigned char gf2k_hats[] = { 0, 2, 0, 0, 2, 0, 2, 0 };
+-static unsigned char gf2k_axes[] = { 0, 2, 0, 0, 4, 0, 4, 0 };
+-static unsigned char gf2k_joys[] = { 0, 0, 0, 0,10, 0, 8, 0 };
+-static unsigned char gf2k_pads[] = { 0, 6, 0, 0, 0, 0, 0, 0 };
+-static unsigned char gf2k_lens[] = { 0,18, 0, 0,18, 0,18, 0 };
+-
+-static unsigned char gf2k_abs[] = { ABS_X, ABS_Y, ABS_THROTTLE, ABS_RUDDER, ABS_GAS, ABS_BRAKE };
+-static short gf2k_btn_joy[] = { BTN_TRIGGER, BTN_THUMB, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4 };
+-static short gf2k_btn_pad[] = { BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z, BTN_TL, BTN_TR, BTN_TL2, BTN_TR2, BTN_START, BTN_SELECT };
+-
+-
+-static short gf2k_seq_reset[] = { 240, 340, 0 };
+-static short gf2k_seq_digital[] = { 590, 320, 860, 0 };
+-
+-struct gf2k {
+-	struct gameport *gameport;
+-	struct input_dev *dev;
+-	int reads;
+-	int bads;
+-	unsigned char id;
+-	unsigned char length;
+-	char phys[32];
+-};
+-
+-/*
+- * gf2k_read_packet() reads a Genius Flight2000 packet.
+- */
+-
+-static int gf2k_read_packet(struct gameport *gameport, int length, char *data)
+-{
+-	unsigned char u, v;
+-	int i;
+-	unsigned int t, p;
+-	unsigned long flags;
+-
+-	t = gameport_time(gameport, GF2K_START);
+-	p = gameport_time(gameport, GF2K_STROBE);
+-
+-	i = 0;
+-
+-	local_irq_save(flags);
+-
+-	gameport_trigger(gameport);
+-	v = gameport_read(gameport);
+-
+-	while (t > 0 && i < length) {
+-		t--; u = v;
+-		v = gameport_read(gameport);
+-		if (v & ~u & 0x10) {
+-			data[i++] = v >> 5;
+-			t = p;
+-		}
+-	}
+-
+-	local_irq_restore(flags);
+-
+-	return i;
+-}
+-
+-/*
+- * gf2k_trigger_seq() initializes a Genius Flight2000 joystick
+- * into digital mode.
+- */
+-
+-static void gf2k_trigger_seq(struct gameport *gameport, short *seq)
+-{
+-
+-	unsigned long flags;
+-	int i, t;
+-
+-        local_irq_save(flags);
+-
+-	i = 0;
+-        do {
+-		gameport_trigger(gameport);
+-		t = gameport_time(gameport, GF2K_TIMEOUT * 1000);
+-		while ((gameport_read(gameport) & 1) && t) t--;
+-                udelay(seq[i]);
+-        } while (seq[++i]);
+-
+-	gameport_trigger(gameport);
+-
+-	local_irq_restore(flags);
+-}
+-
+-/*
+- * js_sw_get_bits() composes bits from the triplet buffer into a __u64.
+- * Parameter 'pos' is bit number inside packet where to start at, 'num' is number
+- * of bits to be read, 'shift' is offset in the resulting __u64 to start at, bits
+- * is number of bits per triplet.
+- */
+-
+-#define GB(p,n,s)	gf2k_get_bits(data, p, n, s)
+-
+-static int gf2k_get_bits(unsigned char *buf, int pos, int num, int shift)
+-{
+-	__u64 data = 0;
+-	int i;
+-
+-	for (i = 0; i < num / 3 + 2; i++)
+-		data |= buf[pos / 3 + i] << (i * 3);
+-	data >>= pos % 3;
+-	data &= (1 << num) - 1;
+-	data <<= shift;
+-
+-	return data;
+-}
+-
+-static void gf2k_read(struct gf2k *gf2k, unsigned char *data)
+-{
+-	struct input_dev *dev = gf2k->dev;
+-	int i, t;
+-
+-	for (i = 0; i < 4 && i < gf2k_axes[gf2k->id]; i++)
+-		input_report_abs(dev, gf2k_abs[i], GB(i<<3,8,0) | GB(i+46,1,8) | GB(i+50,1,9));
+-
+-	for (i = 0; i < 2 && i < gf2k_axes[gf2k->id] - 4; i++)
+-		input_report_abs(dev, gf2k_abs[i], GB(i*9+60,8,0) | GB(i+54,1,9));
+-
+-	t = GB(40,4,0);
+-
+-	if (t < ARRAY_SIZE(gf2k_hat_to_axis))
+-		for (i = 0; i < gf2k_hats[gf2k->id]; i++)
+-			input_report_abs(dev, ABS_HAT0X + i,
+-					 gf2k_hat_to_axis[t][i]);
+-
+-	t = GB(44,2,0) | GB(32,8,2) | GB(78,2,10);
+-
+-	for (i = 0; i < gf2k_joys[gf2k->id]; i++)
+-		input_report_key(dev, gf2k_btn_joy[i], (t >> i) & 1);
+-
+-	for (i = 0; i < gf2k_pads[gf2k->id]; i++)
+-		input_report_key(dev, gf2k_btn_pad[i], (t >> i) & 1);
+-
+-	input_sync(dev);
+-}
+-
+-/*
+- * gf2k_poll() reads and analyzes Genius joystick data.
+- */
+-
+-static void gf2k_poll(struct gameport *gameport)
+-{
+-	struct gf2k *gf2k = gameport_get_drvdata(gameport);
+-	unsigned char data[GF2K_LENGTH];
+-
+-	gf2k->reads++;
+-
+-	if (gf2k_read_packet(gf2k->gameport, gf2k_length[gf2k->id], data) < gf2k_length[gf2k->id])
+-		gf2k->bads++;
+-	else
+-		gf2k_read(gf2k, data);
+-}
+-
+-static int gf2k_open(struct input_dev *dev)
+-{
+-	struct gf2k *gf2k = input_get_drvdata(dev);
+-
+-	gameport_start_polling(gf2k->gameport);
+-	return 0;
+-}
+-
+-static void gf2k_close(struct input_dev *dev)
+-{
+-	struct gf2k *gf2k = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(gf2k->gameport);
+-}
+-
+-/*
+- * gf2k_connect() probes for Genius id joysticks.
+- */
+-
+-static int gf2k_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct gf2k *gf2k;
+-	struct input_dev *input_dev;
+-	unsigned char data[GF2K_LENGTH];
+-	int i, err;
+-
+-	gf2k = kzalloc_obj(*gf2k);
+-	input_dev = input_allocate_device();
+-	if (!gf2k || !input_dev) {
+-		err = -ENOMEM;
+-		goto fail1;
+-	}
+-
+-	gf2k->gameport = gameport;
+-	gf2k->dev = input_dev;
+-
+-	gameport_set_drvdata(gameport, gf2k);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	gf2k_trigger_seq(gameport, gf2k_seq_reset);
+-
+-	msleep(GF2K_TIMEOUT);
+-
+-	gf2k_trigger_seq(gameport, gf2k_seq_digital);
+-
+-	msleep(GF2K_TIMEOUT);
+-
+-	if (gf2k_read_packet(gameport, GF2K_LENGTH, data) < 12) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	if (!(gf2k->id = GB(7,2,0) | GB(3,3,2) | GB(0,3,5))) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-#ifdef RESET_WORKS
+-	if ((gf2k->id != (GB(19,2,0) | GB(15,3,2) | GB(12,3,5))) &&
+-	    (gf2k->id != (GB(31,2,0) | GB(27,3,2) | GB(24,3,5)))) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-#else
+-	gf2k->id = 6;
 -#endif
 -
- /* PCI quirk list helper */
- struct snd_pci_quirk {
- 	unsigned short subvendor;	/* PCI subvendor ID */
+-	if (gf2k->id > GF2K_ID_MAX || !gf2k_axes[gf2k->id]) {
+-		printk(KERN_WARNING "gf2k.c: Not yet supported joystick on %s. [id: %d type:%s]\n",
+-			gameport->phys, gf2k->id, gf2k->id > GF2K_ID_MAX ? "Unknown" : gf2k_names[gf2k->id]);
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, gf2k_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	snprintf(gf2k->phys, sizeof(gf2k->phys), "%s/input0", gameport->phys);
+-
+-	gf2k->length = gf2k_lens[gf2k->id];
+-
+-	input_dev->name = gf2k_names[gf2k->id];
+-	input_dev->phys = gf2k->phys;
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_GENIUS;
+-	input_dev->id.product = gf2k->id;
+-	input_dev->id.version = 0x0100;
+-	input_dev->dev.parent = &gameport->dev;
+-
+-	input_set_drvdata(input_dev, gf2k);
+-
+-	input_dev->open = gf2k_open;
+-	input_dev->close = gf2k_close;
+-
+-	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-	for (i = 0; i < gf2k_axes[gf2k->id]; i++)
+-		set_bit(gf2k_abs[i], input_dev->absbit);
+-
+-	for (i = 0; i < gf2k_hats[gf2k->id]; i++)
+-		input_set_abs_params(input_dev, ABS_HAT0X + i, -1, 1, 0, 0);
+-
+-	for (i = 0; i < gf2k_joys[gf2k->id]; i++)
+-		set_bit(gf2k_btn_joy[i], input_dev->keybit);
+-
+-	for (i = 0; i < gf2k_pads[gf2k->id]; i++)
+-		set_bit(gf2k_btn_pad[i], input_dev->keybit);
+-
+-	gf2k_read_packet(gameport, gf2k->length, data);
+-	gf2k_read(gf2k, data);
+-
+-	for (i = 0; i < gf2k_axes[gf2k->id]; i++) {
+-		int max = i < 2 ?
+-			input_abs_get_val(input_dev, gf2k_abs[i]) * 2 :
+-			input_abs_get_val(input_dev, gf2k_abs[0]) +
+-				input_abs_get_val(input_dev, gf2k_abs[1]);
+-		int flat = i < 2 ? 24 : 0;
+-
+-		input_set_abs_params(input_dev, gf2k_abs[i],
+-				     32, max - 32, 8, flat);
+-	}
+-
+-	err = input_register_device(gf2k->dev);
+-	if (err)
+-		goto fail2;
+-
+-	return 0;
+-
+- fail2:	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	input_free_device(input_dev);
+-	kfree(gf2k);
+-	return err;
+-}
+-
+-static void gf2k_disconnect(struct gameport *gameport)
+-{
+-	struct gf2k *gf2k = gameport_get_drvdata(gameport);
+-
+-	input_unregister_device(gf2k->dev);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(gf2k);
+-}
+-
+-static struct gameport_driver gf2k_drv = {
+-	.driver		= {
+-		.name	= "gf2k",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= gf2k_connect,
+-	.disconnect	= gf2k_disconnect,
+-};
+-
+-module_gameport_driver(gf2k_drv);
+diff --git a/drivers/input/joystick/grip.c b/drivers/input/joystick/grip.c
+deleted file mode 100644
+index 2a3f768a7218..000000000000
+--- a/drivers/input/joystick/grip.c
++++ /dev/null
+@@ -1,408 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1998-2001 Vojtech Pavlik
+- */
+-
+-/*
+- * Gravis/Kensington GrIP protocol joystick and gamepad driver for Linux
+- */
+-
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/slab.h>
+-#include <linux/gameport.h>
+-#include <linux/input.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"Gravis GrIP protocol joystick driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define GRIP_MODE_GPP		1
+-#define GRIP_MODE_BD		2
+-#define GRIP_MODE_XT		3
+-#define GRIP_MODE_DC		4
+-
+-#define GRIP_LENGTH_GPP		24
+-#define GRIP_STROBE_GPP		200	/* 200 us */
+-#define GRIP_LENGTH_XT		4
+-#define GRIP_STROBE_XT		64	/* 64 us */
+-#define GRIP_MAX_CHUNKS_XT	10
+-#define GRIP_MAX_BITS_XT	30
+-
+-struct grip {
+-	struct gameport *gameport;
+-	struct input_dev *dev[2];
+-	unsigned char mode[2];
+-	int reads;
+-	int bads;
+-	char phys[2][32];
+-};
+-
+-static int grip_btn_gpp[] = { BTN_START, BTN_SELECT, BTN_TR2, BTN_Y, 0, BTN_TL2, BTN_A, BTN_B, BTN_X, 0, BTN_TL, BTN_TR, -1 };
+-static int grip_btn_bd[] = { BTN_THUMB, BTN_THUMB2, BTN_TRIGGER, BTN_TOP, BTN_BASE, -1 };
+-static int grip_btn_xt[] = { BTN_TRIGGER, BTN_THUMB, BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z, BTN_SELECT, BTN_START, BTN_MODE, -1 };
+-static int grip_btn_dc[] = { BTN_TRIGGER, BTN_THUMB, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4, BTN_BASE5, -1 };
+-
+-static int grip_abs_gpp[] = { ABS_X, ABS_Y, -1 };
+-static int grip_abs_bd[] = { ABS_X, ABS_Y, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y, -1 };
+-static int grip_abs_xt[] = { ABS_X, ABS_Y, ABS_BRAKE, ABS_GAS, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, -1 };
+-static int grip_abs_dc[] = { ABS_X, ABS_Y, ABS_RX, ABS_RY, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y, -1 };
+-
+-static char *grip_name[] = { NULL, "Gravis GamePad Pro", "Gravis Blackhawk Digital",
+-				"Gravis Xterminator Digital", "Gravis Xterminator DualControl" };
+-static int *grip_abs[] = { NULL, grip_abs_gpp, grip_abs_bd, grip_abs_xt, grip_abs_dc };
+-static int *grip_btn[] = { NULL, grip_btn_gpp, grip_btn_bd, grip_btn_xt, grip_btn_dc };
+-static char grip_anx[] = { 0, 0, 3, 5, 5 };
+-static char grip_cen[] = { 0, 0, 2, 2, 4 };
+-
+-/*
+- * grip_gpp_read_packet() reads a Gravis GamePad Pro packet.
+- */
+-
+-static int grip_gpp_read_packet(struct gameport *gameport, int shift, unsigned int *data)
+-{
+-	unsigned long flags;
+-	unsigned char u, v;
+-	unsigned int t;
+-	int i;
+-
+-	int strobe = gameport_time(gameport, GRIP_STROBE_GPP);
+-
+-	data[0] = 0;
+-	t = strobe;
+-	i = 0;
+-
+-	local_irq_save(flags);
+-
+-	v = gameport_read(gameport) >> shift;
+-
+-	do {
+-		t--;
+-		u = v; v = (gameport_read(gameport) >> shift) & 3;
+-		if (~v & u & 1) {
+-			data[0] |= (v >> 1) << i++;
+-			t = strobe;
+-		}
+-	} while (i < GRIP_LENGTH_GPP && t > 0);
+-
+-	local_irq_restore(flags);
+-
+-	if (i < GRIP_LENGTH_GPP) return -1;
+-
+-	for (i = 0; i < GRIP_LENGTH_GPP && (data[0] & 0xfe4210) ^ 0x7c0000; i++)
+-		data[0] = data[0] >> 1 | (data[0] & 1) << (GRIP_LENGTH_GPP - 1);
+-
+-	return -(i == GRIP_LENGTH_GPP);
+-}
+-
+-/*
+- * grip_xt_read_packet() reads a Gravis Xterminator packet.
+- */
+-
+-static int grip_xt_read_packet(struct gameport *gameport, int shift, unsigned int *data)
+-{
+-	unsigned int i, j, buf, crc;
+-	unsigned char u, v, w;
+-	unsigned long flags;
+-	unsigned int t;
+-	char status;
+-
+-	int strobe = gameport_time(gameport, GRIP_STROBE_XT);
+-
+-	data[0] = data[1] = data[2] = data[3] = 0;
+-	status = buf = i = j = 0;
+-	t = strobe;
+-
+-	local_irq_save(flags);
+-
+-	v = w = (gameport_read(gameport) >> shift) & 3;
+-
+-	do {
+-		t--;
+-		u = (gameport_read(gameport) >> shift) & 3;
+-
+-		if (u ^ v) {
+-
+-			if ((u ^ v) & 1) {
+-				buf = (buf << 1) | (u >> 1);
+-				t = strobe;
+-				i++;
+-			} else
+-
+-			if ((((u ^ v) & (v ^ w)) >> 1) & ~(u | v | w) & 1) {
+-				if (i == 20) {
+-					crc = buf ^ (buf >> 7) ^ (buf >> 14);
+-					if (!((crc ^ (0x25cb9e70 >> ((crc >> 2) & 0x1c))) & 0xf)) {
+-						data[buf >> 18] = buf >> 4;
+-						status |= 1 << (buf >> 18);
+-					}
+-					j++;
+-				}
+-				t = strobe;
+-				buf = 0;
+-				i = 0;
+-			}
+-			w = v;
+-			v = u;
+-		}
+-
+-	} while (status != 0xf && i < GRIP_MAX_BITS_XT && j < GRIP_MAX_CHUNKS_XT && t > 0);
+-
+-	local_irq_restore(flags);
+-
+-	return -(status != 0xf);
+-}
+-
+-/*
+- * grip_timer() repeatedly polls the joysticks and generates events.
+- */
+-
+-static void grip_poll(struct gameport *gameport)
+-{
+-	struct grip *grip = gameport_get_drvdata(gameport);
+-	unsigned int data[GRIP_LENGTH_XT];
+-	struct input_dev *dev;
+-	int i, j;
+-
+-	for (i = 0; i < 2; i++) {
+-
+-		dev = grip->dev[i];
+-		if (!dev)
+-			continue;
+-
+-		grip->reads++;
+-
+-		switch (grip->mode[i]) {
+-
+-			case GRIP_MODE_GPP:
+-
+-				if (grip_gpp_read_packet(grip->gameport, (i << 1) + 4, data)) {
+-					grip->bads++;
+-					break;
+-				}
+-
+-				input_report_abs(dev, ABS_X, ((*data >> 15) & 1) - ((*data >> 16) & 1));
+-				input_report_abs(dev, ABS_Y, ((*data >> 13) & 1) - ((*data >> 12) & 1));
+-
+-				for (j = 0; j < 12; j++)
+-					if (grip_btn_gpp[j])
+-						input_report_key(dev, grip_btn_gpp[j], (*data >> j) & 1);
+-
+-				break;
+-
+-			case GRIP_MODE_BD:
+-
+-				if (grip_xt_read_packet(grip->gameport, (i << 1) + 4, data)) {
+-					grip->bads++;
+-					break;
+-				}
+-
+-				input_report_abs(dev, ABS_X,        (data[0] >> 2) & 0x3f);
+-				input_report_abs(dev, ABS_Y,  63 - ((data[0] >> 8) & 0x3f));
+-				input_report_abs(dev, ABS_THROTTLE, (data[2] >> 8) & 0x3f);
+-
+-				input_report_abs(dev, ABS_HAT0X, ((data[2] >> 1) & 1) - ( data[2]       & 1));
+-				input_report_abs(dev, ABS_HAT0Y, ((data[2] >> 2) & 1) - ((data[2] >> 3) & 1));
+-
+-				for (j = 0; j < 5; j++)
+-					input_report_key(dev, grip_btn_bd[j], (data[3] >> (j + 4)) & 1);
+-
+-				break;
+-
+-			case GRIP_MODE_XT:
+-
+-				if (grip_xt_read_packet(grip->gameport, (i << 1) + 4, data)) {
+-					grip->bads++;
+-					break;
+-				}
+-
+-				input_report_abs(dev, ABS_X,        (data[0] >> 2) & 0x3f);
+-				input_report_abs(dev, ABS_Y,  63 - ((data[0] >> 8) & 0x3f));
+-				input_report_abs(dev, ABS_BRAKE,    (data[1] >> 2) & 0x3f);
+-				input_report_abs(dev, ABS_GAS,	    (data[1] >> 8) & 0x3f);
+-				input_report_abs(dev, ABS_THROTTLE, (data[2] >> 8) & 0x3f);
+-
+-				input_report_abs(dev, ABS_HAT0X, ((data[2] >> 1) & 1) - ( data[2]       & 1));
+-				input_report_abs(dev, ABS_HAT0Y, ((data[2] >> 2) & 1) - ((data[2] >> 3) & 1));
+-				input_report_abs(dev, ABS_HAT1X, ((data[2] >> 5) & 1) - ((data[2] >> 4) & 1));
+-				input_report_abs(dev, ABS_HAT1Y, ((data[2] >> 6) & 1) - ((data[2] >> 7) & 1));
+-
+-				for (j = 0; j < 11; j++)
+-					input_report_key(dev, grip_btn_xt[j], (data[3] >> (j + 3)) & 1);
+-				break;
+-
+-			case GRIP_MODE_DC:
+-
+-				if (grip_xt_read_packet(grip->gameport, (i << 1) + 4, data)) {
+-					grip->bads++;
+-					break;
+-				}
+-
+-				input_report_abs(dev, ABS_X,        (data[0] >> 2) & 0x3f);
+-				input_report_abs(dev, ABS_Y,        (data[0] >> 8) & 0x3f);
+-				input_report_abs(dev, ABS_RX,       (data[1] >> 2) & 0x3f);
+-				input_report_abs(dev, ABS_RY,	    (data[1] >> 8) & 0x3f);
+-				input_report_abs(dev, ABS_THROTTLE, (data[2] >> 8) & 0x3f);
+-
+-				input_report_abs(dev, ABS_HAT0X, ((data[2] >> 1) & 1) - ( data[2]       & 1));
+-				input_report_abs(dev, ABS_HAT0Y, ((data[2] >> 2) & 1) - ((data[2] >> 3) & 1));
+-
+-				for (j = 0; j < 9; j++)
+-					input_report_key(dev, grip_btn_dc[j], (data[3] >> (j + 3)) & 1);
+-				break;
+-
+-
+-		}
+-
+-		input_sync(dev);
+-	}
+-}
+-
+-static int grip_open(struct input_dev *dev)
+-{
+-	struct grip *grip = input_get_drvdata(dev);
+-
+-	gameport_start_polling(grip->gameport);
+-	return 0;
+-}
+-
+-static void grip_close(struct input_dev *dev)
+-{
+-	struct grip *grip = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(grip->gameport);
+-}
+-
+-static int grip_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct grip *grip;
+-	struct input_dev *input_dev;
+-	unsigned int data[GRIP_LENGTH_XT];
+-	int i, j, t;
+-	int err;
+-
+-	grip = kzalloc_obj(*grip);
+-	if (!grip)
+-		return -ENOMEM;
+-
+-	grip->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, grip);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	for (i = 0; i < 2; i++) {
+-		if (!grip_gpp_read_packet(gameport, (i << 1) + 4, data)) {
+-			grip->mode[i] = GRIP_MODE_GPP;
+-			continue;
+-		}
+-		if (!grip_xt_read_packet(gameport, (i << 1) + 4, data)) {
+-			if (!(data[3] & 7)) {
+-				grip->mode[i] = GRIP_MODE_BD;
+-				continue;
+-			}
+-			if (!(data[2] & 0xf0)) {
+-				grip->mode[i] = GRIP_MODE_XT;
+-				continue;
+-			}
+-			grip->mode[i] = GRIP_MODE_DC;
+-			continue;
+-		}
+-	}
+-
+-	if (!grip->mode[0] && !grip->mode[1]) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, grip_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	for (i = 0; i < 2; i++) {
+-		if (!grip->mode[i])
+-			continue;
+-
+-		grip->dev[i] = input_dev = input_allocate_device();
+-		if (!input_dev) {
+-			err = -ENOMEM;
+-			goto fail3;
+-		}
+-
+-		snprintf(grip->phys[i], sizeof(grip->phys[i]),
+-			 "%s/input%d", gameport->phys, i);
+-
+-		input_dev->name = grip_name[grip->mode[i]];
+-		input_dev->phys = grip->phys[i];
+-		input_dev->id.bustype = BUS_GAMEPORT;
+-		input_dev->id.vendor = GAMEPORT_ID_VENDOR_GRAVIS;
+-		input_dev->id.product = grip->mode[i];
+-		input_dev->id.version = 0x0100;
+-		input_dev->dev.parent = &gameport->dev;
+-
+-		input_set_drvdata(input_dev, grip);
+-
+-		input_dev->open = grip_open;
+-		input_dev->close = grip_close;
+-
+-		input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-		for (j = 0; (t = grip_abs[grip->mode[i]][j]) >= 0; j++) {
+-
+-			if (j < grip_cen[grip->mode[i]])
+-				input_set_abs_params(input_dev, t, 14, 52, 1, 2);
+-			else if (j < grip_anx[grip->mode[i]])
+-				input_set_abs_params(input_dev, t, 3, 57, 1, 0);
+-			else
+-				input_set_abs_params(input_dev, t, -1, 1, 0, 0);
+-		}
+-
+-		for (j = 0; (t = grip_btn[grip->mode[i]][j]) >= 0; j++)
+-			if (t > 0)
+-				set_bit(t, input_dev->keybit);
+-
+-		err = input_register_device(grip->dev[i]);
+-		if (err)
+-			goto fail4;
+-	}
+-
+-	return 0;
+-
+- fail4:	input_free_device(grip->dev[i]);
+- fail3:	while (--i >= 0)
+-		if (grip->dev[i])
+-			input_unregister_device(grip->dev[i]);
+- fail2:	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	kfree(grip);
+-	return err;
+-}
+-
+-static void grip_disconnect(struct gameport *gameport)
+-{
+-	struct grip *grip = gameport_get_drvdata(gameport);
+-	int i;
+-
+-	for (i = 0; i < 2; i++)
+-		if (grip->dev[i])
+-			input_unregister_device(grip->dev[i]);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(grip);
+-}
+-
+-static struct gameport_driver grip_drv = {
+-	.driver		= {
+-		.name	= "grip",
+-		.owner	= THIS_MODULE,
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= grip_connect,
+-	.disconnect	= grip_disconnect,
+-};
+-
+-module_gameport_driver(grip_drv);
+diff --git a/drivers/input/joystick/grip_mp.c b/drivers/input/joystick/grip_mp.c
+deleted file mode 100644
+index 62fdd0831c83..000000000000
+--- a/drivers/input/joystick/grip_mp.c
++++ /dev/null
+@@ -1,691 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-only
+-/*
+- *  Driver for the Gravis Grip Multiport, a gamepad "hub" that
+- *  connects up to four 9-pin digital gamepads/joysticks.
+- *  Driver tested on SMP and UP kernel versions 2.4.18-4 and 2.4.18-5.
+- *
+- *  Thanks to Chris Gassib for helpful advice.
+- *
+- *  Copyright (c)      2002 Brian Bonnlander, Bill Soudan
+- *  Copyright (c) 1998-2000 Vojtech Pavlik
+- */
+-
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/slab.h>
+-#include <linux/gameport.h>
+-#include <linux/input.h>
+-#include <linux/delay.h>
+-#include <linux/proc_fs.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"Gravis Grip Multiport driver"
+-
+-MODULE_AUTHOR("Brian Bonnlander");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#ifdef GRIP_DEBUG
+-#define dbg(format, arg...) printk(KERN_ERR __FILE__ ": " format "\n" , ## arg)
+-#else
+-#define dbg(format, arg...) do {} while (0)
+-#endif
+-
+-#define GRIP_MAX_PORTS	4
+-/*
+- * Grip multiport state
+- */
+-
+-struct grip_port {
+-	struct input_dev *dev;
+-	int mode;
+-	int registered;
+-
+-	/* individual gamepad states */
+-	int buttons;
+-	int xaxes;
+-	int yaxes;
+-	int dirty;     /* has the state been updated? */
+-};
+-
+-struct grip_mp {
+-	struct gameport *gameport;
+-	struct grip_port *port[GRIP_MAX_PORTS];
+-	int reads;
+-	int bads;
+-};
+-
+-/*
+- * Multiport packet interpretation
+- */
+-
+-#define PACKET_FULL          0x80000000       /* packet is full                        */
+-#define PACKET_IO_FAST       0x40000000       /* 3 bits per gameport read              */
+-#define PACKET_IO_SLOW       0x20000000       /* 1 bit per gameport read               */
+-#define PACKET_MP_MORE       0x04000000       /* multiport wants to send more          */
+-#define PACKET_MP_DONE       0x02000000       /* multiport done sending                */
+-
+-/*
+- * Packet status code interpretation
+- */
+-
+-#define IO_GOT_PACKET        0x0100           /* Got a packet                           */
+-#define IO_MODE_FAST         0x0200           /* Used 3 data bits per gameport read     */
+-#define IO_SLOT_CHANGE       0x0800           /* Multiport physical slot status changed */
+-#define IO_DONE              0x1000           /* Multiport is done sending packets      */
+-#define IO_RETRY             0x4000           /* Try again later to get packet          */
+-#define IO_RESET             0x8000           /* Force multiport to resend all packets  */
+-
+-/*
+- * Gamepad configuration data.  Other 9-pin digital joystick devices
+- * may work with the multiport, so this may not be an exhaustive list!
+- * Commodore 64 joystick remains untested.
+- */
+-
+-#define GRIP_INIT_DELAY         2000          /*  2 ms */
+-
+-#define GRIP_MODE_NONE		0
+-#define GRIP_MODE_RESET         1
+-#define GRIP_MODE_GP		2
+-#define GRIP_MODE_C64		3
+-
+-static const int grip_btn_gp[]  = { BTN_TR, BTN_TL, BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z, -1 };
+-static const int grip_btn_c64[] = { BTN_JOYSTICK, -1 };
+-
+-static const int grip_abs_gp[]  = { ABS_X, ABS_Y, -1 };
+-static const int grip_abs_c64[] = { ABS_X, ABS_Y, -1 };
+-
+-static const int *grip_abs[] = { NULL, NULL, grip_abs_gp, grip_abs_c64 };
+-static const int *grip_btn[] = { NULL, NULL, grip_btn_gp, grip_btn_c64 };
+-
+-static const char *grip_name[] = { NULL, NULL, "Gravis Grip Pad", "Commodore 64 Joystick" };
+-
+-static const int init_seq[] = {
+-	1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-	1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1,
+-	1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+-	0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1 };
+-
+-/* Maps multiport directional values to X,Y axis values (each axis encoded in 3 bits) */
+-
+-static const int axis_map[] = { 5, 9, 1, 5, 6, 10, 2, 6, 4, 8, 0, 4, 5, 9, 1, 5 };
+-
+-static int register_slot(int i, struct grip_mp *grip);
+-
+-/*
+- * Returns whether an odd or even number of bits are on in pkt.
+- */
+-
+-static int bit_parity(u32 pkt)
+-{
+-	int x = pkt ^ (pkt >> 16);
+-	x ^= x >> 8;
+-	x ^= x >> 4;
+-	x ^= x >> 2;
+-	x ^= x >> 1;
+-	return x & 1;
+-}
+-
+-/*
+- * Poll gameport; return true if all bits set in 'onbits' are on and
+- * all bits set in 'offbits' are off.
+- */
+-
+-static inline int poll_until(u8 onbits, u8 offbits, int u_sec, struct gameport* gp, u8 *data)
+-{
+-	int i, nloops;
+-
+-	nloops = gameport_time(gp, u_sec);
+-	for (i = 0; i < nloops; i++) {
+-		*data = gameport_read(gp);
+-		if ((*data & onbits) == onbits &&
+-		    (~(*data) & offbits) == offbits)
+-			return 1;
+-	}
+-	dbg("gameport timed out after %d microseconds.\n", u_sec);
+-	return 0;
+-}
+-
+-/*
+- * Gets a 28-bit packet from the multiport.
+- *
+- * After getting a packet successfully, commands encoded by sendcode may
+- * be sent to the multiport.
+- *
+- * The multiport clock value is reflected in gameport bit B4.
+- *
+- * Returns a packet status code indicating whether packet is valid, the transfer
+- * mode, and any error conditions.
+- *
+- * sendflags:      current I/O status
+- * sendcode:   data to send to the multiport if sendflags is nonzero
+- */
+-
+-static int mp_io(struct gameport* gameport, int sendflags, int sendcode, u32 *packet)
+-{
+-	u8  raw_data;            /* raw data from gameport */
+-	u8  data_mask;           /* packet data bits from raw_data */
+-	u32 pkt;                 /* packet temporary storage */
+-	int bits_per_read;       /* num packet bits per gameport read */
+-	int portvals = 0;        /* used for port value sanity check */
+-	int i;
+-
+-	/* Gameport bits B0, B4, B5 should first be off, then B4 should come on. */
+-
+-	*packet = 0;
+-	raw_data = gameport_read(gameport);
+-	if (raw_data & 1)
+-		return IO_RETRY;
+-
+-	for (i = 0; i < 64; i++) {
+-		raw_data = gameport_read(gameport);
+-		portvals |= 1 << ((raw_data >> 4) & 3); /* Demux B4, B5 */
+-	}
+-
+-	if (portvals == 1) {                            /* B4, B5 off */
+-		raw_data = gameport_read(gameport);
+-		portvals = raw_data & 0xf0;
+-
+-		if (raw_data & 0x31)
+-			return IO_RESET;
+-		gameport_trigger(gameport);
+-
+-		if (!poll_until(0x10, 0, 308, gameport, &raw_data))
+-			return IO_RESET;
+-	} else
+-		return IO_RETRY;
+-
+-	/* Determine packet transfer mode and prepare for packet construction. */
+-
+-	if (raw_data & 0x20) {                 /* 3 data bits/read */
+-		portvals |= raw_data >> 4;     /* Compare B4-B7 before & after trigger */
+-
+-		if (portvals != 0xb)
+-			return 0;
+-		data_mask = 7;
+-		bits_per_read = 3;
+-		pkt = (PACKET_FULL | PACKET_IO_FAST) >> 28;
+-	} else {                                 /* 1 data bit/read */
+-		data_mask = 1;
+-		bits_per_read = 1;
+-		pkt = (PACKET_FULL | PACKET_IO_SLOW) >> 28;
+-	}
+-
+-	/* Construct a packet.  Final data bits must be zero. */
+-
+-	while (1) {
+-		if (!poll_until(0, 0x10, 77, gameport, &raw_data))
+-			return IO_RESET;
+-		raw_data = (raw_data >> 5) & data_mask;
+-
+-		if (pkt & PACKET_FULL)
+-			break;
+-		pkt = (pkt << bits_per_read) | raw_data;
+-
+-		if (!poll_until(0x10, 0, 77, gameport, &raw_data))
+-			return IO_RESET;
+-	}
+-
+-	if (raw_data)
+-		return IO_RESET;
+-
+-	/* If 3 bits/read used, drop from 30 bits to 28. */
+-
+-	if (bits_per_read == 3) {
+-		pkt = (pkt & 0xffff0000) | ((pkt << 1) & 0xffff);
+-		pkt = (pkt >> 2) | 0xf0000000;
+-	}
+-
+-	if (bit_parity(pkt) == 1)
+-		return IO_RESET;
+-
+-	/* Acknowledge packet receipt */
+-
+-	if (!poll_until(0x30, 0, 77, gameport, &raw_data))
+-		return IO_RESET;
+-
+-	raw_data = gameport_read(gameport);
+-
+-	if (raw_data & 1)
+-		return IO_RESET;
+-
+-	gameport_trigger(gameport);
+-
+-	if (!poll_until(0, 0x20, 77, gameport, &raw_data))
+-		return IO_RESET;
+-
+-        /* Return if we just wanted the packet or multiport wants to send more */
+-
+-	*packet = pkt;
+-	if ((sendflags == 0) || ((sendflags & IO_RETRY) && !(pkt & PACKET_MP_DONE)))
+-		return IO_GOT_PACKET;
+-
+-	if (pkt & PACKET_MP_MORE)
+-		return IO_GOT_PACKET | IO_RETRY;
+-
+-	/* Multiport is done sending packets and is ready to receive data */
+-
+-	if (!poll_until(0x20, 0, 77, gameport, &raw_data))
+-		return IO_GOT_PACKET | IO_RESET;
+-
+-	raw_data = gameport_read(gameport);
+-	if (raw_data & 1)
+-		return IO_GOT_PACKET | IO_RESET;
+-
+-	/* Trigger gameport based on bits in sendcode */
+-
+-	gameport_trigger(gameport);
+-	do {
+-		if (!poll_until(0x20, 0x10, 116, gameport, &raw_data))
+-			return IO_GOT_PACKET | IO_RESET;
+-
+-		if (!poll_until(0x30, 0, 193, gameport, &raw_data))
+-			return IO_GOT_PACKET | IO_RESET;
+-
+-		if (raw_data & 1)
+-			return IO_GOT_PACKET | IO_RESET;
+-
+-		if (sendcode & 1)
+-			gameport_trigger(gameport);
+-
+-		sendcode >>= 1;
+-	} while (sendcode);
+-
+-	return IO_GOT_PACKET | IO_MODE_FAST;
+-}
+-
+-/*
+- * Disables and restores interrupts for mp_io(), which does the actual I/O.
+- */
+-
+-static int multiport_io(struct gameport* gameport, int sendflags, int sendcode, u32 *packet)
+-{
+-	int status;
+-	unsigned long flags;
+-
+-	local_irq_save(flags);
+-	status = mp_io(gameport, sendflags, sendcode, packet);
+-	local_irq_restore(flags);
+-
+-	return status;
+-}
+-
+-/*
+- * Puts multiport into digital mode.  Multiport LED turns green.
+- *
+- * Returns true if a valid digital packet was received, false otherwise.
+- */
+-
+-static int dig_mode_start(struct gameport *gameport, u32 *packet)
+-{
+-	int i;
+-	int flags, tries = 0, bads = 0;
+-
+-	for (i = 0; i < ARRAY_SIZE(init_seq); i++) {     /* Send magic sequence */
+-		if (init_seq[i])
+-			gameport_trigger(gameport);
+-		udelay(GRIP_INIT_DELAY);
+-	}
+-
+-	for (i = 0; i < 16; i++)            /* Wait for multiport to settle */
+-		udelay(GRIP_INIT_DELAY);
+-
+-	while (tries < 64 && bads < 8) {    /* Reset multiport and try getting a packet */
+-
+-		flags = multiport_io(gameport, IO_RESET, 0x27, packet);
+-
+-		if (flags & IO_MODE_FAST)
+-			return 1;
+-
+-		if (flags & IO_RETRY)
+-			tries++;
+-		else
+-			bads++;
+-	}
+-	return 0;
+-}
+-
+-/*
+- * Packet structure: B0-B15   => gamepad state
+- *                   B16-B20  => gamepad device type
+- *                   B21-B24  => multiport slot index (1-4)
+- *
+- * Known device types: 0x1f (grip pad), 0x0 (no device).  Others may exist.
+- *
+- * Returns the packet status.
+- */
+-
+-static int get_and_decode_packet(struct grip_mp *grip, int flags)
+-{
+-	struct grip_port *port;
+-	u32 packet;
+-	int joytype = 0;
+-	int slot;
+-
+-	/* Get a packet and check for validity */
+-
+-	flags &= IO_RESET | IO_RETRY;
+-	flags = multiport_io(grip->gameport, flags, 0, &packet);
+-	grip->reads++;
+-
+-	if (packet & PACKET_MP_DONE)
+-		flags |= IO_DONE;
+-
+-	if (flags && !(flags & IO_GOT_PACKET)) {
+-		grip->bads++;
+-		return flags;
+-	}
+-
+-	/* Ignore non-gamepad packets, e.g. multiport hardware version */
+-
+-	slot = ((packet >> 21) & 0xf) - 1;
+-	if ((slot < 0) || (slot > 3))
+-		return flags;
+-
+-	port = grip->port[slot];
+-
+-	/*
+-	 * Handle "reset" packets, which occur at startup, and when gamepads
+-	 * are removed or plugged in.  May contain configuration of a new gamepad.
+-	 */
+-
+-	joytype = (packet >> 16) & 0x1f;
+-	if (!joytype) {
+-
+-		if (port->registered) {
+-			printk(KERN_INFO "grip_mp: removing %s, slot %d\n",
+-			       grip_name[port->mode], slot);
+-			input_unregister_device(port->dev);
+-			port->registered = 0;
+-		}
+-		dbg("Reset: grip multiport slot %d\n", slot);
+-		port->mode = GRIP_MODE_RESET;
+-		flags |= IO_SLOT_CHANGE;
+-		return flags;
+-	}
+-
+-	/* Interpret a grip pad packet */
+-
+-	if (joytype == 0x1f) {
+-
+-		int dir = (packet >> 8) & 0xf;          /* eight way directional value */
+-		port->buttons = (~packet) & 0xff;
+-		port->yaxes = ((axis_map[dir] >> 2) & 3) - 1;
+-		port->xaxes = (axis_map[dir] & 3) - 1;
+-		port->dirty = 1;
+-
+-		if (port->mode == GRIP_MODE_RESET)
+-			flags |= IO_SLOT_CHANGE;
+-
+-		port->mode = GRIP_MODE_GP;
+-
+-		if (!port->registered) {
+-			dbg("New Grip pad in multiport slot %d.\n", slot);
+-			if (register_slot(slot, grip)) {
+-				port->mode = GRIP_MODE_RESET;
+-				port->dirty = 0;
+-			}
+-		}
+-		return flags;
+-	}
+-
+-	/* Handle non-grip device codes.  For now, just print diagnostics. */
+-
+-	{
+-		static int strange_code = 0;
+-		if (strange_code != joytype) {
+-			printk(KERN_INFO "Possible non-grip pad/joystick detected.\n");
+-			printk(KERN_INFO "Got joy type 0x%x and packet 0x%x.\n", joytype, packet);
+-			strange_code = joytype;
+-		}
+-	}
+-	return flags;
+-}
+-
+-/*
+- * Returns true if all multiport slot states appear valid.
+- */
+-
+-static int slots_valid(struct grip_mp *grip)
+-{
+-	int flags, slot, invalid = 0, active = 0;
+-
+-	flags = get_and_decode_packet(grip, 0);
+-	if (!(flags & IO_GOT_PACKET))
+-		return 0;
+-
+-	for (slot = 0; slot < 4; slot++) {
+-		if (grip->port[slot]->mode == GRIP_MODE_RESET)
+-			invalid = 1;
+-		if (grip->port[slot]->mode != GRIP_MODE_NONE)
+-			active = 1;
+-	}
+-
+-	/* Return true if no active slot but multiport sent all its data */
+-	if (!active)
+-		return (flags & IO_DONE) ? 1 : 0;
+-
+-	/* Return false if invalid device code received */
+-	return invalid ? 0 : 1;
+-}
+-
+-/*
+- * Returns whether the multiport was placed into digital mode and
+- * able to communicate its state successfully.
+- */
+-
+-static int multiport_init(struct grip_mp *grip)
+-{
+-	int dig_mode, initialized = 0, tries = 0;
+-	u32 packet;
+-
+-	dig_mode = dig_mode_start(grip->gameport, &packet);
+-	while (!dig_mode && tries < 4) {
+-		dig_mode = dig_mode_start(grip->gameport, &packet);
+-		tries++;
+-	}
+-
+-	if (dig_mode)
+-		dbg("multiport_init(): digital mode activated.\n");
+-	else {
+-		dbg("multiport_init(): unable to activate digital mode.\n");
+-		return 0;
+-	}
+-
+-	/* Get packets, store multiport state, and check state's validity */
+-	for (tries = 0; tries < 4096; tries++) {
+-		if (slots_valid(grip)) {
+-			initialized = 1;
+-			break;
+-		}
+-	}
+-	dbg("multiport_init(): initialized == %d\n", initialized);
+-	return initialized;
+-}
+-
+-/*
+- * Reports joystick state to the linux input layer.
+- */
+-
+-static void report_slot(struct grip_mp *grip, int slot)
+-{
+-	struct grip_port *port = grip->port[slot];
+-	int i;
+-
+-	/* Store button states with linux input driver */
+-
+-	for (i = 0; i < 8; i++)
+-		input_report_key(port->dev, grip_btn_gp[i], (port->buttons >> i) & 1);
+-
+-	/* Store axis states with linux driver */
+-
+-	input_report_abs(port->dev, ABS_X, port->xaxes);
+-	input_report_abs(port->dev, ABS_Y, port->yaxes);
+-
+-	/* Tell the receiver of the events to process them */
+-
+-	input_sync(port->dev);
+-
+-	port->dirty = 0;
+-}
+-
+-/*
+- * Get the multiport state.
+- */
+-
+-static void grip_poll(struct gameport *gameport)
+-{
+-	struct grip_mp *grip = gameport_get_drvdata(gameport);
+-	int i, npkts, flags;
+-
+-	for (npkts = 0; npkts < 4; npkts++) {
+-		flags = IO_RETRY;
+-		for (i = 0; i < 32; i++) {
+-			flags = get_and_decode_packet(grip, flags);
+-			if ((flags & IO_GOT_PACKET) || !(flags & IO_RETRY))
+-				break;
+-		}
+-		if (flags & IO_DONE)
+-			break;
+-	}
+-
+-	for (i = 0; i < 4; i++)
+-		if (grip->port[i]->dirty)
+-			report_slot(grip, i);
+-}
+-
+-/*
+- * Called when a joystick device file is opened
+- */
+-
+-static int grip_open(struct input_dev *dev)
+-{
+-	struct grip_mp *grip = input_get_drvdata(dev);
+-
+-	gameport_start_polling(grip->gameport);
+-	return 0;
+-}
+-
+-/*
+- * Called when a joystick device file is closed
+- */
+-
+-static void grip_close(struct input_dev *dev)
+-{
+-	struct grip_mp *grip = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(grip->gameport);
+-}
+-
+-/*
+- * Tell the linux input layer about a newly plugged-in gamepad.
+- */
+-
+-static int register_slot(int slot, struct grip_mp *grip)
+-{
+-	struct grip_port *port = grip->port[slot];
+-	struct input_dev *input_dev;
+-	int j, t;
+-	int err;
+-
+-	port->dev = input_dev = input_allocate_device();
+-	if (!input_dev)
+-		return -ENOMEM;
+-
+-	input_dev->name = grip_name[port->mode];
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_GRAVIS;
+-	input_dev->id.product = 0x0100 + port->mode;
+-	input_dev->id.version = 0x0100;
+-	input_dev->dev.parent = &grip->gameport->dev;
+-
+-	input_set_drvdata(input_dev, grip);
+-
+-	input_dev->open = grip_open;
+-	input_dev->close = grip_close;
+-
+-	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-	for (j = 0; (t = grip_abs[port->mode][j]) >= 0; j++)
+-		input_set_abs_params(input_dev, t, -1, 1, 0, 0);
+-
+-	for (j = 0; (t = grip_btn[port->mode][j]) >= 0; j++)
+-		if (t > 0)
+-			set_bit(t, input_dev->keybit);
+-
+-	err = input_register_device(port->dev);
+-	if (err) {
+-		input_free_device(port->dev);
+-		return err;
+-	}
+-
+-	port->registered = 1;
+-
+-	if (port->dirty)	            /* report initial state, if any */
+-		report_slot(grip, slot);
+-
+-	return 0;
+-}
+-
+-static int grip_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct grip_mp *grip;
+-	int err;
+-
+-	grip = kzalloc_obj(*grip);
+-	if (!grip)
+-		return -ENOMEM;
+-
+-	grip->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, grip);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	gameport_set_poll_handler(gameport, grip_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	if (!multiport_init(grip)) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	if (!grip->port[0]->mode && !grip->port[1]->mode && !grip->port[2]->mode && !grip->port[3]->mode) {
+-		/* nothing plugged in */
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	return 0;
+-
+-fail2:	gameport_close(gameport);
+-fail1:	gameport_set_drvdata(gameport, NULL);
+-	kfree(grip);
+-	return err;
+-}
+-
+-static void grip_disconnect(struct gameport *gameport)
+-{
+-	struct grip_mp *grip = gameport_get_drvdata(gameport);
+-	int i;
+-
+-	for (i = 0; i < 4; i++)
+-		if (grip->port[i]->registered)
+-			input_unregister_device(grip->port[i]->dev);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(grip);
+-}
+-
+-static struct gameport_driver grip_drv = {
+-	.driver		= {
+-		.name	= "grip_mp",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= grip_connect,
+-	.disconnect	= grip_disconnect,
+-};
+-
+-module_gameport_driver(grip_drv);
+diff --git a/drivers/input/joystick/guillemot.c b/drivers/input/joystick/guillemot.c
+deleted file mode 100644
+index 13f0fa4d3938..000000000000
+--- a/drivers/input/joystick/guillemot.c
++++ /dev/null
+@@ -1,264 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 2001 Vojtech Pavlik
+- */
+-
+-/*
+- * Guillemot Digital Interface Protocol driver for Linux
+- */
+-
+-#include <linux/kernel.h>
+-#include <linux/slab.h>
+-#include <linux/module.h>
+-#include <linux/delay.h>
+-#include <linux/gameport.h>
+-#include <linux/input.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"Guillemot Digital joystick driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define GUILLEMOT_MAX_START	600	/* 600 us */
+-#define GUILLEMOT_MAX_STROBE	60	/* 60 us */
+-#define GUILLEMOT_MAX_LENGTH	17	/* 17 bytes */
+-
+-static short guillemot_abs_pad[] =
+-	{ ABS_X, ABS_Y, ABS_THROTTLE, ABS_RUDDER, -1 };
+-
+-static short guillemot_btn_pad[] =
+-	{ BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z, BTN_TL, BTN_TR, BTN_MODE, BTN_SELECT, -1 };
+-
+-static struct {
+-        int x;
+-        int y;
+-} guillemot_hat_to_axis[16] = {{ 0,-1}, { 1,-1}, { 1, 0}, { 1, 1}, { 0, 1}, {-1, 1}, {-1, 0}, {-1,-1}};
+-
+-struct guillemot_type {
+-	unsigned char id;
+-	short *abs;
+-	short *btn;
+-	int hat;
+-	char *name;
+-};
+-
+-struct guillemot {
+-	struct gameport *gameport;
+-	struct input_dev *dev;
+-	int bads;
+-	int reads;
+-	struct guillemot_type *type;
+-	unsigned char length;
+-	char phys[32];
+-};
+-
+-static struct guillemot_type guillemot_type[] = {
+-	{ 0x00, guillemot_abs_pad, guillemot_btn_pad, 1, "Guillemot Pad" },
+-	{ 0 }};
+-
+-/*
+- * guillemot_read_packet() reads Guillemot joystick data.
+- */
+-
+-static int guillemot_read_packet(struct gameport *gameport, u8 *data)
+-{
+-	unsigned long flags;
+-	unsigned char u, v;
+-	unsigned int t, s;
+-	int i;
+-
+-	for (i = 0; i < GUILLEMOT_MAX_LENGTH; i++)
+-		data[i] = 0;
+-
+-	i = 0;
+-	t = gameport_time(gameport, GUILLEMOT_MAX_START);
+-	s = gameport_time(gameport, GUILLEMOT_MAX_STROBE);
+-
+-	local_irq_save(flags);
+-	gameport_trigger(gameport);
+-	v = gameport_read(gameport);
+-
+-	while (t > 0 && i < GUILLEMOT_MAX_LENGTH * 8) {
+-		t--;
+-		u = v; v = gameport_read(gameport);
+-		if (v & ~u & 0x10) {
+-			data[i >> 3] |= ((v >> 5) & 1) << (i & 7);
+-			i++;
+-			t = s;
+-		}
+-	}
+-
+-	local_irq_restore(flags);
+-
+-	return i;
+-}
+-
+-/*
+- * guillemot_poll() reads and analyzes Guillemot joystick data.
+- */
+-
+-static void guillemot_poll(struct gameport *gameport)
+-{
+-	struct guillemot *guillemot = gameport_get_drvdata(gameport);
+-	struct input_dev *dev = guillemot->dev;
+-	u8 data[GUILLEMOT_MAX_LENGTH];
+-	int i;
+-
+-	guillemot->reads++;
+-
+-	if (guillemot_read_packet(guillemot->gameport, data) != GUILLEMOT_MAX_LENGTH * 8 ||
+-		data[0] != 0x55 || data[16] != 0xaa) {
+-		guillemot->bads++;
+-	} else {
+-
+-		for (i = 0; i < 6 && guillemot->type->abs[i] >= 0; i++)
+-			input_report_abs(dev, guillemot->type->abs[i], data[i + 5]);
+-
+-		if (guillemot->type->hat) {
+-			input_report_abs(dev, ABS_HAT0X, guillemot_hat_to_axis[data[4] >> 4].x);
+-			input_report_abs(dev, ABS_HAT0Y, guillemot_hat_to_axis[data[4] >> 4].y);
+-		}
+-
+-		for (i = 0; i < 16 && guillemot->type->btn[i] >= 0; i++)
+-			input_report_key(dev, guillemot->type->btn[i], (data[2 + (i >> 3)] >> (i & 7)) & 1);
+-	}
+-
+-	input_sync(dev);
+-}
+-
+-/*
+- * guillemot_open() is a callback from the input open routine.
+- */
+-
+-static int guillemot_open(struct input_dev *dev)
+-{
+-	struct guillemot *guillemot = input_get_drvdata(dev);
+-
+-	gameport_start_polling(guillemot->gameport);
+-	return 0;
+-}
+-
+-/*
+- * guillemot_close() is a callback from the input close routine.
+- */
+-
+-static void guillemot_close(struct input_dev *dev)
+-{
+-	struct guillemot *guillemot = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(guillemot->gameport);
+-}
+-
+-/*
+- * guillemot_connect() probes for Guillemot joysticks.
+- */
+-
+-static int guillemot_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct guillemot *guillemot;
+-	struct input_dev *input_dev;
+-	u8 data[GUILLEMOT_MAX_LENGTH];
+-	int i, t;
+-	int err;
+-
+-	guillemot = kzalloc_obj(*guillemot);
+-	input_dev = input_allocate_device();
+-	if (!guillemot || !input_dev) {
+-		err = -ENOMEM;
+-		goto fail1;
+-	}
+-
+-	guillemot->gameport = gameport;
+-	guillemot->dev = input_dev;
+-
+-	gameport_set_drvdata(gameport, guillemot);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	i = guillemot_read_packet(gameport, data);
+-
+-	if (i != GUILLEMOT_MAX_LENGTH * 8 || data[0] != 0x55 || data[16] != 0xaa) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	for (i = 0; guillemot_type[i].name; i++)
+-		if (guillemot_type[i].id == data[11])
+-			break;
+-
+-	if (!guillemot_type[i].name) {
+-		printk(KERN_WARNING "guillemot.c: Unknown joystick on %s. [ %02x%02x:%04x, ver %d.%02d ]\n",
+-			gameport->phys, data[12], data[13], data[11], data[14], data[15]);
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, guillemot_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	snprintf(guillemot->phys, sizeof(guillemot->phys), "%s/input0", gameport->phys);
+-	guillemot->type = guillemot_type + i;
+-
+-	input_dev->name = guillemot_type[i].name;
+-	input_dev->phys = guillemot->phys;
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_GUILLEMOT;
+-	input_dev->id.product = guillemot_type[i].id;
+-	input_dev->id.version = (int)data[14] << 8 | data[15];
+-	input_dev->dev.parent = &gameport->dev;
+-
+-	input_set_drvdata(input_dev, guillemot);
+-
+-	input_dev->open = guillemot_open;
+-	input_dev->close = guillemot_close;
+-
+-	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-	for (i = 0; (t = guillemot->type->abs[i]) >= 0; i++)
+-		input_set_abs_params(input_dev, t, 0, 255, 0, 0);
+-
+-	if (guillemot->type->hat) {
+-		input_set_abs_params(input_dev, ABS_HAT0X, -1, 1, 0, 0);
+-		input_set_abs_params(input_dev, ABS_HAT0Y, -1, 1, 0, 0);
+-	}
+-
+-	for (i = 0; (t = guillemot->type->btn[i]) >= 0; i++)
+-		set_bit(t, input_dev->keybit);
+-
+-	err = input_register_device(guillemot->dev);
+-	if (err)
+-		goto fail2;
+-
+-	return 0;
+-
+-fail2:	gameport_close(gameport);
+-fail1:  gameport_set_drvdata(gameport, NULL);
+-	input_free_device(input_dev);
+-	kfree(guillemot);
+-	return err;
+-}
+-
+-static void guillemot_disconnect(struct gameport *gameport)
+-{
+-	struct guillemot *guillemot = gameport_get_drvdata(gameport);
+-
+-	printk(KERN_INFO "guillemot.c: Failed %d reads out of %d on %s\n", guillemot->reads, guillemot->bads, guillemot->phys);
+-	input_unregister_device(guillemot->dev);
+-	gameport_close(gameport);
+-	kfree(guillemot);
+-}
+-
+-static struct gameport_driver guillemot_drv = {
+-	.driver		= {
+-		.name	= "guillemot",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= guillemot_connect,
+-	.disconnect	= guillemot_disconnect,
+-};
+-
+-module_gameport_driver(guillemot_drv);
+diff --git a/drivers/input/joystick/interact.c b/drivers/input/joystick/interact.c
+deleted file mode 100644
+index 507cec36b220..000000000000
+--- a/drivers/input/joystick/interact.c
++++ /dev/null
+@@ -1,294 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 2001 Vojtech Pavlik
+- *
+- *  Based on the work of:
+- *	Toby Deshane
+- */
+-
+-/*
+- * InterAct digital gamepad/joystick driver for Linux
+- */
+-
+-#include <linux/kernel.h>
+-#include <linux/slab.h>
+-#include <linux/module.h>
+-#include <linux/delay.h>
+-#include <linux/gameport.h>
+-#include <linux/input.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"InterAct digital joystick driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define INTERACT_MAX_START	600	/* 400 us */
+-#define INTERACT_MAX_STROBE	60	/* 40 us */
+-#define INTERACT_MAX_LENGTH	32	/* 32 bits */
+-
+-#define INTERACT_TYPE_HHFX	0	/* HammerHead/FX */
+-#define INTERACT_TYPE_PP8D	1	/* ProPad 8 */
+-
+-struct interact {
+-	struct gameport *gameport;
+-	struct input_dev *dev;
+-	int bads;
+-	int reads;
+-	unsigned char type;
+-	unsigned char length;
+-	char phys[32];
+-};
+-
+-static short interact_abs_hhfx[] =
+-	{ ABS_RX, ABS_RY, ABS_X, ABS_Y, ABS_HAT0X, ABS_HAT0Y, -1 };
+-static short interact_abs_pp8d[] =
+-	{ ABS_X, ABS_Y, -1 };
+-
+-static short interact_btn_hhfx[] =
+-	{ BTN_TR, BTN_X, BTN_Y, BTN_Z, BTN_A, BTN_B, BTN_C, BTN_TL, BTN_TL2, BTN_TR2, BTN_MODE, BTN_SELECT, -1 };
+-static short interact_btn_pp8d[] =
+-	{ BTN_C, BTN_TL, BTN_TR, BTN_A, BTN_B, BTN_Y, BTN_Z, BTN_X, -1 };
+-
+-struct interact_type {
+-	int id;
+-	short *abs;
+-	short *btn;
+-	char *name;
+-	unsigned char length;
+-	unsigned char b8;
+-};
+-
+-static struct interact_type interact_type[] = {
+-	{ 0x6202, interact_abs_hhfx, interact_btn_hhfx, "InterAct HammerHead/FX",    32, 4 },
+-	{ 0x53f8, interact_abs_pp8d, interact_btn_pp8d, "InterAct ProPad 8 Digital", 16, 0 },
+-	{ 0 }};
+-
+-/*
+- * interact_read_packet() reads and InterAct joystick data.
+- */
+-
+-static int interact_read_packet(struct gameport *gameport, int length, u32 *data)
+-{
+-	unsigned long flags;
+-	unsigned char u, v;
+-	unsigned int t, s;
+-	int i;
+-
+-	i = 0;
+-	data[0] = data[1] = data[2] = 0;
+-	t = gameport_time(gameport, INTERACT_MAX_START);
+-	s = gameport_time(gameport, INTERACT_MAX_STROBE);
+-
+-	local_irq_save(flags);
+-	gameport_trigger(gameport);
+-	v = gameport_read(gameport);
+-
+-	while (t > 0 && i < length) {
+-		t--;
+-		u = v; v = gameport_read(gameport);
+-		if (v & ~u & 0x40) {
+-			data[0] = (data[0] << 1) | ((v >> 4) & 1);
+-			data[1] = (data[1] << 1) | ((v >> 5) & 1);
+-			data[2] = (data[2] << 1) | ((v >> 7) & 1);
+-			i++;
+-			t = s;
+-		}
+-	}
+-
+-	local_irq_restore(flags);
+-
+-	return i;
+-}
+-
+-/*
+- * interact_poll() reads and analyzes InterAct joystick data.
+- */
+-
+-static void interact_poll(struct gameport *gameport)
+-{
+-	struct interact *interact = gameport_get_drvdata(gameport);
+-	struct input_dev *dev = interact->dev;
+-	u32 data[3];
+-	int i;
+-
+-	interact->reads++;
+-
+-	if (interact_read_packet(interact->gameport, interact->length, data) < interact->length) {
+-		interact->bads++;
+-	} else {
+-
+-		for (i = 0; i < 3; i++)
+-			data[i] <<= INTERACT_MAX_LENGTH - interact->length;
+-
+-		switch (interact->type) {
+-
+-			case INTERACT_TYPE_HHFX:
+-
+-				for (i = 0; i < 4; i++)
+-					input_report_abs(dev, interact_abs_hhfx[i], (data[i & 1] >> ((i >> 1) << 3)) & 0xff);
+-
+-				for (i = 0; i < 2; i++)
+-					input_report_abs(dev, ABS_HAT0Y - i,
+-						((data[1] >> ((i << 1) + 17)) & 1)  - ((data[1] >> ((i << 1) + 16)) & 1));
+-
+-				for (i = 0; i < 8; i++)
+-					input_report_key(dev, interact_btn_hhfx[i], (data[0] >> (i + 16)) & 1);
+-
+-				for (i = 0; i < 4; i++)
+-					input_report_key(dev, interact_btn_hhfx[i + 8], (data[1] >> (i + 20)) & 1);
+-
+-				break;
+-
+-			case INTERACT_TYPE_PP8D:
+-
+-				for (i = 0; i < 2; i++)
+-					input_report_abs(dev, interact_abs_pp8d[i],
+-						((data[0] >> ((i << 1) + 20)) & 1)  - ((data[0] >> ((i << 1) + 21)) & 1));
+-
+-				for (i = 0; i < 8; i++)
+-					input_report_key(dev, interact_btn_pp8d[i], (data[1] >> (i + 16)) & 1);
+-
+-				break;
+-		}
+-	}
+-
+-	input_sync(dev);
+-}
+-
+-/*
+- * interact_open() is a callback from the input open routine.
+- */
+-
+-static int interact_open(struct input_dev *dev)
+-{
+-	struct interact *interact = input_get_drvdata(dev);
+-
+-	gameport_start_polling(interact->gameport);
+-	return 0;
+-}
+-
+-/*
+- * interact_close() is a callback from the input close routine.
+- */
+-
+-static void interact_close(struct input_dev *dev)
+-{
+-	struct interact *interact = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(interact->gameport);
+-}
+-
+-/*
+- * interact_connect() probes for InterAct joysticks.
+- */
+-
+-static int interact_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct interact *interact;
+-	struct input_dev *input_dev;
+-	__u32 data[3];
+-	int i, t;
+-	int err;
+-
+-	interact = kzalloc_obj(*interact);
+-	input_dev = input_allocate_device();
+-	if (!interact || !input_dev) {
+-		err = -ENOMEM;
+-		goto fail1;
+-	}
+-
+-	interact->gameport = gameport;
+-	interact->dev = input_dev;
+-
+-	gameport_set_drvdata(gameport, interact);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	i = interact_read_packet(gameport, INTERACT_MAX_LENGTH * 2, data);
+-
+-	if (i != 32 || (data[0] >> 24) != 0x0c || (data[1] >> 24) != 0x02) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	for (i = 0; interact_type[i].length; i++)
+-		if (interact_type[i].id == (data[2] >> 16))
+-			break;
+-
+-	if (!interact_type[i].length) {
+-		printk(KERN_WARNING "interact.c: Unknown joystick on %s. [len %d d0 %08x d1 %08x i2 %08x]\n",
+-			gameport->phys, i, data[0], data[1], data[2]);
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, interact_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	snprintf(interact->phys, sizeof(interact->phys), "%s/input0", gameport->phys);
+-
+-	interact->type = i;
+-	interact->length = interact_type[i].length;
+-
+-	input_dev->name = interact_type[i].name;
+-	input_dev->phys = interact->phys;
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_INTERACT;
+-	input_dev->id.product = interact_type[i].id;
+-	input_dev->id.version = 0x0100;
+-	input_dev->dev.parent = &gameport->dev;
+-
+-	input_set_drvdata(input_dev, interact);
+-
+-	input_dev->open = interact_open;
+-	input_dev->close = interact_close;
+-
+-	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-	for (i = 0; (t = interact_type[interact->type].abs[i]) >= 0; i++) {
+-		if (i < interact_type[interact->type].b8)
+-			input_set_abs_params(input_dev, t, 0, 255, 0, 0);
+-		else
+-			input_set_abs_params(input_dev, t, -1, 1, 0, 0);
+-	}
+-
+-	for (i = 0; (t = interact_type[interact->type].btn[i]) >= 0; i++)
+-		__set_bit(t, input_dev->keybit);
+-
+-	err = input_register_device(interact->dev);
+-	if (err)
+-		goto fail2;
+-
+-	return 0;
+-
+-fail2:	gameport_close(gameport);
+-fail1:  gameport_set_drvdata(gameport, NULL);
+-	input_free_device(input_dev);
+-	kfree(interact);
+-	return err;
+-}
+-
+-static void interact_disconnect(struct gameport *gameport)
+-{
+-	struct interact *interact = gameport_get_drvdata(gameport);
+-
+-	input_unregister_device(interact->dev);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(interact);
+-}
+-
+-static struct gameport_driver interact_drv = {
+-	.driver		= {
+-		.name	= "interact",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= interact_connect,
+-	.disconnect	= interact_disconnect,
+-};
+-
+-module_gameport_driver(interact_drv);
+diff --git a/drivers/input/joystick/joydump.c b/drivers/input/joystick/joydump.c
+deleted file mode 100644
+index c9cbdcc7f31f..000000000000
+--- a/drivers/input/joystick/joydump.c
++++ /dev/null
+@@ -1,142 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1996-2001 Vojtech Pavlik
+- */
+-
+-/*
+- * This is just a very simple driver that can dump the data
+- * out of the joystick port into the syslog ...
+- */
+-
+-#include <linux/module.h>
+-#include <linux/gameport.h>
+-#include <linux/kernel.h>
+-#include <linux/delay.h>
+-#include <linux/slab.h>
+-
+-#define DRIVER_DESC	"Gameport data dumper module"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define BUF_SIZE 256
+-
+-struct joydump {
+-	unsigned int time;
+-	unsigned char data;
+-};
+-
+-static int joydump_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct joydump *buf;	/* all entries */
+-	struct joydump *dump, *prev;	/* one entry each */
+-	int axes[4], buttons;
+-	int i, j, t, timeout;
+-	unsigned long flags;
+-	unsigned char u;
+-
+-	printk(KERN_INFO "joydump: ,------------------ START ----------------.\n");
+-	printk(KERN_INFO "joydump: | Dumping: %30s |\n", gameport->phys);
+-	printk(KERN_INFO "joydump: | Speed: %28d kHz |\n", gameport->speed);
+-
+-	if (gameport_open(gameport, drv, GAMEPORT_MODE_RAW)) {
+-
+-		printk(KERN_INFO "joydump: | Raw mode not available - trying cooked.    |\n");
+-
+-		if (gameport_open(gameport, drv, GAMEPORT_MODE_COOKED)) {
+-
+-			printk(KERN_INFO "joydump: | Cooked not available either. Failing.   |\n");
+-			printk(KERN_INFO "joydump: `------------------- END -----------------'\n");
+-			return -ENODEV;
+-		}
+-
+-		gameport_cooked_read(gameport, axes, &buttons);
+-
+-		for (i = 0; i < 4; i++)
+-			printk(KERN_INFO "joydump: | Axis %d: %4d.                           |\n", i, axes[i]);
+-		printk(KERN_INFO "joydump: | Buttons %02x.                             |\n", buttons);
+-		printk(KERN_INFO "joydump: `------------------- END -----------------'\n");
+-	}
+-
+-	timeout = gameport_time(gameport, 10000); /* 10 ms */
+-
+-	buf = kmalloc_objs(struct joydump, BUF_SIZE);
+-	if (!buf) {
+-		printk(KERN_INFO "joydump: no memory for testing\n");
+-		goto jd_end;
+-	}
+-	dump = buf;
+-	t = 0;
+-	i = 1;
+-
+-	local_irq_save(flags);
+-
+-	u = gameport_read(gameport);
+-
+-	dump->data = u;
+-	dump->time = t;
+-	dump++;
+-
+-	gameport_trigger(gameport);
+-
+-	while (i < BUF_SIZE && t < timeout) {
+-
+-		dump->data = gameport_read(gameport);
+-
+-		if (dump->data ^ u) {
+-			u = dump->data;
+-			dump->time = t;
+-			i++;
+-			dump++;
+-		}
+-		t++;
+-	}
+-
+-	local_irq_restore(flags);
+-
+-/*
+- * Dump data.
+- */
+-
+-	t = i;
+-	dump = buf;
+-	prev = dump;
+-
+-	printk(KERN_INFO "joydump: >------------------ DATA -----------------<\n");
+-	printk(KERN_INFO "joydump: | index: %3d delta: %3d us data: ", 0, 0);
+-	for (j = 7; j >= 0; j--)
+-		printk("%d", (dump->data >> j) & 1);
+-	printk(" |\n");
+-	dump++;
+-
+-	for (i = 1; i < t; i++, dump++, prev++) {
+-		printk(KERN_INFO "joydump: | index: %3d delta: %3d us data: ",
+-			i, dump->time - prev->time);
+-		for (j = 7; j >= 0; j--)
+-			printk("%d", (dump->data >> j) & 1);
+-		printk(" |\n");
+-	}
+-	kfree(buf);
+-
+-jd_end:
+-	printk(KERN_INFO "joydump: `------------------- END -----------------'\n");
+-
+-	return 0;
+-}
+-
+-static void joydump_disconnect(struct gameport *gameport)
+-{
+-	gameport_close(gameport);
+-}
+-
+-static struct gameport_driver joydump_drv = {
+-	.driver		= {
+-		.name	= "joydump",
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= joydump_connect,
+-	.disconnect	= joydump_disconnect,
+-};
+-
+-module_gameport_driver(joydump_drv);
+diff --git a/drivers/input/joystick/sidewinder.c b/drivers/input/joystick/sidewinder.c
+deleted file mode 100644
+index 7f37d18c8477..000000000000
+--- a/drivers/input/joystick/sidewinder.c
++++ /dev/null
+@@ -1,810 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1998-2005 Vojtech Pavlik
+- */
+-
+-/*
+- * Microsoft SideWinder joystick family driver for Linux
+- */
+-
+-#include <linux/delay.h>
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/slab.h>
+-#include <linux/input.h>
+-#include <linux/gameport.h>
+-#include <linux/jiffies.h>
+-#include <linux/string_choices.h>
+-
+-#define DRIVER_DESC	"Microsoft SideWinder joystick family driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-/*
+- * These are really magic values. Changing them can make a problem go away,
+- * as well as break everything.
+- */
+-
+-#undef SW_DEBUG
+-#undef SW_DEBUG_DATA
+-
+-#define SW_START	600	/* The time we wait for the first bit [600 us] */
+-#define SW_STROBE	60	/* Max time per bit [60 us] */
+-#define SW_TIMEOUT	6	/* Wait for everything to settle [6 ms] */
+-#define SW_KICK		45	/* Wait after A0 fall till kick [45 us] */
+-#define SW_END		8	/* Number of bits before end of packet to kick */
+-#define SW_FAIL		16	/* Number of packet read errors to fail and reinitialize */
+-#define SW_BAD		2	/* Number of packet read errors to switch off 3d Pro optimization */
+-#define SW_OK		64	/* Number of packet read successes to switch optimization back on */
+-#define SW_LENGTH	512	/* Max number of bits in a packet */
+-
+-#ifdef SW_DEBUG
+-#define dbg(format, arg...) printk(KERN_DEBUG __FILE__ ": " format "\n" , ## arg)
+-#else
+-#define dbg(format, arg...) do {} while (0)
+-#endif
+-
+-/*
+- * SideWinder joystick types ...
+- */
+-
+-#define SW_ID_3DP	0
+-#define SW_ID_GP	1
+-#define SW_ID_PP	2
+-#define SW_ID_FFP	3
+-#define SW_ID_FSP	4
+-#define SW_ID_FFW	5
+-
+-/*
+- * Names, buttons, axes ...
+- */
+-
+-static char *sw_name[] = {	"3D Pro", "GamePad", "Precision Pro", "Force Feedback Pro", "FreeStyle Pro",
+-				"Force Feedback Wheel" };
+-
+-static char sw_abs[][7] = {
+-	{ ABS_X, ABS_Y, ABS_RZ, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y },
+-	{ ABS_X, ABS_Y },
+-	{ ABS_X, ABS_Y, ABS_RZ, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y },
+-	{ ABS_X, ABS_Y, ABS_RZ, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y },
+-	{ ABS_X, ABS_Y,         ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y },
+-	{ ABS_RX, ABS_RUDDER,   ABS_THROTTLE }};
+-
+-static char sw_bit[][7] = {
+-	{ 10, 10,  9, 10,  1,  1 },
+-	{  1,  1                 },
+-	{ 10, 10,  6,  7,  1,  1 },
+-	{ 10, 10,  6,  7,  1,  1 },
+-	{ 10, 10,  6,  1,  1     },
+-	{ 10,  7,  7,  1,  1     }};
+-
+-static short sw_btn[][12] = {
+-	{ BTN_TRIGGER, BTN_TOP, BTN_THUMB, BTN_THUMB2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4, BTN_MODE },
+-	{ BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z, BTN_TL, BTN_TR, BTN_START, BTN_MODE },
+-	{ BTN_TRIGGER, BTN_THUMB, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4, BTN_SELECT },
+-	{ BTN_TRIGGER, BTN_THUMB, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4, BTN_SELECT },
+-	{ BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z, BTN_TL, BTN_TR, BTN_START, BTN_MODE, BTN_SELECT },
+-	{ BTN_TRIGGER, BTN_TOP, BTN_THUMB, BTN_THUMB2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4 }};
+-
+-static struct {
+-	int x;
+-	int y;
+-} sw_hat_to_axis[] = {{ 0, 0}, { 0,-1}, { 1,-1}, { 1, 0}, { 1, 1}, { 0, 1}, {-1, 1}, {-1, 0}, {-1,-1}};
+-
+-struct sw {
+-	struct gameport *gameport;
+-	struct input_dev *dev[4];
+-	char name[64];
+-	char phys[4][32];
+-	int length;
+-	int type;
+-	int bits;
+-	int number;
+-	int fail;
+-	int ok;
+-	int reads;
+-	int bads;
+-};
+-
+-/*
+- * sw_read_packet() is a function which reads either a data packet, or an
+- * identification packet from a SideWinder joystick. The protocol is very,
+- * very, very braindamaged. Microsoft patented it in US patent #5628686.
+- */
+-
+-static int sw_read_packet(struct gameport *gameport, unsigned char *buf, int length, int id)
+-{
+-	unsigned long flags;
+-	int timeout, bitout, sched, i, kick, start, strobe;
+-	unsigned char pending, u, v;
+-
+-	i = -id;						/* Don't care about data, only want ID */
+-	timeout = id ? gameport_time(gameport, SW_TIMEOUT * 1000) : 0; /* Set up global timeout for ID packet */
+-	kick = id ? gameport_time(gameport, SW_KICK) : 0;	/* Set up kick timeout for ID packet */
+-	start = gameport_time(gameport, SW_START);
+-	strobe = gameport_time(gameport, SW_STROBE);
+-	bitout = start;
+-	pending = 0;
+-	sched = 0;
+-
+-        local_irq_save(flags);					/* Quiet, please */
+-
+-	gameport_trigger(gameport);				/* Trigger */
+-	v = gameport_read(gameport);
+-
+-	do {
+-		bitout--;
+-		u = v;
+-		v = gameport_read(gameport);
+-	} while (!(~v & u & 0x10) && (bitout > 0));		/* Wait for first falling edge on clock */
+-
+-	if (bitout > 0)
+-		bitout = strobe;				/* Extend time if not timed out */
+-
+-	while ((timeout > 0 || bitout > 0) && (i < length)) {
+-
+-		timeout--;
+-		bitout--;					/* Decrement timers */
+-		sched--;
+-
+-		u = v;
+-		v = gameport_read(gameport);
+-
+-		if ((~u & v & 0x10) && (bitout > 0)) {		/* Rising edge on clock - data bit */
+-			if (i >= 0)				/* Want this data */
+-				buf[i] = v >> 5;		/* Store it */
+-			i++;					/* Advance index */
+-			bitout = strobe;			/* Extend timeout for next bit */
+-		}
+-
+-		if (kick && (~v & u & 0x01)) {			/* Falling edge on axis 0 */
+-			sched = kick;				/* Schedule second trigger */
+-			kick = 0;				/* Don't schedule next time on falling edge */
+-			pending = 1;				/* Mark schedule */
+-		}
+-
+-		if (pending && sched < 0 && (i > -SW_END)) {	/* Second trigger time */
+-			gameport_trigger(gameport);		/* Trigger */
+-			bitout = start;				/* Long bit timeout */
+-			pending = 0;				/* Unmark schedule */
+-			timeout = 0;				/* Switch from global to bit timeouts */
+-		}
+-	}
+-
+-	local_irq_restore(flags);					/* Done - relax */
+-
+-#ifdef SW_DEBUG_DATA
+-	{
+-		int j;
+-		printk(KERN_DEBUG "sidewinder.c: Read %d triplets. [", i);
+-		for (j = 0; j < i; j++) printk("%d", buf[j]);
+-		printk("]\n");
+-	}
+-#endif
+-
+-	return i;
+-}
+-
+-/*
+- * sw_get_bits() and GB() compose bits from the triplet buffer into a __u64.
+- * Parameter 'pos' is bit number inside packet where to start at, 'num' is number
+- * of bits to be read, 'shift' is offset in the resulting __u64 to start at, bits
+- * is number of bits per triplet.
+- */
+-
+-#define GB(pos,num) sw_get_bits(buf, pos, num, sw->bits)
+-
+-static __u64 sw_get_bits(unsigned char *buf, int pos, int num, char bits)
+-{
+-	__u64 data = 0;
+-	int tri = pos % bits;						/* Start position */
+-	int i   = pos / bits;
+-	int bit = 0;
+-
+-	while (num--) {
+-		data |= (__u64)((buf[i] >> tri++) & 1) << bit++;	/* Transfer bit */
+-		if (tri == bits) {
+-			i++;						/* Next triplet */
+-			tri = 0;
+-		}
+-	}
+-
+-	return data;
+-}
+-
+-/*
+- * sw_init_digital() initializes a SideWinder 3D Pro joystick
+- * into digital mode.
+- */
+-
+-static void sw_init_digital(struct gameport *gameport)
+-{
+-	static const int seq[] = { 140, 140+725, 140+300, 0 };
+-	unsigned long flags;
+-	int i, t;
+-
+-        local_irq_save(flags);
+-
+-	i = 0;
+-        do {
+-                gameport_trigger(gameport);			/* Trigger */
+-		t = gameport_time(gameport, SW_TIMEOUT * 1000);
+-		while ((gameport_read(gameport) & 1) && t) t--;	/* Wait for axis to fall back to 0 */
+-                udelay(seq[i]);					/* Delay magic time */
+-        } while (seq[++i]);
+-
+-	gameport_trigger(gameport);				/* Last trigger */
+-
+-	local_irq_restore(flags);
+-}
+-
+-/*
+- * sw_parity() computes parity of __u64
+- */
+-
+-static int sw_parity(__u64 t)
+-{
+-	int x = t ^ (t >> 32);
+-
+-	x ^= x >> 16;
+-	x ^= x >> 8;
+-	x ^= x >> 4;
+-	x ^= x >> 2;
+-	x ^= x >> 1;
+-	return x & 1;
+-}
+-
+-/*
+- * sw_ccheck() checks synchronization bits and computes checksum of nibbles.
+- */
+-
+-static int sw_check(__u64 t)
+-{
+-	unsigned char sum = 0;
+-
+-	if ((t & 0x8080808080808080ULL) ^ 0x80)			/* Sync */
+-		return -1;
+-
+-	while (t) {						/* Sum */
+-		sum += t & 0xf;
+-		t >>= 4;
+-	}
+-
+-	return sum & 0xf;
+-}
+-
+-/*
+- * sw_parse() analyzes SideWinder joystick data, and writes the results into
+- * the axes and buttons arrays.
+- */
+-
+-static int sw_parse(unsigned char *buf, struct sw *sw)
+-{
+-	int hat, i, j;
+-	struct input_dev *dev;
+-
+-	switch (sw->type) {
+-
+-		case SW_ID_3DP:
+-
+-			if (sw_check(GB(0,64)) || (hat = (GB(6,1) << 3) | GB(60,3)) > 8)
+-				return -1;
+-
+-			dev = sw->dev[0];
+-
+-			input_report_abs(dev, ABS_X,        (GB( 3,3) << 7) | GB(16,7));
+-			input_report_abs(dev, ABS_Y,        (GB( 0,3) << 7) | GB(24,7));
+-			input_report_abs(dev, ABS_RZ,       (GB(35,2) << 7) | GB(40,7));
+-			input_report_abs(dev, ABS_THROTTLE, (GB(32,3) << 7) | GB(48,7));
+-
+-			input_report_abs(dev, ABS_HAT0X, sw_hat_to_axis[hat].x);
+-			input_report_abs(dev, ABS_HAT0Y, sw_hat_to_axis[hat].y);
+-
+-			for (j = 0; j < 7; j++)
+-				input_report_key(dev, sw_btn[SW_ID_3DP][j], !GB(j+8,1));
+-
+-			input_report_key(dev, BTN_BASE4, !GB(38,1));
+-			input_report_key(dev, BTN_BASE5, !GB(37,1));
+-
+-			input_sync(dev);
+-
+-			return 0;
+-
+-		case SW_ID_GP:
+-
+-			for (i = 0; i < sw->number; i ++) {
+-
+-				if (sw_parity(GB(i*15,15)))
+-					return -1;
+-
+-				input_report_abs(sw->dev[i], ABS_X, GB(i*15+3,1) - GB(i*15+2,1));
+-				input_report_abs(sw->dev[i], ABS_Y, GB(i*15+0,1) - GB(i*15+1,1));
+-
+-				for (j = 0; j < 10; j++)
+-					input_report_key(sw->dev[i], sw_btn[SW_ID_GP][j], !GB(i*15+j+4,1));
+-
+-				input_sync(sw->dev[i]);
+-			}
+-
+-			return 0;
+-
+-		case SW_ID_PP:
+-		case SW_ID_FFP:
+-
+-			if (!sw_parity(GB(0,48)) || (hat = GB(42,4)) > 8)
+-				return -1;
+-
+-			dev = sw->dev[0];
+-			input_report_abs(dev, ABS_X,        GB( 9,10));
+-			input_report_abs(dev, ABS_Y,        GB(19,10));
+-			input_report_abs(dev, ABS_RZ,       GB(36, 6));
+-			input_report_abs(dev, ABS_THROTTLE, GB(29, 7));
+-
+-			input_report_abs(dev, ABS_HAT0X, sw_hat_to_axis[hat].x);
+-			input_report_abs(dev, ABS_HAT0Y, sw_hat_to_axis[hat].y);
+-
+-			for (j = 0; j < 9; j++)
+-				input_report_key(dev, sw_btn[SW_ID_PP][j], !GB(j,1));
+-
+-			input_sync(dev);
+-
+-			return 0;
+-
+-		case SW_ID_FSP:
+-
+-			if (!sw_parity(GB(0,43)) || (hat = GB(28,4)) > 8)
+-				return -1;
+-
+-			dev = sw->dev[0];
+-			input_report_abs(dev, ABS_X,        GB( 0,10));
+-			input_report_abs(dev, ABS_Y,        GB(16,10));
+-			input_report_abs(dev, ABS_THROTTLE, GB(32, 6));
+-
+-			input_report_abs(dev, ABS_HAT0X, sw_hat_to_axis[hat].x);
+-			input_report_abs(dev, ABS_HAT0Y, sw_hat_to_axis[hat].y);
+-
+-			for (j = 0; j < 6; j++)
+-				input_report_key(dev, sw_btn[SW_ID_FSP][j], !GB(j+10,1));
+-
+-			input_report_key(dev, BTN_TR,     !GB(26,1));
+-			input_report_key(dev, BTN_START,  !GB(27,1));
+-			input_report_key(dev, BTN_MODE,   !GB(38,1));
+-			input_report_key(dev, BTN_SELECT, !GB(39,1));
+-
+-			input_sync(dev);
+-
+-			return 0;
+-
+-		case SW_ID_FFW:
+-
+-			if (!sw_parity(GB(0,33)))
+-				return -1;
+-
+-			dev = sw->dev[0];
+-			input_report_abs(dev, ABS_RX,       GB( 0,10));
+-			input_report_abs(dev, ABS_RUDDER,   GB(10, 6));
+-			input_report_abs(dev, ABS_THROTTLE, GB(16, 6));
+-
+-			for (j = 0; j < 8; j++)
+-				input_report_key(dev, sw_btn[SW_ID_FFW][j], !GB(j+22,1));
+-
+-			input_sync(dev);
+-
+-			return 0;
+-	}
+-
+-	return -1;
+-}
+-
+-/*
+- * sw_read() reads SideWinder joystick data, and reinitializes
+- * the joystick in case of persistent problems. This is the function that is
+- * called from the generic code to poll the joystick.
+- */
+-
+-static int sw_read(struct sw *sw)
+-{
+-	unsigned char buf[SW_LENGTH];
+-	int i;
+-
+-	i = sw_read_packet(sw->gameport, buf, sw->length, 0);
+-
+-	if (sw->type == SW_ID_3DP && sw->length == 66 && i != 66) {		/* Broken packet, try to fix */
+-
+-		if (i == 64 && !sw_check(sw_get_bits(buf,0,64,1))) {		/* Last init failed, 1 bit mode */
+-			printk(KERN_WARNING "sidewinder.c: Joystick in wrong mode on %s"
+-				" - going to reinitialize.\n", sw->gameport->phys);
+-			sw->fail = SW_FAIL;					/* Reinitialize */
+-			i = 128;						/* Bogus value */
+-		}
+-
+-		if (i < 66 && GB(0,64) == GB(i*3-66,64))			/* 1 == 3 */
+-			i = 66;							/* Everything is fine */
+-
+-		if (i < 66 && GB(0,64) == GB(66,64))				/* 1 == 2 */
+-			i = 66;							/* Everything is fine */
+-
+-		if (i < 66 && GB(i*3-132,64) == GB(i*3-66,64)) {		/* 2 == 3 */
+-			memmove(buf, buf + i - 22, 22);				/* Move data */
+-			i = 66;							/* Carry on */
+-		}
+-	}
+-
+-	if (i == sw->length && !sw_parse(buf, sw)) {				/* Parse data */
+-
+-		sw->fail = 0;
+-		sw->ok++;
+-
+-		if (sw->type == SW_ID_3DP && sw->length == 66			/* Many packets OK */
+-			&& sw->ok > SW_OK) {
+-
+-			printk(KERN_INFO "sidewinder.c: No more trouble on %s"
+-				" - enabling optimization again.\n", sw->gameport->phys);
+-			sw->length = 22;
+-		}
+-
+-		return 0;
+-	}
+-
+-	sw->ok = 0;
+-	sw->fail++;
+-
+-	if (sw->type == SW_ID_3DP && sw->length == 22 && sw->fail > SW_BAD) {	/* Consecutive bad packets */
+-
+-		printk(KERN_INFO "sidewinder.c: Many bit errors on %s"
+-			" - disabling optimization.\n", sw->gameport->phys);
+-		sw->length = 66;
+-	}
+-
+-	if (sw->fail < SW_FAIL)
+-		return -1;							/* Not enough, don't reinitialize yet */
+-
+-	printk(KERN_WARNING "sidewinder.c: Too many bit errors on %s"
+-		" - reinitializing joystick.\n", sw->gameport->phys);
+-
+-	if (!i && sw->type == SW_ID_3DP) {					/* 3D Pro can be in analog mode */
+-		mdelay(3 * SW_TIMEOUT);
+-		sw_init_digital(sw->gameport);
+-	}
+-
+-	mdelay(SW_TIMEOUT);
+-	i = sw_read_packet(sw->gameport, buf, SW_LENGTH, 0);			/* Read normal data packet */
+-	mdelay(SW_TIMEOUT);
+-	sw_read_packet(sw->gameport, buf, SW_LENGTH, i);			/* Read ID packet, this initializes the stick */
+-
+-	sw->fail = SW_FAIL;
+-
+-	return -1;
+-}
+-
+-static void sw_poll(struct gameport *gameport)
+-{
+-	struct sw *sw = gameport_get_drvdata(gameport);
+-
+-	sw->reads++;
+-	if (sw_read(sw))
+-		sw->bads++;
+-}
+-
+-static int sw_open(struct input_dev *dev)
+-{
+-	struct sw *sw = input_get_drvdata(dev);
+-
+-	gameport_start_polling(sw->gameport);
+-	return 0;
+-}
+-
+-static void sw_close(struct input_dev *dev)
+-{
+-	struct sw *sw = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(sw->gameport);
+-}
+-
+-/*
+- * sw_print_packet() prints the contents of a SideWinder packet.
+- */
+-
+-static void sw_print_packet(char *name, int length, unsigned char *buf, char bits)
+-{
+-	int i;
+-
+-	printk(KERN_INFO "sidewinder.c: %s packet, %d bits. [", name, length);
+-	for (i = (((length + 3) >> 2) - 1); i >= 0; i--)
+-		printk("%x", (int)sw_get_bits(buf, i << 2, 4, bits));
+-	printk("]\n");
+-}
+-
+-/*
+- * sw_3dp_id() translates the 3DP id into a human legible string.
+- * Unfortunately I don't know how to do this for the other SW types.
+- */
+-
+-static void sw_3dp_id(unsigned char *buf, char *comment, size_t size)
+-{
+-	int i;
+-	char pnp[8], rev[9];
+-
+-	for (i = 0; i < 7; i++)						/* ASCII PnP ID */
+-		pnp[i] = sw_get_bits(buf, 24+8*i, 8, 1);
+-
+-	for (i = 0; i < 8; i++)						/* ASCII firmware revision */
+-		rev[i] = sw_get_bits(buf, 88+8*i, 8, 1);
+-
+-	pnp[7] = rev[8] = 0;
+-
+-	snprintf(comment, size, " [PnP %d.%02d id %s rev %s]",
+-		(int) ((sw_get_bits(buf, 8, 6, 1) << 6) |		/* Two 6-bit values */
+-			sw_get_bits(buf, 16, 6, 1)) / 100,
+-		(int) ((sw_get_bits(buf, 8, 6, 1) << 6) |
+-			sw_get_bits(buf, 16, 6, 1)) % 100,
+-		 pnp, rev);
+-}
+-
+-/*
+- * sw_guess_mode() checks the upper two button bits for toggling -
+- * indication of that the joystick is in 3-bit mode. This is documented
+- * behavior for 3DP ID packet, and for example the FSP does this in
+- * normal packets instead. Fun ...
+- */
+-
+-static int sw_guess_mode(unsigned char *buf, int len)
+-{
+-	int i;
+-	unsigned char xor = 0;
+-
+-	for (i = 1; i < len; i++)
+-		xor |= (buf[i - 1] ^ buf[i]) & 6;
+-
+-	return !!xor * 2 + 1;
+-}
+-
+-/*
+- * sw_connect() probes for SideWinder type joysticks.
+- */
+-
+-static int sw_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	struct sw *sw;
+-	struct input_dev *input_dev;
+-	int i, j, k, l;
+-	int err = 0;
+-	unsigned char *buf = NULL;	/* [SW_LENGTH] */
+-	unsigned char *idbuf = NULL;	/* [SW_LENGTH] */
+-	unsigned char m = 1;
+-	char comment[40];
+-
+-	comment[0] = 0;
+-
+-	sw = kzalloc_obj(*sw);
+-	buf = kmalloc(SW_LENGTH, GFP_KERNEL);
+-	idbuf = kmalloc(SW_LENGTH, GFP_KERNEL);
+-	if (!sw || !buf || !idbuf) {
+-		err = -ENOMEM;
+-		goto fail1;
+-	}
+-
+-	sw->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, sw);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	dbg("Init 0: Opened %s, io %#x, speed %d",
+-		gameport->phys, gameport->io, gameport->speed);
+-
+-	i = sw_read_packet(gameport, buf, SW_LENGTH, 0);		/* Read normal packet */
+-	msleep(SW_TIMEOUT);
+-	dbg("Init 1: Mode %d. Length %d.", m , i);
+-
+-	if (!i) {							/* No data. 3d Pro analog mode? */
+-		sw_init_digital(gameport);				/* Switch to digital */
+-		msleep(SW_TIMEOUT);
+-		i = sw_read_packet(gameport, buf, SW_LENGTH, 0);	/* Retry reading packet */
+-		msleep(SW_TIMEOUT);
+-		dbg("Init 1b: Length %d.", i);
+-		if (!i) {						/* No data -> FAIL */
+-			err = -ENODEV;
+-			goto fail2;
+-		}
+-	}
+-
+-	j = sw_read_packet(gameport, idbuf, SW_LENGTH, i);		/* Read ID. This initializes the stick */
+-	m |= sw_guess_mode(idbuf, j);					/* ID packet should carry mode info [3DP] */
+-	dbg("Init 2: Mode %d. ID Length %d.", m, j);
+-
+-	if (j <= 0) {							/* Read ID failed. Happens in 1-bit mode on PP */
+-		msleep(SW_TIMEOUT);
+-		i = sw_read_packet(gameport, buf, SW_LENGTH, 0);	/* Retry reading packet */
+-		m |= sw_guess_mode(buf, i);
+-		dbg("Init 2b: Mode %d. Length %d.", m, i);
+-		if (!i) {
+-			err = -ENODEV;
+-			goto fail2;
+-		}
+-		msleep(SW_TIMEOUT);
+-		j = sw_read_packet(gameport, idbuf, SW_LENGTH, i);	/* Retry reading ID */
+-		dbg("Init 2c: ID Length %d.", j);
+-	}
+-
+-	sw->type = -1;
+-	k = SW_FAIL;							/* Try SW_FAIL times */
+-	l = 0;
+-
+-	do {
+-		k--;
+-		msleep(SW_TIMEOUT);
+-		i = sw_read_packet(gameport, buf, SW_LENGTH, 0);	/* Read data packet */
+-		dbg("Init 3: Mode %d. Length %d. Last %d. Tries %d.", m, i, l, k);
+-
+-		if (i > l) {						/* Longer? As we can only lose bits, it makes */
+-									/* no sense to try detection for a packet shorter */
+-			l = i;						/* than the previous one */
+-
+-			sw->number = 1;
+-			sw->gameport = gameport;
+-			sw->length = i;
+-			sw->bits = m;
+-
+-			dbg("Init 3a: Case %d.\n", i * m);
+-
+-			switch (i * m) {
+-				case 60:
+-					sw->number++;
+-					fallthrough;
+-				case 45:				/* Ambiguous packet length */
+-					if (j <= 40) {			/* ID length less or eq 40 -> FSP */
+-					fallthrough;
+-				case 43:
+-						sw->type = SW_ID_FSP;
+-						break;
+-					}
+-					sw->number++;
+-					fallthrough;
+-				case 30:
+-					sw->number++;
+-					fallthrough;
+-				case 15:
+-					sw->type = SW_ID_GP;
+-					break;
+-				case 33:
+-				case 31:
+-					sw->type = SW_ID_FFW;
+-					break;
+-				case 48:				/* Ambiguous */
+-					if (j == 14) {			/* ID length 14*3 -> FFP */
+-						sw->type = SW_ID_FFP;
+-						sprintf(comment, " [AC %s]", str_off_on(sw_get_bits(idbuf,38,1,3)));
+-					} else
+-						sw->type = SW_ID_PP;
+-					break;
+-				case 66:
+-					sw->bits = 3;
+-					fallthrough;
+-				case 198:
+-					sw->length = 22;
+-					fallthrough;
+-				case 64:
+-					sw->type = SW_ID_3DP;
+-					if (j == 160)
+-						sw_3dp_id(idbuf, comment, sizeof(comment));
+-					break;
+-			}
+-		}
+-
+-	} while (k && sw->type == -1);
+-
+-	if (sw->type == -1) {
+-		printk(KERN_WARNING "sidewinder.c: unknown joystick device detected "
+-			"on %s, contact <vojtech@ucw.cz>\n", gameport->phys);
+-		sw_print_packet("ID", j * 3, idbuf, 3);
+-		sw_print_packet("Data", i * m, buf, m);
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-#ifdef SW_DEBUG
+-	sw_print_packet("ID", j * 3, idbuf, 3);
+-	sw_print_packet("Data", i * m, buf, m);
+-#endif
+-
+-	gameport_set_poll_handler(gameport, sw_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	k = i;
+-	l = j;
+-
+-	for (i = 0; i < sw->number; i++) {
+-		int bits, code;
+-
+-		snprintf(sw->name, sizeof(sw->name),
+-			 "Microsoft SideWinder %s", sw_name[sw->type]);
+-		snprintf(sw->phys[i], sizeof(sw->phys[i]),
+-			 "%s/input%d", gameport->phys, i);
+-
+-		sw->dev[i] = input_dev = input_allocate_device();
+-		if (!input_dev) {
+-			err = -ENOMEM;
+-			goto fail3;
+-		}
+-
+-		input_dev->name = sw->name;
+-		input_dev->phys = sw->phys[i];
+-		input_dev->id.bustype = BUS_GAMEPORT;
+-		input_dev->id.vendor = GAMEPORT_ID_VENDOR_MICROSOFT;
+-		input_dev->id.product = sw->type;
+-		input_dev->id.version = 0x0100;
+-		input_dev->dev.parent = &gameport->dev;
+-
+-		input_set_drvdata(input_dev, sw);
+-
+-		input_dev->open = sw_open;
+-		input_dev->close = sw_close;
+-
+-		input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-		for (j = 0; (bits = sw_bit[sw->type][j]); j++) {
+-			int min, max, fuzz, flat;
+-
+-			code = sw_abs[sw->type][j];
+-			min = bits == 1 ? -1 : 0;
+-			max = (1 << bits) - 1;
+-			fuzz = (bits >> 1) >= 2 ? 1 << ((bits >> 1) - 2) : 0;
+-			flat = code == ABS_THROTTLE || bits < 5 ?
+-				0 : 1 << (bits - 5);
+-
+-			input_set_abs_params(input_dev, code,
+-					     min, max, fuzz, flat);
+-		}
+-
+-		for (j = 0; (code = sw_btn[sw->type][j]); j++)
+-			__set_bit(code, input_dev->keybit);
+-
+-		dbg("%s%s [%d-bit id %d data %d]\n", sw->name, comment, m, l, k);
+-
+-		err = input_register_device(sw->dev[i]);
+-		if (err)
+-			goto fail4;
+-	}
+-
+- out:	kfree(buf);
+-	kfree(idbuf);
+-
+-	return err;
+-
+- fail4:	input_free_device(sw->dev[i]);
+- fail3:	while (--i >= 0)
+-		input_unregister_device(sw->dev[i]);
+- fail2:	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	kfree(sw);
+-	goto out;
+-}
+-
+-static void sw_disconnect(struct gameport *gameport)
+-{
+-	struct sw *sw = gameport_get_drvdata(gameport);
+-	int i;
+-
+-	for (i = 0; i < sw->number; i++)
+-		input_unregister_device(sw->dev[i]);
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(sw);
+-}
+-
+-static struct gameport_driver sw_drv = {
+-	.driver		= {
+-		.name	= "sidewinder",
+-		.owner	= THIS_MODULE,
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= sw_connect,
+-	.disconnect	= sw_disconnect,
+-};
+-
+-module_gameport_driver(sw_drv);
+diff --git a/drivers/input/joystick/tmdc.c b/drivers/input/joystick/tmdc.c
+deleted file mode 100644
+index d419f41e62ac..000000000000
+--- a/drivers/input/joystick/tmdc.c
++++ /dev/null
+@@ -1,420 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Copyright (c) 1998-2001 Vojtech Pavlik
+- *
+- *   Based on the work of:
+- *	Trystan Larey-Williams
+- */
+-
+-/*
+- * ThrustMaster DirectConnect (BSP) joystick family driver for Linux
+- */
+-
+-#include <linux/delay.h>
+-#include <linux/kernel.h>
+-#include <linux/slab.h>
+-#include <linux/module.h>
+-#include <linux/gameport.h>
+-#include <linux/input.h>
+-#include <linux/jiffies.h>
+-
+-#define DRIVER_DESC	"ThrustMaster DirectConnect joystick driver"
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION(DRIVER_DESC);
+-MODULE_LICENSE("GPL");
+-
+-#define TMDC_MAX_START		600	/* 600 us */
+-#define TMDC_MAX_STROBE		60	/* 60 us */
+-#define TMDC_MAX_LENGTH		13
+-
+-#define TMDC_MODE_M3DI		1
+-#define TMDC_MODE_3DRP		3
+-#define TMDC_MODE_AT		4
+-#define TMDC_MODE_FM		8
+-#define TMDC_MODE_FGP		163
+-
+-#define TMDC_BYTE_ID		10
+-#define TMDC_BYTE_REV		11
+-#define TMDC_BYTE_DEF		12
+-
+-#define TMDC_ABS		7
+-#define TMDC_ABS_HAT		4
+-#define TMDC_BTN		16
+-
+-static const unsigned char tmdc_byte_a[16] = { 0, 1, 3, 4, 6, 7 };
+-static const unsigned char tmdc_byte_d[16] = { 2, 5, 8, 9 };
+-
+-static const signed char tmdc_abs[TMDC_ABS] =
+-	{ ABS_X, ABS_Y, ABS_RUDDER, ABS_THROTTLE, ABS_RX, ABS_RY, ABS_RZ };
+-static const signed char tmdc_abs_hat[TMDC_ABS_HAT] =
+-	{ ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y };
+-static const signed char tmdc_abs_at[TMDC_ABS] =
+-	{ ABS_X, ABS_Y, ABS_RUDDER, -1, ABS_THROTTLE };
+-static const signed char tmdc_abs_fm[TMDC_ABS] =
+-	{ ABS_RX, ABS_RY, ABS_X, ABS_Y };
+-
+-static const short tmdc_btn_pad[TMDC_BTN] =
+-	{ BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z, BTN_START, BTN_SELECT, BTN_TL, BTN_TR };
+-static const short tmdc_btn_joy[TMDC_BTN] =
+-	{ BTN_TRIGGER, BTN_THUMB, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2, BTN_THUMB2, BTN_PINKIE,
+-	  BTN_BASE3, BTN_BASE4, BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z };
+-static const short tmdc_btn_fm[TMDC_BTN] =
+-        { BTN_TRIGGER, BTN_C, BTN_B, BTN_A, BTN_THUMB, BTN_X, BTN_Y, BTN_Z, BTN_TOP, BTN_TOP2 };
+-static const short tmdc_btn_at[TMDC_BTN] =
+-        { BTN_TRIGGER, BTN_THUMB2, BTN_PINKIE, BTN_THUMB, BTN_BASE6, BTN_BASE5, BTN_BASE4,
+-          BTN_BASE3, BTN_BASE2, BTN_BASE };
+-
+-static const struct {
+-        int x;
+-        int y;
+-} tmdc_hat_to_axis[] = {{ 0, 0}, { 1, 0}, { 0,-1}, {-1, 0}, { 0, 1}};
+-
+-static const struct tmdc_model {
+-	unsigned char id;
+-	const char *name;
+-	char abs;
+-	char hats;
+-	char btnc[4];
+-	char btno[4];
+-	const signed char *axes;
+-	const short *buttons;
+-} tmdc_models[] = {
+-	{   1, "ThrustMaster Millennium 3D Inceptor",	  6, 2, { 4, 2 }, { 4, 6 }, tmdc_abs, tmdc_btn_joy },
+-	{   3, "ThrustMaster Rage 3D Gamepad",		  2, 0, { 8, 2 }, { 0, 0 }, tmdc_abs, tmdc_btn_pad },
+-	{   4, "ThrustMaster Attack Throttle",		  5, 2, { 4, 6 }, { 4, 2 }, tmdc_abs_at, tmdc_btn_at },
+-	{   8, "ThrustMaster FragMaster",		  4, 0, { 8, 2 }, { 0, 0 }, tmdc_abs_fm, tmdc_btn_fm },
+-	{ 163, "Thrustmaster Fusion GamePad",		  2, 0, { 8, 2 }, { 0, 0 }, tmdc_abs, tmdc_btn_pad },
+-	{   0, "Unknown %d-axis, %d-button TM device %d", 0, 0, { 0, 0 }, { 0, 0 }, tmdc_abs, tmdc_btn_joy }
+-};
+-
+-
+-struct tmdc_port {
+-	struct input_dev *dev;
+-	char name[64];
+-	char phys[32];
+-	int mode;
+-	const signed char *abs;
+-	const short *btn;
+-	unsigned char absc;
+-	unsigned char btnc[4];
+-	unsigned char btno[4];
+-};
+-
+-struct tmdc {
+-	struct gameport *gameport;
+-	struct tmdc_port *port[2];
+-#if 0
+-	struct input_dev *dev[2];
+-	char name[2][64];
+-	char phys[2][32];
+-	int mode[2];
+-	signed char *abs[2];
+-	short *btn[2];
+-	unsigned char absc[2];
+-	unsigned char btnc[2][4];
+-	unsigned char btno[2][4];
+-#endif
+-	int reads;
+-	int bads;
+-	unsigned char exists;
+-};
+-
+-/*
+- * tmdc_read_packet() reads a ThrustMaster packet.
+- */
+-
+-static int tmdc_read_packet(struct gameport *gameport, unsigned char data[2][TMDC_MAX_LENGTH])
+-{
+-	unsigned char u, v, w, x;
+-	unsigned long flags;
+-	int i[2], j[2], t[2], p, k;
+-
+-	p = gameport_time(gameport, TMDC_MAX_STROBE);
+-
+-	for (k = 0; k < 2; k++) {
+-		t[k] = gameport_time(gameport, TMDC_MAX_START);
+-		i[k] = j[k] = 0;
+-	}
+-
+-	local_irq_save(flags);
+-	gameport_trigger(gameport);
+-
+-	w = gameport_read(gameport) >> 4;
+-
+-	do {
+-		x = w;
+-		w = gameport_read(gameport) >> 4;
+-
+-		for (k = 0, v = w, u = x; k < 2; k++, v >>= 2, u >>= 2) {
+-			if (~v & u & 2) {
+-				if (t[k] <= 0 || i[k] >= TMDC_MAX_LENGTH) continue;
+-				t[k] = p;
+-				if (j[k] == 0) {				 /* Start bit */
+-					if (~v & 1) t[k] = 0;
+-					data[k][i[k]] = 0; j[k]++; continue;
+-				}
+-				if (j[k] == 9) {				/* Stop bit */
+-					if (v & 1) t[k] = 0;
+-					j[k] = 0; i[k]++; continue;
+-				}
+-				data[k][i[k]] |= (~v & 1) << (j[k]++ - 1);	/* Data bit */
+-			}
+-			t[k]--;
+-		}
+-	} while (t[0] > 0 || t[1] > 0);
+-
+-	local_irq_restore(flags);
+-
+-	return (i[0] == TMDC_MAX_LENGTH) | ((i[1] == TMDC_MAX_LENGTH) << 1);
+-}
+-
+-static int tmdc_parse_packet(struct tmdc_port *port, unsigned char *data)
+-{
+-	int i, k, l;
+-
+-	if (data[TMDC_BYTE_ID] != port->mode)
+-		return -1;
+-
+-	for (i = 0; i < port->absc; i++) {
+-		if (port->abs[i] < 0)
+-			return 0;
+-
+-		input_report_abs(port->dev, port->abs[i], data[tmdc_byte_a[i]]);
+-	}
+-
+-	switch (port->mode) {
+-
+-		case TMDC_MODE_M3DI:
+-
+-			i = tmdc_byte_d[0];
+-			input_report_abs(port->dev, ABS_HAT0X, ((data[i] >> 3) & 1) - ((data[i] >> 1) & 1));
+-			input_report_abs(port->dev, ABS_HAT0Y, ((data[i] >> 2) & 1) - ( data[i]       & 1));
+-			break;
+-
+-		case TMDC_MODE_AT:
+-
+-			i = tmdc_byte_a[3];
+-			input_report_abs(port->dev, ABS_HAT0X, tmdc_hat_to_axis[(data[i] - 141) / 25].x);
+-			input_report_abs(port->dev, ABS_HAT0Y, tmdc_hat_to_axis[(data[i] - 141) / 25].y);
+-			break;
+-
+-	}
+-
+-	for (k = l = 0; k < 4; k++) {
+-		for (i = 0; i < port->btnc[k]; i++)
+-			input_report_key(port->dev, port->btn[i + l],
+-				((data[tmdc_byte_d[k]] >> (i + port->btno[k])) & 1));
+-		l += port->btnc[k];
+-	}
+-
+-	input_sync(port->dev);
+-
+-	return 0;
+-}
+-
+-/*
+- * tmdc_poll() reads and analyzes ThrustMaster joystick data.
+- */
+-
+-static void tmdc_poll(struct gameport *gameport)
+-{
+-	unsigned char data[2][TMDC_MAX_LENGTH];
+-	struct tmdc *tmdc = gameport_get_drvdata(gameport);
+-	unsigned char r, bad = 0;
+-	int i;
+-
+-	tmdc->reads++;
+-
+-	if ((r = tmdc_read_packet(tmdc->gameport, data)) != tmdc->exists)
+-		bad = 1;
+-	else {
+-		for (i = 0; i < 2; i++) {
+-			if (r & (1 << i) & tmdc->exists) {
+-
+-				if (tmdc_parse_packet(tmdc->port[i], data[i]))
+-					bad = 1;
+-			}
+-		}
+-	}
+-
+-	tmdc->bads += bad;
+-}
+-
+-static int tmdc_open(struct input_dev *dev)
+-{
+-	struct tmdc *tmdc = input_get_drvdata(dev);
+-
+-	gameport_start_polling(tmdc->gameport);
+-	return 0;
+-}
+-
+-static void tmdc_close(struct input_dev *dev)
+-{
+-	struct tmdc *tmdc = input_get_drvdata(dev);
+-
+-	gameport_stop_polling(tmdc->gameport);
+-}
+-
+-static int tmdc_setup_port(struct tmdc *tmdc, int idx, unsigned char *data)
+-{
+-	const struct tmdc_model *model;
+-	struct tmdc_port *port;
+-	struct input_dev *input_dev;
+-	int i, j, b = 0;
+-	int err;
+-
+-	tmdc->port[idx] = port = kzalloc_obj(struct tmdc_port);
+-	input_dev = input_allocate_device();
+-	if (!port || !input_dev) {
+-		err = -ENOMEM;
+-		goto fail;
+-	}
+-
+-	port->mode = data[TMDC_BYTE_ID];
+-
+-	for (model = tmdc_models; model->id && model->id != port->mode; model++)
+-		/* empty */;
+-
+-	port->abs = model->axes;
+-	port->btn = model->buttons;
+-
+-	if (!model->id) {
+-		port->absc = data[TMDC_BYTE_DEF] >> 4;
+-		for (i = 0; i < 4; i++)
+-			port->btnc[i] = i < (data[TMDC_BYTE_DEF] & 0xf) ? 8 : 0;
+-	} else {
+-		port->absc = model->abs;
+-		for (i = 0; i < 4; i++)
+-			port->btnc[i] = model->btnc[i];
+-	}
+-
+-	for (i = 0; i < 4; i++)
+-		port->btno[i] = model->btno[i];
+-
+-	snprintf(port->name, sizeof(port->name), model->name,
+-		 port->absc, (data[TMDC_BYTE_DEF] & 0xf) << 3, port->mode);
+-	snprintf(port->phys, sizeof(port->phys), "%s/input%d", tmdc->gameport->phys, i);
+-
+-	port->dev = input_dev;
+-
+-	input_dev->name = port->name;
+-	input_dev->phys = port->phys;
+-	input_dev->id.bustype = BUS_GAMEPORT;
+-	input_dev->id.vendor = GAMEPORT_ID_VENDOR_THRUSTMASTER;
+-	input_dev->id.product = model->id;
+-	input_dev->id.version = 0x0100;
+-	input_dev->dev.parent = &tmdc->gameport->dev;
+-
+-	input_set_drvdata(input_dev, tmdc);
+-
+-	input_dev->open = tmdc_open;
+-	input_dev->close = tmdc_close;
+-
+-	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
+-
+-	for (i = 0; i < port->absc && i < TMDC_ABS; i++)
+-		if (port->abs[i] >= 0)
+-			input_set_abs_params(input_dev, port->abs[i], 8, 248, 2, 4);
+-
+-	for (i = 0; i < model->hats && i < TMDC_ABS_HAT; i++)
+-		input_set_abs_params(input_dev, tmdc_abs_hat[i], -1, 1, 0, 0);
+-
+-	for (i = 0; i < 4; i++) {
+-		for (j = 0; j < port->btnc[i] && j < TMDC_BTN; j++)
+-			set_bit(port->btn[j + b], input_dev->keybit);
+-		b += port->btnc[i];
+-	}
+-
+-	err = input_register_device(port->dev);
+-	if (err)
+-		goto fail;
+-
+-	return 0;
+-
+- fail:	input_free_device(input_dev);
+-	kfree(port);
+-	return err;
+-}
+-
+-/*
+- * tmdc_probe() probes for ThrustMaster type joysticks.
+- */
+-
+-static int tmdc_connect(struct gameport *gameport, struct gameport_driver *drv)
+-{
+-	unsigned char data[2][TMDC_MAX_LENGTH];
+-	struct tmdc *tmdc;
+-	int i;
+-	int err;
+-
+-	tmdc = kzalloc_obj(*tmdc);
+-	if (!tmdc)
+-		return -ENOMEM;
+-
+-	tmdc->gameport = gameport;
+-
+-	gameport_set_drvdata(gameport, tmdc);
+-
+-	err = gameport_open(gameport, drv, GAMEPORT_MODE_RAW);
+-	if (err)
+-		goto fail1;
+-
+-	if (!(tmdc->exists = tmdc_read_packet(gameport, data))) {
+-		err = -ENODEV;
+-		goto fail2;
+-	}
+-
+-	gameport_set_poll_handler(gameport, tmdc_poll);
+-	gameport_set_poll_interval(gameport, 20);
+-
+-	for (i = 0; i < 2; i++) {
+-		if (tmdc->exists & (1 << i)) {
+-
+-			err = tmdc_setup_port(tmdc, i, data[i]);
+-			if (err)
+-				goto fail3;
+-		}
+-	}
+-
+-	return 0;
+-
+- fail3: while (--i >= 0) {
+-		if (tmdc->port[i]) {
+-			input_unregister_device(tmdc->port[i]->dev);
+-			kfree(tmdc->port[i]);
+-		}
+-	}
+- fail2:	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
+-	kfree(tmdc);
+-	return err;
+-}
+-
+-static void tmdc_disconnect(struct gameport *gameport)
+-{
+-	struct tmdc *tmdc = gameport_get_drvdata(gameport);
+-	int i;
+-
+-	for (i = 0; i < 2; i++) {
+-		if (tmdc->port[i]) {
+-			input_unregister_device(tmdc->port[i]->dev);
+-			kfree(tmdc->port[i]);
+-		}
+-	}
+-	gameport_close(gameport);
+-	gameport_set_drvdata(gameport, NULL);
+-	kfree(tmdc);
+-}
+-
+-static struct gameport_driver tmdc_drv = {
+-	.driver		= {
+-		.name	= "tmdc",
+-		.owner	= THIS_MODULE,
+-	},
+-	.description	= DRIVER_DESC,
+-	.connect	= tmdc_connect,
+-	.disconnect	= tmdc_disconnect,
+-};
+-
+-module_gameport_driver(tmdc_drv);
 -- 
 2.43.0
 
