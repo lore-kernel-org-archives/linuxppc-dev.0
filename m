@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63470606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:03:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CE4606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4mXySjZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2rgvCcY
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhq61zzhz3byl;
-	Sat, 12 Dec 2026 21:03:46 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1242"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069826;
-	cv=none; b=EzWrfI6Q9B2Wz/6JwTV1x0cX9iEDOrG/T7YZSWcYCIJq51g9phXz95QIOM3T2+TpOO7SOZSIBqIyA7OvtH5+tYV5LE2IItIfognkZy/Q1RMLBntwgjXEQs+TQRS7GNHze1KkSONdLygonNE3DjXjIf2AkODigO2KTfCvH+FS7Q2YhJOIcZLCK7LulUfliyRv67rZKM3ep8KoBrXfTurbAT4YCY6Zg3oqrJJmBX3p6oj61A0R4/GuCRO6dmpHuBeFYJoUqommqWIeYe3OWG1YMjG8nUI3PKz0Z5TyMnFMTim73/rmysW/uWPehUqCpj5MjDY3cn24zp+/59RfWM/cXQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhqG3FwRz3c1C;
+	Sat, 12 Dec 2026 21:03:54 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1341"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069834;
+	cv=none; b=ZFaW+Bk/pJasC1EVaABOphNHFGvYnpk505GgqR353Mp6mmkobxSSJLAGXa7T7CvMXzadJUDOQAI6ZC4zBmsrcYpfMRsa6/V7eqJV1JtFmp1q6gpSwTndCONwHlMecWFJf3c+ioUume18CCPEIGDaoDgZXh1zdjXaTi2oNyXJ9xBT14n/J1OQWPx3cmJeb0nuxd7yPVLbaErlFmMDtaBIU1jymKCVbuKHUhhQTraakY0SbfgLyMfGvrjnwpaW+bGBOZB3fzXje5S7N7gOjXm1CUHBnyhJ+k2COKwJWQdsCiKKPF4kFzuCywJIBTuGEc7X8varmnzmcZ5ON6r9dZXmag==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797069826; c=relaxed/relaxed;
-	bh=IaRgIAkfq2hoxnX+KJG0eXAB3YErflWOi2o9nJjNnYs=;
+	t=1797069834; c=relaxed/relaxed;
+	bh=yLg/GBqrEjB2+Q0Ofw/bCKNJMmXPECgxSUK0EKH9M00=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=NfVt04Uy5Y7wf/43OD3lO5m2OYZObR82eRZKXWUUoqEDXXT9aQ/xq6s3HCHKxP+6/RUxZrXX2IfMXKiRl+8W/2osGKXi44kgb0RaTB17XgQ+ANRL4ArVAaCwahn42BJZXSOb8xvdWzET1nvPp9XdOn8ZFSrEqaaiK3Y1+TXJ9uQSzV20ZQbhe+YsfL9ebHPoptZbEE3wTD2rzpi/zWN/UMuG09G6DZ0Tm9JgLVzkHUNiaxVuTd5Q4FtQZ2ZY38zo4WKB2CL4crXl3sQg+NAucKI/yKkbHaGNbkPm62cIrXrEeIz8Wz+mhDFJ2P8MRkQWBG7qX9mFvZYHAZ3UG2PR9Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4mXySjZ; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1242; helo=mail-dl1-x1242.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=N7XUh2ZTBRLSN230+ZsIS0we9De2qD5w175Ras7/H7PaeTPZkXK1R65gPuG6Jok1+ymtodqvwR63Na0SFLH0YI4Ef/NLJbVXH/YRVxSgWYDWX7bSVsfKg/dUqwG1YHvxrEkbRFGWDsIES8jzDPteF1ct+yJePSaMAxZCecS/il14p9czuWb6E20SrczweJWwaP1hRR7waSiS8F/rM6u2zPscIRVm5gtgrLZ6fMdxd8Vu4RBYBmyMiGN7ZYLDHwPQYR2DKob5Hil/P40dZK7/MkAwXa9d3J+/sHas04fXxKHWhgjnGh/ijSiGu2TvVin5jhB0a75m7jTWgpC5rpgzMQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2rgvCcY; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1341; helo=mail-dy1-x1341.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4mXySjZ;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2rgvCcY;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1242; helo=mail-dl1-x1242.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1242.google.com (mail-dl1-x1242.google.com [IPv6:2607:f8b0:4864:20::1242])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1341; helo=mail-dy1-x1341.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1341.google.com (mail-dy1-x1341.google.com [IPv6:2607:f8b0:4864:20::1341])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhq54cswz3by2
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:03:45 +1100 (AEDT)
-Received: by mail-dl1-x1242.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1079688c88.1
-        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:03:45 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhqF5yM9z3c1B
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:03:53 +1100 (AEDT)
+Received: by mail-dy1-x1341.google.com with SMTP id 5a478bee46e88-387609bc451so1364123eec.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:03:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069823; x=1797674623; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797069832; x=1797674632; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IaRgIAkfq2hoxnX+KJG0eXAB3YErflWOi2o9nJjNnYs=;
-        b=D4mXySjZcfV+LRZezoQSNfaff77q6r5h4Hcrg6ZAcpLrNF/pZdYtgjlGwsDhoAL5+Y
-         WdrYesf6K/soLsEVoP2TdFoRPSWEXmClWNfq4YSnudQ9jvbL3e8hmtvxSxvx0n7GEwvD
-         brA/PaBjVZNofWtFjXllg2SVUonHMlMxoQQveVzteMR0Ou8J7jMh+bGLgKS31wzrhZ/f
-         h11Vn95dM5L903KQBkk/2/Pt7EGyaBNbFcXCEFqWyF+eVBbz+kD3h4vXlEA0zDjaYJ2G
-         wxT7oo75UbNBwbCMuDb4B3xRJL3zE5UzVnnO9otPOTMnELJZUf6Cwakd37How06nOVlx
-         9MWQ==
+        bh=yLg/GBqrEjB2+Q0Ofw/bCKNJMmXPECgxSUK0EKH9M00=;
+        b=b2rgvCcYmMgosllC7Mjpak7E9hy6i7E7gu5xd9L7mvLOTzvV/76RPXppT14czA1Noz
+         Sen1v/fdEVRlbNXla9bsP2iWUpm83MG/GFmEoRR/i5lX/zVgWyZvXwyQIdSS6npjludG
+         QY2y2Ked5Cm6NO5O6mC7GM8g3aBOypoU60Im6KrJDb+3d0/pfyHYD10P2xCO+e7H3Lqk
+         tGmZarCw4j8G43tisxdZd6pUZ7LXrm7hac7OPUfINEmDCWv4ek8KmYmtwEaQGda9SS0r
+         v0yxNEKoPxmVTvOETlwFBcmn4N56W8NeYQPn2NP6ufsucxbn7aHCRvKZlllAA+sGvmEo
+         ujDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069823; x=1797674623;
+        d=1e100.net; s=20260707; t=1797069832; x=1797674632;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IaRgIAkfq2hoxnX+KJG0eXAB3YErflWOi2o9nJjNnYs=;
-        b=YL7R3lcHEItpfev3LYpwjkswr5k028CgW62GfemHBcVSWoAP882ocxfFYpWWU3IbLF
-         GGzzwkD6T7JOVPxyIxF1ihyw/hUN6K3/K5YRsDyGRNizLQrIxKIN0wIVuyW8N2K7GRZC
-         gDad2J4abSFhpcweWcN5xfMm5Lzhfi/DowWOr3lsZ5hr7vT7sE1nlQMOKXK6iYmAbAPF
-         eb9Q9FV8uhGZ9siqD2okCfaRRX4gKmAn/RdPhyROSkcuAhjiif/zSMkNF9Aj6B3j01va
-         ejytNWyVY9I2dnpokF43yLoN3Ck2YXoollOHhE8Xrw7YZBMkFJsT8guxMQm3RJOcAfrB
-         OUsA==
-X-Forwarded-Encrypted: i=1; AL+hErH6fP+ck2hHndXoMZfGAuH5c/1QqtSAABZKJNflrDQCrB5r+U5z8ZGqCDqhpF9OMbIzSbQ37wOtC2xI1og=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z95pHa0Dlzk1oV7AsDcc0lVLKucag++j5RrVmybBlzCWuH10E73
-	YDeJiM4C066afMzaD4XyASKCjO/sCgtW71Pk18C6fa+nROraI4jGYsPk
-X-Gm-Gg: AZFdTZeoLd7Zkss8iHMoazQwKbE8GzBnmPQcyX54M/SqMGidrBYciSrDGK7jU6nWZi0
-	7HIdpTA3eHLj+F7BPbuPPOqcxEok0zr3XDvMw2pcp/HqgRVDh9yn2y6vRGIbRnC0/+HGFTQKHzt
-	CqKvsR836e/EbuRk9Qm7UDuhClQLzAOmb9rk8x+ioS4jRm8Og9ut8g4fJJ1aIdbOGVnd+H+M2dw
-	J9cpqRGVzHxMHOKIqDD+P6CKVHmQcKQYcw8e5j03q1vl7jpHj4/3V2l7uB1G7vt7LbIa0ixQ3Kt
-	ki8hqHx4q8BF8vvjU7mNj6pZLsZPKOkEGtwDXKhDIdn1In13F9VbXTKE6VHHeiv0N17xgTid7Su
-	BWcVt1VBqkRYHXn2VxDpY15nkY8v3jk6TUHx7ByHRfCE4Vueyt52/h1w45BWimoTo3Wxz+6+49X
-	Z1v2L9ndUaxGYhjZXbUhXUXh0xbpwpXfnicDp2C73GF04LaWt7cEhx6eD668XB4HQx6jlOKVA8X
-	mL/UL3TIDJTJcGBeSoHZgUJnAJOOOkJP5685HEwoFbgbMlAMJNMYZOnwdUTmeS4NKBIBNDVDl7J
-	XwNK0uxnqTOpIUq02b9y+ojMHy4CQnuxrXUk4pPmKkd7ut8ttsVEUOJgLOqVP+OyP0IhY2d0fEb
-	Q0S5KqYWnEVcYGg6c1bkX8qHiS/dD4lsFJFjDh5+9HMeP0eWmBTCwZ92Yz6B85uThKa5QaPCKXC
-	03kIqBXHkOAH4/ojhdxtE=
-X-Received: by 2002:a05:701b:450e:10b0:1b2:459d:331f with SMTP id a92af1059eb24-1b62115a45cmr1094629c88.16.1797069823362;
-        Sat, 12 Dec 2026 02:03:43 -0800 (PST)
+        bh=yLg/GBqrEjB2+Q0Ofw/bCKNJMmXPECgxSUK0EKH9M00=;
+        b=xqpEjBgb/OS4W0LKuv4YTJOtUqb1CK5G1akwA+2QTupkFJICdx8cIA47h9OL+1njE6
+         Jab1KA7hK4jGjZLhdjsN6N0vL6S9TDA3ZodCjOYv0vuWw8uD1LzST6ETndCX17D5zgI7
+         /6dcq23y34JFaZwbGRZbvH0eSfg1d0AeCTGBS2qFI19ESAdEuellSxO9iJBACZIJJdI3
+         7DTQFIYGdyhf9dbx44O1lN7h2Jo0r8O4U0i2niX2ii5xURRN0CgZ/3UeoxwAQRF3JgLW
+         DBmy3oBl03STXypBRLAcMEtGDK89L/+lkHb3Fphwsq1SrMWxeIycM7zogAL1tEH0SKX9
+         NuQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVuYWgujgqDjUCa6euuWBtk+EI7Wty8uBgmIr7KsUFHDML6TQdUqnd4FNoDC00gcQdkXtXuTsKvqMlDlk=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z8apeihnRgooVetwvIgpmzq3/p6cgYZLsLmGW/2IllAbeFd/WY6
+	R2I3wlnrguY4NdTHB/7tN2XuaziOc3Q8lS8xE1I8CPXBAtd5XlTgTb90
+X-Gm-Gg: AZFdTZcOZbqtl1sru5YkBfUe1I2+4W78izxRllM/TFKv7NL6/ZiXf30umjnIYpRem8V
+	dC5kHPRYPQkatdvT2DRzgRskfonCCZzSruqQU+kHuYraYD+Ys4PScFzLCBIZe1ucmUMQBGlYQs3
+	0rsm0RBZ/qF+gWRwcjqg+YUyH2s9Z7RtA/76e2nmHZ/j8Pts6ei/OdrnP/1E4QgyS1mZAuTEEKW
+	7snpE/JjqnPzwxfiQXacz9ciHAFTyFfxl3IfXGIfTHIjtwOiIc2/3cCOJk9rGCr2Q1CcLqrYBZr
+	N2Y13VCtssdrrLNa3u7dBtmu0cwiGKUMjKsVLzb581kvzzaoyNJvHKKiO/0ADxq80/aNhCXOHZc
+	Hxj47ImYhrdhYmm8gtva8KZQOhPIACT7LSiRE91wn1kxWLIvEASexgxSIe/8VoqfOQrzpVB2lOT
+	KeVHhru3s6cHFCI/j5KaU0tdw0Y3uPToH/AwuUMJUAeo8Phj90zj8JmDdegm/nU4g/EbhO5uLT/
+	kh5RhQVadtwffUKPyo14zhy7dL9FAjEIQJhAyDwI1elrGQBN2myW4GQenyagQgfDam1SgmcnpE5
+	pCMqbon13xrktk4XJFCeaX9LoLdj/1RkGa7JbNLvz6/fW02VrmA7k2WcRZa9DT2DofDr5yCDjVR
+	P5OU5BR0iLA/2zADkPCfPHH39GcYmBOg/4pjoe8NYhEF0b0qrChPuqSbdSn1aUNC0Lcy08iItJw
+	gQeH60RzB+GIMkxeSHiTM=
+X-Received: by 2002:a05:7022:318:b0:1b6:f9b:bdf9 with SMTP id a92af1059eb24-1b621119c5emr1979948c88.11.1797069831456;
+        Sat, 12 Dec 2026 02:03:51 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.41
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:03:42 -0800 (PST)
+        Sat, 12 Dec 2026 02:03:51 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -124,9 +124,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 06/30] ALSA: cmi8328: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:11 -0800
-Message-ID: <20261212100235.42454-7-enelsonmoore@gmail.com>
+Subject: [PATCH 07/30] ALSA: cmipci: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:12 -0800
+Message-ID: <20261212100235.42454-8-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -160,121 +160,197 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the cmi8328 sound driver.
+it from the cmipci sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/isa/cmi8328.c | 48 +--------------------------------------------
- 1 file changed, 1 insertion(+), 47 deletions(-)
+ Documentation/sound/alsa-configuration.rst |  2 -
+ Documentation/sound/cards/cmipci.rst       |  8 +--
+ sound/pci/cmipci.c                         | 84 +---------------------
+ 3 files changed, 4 insertions(+), 90 deletions(-)
 
-diff --git a/sound/isa/cmi8328.c b/sound/isa/cmi8328.c
-index 4e6d823af103..fa569bdd4d27 100644
---- a/sound/isa/cmi8328.c
-+++ b/sound/isa/cmi8328.c
-@@ -12,7 +12,6 @@
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index e9b2c62157f9..fede8db2dde4 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -519,8 +519,6 @@ fm_port
+     0 = disable
+ soft_ac3
+     Software-conversion of raw SPDIF packets (model 033 only) (default = 1)
+-joystick_port
+-    Joystick port address (0 = disable, 1 = auto-detect)
+ 
+ This module supports autoprobe and multiple cards.
+ 
+diff --git a/Documentation/sound/cards/cmipci.rst b/Documentation/sound/cards/cmipci.rst
+index 9ea1de6ec4ce..623f5109a97b 100644
+--- a/Documentation/sound/cards/cmipci.rst
++++ b/Documentation/sound/cards/cmipci.rst
+@@ -254,12 +254,8 @@ I don't know why..
+ CMI8768 and newer chips do not have the FM synth.
+ 
+ 
+-Joystick and Modem
+-------------------
+-
+-The legacy joystick is supported.  To enable the joystick support, pass
+-joystick_port=1 module option.  The value 1 means the auto-detection.
+-If the auto-detection fails, try to pass the exact I/O address.
++Modem
++-----
+ 
+ The modem is enabled dynamically via a card control switch "Modem".
+ 
+diff --git a/sound/pci/cmipci.c b/sound/pci/cmipci.c
+index d120b7bbe024..ff34fc47589e 100644
+--- a/sound/pci/cmipci.c
++++ b/sound/pci/cmipci.c
+@@ -13,7 +13,6 @@
  #include <linux/init.h>
- #include <linux/isa.h>
- #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/slab.h>
 -#include <linux/gameport.h>
- #include <asm/dma.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
  #include <sound/core.h>
- #include <sound/wss.h>
-@@ -27,10 +26,6 @@ MODULE_AUTHOR("Ondrej Zary <linux@rainbow-software.org>");
- MODULE_DESCRIPTION("C-Media CMI8328");
+@@ -31,19 +30,12 @@ MODULE_AUTHOR("Takashi Iwai <tiwai@suse.de>");
+ MODULE_DESCRIPTION("C-Media CMI8x38 PCI");
  MODULE_LICENSE("GPL");
  
--#if IS_ENABLED(CONFIG_GAMEPORT)
+-#if IS_REACHABLE(CONFIG_GAMEPORT)
 -#define SUPPORT_JOYSTICK 1
 -#endif
 -
- /* I/O port is configured by jumpers on the card to one of these */
- static const int cmi8328_ports[] = { 0x530, 0xe80, 0xf40, 0x604 };
- #define CMI8328_MAX	ARRAY_SIZE(cmi8328_ports)
-@@ -43,9 +38,6 @@ static int dma1[CMI8328_MAX] =      {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_DMA};
- static int dma2[CMI8328_MAX] =      {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_DMA};
- static long mpuport[CMI8328_MAX] =  {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_PORT};
- static int mpuirq[CMI8328_MAX] =    {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_IRQ};
+ static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;	/* Index 0-MAX */
+ static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;	/* ID for this card */
+ static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;	/* Enable switches */
+ static long mpu_port[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS-1)] = 1};
+ static long fm_port[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS-1)]=1};
+ static bool soft_ac3[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS-1)]=1};
 -#ifdef SUPPORT_JOYSTICK
--static bool gameport[CMI8328_MAX] = {[0 ... (CMI8328_MAX-1)] = true};
+-static int joystick_port[SNDRV_CARDS];
 -#endif
  
  module_param_array(index, int, NULL, 0444);
- MODULE_PARM_DESC(index, "Index value for CMI8328 soundcard.");
-@@ -65,10 +57,6 @@ module_param_hw_array(mpuport, long, ioport, NULL, 0444);
- MODULE_PARM_DESC(mpuport, "MPU-401 port # for CMI8328 driver.");
- module_param_hw_array(mpuirq, int, irq, NULL, 0444);
- MODULE_PARM_DESC(mpuirq, "IRQ # for CMI8328 MPU-401 port.");
+ MODULE_PARM_DESC(index, "Index value for C-Media PCI soundcard.");
+@@ -57,10 +49,6 @@ module_param_hw_array(fm_port, long, ioport, NULL, 0444);
+ MODULE_PARM_DESC(fm_port, "FM port.");
+ module_param_array(soft_ac3, bool, NULL, 0444);
+ MODULE_PARM_DESC(soft_ac3, "Software-conversion of raw SPDIF packets (model 033 only).");
 -#ifdef SUPPORT_JOYSTICK
--module_param_array(gameport, bool, NULL, 0444);
--MODULE_PARM_DESC(gameport, "Enable gameport.");
+-module_param_hw_array(joystick_port, int, ioport, NULL, 0444);
+-MODULE_PARM_DESC(joystick_port, "Joystick port address.");
 -#endif
  
- struct snd_cmi8328 {
- 	u16 port;
-@@ -76,9 +64,6 @@ struct snd_cmi8328 {
- 	u8 wss_cfg;
- 	struct snd_card *card;
- 	struct snd_wss *wss;
+ /*
+  * CM8x38 registers definition
+@@ -480,10 +468,6 @@ struct cmipci {
+ 	/* external MIDI */
+ 	struct snd_rawmidi *rmidi;
+ 
 -#ifdef SUPPORT_JOYSTICK
 -	struct gameport *gameport;
 -#endif
- };
+-
+ 	spinlock_t reg_lock;
  
- /* CMI8328 configuration registers */
-@@ -220,9 +205,6 @@ static int snd_cmi8328_probe(struct device *pdev, unsigned int ndev)
- 	struct snd_card *card;
- 	struct snd_opl3 *opl3;
- 	struct snd_cmi8328 *cmi;
--#ifdef SUPPORT_JOYSTICK
--	struct resource *res;
--#endif
- 	int err, pos;
- 	static const long mpu_ports[] = { 0x330, 0x300, 0x310, 0x320, 0x332, 0x334,
- 				   0x336, -1 };
-@@ -369,31 +351,7 @@ static int snd_cmi8328_probe(struct device *pdev, unsigned int ndev)
- 		(dma2[ndev] >= 0) ? dma2[ndev] : dma1[ndev]);
+ 	unsigned int saved_regs[0x20];
+@@ -2384,7 +2368,6 @@ DEFINE_SWITCH_ARG(exchange_dac, CM_REG_MISC_CTRL, CM_XCHGDAC, CM_XCHGDAC, 0, 0);
+ DEFINE_BIT_SWITCH_ARG(fourch, CM_REG_MISC_CTRL, CM_N4SPK3D, 0, 0);
+ // DEFINE_BIT_SWITCH_ARG(line_rear, CM_REG_MIXER1, CM_REAR2LIN, 1, 0);
+ // DEFINE_BIT_SWITCH_ARG(line_bass, CM_REG_LEGACY_CTRL, CM_CENTR2LIN|CM_BASE2LIN, 0, 0);
+-// DEFINE_BIT_SWITCH_ARG(joystick, CM_REG_FUNCTRL1, CM_JYSTK_EN, 0, 0); /* now module option */
+ DEFINE_SWITCH_ARG(modem, CM_REG_MISC_CTRL, CM_FLINKON|CM_FLINKOFF, CM_FLINKON, 0, 0);
  
- 	dev_set_drvdata(pdev, card);
--	err = snd_card_register(card);
--	if (err < 0)
--		return err;
--#ifdef SUPPORT_JOYSTICK
--	if (!gameport[ndev])
--		return 0;
--	/* gameport is hardwired to 0x200 */
--	res = devm_request_region(pdev, 0x200, 8, "CMI8328 gameport");
--	if (!res)
--		dev_warn(pdev, "unable to allocate gameport I/O port\n");
--	else {
--		struct gameport *gp = cmi->gameport = gameport_allocate_port();
--		if (cmi->gameport) {
--			gameport_set_name(gp, "CMI8328 Gameport");
--			gameport_set_phys(gp, "%s/gameport0", dev_name(pdev));
--			gameport_set_dev_parent(gp, pdev);
--			gp->io = 0x200;
--			/* Enable gameport */
--			snd_cmi8328_cfg_write(port, CFG1,
--					CFG1_SB_DISABLE | CFG1_GAMEPORT);
--			gameport_register_port(gp);
--		}
--	}
--#endif
--	return 0;
-+	return snd_card_register(card);
+ #define DEFINE_SWITCH(sname, stype, sarg) \
+@@ -2788,67 +2771,6 @@ static void query_chip(struct cmipci *cm)
+ 	}
  }
  
- static void snd_cmi8328_remove(struct device *pdev, unsigned int dev)
-@@ -401,10 +359,6 @@ static void snd_cmi8328_remove(struct device *pdev, unsigned int dev)
- 	struct snd_card *card = dev_get_drvdata(pdev);
- 	struct snd_cmi8328 *cmi = card->private_data;
- 
 -#ifdef SUPPORT_JOYSTICK
--	if (cmi->gameport)
--		gameport_unregister_port(cmi->gameport);
+-static int snd_cmipci_create_gameport(struct cmipci *cm, int dev)
+-{
+-	static const int ports[] = { 0x201, 0x200, 0 }; /* FIXME: majority is 0x201? */
+-	struct gameport *gp;
+-	struct resource *r = NULL;
+-	int i, io_port = 0;
+-
+-	if (joystick_port[dev] == 0)
+-		return -ENODEV;
+-
+-	if (joystick_port[dev] == 1) { /* auto-detect */
+-		for (i = 0; ports[i]; i++) {
+-			io_port = ports[i];
+-			r = devm_request_region(&cm->pci->dev, io_port, 1,
+-						"CMIPCI gameport");
+-			if (r)
+-				break;
+-		}
+-	} else {
+-		io_port = joystick_port[dev];
+-		r = devm_request_region(&cm->pci->dev, io_port, 1,
+-					"CMIPCI gameport");
+-	}
+-
+-	if (!r) {
+-		dev_warn(cm->card->dev, "cannot reserve joystick ports\n");
+-		return -EBUSY;
+-	}
+-
+-	cm->gameport = gp = gameport_allocate_port();
+-	if (!gp) {
+-		dev_err(cm->card->dev, "cannot allocate memory for gameport\n");
+-		return -ENOMEM;
+-	}
+-	gameport_set_name(gp, "C-Media Gameport");
+-	gameport_set_phys(gp, "pci%s/gameport0", pci_name(cm->pci));
+-	gameport_set_dev_parent(gp, &cm->pci->dev);
+-	gp->io = io_port;
+-
+-	snd_cmipci_set_bit(cm, CM_REG_FUNCTRL1, CM_JYSTK_EN);
+-
+-	gameport_register_port(cm->gameport);
+-
+-	return 0;
+-}
+-
+-static void snd_cmipci_free_gameport(struct cmipci *cm)
+-{
+-	if (cm->gameport) {
+-		gameport_unregister_port(cm->gameport);
+-		cm->gameport = NULL;
+-
+-		snd_cmipci_clear_bit(cm, CM_REG_FUNCTRL1, CM_JYSTK_EN);
+-	}
+-}
+-#else
+-static inline int snd_cmipci_create_gameport(struct cmipci *cm, int dev) { return -ENOSYS; }
+-static inline void snd_cmipci_free_gameport(struct cmipci *cm) { }
 -#endif
- 	/* disable everything */
- 	snd_cmi8328_cfg_write(cmi->port, CFG1, CFG1_SB_DISABLE);
- 	snd_cmi8328_cfg_write(cmi->port, CFG2, 0);
+-
+ static void snd_cmipci_free(struct snd_card *card)
+ {
+ 	struct cmipci *cm = card->private_data;
+@@ -2863,8 +2785,6 @@ static void snd_cmipci_free(struct snd_card *card)
+ 
+ 	/* reset mixer */
+ 	snd_cmipci_mixer_write(cm, 0, 0);
+-
+-	snd_cmipci_free_gameport(cm);
+ }
+ 
+ static int snd_cmipci_create_fm(struct cmipci *cm, long fm_port)
+@@ -3155,8 +3075,8 @@ static int snd_cmipci_create(struct snd_card *card, struct pci_dev *pci,
+ 	snd_cmipci_set_bit(cm, CM_REG_MISC_CTRL, CM_SPDIF48K|CM_SPDF_AC97);
+ #endif /* USE_VAR48KRATE */
+ 
+-	if (snd_cmipci_create_gameport(cm, dev) < 0)
+-		snd_cmipci_clear_bit(cm, CM_REG_FUNCTRL1, CM_JYSTK_EN);
++	/* Disable gameport */
++	snd_cmipci_clear_bit(cm, CM_REG_FUNCTRL1, CM_JYSTK_EN);
+ 
+ 	return 0;
+ }
 -- 
 2.43.0
 
