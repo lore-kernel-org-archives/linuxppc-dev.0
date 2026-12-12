@@ -1,58 +1,73 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F2CF606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 13:34:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A455606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 14:00:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDKbDGEQ
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y7JsNFvM
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmnVd0Ld3z3c1S;
-	Sun, 13 Dec 2026 00:34:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797082489;
-	cv=none; b=lwH4dWJqRgpBp1fG/7noNj79MaKqi8xrLwnRsGpOzpZjJMHyVFqSYKR+rFA1fIYbuZow9SJWpmQqArUmc1t8G8QS34HP0fdx/yjUAzKVJ6AgV7cx4E2v3F5GoFFX8iP3Uxj6ZRuEe3h20dVhjw9Wp5XUOyKmFhbfM1qfAmiC8fwlF7soj9jYlZu7tpWq5TwHYsILyItJu8HIOkMqQGdyS9ydN2nPCajbH6P5Jvofno5yVgs2gaD3zMWNU3ByGBDQr1JC6sXzBEyugqkoUTmGWbd4rLA7Tatj88K+FGrj6sCTiNvGz3TVQ8IMRL8ojF2LHDHJan/gCluPgcZK/hvX9w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmp4Y5k5Tz3bll;
+	Sun, 13 Dec 2026 01:00:45 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797084045;
+	cv=none; b=MX3hSvP8hIeAvYueGE4bY7L9wjgdBGOtj7RqdY8mpM/PfTmoTisNgrR2su51JzVbeJWNYPv/wX2uajUmMdtVrhsXnXMqMaPeqOGkUc+y1Oc/5LjWKVwIhCFvs9ALH4WhoNFQ86pSgyzETXUucexTPytJvwmy7HOqPopFhWC4tlxm3MddEa6pUZCdgYzL6e3lmR+wrckYD3A/dtnV4BrVvxYTNB/Kfy6FcCq7dmlitKVREgEVz87clSOTveLM/opcmIj9GwuLI3D3rYc9HVeG6TOf4nn5IF86+fCGdLtdO77w7WI8oXL6ApMRjfLnMIsBCoh29BZ7lAXcgFzAvh7Vdw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797082489; c=relaxed/relaxed;
-	bh=oxP1Yi21x9wPildGow3bn95zdVo3/Lz5Q6eLpLPNHpU=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=iM98IQ95d5rllnIkKpD9R+5NmRYXg21L9B/4klDA8lkUhnRCREN8LjZ7t/3Y7Hf4UUdOAQTytflr0dZ1ilwpYM/8WhfQGI5UhcoUhxN1SwniSGAId6u15MSgvJTHLFXhFTI9Jji7hnAhUXLPfDaPsYo48E3+8ky2MHZMPoekyciG139OJKkKUZ4TxI9k/2v62nPy7AjmzTfvTu4Mwym43Utt+InRfN4qa6sH6mauKSUFIdj+MzG1650uNii5Beo3wMvdGMUW60+MppRuXQLt/NmNOxbKxvCChzAKg0yW0ZKHllpgD7J35EtRtw083UzjB4+aiJqcLSKSWLSoFod6RQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDKbDGEQ; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1797084045; c=relaxed/relaxed;
+	bh=Y59Hs6sq7bgUKsxJjT+AFThiq36iwoUB7XeqAD2pldQ=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=McLEuAxp5eZtmZB4lWbCLH0VWK3RbLpkj5GWVy9MJPR0X26lrxhF1YRpWm5LgNSrnFR457+E6Ye5fv2Uv9RzkoMdsxDn9IKFvVQibwiN81zbZKYeYykGxu+JiY279hbUVZP9CTaYGgyBnYeVHO09vWw5ZA5cC/qu7QJzb8EqzL5Yxp6z6YD1M22Hpg+qbJGkFzhKb9hL9MMoh6kXjiJz4DAiC7vEETJg2P5ETJLkR/+yr3gC1WHBCqYi/qTdazIVclGt1aZxkDVTXknsTigaGLrKJ6RyZCe8QHtzZ+GRCq3LnBovYls9KnuROMs359BOdr4eo025Z/9AOZUWsicPKA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y7JsNFvM; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sourabhjain@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDKbDGEQ;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y7JsNFvM;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sourabhjain@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmnVc1bLyz3c1C
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 00:34:48 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BB823601D1;
-	Sat, 12 Dec 2026 13:34:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF68E1F00936;
-	Sat, 12 Dec 2026 13:34:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082485;
-	bh=oxP1Yi21x9wPildGow3bn95zdVo3/Lz5Q6eLpLPNHpU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jDKbDGEQNJe0sdgHXEm4vqSPZF5lMnHvd65q+UQqxMOaeTnquDbWbninHQ7o3P+9J
-	 NGmJl0ldVJr3NUOxWdnfcf/htLkZ5fne8TTt8FyRrlgw3Ny+BC1vnI4KIe0Q6xvezZ
-	 +awOeG7kzdDkKGLf67hwaqpp/xp1P4NAcmqyYtYMymkcQXhsmYkA7Zpd28GD9ZY5pV
-	 oqzTCI2SH5+kFQeSethb9CEmL6a8Ri+ypqgfMVbolanqjn9cieVVlZ1xBQ5jOfuciP
-	 3kYH0w1Akl4qbm3VYIYE04A7H3aJoxq70GaQOYsDGia5/Yw8hUG79jbH3unHbYAzgW
-	 g0thvOf90BG1Q==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v6 5/5] kprobes: Inline dummy arch_trampoline_kprobe() implementations
-Date: Sat, 12 Dec 2026 22:34:42 +0900
-Message-ID: <20261212110432.59937-6-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261212110432.59937-1-mhiramat@kernel.org>
-References: <20261212110432.59937-1-mhiramat@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmp4X0pyHz3bkb
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 01:00:43 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC4iEWV2051122;
+	Sat, 12 Dec 2026 14:00:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Y59Hs6
+	sq7bgUKsxJjT+AFThiq36iwoUB7XeqAD2pldQ=; b=Y7JsNFvMLAT3/YCiHu7xRI
+	Df6XEi1TA+NqYPy/v8l/8OummF4B73f6eQ0S1xxA5ZtdUa+Np6TYeF/R/YkWKXKV
+	uiUd63oB2wObEknFTfZA3UwlC+PWwK4RYY5dmS5VYojw+51OKwLGiHWtEqn8oD/I
+	qYW2uaVNx71G+o70eIN2oWxBG32mfcVDAor7wNF2xG5YGIxKGW0Z8Sbxew+r5HoE
+	ZgYqQjdN5BbvVlJrfJtTsgEfLRKwA3ukTW6K4Jn7uajFfeZqPUX6SJuUFALgxBSN
+	obFRrfBwNaJLeIwN7c8Qq/4KcvrVkiBcUlz31YQbcqFn2jgEZbIvsH3lMz0dF16w
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygf9jcm-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 12 Dec 2026 14:00:23 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCAMhiG1571309;
+	Sat, 12 Dec 2026 14:00:23 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jgynw9nsd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sat, 12 Dec 2026 14:00:23 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BCE0MFE8585892
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sat, 12 Dec 2026 14:00:22 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1D7C058062;
+	Sat, 12 Dec 2026 14:00:22 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0AF0C58051;
+	Sat, 12 Dec 2026 14:00:14 +0000 (GMT)
+Received: from [9.43.58.98] (unknown [9.43.58.98])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sat, 12 Dec 2026 14:00:13 +0000 (GMT)
+Message-ID: <86778b05-d5e6-490f-a627-5da925799491@linux.ibm.com>
+Date: Sat, 12 Dec 2026 19:30:11 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -66,280 +81,372 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/4] powerpc/rtas: Handle ibm,open-errinjct return
+ format
+To: Narayana Murty N <nnmlinux@linux.ibm.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        "Oliver O'Halloran" <oohall@gmail.com>,
+        Timothy Pearson <tpearson@raptorengineering.com>,
+        Alex Williamson <alex@shazbot.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin
+ <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, sbhat@linux.ibm.com,
+        harshpb@linux.ibm.com
+References: <20261123102237.95860-6-nnmlinux@linux.ibm.com>
+ <20261123102237.95860-7-nnmlinux@linux.ibm.com>
+Content-Language: en-US
+From: Sourabh Jain <sourabhjain@linux.ibm.com>
+In-Reply-To: <20261123102237.95860-7-nnmlinux@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: FfeFBoaOXcSC44IsyB2oVhMoI7E7F_Us
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA1NSBTYWx0ZWRfXy+VNWoCvpztp
+ f+vppKTEWDAyDk/WfEqj7Y4jer+g7PyP2OC8MQ2UA5g8VrCiXtC34vDGMLYRWOEEwW19hg9roMO
+ ZXg7zMBp3A4+inL1VEu3oXKPs3f9XsU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA1NSBTYWx0ZWRfX9AK+T2xkKULB
+ FjG6iD/Jcw6Pk9ssohYnwAen5vsTTdgdLyz93Qbv8MMyTpZ1XJQV2XdOErdS3SwZYRcBvL6sAXr
+ JQ6ABxgWAA22sP/ZvlRzmBWnIEvV+vblyiYy+mz2y/xFSe0kzqq+Z0xsoG/TE4mUeByvsRJx4kD
+ UgofGnX+IkU4UCPsgJJr3nnasfo0Kvof+V9gD0GngqAU1Hb187//81ECHMlBj5hSo1bPCEBYHfk
+ Kmh4EkAJIoJoGlh3jfFCzgdSOQn0YAJw+a/Te0lswvN2Dqmq0omw2hDZEKV56OAKuKrEJ9jMJCm
+ mHaD7z1Kagttn1Vzjyzjq+yqUKAHAuRbTzE5G7R5KaLnl8Scjz198Y+nut+ZUG0AWiTKU+Doc3w
+ PucP4oBX8uhAI4GCr/8gi+8V8BitYpy/IzE/itkcfEejuwooa8BPt5OP9R+/fwla8AQqEN6Xmwg
+ tUFXcEvBJ3JHDp7s2Og==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1d5378 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=1mVJ_uiqAAAA:8
+ a=VnNF1IyMAAAA:8 a=u1Xa6Wp0dTSNboGQlxwA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
+ a=h67g7WpEjx8dfGT80pje:22
+X-Proofpoint-GUID: -lXq5ufK9ojvSR4qtkGiceqzYFUFj1UP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120055
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Only six architectures (arc, mips, parisc, powerpc, sh, and sparc)
-implement a kprobe-based kretprobe/rethook trampoline; the remaining
-seven kprobes architectures define out-of-line arch_trampoline_kprobe()
-stubs that always return 0.
+Hello Narayana,
 
-Introduce CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE for those six architectures,
-provide a nokprobe_inline stub returning 0 in include/linux/kprobes.h
-otherwise, and remove the seven dummy definitions.
+On 23/11/26 15:52, Narayana Murty N wrote:
+> ibm,open-errinjct returns the session token in rets[0] and the status in
+> rets[1], unlike other RTAS functions, which return the status in rets[0].
+> rtas_call() would report the session token as the status and drop the
+> real status.
+>
+> Take the status from rets[1] for this function and return the session
+> token in outputs[0].  This needs exactly two return cells, so reject any
+> other count from kernel callers with -EINVAL and a one-time warning, and
+> document the exception in the rtas_call() kernel-doc.
+>
+> Give the rtas_output tracepoint the index of the status cell, so that it
+> reports rets[1] as the status and the session token as an additional
+> output for this function.  A call with no return cells reports status 0
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v5:
- - Tighten the commit description.
-Changes in v4:
- - Update commit message to drop the reference to opt_pre_handler().
-Changes in v3:
- - New follow-up patch in v3 to inline dummy arch_trampoline_kprobe()
-   implementations via CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE.
+Using 0 for an unknown status doesn't seem right to me. In both RTAS and
+the Linux kernel in general, 0 indicates success. Using 0 to represent an
+unknown RTAS return value feels counterintuitive. See my inline comment
+below to know more.
 
- arch/Kconfig                       |  6 ++++++
- arch/arc/Kconfig                   |  1 +
- arch/arm/probes/kprobes/core.c     |  5 -----
- arch/arm64/kernel/probes/kprobes.c |  5 -----
- arch/csky/kernel/probes/kprobes.c  |  5 -----
- arch/loongarch/kernel/kprobes.c    |  6 ------
- arch/mips/Kconfig                  |  1 +
- arch/parisc/Kconfig                |  1 +
- arch/powerpc/Kconfig               |  1 +
- arch/riscv/kernel/probes/kprobes.c |  5 -----
- arch/s390/kernel/kprobes.c         |  6 ------
- arch/sh/Kconfig                    |  1 +
- arch/sparc/Kconfig                 |  1 +
- arch/x86/kernel/kprobes/core.c     |  5 -----
- include/linux/kprobes.h            | 14 +++++++++-----
- 15 files changed, 21 insertions(+), 42 deletions(-)
 
-diff --git a/arch/Kconfig b/arch/Kconfig
-index 1163736de1f9..a1a52e2e00a8 100644
---- a/arch/Kconfig
-+++ b/arch/Kconfig
-@@ -291,6 +291,12 @@ config HAVE_OPTPROBES
- config HAVE_KPROBES_ON_FTRACE
- 	bool
- 
-+config HAVE_ARCH_TRAMPOLINE_KPROBE
-+	bool
-+	help
-+	  Select this if the architecture implements a kretprobe or rethook
-+	  trampoline using a kprobe and provides arch_trampoline_kprobe().
-+
- config ARCH_CORRECT_STACKTRACE_ON_KRETPROBE
- 	bool
- 	help
-diff --git a/arch/arc/Kconfig b/arch/arc/Kconfig
-index 80e61175bf52..0123274b6adf 100644
---- a/arch/arc/Kconfig
-+++ b/arch/arc/Kconfig
-@@ -41,6 +41,7 @@ config ARC
- 	select HAVE_KERNEL_LZMA
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_REGS_AND_STACK_ACCESS_API
- 	select HAVE_MOD_ARCH_SPECIFIC
- 	select HAVE_PERF_EVENTS
-diff --git a/arch/arm/probes/kprobes/core.c b/arch/arm/probes/kprobes/core.c
-index 9fd877c87a38..49fe2a71e67a 100644
---- a/arch/arm/probes/kprobes/core.c
-+++ b/arch/arm/probes/kprobes/core.c
-@@ -427,11 +427,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
- 	regs->ARM_lr = (unsigned long)&__kretprobe_trampoline;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- #ifdef CONFIG_THUMB2_KERNEL
- 
- static struct undef_hook kprobes_thumb16_break_hook = {
-diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
-index 4e0efad5caf2..ff2212ac9e23 100644
---- a/arch/arm64/kernel/probes/kprobes.c
-+++ b/arch/arm64/kernel/probes/kprobes.c
-@@ -458,11 +458,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
- 	regs->regs[30] = (long)&__kretprobe_trampoline;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- int __init arch_init_kprobes(void)
- {
- 	return 0;
-diff --git a/arch/csky/kernel/probes/kprobes.c b/arch/csky/kernel/probes/kprobes.c
-index 3c6e5c725d81..938746f7053d 100644
---- a/arch/csky/kernel/probes/kprobes.c
-+++ b/arch/csky/kernel/probes/kprobes.c
-@@ -401,11 +401,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
- 	regs->lr = (unsigned long) &__kretprobe_trampoline;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- int __init arch_init_kprobes(void)
- {
- 	return 0;
-diff --git a/arch/loongarch/kernel/kprobes.c b/arch/loongarch/kernel/kprobes.c
-index ddfefea17472..5870ceb6b889 100644
---- a/arch/loongarch/kernel/kprobes.c
-+++ b/arch/loongarch/kernel/kprobes.c
-@@ -335,9 +335,3 @@ int __init arch_init_kprobes(void)
- {
- 	return 0;
- }
--
--int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--NOKPROBE_SYMBOL(arch_trampoline_kprobe);
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index dac3ec5120a3..9c0b721df345 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -79,6 +79,7 @@ config MIPS
- 	select HAVE_IRQ_TIME_ACCOUNTING
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if !FTRACE_MCOUNT_USE_RECORDMCOUNT
- 	select HAVE_MOD_ARCH_SPECIFIC
- 	select HAVE_NMI
-diff --git a/arch/parisc/Kconfig b/arch/parisc/Kconfig
-index 77f67028ad89..85840b4bbe7a 100644
---- a/arch/parisc/Kconfig
-+++ b/arch/parisc/Kconfig
-@@ -85,6 +85,7 @@ config PARISC
- 	select HAVE_ARCH_KGDB
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_DYNAMIC_FTRACE if $(cc-option,-fpatchable-function-entry=1,1)
- 	select FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY if DYNAMIC_FTRACE
- 	select HAVE_KPROBES_ON_FTRACE
-diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index c3b6cd655606..735a8d26b8c4 100644
---- a/arch/powerpc/Kconfig
-+++ b/arch/powerpc/Kconfig
-@@ -267,6 +267,7 @@ config PPC
- 	select HAVE_KPROBES
- 	select HAVE_KPROBES_ON_FTRACE
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if HAVE_OBJTOOL_MCOUNT && (!ARCH_USING_PATCHABLE_FUNCTION_ENTRY || (!CC_IS_GCC || GCC_VERSION >= 110100))
- 	select HAVE_LIVEPATCH			if HAVE_DYNAMIC_FTRACE_WITH_REGS
- 	select HAVE_MOD_ARCH_SPECIFIC
-diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
-index 9e2afabf94e8..5efa64e19c3d 100644
---- a/arch/riscv/kernel/probes/kprobes.c
-+++ b/arch/riscv/kernel/probes/kprobes.c
-@@ -363,11 +363,6 @@ int __init arch_populate_kprobe_blacklist(void)
- 	return ret;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- int __init arch_init_kprobes(void)
- {
- 	return 0;
-diff --git a/arch/s390/kernel/kprobes.c b/arch/s390/kernel/kprobes.c
-index e806b124e4ba..337e4e053285 100644
---- a/arch/s390/kernel/kprobes.c
-+++ b/arch/s390/kernel/kprobes.c
-@@ -498,9 +498,3 @@ int __init arch_populate_kprobe_blacklist(void)
- 	return kprobe_add_area_blacklist((unsigned long)__irqentry_text_start,
- 					 (unsigned long)__irqentry_text_end);
- }
--
--int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--NOKPROBE_SYMBOL(arch_trampoline_kprobe);
-diff --git a/arch/sh/Kconfig b/arch/sh/Kconfig
-index 5512f446eed1..9d64e16be68d 100644
---- a/arch/sh/Kconfig
-+++ b/arch/sh/Kconfig
-@@ -51,6 +51,7 @@ config SUPERH
- 	select HAVE_KERNEL_XZ
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_MIXED_BREAKPOINTS_REGS
- 	select HAVE_MOD_ARCH_SPECIFIC if DWARF_UNWINDER
- 	select HAVE_NMI
-diff --git a/arch/sparc/Kconfig b/arch/sparc/Kconfig
-index 742ffff8c37f..993969321d9f 100644
---- a/arch/sparc/Kconfig
-+++ b/arch/sparc/Kconfig
-@@ -76,6 +76,7 @@ config SPARC64
- 	select HAVE_FUNCTION_GRAPH_TRACER
- 	select HAVE_KRETPROBES
- 	select HAVE_KPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_ARCH_TLB_REMOVE_TABLE
- 	select MMU_GATHER_MERGE_VMAS
- 	select MMU_GATHER_NO_FLUSH_CACHE
-diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
-index 133ff20caccd..0abd8740b2c0 100644
---- a/arch/x86/kernel/kprobes/core.c
-+++ b/arch/x86/kernel/kprobes/core.c
-@@ -1070,8 +1070,3 @@ int __init arch_init_kprobes(void)
- {
- 	return 0;
- }
--
--int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
-diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
-index dcce04f9e748..fb9a173337ce 100644
---- a/include/linux/kprobes.h
-+++ b/include/linux/kprobes.h
-@@ -191,9 +191,17 @@ DECLARE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
- extern void kprobe_busy_begin(void);
- extern void kprobe_busy_end(void);
- 
--#ifdef CONFIG_KRETPROBES
-+#if defined(CONFIG_KRETPROBES) && defined(CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE)
- /* Check whether @p is used for implementing a trampoline. */
- extern int arch_trampoline_kprobe(struct kprobe *p);
-+#else
-+static nokprobe_inline int arch_trampoline_kprobe(struct kprobe *p)
-+{
-+	return 0;
-+}
-+#endif
-+
-+#ifdef CONFIG_KRETPROBES
- 
- #ifdef CONFIG_KRETPROBE_ON_RETHOOK
- static nokprobe_inline struct kretprobe *get_kretprobe(struct kretprobe_instance *ri)
-@@ -258,10 +266,6 @@ static inline void arch_prepare_kretprobe(struct kretprobe *rp,
- 					struct pt_regs *regs)
- {
- }
--static inline int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
- #endif /* CONFIG_KRETPROBES */
- 
- /* Markers of '_kprobe_blacklist' section */
--- 
-2.43.0
+> instead of reading a cell that does not exist.
+>
+> Ensure __fetch_rtas_last_error() and sys_rtas() initialize rtas_args.rets
+> to point into rtas_args.args[] after copying local arguments, preventing
+> tracepoint handlers from dereferencing uninitialized memory or reading
+> stale on-stack values.
+
+IIUC, this issue can affect existing code regardless of the changes 
+introduced
+in this patch. I recommend fixing it in a separate patch.
+
+I have a few comments on the changes below regarding the update to the
+args->rets pointer.
+
+>
+> sys_rtas() still copies the raw return cells to userspace.  It uses the
+> status from the right cell for hardware-error (-1) detection and, after
+> the lockdown check, rejects fewer than two return cells for this function.
+>
+> Link: https://files.openpower.foundation/s/XFgfMaqLMD5Bcm8
+> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+> ---
+>   arch/powerpc/include/asm/trace.h | 26 +++++++---
+>   arch/powerpc/kernel/rtas.c       | 83 ++++++++++++++++++++++++++------
+>   2 files changed, 88 insertions(+), 21 deletions(-)
+>
+> diff --git a/arch/powerpc/include/asm/trace.h b/arch/powerpc/include/asm/trace.h
+> index a7b69b25296b..d731f70aead7 100644
+> --- a/arch/powerpc/include/asm/trace.h
+> +++ b/arch/powerpc/include/asm/trace.h
+> @@ -146,25 +146,37 @@ TRACE_EVENT(rtas_input,
+>   	)
+>   );
+>   
+> +/*
+> + * @status_idx is the index in rets[] of the status cell: 1 for
+> + * ibm,open-errinjct, which returns its session token in rets[0], and 0 for
+> + * every other function.  The remaining cells are reported as other outputs.
+> + */
+>   TRACE_EVENT(rtas_output,
+>   
+> -	TP_PROTO(struct rtas_args *rtas_args, const char *name),
+> +	TP_PROTO(struct rtas_args *rtas_args, const char *name,
+> +		 unsigned int status_idx),
+>   
+> -	TP_ARGS(rtas_args, name),
+> +	TP_ARGS(rtas_args, name, status_idx),
+>   
+>   	TP_STRUCT__entry(
+>   		__field(__u32, nr_other)
+>   		__field(__s32, status)
+>   		__string(name, name)
+> -		__dynamic_array(__u32, other_outputs, be32_to_cpu(rtas_args->nret) - 1)
+> +		__dynamic_array(__u32, other_outputs,
+> +				be32_to_cpu(rtas_args->nret) ?
+> +				be32_to_cpu(rtas_args->nret) - 1 : 0)
+
+This underflow check is needed for the old code too. Can you make it a 
+separate patch
+in the series, before this one?
+
+>   	),
+>   
+>   	TP_fast_assign(
+> -		__entry->nr_other = be32_to_cpu(rtas_args->nret) - 1;
+> -		__entry->status = be32_to_cpu(rtas_args->rets[0]);
+> +		u32 nret = be32_to_cpu(rtas_args->nret);
+> +		u32 *other = __get_dynamic_array(other_outputs);
+> +		u32 i;
+> +
+> +		__entry->nr_other = nret ? nret - 1 : 0;
+> +		__entry->status = nret ? be32_to_cpu(rtas_args->rets[status_idx]) : 0;
+
+How about?
+__entry->status = status_idx < nret ? 
+(s32)be32_to_cpu(rtas_args->rets[status_idx]) : -EINVAL;
+
+It handles two things:
+1. Ensures that status is never read beyond valid nrets
+2. Sets status to -EINVAL if, for some reason, there is no return cell
+
+We can define RTAS_UNKNOWN_STATUS if you prefer not to use -EINVAL.
+
+>   		__assign_str(name);
+> -		be32_to_cpu_array(__get_dynamic_array(other_outputs),
+> -				  &rtas_args->rets[1], __entry->nr_other);
+> +		for (i = 0; i < __entry->nr_other; i++)
+> +			other[i] = be32_to_cpu(rtas_args->rets[i < status_idx ? i : i + 1]);
+>   	),
+>   
+>   	TP_printk("%s status: %d, other outputs: %s", __get_str(name), __entry->status,
+> diff --git a/arch/powerpc/kernel/rtas.c b/arch/powerpc/kernel/rtas.c
+> index 8d81c1e7a8db..201be33d9bd3 100644
+> --- a/arch/powerpc/kernel/rtas.c
+> +++ b/arch/powerpc/kernel/rtas.c
+> @@ -693,6 +693,32 @@ static const struct rtas_function *rtas_token_to_function(s32 token)
+>   /* This is here deliberately so it's only used in this file */
+>   void enter_rtas(unsigned long);
+>   
+> +static inline bool rtas_token_is_open_errinjct(s32 token)
+> +{
+> +	return token == rtas_function_token(RTAS_FN_IBM_OPEN_ERRINJCT);
+> +}
+> +
+> +/*
+> + * Return the index of the status cell in rets[].  ibm,open-errinjct returns
+> + * the session token in rets[0] and the status in rets[1].  Every other RTAS
+> + * function returns the status in rets[0].
+> + */
+> +static unsigned int rtas_status_idx(s32 token, u32 nret)
+> +{
+> +	return (nret >= 2 && rtas_token_is_open_errinjct(token)) ? 1 : 0;
+> +}
+[...]
+> +
+> +/* Return the status of a completed call, or 0 if it has no return cells. */
+> +static int rtas_status_from_args(s32 token, struct rtas_args *args)
+> +{
+> +	u32 nret = be32_to_cpu(args->nret);
+> +
+> +	if (!nret)
+> +		return 0;
+> +
+> +	return be32_to_cpu(args->rets[rtas_status_idx(token, nret)]);
+> +}
+> +
+>   static void __do_enter_rtas(struct rtas_args *args)
+>   {
+>   	enter_rtas(__pa(args));
+> @@ -719,7 +745,9 @@ static void __do_enter_rtas_trace(struct rtas_args *args)
+>   	__do_enter_rtas(args);
+>   
+>   	trace_rtas_ll_exit(args);
+> -	trace_rtas_output(args, func->name);
+> +	trace_rtas_output(args, func->name,
+> +			  rtas_status_idx(be32_to_cpu(args->token),
+> +					  be32_to_cpu(args->nret)));
+>   }
+>   
+>   static void do_enter_rtas(struct rtas_args *args)
+> @@ -1034,6 +1062,7 @@ static char *__fetch_rtas_last_error(char *altbuf)
+>   
+>   	save_args = rtas_args;
+>   	rtas_args = err_args;
+> +	rtas_args.rets = &rtas_args.args[2];
+>   
+>   	do_enter_rtas(&rtas_args);
+[...]
+>   
+> @@ -1122,20 +1151,28 @@ static bool token_is_restricted_errinjct(s32 token)
+>    * @token: Identifies the function being invoked.
+>    * @nargs: Number of input parameters. Does not include token.
+>    * @nret: Number of output parameters, including the call status.
+> - * @outputs: Array of @nret output words.
+> + * @outputs: Array of @nret - 1 output words, or NULL.
+>    * @....: List of @nargs input parameters.
+>    *
+>    * Invokes the RTAS function indicated by @token, which the caller
+>    * should obtain via rtas_function_token().
+>    *
+>    * The @nargs and @nret arguments must match the number of input and
+> - * output parameters specified for the RTAS function.
+> + * output parameters specified for the RTAS function.  @nret includes the
+> + * status cell, so @outputs normally receives the remaining @nret - 1
+> + * return cells.
+>    *
+> - * rtas_call() returns RTAS status codes, not conventional Linux errno
+> - * values. Callers must translate any failure to an appropriate errno
+> - * in syscall context. Most callers of RTAS functions that can return
+> - * -2 or 990x should use rtas_busy_delay() to correctly handle those
+> - * statuses before calling again.
+> + * ibm,open-errinjct is the exception: it returns its status in rets[1]
+> + * and a session token in rets[0].  rtas_call() still returns the status,
+> + * and @outputs[0] receives the session token.  @nret must be 2 for this
+> + * function; any other value fails with -EINVAL, a Linux errno rather
+> + * than an RTAS status, without calling RTAS.
+> + *
+> + * Apart from that case, rtas_call() returns RTAS status codes, not
+> + * conventional Linux errno values. Callers must translate any failure to
+> + * an appropriate errno in syscall context. Most callers of RTAS functions
+> + * that can return -2 or 990x should use rtas_busy_delay() to correctly
+> + * handle those statuses before calling again.
+>    *
+>    * The return value descriptions are adapted from 7.2.8 [RTAS] Return
+>    * Codes of the PAPR and CHRP specifications.
+> @@ -1198,6 +1235,12 @@ int rtas_call(int token, int nargs, int nret, int *outputs, ...)
+>   			return -1;
+>   	}
+>   
+> +	if (rtas_token_is_open_errinjct(token) && nret != 2) {
+
+IINM, in v6, the check was nret < 2. What is the rationale for making 
+the check stricter?
+
+I also don't see this change mentioned in the changelog.
+
+
+> +		WARN_ONCE(1, "rtas: ibm,open-errinjct requires exactly two return cells (got %d)\n",
+> +			  nret);
+> +		return -EINVAL;
+> +	}
+> +
+>   	if ((mfmsr() & (MSR_IR|MSR_DR)) != (MSR_IR|MSR_DR)) {
+>   		WARN_ON_ONCE(1);
+>   		return -1;
+> @@ -1215,13 +1258,20 @@ int rtas_call(int token, int nargs, int nret, int *outputs, ...)
+>   
+>   	/* A -1 return code indicates that the last command couldn't
+>   	   be completed due to a hardware error. */
+> -	if (be32_to_cpu(args->rets[0]) == -1)
+> +	if (rtas_status_from_args(token, args) == -1)
+>   		buff_copy = __fetch_rtas_last_error(NULL);
+>   
+> -	if (nret > 1 && outputs != NULL)
+> -		for (i = 0; i < nret-1; ++i)
+> -			outputs[i] = be32_to_cpu(args->rets[i + 1]);
+> -	ret = (nret > 0) ? be32_to_cpu(args->rets[0]) : 0;
+> +	if (rtas_token_is_open_errinjct(token)) {
+> +		/* nret is 2: rets[0] is the session token, rets[1] the status. */
+> +		if (outputs)
+> +			outputs[0] = be32_to_cpu(args->rets[0]);
+> +		ret = be32_to_cpu(args->rets[1]);
+> +	} else {
+> +		if (nret > 1 && outputs != NULL)
+> +			for (i = 0; i < nret-1; ++i)
+> +				outputs[i] = be32_to_cpu(args->rets[i + 1]);
+> +		ret = (nret > 0) ? be32_to_cpu(args->rets[0]) : 0;
+> +	}
+>   
+>   	lockdep_unpin_lock(&rtas_lock, cookie);
+>   	raw_spin_unlock_irqrestore(&rtas_lock, flags);
+> @@ -1904,6 +1954,10 @@ SYSCALL_DEFINE1(rtas, struct rtas_args __user *, uargs)
+>   			return err;
+>   	}
+>   
+> +	/* ibm,open-errinjct needs rets[1] for its status. */
+> +	if (rtas_token_is_open_errinjct(token) && nret < 2)
+
+Here, the check is < 2, which makes it inconsistent.
+
+> +		return -EINVAL;
+> +
+>   	/* Need to handle ibm,suspend_me call specially */
+>   	if (token == rtas_function_token(RTAS_FN_IBM_SUSPEND_ME)) {
+>   
+> @@ -1939,12 +1993,13 @@ SYSCALL_DEFINE1(rtas, struct rtas_args __user *, uargs)
+>   	cookie = lockdep_pin_lock(&rtas_lock);
+>   
+>   	rtas_args = args;
+> +	rtas_args.rets = &rtas_args.args[nargs];
+
+This updates the rets pointer to point to the args buffer in the global 
+rtas_args
+variable. Otherwise, the tracepoint will access args.rets instead.
+
+However, a similar update is needed when rtas_args is copied back to args.
+See the code below.
+
+>   	do_enter_rtas(&rtas_args);
+>   	args = rtas_args;
+
+Now, args.rets points to the args buffer of rtas_args rather than its 
+own buffer.
+Although I don't see any potential issues for now, this could cause 
+problems in the future
+if someone accesses args.rets without realizing that it points to the 
+rtas_args buffer.
+
+Let's fix this to avoid potential issues.
+
+A similar problem exists with __fetch_rtas_last_error() involving 
+rtas_args and err_args.
+Please fix that as well.
+
+Thanks,
+Sourabh Jain
+
+>   
+>   	/* A -1 return code indicates that the last command couldn't
+>   	   be completed due to a hardware error. */
+> -	if (be32_to_cpu(args.rets[0]) == -1)
+> +	if (rtas_status_from_args(token, &args) == -1)
+>   		errbuf = __fetch_rtas_last_error(buff_copy);
+>   
+>   	lockdep_unpin_lock(&rtas_lock, cookie);
 
 
