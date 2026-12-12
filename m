@@ -1,36 +1,36 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB82606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 15:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A3A606A325
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 15:05:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h1oSSCRb
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EE2eSwLf
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmqPs4sgJz2xjQ;
-	Sun, 13 Dec 2026 02:00:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797087649;
-	cv=none; b=i++Woc5YtxJArNCanPWBluftBDB3KItCoaVXccACA9U+vEjImO+VqXE2yIpY7hKhqWAlYzGN/mfSIxUWxd9z8+lBSSo5q3dKo+y9yBrJ2UCUdIqhimDJzQd/s/gsj5llTxdWaFiIbjLihm68m3WyKIIoQFtsht07wbTP7FJiRFoCBR3+ZUzLU9uvTDhGisCUgYYkNbmsNhW3tMC41LFBdyiAaa1wdhGurHs5gwfiN5xMWnb5R9VnoiGtKmRBxz4nNRc+a8hM67oG9rTe6/faUqu9hEWkcBqrwp+IXFeVCxxyvyLKw85vCdjO1FdqhlsuXJjjwa+n0SkTdXM8jQmTVw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmqWg5Kdzz2ygm;
+	Sun, 13 Dec 2026 02:05:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797087951;
+	cv=none; b=kK55wkM3jjo8iU+gdFYSxc3Reuj+TfXGJxKdjq0VKctogF14f02rnopxFR2h/0IJSDaTZADl7xBhR6JDBc5J9yhEpEex1gsxudgGPXXJTel+eE4bs55ueZ7/Y7V9kmYbiaJdQxgbax56dA4crpv9kXushCr4z1D+UOPSczGdRl2/G3eTkFck7LfiPK86VbxNCITanezLPRoxAcPVS3UcJerTYM51CJXaKsiU5V4IH8/sUkGGdSjVRPt+sTD63AaPE3optaicOucBlqW9WU3FesLw5z0iIjlaQKTzejMyBJhiqzX+Ezm7qMTG7zy9E3VnakKCBP9unhwP0vq1Cqfmhg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797087649; c=relaxed/relaxed;
+	t=1797087951; c=relaxed/relaxed;
 	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=Y7C0L33r1hVh4GlSLAUcXc3qYYM5GyZUrdzEZxd4TMXjO0Ko4FnEN/9Ta+FttlurihmoU9tmDn965gnsggF5UydYbGgTAxdgUt03noyKI/c8ldENDkSSh5G2cGSjMFa0sbqJo9VsutFWkDL5L1pHcTBMY2iWWM7Gp+Mgh36JVoUKn6YW5bC1oRrm7fa5TpXC1tT8AiY4AcfksummJDYTyX7Pr4cgEq46LU9CSOJRyo9l6e6q3G3+faBaqSkJu7g1bypEz55i+OeOKQja558wlJCC6E4e3xliDJmvxyMa3z2fwNndgcLibEgdRN36iCok3TXauKnI9XXmDZn8M+O/Mw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h1oSSCRb; dkim-atps=neutral; spf=pass (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=stu.pku.edu.cn
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=ZtPMk4olphy8jycTlXT+Bcleu1L/wlE3bbHhZi+Ty9OZjrsOKgzRTwJzOJmEvLaEODn1rzOQqo3nPXK79BvbP9f9scBsbraCZYStrjGRKcpHx11uU9H0YGMjak4TrTOtpzewrDkMevh3uPU0OceTvwCHTVws8A1/VNpTohPX+H2AOBhzbcMHBdcDDvjKE+KsXD0Mv1L1LTPU6RLUiVrpm55aK+f5Ih4YLrqnkqda0Txe3ir93J1osOQ6UXieti9aRsxunLYuXhcjD2gObrfx4bYd9kT9PIY/s+xR5c+DrYx+jo6zHhZ6RHTg7Rf+Zb4TA82Ce/mpc1iBF+1LPf1Zmw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EE2eSwLf; dkim-atps=neutral; spf=pass (client-ip=45.254.49.198; helo=mail-m49198.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h1oSSCRb;
+	dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EE2eSwLf;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=stu.pku.edu.cn (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org)
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=stu.pku.edu.cn (client-ip=45.254.49.198; helo=mail-m49198.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org)
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmqPn6h9rz2xfX
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 02:00:43 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmqWc3TPqz2yf5
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 02:05:47 +1100 (AEDT)
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b061899;
-	Sat, 12 Dec 2026 23:00:35 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06d024;
+	Sat, 12 Dec 2026 23:05:40 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Kees Cook <kees@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
@@ -38,8 +38,8 @@ Cc: linux-kernel@vger.kernel.org,
 	Christophe Leroy <chleroy@kernel.org>,
 	linuxppc-dev@lists.ozlabs.org
 Subject: [PATCH] virt: fsl_hypervisor: initialize lists before misc_register()
-Date: Sat, 12 Dec 2026 23:00:32 +0800
-Message-ID: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 23:05:40 +0800
+Message-ID: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -55,14 +55,14 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac5261b03a1kunm32ef0ca6120d4f
+X-HM-Tid: 0aa26ac9cfe403a1kunm0310827512109e
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0tOVk1JT0MeSRkaS0xDGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTR4YVhgZGR9NT0gaT09KTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=h1oSSCRby1dIwCFjlZTxeCdi53yjMuhSSklXDt5G7eaDKRIUk9FU66+qskxjwTKnUyaDnL1dZj94c3xZtKnFGh514SB0n5yM+iRUOZOuoh1SZLA7d8av+zqBoLenG1qzSDPZGy1pTTCUeZYrr70ZevBw8t3Ug+miwL2+1zo+sQ4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	b=EE2eSwLfIZyRBgdjXlTpbH9jKn8cF4+4x+wcbFYHCZ0ljpqg6rp1yxLCkuyXb85qSWe1j3sdeGBSWPCXvuFEZ3/0WQ3IegdnOulgEpeuw3KaCsf6TpGXxoL+4dAggx9Uck5BU1UTBqycobE7aKSjl/lPfeocNsbiZWE/k8Kb+p4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
 	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
 	h=date:mime-version:subject:message-id:from;
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
