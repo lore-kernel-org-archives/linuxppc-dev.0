@@ -1,60 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF1F606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 12:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47C2606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 13:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IRk64+DL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmm9m6ZJYz3bp7;
-	Sat, 12 Dec 2026 23:35:08 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797068113;
-	cv=none; b=nvShVtHIZ9v9U0XgwsbeSclk3w+lklWA2R/MNyv1QqCW8DgH72H9YfoiqwU6xjOhtNaIDiFPwACMS1lWwidg4HADlNmMXcO0Ezbmbmk2p8oeZ3/sCq0izmlorsWIEdgBaGD1TX2otdO6yoNdEVx+S84A1Z55DkoaUmIfNtuSvXzpePS6ABFEnuR1ljq/wSg9iX5ypfsmabNKW2Lw18DxQ2/cw8g4E7tefdtELqZDD9D80zkoFmg4U9vTiUTBzljxugVcD6RVlJScdOkVmkB/U/lfUSVXTeVpHatSFv+Sgy7qYba4BMGEinIDvxSRZJAUWLMVEhfaer9KWsvcKUQTZg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmml01RrCz3c3g;
+	Sun, 13 Dec 2026 00:00:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797080428;
+	cv=none; b=Mpwx1eplIlkMO7tV+s66epNkhdJWqXLnlp/cBsO4VXYBLH163qYZhV0xuvAArXHs7gcpVcKUyB7gDI+LN/WSKQGGexYYzZVdM/hQh9Jcctz3t7m++FpGxAD89QNva7XsBk23Hv9XRETKM+IG8VCmdh4QYa5UME9zM5i7KZC9kPudH9rhY+OuZJp4ozBprTPJFQ5Q0eFudUVh1D3BoQXH71/9kgCHUVO+vbawhXe9EceTAr8yy1t1DaQli337Bj2tbBqK/G9HYE3ZSWpvQqwJlhw1bg6svaB9KTMqJiw/hwCp9B1Uhn+ecVsBubymCnrhKndMyMNQ19GXA1mejHm8xQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797068113; c=relaxed/relaxed;
-	bh=mKF719BiwwQkFcNnfGdMkn6Im6TDJDN0kVPY89Uok68=;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=dXynxK2y+hwsz/0SyhNsnU/Gk1L47Eq/q8WPQ7/UMjVzkTEUiRW+c+aho7ZvxpZDi3CCh6hXfPXd4b2nxTzn87OWKamVJBuG/2bLuYW7eeePsRl5+y9X1sk+2w2fGAFmdGVmLHsdHSjrOJ9CFzWnUNpes4xXQ9EE3UQrV64KJ9RiUZLQITYWRwLPTktPd/gnp+4nI6Ks5r0iBB7wGJFQB0sXcsv0vdAI3a7wQbCM7hOWK+oi0e0/rYKYeZBnALw2YppYy0A5kLMN5zDo2wx6ewIi+Wu/HSzcdDegaO+PvKdsQlxqvdWhrU54pw+59Hm+Vc6nYrjGVUsko06tS0zQDw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IRk64+DL; dkim-atps=neutral; spf=pass (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=haojiang@stu.pku.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+	t=1797080428; c=relaxed/relaxed;
+	bh=J0UhcE6kpFwwn/ThoRXNTlvIq2OaEuaWba4d3vd6P1M=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=ozKR/84R/LbZ43f+gGHZFfkgQNJkO2+2eRkhmDEn7kv3EY4dAXX3opK0K1BZBdf9kRvh+kMjKz2332G6vj8dTnsAPwCQAEmoLX0HkssV+mU+Fa+j0W7yZPUM78ZF6C2684EtTZWRheZr/5rZoqH5YriAKS689CiRVGdpEDO8sEnt327Na0g54jmUJrRDGtbk1Hqw8F5HUuC5uoeTTze7mVMMKVslmKvr02ZvJUkAcJXmqeVp2azqezPG1JBfuWHEaoZ73DSDe85EBPrfcj822PRIpZY19mk/KgsDhwDTnIWeWHBBZcOFkUZLb4t+yP3e75Ucxw+b66jGCngqc8d32Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IRk64+DL;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=stu.pku.edu.cn (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=haojiang@stu.pku.edu.cn; receiver=lists.ozlabs.org)
-X-Greylist: delayed 306 seconds by postgrey-1.37 at boromir; Sat, 12 Dec 2026 20:35:10 AEDT
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhB63gtQz30CZ
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 20:35:09 +1100 (AEDT)
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad94ab4;
-	Sat, 12 Dec 2026 17:29:53 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on unbind
-Date: Sat, 12 Dec 2026 17:29:52 +0800
-Message-Id: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmmkz06qRz3c1C
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 00:00:26 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6848060E0F;
+	Sat, 12 Dec 2026 13:00:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8321F00936;
+	Sat, 12 Dec 2026 13:00:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797080422;
+	bh=J0UhcE6kpFwwn/ThoRXNTlvIq2OaEuaWba4d3vd6P1M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZHrTNxSO35nOff+vVoVDGsYRY067SFEmXhu0LmSNmqz+YR6ESQ3BKtiFm78LVPmqP
+	 EFOfA5PHOiaf5SsSKnfPQAJJ/PhHXXDCK1kdNVuTFNjdxDuzoY/O96iWMcJRoi59Sz
+	 1WCconMq2Scdl1JMvWet88n4KQzujJOJtQrhDWzSykz8QuW5RQ8YNcJMkXWvMgqMn5
+	 QxPImh/AMxZioaOHBFgfcqarUEi1SUcrpcMQgOt+ioWOfc141yp+vUgtowosm/o07J
+	 LM86VWX7uGp8SPSai5LDPd3ZLMAjA3ma1Da2dF9N9AgqHQSCfMmjv5eeg1eVhGGIpI
+	 gmh4LdD80kIFA==
+Date: Sat, 12 Dec 2026 14:00:15 +0100
+From: Thorsten Blum <blum@kernel.org>
+To: Tarun Sahu <tarunsahu@google.com>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Geoff Levand <geoff@infradead.org>,
+	Masakazu Mokuno <mokuno@sm.sony.co.jp>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Paul Mackerras <paulus@ozlabs.org>, helgaas@kernel.org,
+	Nicholas Piggin <npiggin@gmail.com>, sourabhjain@linux.ibm.com,
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v4 3/3] powerpc/ps3: use put_device() on
+ device_register() failure in ps3_system_bus_device_register
+Message-ID: <ax1FXzrm09qRBKzU@kernel.org>
+References: <20260904171610.3342398-1-tarunsahu@google.com>
+ <20260904171610.3342398-4-tarunsahu@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,96 +75,45 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2699664a703a1kunme1fa5d291111aa
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGU4aVkIeGB5OQxlIHUtDTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=IRk64+DLxYRZTbqEt8sCmMnCB9R8a8n57Y+ZLHTjO5pSzyIwCEZy58eA8kNAh0RIiyjBQda8sC9zxg75Vpsu40au8AzU5tzMgmLZ1frMHzr5n9k0H7MBehjszz3z2maw/VKfHPTSYA81aQsFkorxj+TtpVlz0XCJ6J4mj8i32vk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=mKF719BiwwQkFcNnfGdMkn6Im6TDJDN0kVPY89Uok68=;
-	h=date:mime-version:subject:message-id:from;
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260904171610.3342398-4-tarunsahu@google.com>
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
-the ASoC component registered by devm_snd_soc_register_component() is still
-registered.  The component is only unregistered by devres after remove()
-returns, and that unregistration leads to snd_soc_unbind_card() and then
-snd_card_disconnect_sync(), which waits until all open PCM file descriptors
-are closed.  If userspace closes the PCM descriptor in that window,
-imx_rpmsg_pcm_hw_free() calls flush_workqueue() on the workqueue that
-remove() has already destroyed, so the freed workqueue structure is read
-again; the flush then continues and dereferences it once more in
-flush_workqueue_prep_pwqs().
+On Fri, Sep 04, 2026 at 05:16:09PM +0000, Tarun Sahu wrote:
+> As per the kernel documentation of device_register() function, it is
+> important to call put_device even if device_register returns an error.
+> 
+> To follow this guidelines and properly release the resources after
+> device_register() failure, call put_device() instead of kfree()
+> 
+> Also there are in-function-defined struct layout which make struct device
+> (core) to be child of layout-child's member (layout.dev.core). Also
+> definition of struct layout is not unique across functions in the driver.
+> To be able to free struct layout's dynamic allocation via put_device we
+> need to make sure that the core's release function must call the free
+> on parent of core and the parent must be at the location 0 of the struct
+> layout which will inherently free struct layout. This is to not
+> complicate the code and keep it as it currently implemented. To check
+> the location of parent at 0 of struct layout, I have added BUILD_BUG_ON.
+> 
+> Fixes: d4ad304841a9 ("powerpc/ps3: Fix memory leak in device init")
+> Reviewed-by: Sourabh Jain <sourabhjain@linux.ibm.com>
+> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
+> ---
+>  arch/powerpc/platforms/ps3/device-init.c | 83 ++++++++++++++----------
+>  arch/powerpc/platforms/ps3/system-bus.c  |  2 +
+>  2 files changed, 52 insertions(+), 33 deletions(-)
 
-The problem reproduces on 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y: the
-report below was printed on 3 of 3 boots while the platform device was
-unbound with a PCM descriptor held open.  The allocation stack shows
-__alloc_workqueue() called from imx_rpmsg_pcm_probe(), and the object is
-freed through the pool_workqueue release worker of destroy_workqueue(),
-which is the only destruction path of that workqueue.
+LGTM
 
-Unregister the component before destroying the workqueue.  With
-snd_soc_unregister_component(&pdev->dev) the component is removed from the
-card while rpmsg_wq is still alive, so any hw_free() that the card teardown
-has to wait for flushes a live workqueue, and destroy_workqueue() runs
-afterwards.  The devres action installed by
-devm_snd_soc_register_component() still runs later, but the component is no
-longer found then and the call becomes a no-op, so the component is not
-unregistered twice.  The probe failure path needs no change because no
-component has been registered there.
+Reviewed-by: Thorsten Blum <blum@kernel.org>
 
-Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_LOCKDEP=y).  Without this change the
-KASAN report appears in 3/3 boots; with this change the same steps complete
-with no KASAN report in 2/2 boots and the guest shuts down normally.
-A reproducer is available privately on request.
-
-[   14.930786] BUG: KASAN: slab-use-after-free in touch_wq_lockdep_map+0x1a/0xd0
-[   14.930825] Read of size 8 at addr ffff88800c21e170 by task reproducer/91
-[   14.930888] Call Trace:
-[   14.931016]  touch_wq_lockdep_map+0x1a/0xd0
-[   14.931032]  __flush_workqueue+0xdc/0x860
-[   14.931158]  imx_rpmsg_pcm_hw_free+0x3a/0x50 [imx_pcm_rpmsg]
-[   14.931179]  snd_soc_pcm_component_hw_free+0xd7/0x150
-[   14.931217]  soc_pcm_hw_clean+0x186/0x2a0
-[   14.931248]  snd_pcm_release_substream.part.0+0x15d/0x180
-[   14.931288]  __fput+0x1f1/0x4b0
-[   14.931351]  __x64_sys_close+0x50/0x90
-[   14.931491] Allocated by task 82:
-[   14.931545]  __alloc_workqueue+0x78/0xb40
-[   14.931569]  imx_rpmsg_pcm_probe+0x86/0x2d0 [imx_pcm_rpmsg]
-[   14.931817] Freed by task 0:
-[   14.931868]  kfree+0x31f/0x500
-[   14.931879]  rcu_core+0x3f8/0xdc0
-[   14.931991]  pwq_release_workfn+0x444/0x610
-
- sound/soc/fsl/imx-pcm-rpmsg.c | 1 +
- 1 file changed, 1 insertion(+)
-diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-index 6852f49a1..a852d76ea 100644
---- a/sound/soc/fsl/imx-pcm-rpmsg.c
-+++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-@@ -759,6 +759,7 @@ static void imx_rpmsg_pcm_remove(struct platform_device *pdev)
- {
- 	struct rpmsg_info *info = platform_get_drvdata(pdev);
- 
-+	snd_soc_unregister_component(&pdev->dev);
- 	if (info->rpmsg_wq)
- 		destroy_workqueue(info->rpmsg_wq);
- }
--- 
-2.34.1
+Thanks,
+Thorsten
 
