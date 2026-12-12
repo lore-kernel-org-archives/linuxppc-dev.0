@@ -1,67 +1,55 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47C2606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 13:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1925606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 13:34:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOn+4Yl0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmml01RrCz3c3g;
-	Sun, 13 Dec 2026 00:00:28 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797080428;
-	cv=none; b=Mpwx1eplIlkMO7tV+s66epNkhdJWqXLnlp/cBsO4VXYBLH163qYZhV0xuvAArXHs7gcpVcKUyB7gDI+LN/WSKQGGexYYzZVdM/hQh9Jcctz3t7m++FpGxAD89QNva7XsBk23Hv9XRETKM+IG8VCmdh4QYa5UME9zM5i7KZC9kPudH9rhY+OuZJp4ozBprTPJFQ5Q0eFudUVh1D3BoQXH71/9kgCHUVO+vbawhXe9EceTAr8yy1t1DaQli337Bj2tbBqK/G9HYE3ZSWpvQqwJlhw1bg6svaB9KTMqJiw/hwCp9B1Uhn+ecVsBubymCnrhKndMyMNQ19GXA1mejHm8xQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmnV81SDKz3c1C;
+	Sun, 13 Dec 2026 00:34:24 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797082464;
+	cv=none; b=Tj9j/JWHz9EkCZXFXHyRLBotIl+iuZQ2lsZzzih77OJCZiXmFAjkB4LpBK9HzqX2WnZV2l9pRVmnf9jrbf9S6kEEl2qBaBFi3tRWV9OberrDmaO3oDIoNH95sUZ71MU6WIN6q7P6j+IIjaVevdX7V3yGzIyYVE6/o3QSrbBxFyn/TmtBWfam7xX0uiOBGplNVYIylUaCpxueUR6xhA9SV97cQAzEAcZumQFcRN1CnMZmtSl2qR2q7XTarcvJrBY+ZUYLbrmL//14JEGjgsP4xkcnPs4KASWsh4iGcN5eytVhPGJXV+ZvL382pavjTAdutRwYcJeoB7J6AGhlvQfT7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797080428; c=relaxed/relaxed;
-	bh=J0UhcE6kpFwwn/ThoRXNTlvIq2OaEuaWba4d3vd6P1M=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=ozKR/84R/LbZ43f+gGHZFfkgQNJkO2+2eRkhmDEn7kv3EY4dAXX3opK0K1BZBdf9kRvh+kMjKz2332G6vj8dTnsAPwCQAEmoLX0HkssV+mU+Fa+j0W7yZPUM78ZF6C2684EtTZWRheZr/5rZoqH5YriAKS689CiRVGdpEDO8sEnt327Na0g54jmUJrRDGtbk1Hqw8F5HUuC5uoeTTze7mVMMKVslmKvr02ZvJUkAcJXmqeVp2azqezPG1JBfuWHEaoZ73DSDe85EBPrfcj822PRIpZY19mk/KgsDhwDTnIWeWHBBZcOFkUZLb4t+yP3e75Ucxw+b66jGCngqc8d32Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797082464; c=relaxed/relaxed;
+	bh=iRpCOrb9BLp+kt1F1Whp0pUmloDq5RV79FbyMSVH+hI=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=GxdtdOHcuN40aJX4citm4RF8ystFroHWac00EasKO8jsMNACKRDF2S3MHL0nCthHY+rOzlpuHjlHe+SI1OL01i//j0GGezisBAoqMHzyQstLUlZ1qYgVCY6KZwtLcqHYFBOJgLgmiybqjEtQTNipW+fVk2FGiLlUud79/k5kegyj9smDpwGplJ50PjM4uuGY4IThB/HKbLhTlaDfc1dzWYJV0vbHFquwIHMsVDW/m93Ha86+Zgb9rnHk3QbBae9aNSGJCphX0Eb+sEoxuC+uVRWWpn2Z6iFz3/sL8mueLWPp5QuvjzF0yyGJHsaCyH1GH5tPaR5nox76MvChdaMp1Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOn+4Yl0; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHrTNxSO;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOn+4Yl0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=mhiramat@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmmkz06qRz3c1C
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 00:00:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmnV740dqz30Bd
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 00:34:23 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6848060E0F;
-	Sat, 12 Dec 2026 13:00:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8321F00936;
-	Sat, 12 Dec 2026 13:00:18 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F3AAE41E58;
+	Sat, 12 Dec 2026 13:34:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD751F01562;
+	Sat, 12 Dec 2026 13:34:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080422;
-	bh=J0UhcE6kpFwwn/ThoRXNTlvIq2OaEuaWba4d3vd6P1M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZHrTNxSO35nOff+vVoVDGsYRY067SFEmXhu0LmSNmqz+YR6ESQ3BKtiFm78LVPmqP
-	 EFOfA5PHOiaf5SsSKnfPQAJJ/PhHXXDCK1kdNVuTFNjdxDuzoY/O96iWMcJRoi59Sz
-	 1WCconMq2Scdl1JMvWet88n4KQzujJOJtQrhDWzSykz8QuW5RQ8YNcJMkXWvMgqMn5
-	 QxPImh/AMxZioaOHBFgfcqarUEi1SUcrpcMQgOt+ioWOfc141yp+vUgtowosm/o07J
-	 LM86VWX7uGp8SPSai5LDPd3ZLMAjA3ma1Da2dF9N9AgqHQSCfMmjv5eeg1eVhGGIpI
-	 gmh4LdD80kIFA==
-Date: Sat, 12 Dec 2026 14:00:15 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Tarun Sahu <tarunsahu@google.com>
-Cc: Russell King <linux@armlinux.org.uk>,
-	Geoff Levand <geoff@infradead.org>,
-	Masakazu Mokuno <mokuno@sm.sony.co.jp>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Paul Mackerras <paulus@ozlabs.org>, helgaas@kernel.org,
-	Nicholas Piggin <npiggin@gmail.com>, sourabhjain@linux.ibm.com,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4 3/3] powerpc/ps3: use put_device() on
- device_register() failure in ps3_system_bus_device_register
-Message-ID: <ax1FXzrm09qRBKzU@kernel.org>
-References: <20260904171610.3342398-1-tarunsahu@google.com>
- <20260904171610.3342398-4-tarunsahu@google.com>
+	s=k20260515; t=1797082460;
+	bh=iRpCOrb9BLp+kt1F1Whp0pUmloDq5RV79FbyMSVH+hI=;
+	h=From:To:Cc:Subject:Date;
+	b=KOn+4Yl06Al43/FNSlBysgDk3iqAccym8w7k9JNQvsYNQxna8h11yzoupfKgFVBWC
+	 Mvrpk9FSRJDSZdBTu1nvqAItuP6zv0XzqXwTxotf4Q64E7niRsv+5rmbRTcAjSZeOG
+	 69oWgG8rSmHdvL2aW4FanRks2HgcJwo8HIFxdYs5kx2iqGcvALCPO+E708aN6NpJbl
+	 NP+WZpSIAtMixE6GvfOzNB1Ou+sqi+0OCSnmii47kna/ACGzXiFVxBnpOijKbAwDZe
+	 M6tgBGymqa8s+xs9964ABDV/KExnWqeHyRl73eipCmfT+BrSg67ZaIw4GWpPyE0r/t
+	 nbqBSM7wd/UdA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v6 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Sat, 12 Dec 2026 22:34:18 +0900
+Message-ID: <20261212110432.59937-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -75,45 +63,70 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260904171610.3342398-4-tarunsahu@google.com>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Sep 04, 2026 at 05:16:09PM +0000, Tarun Sahu wrote:
-> As per the kernel documentation of device_register() function, it is
-> important to call put_device even if device_register returns an error.
-> 
-> To follow this guidelines and properly release the resources after
-> device_register() failure, call put_device() instead of kfree()
-> 
-> Also there are in-function-defined struct layout which make struct device
-> (core) to be child of layout-child's member (layout.dev.core). Also
-> definition of struct layout is not unique across functions in the driver.
-> To be able to free struct layout's dynamic allocation via put_device we
-> need to make sure that the core's release function must call the free
-> on parent of core and the parent must be at the location 0 of the struct
-> layout which will inherently free struct layout. This is to not
-> complicate the code and keep it as it currently implemented. To check
-> the location of parent at 0 of struct layout, I have added BUILD_BUG_ON.
-> 
-> Fixes: d4ad304841a9 ("powerpc/ps3: Fix memory leak in device init")
-> Reviewed-by: Sourabh Jain <sourabhjain@linux.ibm.com>
-> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
-> ---
->  arch/powerpc/platforms/ps3/device-init.c | 83 ++++++++++++++----------
->  arch/powerpc/platforms/ps3/system-bus.c  |  2 +
->  2 files changed, 52 insertions(+), 33 deletions(-)
+Hi,
 
-LGTM
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (kernel/kprobes.c), followed by O(1) optprobe queue-state
+tracking and inlining of dummy arch_trampoline_kprobe() definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
 
-Reviewed-by: Thorsten Blum <blum@kernel.org>
+Here is the previous version:
+ https://lore.kernel.org/all/20261211154039.55657-1-mhiramat@kernel.org/
 
-Thanks,
-Thorsten
+Changes in v6:
+ - Patch 1/5: update Fixes tag to a30b85df7d59.
+ - Patch 3/5: use synchronize_rcu() in disarm_all_kprobes() instead of
+   holding kprobe_mutex across synchronize_rcu_tasks(), wait in
+   wait_for_kprobe_optimizer_locked() in enable_kprobe() and
+   __register_kprobe() when kprobes_all_disarmed is set, and serialize
+   arm_all_kprobes()/disarm_all_kprobes() with kprobes_enabled_mutex.
+ - Patch 4/5: reset op->queue_state to OPTPROBE_QUEUE_NONE before
+   arch_optimize_kprobes() in optprobe_finalize_generation().
+
+Patches 1-3 are bugfixes (tagged for stable), and patches 4-5 are
+follow-up cleanups/optimizations.
+
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+      kprobes: Cool optprobe when dequeuing from optimizing_list
+      kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+      kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+      kprobes: Track optprobe queue state in struct optimized_kprobe
+      kprobes: Inline dummy arch_trampoline_kprobe() implementations
+
+
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 309 +++++++++++++++++++++++++++----------
+ 16 files changed, 259 insertions(+), 122 deletions(-)
+
+
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
 
