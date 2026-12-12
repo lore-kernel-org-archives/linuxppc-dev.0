@@ -2,63 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2234606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488D7606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDNkMZUX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxzJJ4/w
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhr559P9z3c3l;
-	Sat, 12 Dec 2026 21:04:37 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069877;
-	cv=none; b=HfoxDzZuzRlhRP7IfUB+1K+QPJDMpZv12hWcgSpdK6cOs91wwz89Jfiy+cZYKw7muqviL7LxVzRDHAqnqPK8W5VeenIqZmOTXGZ5C0gWuLi2iMEUAAZ4GXsKufZy1OGoVxlia/rTR34kyiApAiguZ3XUE5gi6QQ7JdoU2Gco/V7/L9obazUmazITvkdDd0OWlOkgS0LmycDlZwAH4mwDoQCIiI7uQTzMJA0bAIQVEYHpDo0IMaHv954Tfhs6IjnS38uQp8tRbLDxZKvRABIqze8Rt3Gx8RjRdQnCJY7N2bgLyTx2KQF8XpUQfrX7CXFwPyI13TBXg7y8yX8ecxlXew==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhr856Y9z3c3w;
+	Sat, 12 Dec 2026 21:04:40 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069880;
+	cv=none; b=jWYm/Ojwch9uczj7OhThIB9EMb338/Kn576f0YowgPwnfEoST8KncMvUY1rbRWNelbyg4rd+/NdM4jg+QTafBTBpjmmQGXOLrjLd8OGYqnF135OYtecI/vMTVVVOl5PrxoqPl3FwqHj03opZFK/7e3EUliNdpQVWQbtm4z0gHc7MzD+mG9vJc3zCQaEZJ3W+X6fS7xJ7gg8BHA9DXJwX/NCRfcGqqid/+wfW1cP9eBTZ5lhd3r7eyzoZ9pCMhnEi8/iFE/G3vJCz62S617sS6omG7/VyrlCL5aRspqmDIBD+3o8WsbWg3cFn7WrX5wfg1tsLPbDhlJSCTmEK/g9zyw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797069877; c=relaxed/relaxed;
-	bh=CJpJQp8A1MlH4sRTr6dXgm2wxHeelRd6gHK0sslPVio=;
+	t=1797069880; c=relaxed/relaxed;
+	bh=yAPBijqQGivaIFd+MIFzZ0V2Ni1e3bIawqMZRhRFCM8=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=WEg6itn39zRbmtgrN/x71t4+Q3iExiFAxgtlOO1NOkRsXpGLlR+ognz+7Ja/aTmG9rNH+7VK+zfiecOnBAE7sJclx2KRlASvElm0kWMHFpDPZOpVNh841H1apn9mBv5c+BKk2gXFIaAqfwvA2wkHrFNhaPo8GaGWE6n47sxcRY59zVbkZ7PDoCBVwirYYpLS6MAQwBvvX4ANmSSra+CkjPAa+++UJtZBPHYo7X8GEHVmbcL/26+vH2Q1vBmdzL1Ta9Yn93r3lqWEds/cgrjJ5lJNtn0vyRUhkziUEyWCHEegg9Atu/bLODxxQKkdvDso+HWJmv4G+jQRaJ8L1Howyw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDNkMZUX; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=fEpnH2CkdJ9HfIMMYNJ+w8MfhreYacOwk1MfgXBthmN5L5pzJlql58h4A/ZkligHbSt0vvOjKSznxxCCJqs2PonK6es0MzBYYqBLsxORPKeKjYNkt1+HDlU3uvG4lBCVGe1IR99USOPNsqn+HZXUCZTdKLAR9S6XNHi7ky9Ta+Bb2IPnkUc8pdSInfo4Lajf0VfSwXRycbgU31vQqEjfm7xBoRJhFQKSuRsGT9xeG6aZhszyfByCDtqeHdyrmcznj7x5tP0GLcibLpssd6E4VFn2jKfqPGTfsZj2r3N0FtiZ6ix81iHP7cmdmR5AlSZK0ihkElC3CccNDOOU+pSiXQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxzJJ4/w; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDNkMZUX;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxzJJ4/w;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhr50j8Sz3c3g
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:04:37 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhr80Y7qz3c3g
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:04:40 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5080618FC;
+	by tor.source.kernel.org (Postfix) with ESMTP id 4AC166186F;
+	Sat, 12 Dec 2026 10:04:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5BF41F01564;
 	Sat, 12 Dec 2026 10:04:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9391F01565;
-	Sat, 12 Dec 2026 10:04:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797069874;
-	bh=CJpJQp8A1MlH4sRTr6dXgm2wxHeelRd6gHK0sslPVio=;
+	s=k20260515; t=1797069877;
+	bh=yAPBijqQGivaIFd+MIFzZ0V2Ni1e3bIawqMZRhRFCM8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EDNkMZUXOI73sitNZX6Qj4dtB1X1i9VwSCgvO9PjLRzaxk9PU0dob+PnbE+PRUuki
-	 oQ40t1AK3hwXAdc+kogTqC87zAYe3vIbmoJu4WzuHJkyMC7zJWpTbICpqJ0aga+Qgu
-	 Gxr7ivZ8PvA7su48NbeFs/el0Bw5fRZAOht0veLQnuyE1W9JR69OQ8yn8EPnsBaI78
-	 xhgw6V2rbHQaQH4jHGcfGfgjzG2gyfFTPZCHtz38Um51fLiWy/nO3wlM3agWtndEL+
-	 jDhnpfXOIYTPW3L4s3wCVUR9dbqRjICixVZGQKK5Xec0xaw6simkoWB+R4lySToQBW
-	 /os9ledBtBVZg==
+	b=NxzJJ4/wcsQFiuUcPvDmwPUih4k2AKN47HjRznWuF1wrxEA5yFCEbBDuoCEwFsZtH
+	 VdGOOKjOWQij/VN/MItt3dcJGa5m2B/LGVE/hIAKpfkqOH1sd75Kp0M4+gvA1xRKC4
+	 Zc8ATlJwjH4e4ZL7TDRssGiTYXoDKkHaC7fkmMOi7g+hputRt7I51b2LcGxspPeDPT
+	 E0+i0mdLKBdJHbXaN31WhFlJVRAUjy9SCo2JqnSikm34i+xUiNykYvswXqcuXy37Lw
+	 kHD/y2qRVp4Uwmg+DJAjuDLrww+CWUDcYF5ADfZxdbPd7fXj//nvzE4DTS+pRMZSiC
+	 KmWowGH8yq+LQ==
 From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-To: richard.genoud@bootlin.com,
-	claudiu.manoil@nxp.com,
-	oss@buserror.net,
-	roy.pledge@nxp.com,
-	Haoxiang Li <haoxiang_li2024@163.com>
+To: tglx@kernel.org,
+	bigeasy@linutronix.de,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 Cc: Christophe Leroy <chleroy@kernel.org>,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] soc: fsl: qbman: Free the FQ table when workqueue allocation fails
-Date: Sat, 12 Dec 2026 11:04:07 +0100
-Message-ID: <179706983800.3104288.13652892806533395244.b4-ty@kernel.org>
+Subject: Re: [PATCH 0/2] soc: fsl: qbman: Disable manual unbind of portal devices
+Date: Sat, 12 Dec 2026 11:04:08 +0100
+Message-ID: <179706983799.3104288.7322842636544330439.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261202034811.3988411-1-haoxiang_li2024@163.com>
-References: <20261202034811.3988411-1-haoxiang_li2024@163.com>
+In-Reply-To: <20261128-f81b700d6c-u20-0@mail.sdu.edu.cn>
+References: <20261128-f81b700d6c-u20-0@mail.sdu.edu.cn>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -73,7 +71,7 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=openpgp-sha256; l=542; i=chleroy@kernel.org; h=from:subject:message-id; bh=AwymRU1BNG5t17xq9PekXYVWNcBnwD9zHZ6ReD3dEnM=; b=owGbwMvMwCV2d0KB2p7V54MZT6slMWTLyij48K4XUGVfpPp7mU3U1vTvLjeWrmtJCN5mZuf8J HN3btzWjlIWBjEuBlkxRZbj/7l3zej6kpo/dZc+zBxWJpAhDFycAjAR1/cM/0xnzd2979438+Ym ldeHzDqUm19eml4czf/cpLR45gN3ZR5GhgOsNyv+2M1g1FjN4pk5V2td0qPHbp8r+uZUh0VN2/n 7LCMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=637; i=chleroy@kernel.org; h=from:subject:message-id; bh=z1NMWVEpCirpwSkzmegyelhECXnL9m3xrh1UPRs/nIM=; b=owGbwMvMwCV2d0KB2p7V54MZT6slMWTLyqhbTzgd/0nN/fav2vbk7xNtwl1VNXQs7YyvHHZee qdAaWJSRwkLgxgXg6yYIsvx/9y7ZnR9Sc2fuksfZg4rE8gQBi5OAZjI4aMM38N42fOmrUo9N7c/ PdKi9d7NwpMPwi7EqflP2Pfw/OKbhxkZfpdomAr919jJbMiYf32nVb5aurOMyKXrK3nO3Lv5y1a HCwA=
 X-Developer-Key: i=chleroy@kernel.org; a=openpgp; fpr=10FFE6F8B390DE17ACC2632368A92FEB01B8DD78
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -84,20 +82,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 02 Dec 2026 11:48:11 +0800, Haoxiang Li wrote:
-> fsl_qman_probe() allocates the FQ table. If workqueue allocation
-> fails, the probe returns without freeing the table, resulting in
-> a memory leak.
+On Sat, 28 Nov 2026 17:47:19 +0800, Guangshuo Li wrote:
+> Keep the BMan and QMan portal devices bound while their facilities
+> remain registered.
 > 
-> Introduce qman_free_fq_table() and call it on the workqueue
-> allocation failure path.
+> Guangshuo Li (2):
+>   soc: fsl: qbman: Disable manual unbind of BMan portals
+>   soc: fsl: qbman: Disable manual unbind of QMan portals
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soc: fsl: qbman: Free the FQ table when workqueue allocation fails
-      commit: d6f886605b8fb9621fb246cb41fbd619dc34e0ed
+[1/2] soc: fsl: qbman: Disable manual unbind of BMan portals
+      commit: 48ccbc27753814a4483644c7f84845743b859f05
+[2/2] soc: fsl: qbman: Disable manual unbind of QMan portals
+      commit: 55127fbe393f19eedd6942737bd4e096ac263669
 
 Best regards,
 -- 
