@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5C7606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D85606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:03:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAVtdwLF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmPJGXY+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhpc554xz3bfY;
-	Sat, 12 Dec 2026 21:03:20 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:36::9"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069800;
-	cv=none; b=DsTo85K/Htau75jDWM4p4tMzvEUlZlf5NM/wfbdvpnhUlz8TMH4QhQ1PVLGvMmijH33zKvqVh5fdV3nEN/QsTL6lmfDR8I3zmzk8bK3uzx3f/aGvNGCyvXh6ezdeG9w9LOyXTK5NUBE3CAnlmmddfTJXhVDEChaePb8aZoUHX4ZtGhQ2ub1qVHVhfXJE8Rd8wkvRRr+ewWxOMP/H7YJLmj1OlU/+YW98CzucwDDEc1iUXqiyiBCNlTNpRQlaV37R8OjDI7RuncoeIG65eCwVbCseDOUVFQ2xhh+O6Hk0j0M6yCn5cw7r6DHC9JNnQeBIrShoO273cWODQi9CtMzs+Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhpj4Zp4z3c3x;
+	Sat, 12 Dec 2026 21:03:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:38::9"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069805;
+	cv=none; b=YpXRV5Ig5z1jXbSQR/y5UQsQOK0P9rZYplxWEBaluPwz9Ceyp1ghBx3H4rXHiT5HbDoG2jmKhPJCwyZ+bozeTCcfmih9o4xX3xXEMEyGla83XBQ3JKO/+rBNQIjY9qK6TdwB2KdDQY80oq9EQnW+fcxpYmpvyQJHxrAMZEPYdfnv1k2qawTc9RiHNXQC/VAvUBFsdYpTiDheLonvy8xYSfIJS+biadT6uM9/3ksdt+436qHgfnpP0OtuIo9/dGQQ3HH6IaAp6sm/Biw0xh/F19ArPbp/142m+lpC0W0w3Qcwy520mAwaSvVm0EOQ92rSZk9u+NdwK1Rv2q348Bq7tA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797069800; c=relaxed/relaxed;
-	bh=rJgDkvF8pwotagvLOM73owPMwZB9u4Ml/WjQ3kkMAeE=;
+	t=1797069805; c=relaxed/relaxed;
+	bh=eS+N1GPkBNxL1vxFwEFhEcyjzXvsgltwwB8wwvA5ISE=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=gySfFNG3Ch89vniOlDzN8dmSWkbsFSMx/X+koVXRBMEVmXjjwXKuS/DpC9zYpQ/C4IevkteibxkHUkuzRLWEGEHjBRBVSaefLs/EJb0HSS0OKLQv20oYZc4kv5DCEDCTOz1NdLpCWwxiYTgCzGSNBkyuwUyzKX0Dk/UXx9df83AUYnkvhsW5NGrqEIuUNhyFyXRqr7dD6gtJ23N8UcH7ghvflBD9fWPeZoPV5TKLv87pddEPw12UzckL3bqMw6o85FabLF+J2MdE51G6xu0EZW5oxdZbF0nQTnvdKoFpf6DIXneTV8N3/Uqq591mhCUT3NcwNmnC9fN/J3zBTSliBQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAVtdwLF; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:36::9; helo=mail-dy2-x09.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=k6a4A5U4jTF2eU+EfYpuAAEm/kiwTE1SvAjOVYuld7TkkQqkDEMfl6Qe7GZ0S8tP37ns+p96WvflHn1g8y6H5tzP7bcwE0F8xD6vKroSYngHZprRvCwO28ZfsoImna5CFbD/McJR6Tcv40hy1hQgEzkvV5Q1lbi8N/xGYj1FPfyPRiS+F4vFEryDcyyODv8ijxB3i1Ze9/DuLJyts+P8ciNmJnIaaJwCo2U2sqXGhOcfin2FKJ0w1EI9zpsVLk7hzmjjDrBfXENHlODTT6eV2OeMQyaPwLbgsEYzTCUmtgPn9wiMpOv+izahuuqp0BV7XcB+ybrwHyQ17s8vAZmgng==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmPJGXY+; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:38::9; helo=mail-dl2-x09.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAVtdwLF;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmPJGXY+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:36::9; helo=mail-dy2-x09.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy2-x09.google.com (mail-dy2-x09.google.com [IPv6:2607:f8b0:4864:36::9])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:38::9; helo=mail-dl2-x09.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dl2-x09.google.com (mail-dl2-x09.google.com [IPv6:2607:f8b0:4864:38::9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhpc09xnz3bcr
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:03:19 +1100 (AEDT)
-Received: by mail-dy2-x09.google.com with SMTP id 5a478bee46e88-387362aa672so481052eec.0
-        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:03:19 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhph5YLgz3blr
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:03:24 +1100 (AEDT)
+Received: by mail-dl2-x09.google.com with SMTP id a92af1059eb24-1397ad3d891so782117c88.0
+        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:03:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069798; x=1797674598; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797069802; x=1797674602; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rJgDkvF8pwotagvLOM73owPMwZB9u4Ml/WjQ3kkMAeE=;
-        b=LAVtdwLFQehwCKWwoSKqtKW7LXd4Zwe/ei4dcTyB28qujsVaxLIIUdU/t35h8YCoTo
-         DNolDciiDHwobRpSh9Pbh0LzAd1a3o5fxurwP1Mik/I2CBk6vyYDuNK2o5fF4HNtnRTy
-         oHefVdziMG3uz8HadnGg0roytWLF9Y5ChP+6fjCM6N4at/Zd+aA7D9CPguJt5LBmMipv
-         TvO9ZZ2ii/6BSGyqmo+rZz6cSh3eAm6Cm6UtG4aBb/xGIcrt687blPa7bHgyXUZcxCji
-         v4405Jk1aXBZt6xXty9rFcwnvU5xeWFyL4myf8h8PasnHqG+v4d2YMySYwIoGN/rx9mg
-         pkbA==
+        bh=eS+N1GPkBNxL1vxFwEFhEcyjzXvsgltwwB8wwvA5ISE=;
+        b=lmPJGXY+SBLJrajyuop8dPJF0u/hlrKbTNuM1K3xPW1DEmMJLSFsMD52fgqK0VbBN3
+         oGvCr0OKfBO4VtDqFKeIR8B7xqzYA3Go/3BPH8rs9zQD7qXS+OKBN5PS5Zposx2h6Tcm
+         B3Mjr+6s++Nq/abk2Ggs+9wL6uXu9Sh6QQORE7ikll0EvBkM4RyBbnmMKT4Xa71oByuw
+         MQwL9IG+YNQEErA32RfvPWq4uQCb6D2aFHXrCiiixZdnaJQF/H4lSwke1ycqn/oIOpOy
+         mzCm+TKP6e6oPgbPFgg9Agi/lnHCg2yLF0myr2I4RM8IvwZ2FdqV9AZ1uqDmI5ptFKN2
+         hFcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069798; x=1797674598;
+        d=1e100.net; s=20260707; t=1797069802; x=1797674602;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rJgDkvF8pwotagvLOM73owPMwZB9u4Ml/WjQ3kkMAeE=;
-        b=oEil7eb7Cmr0lzXAimykJj1hOGBRGb+oN2CwkngRV00CgLfLhDCqHMTH3Qf7mALtjY
-         WysMCK2P03Iq/iOT5j8tUu5NBHZfqJs+FSfDBfcQsVjQILIeQ6DZjLrle+UjiMwlFsHT
-         n5sxZwA856ImQd2yOfOjupCvkMMDsbmkzYQlVW3GlYxD7CKfa7Q2x8yYYG+DxTr84Bde
-         KbFuqSRMzyg0Btv30H1vIL5V35idnYRTV234jP0eGjV7p34D9Nf+z81GRVmYdFIHfdGo
-         jemgaDOBO6FLMqoWZpGf4MvQZvhBzD5MdAACmQvpGupvlL3o3IsBnK8o+zObQvkLYD0N
-         bIPg==
-X-Forwarded-Encrypted: i=1; AL+hErFoaxMotjU3EUH2UM4PMdxr5jiOVwa9xnZJePFJeIOKAYwoFV9YA+0RWNz0wNXmW/wtSeMOzlVOcpSNVXM=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHpI7BpcAYorF+hj0cqrN30QOsUdGDvtoFYKtJO4S9BfCReYW7t
-	4wEgwIluyM3tLXrPrIJlyGOSngB8xfVs48j63pkVLMj5duxcWUx3gdVy
-X-Gm-Gg: AZFdTZfHp97fy6qFimPmtM3G00dBd1DLyYvQjDYK6tiZ+e2VJ4+LpLSD/JA4q1JwbO2
-	WDPEs+Q5v+8B7XpZgmOgDw7PGt3kxeKlq6J1jFhnqtcFOWcvX55z2tzP3Wrr/dKkEFYqqTZID9C
-	ZsrO4klJSnwsA2DY0+1OBRZ69uKOmd5+vTcXhc4RxkAT+LQjFaB0D9c3q+8Q+9CTPiFV0eErKYH
-	29hE2xaQCDDaDOpeSKWdXWWxvOr1OvzzXNmBmCWlxFJSyWhl7Xd4LcjZTDRUJfZmHzrdQLTeIn3
-	T3udCwNoP+Ap5NhmztmHArXZlGOinKijIl16VDetExTh1b8Y4kngWAJ3NLnwtOZH0Ec/EYypWvH
-	eqSq6mb7U12Hw7fAE/4HHAJN73vTBgXlzsLnZfG77rYOmmDA8BOBKXGQVRpeBxgEYmXg6BQRNmz
-	RkNPypx7o9A8vE5X3M8Jbo2nF/veS7lklQmREjy2+PiRRmBvzXMH/xCQPTvDCrtnwXYL2AoMFcP
-	obnfpTspTQ+3jMj8r8HbBwIEDK4HrFixXmSdoMCxw1SUW9Y30ZJDE7DBEq9F0z9V2N3u5hu8soT
-	aQOL8M4JY7n+I0HBKpUhC4Gi9JexXyLfl1Drafh1psB+m+szWH07dGS4aqJ83OYbuRRaVhZDAZ+
-	XytKxzhgW6XXlOeSYuZqYSd0V+dhzyKXpvQ39ESu4syNSO+KVGFI5wVu4po5BFDtR89ShGwjcKP
-	kMo3S45KKwSu+rCf4yyg0=
-X-Received: by 2002:a05:7300:3b0c:b0:389:cc57:b225 with SMTP id 5a478bee46e88-389fc9222admr514269eec.10.1797069797911;
-        Sat, 12 Dec 2026 02:03:17 -0800 (PST)
+        bh=eS+N1GPkBNxL1vxFwEFhEcyjzXvsgltwwB8wwvA5ISE=;
+        b=ywgevvtJrTC5Ag2KGyxTcvwu6Lsb3p313EuqwrFxaHsLSW64uXUI/c1T+a+0+gHIOY
+         8t0OHAapHeefJTRaFndTKEJX/AU5Ptq7B5bsVMtOkYP4DFwyyMjxj5satFAdIhygf3wc
+         vSp3S02X5rvr6o2oi6RdYHagReTvXq7NjF7OiH6PVL9doOceu0OJPYaOPN8VCqysNKsd
+         cRxoa8OXzFW2D3955pzPlZ8SeJVeNL905ucIq4dbKZbGClqEdA5vNKETC6WyBDIKEiNv
+         CVLQLWgmfRzWBACJGFQdN23727VieDgUKWUsrYvYrJ9pQrK9zwEsZNIp/NeI40RzO3cs
+         EXNw==
+X-Forwarded-Encrypted: i=1; AL+hErGk+kOQQFuNKph2Fj28rQjYmWiAB8Rc0JS/lp5n/2mST5epDacV3qxazafAgpoR51cmM1TvZJq1eGIoJ9o=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+duf2hALhchoLFhuYX5c6pYezlkHOXALHml9tbLmtZJV9qwOyF
+	NdQApOnXz/CaahS59BgQOqi6xckfNW/3a4VYRSeA2kEIBOm1QmzqyiTP
+X-Gm-Gg: AZFdTZcwpA4yt+siFr0hhHoISfZQ3LK0duvtpWLmdVqROWCaVr8BYeXAqqVvkgCVrFi
+	WaXYUoqkkcfhqZdFtLJvGk95MZYcDni1oFv//mSDPBoWsWdROxcj0KuD5tNmTKGU/J/fDotdmmT
+	/In1Skthfk/o15i7qE/2wlEd21SU2MwKUcyyg9YaFLXUxg2w2iXICiwet/QPPUpk3kwxokjtYL3
+	1SZ4kZjXhseRfU18gBCFPH7HHCK3Q/XI8qKiZckt9g4VVy0dtDVymvOHEIWgFpccuMf41szUOMS
+	NvQqONI9DpjERYBDo8RX22AFmlw8Ils4V9Omg6aoueTwjr6/57CkItSd6CjB550XrKvaNwYUMbE
+	pz+FV3G1vELQtG6FQi3KFramDD/Ka6Kx0/mAPOqlz7QIclkUc/huEJGjLAqrzoVtQwQZlQKDDeN
+	pYBn4QH3Lo2fPKJXTVB17t3P5IH5+CqZb+xu2zbP7Ys4cqacZRdm508Py6hWybYjCmzRpVbFSZW
+	Oy0tvVSGa1efrihiedARWEtqo7Vs+EUwXz/Zosh09ncOReiuSzl/bu3MDbokCXvuJ0hTYvjq2hP
+	4M7gm5cMtJLtqJKCgdpoOHe0N/8Ai4XtoufT78rkIzhRqHU8OMlrfbfux2dLz4aLnDVmUjDHoO2
+	4gSMQ719a6Bvi3SOuNLlgLPtpb9rrW0B9ev2SUyc9daSnwI7C4z1JZoEezLpeJx6MZo6ecWjozR
+	bXW2nJ+WyUBuGjvZ6F0zUzVAxsbUQ0J5Jn+Ingexlx
+X-Received: by 2002:a05:7022:b15f:20b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1b621a3958bmr886286c88.1.1797069802298;
+        Sat, 12 Dec 2026 02:03:22 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.16
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:03:17 -0800 (PST)
+        Sat, 12 Dec 2026 02:03:21 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -124,9 +124,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 02/30] ALSA: als300: remove gameport reference in to-do list
-Date: Sat, 12 Dec 2026 02:02:07 -0800
-Message-ID: <20261212100235.42454-3-enelsonmoore@gmail.com>
+Subject: [PATCH 03/30] ALSA: als4000: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:08 -0800
+Message-ID: <20261212100235.42454-4-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -160,25 +160,211 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the als300 sound driver's to-do list.
+it from the als4000 sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/pci/als300.c | 1 -
- 1 file changed, 1 deletion(-)
+ Documentation/sound/alsa-configuration.rst |  4 -
+ sound/pci/als4000.c                        | 93 +---------------------
+ 2 files changed, 2 insertions(+), 95 deletions(-)
 
-diff --git a/sound/pci/als300.c b/sound/pci/als300.c
-index 5832f4d38c4e..caa77308c275 100644
---- a/sound/pci/als300.c
-+++ b/sound/pci/als300.c
-@@ -5,7 +5,6 @@
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index 6a0af5423e40..bcc93e77c696 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -256,10 +256,6 @@ Module snd-als4000
+ 
+ Module for sound cards based on Avance Logic ALS4000 PCI chip.
+ 
+-joystick_port
+-    port # for legacy joystick support;
+-    0 = disabled (default), 1 = auto-detect
+-    
+ This module supports multiple cards, autoprobe and PnP.
+ 
+ The power-management is supported.
+diff --git a/sound/pci/als4000.c b/sound/pci/als4000.c
+index 12bb868fb9ce..6d3c5d75fe70 100644
+--- a/sound/pci/als4000.c
++++ b/sound/pci/als4000.c
+@@ -47,14 +47,12 @@
+  * - value -> some port 0x0c0d
   *
-  *  TODO
-  *  4 channel playback for ALS300+
-- *  gameport
-  *  mpu401
-  *  opl3
-  *
+  * ToDo:
+- * - by default, don't enable legacy game and use PCI game I/O
+  * - power management? (card can do voice wakeup according to datasheet!!)
+  */
+ 
+ #include <linux/io.h>
+ #include <linux/init.h>
+ #include <linux/pci.h>
+-#include <linux/gameport.h>
+ #include <linux/module.h>
+ #include <linux/dma-mapping.h>
+ #include <sound/core.h>
+@@ -69,16 +67,9 @@ MODULE_AUTHOR("Bart Hartgers <bart@etpmod.phys.tue.nl>, Andreas Mohr");
+ MODULE_DESCRIPTION("Avance Logic ALS4000");
+ MODULE_LICENSE("GPL");
+ 
+-#if IS_REACHABLE(CONFIG_GAMEPORT)
+-#define SUPPORT_JOYSTICK 1
+-#endif
+-
+ static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;	/* Index 0-MAX */
+ static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;	/* ID for this card */
+ static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;	/* Enable this card */
+-#ifdef SUPPORT_JOYSTICK
+-static int joystick_port[SNDRV_CARDS];
+-#endif
+ 
+ module_param_array(index, int, NULL, 0444);
+ MODULE_PARM_DESC(index, "Index value for ALS4000 soundcard.");
+@@ -86,19 +77,12 @@ module_param_array(id, charp, NULL, 0444);
+ MODULE_PARM_DESC(id, "ID string for ALS4000 soundcard.");
+ module_param_array(enable, bool, NULL, 0444);
+ MODULE_PARM_DESC(enable, "Enable ALS4000 soundcard.");
+-#ifdef SUPPORT_JOYSTICK
+-module_param_hw_array(joystick_port, int, ioport, NULL, 0444);
+-MODULE_PARM_DESC(joystick_port, "Joystick port address for ALS4000 soundcard. (0 = disabled)");
+-#endif
+ 
+ struct snd_card_als4000 {
+ 	/* most frequent access first */
+ 	unsigned long iobase;
+ 	struct pci_dev *pci;
+ 	struct snd_sb *chip;
+-#ifdef SUPPORT_JOYSTICK
+-	struct gameport *gameport;
+-#endif
+ };
+ 
+ static const struct pci_device_id snd_als4000_ids[] = {
+@@ -678,8 +662,7 @@ static int snd_als4000_pcm(struct snd_sb *chip, int device)
+ static void snd_als4000_set_addr(unsigned long iobase,
+ 					unsigned int sb_io,
+ 					unsigned int mpu_io,
+-					unsigned int opl_io,
+-					unsigned int game_io)
++					unsigned int opl_io)
+ {
+ 	u32 cfg1 = 0;
+ 	u32 cfg2 = 0;
+@@ -688,8 +671,6 @@ static void snd_als4000_set_addr(unsigned long iobase,
+ 		cfg2 |= (mpu_io | 1) << 16;
+ 	if (sb_io > 0)
+ 		cfg2 |= (sb_io | 1);
+-	if (game_io > 0)
+-		cfg1 |= (game_io | 1) << 16;
+ 	if (opl_io > 0)
+ 		cfg1 |= (opl_io | 1);
+ 	snd_als4k_gcr_write_addr(iobase, ALS4K_GCRA8_LEGACY_CFG1, cfg1);
+@@ -726,67 +707,6 @@ static void snd_als4000_configure(struct snd_sb *chip)
+ 		(snd_als4k_gcr_read(chip, ALS4K_GCR99_DMA_EMULATION_CTRL) & ~0x07) | 0x04);
+ }
+ 
+-#ifdef SUPPORT_JOYSTICK
+-static int snd_als4000_create_gameport(struct snd_card_als4000 *acard, int dev)
+-{
+-	struct gameport *gp;
+-	struct resource *r;
+-	int io_port;
+-
+-	if (joystick_port[dev] == 0)
+-		return -ENODEV;
+-
+-	if (joystick_port[dev] == 1) { /* auto-detect */
+-		for (io_port = 0x200; io_port <= 0x218; io_port += 8) {
+-			r = devm_request_region(&acard->pci->dev, io_port, 8,
+-						"ALS4000 gameport");
+-			if (r)
+-				break;
+-		}
+-	} else {
+-		io_port = joystick_port[dev];
+-		r = devm_request_region(&acard->pci->dev, io_port, 8,
+-					"ALS4000 gameport");
+-	}
+-
+-	if (!r) {
+-		dev_warn(&acard->pci->dev, "cannot reserve joystick ports\n");
+-		return -EBUSY;
+-	}
+-
+-	acard->gameport = gp = gameport_allocate_port();
+-	if (!gp) {
+-		dev_err(&acard->pci->dev, "cannot allocate memory for gameport\n");
+-		return -ENOMEM;
+-	}
+-
+-	gameport_set_name(gp, "ALS4000 Gameport");
+-	gameport_set_phys(gp, "pci%s/gameport0", pci_name(acard->pci));
+-	gameport_set_dev_parent(gp, &acard->pci->dev);
+-	gp->io = io_port;
+-
+-	/* Enable legacy joystick port */
+-	snd_als4000_set_addr(acard->iobase, 0, 0, 0, 1);
+-
+-	gameport_register_port(acard->gameport);
+-
+-	return 0;
+-}
+-
+-static void snd_als4000_free_gameport(struct snd_card_als4000 *acard)
+-{
+-	if (acard->gameport) {
+-		gameport_unregister_port(acard->gameport);
+-		acard->gameport = NULL;
+-
+-		/* disable joystick */
+-		snd_als4000_set_addr(acard->iobase, 0, 0, 0, 0);
+-	}
+-}
+-#else
+-static inline int snd_als4000_create_gameport(struct snd_card_als4000 *acard, int dev) { return -ENOSYS; }
+-static inline void snd_als4000_free_gameport(struct snd_card_als4000 *acard) { }
+-#endif
+ 
+ static void snd_card_als4000_free( struct snd_card *card )
+ {
+@@ -794,8 +714,6 @@ static void snd_card_als4000_free( struct snd_card *card )
+ 
+ 	/* make sure that interrupts are disabled */
+ 	snd_als4k_gcr_write_addr(acard->iobase, ALS4K_GCR8C_MISC_CTRL, 0);
+-	/* free resources */
+-	snd_als4000_free_gameport(acard);
+ }
+ 
+ static int snd_card_als4000_probe(struct pci_dev *pci,
+@@ -849,7 +767,7 @@ static int snd_card_als4000_probe(struct pci_dev *pci,
+ 	card->private_free = snd_card_als4000_free;
+ 
+ 	/* disable all legacy ISA stuff */
+-	snd_als4000_set_addr(acard->iobase, 0, 0, 0, 0);
++	snd_als4000_set_addr(acard->iobase, 0, 0, 0);
+ 
+ 	err = snd_sbdsp_create(card,
+ 			       iobase + ALS4K_IOB_10_ADLIB_ADDR0,
+@@ -911,8 +829,6 @@ static int snd_card_als4000_probe(struct pci_dev *pci,
+ 			return err;
+ 	}
+ 
+-	snd_als4000_create_gameport(acard, dev);
+-
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+ 		return err;
+@@ -945,11 +861,6 @@ static int snd_als4000_resume(struct device *dev)
+ 	snd_sbdsp_reset(chip);
+ 	snd_sbmixer_resume(chip);
+ 
+-#ifdef SUPPORT_JOYSTICK
+-	if (acard->gameport)
+-		snd_als4000_set_addr(acard->iobase, 0, 0, 0, 1);
+-#endif
+-
+ 	snd_power_change_state(card, SNDRV_CTL_POWER_D0);
+ 	return 0;
+ }
 -- 
 2.43.0
 
