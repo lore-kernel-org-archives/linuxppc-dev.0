@@ -1,104 +1,60 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91705606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:41:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D510606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eGBM0YNp
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmjfj6Pkkz3c3l;
-	Sat, 12 Dec 2026 21:41:33 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797072093;
-	cv=none; b=PJbsMBDvvuXQZkm6c5zhPyJEVwBH4TWOH7GkrAKCHnabcq29otZCQOQykDEDWgNXC1adUUSyzf0+ZFGnVwrONg8OFKo/zmAN+0pit7LMwAD8Kx5jm3kYoVIInHHsJDj7B6RqAB7UDL/YeIlX8hOYXcQN06thcX3Px4qZ/fR5VO/2O3L3D37NLoDMQOsFJbZMbKZB2h/ByZG0oUkSwNU/5NxGgayrCwqSlrRmdMKbr27DDZ9O80LYkVeGc6CdPjrDaocc5fXi0rqa2tAwtsSnLA99v1O1LAjlbOVcDclk7ejjC2FUs5z7E8K9qd3kkfXZMb56UZzJcj8wg9nhjQGfzQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmjh42bzMz3c3v;
+	Sat, 12 Dec 2026 21:42:44 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=117.135.210.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797072164;
+	cv=none; b=CK1js3boi6/MU6VxC6k+4Zu4F8Exse3SGF0byTXChw4byinVnyX3R6lLvRXw590dgXaJRoSPxfjdS4IA1geHx8KIbHfI1I0DFBp23v809uxxJNNm/yDz41r2/2jHafscsciQWWU4cH6+wSDqGwXmr6c7cRkIjaebf/WT02LrBxdJbSEKc2hldZtBJaZCnCcUDjdNyw+A2sFxvbAyrz5xmJRZUg3RZo8lIpqDu7XFgzO1SzyimoRMBL/799cBhXXvtUIolV4Xj1kAGbUZG/7GTXaQqB9+pRAFXrL4bSo7v5c5O9WFGLRQCmEjHy5O2TTRRufJfguvqrodVwq3TajY5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797072093; c=relaxed/relaxed;
-	bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=iaoG9tFzlIGZrcF/WFmxvh4uKDGfG+RrWLQ7lMtsOTTV3vVs8gniRD2z49f5pWFfXP9mIXNjsdOIreR32rK4B53k1I+MWBKemW4lXH1GD8zbFF9poodH5B5YKCJ8ZH3JYviuHzgfiCork70NwoQqNQTh3NkPxquzaq0UPFnLA0Doxeij1s486LI8M3ZPLFbN60d53LVzjZy3MstDAjder3gDV/QAml34qKb71cDj0aCPLcCfvUt7bi+f1qhJ/fDQMwavfc81LeG8o8PEQXwdMNLeTl1AE9QazPJocZUSIM8bgeogIDINoNJtGKdOe+ETs60p1tM2Qr8Z8czAyNsHvg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eGBM0YNp; dkim-atps=neutral; spf=pass (client-ip=198.175.65.15; helo=mgamail.intel.com; envelope-from=andriy.shevchenko@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
+	t=1797072164; c=relaxed/relaxed;
+	bh=9uWS3rku3bRQgoCORX5fjF+rKG3HZiDraxH2BCYP1b4=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=SbP3y9M/rqOWaieTPrrfvPlc+dG46oPBqAGnFdFPRRVsHmSzAgp+jwzdXVmIfnwwVDpMNoGttDwVjoeXgp/w+pSvvrAu+pA5nNG5Zmn781dymNxy1ZmP9OgAt+WoqDKcNJtAN9aKHpsih+IM5n4UvRK1mXizZ5K3mtB4KLSAtuVJemaSDHCYQrvGDU/9YKTZF97kW/bxvzrIq7y+7UEwIq9FGoxnuSu0WrV19Tq3PJlhUifsaLH2ScnbHV7B8NP4uc/CC8n2sLBzQ+FqewesKjeq31UbDiAtue6fzd7roh6dYI0lhobd9ZX3JiTnH3XH9t00+48RjTDysksR52c3ZA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO; dkim-atps=neutral; spf=pass (client-ip=117.135.210.5; helo=m16.mail.163.com; envelope-from=18255117159@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eGBM0YNp;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=198.175.65.15; helo=mgamail.intel.com; envelope-from=andriy.shevchenko@intel.com; receiver=lists.ozlabs.org)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=117.135.210.5; helo=m16.mail.163.com; envelope-from=18255117159@163.com; receiver=lists.ozlabs.org)
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmjfg2bz7z3c3g
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:41:29 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797072091; x=1828608091;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
-  b=eGBM0YNpmaZQG63cnGmPp+EvnDe2wqYushZI92yqOcfJn8xJONf/EpUW
-   WCGPp/+CrwIZdJwCsc0zApYneNpIvy0NFiRa0PX3Rw26lLgqZNpZ/R44O
-   pE1aVrKSBzt/CrYGyTxzp+OwVkk7PAteVbhUrLKfWoNC0mSAGkxfryMP3
-   tQfARAGDCxTwuQqGWbEKi8iY7QnJOqFgMjPLlCSS6oA6/bRNN5F7P9raX
-   VmSFrfg4ms4fgfdkDLL0voGngpJPGbDuNepMvKA80PlsvlQCakvZhp+YG
-   MNzbe/rQBlrZ2oBO8svigVSnZO+KzsfiQQwpUP/lfxtet8FHnEhrzHk+8
-   w==;
-X-CSE-ConnectionGUID: dxxIeYUMSYGwa0jUdSAy6A==
-X-CSE-MsgGUID: sgzRc+rKRKCqCrkOndsO/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6100928"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6100928"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:24 -0800
-X-CSE-ConnectionGUID: 8Pvq2yxmRbyZiI3nrmpmag==
-X-CSE-MsgGUID: gBvwwCPOTs6rMhVmJOJOog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="18054595"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:16 -0800
-Date: Sat, 12 Dec 2026 12:41:13 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
-	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
-	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Zhao Dongdong <zhaodongdong@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	cocci@inria.fr, linux-parisc@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
- framework
-Message-ID: <ax0kyTI7xO0DvpnX@ashevche-desk.local>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmjgz6fvFz3c3l
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:42:35 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9u
+	WS3rku3bRQgoCORX5fjF+rKG3HZiDraxH2BCYP1b4=; b=lB6AjuGO7oWuwUYn6t
+	5abKItsq7MBoAeqn+5tbACnpjuP2EjU0vwaJj/e9cgw3g0aX3JzahUkePiBD30fV
+	/jEeta4sJU/2IH0EI4R/4mM8eeaPhuLTqg2/h0vtFWk0h5fVu5/QbcZcmUFy/5yv
+	vtdqCzynOv0+ILfng1yrStWdU=
+Received: from Precision-7960.. (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHZJjbJB1rccmsLQ--.2060S2;
+	Sat, 12 Dec 2026 18:41:33 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: bhelgaas@google.com,
+	lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	mani@kernel.org,
+	minghuan.Lian@nxp.com,
+	mingkai.hu@nxp.com,
+	roy.zang@nxp.com
+Cc: robh@kernel.org,
+	linux-pci@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	imx@lists.linux.dev,
+	Hans Zhang <18255117159@163.com>,
+	Liwen Gan <1006811761@qq.com>
+Subject: [PATCH] PCI: layerscape-ep: Use threaded IRQ for PME event handler
+Date: Sat, 12 Dec 2026 18:41:30 +0800
+Message-ID: <20261212104130.2574701-1-18255117159@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -112,45 +68,56 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDHZJjbJB1rccmsLQ--.2060S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr1UGr13XF47Cry7CF1kGrg_yoW8XFW7pa
+	yrJF4Yyr10vr4Svr4Yv3WDuF1akFsxC3yUt3yqgw1avr9rZ3y5t34rJry3tFySgrWkAr1j
+	yFWYqa17uF4akF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRFzuJUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6x1iBmsdJN0c8gAA3z
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 02:02:05AM -0800, Ethan Nelson-Moore wrote:
-> The gameport is an ISA-era analog controller/joystick port which last
-> appeared on sound cards in the early 2000s. Its analog nature causes
-> issues with accuracy and calibration which were bothersome even in its
-> heyday, and it is unlikely that many people are choosing to use it over
-> a modern controller. Furthermore, gameport to USB adapters are
-> available which do not require specialized drivers.
+ls_pcie_ep_event_handler() is registered with devm_request_irq() as a
+hard IRQ handler and calls dw_pcie_ep_linkup()/dw_pcie_ep_linkdown() on
+Link Up/Down events. Those call pci_epc_linkup()/pci_epc_linkdown(), which
+take the epc->list_lock mutex, so they must not run in atomic context.
 
-Okay, let's be straight: we kill one more device for retro-computing.
+Register the handler with devm_request_threaded_irq() so it runs in
+process context.
 
-> Numerous sound drivers contain gameport support code, and the kernel
-> also contains input drivers for many gameport joysticks. There are also
-> a few standalone gameport drivers that are not coupled to a sound
-> driver. This adds up to almost 10,000 lines of code that likely sees
-> almost no use in the real world.
-> 
-> Reduce future maintenance workload and eliminate this dead weight by
-> removing all gameport drivers, documentation, and support code from the
-> kernel.
+Fixes: 061cbfab09fb35 ("PCI: layerscape: Add the endpoint linkup notifier support")
+Co-developed-by: Liwen Gan <1006811761@qq.com>
+Signed-off-by: Liwen Gan <1006811761@qq.com>
+Signed-off-by: Hans Zhang <18255117159@163.com>
+---
+ drivers/pci/controller/dwc/pci-layerscape-ep.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-I'm not fan of this series, TBH, but I'm not one who has a burden on
-maintaining this and more important to be responsible for the above mentioned
-(and not only) users to make their lives miserable.
-
+diff --git a/drivers/pci/controller/dwc/pci-layerscape-ep.c b/drivers/pci/controller/dwc/pci-layerscape-ep.c
+index b69621a6513e..74613cee7dae 100644
+--- a/drivers/pci/controller/dwc/pci-layerscape-ep.c
++++ b/drivers/pci/controller/dwc/pci-layerscape-ep.c
+@@ -122,8 +122,10 @@ static int ls_pcie_ep_interrupt_init(struct ls_pcie_ep *pcie,
+ 	if (pcie->irq < 0)
+ 		return pcie->irq;
+ 
+-	ret = devm_request_irq(&pdev->dev, pcie->irq, ls_pcie_ep_event_handler,
+-			       IRQF_SHARED, pdev->name, pcie);
++	ret = devm_request_threaded_irq(&pdev->dev, pcie->irq, NULL,
++					ls_pcie_ep_event_handler,
++					IRQF_SHARED | IRQF_ONESHOT,
++					pdev->name, pcie);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Can't register PCIe IRQ\n");
+ 		return ret;
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
 
