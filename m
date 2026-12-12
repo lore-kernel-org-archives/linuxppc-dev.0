@@ -1,51 +1,53 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE4D606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 07:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5461606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 08:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxRksEpj
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HXkf0Xyx
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmdv94f64z30WF;
-	Sat, 12 Dec 2026 18:52:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797061925;
-	cv=none; b=B65zaEFS66qE3q1wTHZqaPzPXQ4aMILeO7pIm5KZxz2egm+6buUfEhjqrXjQi/EExBBb6OdM9YE22jbKB0OCPXghgSixnjP63TxJhuABfKmLeqA/CwtmlhFQ1cU2GUFA7gbWnM7ugrF7WYRQLbQbB9v8FLgX+BLvyavSQ55qRGsDZcZ47eKgUBB/BZJJqLnFo/eNC4Q2pM1WPLkkB3Qu2ymR5m4hgl9w0K0bUUIP5fBDgr5s6kZvA6ItmlJIf4DVgfu80g/bqGnWHsOdltvRwHLTXLsFG7e7Xzmss2oPA4VyxK4+M4Ita4Z4z3mER6O1aqHofHzyV62Q8cpUb45j9g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmfZF2f5sz3bcr;
+	Sat, 12 Dec 2026 19:22:29 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797063749;
+	cv=none; b=fv7ZARoPyjQW9Ggu4+VIuk6U20whdq3yevI3prH1+TynhUAyEMUzc8LrMkav9CvmS7Q+1LKSqMT1pHzA2rJcoKM5JRSOzb4BUiGG1Q/Xcu8isRZH13hLawGtfTrlcbrpnlPnGjViiM7ev4HYdXxkd20Svyo655cfPxtAsskX8pFTO60jAGE8J7HLUdLkGerdpu2oBi7M+4Ji3ZWm/Cq7MwqJqoSX7n61mWRVwXum/B6Hdr7syM3tf3X9H1jETWoBNdj3j9AttQwfe9NmjG6AftOHuafRoF2FVZxkchGqYpJSMWwUPfftEdPbaS60tADIE2cL92/fQs1hZP37ttVCWw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797061925; c=relaxed/relaxed;
-	bh=F23RC8gGMMPEion87z70/vxL5/c2aOI454oC3iOX34c=;
+	t=1797063749; c=relaxed/relaxed;
+	bh=LjQ/zcpKAquwUDghIgmPlI7597UlUjh4zcZ7Att7lfU=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=bw1SwWtXYvf1mKB6/idsfX2Gkh07M9mKqF6Dow2HgzhV5HpMS/DpMozzezx+wOBF84s1Zs6Qgnt6r/AvXedAzHhOZ9OUATfF0//5NLslDLIT/ou44l1lIO2O6TytsK3hHoUjNjA/p2H9PKRdWqVOvPfKmRB8U9EZeClcPGe/7FcsvUGZEJZntWNk6BqZNgBFP40UULUkJpBHR1xTK8BZL6zjs1glYbrTsfWgPrYqP16dTfvhs3GsbjSOaSx5LdgOSQgQ0XWriCla5kiqunmaMc29YxABDNjJ7Y4/H4wtPMc3IZy6jQKSwmkhYjxTnl9Okg0xw/jR3aGbz45JjiLyQQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxRksEpj; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	 In-Reply-To:Content-Type; b=lppAxnFPdDvsdDbURqXprXDFxzXQLffRpUfKeA944YaPl6RUakVD+UKd8rwh784t3z+7UaNA/VQ5UGgQSGVYJGM5PSHO7p4vqzpm2h17xcmtV6LBipDsbrZphcpPOHxjWdsedLVMwIV5iM0MJtuCV74uRAH716snMyqcPsPPj+OD+EruFxeTzKDfSXQISiYVcErNRWMuh7hmISlbLc6YPGf2gVf4ESZdDSNpqERF9h+++0hn9dnfdjC0eglBDh3kVdANvbgUmgK797uJB5VIDtiDqiHMyzzxPAZZei1gWzGHdSVLJ8lWb2hSu39bI43hx6qSTyO6UUp1YA/l8l4Dww==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com; dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HXkf0Xyx; dkim-atps=neutral; spf=pass (client-ip=185.246.85.4; helo=smtpout-03.galae.net; envelope-from=maxime.chevallier@bootlin.com; receiver=lists.ozlabs.org) smtp.mailfrom=bootlin.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxRksEpj;
+	dkim=pass (2048-bit key; unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HXkf0Xyx;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=bootlin.com (client-ip=185.246.85.4; helo=smtpout-03.galae.net; envelope-from=maxime.chevallier@bootlin.com; receiver=lists.ozlabs.org)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmdv86sYMz2yjV
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 18:52:04 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A7EEF41483;
-	Sat, 12 Dec 2026 07:52:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8BE1F00936;
-	Sat, 12 Dec 2026 07:52:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061922;
-	bh=F23RC8gGMMPEion87z70/vxL5/c2aOI454oC3iOX34c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kxRksEpjuAhLnF+mAVbTuSxObPbMkhw+8nT4v47KL8JqgD/bXiJYexyi7krDyBt8H
-	 747oTtM6kw208P1eS75EceFGJu8o5hY+ERFtUIrvGGctsZaYofQWidGqWb+0eogdsz
-	 m/ecbx5p9bJp5giFTwLXBNYAEqjlPgILC3HaABnfxAWru7OSAKFgKiqaJ5OsDwHF1n
-	 a4SmG3x2aB8vLKCdFOXqUcF1XI0+6FapHrDCudrzpUQQ2+qd5olSwH1iBQyhykzmFy
-	 ObPaypIG27sXXqD5om5a7p7CYbTeFoJlt91rKIS4DPR55Q/6txvII5ugo/2DEFo21K
-	 U8ITUmo+cdLeA==
-Message-ID: <31eafe38-4950-4da7-9b60-33861d6c6845@kernel.org>
-Date: Sat, 12 Dec 2026 08:51:57 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmfZC4j1Zz30WF
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 19:22:25 +1100 (AEDT)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3085B4E41984;
+	Sat, 12 Dec 2026 08:22:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E912760439;
+	Sat, 12 Dec 2026 08:22:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AD4A811ED0D21;
+	Sat, 12 Dec 2026 09:22:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797063735; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=LjQ/zcpKAquwUDghIgmPlI7597UlUjh4zcZ7Att7lfU=;
+	b=HXkf0XyxbpjbBcBXrlTPlMrDaDT5PwsEheDuo0tyyVItdHQJkSvljAcoNweFCf+vlgZ9jm
+	gwEy37C2T/0yDlUmasNT4cVgnORhWwLkcEoO2oYIM725GKoGP8SjckGVf+xNu6hx2uzAEA
+	Jole7WD99QigBpL1cVvK5qXO6skyLB1AaekvWGkWN7AD/pgdLxdKGxZAPx/hZJO4VK/GPi
+	delPTusfwTnLboQdGlv+ExKx2DADhJv108yFqAoapH/CDrA8HMpkbiUEE+QBd5p4R0bqr7
+	smPScMsn0Q7dgC27R46hz657BMo/DJTDPQNUVHmSOe46K1fHQAIbpifpZxdcrA==
+Message-ID: <758b0aab-b839-4851-a062-156d3b00b43c@bootlin.com>
+Date: Sat, 12 Dec 2026 09:22:09 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,51 +62,108 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] macintosh: macio_asic: fix macio_add_one_device()
- kernel-doc
-To: Thorsten Blum <blum@kernel.org>, Rosen Penev <rosenp@gmail.com>
-Cc: linuxppc-dev@lists.ozlabs.org, open list <linux-kernel@vger.kernel.org>
-References: <20261004234025.524281-1-rosenp@gmail.com>
- <axvhm9HUXIvQF4_5@kernel.org>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axvhm9HUXIvQF4_5@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+Subject: Re: [PATCH net] net: ucc_geth: init priv fields before
+ register_netdev
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Cc: stable@vger.kernel.org, kees@kernel.org, rosenp@gmail.com,
+ horms@kernel.org, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-Le 11/12/2026 à 12:42, Thorsten Blum a écrit :
-> On Sun, Oct 04, 2026 at 04:40:25PM -0700, Rosen Penev wrote:
->> The kernel-doc comment for macio_add_one_device() does not describe
->> @parent and @parent_res or the return value, and describes @in_bay as
->> a flag although it is the media-bay device the new device sits in.
->>
->> Document the missing parameters and the return value, and correct the
->> @in_bay description.
->>
->> Assisted-by: LLM
->> Signed-off-by: Rosen Penev <rosenp@gmail.com>
->> ---
->>   drivers/macintosh/macio_asic.c | 6 +++++-
->>   1 file changed, 5 insertions(+), 1 deletion(-)
+On 12/12/26 05:18, Yuanfu Xie wrote:
+> ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
+> which releases RTNL before returning, and only afterwards assigns
+> ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
+> from devm_alloc_etherdev(), whose private area is zero-initialized, so
+> between the registration and the assignments ugeth->ug_info is NULL
+> while the device is globally visible and usable by name.
 > 
-> Reviewed-by: Thorsten Blum <blum@kernel.org>
+> During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
+> SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
+> CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
+> ug_info->bdRingLenRx[0] with ug_info == NULL:
 > 
-> If applied, the earlier version of this patch can be marked as
-> superseded in Patchwork:
+>   BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+>   Read of size 2 at addr 00000000000001a8 by task trigger/77
+>   CPU: 1 UID: 0 PID: 77 Comm: trigger
+>   Call Trace:
+>    <TASK>
+>    kasan_report+0x96/0xd0
+>    uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+>    dev_ethtool_locked+0x735/0x3a30
+>    dev_ethtool+0x5c6/0x710
+>    dev_ioctl+0x1a5/0x7a0
+>    sock_do_ioctl+0x147/0x190
+>    sock_ioctl+0x2f6/0x410
+>    __x64_sys_ioctl+0xc6/0x110
+>    do_syscall_64+0x116/0x5f0
+>   </TASK>
+> 
+> The crash happens while the trigger holds RTNL, so networking
+> configuration also hangs afterwards.  The ndo_open path cannot reach
+> the uninitialized fields before the MAC is written, because
+> eth_validate_addr() rejects the all-zero address; after
+> of_get_ethdev_address() writes the MAC only a few instructions remain
+> before the assignments.
+> 
+> Fix this by moving the four assignments before devm_register_netdev().
+> All right-hand sides (ug_info, device, dev, np) are already available
+> at that point, and no failure or remove path depends on the fields
+> staying NULL until after registration.
+> 
+> Found by a static analysis of probe() ordering in network drivers.
+> 
+> Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
+> window is only a few instructions wide, so a kprobe module (included with the
+> private reproducer) delays the return of register_netdev() by 1500 ms to
+> widen it, and the device is a synthetic platform_device whose OF node matches
+> the driver, built out-of-tree with a compat shim for the PPC big-endian
+> accessors; the driver sources were byte-identical copies of v7.3
+> (ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
+> ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
+> the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
+> uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
+> produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
+> window.  A further unpatched run in which the trigger dropped to uid/gid
+> 65534 immediately before the ioctl hit the same report, with UID: 65534
+> in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
+> Also builds clean on PPC32 (v7.3, four builds, no new warnings).
+> On current master the patch was verified with git am and checkpatch only.
 
-Thanks for spotting this.
+I do not understand how you tested this. "the shared x86 forensic kernel" ?
 
-Regardless of application, I set it to superseeded. We only keep latest 
-version in Patchwork.
+This IP is found on Freescale PowerPC devices, and you have a depends_on PPC32
+in the driver's Kconfig.
 
-Christophe
+You added a "compat shim" to test a driver for a device you don't have on hardware
+that doesn't exist on a CPU architecture that's never going to be used for this device,
+and give a KASAN splat as a result, this has very little value IMO.
+
+There's no need to go this far to prove the code is incorrect.
+
+Frankly I don't see that as being worthy of going thought the net tree, this
+should go to net-next like all the other theoretical bugs found by "a custom
+static analysis tool"
+
+Maxime
+
 
