@@ -2,59 +2,67 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D510606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEE9606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4qSlFoN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmjh42bzMz3c3v;
-	Sat, 12 Dec 2026 21:42:44 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=117.135.210.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797072164;
-	cv=none; b=CK1js3boi6/MU6VxC6k+4Zu4F8Exse3SGF0byTXChw4byinVnyX3R6lLvRXw590dgXaJRoSPxfjdS4IA1geHx8KIbHfI1I0DFBp23v809uxxJNNm/yDz41r2/2jHafscsciQWWU4cH6+wSDqGwXmr6c7cRkIjaebf/WT02LrBxdJbSEKc2hldZtBJaZCnCcUDjdNyw+A2sFxvbAyrz5xmJRZUg3RZo8lIpqDu7XFgzO1SzyimoRMBL/799cBhXXvtUIolV4Xj1kAGbUZG/7GTXaQqB9+pRAFXrL4bSo7v5c5O9WFGLRQCmEjHy5O2TTRRufJfguvqrodVwq3TajY5w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmjt86JjFz3c3x;
+	Sat, 12 Dec 2026 21:51:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797072688;
+	cv=none; b=cq8YWKajG4dAYoIaS/jqbkYVssIiFf3k8KtKqR7HF5N4pp/rOPagomGELsVkfFZqIBG43IQvTDAoOBMgAnFekc1OaMOB5tJlF0Mzs78xtbV8EDgw6uB3QyTs7aJc1iSVPjD9CJLeDcmC0Zb/cWOrqPhrHbWEyReDF7ubXZaGcz93QKSuWbu5Z+7GJQhNG9vRcjQLEsdHjYb+FqGQ/LtldyqC5hIa5pMiXMQLN21APz95ZQhj7zXQYMzNvmr4KC2tUgITNszmSwcQtbHRErA5cOvxNOgR0cMTx2m2sWC2VEA+pwebOENaN39irCd7BLM785kq9WerEKHtgsVlqgz0JQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797072164; c=relaxed/relaxed;
-	bh=9uWS3rku3bRQgoCORX5fjF+rKG3HZiDraxH2BCYP1b4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=SbP3y9M/rqOWaieTPrrfvPlc+dG46oPBqAGnFdFPRRVsHmSzAgp+jwzdXVmIfnwwVDpMNoGttDwVjoeXgp/w+pSvvrAu+pA5nNG5Zmn781dymNxy1ZmP9OgAt+WoqDKcNJtAN9aKHpsih+IM5n4UvRK1mXizZ5K3mtB4KLSAtuVJemaSDHCYQrvGDU/9YKTZF97kW/bxvzrIq7y+7UEwIq9FGoxnuSu0WrV19Tq3PJlhUifsaLH2ScnbHV7B8NP4uc/CC8n2sLBzQ+FqewesKjeq31UbDiAtue6fzd7roh6dYI0lhobd9ZX3JiTnH3XH9t00+48RjTDysksR52c3ZA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO; dkim-atps=neutral; spf=pass (client-ip=117.135.210.5; helo=m16.mail.163.com; envelope-from=18255117159@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
+	t=1797072688; c=relaxed/relaxed;
+	bh=OYznSgND0Fb/j5kKb+XylvTnPbU8BE7KjJHiqIv6e98=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=W7bnc22OAxtXIVKYydKUWLKSvvI6h0TtWXXpEOdymSc4AeLgtgfip6tqSOMtmqU5kP7NnbGiHI+FqmrtczIz9YpyuQel1k+cuqVFkXwvdDh3kC+89kAS6EuxJSqNbhlVlGxLFiN9W3SYrroyadZ0VI7aksyy9DS+QhtiNBObpdGPMgFvuZ6DVWGLb2/qJA47zewrqyexCNZQsR4JA55JIIey3wQ6PCxGONWOZxyJKTylQtiFCvql2p+yqbrONTDHlhwcEGy/TMb8My4FwXNGRe4sc68SeWXG8ka5N+NH4f1rPUiZhO2L6F2LGhJrO5ASxCANzUTYBHolPvz+GHGtRg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4qSlFoN; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lB6AjuGO;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4qSlFoN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=117.135.210.5; helo=m16.mail.163.com; envelope-from=18255117159@163.com; receiver=lists.ozlabs.org)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmjgz6fvFz3c3l
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:42:35 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9u
-	WS3rku3bRQgoCORX5fjF+rKG3HZiDraxH2BCYP1b4=; b=lB6AjuGO7oWuwUYn6t
-	5abKItsq7MBoAeqn+5tbACnpjuP2EjU0vwaJj/e9cgw3g0aX3JzahUkePiBD30fV
-	/jEeta4sJU/2IH0EI4R/4mM8eeaPhuLTqg2/h0vtFWk0h5fVu5/QbcZcmUFy/5yv
-	vtdqCzynOv0+ILfng1yrStWdU=
-Received: from Precision-7960.. (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDHZJjbJB1rccmsLQ--.2060S2;
-	Sat, 12 Dec 2026 18:41:33 +0800 (CST)
-From: Hans Zhang <18255117159@163.com>
-To: bhelgaas@google.com,
-	lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	minghuan.Lian@nxp.com,
-	mingkai.hu@nxp.com,
-	roy.zang@nxp.com
-Cc: robh@kernel.org,
-	linux-pci@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	imx@lists.linux.dev,
-	Hans Zhang <18255117159@163.com>,
-	Liwen Gan <1006811761@qq.com>
-Subject: [PATCH] PCI: layerscape-ep: Use threaded IRQ for PME event handler
-Date: Sat, 12 Dec 2026 18:41:30 +0800
-Message-ID: <20261212104130.2574701-1-18255117159@163.com>
-X-Mailer: git-send-email 2.43.0
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmjt76mBYz3c3l
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:51:27 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B76A34508A;
+	Sat, 12 Dec 2026 10:51:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ADE81F00936;
+	Sat, 12 Dec 2026 10:51:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797072685;
+	bh=OYznSgND0Fb/j5kKb+XylvTnPbU8BE7KjJHiqIv6e98=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B4qSlFoNw4MxjUQBWvGFikTuXtKrZeYq5/m6VyyazlGkcqVVoBlBCpsqcQr8L90AK
+	 v1qUN3IhWQhB18kolMZIyJ3Bzb9x70cBJ6VYp5LOzmm+NodgF1SMD7tzoppQUD5EUe
+	 k50iJsxZmFC10Z6k3C242vEFRhwwxHeiAlDUxIJ27QPHg/TwuMiBJO5CPGjzFRXTKs
+	 aJpoohfIvEVl+ckkmYKlplf13J6xz/z1IiAJ9tLXswz+ERNYYAavllsPOts/s/DrzU
+	 i9lt8YIWm5qlsbkHW07nCBFEO5LFQVi8UnrQq7yl5YpDnt/QM6qGgC/y1dcer4mqRe
+	 fR0HhXoD6dl9Q==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id E752E3774FCA; Sat, 12 Dec 2026 10:50:59 +0000 (GMT)
+Date: Sat, 12 Dec 2026 10:50:59 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Nicolin Chen <nicoleotsuka@gmail.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-sound@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on
+ unbind
+Message-ID: <ac5ee74d-e74c-41ee-813e-241d1ae722c4@sirena.org.uk>
+References: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,56 +76,41 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDHZJjbJB1rccmsLQ--.2060S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr1UGr13XF47Cry7CF1kGrg_yoW8XFW7pa
-	yrJF4Yyr10vr4Svr4Yv3WDuF1akFsxC3yUt3yqgw1avr9rZ3y5t34rJry3tFySgrWkAr1j
-	yFWYqa17uF4akF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRFzuJUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6x1iBmsdJN0c8gAA3z
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Cn6+tNbpGf61VTHW"
+Content-Disposition: inline
+In-Reply-To: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
+X-Cookie: snafu = Situation Normal All F%$*ed up
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ls_pcie_ep_event_handler() is registered with devm_request_irq() as a
-hard IRQ handler and calls dw_pcie_ep_linkup()/dw_pcie_ep_linkdown() on
-Link Up/Down events. Those call pci_epc_linkup()/pci_epc_linkdown(), which
-take the epc->list_lock mutex, so they must not run in atomic context.
 
-Register the handler with devm_request_threaded_irq() so it runs in
-process context.
+--Cn6+tNbpGf61VTHW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Fixes: 061cbfab09fb35 ("PCI: layerscape: Add the endpoint linkup notifier support")
-Co-developed-by: Liwen Gan <1006811761@qq.com>
-Signed-off-by: Liwen Gan <1006811761@qq.com>
-Signed-off-by: Hans Zhang <18255117159@163.com>
----
- drivers/pci/controller/dwc/pci-layerscape-ep.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+On Sat, Dec 12, 2026 at 05:29:52PM +0800, Hao Jiang wrote:
+> imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
+> the ASoC component registered by devm_snd_soc_register_component() is still
+> registered.  The component is only unregistered by devres after remove()
+> returns, and that unregistration leads to snd_soc_unbind_card() and then
 
-diff --git a/drivers/pci/controller/dwc/pci-layerscape-ep.c b/drivers/pci/controller/dwc/pci-layerscape-ep.c
-index b69621a6513e..74613cee7dae 100644
---- a/drivers/pci/controller/dwc/pci-layerscape-ep.c
-+++ b/drivers/pci/controller/dwc/pci-layerscape-ep.c
-@@ -122,8 +122,10 @@ static int ls_pcie_ep_interrupt_init(struct ls_pcie_ep *pcie,
- 	if (pcie->irq < 0)
- 		return pcie->irq;
- 
--	ret = devm_request_irq(&pdev->dev, pcie->irq, ls_pcie_ep_event_handler,
--			       IRQF_SHARED, pdev->name, pcie);
-+	ret = devm_request_threaded_irq(&pdev->dev, pcie->irq, NULL,
-+					ls_pcie_ep_event_handler,
-+					IRQF_SHARED | IRQF_ONESHOT,
-+					pdev->name, pcie);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Can't register PCIe IRQ\n");
- 		return ret;
--- 
-2.43.0
+This doesn't apply against current code, please check and resend.
 
+--Cn6+tNbpGf61VTHW
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax0nEwAKCRAv73Ows9A4
+iTiEAQDy2YgOXRpc7x8BzVFZBuZ198BwB1kXHCOW/Z+pITnAtwEA4yD7uzyQ5e4l
+gTecTfDnhwohOtmYyYh8BnMn8TtRvAM=
+=xhh3
+-----END PGP SIGNATURE-----
+
+--Cn6+tNbpGf61VTHW--
 
