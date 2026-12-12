@@ -1,46 +1,53 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD749606A325
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 03:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16921606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 04:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IryhhuEu
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LrH+DSFN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmXT90Bbcz30WX;
-	Sat, 12 Dec 2026 14:47:41 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmY8n3W2Fz30Vr;
+	Sat, 12 Dec 2026 15:18:33 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797047260;
-	cv=none; b=fFMOtAeU8KroBBu7J7AVkGLJ/VSEx5RrU9n7SlinFQO9xaMJG4KPevw+HzOGXnldLTr2es2uJdNznO3+qlGfd2It2H9BJKlNdzf7PnynyoMSltGsxOwWh5zz7eZ1F6tYB78lLzoHQNWcWeXlyHebVm0cVEeC1ZGr7fy+PNPI+fX1fbLT+3cl1g4NLpaI5/Ytzkq6ZmTQODj4H2GsS1RxmaltiR5DIS9RFChVO+yCjOSRCUUmGyVhCiM2i8RfIDr9IZXB82C2ZlOOqBVFoje+gXQYI66y2ReVKXBa1yQj837g0DtAn5Ncse5YzKP/mPRaytpyIjTEX+J4cMNAuz6J7g==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797049113;
+	cv=none; b=NexcnfPMbeXm/mMrSXk/Wc3SK3DKwjLlaB0SY3o6E5oTvP7/jzZx+G8rofSZFe6K4mafhaHk+MZZJ843+I6eoCXaIIKD4/Xpqx083cHHij2EeLr79lXIUYyGqqA8+Ge5/WgkN02pWoYLGBjj5MniyzwA2YDAlUCTCFwmygIeQsyfWcOM1ctk1lTRjCRbuHaCP6OL3NMe1vunlQuHQ+tLbG8qcvXJ+evmx4+/AmAk5ERKt5nCU+Z2Z2aWGE4maGwQhZhjCqKgVnXWh1O66+7dZeosSmm3INXRKdfuy+iJMUBo5cSKszaEiLQRh//Y6z/CFF9gqElhojMzcgzaQybu3A==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797047260; c=relaxed/relaxed;
-	bh=lEdpwKpo/AttIQWuP5+ObNcS3ufQidq99bw8pX+ApxA=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=m1Q3AQTygHl6z+tQOXzNurRX64i9nTBq9z2+bicu92nBMkYmFhHRPxrBnJ8sS2RHDSfoB4kdwnL6alRIIBR9AJWN3vBWE9A/VLiQgLCat+AieVRRwZGyaVyweOOFpArtx+0theIE/ogvWyoidwCjdNIey64MilX+LHkNtiwt+nIMBa93so0Ve1XmvLfQSTWhCsWG2UwbBKstuqSBuKyz7jLaHHHxpb3No6ficOFJg1Se9qw8wlKEq3OsBc1+/XY1e9PKFHvtqQWkLe4kwKdq8SlYJK1a0Bki+3pJUUiItnSe9hjHaTyPRfDPuMqDUS4VEaRc/mNEML48g1Z8L0wkVw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IryhhuEu; dkim-atps=neutral; spf=pass (client-ip=45.254.49.198; helo=mail-m49198.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=stu.pku.edu.cn
+	t=1797049113; c=relaxed/relaxed;
+	bh=EY45hIrCio0nuX4GA/Sbm5+Ul+4vgaYf0Px7sfkuACk=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=Z/RQvBk9+7GvBGx7mT+vyrcrPohoYvVy+Fp5s9t2u2l41o79KWTFmVvYJCPwRe+DtynQi7+p5GabHGM8dSfmUPbzflP7B5ltZd1WyxHoo3TrhmU5wCMGu2S9xpMb91DMuOuSIw7Ywo8YLniWU9WTGGcTuQ5xomMmHNlmqrVA+fRcInn8iM8hkZybYizMp2l7rpuHHcRO+3GSmOmdsKbB+kxbLYWGszT7kyB/GlbbKOmGaJU0rU6dh6K9GOAhEl6v+DTHjUThlrblarCG94xPcpKhNMofI5CVe25Z10pGLj7s7x+3VPzvWKj1ISBWEZlZWd3UocrJkyPbx6W+nz2qxw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LrH+DSFN; dkim-atps=neutral; spf=pass (client-ip=45.254.49.198; helo=mail-m49198.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IryhhuEu;
+	dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LrH+DSFN;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=stu.pku.edu.cn (client-ip=45.254.49.198; helo=mail-m49198.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org)
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmXT46RmNz30WJ
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 14:47:32 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmY8k5v8zz30Tf
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 15:18:28 +1100 (AEDT)
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9729a2;
-	Sat, 12 Dec 2026 11:47:25 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9db2e6;
+	Sat, 12 Dec 2026 12:18:21 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jochen Friedrich <jochen@scram.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
+To: netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: stable@vger.kernel.org,
+	kees@kernel.org,
+	rosenp@gmail.com,
+	maxime.chevallier@bootlin.com,
+	horms@kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
-	linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] i2c: cpm: request the IRQ after mapping the registers
-Date: Sat, 12 Dec 2026 11:47:22 +0800
-Message-ID: <20261212034723.2882734-1-yuanfuxie@stu.pku.edu.cn>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: ucc_geth: init priv fields before register_netdev
+Date: Sat, 12 Dec 2026 12:18:17 +0800
+Message-ID: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -56,15 +63,15 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685cd9bd03a1kunm05f9c89210083e
+X-HM-Tid: 0aa268792d4303a1kunm75a896691022af
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHkpNVhhPThofHx8ZGh8fSVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxhIVkxJQhoZSh4dHUkdTVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=IryhhuEuS4fy4vOPi2C2NUEi/woNp7Zvofh9JjWKjK0KkGAQRyH8e/W5/a2vaqOuCmrXKuvBCK4efo9Iz2FhVAluMCZ8/uepmzwsjcg0zrHWMAuYjmRdT5kLA/HL6+zkxkh4z4lZtPDLZCDtpsS9Xf12nFLaW8hzXRGc7f1gNYM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=lEdpwKpo/AttIQWuP5+ObNcS3ufQidq99bw8pX+ApxA=;
+	b=LrH+DSFNK1EgiisvhATlJKm33wxBF/xoIrFGLZglgr7krkhpizGk5eczjDduiIel0ZhYl6jCNmZEmKmAEU2rbXQGXGhQIh5UdUZBhdhrwSdWOkNOdyD2B2oIo5lcIrUgKeKhMz4oO9yyXvytFBAtc5i1CdvHqK3A2ND5SKkWtHo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=EY45hIrCio0nuX4GA/Sbm5+Ul+4vgaYf0Px7sfkuACk=;
 	h=date:mime-version:subject:message-id:from;
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -73,126 +80,101 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cpm_i2c_setup() calls request_irq() at drivers/i2c/busses/i2c-cpm.c:442
-before cpm->i2c_reg is assigned at :486, while the handler dereferences
-it: cpm_i2c_interrupt() loads cpm->i2c_reg at :125 and reads
-in_8(&i2c_reg->i2cer) at :128, an access to offset 0x10.
+ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
+which releases RTNL before returning, and only afterwards assigns
+ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
+from devm_alloc_etherdev(), whose private area is zero-initialized, so
+between the registration and the assignments ugeth->ug_info is NULL
+while the device is globally visible and usable by name.
 
-The line is not left masked by request_irq().  __setup_irq() runs
-irq_startup() at kernel/irq/manage.c:1773 unless IRQF_NO_AUTOEN is set,
-which on the CPM1 PIC ends in cpm_unmask_irq() setting the vector's
-mask bit back (arch/powerpc/platforms/8xx/cpm1-ic.c:26-32), and installs
-the action at :1796 before returning.  cpm comes from kzalloc_obj(), so
-cpm->i2c_reg is NULL throughout the window between :442 and :486.  An
-I2C interrupt that is pending or arrives inside that window reaches
-cpm_i2c_interrupt(), which has no NULL check on the pointer, and the
-read at NULL + 0x10 faults in interrupt context.
+During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
+SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
+CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
+ug_info->bdRingLenRx[0] with ug_info == NULL:
 
-Request the interrupt at the end of cpm_i2c_setup(), after the parameter
-RAM setup, the register mapping and the writes that clear i2cmr and
-i2cer.  Everything request_irq() needs is already set up at that point:
-cpm->irq, cpm->adap and cpm->i2c_wait are ready earlier in the function.
-As the request is now the last step, the two failure paths above it have
-no interrupt to release and return directly, a failed request goes to
-out_muram so the mURAM/DPRAM buffer allocated before it is released, and
-the out_irq label is removed.
-
-With the unmodified driver, the fault reads:
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000010
-  #PF: supervisor read access in kernel mode
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
-  RIP: 0010:cpm_i2c_interrupt+0x38/0x70 [i2c_cpm_driver]
-  RAX: 0000000000000010 RBX: ffff88800bce8000 RCX: ffffffffc001006d
-  CR2: 0000000000000010
+  BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+  Read of size 2 at addr 00000000000001a8 by task trigger/77
+  CPU: 1 UID: 0 PID: 77 Comm: trigger
   Call Trace:
-   <IRQ>
-   __handle_irq_event_percpu+0x115/0x430
-   handle_irq_event+0x59/0xc0
-   handle_level_irq+0x120/0x250
-   </IRQ>
+   <TASK>
+   kasan_report+0x96/0xd0
+   uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+   dev_ethtool_locked+0x735/0x3a30
+   dev_ethtool+0x5c6/0x710
+   dev_ioctl+0x1a5/0x7a0
+   sock_do_ioctl+0x147/0x190
+   sock_ioctl+0x2f6/0x410
+   __x64_sys_ioctl+0xc6/0x110
+   do_syscall_64+0x116/0x5f0
+  </TASK>
 
-RAX holds the NULL pointer plus 0x10, the offset of i2cer in struct
-i2c_reg, and CR2 matches it.
+The crash happens while the trigger holds RTNL, so networking
+configuration also hangs afterwards.  The ndo_open path cannot reach
+the uninitialized fields before the MAC is written, because
+eth_validate_addr() rejects the all-zero address; after
+of_get_ethdev_address() writes the MAC only a few instructions remain
+before the assignments.
 
-Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
+Fix this by moving the four assignments before devm_register_netdev().
+All right-hand sides (ug_info, device, dev, np) are already available
+at that point, and no failure or remove path depends on the fields
+staying NULL until after registration.
+
+Found by a static analysis of probe() ordering in network drivers.
+
+Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
+window is only a few instructions wide, so a kprobe module (included with the
+private reproducer) delays the return of register_netdev() by 1500 ms to
+widen it, and the device is a synthetic platform_device whose OF node matches
+the driver, built out-of-tree with a compat shim for the PPC big-endian
+accessors; the driver sources were byte-identical copies of v7.3
+(ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
+ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
+the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
+uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
+produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
+window.  A further unpatched run in which the trigger dropped to uid/gid
+65534 immediately before the ioctl hit the same report, with UID: 65534
+in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
+Also builds clean on PPC32 (v7.3, four builds, no new warnings).
+On current master the patch was verified with git am and checkpatch only.
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
-driver was built from an unmodified v7.3 source file; on x86_64 the
-PowerPC MMIO accessors were mapped to the generic raw helpers, and the
-device came from a synthetic "fsl,cpm1-i2c" node with a fake IRQ
-domain.  A kretprobe held request_irq() for 3 s and a test module
-injected the I2C interrupt in that window: the unmodified driver
-reported the oops above in 5 of 5 runs.  With this patch applied the
-same test gave no report in 3 of 3 runs and the probe completed.
-checkpatch --strict is clean, and the patch applies to master
-b3b75d4f18c4.
+A reproducer for this issue can be provided privately on request.
+ drivers/net/ethernet/freescale/ucc_geth.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-A reproducer is available privately on request.
-
-diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
-index 2cb6a233d313..4ccc5dd79ef2 100644
---- a/drivers/i2c/busses/i2c-cpm.c
-+++ b/drivers/i2c/busses/i2c-cpm.c
-@@ -438,18 +438,10 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
- 	if (!cpm->irq)
- 		return -EINVAL;
+diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
+index 7af4b5e3f38e..0e4427b30c95 100644
+--- a/drivers/net/ethernet/freescale/ucc_geth.c
++++ b/drivers/net/ethernet/freescale/ucc_geth.c
+@@ -3580,6 +3580,11 @@ static int ucc_geth_probe(struct platform_device* ofdev)
  
--	/* Install interrupt handler. */
--	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
--			  &cpm->adap);
--	if (ret)
--		return ret;
--
- 	/* I2C parameter RAM */
- 	i2c_base = of_iomap(ofdev->dev.of_node, 1);
--	if (i2c_base == NULL) {
--		ret = -EINVAL;
--		goto out_irq;
--	}
-+	if (!i2c_base)
-+		return -EINVAL;
+ 	ugeth->phylink = phylink;
  
- 	if (of_device_is_compatible(ofdev->dev.of_node, "fsl,cpm1-i2c")) {
- 
-@@ -478,8 +470,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
- 
- 	} else {
- 		iounmap(i2c_base);
--		ret = -EINVAL;
--		goto out_irq;
-+		return -EINVAL;
- 	}
- 
- 	/* I2C control/status registers */
-@@ -576,6 +567,12 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
- 	out_8(&cpm->i2c_reg->i2cmr, 0);
- 	out_8(&cpm->i2c_reg->i2cer, 0xff);
- 
-+	/* Install interrupt handler. */
-+	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
-+			  &cpm->adap);
-+	if (ret)
-+		goto out_muram;
++	ugeth->ug_info = ug_info;
++	ugeth->dev = device;
++	ugeth->ndev = dev;
++	ugeth->node = np;
 +
+ 	err = devm_register_netdev(&ofdev->dev, dev);
+ 	if (err) {
+ 		if (netif_msg_probe(ugeth))
+@@ -3592,11 +3597,6 @@ static int ucc_geth_probe(struct platform_device* ofdev)
+ 	if (err == -EPROBE_DEFER)
+ 		goto err_destroy_phylink;
+ 
+-	ugeth->ug_info = ug_info;
+-	ugeth->dev = device;
+-	ugeth->ndev = dev;
+-	ugeth->node = np;
+-
  	return 0;
  
- out_muram:
-@@ -595,8 +592,6 @@ out_ram:
- 		iounmap(cpm->i2c_ram);
- 	if (cpm->version == 2)
- 		cpm_muram_free(cpm->i2c_addr);
--out_irq:
--	free_irq(cpm->irq, &cpm->adap);
- 	return ret;
- }
- 
+ err_destroy_phylink:
 -- 
 2.43.0
 
