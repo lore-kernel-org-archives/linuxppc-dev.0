@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A3C606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:05:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1DEE606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 12 Dec 2026 10:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dA7UVVhh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gA70tEJx
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhrl3D6zz3c4C;
-	Sat, 12 Dec 2026 21:05:11 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:38::8"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069911;
-	cv=none; b=dOaIMQ6Mh042D1v0v4f3to7DthbMpE/22QwRueA0tSqJNdbsb8TpevNQG3lOW5pzvJaugBL52O5h3OrakH5l/GpGZkh+URxQ2UCV/+ye6+OtHdf7VNpsdp8i0J+7psV3A4K7tmC2Jo/goAbVItbr4rMnsiTsOLZ5utUiq3sApK7XJhHOwKQgO01aEqsuusxdL/vMKHjBOCKOXb3MGE/o/BdeppAk2alQk5HvYzMjWTypn7lHH9bt171GszDIMcnfViClWoYgZNXJK5VeviV8MJ3AXXJUN3fnBttg5VXA3VC5SXLOQFw4LXE1iY/Hxe+zog9KoUDPML2FM9bbP2kmhA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmhry09ZSz3c4y;
+	Sat, 12 Dec 2026 21:05:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:36::7"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797069921;
+	cv=none; b=bSJZUdMSWprRh9NOd66UFGclKKsayj8CiVgG1z4pv7PKK6AZ4WjSrGhR0XQikXj6ed/wntvqhdvpbagWqvZaB81ZwGAGYovLJNsGtHIVrUmA87T0BAKHMFNl8WM/4nGWUZju17QVMK4WLe7THCds5Itqo5fY9tlNYxoPCIzEMBQ4T2NeFV1wwTvDsJILFX6bq5v9V2bWpnGHgh2OJqyqC9cizIBFugFzFnjqHSnMi63139q8ryWixulyk1rsL7tsfvuCvcd51cepiQGhPbUAfdetGkgbRNuU6n7iuD7zqlxmJTHmGDrhriWKmVLZVhfe5y5cUU0psrEPykIhycAXsQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797069911; c=relaxed/relaxed;
-	bh=2cM6bSIknsRdX/Qe43HJerprRBddWKjd9+qqWVc2v7M=;
+	t=1797069921; c=relaxed/relaxed;
+	bh=iQSifGJ/jgQc+yQ7H1Mx9i/pfxUmSSMils5HtgLuUF8=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=TUSG3rA59kmTRtyvuoSce/gMiiC9bJq164o2Igtii7oZqhdY1z6eUqI9z3OTqLwVfPGqwwiY6/ANnExg5v70y+SJ8uJNz/aNAuhjXZoza5Pr+NyJ1lVYNye4/3NYYhd3E0ro0/arJdyhmFrl4O8epzDs2L0gBfQsxxi1WOgIengRT5wvHK7EyTG00M7OAjbC1ETIDhKov841hCTgXqsHH5hT/7SbzEgcMxLqsQ48RoeejDuSezVZ1MMf/p9dPJOipg278gErmvKbNz2GnMSyc3DvC2pyzmEm93GTrF+ra/SV3aCdV0b+/rwtySQFXR4yWYEnezoX2+0M1d7XKKRVJg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dA7UVVhh; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:38::8; helo=mail-dl2-x08.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=ZZbKJFazXvSTiI8OYvBV2xgH1itzgWtvpm0cBUavBEyFvlRnUB2mk48LL9ylaMUupND4z34klWlth1Uu8XeQBAL3C4s2LoS+XKWXlPnNePRoUm/mYEmB1+zLxhoofgxBuE0SUREVINceBJDRrzN8yrG480tTb+d6pF/wEoQPoxu3LEW7CssyT4ydrMfRCoXfMW8jm+NqGk6geIZFiVYOCGNWb2s8thsOuJz4cACWPgJx78KcLDsA3C6goPZLjH89ggxD99BYnS09x7R1CT7k5d168vq1Si4DXFPCznj2yMAVLhVWcnTxAhhwajGRXeQxZgqpSAYZqgt9J/EQ8MTCvQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gA70tEJx; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:36::7; helo=mail-dy2-x07.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dA7UVVhh;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gA70tEJx;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:38::8; helo=mail-dl2-x08.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dl2-x08.google.com (mail-dl2-x08.google.com [IPv6:2607:f8b0:4864:38::8])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:36::7; helo=mail-dy2-x07.google.com; envelope-from=enelsonmoore@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy2-x07.google.com (mail-dy2-x07.google.com [IPv6:2607:f8b0:4864:36::7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhrk62Cjz3bsT
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:05:10 +1100 (AEDT)
-Received: by mail-dl2-x08.google.com with SMTP id a92af1059eb24-1379d236149so604459c88.1
-        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:05:10 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmhrx2whwz3c4v
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 21:05:21 +1100 (AEDT)
+Received: by mail-dy2-x07.google.com with SMTP id 5a478bee46e88-382afece6d8so578221eec.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 02:05:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069909; x=1797674709; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797069919; x=1797674719; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2cM6bSIknsRdX/Qe43HJerprRBddWKjd9+qqWVc2v7M=;
-        b=dA7UVVhhxZQ+5PM17AP4llHpBlhnhcb6cBCu2FWZKqCc7rkxh5cs188Zsp6PwPY5Se
-         +TgbIFZfxLPO+GNKn67cLF7jUfdPu+58k6ix4VjoFg2oL4uQG5DnLqT6kj/cuf2NXqLU
-         GBcholM6EywC1J4xJf+j5rTz2XLrzB4l7SuUoVdAT6l2NGXvhupmfG4tJC8f/woTIv9Z
-         q5RUbe00Lf+ihBsBXmkFTiKbRrcsTP9WoPf1WRFHpX5j7dCyTT2mWhEh/hEFOjNSnLAD
-         65oVfH9geDOTTMS5pdMJOK8K8T8mZe+RhktCQbHSyHb9c0D6F6PjamFapz4SeduAK28V
-         dfow==
+        bh=iQSifGJ/jgQc+yQ7H1Mx9i/pfxUmSSMils5HtgLuUF8=;
+        b=gA70tEJx/gbYN7J9gxcpMpUNJRVRuAJ+oRlGs1FE9Ratj1P1LlcKKyyjUaCLT89Qer
+         CsIokAU0oVsH+7sCuNBgPEdDE9bcr2oridfB83JedJ0RSi243MDkyUx38YLphuoI5AB+
+         BNDn8CYZgrH/YIEtsThL0kyFAlFG9DAOGzfTX5za4r1RL0GwoZ6bBT2Iognw3fCMzkWs
+         rsZ+AjLbALbmJua+NJiOuWDuNdlylkzuialL/3jzQcxofGwkpWgmHPjdnxTfYAO40La0
+         fMufWMAYLYsaqHWsrWKPZo6ChauINnzjRVIMUtAzIT1+gjUELGTZeD/ddzWUIWA1Mgvp
+         wrdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069909; x=1797674709;
+        d=1e100.net; s=20260707; t=1797069919; x=1797674719;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2cM6bSIknsRdX/Qe43HJerprRBddWKjd9+qqWVc2v7M=;
-        b=0aV1raHuei1BP5yU2ziE8MYXSgBwrGyTjNRGhbVaNBjmUhbkh6uVPBJ+zm+DQrCuZl
-         fUfZZvwoXIO3mZrdV75SYmWdq+WU12Qa5XzSxImkyahFYK/1bLH9GkvVnfBdPNB2UAqc
-         Cdk50N5c0iQurypVVBCgYKY/Dwrz020sqiX8zw6PbfiSWDj+UV+6osKxgY2ML/44/cJI
-         GKWclX0u+hNkNGyyIw+SpA36zx2GeH2r0as34aFW3RiDGPGJyFhrdswDmanbhApyBxpR
-         8Z333+2vsTfXRAoz/uPICy88DpKnJ0hqpjYWFMNKO0dAnNny1a+bJeEyOQ1bltOv3/Et
-         VMqg==
-X-Forwarded-Encrypted: i=1; AL+hErEhXQWppYKG7KSODOaz3glaMmTfo2y3KDS3TEc5DxfNx67HzauZSNEUiHfwUfw/Z+Zemex0zGfjlVO6I6w=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z83IS0hLtRLQWjAw8OFxFqJ7OzBlTLT5LqW/uEc6CgtOrm+Mr+J
-	du08mLiKLhxKTZPBQuwOHmfA0I7Zh+QH95sxGtsL10aZxgr+WvHieNhf
-X-Gm-Gg: AZFdTZdYagHBefmh76z9vev/CMr1P9v7rIBvtOzU3YXvntMDdMj03upRmXU7ox9ZYYr
-	PRfAMBxOmFgEDbAVTojZuj3DRgEqqOzDFgQTgBJPABzuk3g0DdbYnSrZE5yPBe94JYRTDa6Ylin
-	JKqZctdVYIfD0mGjUjxYkw57roT2/kjzUF7VGxDpBz4rhQ8pcTd6Dx272NI/rIKhpxtydC8h9JI
-	gyW511wjP5v9eXUyYIyos5BPgxcyk1X/fZrkkCgiXKPn3Qqdn2v32qX53uDe46asbyIS1BvgeD0
-	R4VJO3l6NfReaxvxMNXX/VvSiDFgMXSFMcF0luP93L7WwwK7OU6h/shc26f1cyiHCWpGRekiLmU
-	3MxGLRniCI0Ii6elhz3u5+y729FIpmap1rtjSmXcGDb8hwF39Dyyc25m69ffo5EVZffgpghjQ7x
-	5Pmptf8eMa13Qqxp3YojXylovCK2FIoA5+06CAH7F1UAtgu4bOm1X8UgHSBcdng72pz8PJ1mxyE
-	XtV4nA4pDvXkVlllpBco47coY5G18yR5ahWk5Pdp7exKT2hNuzZlSnlrq22WCYjO94ia14CvfYV
-	zyEn/xVPO2UlD2hzSnm2ar8OnCkBvH9Kz+68s0FvB5mV8vhlf5NiY0RMaUj94IJl8438IyutxZU
-	eOz6g2yVft/TX/DE4vX1ZfHxC3T++ljUm2G12sB0rUxTTaVFqHspObpY8AwVa1Lickc8eDJ8L7n
-	xk8fnUv8jizg/3hSK8vSPHmmPB/mWKPfu52d3ElWAn
-X-Received: by 2002:a05:7023:c9c7:10b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b62529ea82mr290969c88.16.1797069908648;
-        Sat, 12 Dec 2026 02:05:08 -0800 (PST)
+        bh=iQSifGJ/jgQc+yQ7H1Mx9i/pfxUmSSMils5HtgLuUF8=;
+        b=qf/u60vKsZ8Rkrp1JuYx98S5phLTgI2n+l6nb9XIEsm5zt3oARuRO/GOAD8/nvFBui
+         txt/54mve1hd9hLjOKaEHLGixmgOUDQCzEAYKc3WEfQtsPtXPNzpjs/dGxT2mND0ACSY
+         f+YPR1uagJqTjms/eELgeSICWvPmcIsl6/9/9A2gNeadF7MoYyWvNMY/WxZZQFdlSsnB
+         B+x8Uu+/zIy03FHc9xPXwfCsl89cSZ7ynALmQyCmMMi700nFnG7EBkrfBjZQHtE3DKpd
+         s28BD3XKskc+BndgBYq7OtygSbYyFDv3juzUpyvkkqPOvHSWtgNbGTgqtZAA33fOO+rV
+         76Gw==
+X-Forwarded-Encrypted: i=1; AL+hErH10ZhC8+Oda51JLI3+L9AbBZ5VhCeSeN4eqvjwIV063oFF/3UdWFrqSGme94D1T5+PMttzrCmNW0Ud4PY=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z88F70hGnJqSJKw055yzUVHL7Xll+49oIHknfOreCefPdyKH6NB
+	/YGhQcpK/XGbsNC/bicyxi2suS1yIf1NyOguIc/jZeMeH8912aBvnNMo
+X-Gm-Gg: AZFdTZe/vrGpNV1WKUC9F+s0rZXGjow5DPYAd6nSNRkKoYnW3O/eFxBtWB4yK0DIw0T
+	gWjGTCcmjClqLa52v3aU/bXo4/uX07EcLJjD4RJiLiS+w9G8ZslAHhIFx2xv/4aAne9ZEuIJnVD
+	nCF+SvgUHGMZnbxuNTw08OGZij0F1fn+gB+ArdbDQippXAII8xA3+M3uyPyofvTXWxdsCGGfD42
+	IOWZrZ3pNuYCQwPIFKijdOMkoFKo6LVtQRZIrFqdeVUS5/dgaOZy5wfZrj1Bv49nk5ZPhMD0QgC
+	+GuKdO7sJaN/076SLovLlD08teCv4jI5+/ULSo/qoFcqmYN/hr0FWN3ED9cxV40x2CAWgQw/Ldr
+	R6tV8TiDktj/lvlA5QVai5iOwVEv/0hjpC2HObgoFxDxcHysQL/lTd9+PUk18qcCCEm30ESNN8/
+	xQp7eac3VLIm/TX1ZZHMiiVi+5tLisAhiLqwN2LxqvT5MabK8hlXkej4PlRMaGLRWehPJ4A36FD
+	7dzGkj6Erz0qcj/Tl9g6LtZtlxgV90mW7lSKwzwc006FdplMxjWqYeQLb+DWosOohVL/Zhxzhy6
+	/0kbtAyjrLdCZumyLn5s9lY2q2dbmcaMFFuXEIGJYU2ZfocH9WBp5GgE3/RhmV003Y2gt5Knxd5
+	w6rkCYv4h7UTFe1HK+omMHcymec2vsMFGH8zO+F+XEJAbZ6qlMLHQBp05lLERiIvN6S7P/mBrQv
+	6/mowECRW4REVxzzmiaeU=
+X-Received: by 2002:a05:7022:b15e:10b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b621b86ebcmr917565c88.17.1797069919154;
+        Sat, 12 Dec 2026 02:05:19 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.06
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:05:08 -0800 (PST)
+        Sat, 12 Dec 2026 02:05:17 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -124,9 +124,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 13/30] ALSA: es18xx: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:18 -0800
-Message-ID: <20261212100235.42454-14-enelsonmoore@gmail.com>
+Subject: [PATCH 14/30] ALSA: es1938: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:19 -0800
+Message-ID: <20261212100235.42454-15-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -160,31 +160,132 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the es18xx sound driver. The value of the joystick bit in
-register 0x40 is a guess based on the es1688 driver, but very likely to
-be correct given that it is the only bit set in that driver,
+it from the es1938 sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/isa/es18xx.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ sound/pci/es1938.c | 52 ++--------------------------------------------
+ 1 file changed, 2 insertions(+), 50 deletions(-)
 
-diff --git a/sound/isa/es18xx.c b/sound/isa/es18xx.c
-index 3cadbf7cf238..6a891ac63ec8 100644
---- a/sound/isa/es18xx.c
-+++ b/sound/isa/es18xx.c
-@@ -1458,10 +1458,9 @@ static int snd_es18xx_initialize(struct snd_es18xx *chip,
- 		snd_es18xx_mixer_write(chip, 0x64, 0x06);
- 		if (mpu_port > 0 && mpu_port != SNDRV_AUTO_PORT) {
- 			/* MPU401 share irq with audio
--			   Joystick enabled
- 			   FM enabled */
- 			snd_es18xx_mixer_write(chip, 0x40,
--					       0x43 | (mpu_port & 0xf0) >> 1);
-+					       0x42 | (mpu_port & 0xf0) >> 1);
- 		}
- 		snd_es18xx_mixer_write(chip, 0x7f, ((irqmask + 1) << 1) | 0x01);
+diff --git a/sound/pci/es1938.c b/sound/pci/es1938.c
+index a612368fd0b1..ec6af45102f5 100644
+--- a/sound/pci/es1938.c
++++ b/sound/pci/es1938.c
+@@ -36,7 +36,6 @@
+ #include <linux/interrupt.h>
+ #include <linux/pci.h>
+ #include <linux/slab.h>
+-#include <linux/gameport.h>
+ #include <linux/module.h>
+ #include <linux/delay.h>
+ #include <linux/dma-mapping.h>
+@@ -53,10 +52,6 @@ MODULE_AUTHOR("Jaromir Koutek <miri@punknet.cz>");
+ MODULE_DESCRIPTION("ESS Solo-1");
+ MODULE_LICENSE("GPL");
+ 
+-#if IS_REACHABLE(CONFIG_GAMEPORT)
+-#define SUPPORT_JOYSTICK 1
+-#endif
+-
+ static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;	/* Index 0-MAX */
+ static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;	/* ID for this card */
+ static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;	/* Enable this card */
+@@ -181,7 +176,6 @@ struct es1938 {
+ 	unsigned long sb_port;
+ 	unsigned long vc_port;
+ 	unsigned long mpu_port;
+-	unsigned long game_port;
+ 	unsigned long ddma_port;
+ 
+ 	unsigned char irqmask;
+@@ -213,9 +207,6 @@ struct es1938 {
+ 	spinlock_t mixer_lock;
+         struct snd_info_entry *proc_entry;
+ 
+-#ifdef SUPPORT_JOYSTICK
+-	struct gameport *gameport;
+-#endif
+ 	unsigned char saved_regs[SAVED_REG_SIZE];
+ };
+ 
+@@ -1452,40 +1443,6 @@ static int es1938_resume(struct device *dev)
+ 
+ static DEFINE_SIMPLE_DEV_PM_OPS(es1938_pm, es1938_suspend, es1938_resume);
+ 
+-#ifdef SUPPORT_JOYSTICK
+-static int snd_es1938_create_gameport(struct es1938 *chip)
+-{
+-	struct gameport *gp;
+-
+-	chip->gameport = gp = gameport_allocate_port();
+-	if (!gp) {
+-		dev_err(chip->card->dev,
+-			"cannot allocate memory for gameport\n");
+-		return -ENOMEM;
+-	}
+-
+-	gameport_set_name(gp, "ES1938");
+-	gameport_set_phys(gp, "pci%s/gameport0", pci_name(chip->pci));
+-	gameport_set_dev_parent(gp, &chip->pci->dev);
+-	gp->io = chip->game_port;
+-
+-	gameport_register_port(gp);
+-
+-	return 0;
+-}
+-
+-static void snd_es1938_free_gameport(struct es1938 *chip)
+-{
+-	if (chip->gameport) {
+-		gameport_unregister_port(chip->gameport);
+-		chip->gameport = NULL;
+-	}
+-}
+-#else
+-static inline int snd_es1938_create_gameport(struct es1938 *chip) { return -ENOSYS; }
+-static inline void snd_es1938_free_gameport(struct es1938 *chip) { }
+-#endif /* SUPPORT_JOYSTICK */
+-
+ static void snd_es1938_free(struct snd_card *card)
+ {
+ 	struct es1938 *chip = card->private_data;
+@@ -1495,8 +1452,6 @@ static void snd_es1938_free(struct snd_card *card)
+ 	if (chip->rmidi)
+ 		snd_es1938_mixer_bits(chip, ESSSB_IREG_MPU401CONTROL, 0x40, 0);
+ 
+-	snd_es1938_free_gameport(chip);
+-
+ 	if (chip->irq >= 0)
+ 		free_irq(chip->irq, chip);
+ }
+@@ -1530,7 +1485,6 @@ static int snd_es1938_create(struct snd_card *card,
+ 	chip->sb_port = pci_resource_start(pci, 1);
+ 	chip->vc_port = pci_resource_start(pci, 2);
+ 	chip->mpu_port = pci_resource_start(pci, 3);
+-	chip->game_port = pci_resource_start(pci, 4);
+ 	/* still use non-managed irq handler as it's re-acquired at PM resume */
+ 	if (request_irq(pci->irq, snd_es1938_interrupt, IRQF_SHARED,
+ 			KBUILD_MODNAME, chip)) {
+@@ -1541,8 +1495,8 @@ static int snd_es1938_create(struct snd_card *card,
+ 	card->sync_irq = chip->irq;
+ 	card->private_free = snd_es1938_free;
+ 	dev_dbg(card->dev,
+-		"create: io: 0x%lx, sb: 0x%lx, vc: 0x%lx, mpu: 0x%lx, game: 0x%lx\n",
+-		   chip->io_port, chip->sb_port, chip->vc_port, chip->mpu_port, chip->game_port);
++		"create: io: 0x%lx, sb: 0x%lx, vc: 0x%lx, mpu: 0x%lx\n",
++		   chip->io_port, chip->sb_port, chip->vc_port, chip->mpu_port);
+ 
+ 	chip->ddma_port = chip->vc_port + 0x00;		/* fix from Thomas Sailer */
+ 
+@@ -1752,8 +1706,6 @@ static int snd_es1938_probe(struct pci_dev *pci,
+ 		snd_es1938_mixer_bits(chip, ESSSB_IREG_MPU401CONTROL, 0x40, 0x40);
  	}
+ 
+-	snd_es1938_create_gameport(chip);
+-
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+ 		return err;
 -- 
 2.43.0
 
