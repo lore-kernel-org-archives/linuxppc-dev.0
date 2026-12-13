@@ -2,48 +2,38 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF94606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 06:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CAA606A6B3
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 08:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ltb1v/5W
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H4MkI6/J
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnCQC2pfwz30CZ;
-	Sun, 13 Dec 2026 17:02:27 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::7a"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797141747;
-	cv=none; b=WqydCQLelTCRkohnvf/FfxaFRneP59Hfb0Iiy7eVY1BNCp3DBP8VMLCSC1BgcW9PcOfdQVBtu3c2sEZvGA7iq8/q8iP8pS/l5Ayhg4idnyCxEtkXeGFseU8Zf+AlhLCuQWLQFhqJ2Y9+ZHoVzuHDGZcfaTulBAAf2NMu7bjmdGfhI3bsaYqkbWM1n8JNXQsxmCEYg+kKyPMWEpObd4EPwRPmvNEYxnC9ZnbY2R7pPZEBLOHM3moELVb9MKJHoKKUJr7Shvf0lY39bUiAZkBcdn0/sweLsJWQwwvzi1DoFJDyClC8ZqRkyZ726jjrJicYJwMYISKw/NlKd+ANvlvGWw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnGVq2kYLz2yks;
+	Sun, 13 Dec 2026 19:21:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797150099;
+	cv=none; b=EURNEY1XC7kLy/OjuGJDObQe7NEi1OHOqA+XpQZFxWkwC94yyzwOZlSMbmGNEwfetSzHEJg+w/3OZQIDAP0JF47K3/SMpYDa7CWSrOdiJRU1Y0ZIOFb29efO035h1ReHsxp+FdHx8zniKKkmCmkPCupdQwiIImFnpb5bGPsYr4JRVYVEkcCzYuiUdfU0R1ldR9rEIRyRBGPpc7eadmHQtz5GPtjqKHmDqUzu6jP0xhbLLZz6UGdEU1qrE3xaJy7t7ddXcJDn7AoXiuhBkCwIZ2XKw3CmMFXQgXQb49SMWC4agEw0Ux2OIF1YB6z5b4fDHpqJkGq+ulICsf37NUn0JQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797141747; c=relaxed/relaxed;
-	bh=LE76LYhGuqUJvsNGLr8fAirOGlyguJSIHailOgZHUcg=;
-	h=Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Message-Id:References:To; b=LtU51QhBsQH/5nOUYsV2WOdfTt5nzwriQglqpC4BTrr6LlXjU0oyose1OmXnlj1USEyQMohyf7NQ5/mtiQE3+YcyH0nn1M9ZRlO3Jv8HYRlKQa6qHuKhGSUtYqPiTuI5tyQjr8OyNEzeCy3dE8gOCs7OiRE3bFERtw5iU8hGbRR1REi0+v02xPZ6KRlKxsmh080q8i7cKry/3GA1SwzFRGoM65VnAPBIHLXZe/baVeaJ50QD0fVNlzveRrRSlbYtgzQ4mIOwpfmw7YgUJZyPYgVt1kN7YaMAID9x2hJ/Uv4MWN6D2RdfFRexhGut/KrCcT//yvdUwnxBun+57T1jeQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ltb1v/5W; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::7a; helo=mta0.migadu.com; envelope-from=muchun.song@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	t=1797150099; c=relaxed/relaxed;
+	bh=3vPLyZyhuXjXFu44j4P7n9DsPBri4L2cBSzrbfSZeC8=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc; b=UymjQTkquj/47BiCn6NtHj/GcXt/3uqVt7AgeCAT7ZTJ30p/DiVyk1QSYxNbdn65zZtdznFc7Pnly8sj/zXGaI+TfAts/6AHTLyW2SzaMpCn4LpSntaO1Oijc1h18waJBXf6mxrpepBoAyqFPuWlnmdMCQReJ/yHOjM8W8cqzzDP47Z416QUqIDJVt0YyGmMSWTTVKLma1Ra3KlAckxLiW6CjIQk+0GP2EVf8QtXYvEVLulxwsCU/FIwjVeNWYYnfpWzMoFV78MRwaEy5sfh5D2dpwZvTfFQAY4NT13ts5hWzZp1ER0fSxu/CS+C7JArsgSjaPZSGMRzJLvv0yqD3g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H4MkI6/J; dkim-atps=neutral; spf=pass (client-ip=101.71.155.101; helo=mail-m155101.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ltb1v/5W;
+	dkim=pass (1024-bit key; unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H4MkI6/J;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::7a; helo=mta0.migadu.com; envelope-from=muchun.song@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-122.mta0.migadu.com [IPv6:2001:41d0:1004:224b::7a])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=stu.pku.edu.cn (client-ip=101.71.155.101; helo=mail-m155101.qiye.163.com; envelope-from=yuanfuxie@stu.pku.edu.cn; receiver=lists.ozlabs.org)
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnCQ767n0z2yks
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 17:02:22 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=gF86oVF+g8YAAAuYQPSHkj8rfhBYCGL/1nuHJVuXwrc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797141719; v=1; x=1797746519;
- b=Ltb1v/5WflnznXKpI3a2jXHsDU7lNyJPd1IyVMhbROOP5d2FUWRlSlCqajI6mOOU+zL+DkwQ
- 1lrIcg8YlFs70hOfCgGwNeZ9lZ5y8npglv4tJxNBvdAtsCrEYaCivbbmUGsOi/o2RNxX6r3HdAE
- yPhZjlUXZQrrqzj0ey+TuYDI=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 06060f1c7f1c96a2;
-	Sun, 13 Dec 2026 06:01:59 +0000
-X-Mizu-Trace-ID: 06060f1c7f1c96a2
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnGVl3kMwz2yDm
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 19:21:33 +1100 (AEDT)
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842b57;
+	Sun, 13 Dec 2026 16:21:25 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sun, 13 Dec 2026 16:21:25 +0800
+Subject: [PATCH v2] i2c: cpm: request the IRQ after mapping the registers
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -56,68 +46,112 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] powerpc/mm/radix: map only the requested vmemmap range
- with base pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
-Date: Sun, 13 Dec 2026 14:01:39 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- linuxppc-dev@lists.ozlabs.org,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Donet Tom <donettom@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <EAB865A0-D5F0-409F-AA73-8A7E620FE8DE@linux.dev>
-References: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-b182-v2-v2-1-3567d531b3d9@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAIRVHmsC/z3MQQqDMBCF4avIrJvgTKTarnqP4iLVsQ6FKIkRR
+ XL3pi66/B+P74DAXjjAvTjA8ypBJpeDLgV0o3VvVtLnBirpioSkXtiQWknxcOtrtIyGLOT37Hm
+ Q7ZSebe5RwjL5/YRX/K1/ozRVTUZT01BtKoVqj9YNcRN+hCXq+RM191F3DtqU0hcT5DoZowAAA
+ A==
+To: Jochen Friedrich <jochen@scram.de>, Andi Shyti <andi.shyti@kernel.org>, 
+ linuxppc-dev@lists.ozlabs.org, linux-i2c@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26e7e10b303a1kunm32395bba14afe6
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ08fVkIdSENOGRhJSUwYT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=H4MkI6/J34pgq7DKwQ+dwEL1LUvZ4svSDTKTg0wrIgRXm6jw2tqOC4xl9/5ifjYqnRjtjZk8vfl7V1d3vwa4f5b+mCiWH6dS9LAjOQaaPOyoyNprqEVfZoDBV9WGCofIkORlokFAYx7fNAgTTaIZ+ZLeggYZLjAzyECpZ2HiqGE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=3vPLyZyhuXjXFu44j4P7n9DsPBri4L2cBSzrbfSZeC8=;
+	h=date:mime-version:subject:message-id:from;
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+cpm_i2c_setup() enables the interrupt before cpm->i2c_reg is assigned,
+and the handler dereferences that pointer.  Move request_irq() after
+the register setup.
 
+Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Request the I2C interrupt after the register mappings are initialized.
+---
+ drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-> On Dec 13, 2026, at 13:56, Andrew Morton <akpm@linux-foundation.org> =
-wrote:
->=20
-> On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
-> failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
-> vmemmap allocation fail, and kept failing after the fsdax namespace =
-was
-> destroyed:
->=20
->  WARNING: mm/sparse-vmemmap.c:268 at =
-vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
->=20
-> If the PMD_SIZE allocation for a vmemmap block fails,
-> radix__vmemmap_populate() falls back to base pages, starting from the
-> PMD-aligned address rather than start.  That maps vmemmap pages =
-outside
-> the requested range.  A later hotplug overlapping that PMD finds PTEs
-> already present and hits the WARN.  The device DAX namespace then =
-fails to
-> probe.  Skip addresses below start in the base page loop.
->=20
-> The rounding came with f5164797284d, before "mm: Generalize HVO =
-vmemmap
-> population", which makes the left-over entries fatal.
->=20
-> Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start =
-alignment")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
+index 2cb6a233d313..4ccc5dd79ef2 100644
+--- a/drivers/i2c/busses/i2c-cpm.c
++++ b/drivers/i2c/busses/i2c-cpm.c
+@@ -438,18 +438,10 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 	if (!cpm->irq)
+ 		return -EINVAL;
+ 
+-	/* Install interrupt handler. */
+-	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
+-			  &cpm->adap);
+-	if (ret)
+-		return ret;
+-
+ 	/* I2C parameter RAM */
+ 	i2c_base = of_iomap(ofdev->dev.of_node, 1);
+-	if (i2c_base == NULL) {
+-		ret = -EINVAL;
+-		goto out_irq;
+-	}
++	if (!i2c_base)
++		return -EINVAL;
+ 
+ 	if (of_device_is_compatible(ofdev->dev.of_node, "fsl,cpm1-i2c")) {
+ 
+@@ -478,8 +470,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 
+ 	} else {
+ 		iounmap(i2c_base);
+-		ret = -EINVAL;
+-		goto out_irq;
++		return -EINVAL;
+ 	}
+ 
+ 	/* I2C control/status registers */
+@@ -576,6 +567,12 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 	out_8(&cpm->i2c_reg->i2cmr, 0);
+ 	out_8(&cpm->i2c_reg->i2cer, 0xff);
+ 
++	/* Install interrupt handler. */
++	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
++			  &cpm->adap);
++	if (ret)
++		goto out_muram;
++
+ 	return 0;
+ 
+ out_muram:
+@@ -595,8 +592,6 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 		iounmap(cpm->i2c_ram);
+ 	if (cpm->version == 2)
+ 		cpm_muram_free(cpm->i2c_addr);
+-out_irq:
+-	free_irq(cpm->irq, &cpm->adap);
+ 	return ret;
+ }
+ 
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261212-b182-v2-ef9d71ae132a
 
-Thanks.
+Best regards,
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
 
