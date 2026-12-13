@@ -1,88 +1,88 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2BD606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 01:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6699C606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 01:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0Q0DLRK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wggEipQV
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jn5ns1G4qz2yMn;
-	Sun, 13 Dec 2026 12:49:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1230"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797126545;
-	cv=none; b=I7vWvVjFSl43hgWxxA4PjtDgypRZaAxRzZaSQPRFbaM4NsHnYRUx+RhSaD2AYMWneERRatK9rGOb7clf/IkIFyrNzVzJmVzXRkuc0kuArCe+TdmiS60OrIbEvuIHk2seLhOuV8fFLWNZXnqkatE2kTSVzkkU47h5Y4Nm/m5npz7gd2eJtLGWlT7D3Kk8VYgqXD8khxWpkDLQnoJV/In8VqY5NMrrW0/XOmz+C3/zhOe05aq7+S3hYrtwAxyXp31/M0TLOyUeSIkwkKbSd3oYnKxBL0opU8rkwzzWJf1/YSu51ZSMa2dpm5/fBgeKBn8uSVZ+2N43frgSvWcCPQjCyg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jn5qH0pTlz2ySS;
+	Sun, 13 Dec 2026 12:50:19 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797126619;
+	cv=none; b=ab+HXoN618rSv47GOxCafJ5IpZ4ZQlNki58M3YQkV79IJ+VTYN1lxx6iF0bBuof2UI42QKOmCkDDxrt7wx3LxND7HA9bSAGqVwzBlHrfai2/+xM84pVv1d1q5Z3soXjyyVpZLZH9hxIGRdWWqIxvkeiZ05FYbWM7vt0f9y8VZwb5G0u+FhZvp0jWeT4p/wVEVN7SRuptiKmpn3hlIvbXZAKEqd/rE5DNZsEDcEXIrVaXBIPcxTwISoOhVMK9ienVNr6TnLthnQM4KlgTWPJnViDl9HjLCsSeqKDEYCStZIpt7KZzw9bhFtY2dIYxLaC70xrfzCy11c/KE4ELpaEa6g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797126545; c=relaxed/relaxed;
-	bh=qsd2mEGYNQdkm1ExKvZ1azSpkzynS2LvbOBOtCW2w5s=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=g2HLgN0Ib74wrn9zzKTYXKh5ZgTagL6hX/MGsHLflEGZW6AWy+PZ3IcCgrgV8GuBoXMNrgFU2PIIx82HnDlzUADHKbsFcIave2iu+JBALvQRbebLx3XlB5bm/bVWNj9ETS79IhClc88nmzijGDi6eX/mPxCkSu2hZWhIM69fQo5gjzEJSuYOij+anKGPa6GwFlQjNlDFI2pIfeE46rPhm6eJOi2sXVSVEZmKjQtrEjAgdpU45EqwqGOV17sBtBMXvye8ULJ5Ex6y2qpeAvrZ2okwn2JV9dnreMtf9hlEaRNXQ+HYUJRHVh9k7O7YiZkiZUXddEqk029Nr0b0JSpS0A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0Q0DLRK; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1230; helo=mail-dl1-x1230.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1797126619; c=relaxed/relaxed;
+	bh=0dlGtTTHWXYOfTaT3kFBQLh8E7lCNdFYYEAfNE9xxeY=;
+	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=K8QjSyRPS0sP5Dc9qQESQpsRkce4iCMCRgizdBWcE0M/Hda2idHGqtlmrBe16YQJMJ0MUAcpkx99/j4Y07n3kYm9VfuKrz3V0rN6MtyWeVZ8VPfcsVGWYdXYUAtk7g2YxYPtVv+D0n80mENFLAX/m9U2K38jaQ6mC97rDx8NUWYucyWuJdKXkrZdQ2SsYXauhHBEJdTPaRSgJZW5ICN/fvFu0VYKgvty7n+Tfz8cb8FtzwlNxY9W2b/v2o5pugMml5hernf6vYyJwCNjbcmnXXqXjsvXp01VR1Iovz5IHb5o6ZM28ILVzaCvaPzb51Fm3otcGiVJcUq6TTUns2BsSw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wggEipQV; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132a; helo=mail-dy1-x132a.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0Q0DLRK;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wggEipQV;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1230; helo=mail-dl1-x1230.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1230.google.com (mail-dl1-x1230.google.com [IPv6:2607:f8b0:4864:20::1230])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132a; helo=mail-dy1-x132a.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x132a.google.com (mail-dy1-x132a.google.com [IPv6:2607:f8b0:4864:20::132a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn5nq4mykz2x9N
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 12:49:03 +1100 (AEDT)
-Received: by mail-dl1-x1230.google.com with SMTP id a92af1059eb24-15ea896ddc8so2974726c88.0
-        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 17:49:03 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn5qG3vcwz2yMn
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 12:50:18 +1100 (AEDT)
+Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-386ab9ab619so3459944eec.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 17:50:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797126540; x=1797731340; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797126616; x=1797731416; darn=lists.ozlabs.org;
         h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=qsd2mEGYNQdkm1ExKvZ1azSpkzynS2LvbOBOtCW2w5s=;
-        b=p0Q0DLRKUpW85GUTa0VwSbLmKiJOlWCBTukIh1InPDo4u6w8MIOHzpl9xrW2TtnhD8
-         UY/TpI6tkafhauIuA6iyH8UcN19TekcQq8+/LPn/7IFParFJT+/JNh8k8/p4FDa6E9lk
-         XhA0dfW6BAmeKI9Rmj7L1jZpRioLAT2IdE+tSayHYOKH2GlzO1TTaQpZMvhp3JHh3TQE
-         eiTpRwA/No7G0Z1DAMUxzEQ5knjc9jzA2aBRrksmXnKpHy+8yTuunN7bnPhJOCoXGrtq
-         0mUPLeVIifwJowrjZMbQRVky2uIqticPm5tH2mZmxZSPJ0JmzE9NzQGJiqfFMioEF0wU
-         fxmQ==
+        bh=0dlGtTTHWXYOfTaT3kFBQLh8E7lCNdFYYEAfNE9xxeY=;
+        b=wggEipQVwr8zJx6Gp/ZFvnKel1p9xkRbrk5/u1BP+RUTNnLZfwB7I4D0L9xdW+rWF4
+         ldh4feC53asOaRHAc7jJEEa7LmEdw1ZEZOkHCrAuEEmT8036/lkw4fl/HkrI20db2yYM
+         9h5LnN/TnCBBdEle1ecZn6DXKSiDFYZxeaBJZJZPJiox9NMV09OlMY0i8gJhB3FF1d0K
+         SGCSF2AkWFkiqnhxElEI58ZWFuvIte8fpWUuoPnbjMt1+XfTyCq6MJfktJw+XfoklaHc
+         Dj1iRkkLnAJaUdGgJ8CMP6XZsnz4YxPnCAVMHC0Bsrldp/j52kaodTiguVGN6TuvuBYF
+         dZ6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797126540; x=1797731340;
+        d=1e100.net; s=20260707; t=1797126616; x=1797731416;
         h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qsd2mEGYNQdkm1ExKvZ1azSpkzynS2LvbOBOtCW2w5s=;
-        b=igaxnJaK3xW+qJ6J0T4ok2dnujNXCBzFiHMTCGBV9fF55k4w2SKRw9eTe2pgxR1aVO
-         OqpWHMmjb+Wo/JBYGAaFs2sk3/TnrD1M3+VNoPH3vWvj7zZJXCHza/o6L6cR3fUFOILc
-         c8FpqARZ/eU2+DBlekTljmprnA1W0beenOZrxHb39Tc0KZnh5LF+0Fa3zuU4wHqA0gpN
-         q4JvHjLejLqj10gzA5eXmD4XP1iz9dn3NyP+8Y/d5rGPMxF8eKxfbHoyKEk7et4TmzQp
-         LtWhMZVR6FRmY/ZdLxaVaFg+yT/uXikI5H4UZYZyZ6fJ4i0MUiekLoLvC5GlB5cW9Ua2
-         A6Kg==
-X-Forwarded-Encrypted: i=1; AL+hErFMeUOvwHcIlMJuCSKpraFfXH1ZrCrQqEsEy71PqwEAY5mXGCktSDPi0LRrQn6nDyLgyRA7OUp/Q/qyuas=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z9/R5btOHWQLIZ+ipzoKQ2/SwmLvt+zxQLTqQej4kqC8bz76R9z
-	85CPZBdKDUimTUSymu5y3XkCIsdJPqp3XgBOBDvm7cF/7d6rqhUVXHMt
-X-Gm-Gg: AZFdTZe5p+JHkgWOYhOzmjTtabRg6mkOivS/rPhF5eJhh2SuDiISf8nZRlU4DJta4QG
-	Q6akETX4/R0VqUx2EYXsXDRTG1dt8HnZ4tniPqoKyJMKjJ1ma2PNPJKVkKDymhlC3E75TlUvMhW
-	5O0vFieP4iUQEEJO53sRIA8/dHARfMWjugQ1WuBgNMM/iLpVELfCN72LdI3AWjnVHsbPxb8Ch8l
-	PF92FVjctqnlBHrTLUNtbxKj+7sBpm2NSVGr1CxKnErtE3C83bqdHRE6wdhx7tH0qESW1WMH+gK
-	KR9DEXamkF6hI22Iv6HGn/VLR5oaltLMeLtl/vLm7mNbKK/gC1RerTYnUVbIjIXgjVx3Ix4M3dY
-	eMExoX951KH+SJzdDz6d9SqPOa1ND54ZHKioTMraiYVHpPB7y5v+X6KwKt/e8tsSqy60bIqlNOg
-	LUnIYSlw9YXT9KM7AsOH3x/6kh1uzTcc282mauuDqcyFHFClFf7QAMraov2cCl+6Ltw17VPWU5m
-	vCZZx/PUZZhcqBCR/IqgyWNDn30XXSD37hUBlcIEs6VE410UOtJfATZRfJSGAW8sFbiL20ykHfw
-	hcg7SKZzAU6oV9mGBPbhLeB9VLM=
-X-Received: by 2002:a05:7023:cde:10b0:1b5:888a:a1a4 with SMTP id a92af1059eb24-1b62529eaaamr1453711c88.19.1797126539690;
-        Sat, 12 Dec 2026 17:48:59 -0800 (PST)
+        bh=0dlGtTTHWXYOfTaT3kFBQLh8E7lCNdFYYEAfNE9xxeY=;
+        b=y3SR/m4orzzfYiPrjyzP0zICrbUkxUvYWzhNcI0snEl7Zk1p0LDm5fv5noyfNlpV45
+         tyFYtAQ0VeZTwGunI9J9WTAPZNa1aL8wYONADc4q80EzcItxh9+mwUF8VemVlUBmlXA+
+         eldSs5uEsX8Uzt2FzPC5RCIs8UJ32gUAosQBvI2dr1w6NlN0X4LB4JNG64Nix950D4QV
+         wvSr52YFQMlK323iLKEJyr0mMR5jabvJo1X23e458stUHmhYp7iCLtWqUz76owPO16nw
+         W9V0woT/w2XDAJkQGPYhCHA2nZPmF8Kt6NSVqsM5x40G01kQ5lQeYL9pYrUBLUcdpVRb
+         mGDw==
+X-Forwarded-Encrypted: i=1; AL+hErHleUGrmU7MlLRKIRfFiGGI6lhhdpDmw3KaLGqeQqA7jK5R58WFtNXEAocoZoQ6EfBq2hWx0g1FymKSgrM=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFXcZmbHUbwGSTsv02Kua6Aw58hVccflp71jTIkX8VtRf5CUXs7
+	6IDS1k6/RG3TYagusnyCuto2xkyw4NfFY5IkkR8D1tPqUel345ZK253R
+X-Gm-Gg: AZFdTZcEdqSH5zITRka2eSNXq4f3vvAZ8F6Nqe0G3T2LzcfJYxk78XkfZOuezWwBhpO
+	2zac2YP/GFF6NL2dbxXxzjPFjxV8tC6fgA92/79G5+MGsUUU4NM/xuGTwzX4WB4zQHbV+/v50zO
+	h6k5fjR2rj3pG+GY+ZIgkZiRWARJxxowhl0ipHThPBMXE1lNxcuF1Ld27E6AVfxJmxHdvgsnUQT
+	embK1jXsliq8AE012s3lj/R9zcDW2JxDHbNUZ8JrrD7QQPCOXCUBBFTj7qRjr+Prk8qWFjhCFu4
+	BnNnqSiMLSJGeUTGz4pmbTol6z6E+tKUVaCxTVrEEhP6QFo+FklIliAG5v/1gGPrqYj1s2DFVA/
+	OYdwUdMYdmEcJX0EdFP4WJTaf7J633U7BtBb/RrEJ4Tz1Yw6pdW0bf3dEi6/uepxudVd3M6TYOz
+	AvMqsrL7QJAS+tcbT4hH2u9rN+dx2NAPypf8z/4YE33yJoZDKHvkQDt6rtFG/2F3GANFprjfUHL
+	SiJCDXir0eqAlvQfm6b91Loba3sIbNQxpV8qu6oXuF7xT3BMXvKx8/Gab/Ucw5O23ssUQ/oiexz
+	GEmGcih+pXgM0LM78x4/rdabUaA=
+X-Received: by 2002:a05:7300:730c:b0:386:b894:f6dc with SMTP id 5a478bee46e88-389f61e47c8mr3726278eec.2.1797126616424;
+        Sat, 12 Dec 2026 17:50:16 -0800 (PST)
 Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62215cbbbsm10144570c88.12.2026.12.12.17.48.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm12141704eec.11.2026.12.12.17.50.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 17:48:58 -0800 (PST)
+        Sat, 12 Dec 2026 17:50:15 -0800 (PST)
 From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 To: Muchun Song <songmuchun@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Muchun Song <songmuchun@bytedance.com>, Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH v2 1/7] mm/sparse-vmemmap: use page-table constructors for runtime tables
-In-Reply-To: <20261205032627.4745-2-songmuchun@bytedance.com>
-Date: Sun, 13 Dec 2026 06:52:25 +0530
-Message-ID: <4iciug8e.ritesh.list@gmail.com>
-References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-2-songmuchun@bytedance.com>
+Subject: Re: [PATCH v2 2/7] mm/sparse-vmemmap: align page-table helpers with core MM
+In-Reply-To: <20261205032627.4745-3-songmuchun@bytedance.com>
+Date: Sun, 13 Dec 2026 07:19:19 +0530
+Message-ID: <33s2uezk.ritesh.list@gmail.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-3-songmuchun@bytedance.com>
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
@@ -101,18 +101,14 @@ X-Archived-By: <archiver.kernel.org>
 
 Muchun Song <songmuchun@bytedance.com> writes:
 
-> Runtime page-table pages are expected to pass through matching
-> constructors and destructors. The generic sparse-vmemmap path instead
-> allocates intermediate tables with vmemmap_alloc_block(), leaving even
-> runtime tables constructor-free.
-
-Right this is also a pre-requisite for Radix to move to generic path,
-since it's runtime PTE/PMD page tables uses fragments.
-
+> Core MM page-table allocators take a parent entry and address and return
+> the next-level entry. The sparse-vmemmap helpers instead return the entry
+> they just populated, leaving the following helper to derive the next
+> level.
 >
-> This mixed lifecycle has already required NR_PAGETABLE teardown fixes on
-> x86-64, arm64, and RISC-V. Use the standard page-table allocators once
-> slab is available, while retaining memblock allocation for early tables.
+> Make each intermediate helper take the entry it populates and return the
+> next-level entry, matching the core MM convention. No functional change
+> is intended.
 >
 > Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 > Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -120,15 +116,13 @@ since it's runtime PTE/PMD page tables uses fragments.
 > Tested-by: Chris Down <chris@chrisdown.name>
 > ---
 > v2:
-> - Use memblock_alloc_try_nid() to zero the page table and drop the
->   explicit memset() (suggested by Lance Yang)
 > - Collect Reviewed-by from Lance Yang and Chris Down
 > - Collect Tested-by from Chris Down
 > ---
->  mm/sparse-vmemmap.c | 89 ++++++++++++++++++++++++++++++---------------
->  1 file changed, 59 insertions(+), 30 deletions(-)
+>  mm/sparse-vmemmap.c | 80 +++++++++++++++++++++------------------------
+>  1 file changed, 37 insertions(+), 43 deletions(-)
 
-LGTM. Please feel free to add:
-
+LGTM. feel free to add:
 Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+
 
