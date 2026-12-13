@@ -2,83 +2,83 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE021606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 02:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FF1606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 02:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDY/ePrD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lr3FhO44
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jn6YW32xgz2ySS;
-	Sun, 13 Dec 2026 13:23:27 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132c"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797128607;
-	cv=none; b=PiD/u7dGwCxCAY9D/9GAF0biGbJROk3NTQwmyBuc+YpN2W9WZ7w2Vp0Z26WCye44I7Ia4GKGGQndI4d4P21TbGZhLRS5WHTfEWaguriYvJP1FaQO3JLin4kemQuGtXrZtPYwTcrjDvrXGpwUf8K2C4yqP/IQsyAn4eenjxZNrmXFBhFsZ9QdHotV7iedA7FnydVjO9TsbyZETXe36IqouXntOdoVLYDkiTl6ZK5n4KkxeEXOOFq0h2PSjZfVsHMbpitLRWVD36VVvmt8VVPowsRc4kuZIWpEIue7k649TVuVw5+97WYH6TgtllAqkAeMkperj+/UdyznQMSdq8sweQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jn6by69dkz2ySS;
+	Sun, 13 Dec 2026 13:25:34 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1233"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797128734;
+	cv=none; b=XWC3IcCEkObvFuYuEgR/iNKY4E7wSbfFKxzoxC+hXUlyrhd5foA9Y5p+HaD8EdI5OfM8WpmygbEv58RnX80ZyrgYk01vqf+H9EaPABKKsGZ1V2VYmdvu4ZFzSAUxSq791OdDGHXv7m7o7SQdyaVT7ajwRNRNL+xtpZdJwPeM0/XocveJhGxwqzrYvJaOTdW5r/07/xbwdx6lHPpKXIird8uI1KpZwf6yAYsIAer46/KocZwSQfTtQSu5jlbG+YHNDJXM8S1IIkyHpdh1YIQ9qbvR0NecbjQeqY1US32GeYY8UnQIB1hUOoEc+bGl+twYVfWPOc8Px6f2UthzIbz3Og==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797128607; c=relaxed/relaxed;
-	bh=Jo91u3AWkFoAMjt1AQH5kIQbkE/vfZPoBwxCACZX6d8=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=T2YAYts0d6ek0oQvwPIfKUawspFL9bjZlQkToRLo62qizNySnKzUwPJG92K+cWqclzINMQnBT6sI6iUW6GD7UJpPVkcVEmPtHuRsfHwWulMj5iUPjgNfDiHMgQlC/PWwaZf2JS3fDssJqilbsMlzWT14+yfhmTIBxoAlYZ0lm7H+6DE5lwMCiUhkBmNE/KTxXljSb8ItbJ/egAUxXNqbppVe4GVxNYGTQzVycnRMqcDBTRWpjVNV9Fijli5PcGuEA/DYWv7u3XICGcDMTZQTYExTIFlhqrdOS4cWre488l4R0wM8CWaTaFlRzvTdFleYN8p9Nl4CxoqyaeW5vBwohA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDY/ePrD; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132c; helo=mail-dy1-x132c.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1797128734; c=relaxed/relaxed;
+	bh=R5aBJbrsL1l26H25xveeP8pAbvDRtjFNpgNEBlEYQmA=;
+	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=RHVC0EHA8EHDhBp3n1agMnj3ewKvdd+nOIX8k6BuCIltUiDjNA81FcEkBODvHr0rqxTNWmcEPuUgXquHlDlfkV7rDO320/p+MxYvpW0VJ0DhoStxWxyLJln+jNIG715vsd0tQ4q4OO2ZEv7DvnAHSwNe9Vie/MOBrQxVTl/zNv0s7TLQ45IT6tAhtpMtQjwdyHhj6hHA6bDvHSaSaVCp4cy5xNLEVuPpYSwzwBozMYLmqppNxKSY0ueXcPgJjaCwGgND/DatoB2/UFWkiHrNYjqkghAs4dzmOCOZraweH/BnzI39+8Qrmbk1d3kWFDxf7Dr/Qw7YxdQQHjVqPbIbgQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lr3FhO44; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1233; helo=mail-dl1-x1233.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDY/ePrD;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lr3FhO44;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132c; helo=mail-dy1-x132c.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x132c.google.com (mail-dy1-x132c.google.com [IPv6:2607:f8b0:4864:20::132c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1233; helo=mail-dl1-x1233.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dl1-x1233.google.com (mail-dl1-x1233.google.com [IPv6:2607:f8b0:4864:20::1233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn6YV5s16z2yMn
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 13:23:26 +1100 (AEDT)
-Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-386d1859e1cso1736458eec.0
-        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 18:23:26 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn6by0vNqz2yMn
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 13 Dec 2026 13:25:33 +1100 (AEDT)
+Received: by mail-dl1-x1233.google.com with SMTP id a92af1059eb24-1a2761c69fbso3694604c88.0
+        for <linuxppc-dev@lists.ozlabs.org>; Sat, 12 Dec 2026 18:25:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797128604; x=1797733404; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797128732; x=1797733532; darn=lists.ozlabs.org;
         h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Jo91u3AWkFoAMjt1AQH5kIQbkE/vfZPoBwxCACZX6d8=;
-        b=IDY/ePrDf1BSqklsM0PEdDENV4FiMuqnaa45algm9Chw42syyDoUh8eOHAdxcpXZ9l
-         STkffZf/XmNhSoZMLYuezXwNQcwz5NDXql6IKQ2UfCx/0hCtW9LSkzij6nTwoXgS5uHG
-         LRaA0/dymVzKfRSTmo+TwwaQBGvGqq1c3iPP5hbpXeQ+sNgyqE2QJZ5xTsr3VNsY5UP1
-         CONfnJrzxbj3MvQRzll3wZDqVh9U+2eKAD+K2vJunuumfHkZpW7DvLHHvrkvOToov1O6
-         eOT1Nd9QPraEkdbbtp4XBRx8XsT58ocl8fBVBLv5Sl2hZ4taMRqmWJC5ZdAYzT9zqFra
-         4HFA==
+        bh=R5aBJbrsL1l26H25xveeP8pAbvDRtjFNpgNEBlEYQmA=;
+        b=Lr3FhO442GtJLYQg1uWot/iU2KiBS45jjnmyLS2rQjBnNgLVu3HG8AjWlXefDiLI/R
+         RaE3VJLUUNdsREQ7VjSo34jFPCzWlZpGhc9Y4jrMFmrQmWmczi3tERLTDCq/c17wsXMh
+         mgdaXMqhz8+MOxSbrjwPZon+D+xnHgXhHe7REBDJ/872z4Tco8/frR5IvVIV1hGfk9m8
+         cB7qnSKdR1hf1W03xPFZLBVl/qY84JS7FSeRQBOvcY14Rbdzb7bL4ysWGxq0Bh3piGvJ
+         q0NhXHUV3s+AIuU18F4S9KAcQajiL+uA78d/6Ob4SEidEuaSG3emiINYw+Oq1OnRAAbz
+         UPQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797128604; x=1797733404;
+        d=1e100.net; s=20260707; t=1797128732; x=1797733532;
         h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Jo91u3AWkFoAMjt1AQH5kIQbkE/vfZPoBwxCACZX6d8=;
-        b=XV7iImb3fb41B63cm6GNlAlNfS6GLJfke5LODaVC8AnwuJOGtuKiIMcqEm+HSQ7Oyx
-         Ftr+X5XY2EMYjJ2s8N2NSqlbimiSkqkRb+Oq7+PY7LSos/iU2DiBv5PZ7QlG/G6lqGr1
-         CSa0MovSyYNOOshFSrgIX3aO70KMjQlxsCTjrv6pXiWGG+vgIX38AEVpFo80WiXM0c1V
-         0/NtEktB8ew637cGlWSP8LwE3uKLbV88MBowNHWxXxC1ALJOoKpZkEaHyrBtS125udBe
-         r83LILHEiCNiZnFHe9FvFyYlu0sCVbmHxP8Jtg+de7h06VdN/s3Q+V8rngGohkBKSDpU
-         TQnQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfbQeFCgHOQDfBFQcK637S2LSztdt7Qh1UIriD30QSFKPneWf8zMdrBMtxzganfHP2YMv4e33FKwXV2dI=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGDwwunKrerCCZwH1Hxz2LAt0VcVSEuqSWqRH7CROTJXxLjbi4N
-	vlFwvo2pLgietoyivB8ypa8XhTYu3L2hHi1XcGdG2fIuME2eaD81mSFF
-X-Gm-Gg: AZFdTZexf9TTqz65aoHsi/yDIFQVMZ/xDOT6fNeqveplz2y10VTTap/o+jMtxJd/+hS
-	qOsLrDT/IF0VLvwKUv8nmeGRRvJRi9+IildxdUdCaGaBgRlbjBX7HgF2+Kqpw+VbPWL+zAAguQw
-	H4RcHJySvkSxn1tpC90goVPe7iN4TsI6F9gm9EPOQxcJr2NKjPgTobcv1EdVgkpusP59isBUSfG
-	15JT6P+j0Z2Okt0zU1qmbG3QNNinN8iqBHnCbufzcYXw1N5sDUd58cIcJEhfpyU5wm3gTE794fH
-	sG5RVYBE/pVDIw7zQDhNiPmO3WfNp8VCNOnYMIg6K2NcL/qF9j7bpIEgLd/PWpP0kdYOQxywfBO
-	v7lmbUw4DbjcIoRGJJarcE0Ibvb29eORTaDltac5HsYlSHFwBVYZX8Q3dEXtrbA0BwVYtGYUFxT
-	PWSqxtcRrQz57dn0wy/BthbywRMChn/g6mmBakdv1AbZhgwS2hlSyPZjZmGgYpiesfqWjaTVRFN
-	2iKGeGdmQkaLhBqrFrBVW6SqJxXz5xRhitblCNyVXVERgxjvOnCwMZTABlR/mSpQsJcni7uzcTQ
-	efpFDevUaQj+k2nFMRIsGNLJT0a6f5ZNiHkr5dmNC+E1cS5Low==
-X-Received: by 2002:a05:7300:190c:b0:385:5ea7:73f with SMTP id 5a478bee46e88-389f4c1c5b2mr4425972eec.7.1797128604582;
-        Sat, 12 Dec 2026 18:23:24 -0800 (PST)
+        bh=R5aBJbrsL1l26H25xveeP8pAbvDRtjFNpgNEBlEYQmA=;
+        b=C0VEyHom4ZzfSCUwhItP8RI/k0Elh5K/lWAzJRhEZ5QGw27+79mMmqhWhsEgGWRnGn
+         FIhui0Jzs9aocW2J6++KgAwfA+sMBpA4Un9/wexygrF3JDhBaUmnKwOcBfEzjNBRgie3
+         4c0uB3Y9kbtODAMzGUFh43WGh4y9k3gR5hQR5G80/kADM8QjizbhJWvo/lVxVMUB+Qi4
+         22P7ASpDDvRcdwcr/PON6YNhITc2VkjXrO7S8jlS69+qB9JEJycGM9ip0ObwepvEvqHD
+         DoG9DRb8MpgenFru3rf//oaE8nm1k1XTAi6bhCrkIkK0yHSVsGE3ojV+cMxzu3xzEqj2
+         vXig==
+X-Forwarded-Encrypted: i=1; AL+hErEwKS6fJ4nl8LjUJCeFsCBSFOvcYPfs7A2CsvoCDn+2fspxDnPJ2J56XHqXgmzlCaR4blfxVuUG4qh4aBw=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z8/BagSRb3g/+BhXJFFSNHUbwLvxuCzRkiJpETBN+TTQP1BasX0
+	6JemUb/rJC/O0QulEdkM771vkGa/rpgxa2t3oOeOfZDUYZRAmaWYdDBD
+X-Gm-Gg: AZFdTZci6DfZI48j08IMzhVOXY66Ybyrqm3R209tRLi3Lsv1eQP4d/yPpmaXdoZRlnK
+	9wywtpSAW/puHK8Iv71tB+yvtYBUytgK6JbxEhpAdl/dmKIkJvr7i5JLLSeRXOz+hUk63Y5Jso0
+	y6r4xMoX8xsYFIcv0mczgsGm6/4h2Qh+56+Lx9FMMq2EYQ3Cm4hRAqy9Iaw15FDmf2a1ARNxKw0
+	9ys2Kq+IWI6Y78wLf/u9qFBtAYZAr/4jwdB10ETMex5kAggG04sGoxMoCunLlylpate8WPNvxbG
+	imJHtFgSapclLXIhDvxbw1UodNMnfCEwBeCjWD1BbZGIInx2olwJn+bdYBQXqXSVEQN6hmsVCkk
+	e1OfbTEuuWpmpqSWWrPYoSVxs72vDm6ZH88CZEOOh4Vie5bYRx6ip/FkOY4Utx1ihuWS0nAJ/Aw
+	Ln76KsQtuiXyCykLoTMkn9NNQxxvF1nr6otVgXV9g4HAMpSE/UKEcw7V0XbCcUnTfBUnTgDKmZJ
+	ri9z+bNmcXfoNLrIjVc7q8JtrlkH8ofntHDp/8wbsEMgSs3Xbd05WeInorKccs3o1c6PwCdMejN
+	+C2CfO63pWuZkyeXnCyOFRRo1Qw=
+X-Received: by 2002:a05:701a:cc41:20b0:1b5:ff72:bf58 with SMTP id a92af1059eb24-1b621bdb00bmr2190995c88.28.1797128731600;
+        Sat, 12 Dec 2026 18:25:31 -0800 (PST)
 Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm21943237eec.6.2026.12.12.18.23.19
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b621faf433sm10199722c88.0.2026.12.12.18.25.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 18:23:23 -0800 (PST)
+        Sat, 12 Dec 2026 18:25:30 -0800 (PST)
 From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 To: Muchun Song <songmuchun@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Muchun Song <songmuchun@bytedance.com>, Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH v2 5/7] powerpc/mm: remove radix-specific vmemmap PMD overrides
-In-Reply-To: <20261205032627.4745-6-songmuchun@bytedance.com>
-Date: Sun, 13 Dec 2026 07:52:25 +0530
-Message-ID: <y09tudge.ritesh.list@gmail.com>
-References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-6-songmuchun@bytedance.com>
+Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Muchun Song <songmuchun@bytedance.com>, Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 6/7] powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+In-Reply-To: <20261205032627.4745-7-songmuchun@bytedance.com>
+Date: Sun, 13 Dec 2026 07:54:20 +0530
+Message-ID: <v74xudd7.ritesh.list@gmail.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-7-songmuchun@bytedance.com>
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -101,33 +101,58 @@ X-Archived-By: <archiver.kernel.org>
 
 Muchun Song <songmuchun@bytedance.com> writes:
 
-> PowerPC radix vmemmap population has private implementations of
-> vmemmap_set_pmd() and vmemmap_check_pmd() that duplicate the generic
-> helpers in mm/sparse-vmemmap.c.
+> PowerPC radix vmemmap population can reuse an existing PMD mapping for
+> a device DAX range marked HVO-enabled. The reused mapping is ordinary:
+> its tail struct pages are not remapped to the shared tail page.
 >
-> Remove the radix-specific overrides so the common helpers are used
-> instead, along with the per-PTE ptesync in
-> radix__vmemmap_pte_populate(). Since commit 4edd70ee6a7d
-> ("mm/sparse-vmemmap: flush_cache_vmap() after hotplugging vmemmap"),
-> the generic sparse vmemmap code calls flush_cache_vmap() after vmemmap
-> population. On PowerPC, that provides the necessary ptesync.
-
-Sure. Make sense.
-
+> Leaving the section marked HVO-enabled makes memmap_init_zone_device()
+> treat the range as optimized and skip initializing real tail struct pages
+> that remain in use. This first triggers a zone mismatch warning, then
+> faults while initializing the pageblock flags:
 >
+>   WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
+>   Call Trace:
+>     memmap_init_zone_device+0x164/0x430
+>     memremap_pages+0x43c/0x93c
+>     devm_memremap_pages+0x3c/0xa4
+>     dev_dax_probe+0x264/0x3d0
+>     dax_bus_probe+0x140/0x1c8
+>
+>   BUG: Kernel NULL pointer dereference on read at 0x00001400
+>     __set_pfnblock_flags_mask.constprop.0+0x34/0x160
+>     memmap_init_zone_device+0x358/0x430
+>
+> Without these diagnostics, the uninitialized metadata remains latent until
+> userspace accesses the device DAX range and triggers a later panic.
+>
+> Mark the section non-HVO when reusing a PMD mapping so its state matches
+> the actual vmemmap layout and core ZONE_DEVICE code initializes all real
+> struct pages.
+>
+> The Fixes target predates the section-based vmemmap optimization
+> infrastructure, so this patch cannot be applied directly to some older
+> kernels. Older kernels instead need to pass the vmemmap bounds to a
+> range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
+> a PMD leaf overlaps the range. This reuses the existing mapping normally
+> and makes core ZONE_DEVICE code initialize all real tail entries.
+>
+> Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
+> Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
 > Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Reported-by: Pavithra <pavrampu@linux.ibm.com>
+> Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
+> Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 > Reviewed-by: Chris Down <chris@chrisdown.name>
 > Reviewed-by: Lance Yang <lance.yang@linux.dev>
 > ---
 > v2:
-> - Note the removal of the per-PTE ptesync in the commit message
->   (suggested by Lance Yang)
 > - Collect Reviewed-by from Chris Down and Lance Yang
 > ---
->  arch/powerpc/mm/book3s64/radix_pgtable.c | 26 ------------------------
->  1 file changed, 26 deletions(-)
+>  arch/powerpc/mm/book3s64/radix_pgtable.c | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
 
-LGTM. Feel free to add:
+Right. I was under the assumption that this fix was already taken.
 
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
