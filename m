@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542C7606A32E
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 14:25:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD074606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 14:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW6aaIUr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvXNcem4
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnQZV0RxYz30WF;
-	Mon, 14 Dec 2026 01:25:22 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797171922;
-	cv=none; b=mTyUsYZKBKXnVUH4dZYJ8dG8QzHZkUBOB3MeyXkM1sEq3sx3Q3HoxAXsARbciVPdkr/n6wn3gmukslww0bytozivqOAzoMu8dgc/qCaFdebmRVNeAjQ20c2cPWjmyAcGFUJedGcfsHygYYy/wQHwuMIRbT/sZZP8U3m6or/saziGouI3zihsMnG9mzwKbp/ccjtvumx3j0q+IUArF3TADD1ZQOxOOVf9gLUNlLJuLo6eb3ptf9kDB17mp2vhCxyd7G3LPoAwsxE0H6SuUvi+cyCA5QJZOyvdACz3u1JohMewGRt80tn/siQYqNgBMBS+bffI6yVTWAERpoNmQBHP+A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnQZn3zsZz30hq;
+	Mon, 14 Dec 2026 01:25:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797171937;
+	cv=none; b=AcAy+IeguP1v10qokS+GGkZnvWxJ2H+tvcYDN7QwZSZKW/FvH+nvQdHVRew+N0FrOU7ir+fJEu6K3qa2PcEf1Ai2/wvdhIelgUScSFqwJUMw+l3YXr3WUHcZQH43uMYSz+MWlNYVuj31dH1j7ZtBVIlMpq33qWA5HmzqaYb3gxmvbDdh/obpttfcSyn4GCQkpZRktHbkou/Kh86elWL2RcKcZ2iHXxEheZnATw++ZiS3fejjo5t9sJNHZKGKz7Q4kTSOX7wAi3VbbUO1aS/l59rHf56ekKaPIbdxeASXliUMv/6Hk9GMVjaS0NiHk38J+QZKVA20f8n/1xgeJu2d0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797171922; c=relaxed/relaxed;
-	bh=NvDu1zKo5mYx5D19vasXxG3kbNrjSlmW0TlRHsb7jOc=;
+	t=1797171937; c=relaxed/relaxed;
+	bh=0IMbtTox35B/QyURJz4Cf4SkyfMmaOZLklW8OY62HlA=;
 	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id; b=kfraceiLxTKi5IOXVTHfPWYrYqysh47znRqN8uZc/nneaTAoArX/rECi7KVrf3YbwxmI5PrVt1jldaC05HQoVtcKnEKtMJMvcNYvyOqAeE0gvgBHz9P8vpS+i75628J4/TByqRwZPI8pztLbafW/iOYTQVq9W++ARvwZR8YOi7lgYfYo07EQkCgVZHaj+j7LESKMfoqdw21IFGEfrT/38f8GfFrSmegXhaxMEuSj0KrEjdM6nemHjQgDRGB6UHG+jeYtiajJ8MadeJQZ+9b0qDXbyFHladSpRUkZN6KraXEVOOEN/qAVgzgd/O79yQ1CF+hYfnSdEcg+S9gnFELqrA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW6aaIUr; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 References:Date:Message-Id; b=FzKElljLfzfq2oo9s8ol4k4+gRjjCtnUp1WjRIYUIbW2XqYIpz2Q7A70ry8E98JPgoAjtRu4YdwxJxxVZmo03rqiQ8O1NKJ+08cfLgE1+dvHHk7zhmM4+nrj/Ecezd5oR4vwMFsL3HRy9ZzixCY/rQmZ7kApo4iH94f+GOdSF613VC309g1F0D9raiX2Ha4wRlXEsG/MqtIGr4LlOgAtPpj9YT6tBBLfXxo9Jw424q0B1PAC1a/WUIDi+ltgtXnDL9zYVnDT8dlCEbKjlFzy8/pphV66eeWcGOW3WHpm74Y0h2+uNr4nFR7IxoO5mty9DbcbvgdWnFceKHdLQl42YQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvXNcem4; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW6aaIUr;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvXNcem4;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnQZT2bCpz30Qv
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 01:25:21 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnQZm5v18z30Qv
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 01:25:36 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 329EF61237;
+	by sea.source.kernel.org (Postfix) with ESMTP id 9BAC8434E7;
+	Sun, 13 Dec 2026 14:25:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B481F01563;
 	Sun, 13 Dec 2026 14:25:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0581F01563;
-	Sun, 13 Dec 2026 14:25:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171918;
-	bh=NvDu1zKo5mYx5D19vasXxG3kbNrjSlmW0TlRHsb7jOc=;
+	s=k20260515; t=1797171934;
+	bh=0IMbtTox35B/QyURJz4Cf4SkyfMmaOZLklW8OY62HlA=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=fW6aaIUrlct98uI0UAuB+XonRxmVU7FB/RVFqmvQJ2O7OV4MkbasI2Uwidl9lDgT6
-	 hlAVnKBSPhyD5ApNf1ATXyZJfVhvVTosQvE6IGAd+/N/A7XmmAC91lXvHed76TCcG5
-	 ZUJUarK8DLvU//lxG1N8YOxDNU8grFQq6wtKhhI/dTW6TQRifccpP/l6vZ+lp4H5pB
-	 L7hpCV6WgV1NLndFD+gZiiMcy3dDLE9Mmd+eVFiX1/+PcCPegKa1GuW/1jZHCaPFPP
-	 L15DAJxgXCGTPf8ln7vilzsuPiyhn2jO/3+/JhFSYJkI0e9+U5+jexpG+8DLxtX4/S
-	 QmPKr3fXhVIvw==
+	b=kvXNcem4XHCJlhRxqXDlRkZDm1UCEij/lEV/9v/GH6Pd6fvZJZ41QP14VWOwh3ELX
+	 7MEzAphbRl6qWt3NPlLuIZSd1E97xbTSsAiy8uwPX1QZpi2eVAMOviXY4dBCRledRQ
+	 W9uY4EcktKNGb+jvCGYoAzOcGAAT+gH7OcNkDsSbiqEIGg7SCcfhZvC91OrJX0yp4T
+	 p3XjZFkP+K7fFgA/Cg/Q7xI/jqESouR+rSrPXCtHyVYbIN9KW4EES7icB5B7d5ftfm
+	 hbEz6EjvLIWv3Hmxx1NUVie4+C2AHN1CMtvCjGQZRTrXdiGczkJZdeyiOwzfT2sRTh
+	 vdp7XLPf77psg==
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,8 +59,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 01/11] kexec: Free the elf core header in
- kimage_file_post_load_cleanup()
+Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
+ helpers
 From: Mike Rapoport <rppt@kernel.org>
 To: Jinjie Ruan <ruanjinjie@huawei.com>
 Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
@@ -86,26 +86,114 @@ Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
  loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
  linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, kexec@lists.infradead.org
-In-Reply-To: <20261127100925.3019877-2-ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-8-ruanjinjie@huawei.com>
 References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-2-ruanjinjie@huawei.com>
+ <20261127100925.3019877-8-ruanjinjie@huawei.com>
 Date: Sun, 13 Dec 2026 16:24:44 +0200
-Message-Id: <179717188471.3624414.10153467225864447961.b4-review@b4>
+Message-Id: <179717188471.3624414.7555114513021755089.b4-review@b4>
 X-Mailer: b4 0.16.1-dev
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 18:09:15 +0800, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
-> The elf core header buffer is generic state, but arm64, LoongArch,
-> RISC-V, x86 and powerpc each free it in their post-load cleanup.  Move
-> it into the generic cleanup, which also gives the loader a helper to
-> release it on error.
+Hi Jinjie,
 
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> load_elfcorehdr_segment() builds the elf core header from the powerpc
+> crash memory ranges and places it as a segment.  The header needs
+> powerpc specific post processing, so keep building it here, but use
+> kexec_add_elf_core_header() to place it.
+> 
+> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
+> for it.
+> 
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: Christophe Leroy <chleroy@kernel.org>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+>  arch/powerpc/kexec/elf_64.c       |  9 ++-------
+>  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
+>  2 files changed, 6 insertions(+), 17 deletions(-)
+>
+> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
+> index d9a466cd602e9..1ef4444946411 100644
+> --- a/arch/powerpc/kexec/elf_64.c
+> +++ b/arch/powerpc/kexec/elf_64.c
+> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
+>  
+>  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
+>  
+> -	if (initrd != NULL) {
+> -		kbuf.buffer = initrd;
+> -		kbuf.bufsz = kbuf.memsz = initrd_len;
+> +	if (initrd) {
+>  		kbuf.buf_align = PAGE_SIZE;
+>  		kbuf.top_down = false;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		ret = kexec_add_buffer(&kbuf);
+> +		ret = kexec_add_initrd(image, &kbuf);
+>  		if (ret)
+>  			goto out;
+>  		initrd_load_addr = kbuf.mem;
+> -
+> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
+>  	}
+>  
+>  	ret = get_reserved_memory_ranges(&rmem);
+> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
+> index 0cf03cee35a7e..77652db7d1caa 100644
+> --- a/arch/powerpc/kexec/file_load_64.c
+> +++ b/arch/powerpc/kexec/file_load_64.c
+> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	/* Fix the offset for backup region in the ELF header */
+>  	sync_backup_region_phdr(image, headers, false);
+>  
+> -	kbuf->buffer = headers;
+> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+> -	kbuf->bufsz = headers_sz;
+> +	image->elf_headers = headers;
+> +	image->elf_headers_sz = headers_sz;
+>  
+>  	/*
+>  	 * Account for extra space required to accommodate additional memory
+> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
+>  	kbuf->top_down = false;
+>  
+> -	ret = kexec_add_buffer(kbuf);
+> -	if (ret) {
+> -		vfree(headers);
+> +	ret = kexec_add_elf_core_header(image, kbuf);
+> +	if (ret)
+>  		goto out;
+> -	}
+> -
+> -	image->elf_load_addr = kbuf->mem;
+>  
+>  	/*
+>  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
+> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	 * memory in the FDT prepared for kdump.
+>  	 */
+>  	image->elf_headers_sz = kbuf->memsz;
+
+kexec_add_elf_core_header() already sets elf_headers_sz to kbuf->memsz
+when it is larger, so this assignment is redundant now.
+
+The helper also sets elfcorehdr_index on powerpc with CRASH_HOTPLUG and
+MEMORY_HOTPLUG, where it used to be found by the ELFMAG scan in
+crash_handle_hotplug_event(). That also excludes the segment from the
+purgatory digest. It's harmless since powerpc purgatory does not verify
+the digest, but it's a behaviour change that should be spelled out (or
+avoided if the index assignment stays in arch code as suggested on
+patch 2).
 
 -- 
 Sincerely yours,
