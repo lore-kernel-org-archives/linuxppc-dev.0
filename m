@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34652606A33B
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 14:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542C7606A32E
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 14:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW6aaIUr
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnQZD3Kfcz30WF;
-	Mon, 14 Dec 2026 01:25:08 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797171908;
-	cv=none; b=o0FkjSlCBc6WfO1YLX5fvQcCBf4W5/b/vKUUQSLuZgZ4krO716FvZYmf0C/BbGAurTU7gXGwovZPOTWT8HMB+gdINc6SCx+STi2Hk0NZogLh5KrbfSkWTaAw0hQVC8rFLCpuAkY0tj/3DYQcdyLNVOWoXE0ZC9tgOfrYdOduPf0+Psj1W4UqlIjT/b+HcH2lM3YiWU5U3Qu7P6YwFkvNoHf5zaT8HiI4duw+fUzgVxzaJdPsSgz/MnpEnG+jlZo8wpwUadYs9VdCy9xAaSYgGdWnpb/GuuWF9obGZn9hjOSTd0Y50WMbiUpm+xjdGWeVxLceL5CBpGKclpWT+3FDew==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnQZV0RxYz30WF;
+	Mon, 14 Dec 2026 01:25:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797171922;
+	cv=none; b=mTyUsYZKBKXnVUH4dZYJ8dG8QzHZkUBOB3MeyXkM1sEq3sx3Q3HoxAXsARbciVPdkr/n6wn3gmukslww0bytozivqOAzoMu8dgc/qCaFdebmRVNeAjQ20c2cPWjmyAcGFUJedGcfsHygYYy/wQHwuMIRbT/sZZP8U3m6or/saziGouI3zihsMnG9mzwKbp/ccjtvumx3j0q+IUArF3TADD1ZQOxOOVf9gLUNlLJuLo6eb3ptf9kDB17mp2vhCxyd7G3LPoAwsxE0H6SuUvi+cyCA5QJZOyvdACz3u1JohMewGRt80tn/siQYqNgBMBS+bffI6yVTWAERpoNmQBHP+A==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797171908; c=relaxed/relaxed;
-	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
+	t=1797171922; c=relaxed/relaxed;
+	bh=NvDu1zKo5mYx5D19vasXxG3kbNrjSlmW0TlRHsb7jOc=;
 	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id; b=DlxtPftTadZ//jgfKuv7pjX5IB+HosBh5Beq0vksa6Uhd8PFuynK5YUk0TpYv2y0S0friaUquDphpDSztYHAFbgRDLE6D1p2NWNPd6JxfbUPj4Jo72cnCC8otWIYpjy6IScUpBeYla5i88EmmCCVy7c48YclfeTL/NzDCfE/eKG1DzTid5fNwtD0LsF+pFh+pt5XIVBtu5mPzpu6Vsj5uWloD6QQ9oU8Oxd7k5tizd1GD1qYliwiqVTyhOPoAvwvjIGYUUpIw/P1wO3VsIeQbOhFQ8//yyTvwQb3KwDhqpRxe3916x3iHDS7VgXlD0pK2ikfABbqBzfYHLW804H2Dg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 References:Date:Message-Id; b=kfraceiLxTKi5IOXVTHfPWYrYqysh47znRqN8uZc/nneaTAoArX/rECi7KVrf3YbwxmI5PrVt1jldaC05HQoVtcKnEKtMJMvcNYvyOqAeE0gvgBHz9P8vpS+i75628J4/TByqRwZPI8pztLbafW/iOYTQVq9W++ARvwZR8YOi7lgYfYo07EQkCgVZHaj+j7LESKMfoqdw21IFGEfrT/38f8GfFrSmegXhaxMEuSj0KrEjdM6nemHjQgDRGB6UHG+jeYtiajJ8MadeJQZ+9b0qDXbyFHladSpRUkZN6KraXEVOOEN/qAVgzgd/O79yQ1CF+hYfnSdEcg+S9gnFELqrA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW6aaIUr; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW6aaIUr;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnQZC2FTKz30Qv
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 01:25:07 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnQZT2bCpz30Qv
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 01:25:21 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9650161237;
+	by tor.source.kernel.org (Postfix) with ESMTP id 329EF61237;
+	Sun, 13 Dec 2026 14:25:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0581F01563;
 	Sun, 13 Dec 2026 14:25:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DBD1F00936;
-	Sun, 13 Dec 2026 14:24:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171903;
-	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
+	s=k20260515; t=1797171918;
+	bh=NvDu1zKo5mYx5D19vasXxG3kbNrjSlmW0TlRHsb7jOc=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BBedIzhuDHf/5xX3Cxpe4r0UjRwBTnS+aHQ1J3jhZszVpBNgs1TvuSwkEwu0tsldI
-	 HqwsUekx/dk3zF8dm5Gh+o39xal8X1R+eDeczJhO7GMtSpjRyj01EOVLaIGXiD+NOp
-	 A74IcRVmqywSZaHOpyhmB7lSm80N2ApfBgekEGkSV3+DVP7MptCII1B+hMrqNwWCZM
-	 GeZx/hl5f6iw/QKxV1tYZRht2rpoepnEG0D9hw+RVBPDvnauQfmFUQUEXHvm7J4vqb
-	 W5n+vGf91GI8FXhmxVQbiotKfJcMr5F6g8VyF8VBbQSck+HycaMfxMEdEnYK1RwEno
-	 LLkAR3rvsr8kA==
+	b=fW6aaIUrlct98uI0UAuB+XonRxmVU7FB/RVFqmvQJ2O7OV4MkbasI2Uwidl9lDgT6
+	 hlAVnKBSPhyD5ApNf1ATXyZJfVhvVTosQvE6IGAd+/N/A7XmmAC91lXvHed76TCcG5
+	 ZUJUarK8DLvU//lxG1N8YOxDNU8grFQq6wtKhhI/dTW6TQRifccpP/l6vZ+lp4H5pB
+	 L7hpCV6WgV1NLndFD+gZiiMcy3dDLE9Mmd+eVFiX1/+PcCPegKa1GuW/1jZHCaPFPP
+	 L15DAJxgXCGTPf8ln7vilzsuPiyhn2jO/3+/JhFSYJkI0e9+U5+jexpG+8DLxtX4/S
+	 QmPKr3fXhVIvw==
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,8 +59,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
- retries
+Subject: Re: [PATCH v9 01/11] kexec: Free the elf core header in
+ kimage_file_post_load_cleanup()
 From: Mike Rapoport <rppt@kernel.org>
 To: Jinjie Ruan <ruanjinjie@huawei.com>
 Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
@@ -86,54 +86,26 @@ Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
  loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
  linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, kexec@lists.infradead.org
-In-Reply-To: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-2-ruanjinjie@huawei.com>
 References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-2-ruanjinjie@huawei.com>
 Date: Sun, 13 Dec 2026 16:24:44 +0200
-Message-Id: <179717188470.3624414.12619726060857444333.b4-review@b4>
+Message-Id: <179717188471.3624414.10153467225864447961.b4-review@b4>
 X-Mailer: b4 0.16.1-dev
 X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jinjie,
+On Fri, 27 Nov 2026 18:09:15 +0800, Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+> The elf core header buffer is generic state, but arm64, LoongArch,
+> RISC-V, x86 and powerpc each free it in their post-load cleanup.  Move
+> it into the generic cleanup, which also gives the loader a helper to
+> release it on error.
 
-> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
-> and place it together with the initrd and the DTB with almost identical
-> code.
-> 
-> This series reworks that path into common helpers that the architectures
-> reuse, and fixes the CMA page and elf core header leaks in the arm64
-> and LoongArch placement retry loops.
-> 
-> The patch organization is as follows:
-> 
-> - Patch 1 moves the release of the elf core header into the generic
->   post-load cleanup, so that the architectures no longer free it
->   themselves.
-> 
-> - Patch 2 adds the common helpers for reuse.
-> 
-> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
->   reuse the common helpers
-> 
-> - Patches 8-11 fix the CMA pages leaked by the retry loops and
->   the loop that makes no progress
-> 
-> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
-> Powerpc under QEMU, including the CMA retry paths, loading a crash
-> kernel and booting the second kernel, with the agent help.
-> 
-> This series is also available at:
->         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
-
-I didn't dig into all the details yet, but the approach seems good to
-me.
-
-There are a few nits in some patches and they are still missing acks
-from arch maintainers.
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
 -- 
 Sincerely yours,
