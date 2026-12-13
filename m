@@ -1,49 +1,49 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8788C606A327
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 14:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC53606A338
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 15:00:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X7IySPDL
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XwtNgIXb
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnRHm45fqz30hg;
-	Mon, 14 Dec 2026 01:57:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::15"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797173860;
-	cv=none; b=GN+oAZfPCyoekOt5ks+DGAn13acKOkTE3nCBtwZMjCBcjtzuYiauzD2MhDs7TGAJN5xML8YIOAvliuIOlFzCF57xPxlPGxRS+uNdMdiK6/q51YOGKWp9AFa8+G3GF2eDyfFHNnJ6xt4B7N/Z20x86sCT8cp57vDD6gTDJA2G4HoGezY3sLO2EQ4Tv3F9NvSv9NQso9R+DUP/GJRsSSuXUVIKtoxVgjd/1iOzAxqJnn8ajgsvGz5qVLOHx/jQYS3lBonnn9v7TiA+fuoNFvT7QnFnjVGJDRVG9eSZvnP+QZLsWoRHUg5NxPyuNLqTwGyKbfC9RtbDpkY1hP1v0tB6vw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnRM13sKZz30WF;
+	Mon, 14 Dec 2026 02:00:29 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::33"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797174029;
+	cv=none; b=GDCypg8AfCcVguuh+d5lfkkdgUeaFaa2Jm3FDwe5vumdd88q5Hpc3fFEXMBUxOhrhr7kc5P6TSYTWssTwRTL5jmyn9DWJ2F1wnNINK0WN+v3QFtSKwpmmNR17cNPRX5etXLlcz5t81RoZS0qFlmtKB7g+PsORsR2gvECrDaYZz6L+rWKXYNzkMALaWmZ3DbydONOVOd4NSzST6a/N+J+sg4xa99MI5zvgAeGp2viD2mHZkkmhYQA3DXgghmujm1NKIkaRqaPUYzvwazNSs8E6+KaLbC1I0ly+ESddHM36DScRsRrrAdSBqvN/7kAi0A5U0JEGcF05BdZ2ZvvK5SENg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797173860; c=relaxed/relaxed;
-	bh=pOBSjp9HoK1//JtwjOSGSHz4//v7oPnhuJlz/MmP3oo=;
+	t=1797174029; c=relaxed/relaxed;
+	bh=Qg41BVBhdNaXVapxJgQ9sf2Ml6pSjNl7rS5ndnIAtWw=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=UbxHnxYUBwupygDUzuZdA1A5NQHS82XcHmqPNmd23YsHxUKv64q+YLDEotH7GHPhxKifl6LsxxeKKEil2jsP9+SWXPmcOVJyRj0M2yvosWqQmXXneqFUhSq0aBzVkoYHeefwcbsWac02ZxwELishmSoX+QHXNdPQCvyMltQMkWO2TF3TPBU/nDL0brcenUaORNbcrQtHNLS5ye6aI+phaKAnw1AZFtcv4i6hMQgVN81uAFCnOYDCu2uhiDeSql0oN7RyK7e1EHMlaS7Wp/a6f+RMN2B/xg04lAtKKXmy7UA0Cc7Mb4zAqIBIYPuA8kT1ISiK4aS1jWQ4U00iCH+tYQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X7IySPDL; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::15; helo=mta0.migadu.com; envelope-from=qi.zheng@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+	 In-Reply-To:Content-Type; b=XTgHzkyWS79JneA/Zmpdepj0a/j95rHwxJx5cL7VWJmxlP8M0SeCZM0Gbl1QK/Lt/quRe+3mIUIJXqEhQ8yaJmlndDdLECvhf2TmFtTJ3OuRmVEPF39G7qegTeJG77SB3jYZZcOpd8nFe5AdEcf6UUnN6DA5zuXW2q4k7kCEPUZYjPWYAmjYBcOBchkZfWWbgUoZ/OjiFq/uf2OndKGdi3Y5EV8aey8BQkTbeGlU25MwS6ks5zX7UVHV58LRueZOHH2lRCjzdkl8aagDdbg6UgdTx36s7zeKNP4c3eFoECfhvb5cLAFvH5SvtglKKuWvtBfLU07GtYAxLGLUcWYmOA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XwtNgIXb; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::33; helo=mta0.migadu.com; envelope-from=qi.zheng@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X7IySPDL;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XwtNgIXb;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::15; helo=mta0.migadu.com; envelope-from=qi.zheng@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-21.mta0.migadu.com [IPv6:2001:41d0:1004:224b::15])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::33; helo=mta0.migadu.com; envelope-from=qi.zheng@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta0.migadu.com (out-51.mta0.migadu.com [IPv6:2001:41d0:1004:224b::33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnRHg2Qxmz30WF
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 01:57:32 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnRM008C9z30hr
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 02:00:27 +1100 (AEDT)
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=Y9hryO2hyxwRRCA37N9Jccf+9biQb1G22QO13c3P4oo=;
+DKIM-Signature: a=rsa-sha256; bh=Ovr0oiozxl3l6IRLVitw/+/CzqhubImYL6J71paB1WE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797173832; v=1; x=1797778632;
- b=X7IySPDLGzpEfrla3jEac3R+TwCAFc0rVAXXNzHPTZ0TOvk0zeG6GlcvXnvchaTrWHA+ZYD7
- wmPHorHkINA4GzzYbXIHVthY0fjalELoOJoXYqsKA+rBro2osCcpB5Z3QJXhOBI6AL4mh+IVnbZ
- MvRQxrqFGHZazsH2j6KoNVj8=
+ t=1797174009; v=1; x=1797778809;
+ b=XwtNgIXbqG/yl+epYzG7CdUdSRL9Bqg0hasO2/2MTtB8dbarUeHD3caFmegqYdFcDhdhD2Q8
+ 3UEO//tfnWB20MvKylXFOVPDDnQuw9iwTy3zm9ZuoiymPGLccUeXp7kpjqfSKKqk56tSXd9pYz6
+ 9gxjnGpdrsZtXdhqF7nsTlmE=
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 4fe1a3bbceba5a21;
-	Sun, 13 Dec 2026 14:57:12 +0000
-X-Mizu-Trace-ID: 4fe1a3bbceba5a21
+Received: by smtp.migadu.com with ESMTPS id 7c9e3788e316e98e;
+	Sun, 13 Dec 2026 15:00:07 +0000
+X-Mizu-Trace-ID: 7c9e3788e316e98e
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <da140c4a-1071-4f5d-b7e4-b6cbbc08a30e@linux.dev>
-Date: Sun, 13 Dec 2026 22:57:06 +0800
+Message-ID: <d99ebaef-2ff8-4e7d-b8b5-e0d2c1b9c8a4@linux.dev>
+Date: Sun, 13 Dec 2026 23:00:00 +0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -58,8 +58,8 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] Documentation/arch/powerpc: drop the
- vmemmap_dedup.rst document
+Subject: Re: [PATCH v2 3/3] Documentation/mm: generalize vmemmap optimization
+ documentation
 To: Muchun Song <songmuchun@bytedance.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>
@@ -68,9 +68,9 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Lance Yang <lance.yang@linux.dev>, linuxppc-dev@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
 References: <20261213085404.18807-1-songmuchun@bytedance.com>
- <20261213085404.18807-3-songmuchun@bytedance.com>
+ <20261213085404.18807-4-songmuchun@bytedance.com>
 From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261213085404.18807-3-songmuchun@bytedance.com>
+In-Reply-To: <20261213085404.18807-4-songmuchun@bytedance.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -84,22 +84,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 12/13/26 4:54 PM, Muchun Song wrote:
-> PowerPC now uses the generic vmemmap optimization interface, so its
-> architecture-specific document is redundant. Remove it.
+> Hugepage Vmemmap Optimization (HVO) is no longer specific to HugeTLB. The
+> same shared-vmemmap scheme is also used by device DAX for ZONE_DEVICE
+> memory, and the implementation now provides two interfaces: section-based
+> and folio-based. Documentation/mm/vmemmap_dedup.rst still describes the
+> optimization from the HugeTLB point of view and does not cover this common
+> framework.
+> 
+> Replace it with Documentation/mm/vmemmap-optimization.rst. The new
+> document covers the shared vmemmap layout, the optimization threshold,
+> the restore path, both interfaces and their locking and TLB-flush rules,
+> and the architecture and hardware requirements for enabling HVO. The
+> interfaces and helpers are also documented with kernel-doc comments
+> included through a reference section.
 > 
 > Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 > ---
 > v2:
-> - Drop the stale powerpc/vmemmap_dedup entry from
->    Documentation/.renames.txt (suggested by Sashiko)
+> - Rewrite the locking and deferred TLB flush rules for pteify,
+>    optimize, and restore separately (suggested by Sashiko)
+> - Drop the stale vm/vmemmap_dedup entry from Documentation/.renames.txt
+> - Introduce the vmemmap concept in the introduction, add a reference to
+>    memory-model.rst, and state that the optimization only applies to the
+>    sparse vmemmap
+> - Add kernel-doc comments and a reference section for the vmemmap
+>    optimization interfaces
 > ---
->   Documentation/.renames.txt                   |  1 -
->   Documentation/arch/powerpc/index.rst         |  1 -
->   Documentation/arch/powerpc/vmemmap_dedup.rst | 47 --------------------
->   Documentation/mm/vmemmap_dedup.rst           |  1 -
->   4 files changed, 50 deletions(-)
->   delete mode 100644 Documentation/arch/powerpc/vmemmap_dedup.rst
+>   Documentation/.renames.txt                |   1 -
+>   Documentation/mm/index.rst                |   2 +-
+>   Documentation/mm/vmemmap-optimization.rst | 268 ++++++++++++++++++++++
+>   Documentation/mm/vmemmap_dedup.rst        | 207 -----------------
+>   MAINTAINERS                               |   2 +-
+>   include/linux/vmemmap-optimization.h      |  33 ++-
+>   mm/hugetlb_vmemmap.c                      |   2 +-
+>   mm/vmemmap-optimization.c                 |  22 +-
+>   8 files changed, 322 insertions(+), 215 deletions(-)
+>   create mode 100644 Documentation/mm/vmemmap-optimization.rst
+>   delete mode 100644 Documentation/mm/vmemmap_dedup.rst
 > 
+
+LGTM.
 
 Acked-by: Qi Zheng <qi.zheng@linux.dev>
 
