@@ -2,87 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FCA606A6A6
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 13:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34652606A33B
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 13 Dec 2026 14:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnPCX31LVz30Qv;
-	Mon, 14 Dec 2026 00:23:52 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797168232;
-	cv=none; b=c/gKQH+haOpRNXJWlkLfjAAJN/uWOdQ7WreD9k7rb17cSeVlg3FAVc7xEBSaxp6zQ2Una44KpOSEeO6eixUsPYBl7sN8z0l7lJsGEfVkunwPWw6B/egjfddMLAnPEZUf3CRo/huaUwn9fTwn8DtI/goXmI06XgBU9ZajKDt7D0XGXj85fhmm+rM4bdZGOOFrfD6MDU1j5WTs9EiPLlFLSp+ruYVQ3gRVFb8DbijkNyAy5b++OfIurnSnOwwUfsAMYbPJ1IKjpRcVbZOifa2s9d7CyQX69A+zRDyMXcvA25/Fvm6DOJC8cxbvw7TWSih53cL92HmrGq9q7dXfYczspw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnQZD3Kfcz30WF;
+	Mon, 14 Dec 2026 01:25:08 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797171908;
+	cv=none; b=o0FkjSlCBc6WfO1YLX5fvQcCBf4W5/b/vKUUQSLuZgZ4krO716FvZYmf0C/BbGAurTU7gXGwovZPOTWT8HMB+gdINc6SCx+STi2Hk0NZogLh5KrbfSkWTaAw0hQVC8rFLCpuAkY0tj/3DYQcdyLNVOWoXE0ZC9tgOfrYdOduPf0+Psj1W4UqlIjT/b+HcH2lM3YiWU5U3Qu7P6YwFkvNoHf5zaT8HiI4duw+fUzgVxzaJdPsSgz/MnpEnG+jlZo8wpwUadYs9VdCy9xAaSYgGdWnpb/GuuWF9obGZn9hjOSTd0Y50WMbiUpm+xjdGWeVxLceL5CBpGKclpWT+3FDew==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797168232; c=relaxed/relaxed;
-	bh=+qpvaUbU7LbuzCZNBEvVrgTV1EsZ1C+4I6u26mi0kHc=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=Bms1aHoh/lzCrBgLO2YRhs3eI8SHchcaN4ykfbFOnLmpKoet8MFop00F7Yxl3yvvPQi1tH/y3PshyrrMUrVRFoeF48ZMR0ftZn6SH1KGftJw0P4290x6rm+Xt99C/cP3NspE1UHxF3Rb/R0Rpx+ZO7wt9HdNnl7Ydy3FwyjgypCU/HQv2/zYTztvg6ZQYpT7yiFJU71fMiTCnt+axo4VcD2TphzgC2jf09DI1PKbVCAvtTyu4KQRbVliPyXMl/4/DkKN1ZzQ+VabGWBKzTr5DaeZa3JJ5lxQ1IqYVYJT9IZ4GfZr1zTL2oIOXbyVjsIu7fv0v4Jn9aBggVgMRap7BQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=will@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797171908; c=relaxed/relaxed;
+	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
+	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id; b=DlxtPftTadZ//jgfKuv7pjX5IB+HosBh5Beq0vksa6Uhd8PFuynK5YUk0TpYv2y0S0friaUquDphpDSztYHAFbgRDLE6D1p2NWNPd6JxfbUPj4Jo72cnCC8otWIYpjy6IScUpBeYla5i88EmmCCVy7c48YclfeTL/NzDCfE/eKG1DzTid5fNwtD0LsF+pFh+pt5XIVBtu5mPzpu6Vsj5uWloD6QQ9oU8Oxd7k5tizd1GD1qYliwiqVTyhOPoAvwvjIGYUUpIw/P1wO3VsIeQbOhFQ8//yyTvwQb3KwDhqpRxe3916x3iHDS7VgXlD0pK2ikfABbqBzfYHLW804H2Dg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=will@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=rppt@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnPCW3wTmz30CZ
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 00:23:51 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnQZC2FTKz30Qv
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 01:25:07 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A845844F8D;
-	Sun, 13 Dec 2026 13:23:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C780B1F00936;
-	Sun, 13 Dec 2026 13:23:42 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9650161237;
+	Sun, 13 Dec 2026 14:25:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DBD1F00936;
+	Sun, 13 Dec 2026 14:24:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168228;
-	bh=+qpvaUbU7LbuzCZNBEvVrgTV1EsZ1C+4I6u26mi0kHc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FiNuzVEj3zwIbjjg949r1CyN0Oct4Fzel234TSCpyHNrcgJPxINCBw3boMdL77Oas
-	 TnbluMFwtmT1HsLpjF3q9qVsyTUJLuo7EObITBV50+ZswXwpuyJ/O/LHEzrCdCHR7H
-	 fL3xDTsT5OA+GpcBAB/5ts4ZbKl0h2a0IuZcc/hfIScfkdCfvV25B1fJOTN5MHXE4P
-	 uub1vmi/MLr/ABSu6TCoeidfCE9mJy+K4r3pN0v8CplhHlgIMplCM/kVK55hL3NLwN
-	 xmQr5vfV/u1ACzEnD/CoxsnnMmt1GG5mpgijh6BYuKtwLd4rOrMT2JtKaXzcO0UDxB
-	 D9tElq6DikSVw==
-From: Will Deacon <will@kernel.org>
-To: Shuah Khan <shuah@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-riscv@lists.infradead.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Andreas Larsson <andreas@gaisler.com>,
-	sparclinux@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>,
-	=?UTF-8?q?Ricardo=20B=2E=20Marli=C3=A8re?= <rbm@suse.com>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/7] selftests: report per-suite build results without failing the build
-Date: Sun, 13 Dec 2026 13:22:48 +0000
-Message-ID: <179710071553.2790638.16874321939438298354.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261014200115.1363363-1-sashal@kernel.org>
-References: <20261014200115.1363363-1-sashal@kernel.org>
+	s=k20260515; t=1797171903;
+	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BBedIzhuDHf/5xX3Cxpe4r0UjRwBTnS+aHQ1J3jhZszVpBNgs1TvuSwkEwu0tsldI
+	 HqwsUekx/dk3zF8dm5Gh+o39xal8X1R+eDeczJhO7GMtSpjRyj01EOVLaIGXiD+NOp
+	 A74IcRVmqywSZaHOpyhmB7lSm80N2ApfBgekEGkSV3+DVP7MptCII1B+hMrqNwWCZM
+	 GeZx/hl5f6iw/QKxV1tYZRht2rpoepnEG0D9hw+RVBPDvnauQfmFUQUEXHvm7J4vqb
+	 W5n+vGf91GI8FXhmxVQbiotKfJcMr5F6g8VyF8VBbQSck+HycaMfxMEdEnYK1RwEno
+	 LLkAR3rvsr8kA==
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -97,7 +58,39 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
+ retries
+From: Mike Rapoport <rppt@kernel.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+ chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
+ mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
+ ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
+ palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org, 
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+ robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org, 
+ baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, 
+ pratyush@kernel.org, ben@cressey.dev, leitao@debian.org, 
+ mpilaniy@redhat.com, yeoreum.yun@arm.com, coiby.xu@gmail.com, 
+ Yeking@Red54.com, prudo@redhat.com, bradley.morgan@linux.dev, 
+ sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com, 
+ qirui.001@bytedance.com, hui.wang@canonical.com, sohammetha01@gmail.com, 
+ guoren@kernel.org, gaohan@iscas.ac.cn, ionut.nechita@windriver.com, 
+ vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, arnd@arndb.de, 
+ tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com, 
+ mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com, 
+ thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty, 
+ mclapinski@google.com, graf@amazon.com, tangyouling@kylinos.cn, 
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, kexec@lists.infradead.org
+In-Reply-To: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+Date: Sun, 13 Dec 2026 16:24:44 +0200
+Message-Id: <179717188470.3624414.12619726060857444333.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
@@ -105,29 +98,45 @@ X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 14 Oct 2026 16:01:08 -0400, Sasha Levin wrote:
-> Building the selftests succeeds as long as one target builds, so that a
-> single broken suite does not cost CI systems the coverage of all the
-> others. Commit cad6f32665cb ("selftests: Deescalate error reporting")
-> restored that policy after commit 7e47389142b8 ("selftests: Preserve
-> subtarget failures in all/install") had made any failure fatal. The
-> other side of the policy is that make cannot say which suites failed,
-> and CI systems fall back to guessing from the installed files, which
-> misses suites that installed their scripts but failed to compile and
-> flags suites that legitimately install nothing.
+Hi Jinjie,
+
+> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
+> and place it together with the initrd and the DTB with almost identical
+> code.
 > 
-> [...]
+> This series reworks that path into common helpers that the architectures
+> reuse, and fixes the CMA page and elf core header leaks in the arm64
+> and LoongArch placement retry loops.
+> 
+> The patch organization is as follows:
+> 
+> - Patch 1 moves the release of the elf core header into the generic
+>   post-load cleanup, so that the architectures no longer free it
+>   themselves.
+> 
+> - Patch 2 adds the common helpers for reuse.
+> 
+> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
+>   reuse the common helpers
+> 
+> - Patches 8-11 fix the CMA pages leaked by the retry loops and
+>   the loop that makes no progress
+> 
+> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
+> Powerpc under QEMU, including the CMA retry paths, loading a crash
+> kernel and booting the second kernel, with the agent help.
+> 
+> This series is also available at:
+>         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
 
-Applied the arm64 Makefile fix to arm64 (for-next/selftests), thanks!
+I didn't dig into all the details yet, but the approach seems good to
+me.
 
-[4/7] kselftest/arm64: keep building and installing after a subdirectory fails
-      https://git.kernel.org/arm64/c/e2f9b1b9efc2
+There are a few nits in some patches and they are still missing acks
+from arch maintainers.
 
-Cheers,
 -- 
-Will
+Sincerely yours,
+Mike.
 
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
 
