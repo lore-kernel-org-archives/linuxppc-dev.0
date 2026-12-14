@@ -2,84 +2,84 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BD8606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE57606A327
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q6wY0gap
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iF0MF5oR
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jp0mg6Wgjz2y7p;
-	Tue, 15 Dec 2026 00:06:11 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797253571;
-	cv=none; b=N7DCI0vgrvXGMFKqN48ratiX/s2oovhOG47rNziDRwM+6cU7eJQCHAjIRVQz4JVeKsS0QAot0tjWX5lEuUYl32KGcZfYKzu9/6q5xIJpaftxcAoeWO26YmnXyziEBNQsJC4c6TiPiWn9qqAGGUGvzMFhoTmSDqd82UybGairA5ELT9ak4zdeUbbOFOuVpdEh3liHHZNJfuqUqyhxWvNcAYTkqxOoaMiBiDIlcF/g/u2ihdpCIBPs1qfEZs1Nmx1+d0riqoKeh52NFwkedZzg82Nig7AaBj2W9oLVde/U5tqX0SW/FIHnMIYMj0bBzzwWiXkxxpDpn5MDd3selUBJWQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jp0n11Tgdz3bsT;
+	Tue, 15 Dec 2026 00:06:29 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797253589;
+	cv=none; b=IxYA8xXabRsPxIy3RJQGwRXacH4bwEKv0iPGbtxQf2Kw/9cmTCIM0Z2AhikrTM9mAdN1i13jd5bJq9CN4exo5BrC0Rknfh1R6Yoz30Ec1VnDl8PgbM9l6wHSjMmZZLiXA/trFP+NN4yvRq8jPfZLfMa88K3UUIbZb/C3xtb7Euz1xNUUIJjufk1wL/CEAQGzBnRJdJP58ldcvUrZE0JXbm5Uy8jV+cYCXP9p04Qgs4QS9BYDgC4krG8lxxxROhZ8KqQWhkjtmHgR2tJvp6f0DHH4TzFh1/44tmqUmVD8o5w6VpmefSnIcsfZNW5ykvgJnxcADQTlxDwsKPbtKoFALg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797253571; c=relaxed/relaxed;
-	bh=fneTM+60CqiMDrTrCUfAzodX29lemg5OKkd5WbYUxq0=;
+	t=1797253589; c=relaxed/relaxed;
+	bh=spuURa0nF8LEtCiu25yZemDiwgtRzWTDZH/0zSd7gwo=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=DAEljDxGxkJzy4/HVyIsbN+UfifkkqcrHEDB1tbq1bj13tmLfU39yFk3P2OMxZvoq3f34c52MUItCn6vf8/q74WHs+ttuuuUpvXMGHZyf8hKIcHytpPboF29kQibZUpfypGRJME/Iq1izKiXMeZ7reqFhV87oSd3KhyJra2OvzQg6Q6HTnmjisjejnO5nhYGxjMBDkLpPTpBxkBc0mGa/yOFFRC2pwomLoLYfFOG/s3GdGpIj9bu//awfNagJe2XcZjo+f0HTwqgvo2Szu8uicerJ+DAcYMByZyt45SfAZY6MYSioXP3lxctwRF2jiy7KgrO44hKsZGS1MxnpGlpKA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q6wY0gap; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 MIME-Version:Content-Type; b=KJoqZkA5yNaY23QLYHG+DvhUtpdHV8QW6npHIhackvCBU15gHgxxTt+Jnc592U8nbd0wWHtuE5kcDDFtdb7azbSBtGLA7X2bs5PHD6MZNeOFGdEa5NnB2M4LhHOAtUFbOjuI65lvOxWZHZHu0wFeexxoLD19EoO52L8Y0hvDOMWXl7IJ8Umoyndiwa8AXQq7I+3Pjc/iErLsVgOwKc5So01Z3zEOGkS/KPi/3uOdvrfgKRgaTdYtGLaHyd+Kg+8LZAEeetJ7Pe/vnoGQeg+vSac/aFradXsEbqp9VfhvrWnfAg6qlVPooz7m7ZwkTEMQM7M2F/3ZlBdA7ysF0mnemg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iF0MF5oR; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q6wY0gap;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iF0MF5oR;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp0mg1c2Hz30WX
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:06:11 +1100 (AEDT)
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBUBuc3997063;
-	Mon, 14 Dec 2026 13:06:03 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp0n010Wrz3bp7
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:06:27 +1100 (AEDT)
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBUVH41537616;
+	Mon, 14 Dec 2026 13:06:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=fneTM+
-	60CqiMDrTrCUfAzodX29lemg5OKkd5WbYUxq0=; b=q6wY0gapyOzhTI3tRNvEXM
-	1p9AQUAQX2efOxJpenTh09RLl6QYOKoOcxGuSoFaj51HSnBgAgBCtV4DHu+wT0MN
-	rsj7kWWh0NleAj0Gbci8pKS4VQmG3ElvHT0DCt+BiI3X4Mfxs0YAEuxCSCQ/eZmR
-	LcCpjLvtIsYAxyttcTcl+R37jVIHPrv/d0OhqXYD1842MXyT+3fNyYp2BGVQ5Xbj
-	IKsvuYAIimBIUxNnAqhi6LC1Zo7lMdwVnHwMLbxL6lqc1m+AYEJjNbGxfrKs0kLB
-	TLH9cAw/RsGXQyOMbxW1DgBYM0m/YYj9Y3XhVKlKK1ENeMta/M3YW6bMKnkNNRJQ
+	:message-id:mime-version:references:subject:to; s=pp1; bh=spuURa
+	0nF8LEtCiu25yZemDiwgtRzWTDZH/0zSd7gwo=; b=iF0MF5oRpoBkir/7emkhkc
+	fOTv7CwbDXAhkD+9Z8enREe5o5TKppT83cW6Ft5ie//f+02FIC7PWFKw/ZP141gt
+	rBc2IUwtfVX7LeM96K+izOzaGOVF7kUBsfx5zveZnCgvShVLJfmSRa84pO+ratNP
+	9R9V0Yqvqp6NYqMSqBvNwOfxS6z5IkB/67WZc7Cc18ko7Kky8xj5H/xnuODyX9Ku
+	Z3dQsPHbUrbtltH+Gx2XzWFFNQ3M7mplNMKOBmmZJTHjlYxMT9JrLY3yC97KO1WD
+	Wo2vCb91+I5DyvzEAUDxX+sN0OlAcPol7NWg0piYryt+IKMKfUm4/EgiRaD3cCFw
 	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyem9a2q-1
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygm8wbw-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 13:06:02 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBJfn7083151;
-	Mon, 14 Dec 2026 13:06:01 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvd20u-1
+	Mon, 14 Dec 2026 13:06:08 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBJpWd1918539;
+	Mon, 14 Dec 2026 13:06:07 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3gvvnj-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 13:06:01 +0000 (GMT)
+	Mon, 14 Dec 2026 13:06:07 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BED56m524904360
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BED67i815401590
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 13:05:06 GMT
+	Mon, 14 Dec 2026 13:06:07 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3F99658062;
-	Mon, 14 Dec 2026 13:06:00 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 2CA1A5805D;
+	Mon, 14 Dec 2026 13:06:07 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A4AAD58061;
-	Mon, 14 Dec 2026 13:05:56 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id B047558058;
+	Mon, 14 Dec 2026 13:06:02 +0000 (GMT)
 Received: from Linuxdev.damusercontent.com (unknown [9.43.93.123])
 	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 13:05:56 +0000 (GMT)
+	Mon, 14 Dec 2026 13:06:02 +0000 (GMT)
 From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Michael Ellerman <mpe@ellerman.id.au>,
+To: Geoff Levand <geoff@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
         Nicholas Piggin <npiggin@gmail.com>,
         "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Srikar Dronamraju <srikar@linux.ibm.com>
-Cc: Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/7] powerpc/numa: Enable coregroup support for shared LPARs
-Date: Mon, 14 Dec 2026 18:35:54 +0530
-Message-ID: <179725330886.40760.3523208435338647290.b4-ty@linux.ibm.com>
+        Arnd Bergmann <arnd.bergmann@de.ibm.com>,
+        Thorsten Blum <blum@kernel.org>
+Cc: stable@vger.kernel.org, Geoff Levand <geoffrey.levand@am.sony.com>,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] powerpc/ps3: Fix failure paths in ps3_create_spu()
+Date: Mon, 14 Dec 2026 18:36:00 +0530
+Message-ID: <179725330881.40760.1275786456356236312.b4-ty@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210055039.876844-9-srikar@linux.ibm.com>
-References: <20261210055039.876844-9-srikar@linux.ibm.com>
+In-Reply-To: <20260804113712.60967-2-thorsten.blum@linux.dev>
+References: <20260804113712.60967-2-thorsten.blum@linux.dev>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -97,32 +97,33 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX5wVAYhKnICJr
- i14nJZImA1DphDv9VLABmooMx3B+lRLEdLjKYQr+sQ4Rtpwsk4p4mGlrk2laKZOnmBDG4XeKIqv
- WSfgGwiod/w2EQqL3XkVZAN6BxHt+7A=
-X-Proofpoint-GUID: dXUtJKbzHRw5ZCZG2awOfe2U5U0BZ9SB
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b1fe9bb cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b1fe9c0 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=Mv6gk2MvYrTHHLz2zuoA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: NmxL-B3NuiikFFXH-_j9LAe7IVpsqGEF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX2mRzjAedQ/JF
- kunHJpY7dg5/eimEc1wYbgg4nSnFtQG1lpM/QrPxN0G2i1NijvZZ+OfFFcU52UbZvXCKQYJquCg
- DpWwxkgUSu56lYCyWs1ElzLEGNTHty5VpkWhQTsZQj/c4FignXdlBGAFmsDIcEmBofsUsY3rHvs
- 6h9DT5KXneYhY5/gj3I4xLEnWWHXJ1OsDSQAlHb3Ag8a0aKbbRDIzlAuHgqwuSp/1qLWjTjK8aS
- fdl+BOFsHMSKrHXaYZucu8vyxwyvX5LrrX27rvgtRqdRhD17Ogotw1vRaMYMIcsL92H3YgCdyT4
- c0/JJv3pqsFhspbZsZPSJz64u1DZsSz2lVZkZrNxV+BcbW9nUy+kb3/f9oF5g4C/dzJJD+yCJKv
- 4U9kD7wqvsnhQEWWaazDbHwrhdtez+thoEALIMYPZYrt6yU1Z+ymdgorwy9tciBg96SYszUxVhV
- hx/Cfje68sHM77TxYpg==
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=EenKK6QCjHAwCS5U-JQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: rgEtRl3TRamJagJ2GEx9graAtwH9dhkL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX72Ef0vUPLhld
+ 1nwh0Pz0ypC2dE8TqAn7RenjrZAUQUYGwNXtcy8akGe91k7KgzwZpVoxoM2l8Gym3GQ/daD0hqh
+ M0eAv1tnXl1j/Q8fgO3tiVMlhjaOvxg=
+X-Proofpoint-GUID: JYHOJ2Q8pizDJ4aWjX5vKvb06izJHthz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX0VyXgdCM9+lj
+ vtQjfKrvwRsokWWZWN175pQkqnDMQ5CV2WSXfJMZejUSD6esMDBecERAqt2BjN0iQ2BXILzv2MJ
+ hhUCSnD1wb5Fddyi4HX7RrM5qUnzsflXQ07WrQUNscSBtfcV+hTGR8uXJF5jwnhEfKxt2pP1g+K
+ hEsuYDWY+B1V5gtoyNzSCCTqkY/nFznC/1ZQVdEerNWxMthWQDv5JOIfqB8RqEeXx1NJGJGvMgB
+ +Z66AjT++gM9kDDv2WeeY5qyMYzurobaYhFYkkqSXbTVwYHwaha1bq73cffLGe480AEKj7wfo1A
+ naZoBFVyVGVSXBW0x4ZmYyQ2+Qfcer1tVNnrC8aUJ6fhG/k9O5SldhE2EjM/3N8H86gwShKc/Ub
+ 7XzzSm+0KFFRY8MBkN8/Njb1RRLaUbyIOCcRrJ8sim7peMwBBm0kKWjcNED+PEYaTaR5ysuiyUF
+ eaOO0pylCftPEDd5v2A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140051
+ clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140051
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
@@ -130,34 +131,21 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 11:20:39 +0530, Srikar Dronamraju wrote:
-> Coregroup topology is currently disabled for shared LPARs even when
-> coregroup information is available through the associativity hierarchy.
+On Tue, 04 Aug 2026 13:37:12 +0200, Thorsten Blum wrote:
+> ps3_destroy_spu() expects the logical SPE to be constructed and enabled
+> successfully. However, ps3_create_spu() calls ps3_destroy_spu() when
+> either construct_spu() or enable_spu() failed.
 > 
-> The associativity hierarchy differs between shared and dedicated LPARs.
-> For dedicated LPARs, a coregroup level is present when the hierarchy
-> extends beyond primary_domain_index + 1. For shared LPARs, the hierarchy
-> has one fewer level and coregroup information is available when it
-> extends beyond primary_domain_index.
+> Only free spu->pdata when construct_spu() fails. If construct_spu()
+> succeeded but enable_spu() fails, destruct the logical SPE before
+> freeing spu->pdata.
 > 
 > [...]
 
 Applied to powerpc/next.
 
-[1/7] powerpc/numa: Remove redundant coregroup enablement
-      https://git.kernel.org/powerpc/c/c773abb11ed561315a63ed7b22fb88930a957bf5
-[2/7] powerpc/numa: Consolidate VPHN associativity lookup
-      https://git.kernel.org/powerpc/c/ddbc9c4bcd69fff58349cf883cd6853b20993538
-[3/7] powerpc/numa: Factor out coregroup availability check
-      https://git.kernel.org/powerpc/c/f1c5bed16066c02b4f2ce1b6b38812ba8782aee7
-[4/7] powerpc/numa: Allow coregroup detection when NUMA is disabled
-      https://git.kernel.org/powerpc/c/c85110dd1c262171f2c396f8e82f2d133a22d5b0
-[5/7] powerpc/numa: Consolidate associativity lookup in parse_numa_properties
-      https://git.kernel.org/powerpc/c/6dd1ff21e2f81f2dbbe5f804e2095e0dd9cdecde
-[6/7] powerpc/numa: Extract CPU associativity processing into separate function
-      https://git.kernel.org/powerpc/c/ba6b78c97bef62d7f3c4a89620c60174c0f7dfdf
-[7/7] powerpc/numa: Enable coregroup support for shared LPARs
-      https://git.kernel.org/powerpc/c/5daf196f49da6bb50539b609fce12f363f1ff2cf
+[1/1] powerpc/ps3: Fix failure paths in ps3_create_spu()
+      https://git.kernel.org/powerpc/c/cff2b75ec89fbb013ef1b0d8063c7680e8f2f6de
 
 cheers
 
