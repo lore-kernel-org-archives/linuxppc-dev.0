@@ -2,57 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C84608D48C
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E98606DEDD
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDrlJCF2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnvTv13tYz2yjg;
-	Mon, 14 Dec 2026 20:08:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnvTw056sz3c9l;
+	Mon, 14 Dec 2026 20:08:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797239283;
-	cv=none; b=oKcsIG3BcMxN6f4OoHAB1qxzk5mzuv7q5ZrYPA2jUugrZl9iX8+JFh8Y+ry+bljjuVu/LWBqhKM01XgH9/CLFZj8jXKQwA95MWbBtz1+KQdZ0B5oPQsYHRUu4wytR2xBCyYqMCoaia/dJfaIfJoMs/oivYHdriXhM2Lk6/RRWZb1JcsSoMAwCpD9s3mtay4YRIYIXqrl6EEAmb1mbu9uMIlExLi5gXPRxsUuPr1rgTaB8O6zxB1hx5y5NXXDRrkknZ3N3T1HOCoXUNJSyGfgs4e2fzea516b+Ygfam0P+UXwt0G6D1ZKQWDa25IZSAyauOi5pJf5JjKa1VQtZQ2MtQ==
+	cv=none; b=MFWoCwE3l2EZPlxDJoKqTOscjUXYldwciTMx+DTsiCLiTTnvRGYPzaamZv86FbD+9E1U2ECeOJojVZ6ZKcHNtGQX4wFDU7MlUO5UJ8I7xOX6hhqc8ydXYsnJr/AYkf4jqrZXJOv2qiar7+OoMHBlsw8ZEiYytRKp+gV3BtmSXdVr/Cf1FuZEDl63INwS9ZDGuoSN9ngOg3AxSzutKQF+huzrfj35WBvX5xdR2JzhWZ0B9s0d4NGt/e41mpZdWUMXzCsp5Bm6QyuhCPaTTIZg0nauQ2KlbBN1jSZImeHw1Z0CoPADOnTWHUGeP/O7FcpZQDJxyo48xqbyEf0jgrRxag==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797239283; c=relaxed/relaxed;
-	bh=jHCRQa5NGgDCglvL0Q/xNM9B0MqA9U3fxiqcbKfXCRQ=;
+	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=OW7c93JypvA4mzQIgLpFObz24QqnCXOEGdkuIbZtK5zCgOReblHF8Y5E2hBRVg//hB35LAm0to6dagVQmqs2IFSCwXwPRi6zk5yPzdiV4X71YHDT9MRc3uK5NunnN6YI3ElOGYYbspRtYZDGI7iJnMlL4ArRnU5j5/qn+h30dZUmHIeltZuJtscD4k3ZRppeU3isrtG5qFxPugl5ww7eMUiajYDpWM/sdsqAT0iKMTXfskGQyymp5THWUGIkDPUpNm/UKnxOp6Gb8fyOZ7m7NVU9kyc/k9TGn6HqqY6LL7wYp7C3tqFNDjvK01jDMkOGIhS3+dW0wGROy337b+BYOg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDrlJCF2; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 Content-Type:Content-Disposition:In-Reply-To; b=VHCxmNd4LOEe+CXpwxVxCsk8FyeZZPiJpa5juc3v45jCfTtybStwRGlam9zTfV2br5GHc7lTbKsdtWsrRkNTpkk70Z9PNnrk30nqqZyFGClozedsHlgQg9IPVee+1MZryGsGZMjX5KWZXq9kUDl3CdBLSPp7Q2ovvVNFDqAXV3AIXZF7vIHfgMuxznq5SNNb5G6ut5Vk6JtZ2sVkOD7jV/B71QX+mU6NqyNcnOI8FlLaKxGVkAujPWxqkfdOPsFnSqT1RAcmrsWWb5/7v8F1k32kPlQBUVMavNlbm/orFEOwSVeQKfz+aUumPkp5K41kJCh86SdRlXZ/ocYVa1QPUg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDrlJCF2;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnvTt32mxz3c91
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 20:08:02 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnvTv130wz2y7p
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 20:08:03 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1B89C45324;
+	by sea.source.kernel.org (Postfix) with ESMTP id DA04E451F0;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD301F01576;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F346D1F02808;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239278;
-	bh=jHCRQa5NGgDCglvL0Q/xNM9B0MqA9U3fxiqcbKfXCRQ=;
+	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CDrlJCF2Iwq9xEc19FQoCwoL3g01v/ql9D6r3UElQnysNNsuARIudwJYv0+BzOAJX
-	 ebRYehBubpEE7fS/u/ndp5lLf1/DUnaarVxdOpgChEUKKZl5i+z9ikOKXo0AulptfS
-	 rO51rYFUoBwoL2lZHVYXBs0H3emxcJwGiMdCws125plLHd9fKmeKozoYjoZg84ZHiS
-	 mmzA9cYLyUCowo+euPocp0/p9XuTbnNDF4qc8D3t4SuoJHBT4eLGDr/O5Nf0b9Xu3H
-	 CXV3JiqkRhdmd6i9cHtRjsqO2WH+PknRVgIYL0OADho0wt3uBRZy/3NQVlYKf9g4PE
-	 RMfJhu9NR5Bmg==
+	b=ouLjTuL5KK425oC09yOcqvMu3Kz5fQTYv23ub9tUJDrsgB9JfNccx0xzrW51ZWRQg
+	 6dQ5PA7hqCmS8aFw1F6pNm3duDj80EJYgI71Tet3A7KjR1fF7rFnUDuHEkuoLgI82Z
+	 1wwoZuvN74Ks9+ByBKrskM51O/ngOWRzYnGh4CHqitFsOlRr0zwxbflxzMxp6rLEI0
+	 6bD/cJ4B+2Y9qkObfwB4Oj8qql0vCr+Qc4QA/mSln2HgyeVR5PHLBBNOgFl+cBtih9
+	 PhYKjqaMGbc8toyRCY2OF+jXpAsy3NtB7Me7nyv96K69VMaxlkJzFC+sbesQN/aOzy
+	 ea+9wVIuDgpsg==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Christophe Leroy <chleroy@kernel.org>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Kees Cook <kees@kernel.org>
+Cc: Christophe Leroy <chleroy@kernel.org>, Kees Cook <kees@kernel.org>, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH] virt: fsl_hypervisor: initialize lists before
  misc_register()
-Message-ID: <20261214-terrific-meerkat-of-downpour-ccc999@quoll>
-References: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-fascinating-chubby-albatross-fee41b@quoll>
+References: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,7 +68,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -77,7 +77,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:05:40 +0800, Yuanfu Xie wrote:
+On Sat, 12 Dec 2026 23:00:32 +0800, Yuanfu Xie wrote:
 > fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
 > db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
 > device can be opened while both lists are still zeroed .bss.  The
