@@ -2,95 +2,95 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A68606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 19:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A54A606A33B
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 19:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNuTjesg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfacNTk3
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jp9Jk3GWMz30FB;
-	Tue, 15 Dec 2026 06:31:02 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jp9Kw6PRZz30FP;
+	Tue, 15 Dec 2026 06:32:04 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::236" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797276662;
-	cv=pass; b=MmIyth5+A9xrvC+1TVd2DDfn1xJ0/1unhkiyQzVu22yQ7PUpQSHJYdB7gO06U6/KRmz2wp5rH6vpvvJRczI2c5/PnS5MQExITlvMG9GPB92etB8uNwgY4DZATYZaOFdNZweGR6amMNg9w0vPcQLw+eKagqfasPVJpFXkUsHLQqA6QtOPfFLLJklCg2Q7PgYeN0ajsleSPPgDE+MctEiNKbgsht2Aa/nxRs9Qs6cr4xJJ/g22F8Fzji/JMKkbFzpm5MXviXB3DtAacz5klIwMCUnLOO2RjoIs09LCtXVtwyVRp9XKMVcWDiNSdhzKXkkzE5mgGuokEMvKEHocynP1Wg==
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797276724;
+	cv=pass; b=j3Y7mpgQ1PgA7Q1V6eu9gQqY79EJPLrAH7SThSvGR14/j4uy3nLKfb/PKMB9fdPDVBsJq2dxDj30ldRE52c8tIAS+KhjnA3XuNMxpq+ce8pnhlu9Jl0yWZ5vGylCIEQ2KC5Jhjg4haWRD5KDVPGHryJ+jMTMYhZ1fdVmTt08NLT2Q1+OIIqGh8NXtr83n5uvzQJGhXCkU9ANBQFH9cugaFsr5j8sV2j82Kos/kE+J81X3yY7wcA0ldk27n2TH5RIb7cvjVPN+AyKMkj0bKYEmj1776nEP3CBrLEzN9s1Y3P6eDuy2DQHNV762QPn1sGZIHR3Ubz7ETyv3ZIDOwkzYg==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797276662; c=relaxed/relaxed;
-	bh=Ejw/IvIXNFUSFmwXIhM5Up7fUYeV8s0SfbuypHFT4nI=;
+	t=1797276724; c=relaxed/relaxed;
+	bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=XCf43eb3jQSV4w8YuL0FKmuSMKtMnMj6UaD9Ys4XcJWQjIP7TMpbcqs/rnNYBrwIEO/Zjj6cLWe+CXMh5y4Lz5a1wi0BzE7lMV2hHKQJZc1Ns2D+va8ClV0NO9tMtedGTsUbx8veZzmmM9zxn/pg+SQthGqokJljsBXJIFJRVUdcxoqCP0q5DhpHuNuC29VnISovkD2IFIVFDeRZsNWlIY9dFN2D5iT2ah4Bv8YfO4SOg4H7l5C8FGBA6uBZ0xY3/AunxHzRvNmm+lrBW0O9UlXMVxhhafpP7VjeuYIAGTTaOE+DftQofyZA9R353G/nb2rXo/LhbiopQ+GC+b6IkQ==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNuTjesg; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::236; helo=mail-lj1-x236.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 To:Cc:Content-Type; b=fdkAfNPb7Eg1z2Zv1YZN/QHGLV8E6VzOnsQ8R4t2nosuJEgMwQ4d7AmIF6nkpFwlvg7SqrPmqAU4CByNURsmG1qFa3239PjuHY6/ee0j0sAJTznjMz1hMsorHz6rBLjFer+VPZFurjaTgg8yjMxGf0XiZFujmTb0sH/iSHatlfSnayonGawobL7qisewHwCXrKyLetoJ1pTYwO4zqQa7r8oKLooeq5JJsrIYn1QpFKtgyUL9UzU7rV98Ka/cj0NbXqU753/zRkg01kWVke9kd8dZJR00g3Mt5pkNZqsKkvHfMMxG4vwsLIcy8IPwyLcflOBa6tc39UNis0NBCOAf3g==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfacNTk3; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::236; helo=mail-lj1-x236.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNuTjesg;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfacNTk3;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::236; helo=mail-lj1-x236.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org)
 Received: from mail-lj1-x236.google.com (mail-lj1-x236.google.com [IPv6:2a00:1450:4864:20::236])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp9Jj4jK8z30DH
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 06:31:01 +1100 (AEDT)
-Received: by mail-lj1-x236.google.com with SMTP id 38308e7fff4ca-3b02426c82cso36814901fa.3
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 11:31:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276657; cv=none;
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp9Kv44Wzz30FB
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 06:32:03 +1100 (AEDT)
+Received: by mail-lj1-x236.google.com with SMTP id 38308e7fff4ca-3b471f641e1so23028011fa.1
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 11:32:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797276720; cv=none;
         d=google.com; s=arc-20260327;
-        b=O0/nIVu78/FQ0UWfwD8L/MYEa96J62TY30XPURmS4C314mkKxkG0KDr/DW2ATEmYD8
-         81NK9/Uy5OGg9YlZuSUSXrqgeSBiZ9gbx/bRMr1liwettnhBnqEyEmhC9DUEdHhSkvtv
-         OUZL2HRu5RoHRG70WF+UwZyFS+DA0tCfBVd/D8IncfAdl3slEu/IiN0GEHalr2W09nGe
-         6fAeyb3IMpRyBDdsho7Xeow0CsiJfDegryNHoui2kyIpSVMrjQUVyBb6nNF6mI4DCcme
-         K5Nvw5prLmcvylzic/DeFfL6ePLnvQ4AnRit6vv14nrLh7NOYhQQdzFbAhz7MhypqiXt
-         u1/Q==
+        b=ePUWTHSxFOdToo1RThmSUbnEjhcLA4Mj3EP4pWCT9FSKUTv0YatToXQ2uzEJlPCkAM
+         7O47BOXJnkr2PP50SOekhfWjZ3OXGWCE6g2GQxVtj2mr/ruQDsykjFCFbz9ox0AhN3uz
+         q17a1qgMxtg7kgOKLMZ8w/jdvrDOviEYT0U/QTAsKqLqAjeKs6N5dm6BWDc7q+Uvsj8Q
+         DQ7GT1PSpK/7mXPqac8klTdpaqZfuet/rkiwNjsRT2qX/QGRbaTzsVKWwfgNUDYX/dWc
+         kkiNJ+9FGi/km79X8sKkHmikk1lP8w5NU2cGBKmIO/7IEaK5YEtXnNL9ssRT5h5FFo0A
+         dUtA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Ejw/IvIXNFUSFmwXIhM5Up7fUYeV8s0SfbuypHFT4nI=;
-        fh=TuM+bGf+xmE6/qLywyAmCIwKnYT0MxdcpZ8rXJWNChw=;
-        b=M5Kd03Yi3SN/nvVFoyqemSbOxYDcOybEv+3TmSvTUo9BCYzjo0tOtvyhpPTk0Lji0/
-         iAKu7M9HHoPDPN1ToqAA+E2JuWjCrzFmp+8luxEkvbzFpNjaUrhCZUt13upxOQfF9hFu
-         eunOTsiIdyN8ZRJV469bFSwKSJAWOUVR2h0DZLBR4054I+FUcy1a08iHShO1lE/W8xSw
-         yn62ttbmSAn9qHnePHYKBOC6zo7sNKny9bHxd3L+E7equO1YFntr8uxjHRFYKbw5pDPs
-         rKBgzgX0S48NLOPaXoxkpZ4BUoYoN+w06esEgZ332LjsWMd5MG7Ki1xVp6FG4j52/2Yy
-         HB8Q==;
+        bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
+        fh=P9a2vRKncDQu5u9dPMQdWLy6cQmE2wfX3NMnd5ltgnQ=;
+        b=UEKMhH57F3o6oXUTArfNFPkoHAI7tWvIUwX4C4MQBkeShmkdOljaaYV6VqpqBnFYan
+         8EjM0nUEUwUaQjhgnspMVL7eDi+oMOz258mEWk5gefdJNrBIMF/FbtzxVcUqqLCoSbY5
+         5nJUUORcJLE1tEz5F4zxIOsDwwG9y6qXC+PyD26W8SDEB/kFUVef7f69nk63uF3gS96c
+         AWaafbX4AlD6cAVHaSjwoFIWzbC4f06peAgbp19zLnIpKw1Z0MF9oSa3P/2bgHErGVED
+         VZcScSSRU8o1rez57kfOQNUT2+aE63emuCw4d0hsiZoiod25/jH1I7i5pydtICpOlZN1
+         +knw==;
         darn=lists.ozlabs.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276657; x=1797881457; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797276720; x=1797881520; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Ejw/IvIXNFUSFmwXIhM5Up7fUYeV8s0SfbuypHFT4nI=;
-        b=LNuTjesgUrm/UTVPSiVFPKHQQbsorblypZ9o7J8pNEoKxACthjJZvQw19ik9rw1CjG
-         78jVnVNjX9pq4s5bIobgQ944yj1+0xDg/sW6TmUq7yzc2E/W1GLSRm87rfRqbTA/FbFl
-         IX+V7mxDbD0cLcTrdc79QynLGJ1JkBCn5ncbHU0y1+vygdPLFRk/vvQOQlECWBSP2HNo
-         Emi0NfhJSuS447c6cq2u8oeHl1qmisaBCpyzJUnXSYJc3bN3q+QSvAoUDaYFGazB4kTa
-         zVhfR79WtwLOHSY6wms5DSmeYePYnaR1g6Z6/2/ztzl3obWlx+0fgi7r4HM6bZee1cmk
-         OGEA==
+        bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
+        b=zfacNTk3WKcJqzX/QF5ZBqeF7LMQhmOnD3hzbIQ/MJLJ3S3eTt9MD4z65XfL3+kwYM
+         +GrxeFDgl2wxhDB/ZZVY2ICaeDNrPr8StMB+H5yB6PKTP7OEKed9VDtc5Vw/PAzqjg6+
+         Kf6DZRPMWS0loHg3cW0homvBDbkUSpRQNaBK3CTu2Und+TZEj3Hz0KQtHqeaWwInXj1Q
+         yn3bh1HNQn704ZE/xFckxakcjlodzrvUE0ZV4wcggrg0tUc2z2FD4xvAnFjt02I8UbmZ
+         27IVCmQRyVcUlTmMU8xWUk120blgRHW/bP3E7+Gup8KeH6r+bw4zzaNaM4Dw3Lj5ArSq
+         OWMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276657; x=1797881457;
+        d=1e100.net; s=20260707; t=1797276720; x=1797881520;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ejw/IvIXNFUSFmwXIhM5Up7fUYeV8s0SfbuypHFT4nI=;
-        b=dBkndB93be1TXtDcD2GR2JH9EKMt//QnyvxsFHuKf6eRtZBAElprs93AwlV1DD+FDr
-         gtBLeUsr0AZLxQBWixjF4YQj1Ws+9RGPvTdQMeo+nsEctvcP/s/Bcap+rnWsRMHjjwWT
-         +1NZFxnPI06jFjUD5agbRHb8UmRZl/MJVwPz6+ZQ+qO59xeBUKT5BNNwhJlbsXGXkvTt
-         DuUXdUdRSJSR9W7j7cB0KS3TSxRW1LUl+uQ8g00jZubmCPvOr1+kByIzI2KtvYZ2vhf9
-         +BzQMqDdP/3NqESF9tOhMacVVOn1xClyUuk78pFbbDbG4ny9JBp11znbBTPKRVzIFjzu
-         TTvQ==
-X-Forwarded-Encrypted: i=1; AL+hErHSBZak3enwICISWHRmx2K4DpGbsE2+HrDecze3VvquHzkKiX4vMByjRd+bRGFftVIvnpTBbiopDkcbHPY=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uED2sVGxEPqyO4LeVli0MDbNRs2QwqhWeKKp4BjSoLHcKbvrrqI
-	AB9AmD386qw+fvzKUxyb2i8eG3znwU54kUAddORJHR62kC/lsjuwPm6R3BfLtE3wkUyoJ6/LrHX
-	NtVILLT4st+QENbge/AcZ8gtkoSluyDk=
-X-Gm-Gg: AZFdTZebK6N40jxK2lLy3WI5Ogk4jS8hEljrtbHRJM/GmYBMKOyHgoQDbgBYmw5r69h
-	zCJIx+4Aldm3HsjjIab1xjbHn48XSafvw6i9msgxnHoNPOmTxRJr3PtVYAIpmuyq+dCDC1/QI+7
-	NYnS/OvRvw1N70XRPmZR5vMfHqJKBHOO3AYpDCEkbj8NoZ7nMnfs2e+XIV0qLBIly9amyK5SqQz
-	m/a3p9spUe3DfeCMgLRiRffwm+lqUXdXTJzTz7enIwoTaQuGDobFAIT9ojT4Kt11aalU+yaS8EC
-	P/8tU5QZcl4NaFD3I/oBmTRdsRHoFP2bC+zWhecZyM04BQ9NgDeMtk/Qf8ypQMd5zDwWzroYERV
-	fLe+0iuZBWdhs5Ju9Zw8vxvjxDS46ey41IcvSrLgt93glJkmfI2rv/RtgKKUk/66oIhWd02YMFT
-	UPAKmzKz8BloR87orPFWnltR8hEz1DmIWC3ZYH60CZ04tbjKA=
-X-Received: by 2002:a05:6512:2382:b0:5c3:9936:bad1 with SMTP id
- 2adb3069b0e04-5c53e7a6231mr20026e87.42.1797276657031; Mon, 14 Dec 2026
- 11:30:57 -0800 (PST)
+        bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
+        b=tj9YUY1FZf0+1wlMmYxlk3CXCRlVzsKdXbu0edq+S/HTU6FISaQRa7UMwjt6s9SPdM
+         IsOJFPMPPdbNCp1MJUX3svSiJLMIH47D1pb08tKqQwWJKTOSoY8xbpZg4jarsYwKp+hf
+         Fxk2iDcPpib4Fs29umOw8onmMHMuD22e91YBfD8uCYk9EFe86jMOeKiTSzqb5hSPQEVA
+         tx0N88VeuZJsiciWp3AVE5Z6KmgUF5kVpHaM3Vr2yOt7K3OgmVesXmC0LJBFA2igI9zc
+         DeIVO96QoAJVN7fiiVKOMlC/QiQyN05JmdiylTL2KwdRrcoR/5/KbKdh3HWb9jBukbL3
+         gdeQ==
+X-Forwarded-Encrypted: i=1; AL+hErGpakFBa8+WxKdIsRZ80SZieSSEBZdkNpKVtEqZA/ztlL+zmtNfssH3dBeMXLHZgy1Dt3mp4fTWRFMzuwI=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uE7Phy0DdosqaWQIBLtDSxip7ZWV/LotREhCijKZFDHBuxahfzM
+	uaQBmRFb+DSCn27FvYbSL8gyNhvPFNsUMrpY0TZnPRMtbqeznHXmAb6x3VL0McCBs3Yt2edf2zH
+	PgM5TpY+lkCA3Qa8tQvK8ldB4wen6frI=
+X-Gm-Gg: AZFdTZeS3Os6mj5gi1n2jvYsp3Gr8HXjSmKuq1PC3PQDVyMECfXoaSkDsPsIHR1bkgl
+	Sj29faXAptc67nlbIEicVJUDaIBYPD1saA38cT146/1PHdHe7TDTMcWbkXPsmHMKPomgHFR+dxl
+	5kJaPFVoGoufHrSSZZAhHqGgd32bN5cPe6Jhbh0Q2wXmenj4rYTisWRqn7u5okAxHzcAo/HdB4w
+	t6ureatmtf9pM2tb4miSSou/H80CMHEIJdW78kp6LH3XKrEwvxSv7IhqAtApXF6IuttlJmdAW9k
+	DFdtw0mP1o+J22NjqZl7EVrWQlkabcnYFOTnbAO97KZxZm+myB/f51xmpCW4FLDgGZIWw0Sfa+v
+	XuC5dSxZkbQO6XpWBrXtzBt3PYmpUwH6mpTuAvtgYcxGpnUA1Npz2u99oNb4Vb4LtTiwXpYmR+v
+	/woGQ6JBWTUe6HhfBRPel7h1ZbDcIBe8kxrXvHLR2oO34yPoCc7/Xa343u7LnBDCuzI5tR
+X-Received: by 2002:a05:651c:3127:b0:3ab:2d74:720 with SMTP id
+ 38308e7fff4ca-3b4c294ded5mr17501121fa.19.1797276719851; Mon, 14 Dec 2026
+ 11:31:59 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,14 +104,13 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214104354.200832-1-sshegde@linux.ibm.com> <20261214104354.200832-3-sshegde@linux.ibm.com>
-In-Reply-To: <20261214104354.200832-3-sshegde@linux.ibm.com>
+References: <20261214104354.200832-1-sshegde@linux.ibm.com> <20261214104354.200832-5-sshegde@linux.ibm.com>
+In-Reply-To: <20261214104354.200832-5-sshegde@linux.ibm.com>
 From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 14:30:44 -0500
-X-Gm-Features: Aa3M54qmcf5P_Kk0ProGuvZyNZ5_WXzPvSD8-rovcP00u5d0UCH9lUNshQEN5Fg
-Message-ID: <CAEdQ38EOsjpYDx_fKtiCgX28FWtEkLiBYN0+gEFoRYSHDw9-Og@mail.gmail.com>
-Subject: Re: [PATCH v4 2/9] cacheinfo: Support unified caches described by
- d-cache properties
+Date: Mon, 14 Dec 2026 14:31:47 -0500
+X-Gm-Features: Aa3M54rNh4UJ0nX4avBprwS3hzauA_Nd3F05uuX6drfkAh4ltGK6DJ0JE_-p6UI
+Message-ID: <CAEdQ38HTisdw0RJOPzLNP+9fWwZH2J3ZqWBy7O8eaGK7WGAkHQ@mail.gmail.com>
+Subject: Re: [PATCH v4 4/9] cacheinfo: Support higher level split caches
 To: Shrikanth Hegde <sshegde@linux.ibm.com>
 Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
 	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
@@ -132,14 +131,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Mon, Dec 14, 2026 at 5:44=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
 com> wrote:
-> +     if (!of_property_present(np, "cache-size") &&
-> +         of_property_present(np, "d-cache-size"))
-> +             return CACHE_TYPE_DATA;
+> Provide support for higher split level caches. Cache the level info of
+> leave when traversing and get the next firmware node when level doesn't
 
-The powerpc code this replaces checks in the opposite order:
-cache_is_unified_d() uses the d-cache-* properties whenever
-d-cache-size is present, and uses cache-* only when it isn't. For a
-node with both sets of properties, the old and new code read different
-ones. I don't know of a device tree that has both, so this may not
-matter, but it is worth a sentence in the commit message.
+s/leave/leaf/
+
+It would help to say why existing users are unaffected: they have at
+most one leaf per level above L1, so advancing when the level changes
+and advancing when the level is not 1 move to the next node on the same
+leaves.
+
+The iMac G4 I tested on has no l2-cache node at all, so I couldn't
+exercise this, and I don't know whether any PowerMac actually describes
+a split L2.
 
