@@ -1,53 +1,53 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFCC606A6BE
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 07:29:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8ED606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 07:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1FvtBnUO
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d/NPWX0s
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnsJ91hC0z2xqL;
-	Mon, 14 Dec 2026 18:29:29 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=113.46.200.222
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797233369;
-	cv=none; b=dIu5bKHCMaPCJJHJcxkYeH5x/XlixGY9e+YcGmRI4hBsABoTLZQJnl1KcKeWJQ54F2+ikE1qnu8cMSYqRNDe7Y8DQyyu3yhc+ggzGa5h196Turch70r8py9xETgxeUMbTAThFEh6Rcw9CEhXloWBPFX2JDEmk1l66IWOhxaX1GAMAi76vOMk066XP6soTT2Ryp4TX4G2yz10YU6FOwEQpHD4YCVcEHAGPjsYknZ2Kh9p0T52ID7zq2h+OSie1zgOvH4ktLl+hiyI0Lw4p+hkiQvff5Mx1PvaxTcbaHn8ePiMAEQwYdBIq998s+vHtKKG0xzrJQvm3zvPiE83GDof5g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnsXX27n0z2xqL;
+	Mon, 14 Dec 2026 18:40:12 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=113.46.200.224
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797234012;
+	cv=none; b=UR7IyP+G4UPxGI91AQcxDyyqQZf4KPnBMOMxl8GL3gJ9c9NEeB+HPXynvzwveI+kFDJ1/XjWZNodWHFrPzCMbj5CACEb2KpB1qNC97NSklmyAETzXpiSFLAywt/BfGx9lRRwG9lHG7+oJaNxvfUaDHbOoi6NjBiC1gteiiuAHigsqPSdh4DGHBhcSYP8+llNGszgrCJfOS2pGWPUWmPyrg7Ho+D/T7L9Cp4kPXPdUtpIpegMHiEYitqEqxybCmL2rHcyS7DNX9ZhvnX8PHZBtNXW9MnLMM0vExftkbBbo6Payj9VKxrvzp1Nnihy7I5mF7CJo2T1WR/4ygHIJUeuEg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797233369; c=relaxed/relaxed;
-	bh=kXbASzy6yunatSBxfGqf2RwEZy9ROLJXi5tumaNyNHM=;
+	t=1797234012; c=relaxed/relaxed;
+	bh=K7YmPqcHy5GXInC2346HsC6Fi3mOtY8rbczaPsLLr8Y=;
 	h=Message-ID:Date:MIME-Version:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type; b=F5qKEYzQlzpXbXHb0iYumfJpv7NYEzaKoCmq8u/5PmbnhzXHq8qqg8grOQ+qLdgEWKmJaU884sBkGqKkmyJLjwo6hX98HLnP7rdksvGQZuH0/2N0A3i4QnU4TXQQJBHIfyVodnOFApQpNobzAi6pI5ygjEDz1p0s/9Gz1pCvt3E+95B0Ti/45FQnF1+/izDUMSVRVdBEhHaBbP2ymZUbuh/FemJuFXOMUekhee8CQODwEYajSJVqX8Y+GP3gKeZQjKL7wFiRoQPrNxMO6MeMshsOO3DUo48AMstqBwiLMM8nxUcU6dYLWn8gSMK9PXxW+JYcs8ZUbdGacFa0FS8o1Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com; dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1FvtBnUO; dkim-atps=neutral; spf=pass (client-ip=113.46.200.222; helo=canpmsgout07.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org) smtp.mailfrom=huawei.com
+	 In-Reply-To:Content-Type; b=Q3i3OPQVPcoJTQFa1y18O5X+efsAkgDbe00kiSc2CkTd4sRJLUB15Tpm1u9VwzRO6hnumvUZv0yQ//I56eL6mq23Gxh57MzloysNp0NnSkOpnf5VbaDLoI2g2cizdqd+TsUYMImtWW+OICBYPm+48Z2RErjpkGBQo/iYIsLFAEHwaG3iU8pQKjDizfCTtmBAB7jKPuY75DRueO33WNIUHxTm/p0buBgqF7a3Z1JxDwu4bS0KzX5tBjg/tYrbiviObpBT8KJAfjJJCNdEtPzYTDFRpkLkVB4+/YJxDVYkP5C2HyyREEWWhrk0HxDU7v/IhjlSnZ5+txGUrHDkOFI2Kw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com; dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d/NPWX0s; dkim-atps=neutral; spf=pass (client-ip=113.46.200.224; helo=canpmsgout09.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org) smtp.mailfrom=huawei.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1FvtBnUO;
+	dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d/NPWX0s;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=huawei.com (client-ip=113.46.200.222; helo=canpmsgout07.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org)
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=huawei.com (client-ip=113.46.200.224; helo=canpmsgout09.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org)
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnsJ61zRnz2xWt
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 18:29:23 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnsXS70lYz2xWt
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 18:40:06 +1100 (AEDT)
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=kXbASzy6yunatSBxfGqf2RwEZy9ROLJXi5tumaNyNHM=;
-	b=1FvtBnUODoC1L8B6wMMUtt9ii4UXV78XrExR5+ceQsxRU3rG7vF5ipbOM3OxuRYGfLK/AUl0Z
-	X3mxoXP2pYiQJAXwDxIRskRdcwSpgwJYbK5svTzNJ6xVY3bY7qs3iv1jYRiDVfwEkXZqzkStzdx
-	J/Ti2dIz+jkOgFfOqdqhb0U=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jnsFy1ph9zLlTP;
-	Mon, 14 Dec 2026 15:27:34 +0800 (CST)
+	bh=K7YmPqcHy5GXInC2346HsC6Fi3mOtY8rbczaPsLLr8Y=;
+	b=d/NPWX0sx1e64lAA3g0TFdAiaTZf81B7OfcE/W0UUR1zittViVf+Uh0PmKEV+rj9qnHJe5nJt
+	DJu9ZIZy/kpRqsXtT4cJME4uVBjEBcyXIZ8OoyKkJLZz03He8q6EMJpmRJLb+hYbq6AI1cCK2CH
+	bEeSv3StZs0q4WIBJjyLUGw=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jnsVL1Qdsz1cyRG;
+	Mon, 14 Dec 2026 15:38:18 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C24FC40561;
-	Mon, 14 Dec 2026 15:29:11 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id A3FC040563;
+	Mon, 14 Dec 2026 15:39:55 +0800 (CST)
 Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:29:09 +0800
-Message-ID: <7ab293da-88f5-4b14-ae80-ded83765c7d0@huawei.com>
-Date: Mon, 14 Dec 2026 15:29:09 +0800
+ 2026 15:39:53 +0800
+Message-ID: <c032d860-c712-44e6-94fc-99915aa3f4ee@huawei.com>
+Date: Mon, 14 Dec 2026 15:39:52 +0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -62,8 +62,8 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
- helpers
+Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
+ retries
 To: Mike Rapoport <rppt@kernel.org>
 CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
@@ -91,10 +91,10 @@ CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<kexec@lists.infradead.org>
 References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-8-ruanjinjie@huawei.com>
- <179717188471.3624414.7555114513021755089.b4-review@b4>
+ <20261127100925.3019877-11-ruanjinjie@huawei.com>
+ <179717188471.3624414.10906911884708599352.b4-review@b4>
 From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <179717188471.3624414.7555114513021755089.b4-review@b4>
+In-Reply-To: <179717188471.3624414.10906911884708599352.b4-review@b4>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
@@ -102,7 +102,7 @@ X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
@@ -115,106 +115,95 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hi Mike,
 
 > 
->> load_elfcorehdr_segment() builds the elf core header from the powerpc
->> crash memory ranges and places it as a segment.  The header needs
->> powerpc specific post processing, so keep building it here, but use
->> kexec_add_elf_core_header() to place it.
+>> The file-based kexec system call places segments with kexec_add_buffer(),
+>> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
+>> copying the payload at kexec time.
 >>
->> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
->> for it.
+>> When load_other_segments() cannot place the initrd or the DTB, the
+>> segments of the attempt are dropped but their CMA pages are leaked.
+>> Release them with kexec_rollback_segments() in the retry loop and in the
+>> error path of load_other_segments().
 >>
->> Cc: Michael Ellerman <mpe@ellerman.id.au>
->> Cc: Nicholas Piggin <npiggin@gmail.com>
->> Cc: Christophe Leroy <chleroy@kernel.org>
+>> The loop makes progress by advancing buf_min past a segment placed by the
+>> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
+>> segment are released, the next attempt can get the same region again and
+>> the retry makes no progress.  Disable CMA for the retry.
+>>
+>> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
+>> raise the walk's lower bound close to the top of memory and leave the
+>> retry with too little space for the initrd and DTB, failing with
+>> -EADDRNOTAVAIL.  Only advance buf_min for segments found by the walk.
+>>
+>> Tested with a non-crash kexec_file_load() on QEMU virt, 1 GiB RAM and
+>> cma=64M, which places CMA at the top of RAM.
+>>
+>> Before the fix:
+>> 	The retry leaks the CMA pages and kexec_file_load() returns
+>> 	-EADDRNOTAVAIL even though RAM below CMA is free.
+>>
+>> After the fix:
+>> 	The kernel and initrd are placed below CMA and the second
+>> 	kernel boots.
+>>
+>> Fixes: 07d24902977e ("kexec: enable CMA based contiguous allocation")
+>> Cc: Catalin Marinas <catalin.marinas@arm.com>
+>> Cc: Will Deacon <will@kernel.org>
+>> Cc: Breno Leitao <leitao@debian.org>
+>> Cc: Pratyush Yadav <pratyush@kernel.org>
 >> Cc: Andrew Morton <akpm@linux-foundation.org>
->> Cc: Baoquan He <baoquan.he@linux.dev>
->> Cc: Mike Rapoport <rppt@kernel.org>
+>> Cc: Yeoreum Yun <yeoreum.yun@arm.com>
+>> Cc: Baoquan He <bhe@redhat.com>
+>> Cc: stable@vger.kernel.org
 >> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 >> ---
->>  arch/powerpc/kexec/elf_64.c       |  9 ++-------
->>  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
->>  2 files changed, 6 insertions(+), 17 deletions(-)
+>>  arch/arm64/kernel/kexec_image.c        | 12 ++++++++----
+>>  arch/arm64/kernel/machine_kexec_file.c |  2 +-
+>>  2 files changed, 9 insertions(+), 5 deletions(-)
 >>
->> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
->> index d9a466cd602e9..1ef4444946411 100644
->> --- a/arch/powerpc/kexec/elf_64.c
->> +++ b/arch/powerpc/kexec/elf_64.c
->> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
+>> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
+>> index a2a7c283b3318..1cbb3c73c6e95 100644
+>> --- a/arch/arm64/kernel/kexec_image.c
+>> +++ b/arch/arm64/kernel/kexec_image.c
+>> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
+>>  			break;
 >>  
->>  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
->>  
->> -	if (initrd != NULL) {
->> -		kbuf.buffer = initrd;
->> -		kbuf.bufsz = kbuf.memsz = initrd_len;
->> +	if (initrd) {
->>  		kbuf.buf_align = PAGE_SIZE;
->>  		kbuf.top_down = false;
->> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
->> -		ret = kexec_add_buffer(&kbuf);
->> +		ret = kexec_add_initrd(image, &kbuf);
->>  		if (ret)
->>  			goto out;
->>  		initrd_load_addr = kbuf.mem;
->> -
->> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
->>  	}
->>  
->>  	ret = get_reserved_memory_ranges(&rmem);
->> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
->> index 0cf03cee35a7e..77652db7d1caa 100644
->> --- a/arch/powerpc/kexec/file_load_64.c
->> +++ b/arch/powerpc/kexec/file_load_64.c
->> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	/* Fix the offset for backup region in the ELF header */
->>  	sync_backup_region_phdr(image, headers, false);
->>  
->> -	kbuf->buffer = headers;
->> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->> -	kbuf->bufsz = headers_sz;
->> +	image->elf_headers = headers;
->> +	image->elf_headers_sz = headers_sz;
->>  
->>  	/*
->>  	 * Account for extra space required to accommodate additional memory
->> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
->>  	kbuf->top_down = false;
->>  
->> -	ret = kexec_add_buffer(kbuf);
->> -	if (ret) {
->> -		vfree(headers);
->> +	ret = kexec_add_elf_core_header(image, kbuf);
->> +	if (ret)
->>  		goto out;
->> -	}
->> -
->> -	image->elf_load_addr = kbuf->mem;
->>  
->>  	/*
->>  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
->> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	 * memory in the FDT prepared for kdump.
->>  	 */
->>  	image->elf_headers_sz = kbuf->memsz;
+>>  		/*
+>> -		 * We couldn't find space for the other segments; erase the
+>> -		 * kernel segment and try the next available hole.
+>> +		 * kexec_alloc_contig() ignores buf_min and always returns
+>> +		 * CMA memory, so disable it and keep buf_min.
+>>  		 */
 > 
-> kexec_add_elf_core_header() already sets elf_headers_sz to kbuf->memsz
-> when it is larger, so this assignment is redundant now.
+> "always returns CMA memory" is not quite right, kexec_alloc_contig() can
+> fail and we fall back to the walk. The point is that it ignores buf_min
 
-v9 do not set elf_headers_sz to kbuf->memsz in
-kexec_add_elf_core_header(),  becaude we have already agreed in the
-discussion of v8 to keep the elf core header reservation of crash
-hotplug in x86 and powerpc.
+You are absolutely right; the current comment is inaccurate and needs to
+be corrected.
 
-v8: https://lore.kernel.org/all/awgmlnibFRpjgG2a@kernel.org/
-
+> and buf_max, so advancing buf_min past a CMA segment does not prevent
+> getting the same pages again.
 > 
-> The helper also sets elfcorehdr_index on powerpc with CRASH_HOTPLUG and
-> MEMORY_HOTPLUG, where it used to be found by the ELFMAG scan in
-> crash_handle_hotplug_event(). That also excludes the segment from the
-> purgatory digest. It's harmless since powerpc purgatory does not verify
-> the digest, but it's a behaviour change that should be spelled out (or
-> avoided if the index assignment stays in arch code as suggested on
-> patch 2).
+>> -		image->nr_segments -= 1;
+>> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
+>> +		if (image->segment_cma[kernel_segment_number])
+>> +			image->no_cma = true;
+> 
+> image->no_cma is set from KEXEC_FILE_NO_CMA, and here it becomes
+
+Indeed it is.
+
+> internal state that disables CMA for the rest of this load, including
+> the initrd and DTB on the next attempt. That's fine, but please say so
+
+Yes, you are right!
+
+> in the comment so nobody mistakes it for a user-only flag later.
+
+Fine to expain it.
+
+Thanks,
+Jinjie
+
 > 
 
 
