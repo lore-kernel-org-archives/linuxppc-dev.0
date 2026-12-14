@@ -2,57 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E98606DEDD
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55DB606DDBF
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnvTw056sz3c9l;
-	Mon, 14 Dec 2026 20:08:04 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797239283;
-	cv=none; b=MFWoCwE3l2EZPlxDJoKqTOscjUXYldwciTMx+DTsiCLiTTnvRGYPzaamZv86FbD+9E1U2ECeOJojVZ6ZKcHNtGQX4wFDU7MlUO5UJ8I7xOX6hhqc8ydXYsnJr/AYkf4jqrZXJOv2qiar7+OoMHBlsw8ZEiYytRKp+gV3BtmSXdVr/Cf1FuZEDl63INwS9ZDGuoSN9ngOg3AxSzutKQF+huzrfj35WBvX5xdR2JzhWZ0B9s0d4NGt/e41mpZdWUMXzCsp5Bm6QyuhCPaTTIZg0nauQ2KlbBN1jSZImeHw1Z0CoPADOnTWHUGeP/O7FcpZQDJxyo48xqbyEf0jgrRxag==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnvTx1fdnz2xMt;
+	Mon, 14 Dec 2026 20:08:05 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797239285;
+	cv=none; b=j1SurS1R4FHARcNlBOqjrfuzubLJPAyt2rmU5/yPRMuqgKELAdIrN50Gi2NHZdrVTuO1AeNIG6lxVcKT2/qkr45qKcYHAeELUnZKErmt7JrE9gwMEafxYrdQjmCxWr67+eBO+nZswkeWhV3cwkVE3D8feH3Cl0mak6wUc3PS9m6eu58HiXcZA8evXK/IJnxqzbSE2RH1QYCU44/9EJi07r64/88anwh0qvVphsepnYn3ckShCtfnFxYlKsVjFF17lzDhaDvXRJTamO9WvNMmAjn/Ckzc+JEBnM8cDYlS2GvT9/lbzcea30GmnWzXoIh8Jkvbst1Qk3EgqvsSGBmFNw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797239283; c=relaxed/relaxed;
-	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
+	t=1797239285; c=relaxed/relaxed;
+	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=VHCxmNd4LOEe+CXpwxVxCsk8FyeZZPiJpa5juc3v45jCfTtybStwRGlam9zTfV2br5GHc7lTbKsdtWsrRkNTpkk70Z9PNnrk30nqqZyFGClozedsHlgQg9IPVee+1MZryGsGZMjX5KWZXq9kUDl3CdBLSPp7Q2ovvVNFDqAXV3AIXZF7vIHfgMuxznq5SNNb5G6ut5Vk6JtZ2sVkOD7jV/B71QX+mU6NqyNcnOI8FlLaKxGVkAujPWxqkfdOPsFnSqT1RAcmrsWWb5/7v8F1k32kPlQBUVMavNlbm/orFEOwSVeQKfz+aUumPkp5K41kJCh86SdRlXZ/ocYVa1QPUg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 Content-Type:Content-Disposition:In-Reply-To; b=DDR/bRsKwKGPaeGaPievWPN6pW4bovhwTQieq+O9pxDPE6uYn0pwl4NqTY9v7mt9Ep9Ayv60xPG3oF7Uz6t35KDYRt8QCl8Uha82SUagjZMOz0a/oP7oKiX9G/UC6OfTPPJHzSR/y9zHIH1K72G+1T/NIJCF25ZUyjWb+eK6r6xEhQT7HGgBQsd4ZQkeCI6pkt0FNPxwys4A9MOnMYy4t2Vm9VBmUTfChmcqX8zDawjU0tTkNDWu7GccETG/2GyygslMzcpGcVFHQPRayo7b4fYKnsmmLcVk78+YxAg+Snyo+MfpeeFIBpNaoEDYLaWrZMusIw3BsWUDK6pZqM8ypw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnvTv130wz2y7p
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 20:08:03 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnvTw1gFVz3cBT
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 20:08:04 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DA04E451F0;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F346D1F02808;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 671CF43522;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A80331F0180E;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
+	s=k20260515; t=1797239280;
+	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ouLjTuL5KK425oC09yOcqvMu3Kz5fQTYv23ub9tUJDrsgB9JfNccx0xzrW51ZWRQg
-	 6dQ5PA7hqCmS8aFw1F6pNm3duDj80EJYgI71Tet3A7KjR1fF7rFnUDuHEkuoLgI82Z
-	 1wwoZuvN74Ks9+ByBKrskM51O/ngOWRzYnGh4CHqitFsOlRr0zwxbflxzMxp6rLEI0
-	 6bD/cJ4B+2Y9qkObfwB4Oj8qql0vCr+Qc4QA/mSln2HgyeVR5PHLBBNOgFl+cBtih9
-	 PhYKjqaMGbc8toyRCY2OF+jXpAsy3NtB7Me7nyv96K69VMaxlkJzFC+sbesQN/aOzy
-	 ea+9wVIuDgpsg==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=FhPxFsuYCOJlzl6SirJeiUw9Uo4PbptCMAH4z9VA92GNmKGXltm1GGJmqg+ffvA2M
+	 G0R19LgVEB94ur+AgzVyALd7SasYXfDblh9M8MPJM1xusel9+kyn+kLiWzElYeew+d
+	 i4BcFCmgwUut38xDU6H8V7s8XIe73gKlxGHXp/o5M7eW8//6eety54El8jqDqNrrAm
+	 5Ig+qE37a/YuhsqOzp+bTgFxNhES7U7nX6T+63B1cdtvyzTrOTDLipzz7Gk/dEGWa1
+	 HSo9HNV7c5Zi6Q/6B4nWpkBao+4NljY6IfuTT2VPOBbLTo6b5+tHsw357mROXVpBLQ
+	 pPa9O+LGfc/rA==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Christophe Leroy <chleroy@kernel.org>, Kees Cook <kees@kernel.org>, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] virt: fsl_hypervisor: initialize lists before
- misc_register()
-Message-ID: <20261214-fascinating-chubby-albatross-fee41b@quoll>
-References: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linuxppc-dev@lists.ozlabs.org, Frank Li <Frank.Li@nxp.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Mark Brown <broonie@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-arm-kernel@lists.infradead.org, 
+	Shengjiu Wang <shengjiu.wang@gmail.com>, linux-kernel@vger.kernel.org, Xiubo Li <Xiubo.Lee@gmail.com>, 
+	Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, imx@lists.linux.dev, 
+	linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Takashi Iwai <tiwai@suse.com>
+Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on
+ unbind
+Message-ID: <20261214-mellow-hypersonic-oarfish-c02cdc@quoll>
+References: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -68,67 +74,75 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:00:32 +0800, Yuanfu Xie wrote:
-> fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
-> db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
-> device can be opened while both lists are still zeroed .bss.  The
-> first open runs fsl_hv_open(), whose list_add() on db_list trips the
-> NULL next pointer:
+On Sat, 12 Dec 2026 17:29:52 +0800, Hao Jiang wrote:
+> imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
+> the ASoC component registered by devm_snd_soc_register_component() is still
+> registered.  The component is only unregistered by devres after remove()
+> returns, and that unregistration leads to snd_soc_unbind_card() and then
+> snd_card_disconnect_sync(), which waits until all open PCM file descriptors
+> are closed.  If userspace closes the PCM descriptor in that window,
+> imx_rpmsg_pcm_hw_free() calls flush_workqueue() on the workqueue that
+> remove() has already destroyed, so the freed workqueue structure is read
+> again; the flush then continues and dereferences it once more in
+> flush_workqueue_prep_pwqs().
 > 
->  list_add corruption. next is NULL.
->  kernel BUG at lib/list_debug.c:27!
->  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
->  Call Trace:
->   <TASK>
->   fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
->   misc_open+0x1a0/0x1f0
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_sys_openat2+0xbe/0x160
->   __x64_sys_openat+0xd0/0x140
->   do_syscall_64+0x116/0x5f0
->   </TASK>
+> The problem reproduces on 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y: the
+> report below was printed on 3 of 3 boots while the platform device was
+> unbound with a PCM descriptor held open.  The allocation stack shows
+> __alloc_workqueue() called from imx_rpmsg_pcm_probe(), and the object is
+> freed through the pool_workqueue release worker of destroy_workqueue(),
+> which is the only destruction path of that workqueue.
 > 
-> Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
-> list head and faults as well.  Move both INIT_LIST_HEAD() calls before
-> misc_register(); they have no failure path and no other initialization
-> depends on their position.
+> Unregister the component before destroying the workqueue.  With
+> snd_soc_unregister_component(&pdev->dev) the component is removed from the
+> card while rpmsg_wq is still alive, so any hw_free() that the card teardown
+> has to wait for flushes a live workqueue, and destroy_workqueue() runs
+> afterwards.  The devres action installed by
+> devm_snd_soc_register_component() still runs later, but the component is no
+> longer found then and the call becomes a no-op, so the component is not
+> unregistered twice.  The probe failure path needs no change because no
+> component has been registered there.
 > 
-> Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  drivers/virt/fsl_hypervisor.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
-> driver was built out of tree from the unmodified v7.3 source, with
-> asm/fsl_hcalls.h supplied as a stub and a test module installing a
-> /hypervisor device tree into of_root; a kretprobe on misc_register()
-> held the load for 1.5 s, and a process on the second CPU opened
-> /dev/fsl-hv in that window:
-> 
-> - unmodified driver: list_add corruption and the BUG above, 3/3 runs
-> - with this patch applied: open succeeded, no report, 1/1 run
-> 
-> The source builds with no warnings before and after the patch (powerpc
-> cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
-> checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
-> unchanged and the patch applies.
-> 
+> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_LOCKDEP=y).  Without this change the
+> KASAN report appears in 3/3 boots; with this change the same steps complete
+> with no KASAN report in 2/2 boots and the guest shuts down normally.
 > A reproducer is available privately on request.
 > 
+> [   14.930786] BUG: KASAN: slab-use-after-free in touch_wq_lockdep_map+0x1a/0xd0
+> [   14.930825] Read of size 8 at addr ffff88800c21e170 by task reproducer/91
+> [   14.930888] Call Trace:
+> [   14.931016]  touch_wq_lockdep_map+0x1a/0xd0
+> [   14.931032]  __flush_workqueue+0xdc/0x860
+> [   14.931158]  imx_rpmsg_pcm_hw_free+0x3a/0x50 [imx_pcm_rpmsg]
+> [   14.931179]  snd_soc_pcm_component_hw_free+0xd7/0x150
+> [   14.931217]  soc_pcm_hw_clean+0x186/0x2a0
+> [   14.931248]  snd_pcm_release_substream.part.0+0x15d/0x180
+> [   14.931288]  __fput+0x1f1/0x4b0
+> [   14.931351]  __x64_sys_close+0x50/0x90
+> [   14.931491] Allocated by task 82:
+> [   14.931545]  __alloc_workqueue+0x78/0xb40
+> [   14.931569]  imx_rpmsg_pcm_probe+0x86/0x2d0 [imx_pcm_rpmsg]
+> [   14.931817] Freed by task 0:
+> [   14.931868]  kfree+0x31f/0x500
+> [   14.931879]  rcu_core+0x3f8/0xdc0
+> [   14.931991]  pwq_release_workfn+0x444/0x610
+> 
+>  sound/soc/fsl/imx-pcm-rpmsg.c | 1 +
+>  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
