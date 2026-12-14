@@ -2,101 +2,95 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E56606A324
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 19:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BBE606A327
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 19:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YaljboiG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jp9792mdbz30FB;
-	Tue, 15 Dec 2026 06:22:45 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797276165;
-	cv=none; b=IkrOyftKgOpVa4QurXleKOu9KmXcn1I9ZaQKt4Cm4j1UI/+pVDKTFLcRXFXJuoxh7l66oxHJ2Rz7qatf48+eAJx2+7W19RcM3x3MWSZUETJq1Y56UnV6M2KukUT9Uwp60rZSrz+VC5uBLdHA2ekYcyZG5Mj7QllHMt6vNjLwreQKHCJfbGdUruaQ3GVRC8YdgheRkcLNbezqFuaQ28pFFJo2vT126R/C5DIY4bfIPkWgnvry3sZq4CemaXQ23B8pHE2jTKbypgzwtXT9n5TCZsRqNVVlR4gzxAdLAQRvYirPYyvhNVtE575nVrAuQrmcwCjN5/hTJSAObxNNaa5ZLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797276165; c=relaxed/relaxed;
-	bh=IvYa9Sc3Hc9ZC43J/pHzovFX8U3NJ7pmOP/UvblVstw=;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jp9J13YD5z30DH;
+	Tue, 15 Dec 2026 06:30:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::12b" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797276625;
+	cv=pass; b=gHoRDCkKoFypWsk7JL5XpQv7Hu+ZKYCfrqdob8YCTbo596SeCW0m/ULSGVr/KvJdwMZiC5fFr+PWvGK1XiBWCfNQvbp/7LoZSlRcsEdepMOPtEttIvq+LZeWw4WqS705IkJ8gEddh7oq/ObL3H4vSkwnqtzZOUiOxDR4Kz/8jDJIM9L9AAdDcnv5wEfBhWO+pWDCJtdJrOgGGHVElGnULXzKUAtoqriVEOCtZyIp51c7r1DkOdYbla6N+/7n/eSa6SNJC/wW/mbfxpqeV1ITcJUawlvt3gzC5GIL3pqDg4jTRiMo+OEzT5IGJSJPa1BIYpJRlvpnuDDyQeaqv0ouEw==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797276625; c=relaxed/relaxed;
+	bh=ZSOMELC6gHD26EsWp2TwxWADibUDx7ewiM2J6SHXS3c=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=RTNGKGVw0sVaRqJfEYY95UzTvUE5Gh/nFIAcLmsRkXXo9H9hLbj+/45kNn6PnaFEscWhRhZV9KOTcwF29bwWvAFnPDedI2vO08NzkHmBqnH8RKc6hRW9c7yiwSQiWJwiLQwQNORYIcAYEyEezfE/W3T8srcgGvVCfuDt9zqsio992DFhK2qFovsu3+2kNRGE15S5xwsDaRZtyXmu1BIlg+rX3Y+luX5Mcwt6uWLWzgCX+R1PSqRxv+Z7415u2+VRlmVbQG1ASJxLd4WQuMVGuROiNTQaaqVAVQ0JgJPdGafJTaVzcldq0CoN+ihZa8FgnZmJ2NgXMpYyQn8KntUp6g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com; dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp; dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp; dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp; dkim-atps=neutral; spf=pass (client-ip=170.10.129.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=jhladky@redhat.com; receiver=lists.ozlabs.org) smtp.mailfrom=redhat.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+	 To:Cc:Content-Type; b=kSAutGO8V8Zp0vxv6MD0tFbftu0YxITM5Iccxmc5aL18eqkzcvVx3yPj0kUgDdQ/U0OsmEaYFHyFZ5/0HNva68uQJwpJnpnGKYyYlDLfw3mWGMk7khSO/wg4wTDW0JIO4jojYz843ZItybOe42fKhbQIlpSQpMBNCtLZIxyJdiixwMMA4+74VnqKaD81vbIszGUN0S0McvG0c2pnhd89QdB2DekbElqc0CunhiI+diEabhj3HUzBZGqHatw7QgCeM79Umc8BPeCq5MUR3P20dngGWqXhXCbNYSAtTk58qthJHDbC2DW6XPkn03IBMwzhHhs80FTquxqSe7nxy+Fiaw==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YaljboiG; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::12b; helo=mail-lf1-x12b.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f03K2Wzp;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YaljboiG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=redhat.com (client-ip=170.10.129.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=jhladky@redhat.com; receiver=lists.ozlabs.org)
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::12b; helo=mail-lf1-x12b.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-lf1-x12b.google.com (mail-lf1-x12b.google.com [IPv6:2a00:1450:4864:20::12b])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp9781Hkbz30DH
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 06:22:42 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797276160;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IvYa9Sc3Hc9ZC43J/pHzovFX8U3NJ7pmOP/UvblVstw=;
-	b=f03K2WzpqsZQYQ6jv7QOwuAf7JfAeRmXyFO4rHaKZQxyim5BFPVmwsroBJn576eQr/Pj+i
-	O59d+H50nRAdvsQ8KsxgYM6LRoIhnHLPbWFEuDPEMphRxGYY7aCWXpIyqTp6PvWKF8tt/7
-	9kZY5VCCkC3wBiUA7S0flFLuDdP5EMs=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797276160;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IvYa9Sc3Hc9ZC43J/pHzovFX8U3NJ7pmOP/UvblVstw=;
-	b=f03K2WzpqsZQYQ6jv7QOwuAf7JfAeRmXyFO4rHaKZQxyim5BFPVmwsroBJn576eQr/Pj+i
-	O59d+H50nRAdvsQ8KsxgYM6LRoIhnHLPbWFEuDPEMphRxGYY7aCWXpIyqTp6PvWKF8tt/7
-	9kZY5VCCkC3wBiUA7S0flFLuDdP5EMs=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797276160;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IvYa9Sc3Hc9ZC43J/pHzovFX8U3NJ7pmOP/UvblVstw=;
-	b=f03K2WzpqsZQYQ6jv7QOwuAf7JfAeRmXyFO4rHaKZQxyim5BFPVmwsroBJn576eQr/Pj+i
-	O59d+H50nRAdvsQ8KsxgYM6LRoIhnHLPbWFEuDPEMphRxGYY7aCWXpIyqTp6PvWKF8tt/7
-	9kZY5VCCkC3wBiUA7S0flFLuDdP5EMs=
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com
- [209.85.221.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-259-Y32X_nCXMEiD0J_X6wqxBA-1; Mon, 14 Dec 2026 19:22:37 +0000
-X-MC-Unique: Y32X_nCXMEiD0J_X6wqxBA-1
-X-Mimecast-MFC-AGG-ID: Y32X_nCXMEiD0J_X6wqxBA_1797276157
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f03d2856b3so477850e0c.1
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 11:22:37 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp9Hz50M1z2yMK
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 06:30:23 +1100 (AEDT)
+Received: by mail-lf1-x12b.google.com with SMTP id 2adb3069b0e04-5c3a5476ed9so3070442e87.1
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 11:30:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797276618; cv=none;
+        d=google.com; s=arc-20260327;
+        b=isLCs65YekV9BzgbNzOeA7B5RK1mbJWKbZ/qqyQGbCDtBw7mtIUE6Aj6DFH2yXDiZH
+         ZYWjn3dc2hzcuqNBnGKMie7BKw6qjLrjag5ctp1axSMCm9utXEuoZgzlfsC3pwHgBsQ1
+         af6SUWIt1FfMubUJS8JooeZkMAqzynNQMbZTqkSmsTO4dQ21kOD7pAwve15OWKzdBNWd
+         SURXqdoo0+NyOOk1vKGiLcHJTkQ7DQSDbLvtYEHGQaWMO8M8z027ujpmEeQUEKJ8uMN+
+         vraR9FHonGCOna6xHrWBBhR9/m/OZcNLmi+TG2lrO7yPWCGeqlqKPJvDZGkl8DpqYBDl
+         C4IA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZSOMELC6gHD26EsWp2TwxWADibUDx7ewiM2J6SHXS3c=;
+        fh=JiS51jGU40FLBEtUtFNXrN0jwDvKJSY+YOZw9nacfsU=;
+        b=jdxabiElj8+jHkcLAeHXeAHwfpWS2XNYoxlrEjAKFxtzOQMxFDuJUqG2kEAOkJcKmU
+         vKVPsW7jND3JBRlm90e0IhmwL/yoIH8zOJc4deYCjsPjOzPD5xEnV7Js9NIou/ML2Aqt
+         sDm/cubdyBo0h2yd+u5QNj8MELFsGGg+r3whw3JO3TRgs14Td9sAM2QcBN9wmzRT9w6r
+         ww2zmKgg6UwCQHhkmA8iadP7t5UX6ziA+RsOku4WELsRSq2tHP9BdsCXrJTwPHLRqV/u
+         Ub9GTMkL5yR+SyoG4o+MNMENznmM8FuY8paEU/xSk00pOOcnCRse26ZWiToMiwBl5e/z
+         lLYw==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797276618; x=1797881418; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZSOMELC6gHD26EsWp2TwxWADibUDx7ewiM2J6SHXS3c=;
+        b=YaljboiGbR0xNuYSbnt7t5iB55O0Gt05mO0enPzSqmLNL5cZWuAbUuNN1gXBks9O4d
+         ACoEnH0sbomz1oQh2yYIl4qzvV0ria7g7M8mbtbqXG0ts2SlfYGcXYOZDUKKxlkTUxo6
+         t0jbgPJD4xXAdD4jwMjVg1hVx6W/VSZeJvKsiAibqqSGTy8DH3I0nnUkolkowRvDBU8W
+         SHPlgXeEUd99pPs+xZiDlFQCRfXMi3qXWF7oPmQ3YHjNmBtO68cb2y313GzNSZMbEZ6Y
+         PVhcpVB4rwgBb/5x2e/Qn7WLec3klK4wWFoZ0w1m9bpjyeu3foLlENREDlAJAbwtURQB
+         0rWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276157; x=1797880957;
+        d=1e100.net; s=20260707; t=1797276618; x=1797881418;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IvYa9Sc3Hc9ZC43J/pHzovFX8U3NJ7pmOP/UvblVstw=;
-        b=IDsDfBHRc7PLq10oIye9NcIyTVCFk8xVDkTU9CzwhRvriQiV66+6YynN0L1p622SQx
-         C9pPtWcNaqGJQXP72nyZxbGiqPjj+316uZl7HNqWjcYY+AhWO8qjg6oyZGRJRS8D3hO7
-         mfXrewkLitSTGZm+gFNHgdIxuUXBMGvXeMznklfM6EP2PtMzRqYLe5diE67+1HW7KXZ2
-         1khKzd5ICPplPJZxh9fsQaj7x3FP72uwgUxNzCUgUie+Kq4mJ1G6MgnZmjWS8s52vGnb
-         SL4udw3ILcReptlW1VASvv17IddH/z9qhFwjSl+/Ca2bqAsRfMcHlglbFONrMoggy+NJ
-         HbfA==
-X-Forwarded-Encrypted: i=1; AL+hErEVUtvCGJhfFI3hCZIpWHGd4qw7OcuXJAPlOUX73wSaGBSRAFoti/CMgJeQd93Ot1eOGX/y4t5imY+cDB0=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uExmTgSHDhgloHmP7fUD4LmMcJxHdEon126h5YTgjjEdd9rxe5A
-	V/8o4yP3skCTnuP9torMYNMCdDcFVV6Mhu6M5KaUS5S4ffOQQDmemzSaJa3408pX3TtY26Pb38W
-	IOCqb4NMDy9QpvSuCbpouAixxydp2cjHBbnwKqRxAcetvySFhC3GJdkgP7gpDfs3szRT7brlgKz
-	jXdWAqRU/LXn7X+x5bQ3RnNjsKqG027H4eQT+aNkr1eA==
-X-Gm-Gg: AZFdTZdjceaC1svHoDxfcTrv1vGj3xnwOtEmEyS1Q8MuneZhc/XNYy4EP7U7KoRSfqH
-	/jQYKtwSOIRjbjY2pRnU9hwgM55aK5XJO3PouqW4rUR7OLwAaZo8hhFHeKVO3nwpqVU99KqJp52
-	O+R5tcMugFvWw7/Fh4TxaxxIHAE349/DZMZxuP2w4+OQ++9FVkGBiRvMoO2YUZvA4vv8E=
-X-Received: by 2002:a05:6122:c81:b0:5f0:4f22:b3db with SMTP id 71dfb90a1353d-5f17ea2b52cmr4135847e0c.3.1797276157061;
-        Mon, 14 Dec 2026 11:22:37 -0800 (PST)
-X-Received: by 2002:a05:6122:c81:b0:5f0:4f22:b3db with SMTP id
- 71dfb90a1353d-5f17ea2b52cmr4135819e0c.3.1797276156542; Mon, 14 Dec 2026
- 11:22:36 -0800 (PST)
+        bh=ZSOMELC6gHD26EsWp2TwxWADibUDx7ewiM2J6SHXS3c=;
+        b=k7NRIYDAoYjbrNd9mhyCHZirEMxgdPAp8puVhoXxXcKd1pXnHBsxUkalvkxon76jOa
+         c+MMnSkgcgOrjp0Av7MpqOEGLuqSSoNhC1A5OWPTyB6fe1bn3JZLQvGJ93rA2AVv2mMg
+         jF36cl5BkDTm7T+rMtNI8h6q2uJEmSr51PVzTkJUNT8DxFkQY3CMsZpkuw2bS6ojRwaV
+         0QOul/jKjuBt/2ZkDPH/mZJFuub1z3Xns2by+E04TmLk+a58vmBpfHZo7ndkvhsEwgGB
+         m6gEiUZJuKDhKdHZntL0aYvZemjFHS8Bv0+sjurifMwU1f6XWx4vQVW3LoAevMycIUBH
+         P3sQ==
+X-Forwarded-Encrypted: i=1; AL+hErGtbAju0kmSk8Gcu8q4S7RpZaC0f9FytU+W+GYTRi8LQ0UlIxS+4cGBIo3KvMLl69lxVr64QO4FRv8eG5M=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uF/RffM8Oai9QTK3vrHr9w6DD/fpT8kzwKXTEiz7RVJymsh5aFJ
+	cpbEv22qSSO4olLbBEKfmQ+QhOfEbbFg1ZwW2a/bMJywFgprcbkCD4CgoL9oSYtFsWgC7mnQIKR
+	3uPqvi53Q3K8W9C9sMgSDzv0eCIKDQRE=
+X-Gm-Gg: AZFdTZc+fEywnOl5264y/sgvz7pFFbtAUlFhJAdELYwu32lVetP+R83w1vy1LcRQv9T
+	tD9/1absAyRGzMShqHtApBMZTZpyGTmVAtzf3KdMdHfuAdsixEIScLJ+unPMnbjjqTlamXIUddu
+	AulxxSWrwxT3XzKp6oByEC03/aexeXMh+0UDP/nnBKX+aeX5xtoTa7IoEMOFAqVE9HRLZKz0H3p
+	tm7SfZec5x/qb9CSuc+xyGiMAtKt0Ke4RL7Uw4ArRredf98wfMOLWND6leygzbZJbYrWnmBrGK7
+	lFKiZum3SzQnqVE2ViQ2v6UQrYQdiT/mRzWAc7uDC8ek8TeB2Aa7eeabEjSeMdyVHPhiw6N8fzW
+	kY7RNO9+oMcoztEoHvQ3phtzOiapeQIIdLxQDaoJiwcT4PAYkoVK9K8jsxQPMBKLtRtXFfaK4L2
+	FsnyfUsXo9X/JTJ5QTwBfvQ5d+7xvLjKtukyGBRRvN7dmE+/0=
+X-Received: by 2002:a05:6512:2381:b0:5c3:b245:7ac9 with SMTP id
+ 2adb3069b0e04-5c518360670mr1845360e87.3.1797276617938; Mon, 14 Dec 2026
+ 11:30:17 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -111,14 +105,12 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <20261214104354.200832-2-sshegde@linux.ibm.com> <CAE4VaGD+jbN8YCh4mgNhEC8kbJKixFveGvYYi-OpFo9EGef9SA@mail.gmail.com>
-In-Reply-To: <CAE4VaGD+jbN8YCh4mgNhEC8kbJKixFveGvYYi-OpFo9EGef9SA@mail.gmail.com>
-From: Jirka Hladky <jhladky@redhat.com>
-Date: Mon, 14 Dec 2026 20:22:24 +0100
-X-Gm-Features: Aa3M54rht-lZtKWzQ3a1Z_X3quDkb7bB0mdrRzB_cDPntFeoYf5xGIMNxAz8uRA
-Message-ID: <CAE4VaGCHtWsxrUa9g9RM5=70Oosmw=zTGuDfMjm0FegJcXdyRg@mail.gmail.com>
-Subject: Re: [PATCH v4 1/9] cacheinfo: Allow architectures to provide custom
- cache IDs
+In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
+From: Matt Turner <mattst88@gmail.com>
+Date: Mon, 14 Dec 2026 14:30:05 -0500
+X-Gm-Features: Aa3M54pSQYVfMIGJVYW5Vc99s8Qnfyd_QGX3Se7AGqgypQGVozOIUnT1M8Q45c0
+Message-ID: <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
 To: Shrikanth Hegde <sshegde@linux.ibm.com>
 Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
 	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
@@ -126,162 +118,41 @@ Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
 	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
 	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
 	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
-	ritesh.list@gmail.com, blum@kernel.org, mattst88@gmail.com, 
+	ritesh.list@gmail.com, jhladky@redhat.com, blum@kernel.org, 
 	venkat88@linux.ibm.com, samir@linux.ibm.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: oZRu8VwekssU-4az_bKz35hbZ8nDmcs6M1l5QcrAOyk_1797276157
-X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 8:16=E2=80=AFPM Jirka Hladky <jhladky@redhat.com> w=
-rote:
->
-> Hi Shrikanth,
->
-> Thanks for looking into this.
->
-> On Sat, Dec 12, 2026 at 4:37 PM Shrikanth Hegde wrote:
-> > Are you on powernv or powervm?
->
-> PowerNV, bare metal. The machine is an ic922 with 2x POWER9,
-> and the run's test properties record CPU_SCALING_DRIVER=3Dpowernv-cpufreq=
-.
->
-> >> stress-ng sem regresses 29% on this machine, starting at the build
-> >> whose only kernel change is CONFIG_SCHED_CACHE=3Dy.
-> >>
-> >>    34.1 M ops/s (CAS off) -> 26.8 M ops/s (CAS on)
->
-> > What's your scale value?
->
-> The knob is left at the default, aggr_tolerance=3D1, so
-> get_sched_cache_scale() returns 1 for both the capacity check (mul 256)
-> and the thread-count check (mul 1).
->
-> > With default, sd_llc_size =3D 4 since LLC is at SMT4 core.
-> > So effectively,
-> >         !(grp->nr_running_avg * 5 < scale * 4)
-> > So if the scale is 1, then almost always invalid_llc_nr =3D=3D true.
-> > So it shouldn't aggregate.
->
-> The LLC spans more than one core on this machine, so the check
-> passes after all: the cache domain is a core pair, 8 CPUs.
-> lscpu (from the run's raw data):
->
->   POWER9, altivec supported
->   CPU(s):                160
->   Thread(s) per core:    4
->   Core(s) per socket:    20
->   Socket(s):             2
->   L2 cache:              10 MiB (20 instances)
->   L3 cache:              200 MiB (20 instances)
->   NUMA node(s):          2
->   NUMA node0 CPU(s):     0-79
->   NUMA node8 CPU(s):     80-159
->
-> and the first cache domain from lstopo --of console (trimmed; there
-> are 10 such domains per node, 20 in total):
->
->   Machine (1019GB total)
->     Package L#0
->       NUMANode L#0 (P#0 507GB)
->       L3 L#0 (10MB) + L2 L#0 (512KB)
->         L1d L#0 (32KB) + L1i L#0 (32KB) + Core L#0
->           PU L#0 (P#0)
->           PU L#1 (P#1)
->           PU L#2 (P#2)
->           PU L#3 (P#3)
->         L1d L#1 (32KB) + L1i L#1 (32KB) + Core L#1
->           PU L#4 (P#4)
->           PU L#5 (P#5)
->           PU L#6 (P#6)
->           PU L#7 (P#7)
->       ...
->
-> Each L3+L2 domain holds two SMT4 cores, so a cache domain is a core
-> pair: 8 CPUs per LLC, 10 LLCs per node. sd_llc_size is 8, not 4. One
-> naming quirk you may find relevant for the cacheinfo work: hwloc
-> reports the L2 as 512KB here while lscpu/sysfs reports "L2 cache: 10
-> MiB (20 instances)", so the 10 MB slice appears under both names
-> depending on the reporting path.
-> With a stress-ng sem process keeping both its threads busy,
-> nr_running_avg settles at 1 (the integer average with divisor 2 never
-> reaches 2), so:
->
->   !(1 * cpu_smt_num_threads * 5 < scale * sd_llc_size)
->    =3D !(1 * 4 * 5 < 1 * 8 * 4)
->    =3D !(20 < 32) =3D false, valid
->
-> so invalid_llc_nr() lets these processes through, and the capacity
-> check lets them through too: with llc_bytes =3D=3D 0 a zero-footprint
-> process compares 0 < 0. Both gates pass, and the processes stay
-> aggregated.
->
-> > with scale =3D=3D 1, one shouldn't see all threads on 1 SMT4 core,
-> > while other cores are completely idle. That is expected behaviour
-> > irrespective of SMT value.
->
-> To be precise, the packing is node-level, not within one core: the 32
-> busy threads of 16 instances end up on node 0's 20 SMT4 cores (9.3 of
-> its 10 LLCs, 18.3 cores in run averages), with node 8 essentially
-> empty (32.0 / 0.0 placement samples). Without CAS the same run
-> spreads to 21.2 / 10.8. The cost is staying confined to half the
-> machine with SMT4 sharing.
->
-> One more data point that may help: we ran the RSS-floor version of
-> these fixes (the precursor of patch 6/6, on a RHEL 9 backport of the
-> CAS series) through CI on both IC922s, and it does not recover the
-> sem loss: the patched kernel is -20..-23% vs the same backport built
-> without CONFIG_SCHED_CACHE, at both 16 and 40 instances, i.e. the
-> unpatched CAS level, while the same kernel recovers the analogous x86
-> case (lulesh on 2-socket EPYC 7542/7502: -0.7%/-0.6% vs the CAS-less
-> baseline, from -13.5%/-12.5% with CAS). So the RSS floor closes the
-> zero-estimate window on x86 but does not restore the spread on
-> Power9.
->
-> A same-boot A/B on the unpatched backport (CAS as in v7.2, before
-> these fixes) points at where to look: with aggr_tolerance=3D0, where
-> both gates refuse every process (scale =3D=3D 0 makes invalid_llc_nr()
-> refuse all), the threads still stay packed, while enabled=3D0 spreads
-> them. So a CAS path steers refused processes. From reading the code,
-> two candidates: the balancer-side checks migrate_llc_task_wrong_dst()
-> and migrate_degrades_llc() in fair.c, and the fact that the refused
-> branch of task_cache_work() resets grp->cpu but never
-> p->preferred_llc.
->
-> I saw your "Move powerpc to generic cacheinfo" series today. If I read
-> the cover letter right, it is the missing data layer for exactly this:
-> with struct cpu_cacheinfo populated, llc_bytes stops being 0 and the
-> "disabled on PowerPC for now" state can retire. Two things our IC922
-> data suggests it does not cover by itself: the zero-footprint window
-> (a process that never takes NUMA faults still fails the capacity check
-> open even with a real llc_bytes, which is what the RSS-floor patch in
-> Chen Yu's series addresses), and the residual steering above, which
-> lives on the scheduler side. One thing worth testing once both series
-> meet: with a real ~10 MiB core-pair L2, the small-RSS sem processes
-> would pass the capacity check legitimately, so the packing outcome
-> will be decided by the balancer side rather than the capacity check.
-> We can apply both series as posted, without waiting for them to
-> merge, and run the combination on the IC922s: your cacheinfo series
-> first, then Chen Yu's footprint series on top, and the same-boot sem
-> A/B above (enabled 1 vs 0, and aggr_tolerance=3D0 for the refused-
-> process case).
->
-> Happy to share the placement and per-task NUMA-fault snapshots, and to
-> run any experiment you want on the IC922s.
->
-> Jirka
+On Mon, Dec 14, 2026 at 5:44=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
+com> wrote:
+> Please test this series on other PowerPC platforms, particularly those
+> with different device-tree cache descriptions.
 
-Apologies, wrong thread - this reply belongs to the sched/cache
-series discussion ([PATCH 6/6] sched/cache: Use the RSS as the
-footprint floor until the second NUMA sweep). Please disregard it
-here.
+Tested on an iMac G4 (PowerMac6,1, 7448, ppc32, CONFIG_SMP=3Dn) on top
+of v7.4-rc6.
 
+Open Firmware on this machine describes only the L1 caches, as
+d-cache-* and i-cache-* properties on the cpu node. There is no
+l2-cache node, so the unified and split L2 paths (patches 2 and 4) are
+not exercised here.
+
+/sys/devices/system/cpu/cpu0/cache/index{0,1} report the same values as
+before (Data and Instruction, 16K, 4-way, 128 sets, 32-byte lines), and
+lscpu -C output is unchanged. No cacheinfo errors or warnings in dmesg.
+The only new file is uevent.
+
+There is no id file, though. cache_of_set_id() never finds a match for
+a leaf whose fw_token is the cpu node itself, because
+match_cache_node() starts walking from the next level. So "additionally
+exposes id" in the cover letter is true for L2 and up, and for L1 on
+big-core systems through cacheinfo_get_arch_id(), but not for L1 in
+general.
+
+Tested-by: Matt Turner <mattst88@gmail.com>
 
