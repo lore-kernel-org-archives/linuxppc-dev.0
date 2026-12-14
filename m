@@ -1,56 +1,105 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEE0606A327
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 11:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BCC606BB46
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 11:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICKFFxtG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cZWTyMKq
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jny28712dz2xr2;
-	Mon, 14 Dec 2026 22:02:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797246160;
-	cv=none; b=FC2n1vy4XnOLdiOeZmdgCgXPWTDpdDGBluGLaw0upBBzNuoDsWLZJICiFnBzPKiICwclOa115NZpaq4DE9HlEbsM1FNuLTC1SMpYO3fW06c+C/04fbF/oC4Aaz83yZrHUBdxEamdHrpz86V/3d+PUIuUZDo2TYedu+ZlyxxQLdvM3Y0O0lR6AVeKikI/q2x6sLZmywSbIFg/QL00IEC7PsTmEepEditBmFghKvyGIiNOHUcYA49K+DW3AXkyirJeh++A1K8xIIGxBnVMcxMfpQGhSdXN6blJUOUZyNMtd1DpP4zBM/BW6Yy3lAPZBQfSUMucFUn5H9ApvZuWgv/+Eg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnyB83gLdz2xr2;
+	Mon, 14 Dec 2026 22:09:36 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.17
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797246576;
+	cv=none; b=anO8FMOxAzEzBmHHDPFON9PLnD1Oggcfc3Q1Qc7PjigwzHDBRY9cSUcTvf+kOelEpG32hKWcs2CcqjS4rVCSwrlqtwLloedEr/Pxd8xnBeBYsVBQZ5SGdyQj+9GLeVxUpo5rimgWddmtd/VdJPCKgJKqtsm0AfkzGASuFVtzXJw9ZQfXgr+30euSuwA0WDxDm+WZxoAhHmXJaMQX4sosSkEzlrwNiLbhA9PTZaobbA1AVsAccaabDNGPfquMWbhTijNyZs+ihVF8F+4qXo6t+ZE2wtIWaeh9gN1/4mWxkW/5luNDKkGcrDKHb4sjqu2dIh+7jTHTRla8XOO0KKYhFg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797246160; c=relaxed/relaxed;
-	bh=EPH6zAFEnXG9jaMgUJFZ1TDWjKWQjgZHsMWRczhP7Bo=;
+	t=1797246576; c=relaxed/relaxed;
+	bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=mOmTRQaO40EVgO7Mkcj4nzFEvY/c1PwBBh4GS7Urni8T21YKEz1jAypreFsZ8DTX1NG1yF0GynAcY3MYQ4gcDxdhsXgKR8p+V8+9mMI/xgYN6rekGDbH7E+xRYt9+vZFL+6vrQA8B6Q768lSOzWrMuF8S7O21wYxamIUpwPvstJDb3xm4+dfHgaBwkRB6I3VDnza7i006T8QayIUtfDALINbcxGE1AA7DiOK13e1R4UWpaXKiOr2HDnBdIjr2zM6hbgfmcXYvMfXXtmewBLk9Id+NBkyZIuR+NTyfTPzg4Vc+4cjofN764tQ3UGQrhUv/njx8nEjuqyInB4XQ6cIbA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICKFFxtG; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	 Content-Type:Content-Disposition:In-Reply-To; b=NfxTo67s9D/8hNb5tMWEIEqFoblxch6o2qY2x/iXpmOa5pV+yTHdHH3pB+ZmVO4F/u6FVc1aG6LByIpl4c0CSzjSWulFo8ET6xscyzAtzGxa+QG57k35QgoubgRxz3koXZO/KJbEqU+I1zQ1tU53nyt6iQrJ6LdjZowfNulOJtnTPs1JPXZNZnrOxRszmH+1g3aKc9uEJzp7BBFbqHZL1t8M8kuCxtP0xSWelNUemXj/57in2xcobSm7SAn8zBic/zfGwleB0YmqZPvsxSsZAMjZpTGgOqG8sjHlAC54pYwM7v0Qgbkq0w0EWbiDPnglDoQj646YJt9K2pvL3VObdg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cZWTyMKq; dkim-atps=neutral; spf=pass (client-ip=192.198.163.17; helo=mgamail.intel.com; envelope-from=andriy.shevchenko@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICKFFxtG;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cZWTyMKq;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=192.198.163.17; helo=mgamail.intel.com; envelope-from=andriy.shevchenko@intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jny274mz5z2xmk
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 22:02:39 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B9ACD61852;
-	Mon, 14 Dec 2026 11:02:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C0B31F00936;
-	Mon, 14 Dec 2026 11:02:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246156;
-	bh=EPH6zAFEnXG9jaMgUJFZ1TDWjKWQjgZHsMWRczhP7Bo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ICKFFxtGjtHnwF+rc7Te7X1UXqlC3h4Kz/EhPAxGuLtIIF9mCkwAVyJVFPPFdGojl
-	 C8gG6cV46EX+Bo/aBSKRYgW7E/mrSO4UrbCevUaRYEJ3Nfj+7cJGMX38KWA4bg0rdX
-	 47S/t/8Pc3vXeKVnrNtpVWWOPtRcw3gUBhr/7LRdokCoPeEP7GNCnPfZ7MJGo3+x7z
-	 I9G7wHQOlxNp2Ama+moGPDtF4R4yJ/DAVilJypqjWVzKQLfG3GbLHwYDjCSHtwbsc4
-	 VqqGG7CLvkg0aco0LZ0AYlkVJUuPmI7srM64tVUBqxgTvAvehZqTUN57gSoF4RpxO2
-	 veTcIDFajHP/g==
-Date: Mon, 14 Dec 2026 12:02:31 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Francisco Maestre <francisco@maestretorreblanca.com>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] macintosh: windfarm_ad7417: fix coding style issues
-Message-ID: <ax_Mx--R-BnumkLa@kernel.org>
-References: <20260503005723.68888-1-francisco@maestretorreblanca.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnyB635kRz2xqL
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 22:09:33 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797246574; x=1828782574;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
+  b=cZWTyMKq/BHNjI0HN8cBLZDBRf0UD0oErt7hE0lVmKJkQRnGDcV+YJk9
+   VewLekvGxEa4Gc1T05zaCqNMsrbVV2PODoCNKV+1FURo9RHHGY8LJIyo+
+   dRwfZy9FLCS3ih4nJ9LA+4zvSoP2GdS1lsoPGYB/74D9BE05TKjkKvccd
+   jyZ2JG3dQQXl4ZjviWueCr4n6lBv98VzYsz7adGOIUumZOwLobp/s2RUY
+   /RIVs+SU1WtPmP+oI0oljzQQiWV7uzN67sk4PTcXwqogu4a0GeuRt6y3q
+   Iywk2FIMq2ZEm2dltalGdw01siWzQz1icaC8QYcqQX70lIjhB279rrf3s
+   A==;
+X-CSE-ConnectionGUID: zSevXNapRtC6qdQWOB61hg==
+X-CSE-MsgGUID: OHRd7/LwS+GIoxZxjoGmqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282631"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6282631"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:29 -0800
+X-CSE-ConnectionGUID: IezxYk9wSvmrZwoAS63rAw==
+X-CSE-MsgGUID: qzhyNcHaQiapFZJsDfMcKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18332901"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:20 -0800
+Date: Mon, 14 Dec 2026 13:09:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
+	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
+	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
+	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Zhao Dongdong <zhaodongdong@kylinos.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	cocci@inria.fr, linux-parisc@vger.kernel.org,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Julia Lawall <Julia.Lawall@inria.fr>,
+	Nicolas Palix <nicolas.palix@imag.fr>,
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
+ framework
+Message-ID: <ax_OXWKbQ1Shu9C6@ashevche-desk.local>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+ <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -64,57 +113,50 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20260503005723.68888-1-francisco@maestretorreblanca.com>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Francisco,
-
-On Sat, May 02, 2026 at 07:57:23PM -0500, Francisco Maestre wrote:
-> Fix several coding style issues detected by checkpatch.pl:
+On Sun, Dec 13, 2026 at 06:49:52PM +0100, Linus Walleij wrote:
+> On Sat, Dec 12, 2026 at 11:03 AM Ethan Nelson-Moore
+> <enelsonmoore@gmail.com> wrote:
 > 
-> - Add missing space before open parenthesis in switch statement
-> - Fix duplicated word 'a' in two comments ('a a' -> 'a')
-> - Replace bare -1 return values with proper -EIO error code
-> - Fix alignment of dev_dbg() argument continuation line
-> - Use !ptr instead of ptr == NULL for NULL pointer check
+> > The gameport is an ISA-era analog controller/joystick port which last
+> > appeared on sound cards in the early 2000s. Its analog nature causes
+> > issues with accuracy and calibration which were bothersome even in its
+> > heyday, and it is unlikely that many people are choosing to use it over
+> > a modern controller. Furthermore, gameport to USB adapters are
+> > available which do not require specialized drivers.
 > 
-> Signed-off-by: Francisco Maestre <francisco@maestretorreblanca.com>
-> ---
-> v2: Resend as individual patch, not part of an unrelated series.
->  drivers/macintosh/windfarm_ad7417_sensor.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+> I have one of those USB adapters that I used with a Wingman Extreme
+> joystick for MAME.
+> 
+> It *still* requires very tiresome calibration every time I use it...
+> 
+> So the above seems to give the impression that a USB adapter
+> solves some problems related to "analog" joysticks, they don't
+> really, the only problem they solve is to make it a HID USB
+> device class problem.
+> 
+> But that is indeed nicer than trying to use a gameport.
 
-[...]
+FWIW, I have under my table my nice Intel HX Pentium-I Dual CPU machine which
+has among others floppy drive and game port :-) And yes, I just was lucky to
+buy 256Mb of RAM before the AI rush started, so I'm able to boot a new kernels
+on it.
 
-> @@ -63,7 +63,7 @@ static int wf_ad7417_temp_get(struct wf_sensor *sr, s32 *value)
->  
->  error:
->  	mutex_unlock(&pv->lock);
-> -	return -1;
-> +	return -EIO;
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Please separate the cleanup from the errno changes since those reach
-userspace. A failed sysfs sensor read would change from EPERM to EIO.
 
-> @@ -141,12 +141,12 @@ static int wf_ad7417_adc_get(struct wf_sensor *sr, s32 *value)
->  
->  	error:
->  		dev_dbg(&pv->i2c->dev,
-> -			  "Error reading ADC, try %d...\n", i);
-> +			"Error reading ADC, try %d...\n", i);
-
-This would fit easily on a single line.
-
-checkpatch.pl shows a few more warnings, some of which would fit well
-into your cleanup.
-
-Thanks,
-Thorsten
 
