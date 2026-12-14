@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8ED606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 07:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A4B606A68E
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 07:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d/NPWX0s
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnsXX27n0z2xqL;
-	Mon, 14 Dec 2026 18:40:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=113.46.200.224
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797234012;
-	cv=none; b=UR7IyP+G4UPxGI91AQcxDyyqQZf4KPnBMOMxl8GL3gJ9c9NEeB+HPXynvzwveI+kFDJ1/XjWZNodWHFrPzCMbj5CACEb2KpB1qNC97NSklmyAETzXpiSFLAywt/BfGx9lRRwG9lHG7+oJaNxvfUaDHbOoi6NjBiC1gteiiuAHigsqPSdh4DGHBhcSYP8+llNGszgrCJfOS2pGWPUWmPyrg7Ho+D/T7L9Cp4kPXPdUtpIpegMHiEYitqEqxybCmL2rHcyS7DNX9ZhvnX8PHZBtNXW9MnLMM0vExftkbBbo6Payj9VKxrvzp1Nnihy7I5mF7CJo2T1WR/4ygHIJUeuEg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnshb6CH4z2xnW;
+	Mon, 14 Dec 2026 18:47:11 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=113.46.200.218
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797234431;
+	cv=none; b=GPPSD9gdmExybCD+oTJQdwTyGdoeN7GWVxPNx5pVCVc/kF7oU0JOTeuMijJ1Jj0ZXH974jWOTR11qt0JN9VoJ6NCqe0hgo/L/LkgKKExtPaRv17DKbdeTyV39TbunjFroiiJFnT5UoR/7Mb3eLf69XCVNsTSW4cXAwbdzWuTaIyLy2dVTPTVuGlo5lQh6Ce0BueYqujLz8tiQoPDoEGZdwQ/jc18/Z3bHjc3eK7AFxUG9UMI2um1qwKD1kcNVmDRpQ6ymAap6UkcxDCxB3rP+dyrv1qO1xE2O30rc8RtasjzZ1mGTcDPtHqTqHMmf/S3L3FVEHl6PXDuQvi7nPN4Kw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797234012; c=relaxed/relaxed;
-	bh=K7YmPqcHy5GXInC2346HsC6Fi3mOtY8rbczaPsLLr8Y=;
+	t=1797234431; c=relaxed/relaxed;
+	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
 	h=Message-ID:Date:MIME-Version:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type; b=Q3i3OPQVPcoJTQFa1y18O5X+efsAkgDbe00kiSc2CkTd4sRJLUB15Tpm1u9VwzRO6hnumvUZv0yQ//I56eL6mq23Gxh57MzloysNp0NnSkOpnf5VbaDLoI2g2cizdqd+TsUYMImtWW+OICBYPm+48Z2RErjpkGBQo/iYIsLFAEHwaG3iU8pQKjDizfCTtmBAB7jKPuY75DRueO33WNIUHxTm/p0buBgqF7a3Z1JxDwu4bS0KzX5tBjg/tYrbiviObpBT8KJAfjJJCNdEtPzYTDFRpkLkVB4+/YJxDVYkP5C2HyyREEWWhrk0HxDU7v/IhjlSnZ5+txGUrHDkOFI2Kw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com; dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d/NPWX0s; dkim-atps=neutral; spf=pass (client-ip=113.46.200.224; helo=canpmsgout09.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org) smtp.mailfrom=huawei.com
+	 In-Reply-To:Content-Type; b=YpsUHvVl1blKRWpXDPOd8RRvkZHqYIEv5yIhj6UgJ/JsZCDSXDBut/dkyDLxbkhcfhkSOJtI8WHGe1SH9yIsiqHCi2WVpa31qD6RGGBmah5A9xFhZaTkNcifOg45Oqpgv/dP2mwykRcCRai0pdXO/Mc/fStJj6Mlt6bC5Y1PQ7jiZDw7Qar5IxiozhpEo40u+TCE3KKrW038wDcQi03z5AQXZ2a+SguLdtu1y8cwVLJxHt62Nb8kezqwNisrKpLGT2rDrmEBjgLBuSYD/GL2veQcSlU1GU3KsxTOicYTXpwsXPlAps4Dg+MBY9zGv3jXvYCvHWz/LqZycfdazltYJA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com; dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh; dkim-atps=neutral; spf=pass (client-ip=113.46.200.218; helo=canpmsgout03.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org) smtp.mailfrom=huawei.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d/NPWX0s;
+	dkim=pass (1024-bit key; unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=huawei.com (client-ip=113.46.200.224; helo=canpmsgout09.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org)
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=huawei.com (client-ip=113.46.200.218; helo=canpmsgout03.his.huawei.com; envelope-from=ruanjinjie@huawei.com; receiver=lists.ozlabs.org)
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnsXS70lYz2xWt
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 18:40:06 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnshZ4lrGz2xGg
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 18:47:10 +1100 (AEDT)
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=K7YmPqcHy5GXInC2346HsC6Fi3mOtY8rbczaPsLLr8Y=;
-	b=d/NPWX0sx1e64lAA3g0TFdAiaTZf81B7OfcE/W0UUR1zittViVf+Uh0PmKEV+rj9qnHJe5nJt
-	DJu9ZIZy/kpRqsXtT4cJME4uVBjEBcyXIZ8OoyKkJLZz03He8q6EMJpmRJLb+hYbq6AI1cCK2CH
-	bEeSv3StZs0q4WIBJjyLUGw=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jnsVL1Qdsz1cyRG;
-	Mon, 14 Dec 2026 15:38:18 +0800 (CST)
+	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
+	b=Rrc76VmhNO8GXzxZl6PM8B4TUpwyeBD/ClIUAohRt25kXbwsUCNVLpAX++L57Hk5wzK6zz3iH
+	Zrvo+kFcy3toF9bE7ZxgPNSoZzBNkI0uadK1XivSZHnyA+5JaVXxdTztGEohK70loZ8SbJKV8QY
+	BlBOpo3qHfmznXjyilCNpYk=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jnsfb3NnDzpSvl;
+	Mon, 14 Dec 2026 15:45:27 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id A3FC040563;
-	Mon, 14 Dec 2026 15:39:55 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 82C1E4057D;
+	Mon, 14 Dec 2026 15:47:03 +0800 (CST)
 Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:39:53 +0800
-Message-ID: <c032d860-c712-44e6-94fc-99915aa3f4ee@huawei.com>
-Date: Mon, 14 Dec 2026 15:39:52 +0800
+ 2026 15:46:59 +0800
+Message-ID: <e49c49f1-c63d-4c93-b19f-5a93e96b7b45@huawei.com>
+Date: Mon, 14 Dec 2026 15:46:58 +0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -62,7 +62,7 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
+Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
  retries
 To: Mike Rapoport <rppt@kernel.org>
 CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
@@ -91,19 +91,17 @@ CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<kexec@lists.infradead.org>
 References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-11-ruanjinjie@huawei.com>
- <179717188471.3624414.10906911884708599352.b4-review@b4>
+ <179717188470.3624414.12619726060857444333.b4-review@b4>
 From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <179717188471.3624414.10906911884708599352.b4-review@b4>
+In-Reply-To: <179717188470.3624414.12619726060857444333.b4-review@b4>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -115,91 +113,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hi Mike,
 
 > 
->> The file-based kexec system call places segments with kexec_add_buffer(),
->> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
->> copying the payload at kexec time.
+>> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
+>> and place it together with the initrd and the DTB with almost identical
+>> code.
 >>
->> When load_other_segments() cannot place the initrd or the DTB, the
->> segments of the attempt are dropped but their CMA pages are leaked.
->> Release them with kexec_rollback_segments() in the retry loop and in the
->> error path of load_other_segments().
+>> This series reworks that path into common helpers that the architectures
+>> reuse, and fixes the CMA page and elf core header leaks in the arm64
+>> and LoongArch placement retry loops.
 >>
->> The loop makes progress by advancing buf_min past a segment placed by the
->> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
->> segment are released, the next attempt can get the same region again and
->> the retry makes no progress.  Disable CMA for the retry.
+>> The patch organization is as follows:
 >>
->> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
->> raise the walk's lower bound close to the top of memory and leave the
->> retry with too little space for the initrd and DTB, failing with
->> -EADDRNOTAVAIL.  Only advance buf_min for segments found by the walk.
+>> - Patch 1 moves the release of the elf core header into the generic
+>>   post-load cleanup, so that the architectures no longer free it
+>>   themselves.
 >>
->> Tested with a non-crash kexec_file_load() on QEMU virt, 1 GiB RAM and
->> cma=64M, which places CMA at the top of RAM.
+>> - Patch 2 adds the common helpers for reuse.
 >>
->> Before the fix:
->> 	The retry leaks the CMA pages and kexec_file_load() returns
->> 	-EADDRNOTAVAIL even though RAM below CMA is free.
+>> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
+>>   reuse the common helpers
 >>
->> After the fix:
->> 	The kernel and initrd are placed below CMA and the second
->> 	kernel boots.
+>> - Patches 8-11 fix the CMA pages leaked by the retry loops and
+>>   the loop that makes no progress
 >>
->> Fixes: 07d24902977e ("kexec: enable CMA based contiguous allocation")
->> Cc: Catalin Marinas <catalin.marinas@arm.com>
->> Cc: Will Deacon <will@kernel.org>
->> Cc: Breno Leitao <leitao@debian.org>
->> Cc: Pratyush Yadav <pratyush@kernel.org>
->> Cc: Andrew Morton <akpm@linux-foundation.org>
->> Cc: Yeoreum Yun <yeoreum.yun@arm.com>
->> Cc: Baoquan He <bhe@redhat.com>
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> ---
->>  arch/arm64/kernel/kexec_image.c        | 12 ++++++++----
->>  arch/arm64/kernel/machine_kexec_file.c |  2 +-
->>  2 files changed, 9 insertions(+), 5 deletions(-)
+>> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
+>> Powerpc under QEMU, including the CMA retry paths, loading a crash
+>> kernel and booting the second kernel, with the agent help.
 >>
->> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
->> index a2a7c283b3318..1cbb3c73c6e95 100644
->> --- a/arch/arm64/kernel/kexec_image.c
->> +++ b/arch/arm64/kernel/kexec_image.c
->> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
->>  			break;
->>  
->>  		/*
->> -		 * We couldn't find space for the other segments; erase the
->> -		 * kernel segment and try the next available hole.
->> +		 * kexec_alloc_contig() ignores buf_min and always returns
->> +		 * CMA memory, so disable it and keep buf_min.
->>  		 */
+>> This series is also available at:
+>>         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
 > 
-> "always returns CMA memory" is not quite right, kexec_alloc_contig() can
-> fail and we fall back to the walk. The point is that it ignores buf_min
-
-You are absolutely right; the current comment is inaccurate and needs to
-be corrected.
-
-> and buf_max, so advancing buf_min past a CMA segment does not prevent
-> getting the same pages again.
+> I didn't dig into all the details yet, but the approach seems good to
+> me.
 > 
->> -		image->nr_segments -= 1;
->> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
->> +		if (image->segment_cma[kernel_segment_number])
->> +			image->no_cma = true;
-> 
-> image->no_cma is set from KEXEC_FILE_NO_CMA, and here it becomes
+> There are a few nits in some patches and they are still missing acks
+> from arch maintainers.
 
-Indeed it is.
+In my opinion, the main issue is the inaccurate bugfix no_cma comments.
+The discussion in v8 has determined that the elf core header reservation
+keeps in architecture (generalize it when do ARM64 crash hotplug). I
+will chase the arch maintainer to give some acks.
 
-> internal state that disables CMA for the rest of this load, including
-> the initrd and DTB on the next attempt. That's fine, but please say so
-
-Yes, you are right!
-
-> in the comment so nobody mistakes it for a user-only flag later.
-
-Fine to expain it.
+Link: https://lore.kernel.org/all/awgmlnibFRpjgG2a@kernel.org/
 
 Thanks,
 Jinjie
