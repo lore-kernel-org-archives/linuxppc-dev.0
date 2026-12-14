@@ -2,95 +2,95 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A54A606A33B
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 19:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12B8606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 19:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfacNTk3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kijD+e+J
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jp9Kw6PRZz30FP;
-	Tue, 15 Dec 2026 06:32:04 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::236" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797276724;
-	cv=pass; b=j3Y7mpgQ1PgA7Q1V6eu9gQqY79EJPLrAH7SThSvGR14/j4uy3nLKfb/PKMB9fdPDVBsJq2dxDj30ldRE52c8tIAS+KhjnA3XuNMxpq+ce8pnhlu9Jl0yWZ5vGylCIEQ2KC5Jhjg4haWRD5KDVPGHryJ+jMTMYhZ1fdVmTt08NLT2Q1+OIIqGh8NXtr83n5uvzQJGhXCkU9ANBQFH9cugaFsr5j8sV2j82Kos/kE+J81X3yY7wcA0ldk27n2TH5RIb7cvjVPN+AyKMkj0bKYEmj1776nEP3CBrLEzN9s1Y3P6eDuy2DQHNV762QPn1sGZIHR3Ubz7ETyv3ZIDOwkzYg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jp9MP42qFz30Ng;
+	Tue, 15 Dec 2026 06:33:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::12f" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797276801;
+	cv=pass; b=kawD/TsxIxkIZVJXjG0SUUu+5k7xpyx+1FTKCn1pHWSh0gsGDV4txmQ1rNOO1+NbJGQ3U7ODuQnY7xqBz1Vw1fvjSOoZmmGMt5UyDhsqT9EDBIDnVCblVEM8ooCoRrJARer5kdAqBJSH0DAsd08tJHtD2o4mj7HzF9WDlL3Yftf8XsrI2Wv7usArovdy04hBXJK7PDEopyGdiwAk2fwfDOr0YT/sr1Q7s1r0cCok6SC/3YRxyrvFo7kPDuRtjQ6ss3nMAoW2cE+bkzqIcBjMQIRB/322cNcqnR9WKlkRL/Zf9bRQZXBcTd5xoclAzX1Hqd0z1hypT0Gf7y/M1kGa4g==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797276724; c=relaxed/relaxed;
-	bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
+	t=1797276801; c=relaxed/relaxed;
+	bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=fdkAfNPb7Eg1z2Zv1YZN/QHGLV8E6VzOnsQ8R4t2nosuJEgMwQ4d7AmIF6nkpFwlvg7SqrPmqAU4CByNURsmG1qFa3239PjuHY6/ee0j0sAJTznjMz1hMsorHz6rBLjFer+VPZFurjaTgg8yjMxGf0XiZFujmTb0sH/iSHatlfSnayonGawobL7qisewHwCXrKyLetoJ1pTYwO4zqQa7r8oKLooeq5JJsrIYn1QpFKtgyUL9UzU7rV98Ka/cj0NbXqU753/zRkg01kWVke9kd8dZJR00g3Mt5pkNZqsKkvHfMMxG4vwsLIcy8IPwyLcflOBa6tc39UNis0NBCOAf3g==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfacNTk3; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::236; helo=mail-lj1-x236.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 To:Cc:Content-Type; b=hURCOGGZeyQWuQ+rzLWZhxpRm2b/2XMdTTUm5L3JZ+uaz0NtACgaDnpMy5lfhxbkCRBGGjxJeBFGSLvZsCmuCF9Z2UZMcpMBeeMK+8qT5J0lPMZozYnV5kvXxJU0lUz1dV8PAqnX78Ro1Gr6NwJBV07B7ZJitx3OtMWJE1aCP3J7tfqGHkfuC2dciAGICt4i0DXEZ7W9M/eSQXYMRZm9CMTodvq82XsNCFZ4Dc4lv4C59SM7hcUSzuaxqIct4liLPh+rmdLp62VXxh+mJ9+RdA5OyE2OtaExUgo67oDzn45bMt+YA2eaAbxLKv8cJqw5Lv13Gpl5CNyWzOhM6Waf9A==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kijD+e+J; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::12f; helo=mail-lf1-x12f.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfacNTk3;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kijD+e+J;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::236; helo=mail-lj1-x236.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-lj1-x236.google.com (mail-lj1-x236.google.com [IPv6:2a00:1450:4864:20::236])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::12f; helo=mail-lf1-x12f.google.com; envelope-from=mattst88@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-lf1-x12f.google.com (mail-lf1-x12f.google.com [IPv6:2a00:1450:4864:20::12f])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp9Kv44Wzz30FB
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 06:32:03 +1100 (AEDT)
-Received: by mail-lj1-x236.google.com with SMTP id 38308e7fff4ca-3b471f641e1so23028011fa.1
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 11:32:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276720; cv=none;
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp9MN3ZGJz30FP
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 06:33:20 +1100 (AEDT)
+Received: by mail-lf1-x12f.google.com with SMTP id 2adb3069b0e04-5be4fea434bso377890e87.1
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 11:33:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797276797; cv=none;
         d=google.com; s=arc-20260327;
-        b=ePUWTHSxFOdToo1RThmSUbnEjhcLA4Mj3EP4pWCT9FSKUTv0YatToXQ2uzEJlPCkAM
-         7O47BOXJnkr2PP50SOekhfWjZ3OXGWCE6g2GQxVtj2mr/ruQDsykjFCFbz9ox0AhN3uz
-         q17a1qgMxtg7kgOKLMZ8w/jdvrDOviEYT0U/QTAsKqLqAjeKs6N5dm6BWDc7q+Uvsj8Q
-         DQ7GT1PSpK/7mXPqac8klTdpaqZfuet/rkiwNjsRT2qX/QGRbaTzsVKWwfgNUDYX/dWc
-         kkiNJ+9FGi/km79X8sKkHmikk1lP8w5NU2cGBKmIO/7IEaK5YEtXnNL9ssRT5h5FFo0A
-         dUtA==
+        b=Q709fMckapJm+nbigUgAxAYiZ3w+7L963y3tWdSgO2UsbxBqRUnF0OCAea47AQah4P
+         DjfUcS3obyTklVgRVIUZLYbx+ZAPS9ELeeAr4kMRkCj6eSLmwM6TWk8Cuk1OqsFDZRa0
+         gL2P8S9gktjyp3wQFiRKd2YJpoKuvOFRyhu9gen6VGK5bUxcbEfeyzzClxm6XXTz5uq1
+         HDELEL5NLXZkqSTrqPygKiONKugvj6/W/ZjA2bE0UV0iDCgL7el/K1uKps2ImfP/kwJw
+         A5xsAg/73w+2mU+FNl5uUH0O6WHMUciYFkgFrjjkY/ZkN59Wbx4PIJw6cD7etc14flIE
+         RdOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
-        fh=P9a2vRKncDQu5u9dPMQdWLy6cQmE2wfX3NMnd5ltgnQ=;
-        b=UEKMhH57F3o6oXUTArfNFPkoHAI7tWvIUwX4C4MQBkeShmkdOljaaYV6VqpqBnFYan
-         8EjM0nUEUwUaQjhgnspMVL7eDi+oMOz258mEWk5gefdJNrBIMF/FbtzxVcUqqLCoSbY5
-         5nJUUORcJLE1tEz5F4zxIOsDwwG9y6qXC+PyD26W8SDEB/kFUVef7f69nk63uF3gS96c
-         AWaafbX4AlD6cAVHaSjwoFIWzbC4f06peAgbp19zLnIpKw1Z0MF9oSa3P/2bgHErGVED
-         VZcScSSRU8o1rez57kfOQNUT2+aE63emuCw4d0hsiZoiod25/jH1I7i5pydtICpOlZN1
-         +knw==;
+        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
+        fh=sEzfe1WwyxWMijq1tsvMB5IGvZfXQ4x/lWvXADWxJHo=;
+        b=E2+vkMWcX0oh1RsldGfDQBLVJgpdZ9vwqq9h17T5IDWj8NzS1VsvIaNQdByGKio0EO
+         g9jZvsiIefXInQjA8BxNTpqAHANKZX2Y5IrIU26Acd36k6rbfFae1pVGxpxDyFGExvuG
+         S74ZBA/+Bk1gqdH2OA28SRHxd3hnYlNh9Xo47V+Ie3OXxvDE8efzdkxCUWrIPdI4zC3u
+         cSJcVH1MSng/tGO6oDIf3qcoqsYpo1w9Y2B/UfhrSrCPIpXUlc9MMDAXg3Obo/3HLa9+
+         LuIFincZMjnznxy9CPY/ItEk79uEkPTDs+0EmfGIJmDraI++8XybKXFJB2Si+L6XKd4r
+         rgHw==;
         darn=lists.ozlabs.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276720; x=1797881520; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797276797; x=1797881597; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
-        b=zfacNTk3WKcJqzX/QF5ZBqeF7LMQhmOnD3hzbIQ/MJLJ3S3eTt9MD4z65XfL3+kwYM
-         +GrxeFDgl2wxhDB/ZZVY2ICaeDNrPr8StMB+H5yB6PKTP7OEKed9VDtc5Vw/PAzqjg6+
-         Kf6DZRPMWS0loHg3cW0homvBDbkUSpRQNaBK3CTu2Und+TZEj3Hz0KQtHqeaWwInXj1Q
-         yn3bh1HNQn704ZE/xFckxakcjlodzrvUE0ZV4wcggrg0tUc2z2FD4xvAnFjt02I8UbmZ
-         27IVCmQRyVcUlTmMU8xWUk120blgRHW/bP3E7+Gup8KeH6r+bw4zzaNaM4Dw3Lj5ArSq
-         OWMQ==
+        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
+        b=kijD+e+Jfr3AGlHw15/yx8rO2IegMJc8EmOKvjMq92sCPFxLmJWIKMW3xPXCCLD/KW
+         jEyzaJxhCzWxacN3Jbl33NqQuzDBSp9Be3QVB0E/n27la5QXky30ke82SYTCOlVrxvCg
+         42eGgyV+fuRtOny2zuruBrscHKEUzIIDemd679eNSBKLeAIdo9fXKkC7I5Dv1wsWH27m
+         8/J7fSRzKmGFYQqf+G5fJFjeBr6G5h01jIzfVG2BOYeK4dibG89Y3m7esi6gXyW77QUE
+         S5mVreqtvbqzI8CHPnAUNxd97GGi8DjKiIx4YwYZiqZbgWDpDzL6s53lZ1kH2O8cr6am
+         EDyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276720; x=1797881520;
+        d=1e100.net; s=20260707; t=1797276797; x=1797881597;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ERcFoq1+UnXuw/3JW1lFB6yYWB7bNvro4gXL0Ss4Y8M=;
-        b=tj9YUY1FZf0+1wlMmYxlk3CXCRlVzsKdXbu0edq+S/HTU6FISaQRa7UMwjt6s9SPdM
-         IsOJFPMPPdbNCp1MJUX3svSiJLMIH47D1pb08tKqQwWJKTOSoY8xbpZg4jarsYwKp+hf
-         Fxk2iDcPpib4Fs29umOw8onmMHMuD22e91YBfD8uCYk9EFe86jMOeKiTSzqb5hSPQEVA
-         tx0N88VeuZJsiciWp3AVE5Z6KmgUF5kVpHaM3Vr2yOt7K3OgmVesXmC0LJBFA2igI9zc
-         DeIVO96QoAJVN7fiiVKOMlC/QiQyN05JmdiylTL2KwdRrcoR/5/KbKdh3HWb9jBukbL3
-         gdeQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpakFBa8+WxKdIsRZ80SZieSSEBZdkNpKVtEqZA/ztlL+zmtNfssH3dBeMXLHZgy1Dt3mp4fTWRFMzuwI=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uE7Phy0DdosqaWQIBLtDSxip7ZWV/LotREhCijKZFDHBuxahfzM
-	uaQBmRFb+DSCn27FvYbSL8gyNhvPFNsUMrpY0TZnPRMtbqeznHXmAb6x3VL0McCBs3Yt2edf2zH
-	PgM5TpY+lkCA3Qa8tQvK8ldB4wen6frI=
-X-Gm-Gg: AZFdTZeS3Os6mj5gi1n2jvYsp3Gr8HXjSmKuq1PC3PQDVyMECfXoaSkDsPsIHR1bkgl
-	Sj29faXAptc67nlbIEicVJUDaIBYPD1saA38cT146/1PHdHe7TDTMcWbkXPsmHMKPomgHFR+dxl
-	5kJaPFVoGoufHrSSZZAhHqGgd32bN5cPe6Jhbh0Q2wXmenj4rYTisWRqn7u5okAxHzcAo/HdB4w
-	t6ureatmtf9pM2tb4miSSou/H80CMHEIJdW78kp6LH3XKrEwvxSv7IhqAtApXF6IuttlJmdAW9k
-	DFdtw0mP1o+J22NjqZl7EVrWQlkabcnYFOTnbAO97KZxZm+myB/f51xmpCW4FLDgGZIWw0Sfa+v
-	XuC5dSxZkbQO6XpWBrXtzBt3PYmpUwH6mpTuAvtgYcxGpnUA1Npz2u99oNb4Vb4LtTiwXpYmR+v
-	/woGQ6JBWTUe6HhfBRPel7h1ZbDcIBe8kxrXvHLR2oO34yPoCc7/Xa343u7LnBDCuzI5tR
-X-Received: by 2002:a05:651c:3127:b0:3ab:2d74:720 with SMTP id
- 38308e7fff4ca-3b4c294ded5mr17501121fa.19.1797276719851; Mon, 14 Dec 2026
- 11:31:59 -0800 (PST)
+        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
+        b=1dQyAETOhLB+kmBq+DlMhstWSZ/872fWcZHlS7097Qm+9h9GDa1pHc3/vpJt5zTVHb
+         /uktolYebtZ1avwvX2/FB1Khvm/cqZImFu0PYmlnkMN+Ilq96ZMBys/eaPaIcEN3SmXD
+         oFhJlC7tolF13RIddR9zQb+wD9eix9oRbQxehbvj6mdUMd0bfZgpx2X3sIO6p4bbdGLd
+         afU3LymKzrxozDhZRo6BahpAUnVy4q2C4mSUzJIJYi1JZeA68zqUmldhid8gOkeX2vwL
+         CKMvN7dtgvK84fKn4dVACFltbnfbv1n4pn92CadLhGYsixRP8KT3ZQ7Th4h8jhydnVaC
+         swhA==
+X-Forwarded-Encrypted: i=1; AL+hErGK+uG90zH/WpUcrRoQYj7VdjJmWmnLl2KBIhqWSlPCo+x8Jm57fSd4JhOsPMW6AWVV/+QPyFVMMK7cbhI=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGIeb8LEShvQBapPCr6Xlz06wfYZkDNE83eE8ZAdAbONlDtGlGf
+	pcQdH0GgWqXvGJyHZenpLaQ61hIAI+f44MLkOXUZDRZDlKlu9oEBKbHdVw3WLOSpUJ87IsH71Q3
+	gOQorn1g4LYdPU3DP67s2ue+0D+JDl38=
+X-Gm-Gg: AZFdTZcGphV7CGS4x8GELgKwdAFh1p3eCeGcz+Jjrs7Lk7tmyOa8ZF8m1ihInzlqLb0
+	q7Z1YGbhOc7ir7MRFeI8iQjL1kRKskZ5HswXNLIbmBRpHYQTCj8bSt934WvqDkZMon8jKUOvAc1
+	yZInC3Suk5VLTZ5GHX+s2lNPqyZEuc6nuzYai4Fu544OJmllaV2vEug0xnD8xwK8hz1yLLFBBTW
+	EE41sem9QPrV0xaXX0i8Ljb4GwIZ9ybvI8b+Q1ZEWY0viGmapbAexMCbRu/SH8Pyk0LOnuqx8Sq
+	3gnyVojGfFeewk7hnAoxpI91HxXJgv9laODFKzP4x8NJLoXd0l1H8rbuu0RpyNfvhVJiYYu3k+E
+	TYHVE2YC20b2P6I7lGDJRK6i3ohLKVuZg6uin//snfb6yxbG3++DAyPAs9sEdy+r9+XNIzJEmzC
+	wra/3BOjzIXN+tAvWgFOO9wwjc9402RfwQkCv8JcfhcI/U7coZ3J5ZgIwTG8KerG3enWw9
+X-Received: by 2002:a05:6512:ac1:b0:5c3:a4f0:a70f with SMTP id
+ 2adb3069b0e04-5c53e8bee14mr6623e87.8.1797276796705; Mon, 14 Dec 2026 11:33:16
+ -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,13 +104,13 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214104354.200832-1-sshegde@linux.ibm.com> <20261214104354.200832-5-sshegde@linux.ibm.com>
-In-Reply-To: <20261214104354.200832-5-sshegde@linux.ibm.com>
+References: <20261214104354.200832-1-sshegde@linux.ibm.com> <20261214104354.200832-9-sshegde@linux.ibm.com>
+In-Reply-To: <20261214104354.200832-9-sshegde@linux.ibm.com>
 From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 14:31:47 -0500
-X-Gm-Features: Aa3M54rNh4UJ0nX4avBprwS3hzauA_Nd3F05uuX6drfkAh4ltGK6DJ0JE_-p6UI
-Message-ID: <CAEdQ38HTisdw0RJOPzLNP+9fWwZH2J3ZqWBy7O8eaGK7WGAkHQ@mail.gmail.com>
-Subject: Re: [PATCH v4 4/9] cacheinfo: Support higher level split caches
+Date: Mon, 14 Dec 2026 14:33:04 -0500
+X-Gm-Features: Aa3M54oLIwqXpxFXLXud_jHduqYUPtvXPEP3MtsecIvneUd-HHQYn1QE-WCYtKg
+Message-ID: <CAEdQ38E0=UcSrYWYeAOGqNZzFnMmNCp85zvc3sowpeBxZVs1_g@mail.gmail.com>
+Subject: Re: [PATCH v4 8/9] powerpc/cacheinfo: Move to generic cacheinfo
 To: Shrikanth Hegde <sshegde@linux.ibm.com>
 Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
 	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
@@ -122,26 +122,39 @@ Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
 	venkat88@linux.ibm.com, samir@linux.ibm.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 5:44=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
+On Mon, Dec 14, 2026 at 5:45=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
 com> wrote:
-> Provide support for higher split level caches. Cache the level info of
-> leave when traversing and get the next firmware node when level doesn't
+> @@ -6,10 +6,11 @@
+>   * Copyright (C) 2010 IBM Corporation
+>   */
+>
+> -
+>  #define pr_fmt(fmt) "mobility: " fmt
+>
+> +#include <linux/cacheinfo.h>
+>  #include <linux/cpu.h>
+> +#include <linux/cpuhplock.h>
 
-s/leave/leaf/
+<linux/cpu.h> already includes <linux/cpuhplock.h>. The removed blank
+line above pr_fmt is unrelated to this patch.
 
-It would help to say why existing users are unaffected: they have at
-most one leaf per level above L1, so advancing when the level changes
-and advancing when the level is not 1 move to the next node on the same
-leaves.
+> @@ -367,20 +367,20 @@ void post_mobility_fixup(void)
+>        * We don't want CPUs to go online/offline while the device
+>        * tree is being updated.
+>        */
+> -     cpus_read_lock();
+>
+> +     cpus_read_lock();
+>       /*
+>        * It's common for the destination firmware to replace cache
 
-The iMac G4 I tested on has no l2-cache node at all, so I couldn't
-exercise this, and I don't know whether any PowerMac actually describes
-a split L2.
+This separates the comment from the cpus_read_lock() call it
+describes. I think the original layout should stay.
 
