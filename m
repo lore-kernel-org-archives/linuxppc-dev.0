@@ -2,69 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9850B606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 08:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A827606A334
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 08:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MEWQjxt1
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LfgKHGoN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jntnj2Rztz309L;
-	Mon, 14 Dec 2026 19:36:41 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797237401;
-	cv=none; b=lFDpX8EecLMCE1CZpyx50ABZA6eR4i1JzY54H334CAPW7kcznQCYNau/UHlKvR5ruO54R4mNHHm9vHdjya42tg0dKmKGrVCDTqhGEDVHWoQZQNIUjTEim+3ucbgwOu2E/kwbp+4eE6uk1BGF7M9/mQ/vjvtu2LRmZFokDXUSsGaG4Vm6+7w+6P61JVu8KiUJSxNO7j5dRAouvfkFTH8tB6nLX1ljP6inG5b1lcx9wkBMTAVBX6lyX7ixmmCsfAMhVzWsMCeu82HwTuJDG999CQFRhd7jEyXwcYTPrQYzYBCoJaZZG/0bdnABK7BZKqIvhq+G+7HxAVuLT0cSMqHwYA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jntnn1F6cz3c3l;
+	Mon, 14 Dec 2026 19:36:45 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797237405;
+	cv=none; b=nYGitgWbVbwnWHFlSh2zlipA2Ag5qoMu9HWKlRcvzu7O9voOr9Q/wpNxic0yXql9cMG1eZnyqwMmPKNlYHH3S8A396nhgZjDTxS/Hk90MRZUCvQKTNBpSWha/3BRwfsvO71iXPKpYej+J7F08ggNH5qZrB/YnIraBaNI2t+LX3YcDB/rcHeyVgd07o8Dl18Ed9px2FGPMPtpIh7I2p+jMJI9BA7nAiZCXwvIyNG7aAdzpciAjx+wO2kZvSQ0Ym0h4smPuUjpVQWkbGYBsJAyf7A1BHAHs1+YbeRSlaZLZ9rnnnXbIPvM+FXa9jN8kUXKENuRrg5IsZGwKtzj59iyNQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797237401; c=relaxed/relaxed;
-	bh=6HAfbkGOsf98mUm3RWZNHf8OuTcqdqyLEDcEfL36VOo=;
+	t=1797237405; c=relaxed/relaxed;
+	bh=d4+5ClayPfVuhuTUZ4eVdVBwRKQMbMVgyG5vPDdR1yo=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=e1UV8xxJNmq0ZWlCcFKqNCLUVcoXoQABCWFEkGC3xSSgFV5QlrnK7ZxoeLPxYKodrtnSClJ9EBoI2/W7N3Gjlgt0H3q2uA++iZPKwPua5adt1tv53XDA9sHSlqBy49G3Z/V3FzFQ4edqRjz11kapRcIdmPLri3jNpCISubRUd7GLx8FYHi6PCfI4B/0WGAofea/OyX4V85FadLKddDmnFCV8Dq5OTOP+Ey0TevGsrKrkQ3+JO8ptLDwRx6hZ91v/qRolUZ4004oeoURYf7OK02xGL74B6M0OuH7KjUlkcWH/3y0JgQOPNXVfAgzpn8Po+44qrzaodHDyk0EZ5ES6VA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MEWQjxt1; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sourabhjain@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 MIME-Version; b=GAfeBv4NS+Xd1U057xM2zyq9EeBfVNcj1nSQO7QN98ZTJ6P8E3yUTAYUtlBhAU1qY3+XZ+xBX+r/xb/F/CAVTC26+2OaGIJcnRzA0PunLBDCkp/4VEW4XJRCCuu8lHjIgofI1li31kZA9LMJ7w20KE5yjsLbg86DlwnPmXoGdZuh7d1Wj1Zoq7nf1TRXZMcsVToIqG+ydtEKsHekA4LubInN+B7NxzRKRLj4NmzqZYAPTixsRZOFS587NLmrLpXnVpwDyK4xFr0T5U4PGJ9ar96EasCoLHf2HOBDc2zoVZUWo5gGsTSta6487wmhiKY4cb8I9Dx2Nwo9wUfBveTZBA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LfgKHGoN; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sourabhjain@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MEWQjxt1;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LfgKHGoN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sourabhjain@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sourabhjain@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jntnh2xRMz30P3
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 19:36:40 +1100 (AEDT)
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UWxr965164;
-	Mon, 14 Dec 2026 08:36:17 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jntnm3Th4z30P3
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 19:36:44 +1100 (AEDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UPFC1042499;
+	Mon, 14 Dec 2026 08:36:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=6HAfbkGOsf98mUm3R
-	WZNHf8OuTcqdqyLEDcEfL36VOo=; b=MEWQjxt1nsQLlk1WjuyUuKhPZ5f+F9YB6
-	3h0w/906UaeSF9ybTYukgSQZ0EiU2CrD/ACtaYj2jTP2OG74Wr1PkitzjaAX3GoN
-	//Q08Q/tjl+4L8WwxebZUuQp/ID0BD0HyoF1zpLgCUT3YEx5ZVPL8tFfCI5If6vO
-	Oj6ogZFwZF4FJ48VkMUKbjRUdJzHJ7oonLfL1LCyBlaWqUCIy/nzV515sCwqTQcU
-	dlWMhlPYLdqpUCRhKWu6lMz1YeeBmsAtPGS5clQBMDoePqqXWngmXFcquz1p2sfe
-	ozhiZWeyJpuysdWuwlhNZ5vHijN1iErU2SL1tzlSHSHOn9Zv/lCTA==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygm7wds-1
+	:mime-version:references:subject:to; s=pp1; bh=d4+5ClayPfVuhuTUZ
+	4eVdVBwRKQMbMVgyG5vPDdR1yo=; b=LfgKHGoNiKO7s0iiPqCpJ6i5XmvRjKCUR
+	1pnHgLu92QaVPCSFjWYBSP0wruWk0sTlaC8KtvhdakH5AURgFIEB8r86oMzoGiZ6
+	Twat5v51WThoEs6nbNq7HW6DCfN3BWxYJXRepbqvupetjqH5otxRZapZ5mJF3Wo0
+	oIGfQ8v2NCYjoUMmQsSGTr2yH4WMa06H5ACJS+orjikePir3RJ1CHX+uSTbaYqSF
+	EyAQ56sytDkKCpSaQnk2U52EzDCQL6xsofiGSaA39r3VZOvB0NLldimFyvwtkm8B
+	IE5VJ3H4Wmq9F6RVwCkT3fsLz+MqrqFMDkQV+2kFooSm0pwF9cOvQ==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpcqnd-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 08:36:17 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YJjR451760;
-	Mon, 14 Dec 2026 08:36:16 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhgkpm9d0-1
+	Mon, 14 Dec 2026 08:36:27 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YV4d2009454;
+	Mon, 14 Dec 2026 08:36:26 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjm5eh-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 08:36:16 +0000 (GMT)
+	Mon, 14 Dec 2026 08:36:26 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE8aFQD50397530
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE8aOcl5636856
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 08:36:15 GMT
+	Mon, 14 Dec 2026 08:36:25 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 77C5F58052;
-	Mon, 14 Dec 2026 08:36:15 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id B65DA5805A;
+	Mon, 14 Dec 2026 08:36:24 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9F40A58062;
-	Mon, 14 Dec 2026 08:36:07 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4269658056;
+	Mon, 14 Dec 2026 08:36:17 +0000 (GMT)
 Received: from li-4f5ba44c-27d4-11b2-a85c-a08f5b49eada.ibm.com.com (unknown [9.43.92.98])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 08:36:07 +0000 (GMT)
+	Mon, 14 Dec 2026 08:36:16 +0000 (GMT)
 From: Sourabh Jain <sourabhjain@linux.ibm.com>
 To: linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
         ritesh.list@gmail.com
@@ -73,9 +73,9 @@ Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
         venkat88@linux.ibm.com, stable@vger.kernel.org, haren@linux.ibm.com,
         kexec@lists.infradead.org, baoquan.he@linux.dev, pratyush@kernel.org,
         akpm@linux-foundation.org, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: [PATCH v4 2/4] powerpc/rtas: Add support for 64-bit RTAS
-Date: Mon, 14 Dec 2026 14:05:41 +0530
-Message-ID: <20261214083544.156366-3-sourabhjain@linux.ibm.com>
+Subject: [PATCH v4 3/4] powerpc/kdump: consider high crashkernel memory if enabled
+Date: Mon, 14 Dec 2026 14:05:42 +0530
+Message-ID: <20261214083544.156366-4-sourabhjain@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
 References: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
@@ -95,33 +95,31 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b1faa81 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+X-Proofpoint-GUID: jI68SgxR-G83ph6O86pigmAG3k5vL1vB
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b1faa8b cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=DK_zCW-mUeN1pVogSN8A:9
- a=O8hF6Hzn-FEA:10
-X-Proofpoint-ORIG-GUID: 1ZzNs2J_CTAUPWHZ4cNH5YaNs9Ea6mkh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzMyBTYWx0ZWRfX+rcNvx8jWnrU
- KcISL3Bp7edQ4z4gScByOUNAVEiNVIjlhtYP6RvbRCour/snPEXws61pk86GEHGtkNt6nMpAzko
- sniGlCaaM72IPN1wZbVGMQf4HwLran8=
-X-Proofpoint-GUID: iJYPO2kTzaxbhRkQ2mm9RtzCvyEwNeoC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzMyBTYWx0ZWRfX6TzmPyrnIB72
- flj32iWaN+A2x+3URb82hPuIHHLdZmDDau0IStkL6dT91SjKGMRlpgSXuaiXFgfa6h8AOLbrLbJ
- zQQxCel/+z2zFDKggLG7mb7baHex+RU4gKv043pWj3qDcSCAAOP6AZqmNph/McMb2WMvUTpA+/x
- cJz1Z72MgSs366p50kh/cMfoKDNWi5Sadp09TAHs+1wXs4MwOWhwFdRPyRQtHKWope60Xo2ozdd
- eed8hup/puku8NTDQ+6ULpWps8VZvqVyV5v0tAIEDce5PcdOWo8VXfHa2e2EmLnZxaxsjNCapVl
- 969eXIsqPG67Md2ZgyNYJeYeZCtoTOkSe6kmlTxrFgWB4byt0bhPxMHw8nUdVONhY+PrEH8mvMe
- cdoXIjcAxrAf9eh5egXavWR33NoRtLBIG3i/HSlsVaOLmPhMISthEtrCpOK2CWnTkapYquqPHs+
- whBjups968Y32dFvufg==
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=5drhEcaFPg1l9RF2bN8A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzMyBTYWx0ZWRfXw4Y7dEIL3f8c
+ jM1E/V/gQRm2dPy6AxOlpTlNorkXTNzFB3lekFnUr5YyQA3vPCf8D/7z982iXqCY1x/TwZI/t3Z
+ dv3VsmS607zKHlUujyeO2eOZWrS03pE=
+X-Proofpoint-ORIG-GUID: Uvhf18JN53Z_XZJH5Oh_E_LJS5rbyhYJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzMyBTYWx0ZWRfX+GhAVD5Mvrbs
+ nxbNGyRmgicW1S6+hm1rQmLjSF4D118IhJ3vlkSha6mpspM7HqmFBTlb9Bvhs18PNofvMBExSpT
+ pAgntz4wa8+36xu/gWNPEjAHMCjJKfJtG+6EWPAEiLUCW7YXKIe54wsPmOhIL9/f4m8KKXR8kcm
+ jdx7Cg3TfHiSZIvV8J6d9aPrqKNYYvktNNxc7A04uYVKJIdHQNRFiCI4ngvAXgGnEeTGoJAuZ+M
+ n1K/fQxmVUn+kPSD72mKf7IHbjiPYbMCbC5jRGWX6nS6lbco66WBAq/ExGcnxhie4EAptsKtr6G
+ e7PgK3gY3YYXqAZIQVaK6yGXNBQLhe7BhHQLux9JS2zX7n/2oO7Yh/zWMlyknAqmaqmbxl/X0uI
+ MT6QfvXINuEFnojitlitWX8k/C1bd7m3klMb1ScM/ECXQQdt0yz6nVN442s0BTOScrzRGctNXiK
+ 1G+jHnDOZc20MJNQXYA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140033
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140033
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
@@ -129,258 +127,107 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel currently uses 32-bit RTAS even when running in
-64-bit mode. This limits the kernel's ability to execute RTAS
-calls when loaded at addresses above the 4 GB boundary.
+The next patch adds high crashkernel reservation support on powerpc, so
+kdump setup is updated to handle high crashkernel while loading the kdump
+kernel.
 
-Upcoming patches in this series introduce support for split
-crashkernel memory reservation, allowing kdump kernels to be
-loaded at higher addresses, including above the 4 GB boundary.
-To support this, the kernel needs 64-bit RTAS support. The same
-requirement also applies to regular kernels loaded above the
-4 GB boundary.
+With high crashkernel reservation, the crashkernel is split into two
+regions: low crashkernel and high crashkernel. To ensure kdump loads
+properly with the split reservation, the following changes are made:
 
-The problem occurs because the kernel clears the SF bit in the
-MSR register (switching to 32-bit mode) before entering 32-bit
-RTAS. Consequently, RTAS treats the return address as a 32-bit
-value and cannot preserve its upper 32 bits. When the kernel is
-loaded above 4 GB, the return address gets truncated, preventing
-RTAS from returning to the correct kernel address and potentially
-resulting in an exception and kernel panic.
-
-Use 64-bit RTAS on systems where firmware advertises the
-"ibm,rtas-64-capable" property. This allows RTAS to preserve
-the full return address and return correctly to kernel addresses
-above 4 GB.
-
-The implementation includes:
-- Detect 64-bit RTAS support using the firmware-provided
-  "ibm,rtas-64-capable" property.
-- Instantiate 64-bit RTAS using "instantiate-rtas-64".
-- Pass RTAS arguments using a 64-bit argument structure and
-  convert return values back to the existing 32-bit format.
-- Set the SF bit in MSR when entering 64-bit RTAS.
-
-If 64-bit RTAS is not supported or initialization fails, the
-kernel falls back to 32-bit RTAS. High-address kdump kernels
-will be restricted in this case by upcoming patches.
+ - Load the kdump image in high memory if enabled
+ - Include both low and high crashkernel regions in usable memory
+   ranges for the kdump kernel
+ - Exclude both low and high crashkernel regions from crashkernel memory
+  to prevent them from being exported through /proc/vmcore
 
 Signed-off-by: Sourabh Jain <sourabhjain@linux.ibm.com>
 ---
- arch/powerpc/include/asm/rtas-types.h |  8 +++++
- arch/powerpc/include/asm/rtas.h       |  2 ++
- arch/powerpc/kernel/prom_init.c       | 17 ++++++++--
- arch/powerpc/kernel/rtas.c            | 48 +++++++++++++++++++++++++--
- arch/powerpc/kernel/rtas_entry.S      | 17 +++++++++-
- 5 files changed, 85 insertions(+), 7 deletions(-)
+ arch/powerpc/kexec/elf_64.c       | 10 +++++++---
+ arch/powerpc/kexec/file_load_64.c |  5 +++--
+ arch/powerpc/kexec/ranges.c       | 22 +++++++++++++++++-----
+ 3 files changed, 27 insertions(+), 10 deletions(-)
 
-diff --git a/arch/powerpc/include/asm/rtas-types.h b/arch/powerpc/include/asm/rtas-types.h
-index 5d40d187b965..8a54647a87f4 100644
---- a/arch/powerpc/include/asm/rtas-types.h
-+++ b/arch/powerpc/include/asm/rtas-types.h
-@@ -14,6 +14,14 @@ struct rtas_args {
- 	rtas_arg_t *rets;     /* Pointer to return values in args[]. */
- } __aligned(8);
- 
-+struct rtas_args_64 {
-+	__be64 token;
-+	__be64 nargs;
-+	__be64 nret;
-+	__be64 args[16];
-+	__be64 *rets;     /* Pointer to return values in args[]. */
-+} __aligned(8);
+diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
+index d9a466cd602e..d9a9a9c0cd85 100644
+--- a/arch/powerpc/kexec/elf_64.c
++++ b/arch/powerpc/kexec/elf_64.c
+@@ -52,9 +52,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
+ 	if (IS_ENABLED(CONFIG_CRASH_DUMP) && image->type == KEXEC_TYPE_CRASH) {
+ 		/* min & max buffer values for kdump case */
+ 		kbuf.buf_min = pbuf.buf_min = crashk_res.start;
+-		kbuf.buf_max = pbuf.buf_max =
+-				((crashk_res.end < ppc64_rma_size) ?
+-				 crashk_res.end : (ppc64_rma_size - 1));
 +
- struct rtas_t {
- 	unsigned long entry;		/* physical address pointer */
- 	unsigned long base;		/* physical address pointer */
-diff --git a/arch/powerpc/include/asm/rtas.h b/arch/powerpc/include/asm/rtas.h
-index d046bbd5017d..aaa4c3bc1d61 100644
---- a/arch/powerpc/include/asm/rtas.h
-+++ b/arch/powerpc/include/asm/rtas.h
-@@ -10,6 +10,8 @@
- #include <linux/time.h>
- #include <linux/cpumask.h>
- 
-+extern int rtas_64;
-+
- /*
-  * Definitions for talking to the RTAS on CHRP machines.
-  *
-diff --git a/arch/powerpc/kernel/prom_init.c b/arch/powerpc/kernel/prom_init.c
-index e8e071024da5..da3eb25f45f4 100644
---- a/arch/powerpc/kernel/prom_init.c
-+++ b/arch/powerpc/kernel/prom_init.c
-@@ -1865,6 +1865,7 @@ static void __init prom_instantiate_rtas(void)
- 	u32 base, entry = 0;
- 	__be32 val;
- 	u32 size = 0;
-+	u32 rtas_64 = 0;
- 
- 	prom_debug("prom_instantiate_rtas: start...\n");
- 
-@@ -1889,15 +1890,24 @@ static void __init prom_instantiate_rtas(void)
- 		return;
++		if (crashk_low_res.end)
++			kbuf.buf_max = pbuf.buf_max = crashk_res.end;
++		else
++			kbuf.buf_max = pbuf.buf_max =
++					((crashk_res.end < ppc64_rma_size) ?
++					crashk_res.end : (ppc64_rma_size - 1));
  	}
  
-+	/* Check for rtas 64-bit support */
-+	if (prom_getprop(rtas_node, "ibm,rtas-64-capable",
-+			 &val, sizeof(val)) != PROM_ERROR) {
-+		rtas_64 = 1;
-+		prom_debug("Node ibm,rtas-64-capable: %x\n", val);
-+	}
-+
- 	prom_printf("instantiating rtas at 0x%x...", base);
+ 	ret = kexec_elf_load(image, &ehdr, &elf_info, &kbuf, &kernel_load_addr);
+diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
+index bd80c5fb1b1f..4ccec2960fdf 100644
+--- a/arch/powerpc/kexec/file_load_64.c
++++ b/arch/powerpc/kexec/file_load_64.c
+@@ -727,6 +727,7 @@ int setup_new_fdt_ppc64(const struct kimage *image, void *fdt, struct crash_mem
+ 	int i, nr_ranges, ret;
  
-+	const char *method = rtas_64 ? "instantiate-rtas-64" : "instantiate-rtas";
-+
- 	if (call_prom_ret("call-method", 3, 2, &entry,
--			  ADDR("instantiate-rtas"),
--			  rtas_inst, base) != 0
--	    || entry == 0) {
-+			  ADDR(method), rtas_inst, base) != 0 ||
-+			  entry == 0) {
- 		prom_printf(" failed\n");
- 		return;
- 	}
-+
- 	prom_printf(" done\n");
+ #ifdef CONFIG_CRASH_DUMP
++	uint64_t crashk_start;
+ 	/*
+ 	 * Restrict memory usage for kdump kernel by setting up
+ 	 * usable memory ranges and memory reserve map.
+@@ -746,8 +747,8 @@ int setup_new_fdt_ppc64(const struct kimage *image, void *fdt, struct crash_mem
+ 		 * Ensure we don't touch crashed kernel's memory except the
+ 		 * first 64K of RAM, which will be backed up.
+ 		 */
+-		ret = fdt_add_mem_rsv(fdt, BACKUP_SRC_END + 1,
+-				      crashk_res.start - BACKUP_SRC_SIZE);
++		crashk_start = crashk_low_res.end ? crashk_low_res.start : crashk_res.start;
++		ret = fdt_add_mem_rsv(fdt, BACKUP_SRC_END + 1, crashk_start - BACKUP_SRC_SIZE);
+ 		if (ret) {
+ 			pr_err("Error reserving crash memory: %s\n",
+ 			       fdt_strerror(ret));
+diff --git a/arch/powerpc/kexec/ranges.c b/arch/powerpc/kexec/ranges.c
+index 539061d14a77..b01e314c19ee 100644
+--- a/arch/powerpc/kexec/ranges.c
++++ b/arch/powerpc/kexec/ranges.c
+@@ -517,14 +517,26 @@ int get_usable_memory_ranges(struct crash_mem **mem_ranges)
  
- 	reserve_mem(base, size);
-@@ -1917,6 +1927,7 @@ static void __init prom_instantiate_rtas(void)
- 	prom_debug("rtas base     = 0x%x\n", base);
- 	prom_debug("rtas entry    = 0x%x\n", entry);
- 	prom_debug("rtas size     = 0x%x\n", size);
-+	prom_debug("rtas 64-bit   = 0x%x\n", rtas_64);
- 
- 	prom_debug("prom_instantiate_rtas: end...\n");
- }
-diff --git a/arch/powerpc/kernel/rtas.c b/arch/powerpc/kernel/rtas.c
-index 8d81c1e7a8db..9d56c503c9e5 100644
---- a/arch/powerpc/kernel/rtas.c
-+++ b/arch/powerpc/kernel/rtas.c
-@@ -45,6 +45,8 @@
- #include <asm/trace.h>
- #include <asm/udbg.h>
- 
-+int rtas_64;
-+
- struct rtas_filter {
- 	/* Indexes into the args buffer, -1 if not used */
- 	const int buf_idx1;
-@@ -569,6 +571,7 @@ static struct rtas_function rtas_function_table[] __ro_after_init = {
-  */
- static DEFINE_RAW_SPINLOCK(rtas_lock);
- static struct rtas_args rtas_args;
-+static struct rtas_args_64 rtas_args_64;
- 
- /**
-  * rtas_function_token() - RTAS function token lookup.
-@@ -690,13 +693,48 @@ static const struct rtas_function *rtas_token_to_function(s32 token)
- 	return NULL;
- }
- 
-+static void populate_rtas_args_64(struct rtas_args *args)
-+{
-+	int i;
-+
-+	rtas_args_64.token = cpu_to_be64((s64)(s32)be32_to_cpu(args->token));
-+	rtas_args_64.nargs = cpu_to_be64((s64)(s32)be32_to_cpu(args->nargs));
-+	rtas_args_64.nret  = cpu_to_be64((s64)(s32)be32_to_cpu(args->nret));
-+	rtas_args_64.rets  = &rtas_args_64.args[be32_to_cpu(args->nargs)];
-+
-+	for (i = 0; i < be32_to_cpu(args->nargs); ++i)
-+		rtas_args_64.args[i] = cpu_to_be64((s64)(s32)be32_to_cpu(args->args[i]));
-+
-+	for (i = 0; i < be32_to_cpu(args->nret); ++i)
-+		rtas_args_64.rets[i] = 0;
-+}
-+
-+static void rtas_args_copy_64_32(struct rtas_args *args)
-+{
-+	int i;
-+
-+	for (i = 0; i < (s32)be64_to_cpu(rtas_args_64.nret); ++i)
-+		args->rets[i] = cpu_to_be32((s32)be64_to_cpu(rtas_args_64.rets[i]));
-+}
-+
- /* This is here deliberately so it's only used in this file */
- void enter_rtas(unsigned long);
- 
-+static void _do_enter_rtas_64(struct rtas_args *args)
-+{
-+	populate_rtas_args_64(args);
-+	enter_rtas(__pa(&rtas_args_64));
-+	rtas_args_copy_64_32(args);
-+}
-+
- static void __do_enter_rtas(struct rtas_args *args)
- {
--	enter_rtas(__pa(args));
--	srr_regs_clobbered(); /* rtas uses SRRs, invalidate */
-+	if (rtas_64)
-+		_do_enter_rtas_64(args);
-+	else
-+		enter_rtas(__pa(args));
-+
-+	srr_regs_clobbered();
- }
- 
- static void __do_enter_rtas_trace(struct rtas_args *args)
-@@ -2078,7 +2116,7 @@ void __init rtas_initialize(void)
- int __init early_init_dt_scan_rtas(unsigned long node,
- 		const char *uname, int depth, void *data)
- {
--	const u32 *basep, *entryp, *sizep;
-+	const u32 *basep, *entryp, *sizep, *val;
- 
- 	if (depth != 1 || strcmp(uname, "rtas") != 0)
- 		return 0;
-@@ -2086,6 +2124,10 @@ int __init early_init_dt_scan_rtas(unsigned long node,
- 	basep  = of_get_flat_dt_prop(node, "linux,rtas-base", NULL);
- 	entryp = of_get_flat_dt_prop(node, "linux,rtas-entry", NULL);
- 	sizep  = of_get_flat_dt_prop(node, "rtas-size", NULL);
-+	val    = of_get_flat_dt_prop(node, "ibm,rtas-64-capable", NULL);
-+
-+	if (val && *val)
-+		rtas_64 = 1;
- 
- #ifdef CONFIG_PPC64
- 	/* need this feature to decide the crashkernel offset */
-diff --git a/arch/powerpc/kernel/rtas_entry.S b/arch/powerpc/kernel/rtas_entry.S
-index 6ce95ddadbcd..df776f0103c9 100644
---- a/arch/powerpc/kernel/rtas_entry.S
-+++ b/arch/powerpc/kernel/rtas_entry.S
-@@ -54,6 +54,10 @@ _ASM_NOKPROBE_SYMBOL(enter_rtas)
- /*
-  * 32-bit rtas on 64-bit machines has the additional problem that RTAS may
-  * not preserve the upper parts of registers it uses.
-+ *
-+ * Note: In 64-bit RTAS, the SF bit is set so that RTAS can return
-+ * correctly if the return address is above 4 GB. Everything else
-+ * works the same as in 32-bit RTAS.
-  */
- _GLOBAL(enter_rtas)
- 	mflr	r0
-@@ -113,7 +117,18 @@ __enter_rtas:
- 	 * from the saved MSR value and insert into the value RTAS will use.
+ 	/*
+ 	 * Early boot failure observed on guests when low memory (first memory
+-	 * block?) is not added to usable memory. So, add [0, crashk_res.end]
+-	 * instead of [crashk_res.start, crashk_res.end] to workaround it.
++	 * block?) is not added to usable memory. So, add [0, crashk_low_res.end]
++	 * if a low crash kernel region is reserved, followed by
++	 * [crashk_res.start, crashk_res.end]. Otherwise, add [0, crashk_res.end].
+ 	 * Also, crashed kernel's memory must be added to reserve map to
+ 	 * avoid kdump kernel from using it.
  	 */
- 	extrdi	r0, r6, 1, 63 - MSR_HV_LG
--	LOAD_REG_IMMEDIATE(r6, MSR_ME | MSR_RI)
+-	ret = add_mem_range(mem_ranges, 0, crashk_res.end + 1);
+-	if (ret)
+-		goto out;
++	if (crashk_low_res.end) {
++		ret = add_mem_range(mem_ranges, 0, crashk_low_res.end + 1);
++		if (ret)
++			goto out;
 +
-+	LOAD_REG_ADDR(r7, rtas_64)	/* Load the address rtas_64 into r7 */
-+	ld      r8, 0(r7)               /* Load the value of rtas_64 from memory into r8 */
-+	cmpdi   r8, 0                   /* Compare r8 with 0 (check if rtas_64 is zero) */
-+	beq     no_sf_bit               /* Branch to no_sf_bit if rtas_64 is zero */
-+	LOAD_REG_IMMEDIATE(r6, MSR_ME | MSR_RI | MSR_SF)	/* r6 = ME|RI|SF */
-+	b       continue
-+
-+no_sf_bit:
-+	LOAD_REG_IMMEDIATE(r6, MSR_ME | MSR_RI)		/* r6 = ME|RI (NO SF bit in MSR) */
-+
-+continue:
- 	insrdi	r6, r0, 1, 63 - MSR_HV_LG
++		ret = add_mem_range(mem_ranges, crashk_res.start,
++				    crashk_res.end - crashk_res.start + 1);
++		if (ret)
++			goto out;
++	} else {
++		ret = add_mem_range(mem_ranges, 0, crashk_res.end + 1);
++		if (ret)
++			goto out;
++	}
  
- 	li      r0,0
+ 	for (i = 0; i < crashk_cma_cnt; i++) {
+ 		ret = add_mem_range(mem_ranges, crashk_cma_ranges[i].start,
 -- 
 2.56.1
 
