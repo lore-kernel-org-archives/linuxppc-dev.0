@@ -2,93 +2,62 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA36F606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 09:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7ADD606A329
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 10:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=WNc1k/iw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVPQCPB0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jq7ny1Sm7z3cNB;
-	Wed, 16 Dec 2026 20:26:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1330"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797413174;
-	cv=none; b=AtJN5hkQwiq312cmdU5Xnz1T0WRjJXDCgtNh3Y7NPHfKaGL19R63uM106zuKexS56hczhbPCSyY34BWoJ1T3FJPb1ZO+AJA/6uTBF2nMKpTxJ05dkvQM+DJ7OuTfgSJrQ+a54p/x1pPa9ye9JTPJH2EgrU32fxaklaP/UYFXseSkZP0A51/JpYN6PYTljJXGJhL+di43WmgTJLDGnBIJLDVOVulQSdxbjzrEQT2NOLGF0z5NKmTHRkpSR34YddkYR6qF6JeuY8/KzgrHfHCUqhPD6793JpaF7sBB14dlGxD8dK7rx200MHc/9ti4+YxEdblAzpxtrD77gxVHD4b3wg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jq98719W9z3cdB;
+	Wed, 16 Dec 2026 21:27:03 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797416823;
+	cv=none; b=OhkcUEjj3AG1h2wZZrEYgGdzbVKgr5kH24cUsZqR39qH+xzkAzYNm4eun7AUFpu8Wu3149Qf53NVQoUOYLgmJvAYe1IE3T+jqBKxdTwEG+jf0DUZnCfQG8Nmv1rZUxr4pkhVmG9nvze2t1L9+gLzmhI2RnP8hadpn/dzk95TUAVO47cZViiSZCmU2ZKq01r48/UAFHjkox44A/M4jHSd28HMXvJKUbgK/3kzUS37Yj1xF+4Xvd6XaLZr1rGm+3PNtufVNWddviTbc49x0jHEbVjeTQKHiXfi2cv8GIzIHh3aIvFNdEW6uXVK8kT3mBlZfImhiVEPKYtzwpIP5Zjcpg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797413174; c=relaxed/relaxed;
-	bh=/Hcy8oZRTgPiRKI3UXSCJmLYQdIjpYYzp8byuJRR8Kw=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=hsKHLHHeUf6Pkskj+YWbDe4gPMVeeKBHO64d8yNnvukKx9b8wH3ZBuygBwXJ1D0dJB3aXEDTx6bBkBM4HYnR4nHAgShvej4in0fLfy4G5MaVTOoQ7xpgsjkj1n0PajHrSabh9SCiYyoUBaAHzT38gkxtFjNIk0ipTkSwZYx/BFXPtP09Oz7ymwkeRCxL/PoV5E+6sBuJ4L9WMH0rtDPWpWqnKYmflDoLr+1ueQJi6xrcxoHxjeqZHtPKDApq1BKN2wPu0SEx/rhxWFKxI7CNrzKFQrzzpmZ2Qq6Czk9K354Vj2JQ8zBOfP3ummB/R+UGNk3S1q7vaNKEIzHLMkQCcA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=WNc1k/iw; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+	t=1797416823; c=relaxed/relaxed;
+	bh=59/IpzVdyvVVl8IHmFNZB2tss6WkcGRCReFOe7wGg0I=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=Q+q5zG6dChDSyE6Q5LltxeVNzCNYQlB9pEk2Wc9CyMbDZ4E+RmfmkMKcPCKu7XsaO8yt/T36w78rI2IJ0GDqOCXGF9rOyRM6PTFo+aDnAEMEHgPqR3kfJmR1GmCH4UvykzDlCrL9GSDFyNhp7SB2PZTQq1sN3yVqSPq/aIhf8NJJj/rRE83YLIe+VZQRvqEnNP/V0VdOjScvEFsovPHgDKLp06g7uzi1V+4iu9hy/O4vLLq3pjR1bx6mIRRuZr4HieMHaFYh7jZPo6UgccRV/lyvKUDp+FLlnUfAb/qlFV6hO/JxM4eg4h/47xDYQbL8+kgaSwS2j8xiiKGDkYlcVQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVPQCPB0; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=WNc1k/iw;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVPQCPB0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x1330.google.com (mail-dy1-x1330.google.com [IPv6:2607:f8b0:4864:20::1330])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq7nx00bHz3cN4
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 20:26:12 +1100 (AEDT)
-Received: by mail-dy1-x1330.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4118295eec.0
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 01:26:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797413170; x=1798017970; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Hcy8oZRTgPiRKI3UXSCJmLYQdIjpYYzp8byuJRR8Kw=;
-        b=WNc1k/iwmheIuUWvOcIf8Xy8/0/5FJf4hSYjqkapHLnwpAXDcw6S62TiOI+T8vt1bv
-         D/o+41ABweOafHvogsfDn4EiasNVRRDWA5Ma0lkCNNu5hm4NaqAWWDi2r1v/KvCoqZRj
-         sdxUj+BPkx/3pI0r63lUyBpm56rlFwI0vdVLpaAMXxzPn1B9AZPR3EFl6cmM9Wpz9JI7
-         YnksXskMtx1h5O0iNK34zR1yT6r0GVZjyFuRC2QSthsV/mEaZFuPttkfttsbD3+JlcpB
-         PlfS1Zsx4Yhvsj5KuFpTsjLjyLOusrEZ0wlj6QihdTsb8TjNtPpLaIuxuIC2eQrwNfGx
-         WzXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413170; x=1798017970;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Hcy8oZRTgPiRKI3UXSCJmLYQdIjpYYzp8byuJRR8Kw=;
-        b=I+jlZC6CFji7RPiK1lN6gZCpvFgdoJsWLWqTmSuVtNc6Rhctkrb/7DAPb7Gmn+KxJv
-         IcM4fsqnmX3k2U3aVNDIk8UuwdRcBTwaTzLyxSg4rMiuYi6p8aohnnkEhFUSdcUZG31J
-         kfxkFeA2gntwG4+dmZODKfbp4rQJnGB0PqaAZGltShRl9qx5wc7KccBqs0pDTH5LFlvu
-         8aoMp6MqZdrAmkxgzwCwlsJj55vMqexovTyV7QLg4KM4kEXD/X/C/beTWdQ9MpeTv+uf
-         e9QbP6KFK8gKuytnLIBEthkTb+HtPN3SsloFvNY+TsL05tuXuT34TvIjpQWoJ+0DtgBZ
-         FZeA==
-X-Forwarded-Encrypted: i=1; AL+hErE04enMCF61gioFeVktEhk0aTMCOg1qDZcLX+LpMJ7NZ4i4PZ3TJzR192lA+Fd3zdkfWfEyzCOIBSL72Fw=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEsve01wirPskUW3gG4ahZ8ZPopq7AmZq0XeyM1CvRjDJO/rtEH
-	hvwLxfZ1LeiDsTc+tzEMeQIxu6jOWCoHEQxJ8RC9gCAGdXGYS7WP/z167oUNYjtfSE4=
-X-Gm-Gg: AZFdTZdam7pIznRlYTHWtLZaLPpkPrBilpk8DiQHLuDygrazjCzIDswXOe0v4mGhAXP
-	nxz3UmQc0vBS8sFtvbJiH2x4OnZ1dvfOiVVlsq1fCWTVOjXzm0c1qwDka38yxpo49o10AEVTm7N
-	SUrPmSzlD/vkRTkHob3+nlIQivGyhsruw8BzvJYUUG2P2fCraLRWaTju+EosbdHhiiKy0t1jiiM
-	3dpei6neat/Ze+BoXqV1MxEpqshru17OAm3GW99RRnkbNjcJ/vy0+gOuq9KugeyMOm29j8QdQur
-	NvlXWZ+Ut9xQfH+lp7jp+ei89uc1Z+WH8bNmw8N1iewGwrbeARUK89+NrXWURKB6CPCgLhPiJJt
-	2vpqiOFMllZPnt1pDU59jlIlb2vRqyS0tsKcj00gK2iEsAOsz69r1J/G/PaGL3IsChf6wlBQzQn
-	nalLjaOL8vohhfzdRp9umFlcUQDLJXXkb/fABuMSax1wqzNnTopPtTQVEt65MEuR9/g7oFSccNP
-	uU1JPvpqp+QGeiAPc7q4EdD0MM0hgJnTBny3Bxu9EtATuQ3bLjY4g0eVOG289sUrhCgWpq/C1AK
-	XVLeoYvvB/rdnPe7U1jU0rINFCtA4bbjkCQvPWdeyiLqqjIA5cVZJf4YkTVk+F8ODqkbyXaqRBi
-	TLOzfJs7wMnR15U8UMtgUgMyNJo/fRlkG0IZLhCTRFfih6T6vs656fTLeM9Jc4jriZV4LluCbJX
-	+8x/76A3sbc49mBEo=
-X-Received: by 2002:a05:693c:2d8a:b0:387:4cfc:7ea0 with SMTP id 5a478bee46e88-38a57464adbmr2049285eec.2.1797413169764;
-        Wed, 16 Dec 2026 01:26:09 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-90fa-ce94-a96a-7eec.sta.dodo.net.au. [2403:4800:34cf:9200:90fa:ce94:a96a:7eec])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm10497759eec.28.2026.12.16.01.26.06
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 01:26:09 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: amd-gfx@lists.freedesktop.org
-Cc: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	dri-devel@lists.freedesktop.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/amdgpu: don't unload MP1 at shutdown on PowerNV before SMU 13
-Date: Wed, 16 Dec 2026 20:26:00 +1100
-Message-ID: <20261216092600.76067-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261215233933.51378-1-8@tle.id.au>
-References: <20261215233933.51378-1-8@tle.id.au>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq9863Q3Xz3cMc
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 21:27:02 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 20EF1403D9;
+	Wed, 16 Dec 2026 10:27:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0E11F00936;
+	Wed, 16 Dec 2026 10:26:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797416820;
+	bh=59/IpzVdyvVVl8IHmFNZB2tss6WkcGRCReFOe7wGg0I=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fVPQCPB02yG3tDbcvXAZA5Ur9/DbJuP68i1HDepSshvBhZ/BKRdl5mXAnNYOeYh8T
+	 P21u6c9NWZpOhOWpsxj/i8j5tSThcEmC5IMCmDQZ4mQT2dU6sgYQg6dN2omqH+lmyS
+	 wOS7de1QFvTibFUldeOEMpzJDQyVmtPdvmgAiFv2Ky4E3wSwTug/BHl8fpQ/sLDQXC
+	 0du/gwfEy33qjcLAqBOaPn7ddqGTC0bxU2CpJpzb68vvJY5lbCN8XOFq3bVrFWVhZx
+	 ylK57J7gRqKSdV1kD6Y2+jmRF+LaMGw+Hy77McXBxO0mLCfRPv+ZPiv/SQcj1qre+Z
+	 Rw7QkBJ/I3akg==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Shengjiu Wang <shengjiu.wang@gmail.com>, 
+ Xiubo Li <Xiubo.Lee@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
+ Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org
+In-Reply-To: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
+References: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
+Subject: Re: [PATCH 0/2] ASoC: fsl-asoc-card: add MR-NAVQ95 support
+Message-Id: <179734272710.5619.9228932015360271364.b4-ty@b4>
+Date: Tue, 15 Dec 2026 13:52:07 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -102,60 +71,66 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1668; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=FAWvWFjq0b1dTt7jK2mKnGP57L4UpRkm5Z+3lMoH2oM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV0gv0/d/qadv5Zl2taEmQUL8V3F/7gtcz3TlWX+DZj
+ f7NU393lLIwiHExyIopssRlcb+sL3m9hu/gwjaYOaxMIEMYuDgFYCIhhxj+ynoGpV/hDWwMZ2T7
+ pfCiuzjf2fTr3l8RnJdPuK3qDWJQYPgrPjuuWPPKOvMVO8vlzKu2/NwZsPxwZXPSidwZ4ac3LH3
+ GDAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A new data point, which qualifies one statement in the commit message:
+On Tue, 15 Dec 2026 12:58:09 +0200, Laurentiu Mihalcea wrote:
+> ASoC: fsl-asoc-card: add MR-NAVQ95 support
+> 
+> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+> 
+> This series adds support for the MR-NAVQ95 WM8962 codec integration in the
+> FSL sound card. The codec's XTI/MCLK pin is tied to an external XTAL (as
+> opposed to the SoC's SAI MCLK pin, which is what you'd normally see on the
+> EVK boards), which is why we need to change the PLL ID in the sound card
+> and why we also need a new compatible string.
+> 
+> [...]
 
-> Resetting the slot afterwards is not an alternative. With the GPU in the
-> failed state, an EEH recovery of its slot completes, but the reset on
-> init then fails with the SMU not responding at all.
+Applied to
 
-That holds for a reset done after the failed probe. A reset done before
-the next kernel's driver touches the GPU does recover it.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Tested on the same machine and card, stock 7.3.8, bare metal:
+Thanks!
 
- - Normal reboot with amdgpu bound, so PrepareMp1ForUnload is sent.
- - Next boot with rd.driver.blacklist=amdgpu modprobe.blacklist=amdgpu.
-   The GPU still has the previous kernel's state (command register 0544,
-   BAR 0 at 8GB), so nothing has reset it.
- - Reset the bus below the card's downstream port:
-     echo 1 > /sys/bus/pci/devices/0000:02:00.0/reset_subordinate
- - modprobe amdgpu:
+[1/2] ASoC: dt-bindings: add MR-NAVQ95 WM8962 compatible string
+      https://git.kernel.org/broonie/sound/c/b15aeb325e02
+[2/2] ASoC: fsl-asoc-card: handle MR-NAVQ95 quirk
+      https://git.kernel.org/broonie/sound/c/74082fff3795
 
-  amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
-  amdgpu 0000:03:00.0: GPU posting now...
-  amdgpu 0000:03:00.0: SMU is initialized successfully!
-  [drm] Initialized amdgpu 3.64.0 for 0000:03:00.0 on minor 1
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-(0544 here is only the PCI core restoring the saved config space after
-the reset.) The driver posts the card and does not attempt a MODE1
-reset. The same sequence without the bus reset gives the failure in the
-commit message: I reproduced that again earlier the same evening.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-So the difference from my earlier EEH test is the order: there the driver
-had already tried MODE1 and PSP resets on the unloaded SMU before the
-slot was reset.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-I first noticed this with the card passed through to a KVM guest with
-vfio-pci, where a guest reboot works because VFIO resets the bus between
-the two kernels.
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-This suggests a second way to fix it: have the platform reset the GPU
-before the next kernel probes it, at shutdown or early in boot on
-PowerNV, and leave amdgpu_pci_shutdown() alone. I have only done the
-reset by hand, as above.
+Thanks,
+Mark
 
-I can pursue either. Skipping the unload is small and contained in the
-driver. A platform reset would not depend on the SMU version, and would
-cover kexec too. I would be grateful for a steer on which you prefer
-before I send a v3. If it is this patch, v3 will leave the unload in
-place for only MP1 13.0.0, 13.0.7, 13.0.10, 14.0.2 and 14.0.3, as the
-Sashiko review of v2 asked.
 
