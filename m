@@ -2,62 +2,68 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2A1606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 03:07:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE43E606A68E
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 04:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmbBWZ0Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ata+2UPP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpMRm0XChz30NF;
-	Tue, 15 Dec 2026 14:07:48 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797304067;
-	cv=none; b=f9FhdHemHVrNQRtFRtYBgISoVtHZ0nlevqBgH9L6HRDm9SpK0tYd+2j57Lpj5KHwZQtm259nV/T8qRASLS9fjOQalgosrHMlbT73FxElxXYC0f6cJYXbk1lHVNr18x2zsRPBeSjvT3qFJWgprDDgm2ETfj62/sVafGdc/yI+1d+beljNbhvnsycmFJeZxcMpOUzEFihKaP9v+dEJMPBUIYqqZHJ66h3adUZ2p2ceLt8Ou2NH1ZRHB9l8h91eVXkrl9ymAwdnQWmugecMD7J3N6BOHpiS9P4wECVwbzmuapzyLPoI2dAui1pZvYwLWPt+sR6goxl1vNkF1dfukbhnnw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpNwP0CWgz30NF;
+	Tue, 15 Dec 2026 15:14:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797308052;
+	cv=none; b=C0dhYmjjfj+QxQfHwDBoUWmD8/YtXujfX8gkQlLtQA230XpdH9tf4BWe1ZJbMD29F7x5oS522LUlkF3WeymR1xnnYFkWgbPSRGkfXtAay6/C5qqFs9MysXUSgiiaVebjsPndDfzABoqBMG9c55GItApCzZ0jczQzayBHqv7PLZTTZgVHaB2BlcpNS+ciEDDlxprQZIwBlmTuieXMhMBX2lQ3C4Q2/Dtms/F/atzyUY2M02KEwqmfIh1B+ssFvIeobCmL7EjwFPH8tkyswZiAK6BPV4DMm56pzENf0BXN2HSgwKHgA+7iGfbxPfEWeOV/OHjudghzXUga2wQPe7i84g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797304067; c=relaxed/relaxed;
-	bh=jDyeNzdPqQ6Fd07kzYT/+b17M/WjmGfeYg8fzLjR9cE=;
-	h=To:Cc:Subject:From:In-Reply-To:Message-ID:References:Date:
-	 MIME-Version:Content-Type; b=DRpQb1dB70QiaKj/arnuD51ZFtvik1aZ7rsCtn+Cw+tQdV/Q5RP4Z8TATKuVxfTWeLYFXsLs7TyJwG+xnBAsBlxf/ZIW09CmVhGhyIocZ1jnCzAj0eDtirqtXCzGThUNg49bcKsgh9RrFWU41i3rZUOyZtYm+GESjebrEfee1M0m8/2juWH9XDgVdmWVg4IwIQM8LdlgSKpIa7pPzSqec27leYdO7TxB+n7myZFyNI9+smt0AYHhjWRUwwNq3ndAtvfNFmxqizveJq8tR4g2aPcJ3m4DqNApEFiMOTlu6/+Sa9OiCRyduNIUpTO5QOPpx40XZNE7KnXNYu6D5kBKVQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmbBWZ0Q; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mkp@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797308052; c=relaxed/relaxed;
+	bh=erH7IIloAb8befQWNNT71alyfsRoFN3aGbgNTy8FIAM=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=E6V1J+rW5l9f+ad8PpZT/AMIYjzjNUGB9BLqHFNRzqmNLMVMvM68/OS7z6cM8y9EvKNVpm+bceRbuElAN5AMoPGpxJMx341Uh1Ws2We/oykuWOf13tL5UP9aIAvggAMHLM4ooaPVsf+FHrktfxw2nof4szybIGyy7yu1CYQTsq+oQo+ZTB8AvsmrvVbb2aUm9fO2Ofk+DPbXKxTy82jfTcpeyBIgJpAb7kBvC9Ma4HW/0XXeEuvqXSr0UF2MFA29Mgk5Obk6p7Qyh4ErqYFhA3Du+mRqb0fl+UvjMLdSamrOEpm7n3+JUg1dm2oBIXRbwyrrToRhRoTRBHtV1uX2/w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ata+2UPP; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=mkp@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmbBWZ0Q;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ata+2UPP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=mkp@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=mkp@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpMRl2bQGz2xlh
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 14:07:47 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpNwN0mdkz30DY
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 15:14:12 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 425B260F39;
-	Tue, 15 Dec 2026 03:07:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA9C51F00936;
-	Tue, 15 Dec 2026 03:07:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5F4D840B34;
+	Tue, 15 Dec 2026 04:14:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22831F01565;
+	Tue, 15 Dec 2026 04:14:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304064;
-	bh=jDyeNzdPqQ6Fd07kzYT/+b17M/WjmGfeYg8fzLjR9cE=;
-	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=DmbBWZ0QtxiUMj9KeSv4y7i9iCrNa6J3XJL8m+JVRpBvFmPJ2Dh6nj+lagOu8n0I3
-	 QXbELa72KUGl5V85kLqPUbHtqg4q3msGdy5Zl7GeFVJYSqCXXD23brTEaCTOUbcLs0
-	 hdUvVe27Lt48Jkqp1m7U/UrEROPyei9D8lthp4o8g0BZYje8xOZ3K8w3vKt0SoeFjG
-	 jkr7UqjDO7B5ercBttD9WjX0ni+lia97TMROoYLT7SZgEi4oitWnlqNMhi+O+UynsO
-	 RMOcrS1HkZ/lqC/vwQWJIyNHyYVBzmX3LLR1GtbkHvIaqKWIjF83dt8toM5DhTpCMj
-	 JQRoGpdjnHTEg==
-To: Raman Singh <raman13@linux.ibm.com>
-Cc: Tyrel Datwyler <tyreld@linux.ibm.com>,  "James E . J . Bottomley"
- <James.Bottomley@HansenPartnership.com>,  "Martin K . Petersen"
- <mkp@kernel.org>,  linux-scsi@vger.kernel.org,  Madhavan Srinivasan
- <maddy@linux.ibm.com>,  Michael Ellerman <mpe@ellerman.id.au>,  Nicholas
- Piggin <npiggin@gmail.com>,  Christophe Leroy <chleroy@kernel.org>,
-  Ritesh Harjani <ritesh.list@gmail.com>,  Shrikanth Hegde
- <sshegde@linux.ibm.com>,  linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH] scsi: ibmvfc: restrict trace attribute to root
-From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261209114744.281053-1-raman13@linux.ibm.com>
-Message-ID: <yq1wlpb6y2y.fsf@mail.kernel.org>
-References: <20261209114744.281053-1-raman13@linux.ibm.com>
-Date: Mon, 14 Dec 2026 22:07:42 -0500
+	s=k20260515; t=1797308049;
+	bh=erH7IIloAb8befQWNNT71alyfsRoFN3aGbgNTy8FIAM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ata+2UPPWNrB6SdjpthP5kjV2f16fUpQEowZKtsRnQdyP6jlkwPoQC8EEaXQYytKW
+	 iQQzzKRyFjYfqsJJC3yo5UWGd9BZiVZVB5lDBPQHlARQwi6k3rj+CkVddAv2yGByAU
+	 9Uc5IHSM5f9TKrYGRRqmBW3DPI2178hHpYCzo/zt/vZzdpefdQR6+Kj9MTZVjLONhG
+	 cqBh6Jh7pIdpaC5feaRhq/GIxI4vECiMfpVPGWjc7GgqpB+Vi3lShwxIOA9AFnzE2w
+	 vyqOq/SF2uLurBKzPQkrW/ODXoNjnoMHng3626XkN6JlfoTseaPKCFkMLBiGjVErqL
+	 GGQjWNbL+WXQw==
+From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Tyrel Datwyler <tyreld@linux.ibm.com>,
+	Brian King <brking@linux.vnet.ibm.com>,
+	Brian King <brking@linux.ibm.com>,
+	Dave Marquardt <davemarq@linux.ibm.com>
+Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v21 00/13] scsi: ibmvfc: make ibmvfc support FPIN messages
+Date: Mon, 14 Dec 2026 23:13:49 -0500
+Message-ID: <179730176518.1442515.1777196518807820075.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -71,22 +77,57 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, 02 Dec 2026 11:28:54 -0600, Dave Marquardt wrote:
 
-Raman,
+> This patch series adds FPIN (fabric performance impact notification)
+> support to the ibmvfc (IBM Virtual Fibre Channel) driver. This comes
+> in three flavors:
+> 
+> - basic, to recognize existing FPIN messages from the virtual I/O
+>   server (VIOS) (patch 6)
+> - full, supporting additional FPIN information and using its own
+>   asynchronous sub-queue and interrupt (patches 8-12)
+> - extended, supporting FC-LS-5 (patch 13)
+> 
+> [...]
 
-> The ibmvfc driver exposes its internal trace buffer through the sysfs
-> binary attribute /sys/class/scsi_host/host*/trace. The attribute is
-> created with mode S_IRUGO (0444), so any local user can read it.
+Applied to 7.5/scsi-queue, thanks!
 
-Applied to 7.5/scsi-staging, thanks!
+[01/13] scsi: ibmvfc: fix IRQ leak and guard deregister on channel reg failure
+        https://git.kernel.org/mkp/scsi/c/2144ffd13822
+[02/13] scsi: ibmvfc: fix potential clobbering of rc after failed irq setup
+        https://git.kernel.org/mkp/scsi/c/782e07579d78
+[03/13] scsi: ibmvfc: fix potential NULL pointer dereference on failed queue allocation
+        https://git.kernel.org/mkp/scsi/c/c762968fbba6
+[04/13] scsi: ibmvfc: fix stale rc and IRQ mapping leak in ibmvfc_register_channel()
+        https://git.kernel.org/mkp/scsi/c/1962e80246ad
+[05/13] scsi: ibmvfc: fix resource leaks on partial queue allocation failure
+        https://git.kernel.org/mkp/scsi/c/19f958f5a2b5
+[06/13] scsi: ibmvfc: add basic FPIN support
+        https://git.kernel.org/mkp/scsi/c/00a5c93d9660
+[07/13] scsi: ibmvfc: add NOOP command support
+        https://git.kernel.org/mkp/scsi/c/2bf55056fe26
+[08/13] scsi: ibmvfc: add FPIN extended flag and async sub-CRQ queue handle
+        https://git.kernel.org/mkp/scsi/c/f65a480442c4
+[09/13] scsi: ibmvfc: extend async event handlers for async sub-CRQ events
+        https://git.kernel.org/mkp/scsi/c/247a0efc1cd9
+[10/13] scsi: ibmvfc: add interrupt routine for asynchronous sub CRQ
+        https://git.kernel.org/mkp/scsi/c/2d29dc2f37c9
+[11/13] scsi: ibmvfc: extend channel registration for async sub-CRQ
+        https://git.kernel.org/mkp/scsi/c/91c51cc60bd8
+[12/13] scsi: ibmvfc: register and use asynchronous sub CRQ for events
+        https://git.kernel.org/mkp/scsi/c/d0bc9a4bea0a
+[13/13] scsi: ibmvfc: handle extended FPIN events
+        https://git.kernel.org/mkp/scsi/c/e7ede6d693b3
 
 -- 
 Martin K. Petersen
