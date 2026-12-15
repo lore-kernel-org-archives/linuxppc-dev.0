@@ -2,68 +2,68 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3A7606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E900606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oImGhSrT
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ek8GM8iq
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jprRl2KFxz3dJn;
-	Wed, 16 Dec 2026 08:54:27 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.161.72
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797371667;
-	cv=none; b=jV5dqkL8GZszAfRqA/7Xak3o4goKwQ5PvYDodKU724mrBv7rFy4bnv9lRDI9+3A7Dr6Z8fj7YbIGJq7XRrNX/uZ6K0sLDnfR+bhNkk2OBh+a/eoBM4SgDoAPXeeRydotVn3XHeXcxa134KbSjpzk/YmW/9WRk9rzjhqHVnKKj+FoXvAsoxPB6ggNW1ZGMeBdY3/eJdzCNDWQ7bcfJO6iBLmj4Ig0N6Pjip0aThuFVBkbihfi+HnrHfqDf/FJRXIeBA7kYPstgEWXLD/EIvz7F4EbBf4OT5nIJhswfLohPxa8JwLdA6m0Pw7LGhvO5zR3Z6uLyzHKc3dB7fhfugGg0A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jprRm54Ncz3dLG;
+	Wed, 16 Dec 2026 08:54:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.161.71
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797371668;
+	cv=none; b=WwAZcwKfKhKXTnIZDLjE8VNq5J7LhPsAE8TkuN8IohVhCiQfGhp12WyErBwo+OjcehsrpJ84U9BiyyN1a1MHG9e690+yGzyo6F9hBWxpCJK4XMHZVK62cTsDg9Lhmg2UuFBXIY3Wa32q5AO5Fq5/Kdle8T6v28T3C0gD9KIA/WY7jZQCg645Iq2mOxNU0A1TvQ8I2ufuBO0IJSRvChP5hdu1cjPP8ekb2RzjE2izr9R7L0zEyemY86w1M6R2MIKAA+KeQPBWbhZZ1fEWfDq5vZrj6NX8lHZCHG3LKdyNzizdAZMOMKWe78nEXc+C6PTjftVu7ghMBY/FPZyUQQetjw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797371667; c=relaxed/relaxed;
-	bh=Y0lc08/JHNPhTK+RcQ+puT+91T41Npxmc6M+vn0zNmg=;
+	t=1797371668; c=relaxed/relaxed;
+	bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=Hs4MSo38R6Cd3a7bSLTqFHbEQ9Nwk/BnPohMfAUPM28//zxeBEMYm4SY7y71MzK8sEgkd2XoD4wEu5DDLRtjxy0J6KFRx/bY4XXj28vjNUAO4WxG8QIQFNn4kErHAwlU1YWSYEyEQGMyOv0EDvB18Zs/x+ftYcYR0creMRyz+OMrpDkbpCp4FDYiY7K93uAduvQvRJ9lH4CrLBJAdnZfxduOyy7DXCPErrtOecrjUlBhF/g5uy6lxs+gyD1lRy0i6HffoOPtAA/FYNbMKD2JkhXqJ/WtrOr2m8DGeDe2wODwYvooQWx2upnJHpq8dEALAwWGJycgEU8qFz5VKFmvdQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oImGhSrT; dkim-atps=neutral; spf=pass (client-ip=209.85.161.72; helo=mail-oo1-f72.google.com; envelope-from=3d7chawgkdgqfocvncemiqqing.eqonkpwzrre-fgxnkuvu.qbncdu.qti@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--dmatlack.bounces.google.com
+	 To:Cc:Content-Type; b=eujRYrOqkstzGTJwJUAe8K1YVrER6S3H5zAz3e0EBAlvZ4mJ8Y66HGfEBHUulcFta6skOJLo5jVE2aVxiDKvcx3o95V9QWMPORw5QIBL1locM2voUVCaqcnOIuzjJFeP16rHfj284ndQzqmSldhRwHti76QUOJC52fUsKiG4Nk7rhvATOw3RHLUmqgHKXDOZAhr+Z3Nr9hjAjB7/6m/J3Atoi2bYOW6Ksp9mqMG1si3FpYjYnhsKw0tVuaEqfW9aIDkpAP2oL7jpIU6JaR94bBWvFECBzASRfTcgp2GS3cwj1Aqzbjy109n57LOnFq1NYD7FH1OalVMnfaUMPqMWWg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ek8GM8iq; dkim-atps=neutral; spf=pass (client-ip=209.85.161.71; helo=mail-oo1-f71.google.com; envelope-from=3elchawgkdgugpdwodfnjrrjoh.frpolqxassf-ghyolvwv.rcodev.ruj@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oImGhSrT;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ek8GM8iq;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--dmatlack.bounces.google.com (client-ip=209.85.161.72; helo=mail-oo1-f72.google.com; envelope-from=3d7chawgkdgqfocvncemiqqing.eqonkpwzrre-fgxnkuvu.qbncdu.qti@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--dmatlack.bounces.google.com (client-ip=209.85.161.71; helo=mail-oo1-f71.google.com; envelope-from=3elchawgkdgugpdwodfnjrrjoh.frpolqxassf-ghyolvwv.rcodev.ruj@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jprRk2gKpz3dB7
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 08:54:26 +1100 (AEDT)
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-702a9029845so1245565eaf.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 13:54:26 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jprRl5s90z3dKm
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 08:54:27 +1100 (AEDT)
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71dfd94c032so904149eaf.1
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 13:54:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371664; x=1797976464; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1797371665; x=1797976465; darn=lists.ozlabs.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Y0lc08/JHNPhTK+RcQ+puT+91T41Npxmc6M+vn0zNmg=;
-        b=oImGhSrTaqDKxD/slokyqmlWSN4pweFuRlK1JRcZP1Q+BvqX2Y6GolDw8YuhG5TLv4
-         8ScdwnDRhGWaJzO3wgvY8wfeFjz/d/hRG3Ot05ahLPR8goSVTHrgSF5e4g2FgufZqJqt
-         aoogpPqvx+m5mmXbUi3zVfkcYFI+vYUkTkKPjwT4WuGSMtJ+eXN10jeRyMIcrqaiS1NJ
-         9A6KDV4XXHLK2xmN0aTHu8yfE4wfmuPDDPM9JreH6zCy862wShvNsRHjCbc2ReyLTMoW
-         CqmKsyPSA4sYFqmmiDgWaNxBK3l8x4iSBQ5LwZRc06p0F6Klbr0YsmWouGAJoKBX94kF
-         vfMg==
+        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+        b=ek8GM8iqKkxKi0g1tiFD1sC/qaqsFxO68Wfuuj2+FNFpbeMSAaC2hg3OAg95w/CvRV
+         xGKJ6AvPT/ezm82SQugYyCAUsdo3x8UVrMzbWVmD5ztQNIUlTaZodXjwCGufDOVLEbGx
+         gorI3zN+WOG0yL7kF6TBAYcC9PCMEFIAz9+98g9A2w05bEUOiWtmIfgAXL8ifsxl4367
+         iEm7smt7Btu2snuPgMwf90EJ6dsJ6ezOA0sJ7/qB5020Wt8ew163cW2LYmGcAbl7A9M3
+         Fv6bccELc9DiDyucUe4joxMjqygWkeJbsnVOfFwwrH3dD8vo4t87IZwC8L0+r9htetcC
+         vgFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371664; x=1797976464;
+        d=1e100.net; s=20260707; t=1797371665; x=1797976465;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Y0lc08/JHNPhTK+RcQ+puT+91T41Npxmc6M+vn0zNmg=;
-        b=YMMjtqEvmfe94E8RwDSYE9ZVduSzT/3uIMFDLC7HfvWl/JaRKhPBuKyepZ7YqP1lpy
-         EMQuZw19GbN/lup5TwvIwPCfuDytjevmXaan2ZH3Cp4lsxDyGIrEMoo/6GVnOqQmoIwg
-         ybe9HpQoSuaXPEk7sUhEbmNVEabfULmmYSeiFHu4/zPolsZ8Pox5VgQ3ATZ5rlGeo6gr
-         8FQ8CjswqcMRkdFGRbZDhBILrUDzmGCM3xbDjkVfn8mC2+cCBvxqKzSoPVvLyxLTSmok
-         Leh2IooHhj4grW5gscm6wrJJro3F5oE7hL84qwY+YV6SCUbliQyANcyYrDjAjz709BRh
-         a1rg==
-X-Forwarded-Encrypted: i=1; AL+hErHiOXiuNzni4OsEUP/ng/difR7dzh3o+ckoqpIJ3qdBNrNruI3UcJZo3dZhWlbJaLtRH7ZDqvFqC0D7dOA=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFkxT8D8juA80dYIxCWGPmTuit9s4VUmBkQ0Nn3OKQ3xkfUcQ6I
-	kzbECcMSDv47orZv5cmasrEx80Ms7d/SH/yoREzo7oOBaBeOp9wtX9Nn7ladQca7y/1k+U6DEyY
-	klma2HMKK8UUaTQ==
+        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+        b=f+kMWDU/v/gx1oZNrSQXjAEewaekaSYIC0/w98sx/zeMsAXTOgbSkjJo9JFDZIA3tV
+         EQGXuqC9kI6/+eG7XwNndRScIGKqP/HGUCQbhqClQSRXvq6CxqpuEKaNb7r78L5zV8t3
+         sn0I9CFD3lYQjCjIZdCq8SrG87DgJB+JyphM6LENbCynn7ULedf8fDcwM69Ny6F4HKQw
+         +Cq24T23KaDY584U0n8gd/cKjHQCQtqAxIdM38JyofxGsHNhO2yWKZqIF/ugmOD905RI
+         A+3bn2+9KElJr01X5GSlq4gseRyLfF6cAnj+KG1aGYGs9vYUttPLk8iYzlWZmLEfSXqI
+         TNdw==
+X-Forwarded-Encrypted: i=1; AL+hErFCqmdwe8rMgNwqH8NGTO2YmLxWc1YchqhPp1Mh9GHxc9trLQE+kFg2BPtb0P7SDBRcPPY3uTGbuuCw07k=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHR003/mDuae+yd7RawA2pShAQMr+6t0kcVVKdx+Ol91hTtpTEV
+	9JtsNCUpfJ6BUycPOdEYjGjJ0n3MsaQ9UgTpEf4pJn6tH4jKeq6TOhXfXr3PXN3x4ahp21YrPzD
+	bv+Pecl71Q2GrdQ==
 X-Received: from jagi4-n1.prod.google.com ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:a299:20b0:71a:fb0f:810c with SMTP id 006d021491bc7-71ff543cfa8mr53038eaf.63.1797371663799;
- Tue, 15 Dec 2026 13:54:23 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:59 +0000
+ 2002:a05:6820:99b:b0:71b:87ac:6eda with SMTP id 006d021491bc7-71ff7513317mr62196eaf.73.1797371664861;
+ Tue, 15 Dec 2026 13:54:24 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:54:00 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -80,8 +80,8 @@ X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-14-dmatlack@google.com>
-Subject: [PATCH v3 13/20] PCI/TPH: Save TPH state in the saved config store
+Message-ID: <20261215215406.985352-15-dmatlack@google.com>
+Subject: [PATCH v3 14/20] PCI/DPC: Save DPC state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -108,129 +108,120 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the TPH Control register and Steering Tag table through
-the per-device saved config store instead of a private
-pci_cap_saved_state buffer.
+Save and restore the DPC Control register through the per-device saved
+config store instead of a private pci_cap_saved_state buffer.
 
-The Steering Tag table is variable length, so pci_tph_init() had to compute
-a buffer size and both the save and restore loops had to walk that buffer
-in step with configuration space. Reserve the table by offset instead so
-that the loops can address the entries directly.
+DPC Control is now saved whenever the OS has DPC control, i.e. the host
+bridge has native_dpc set, rather than only after the DPC service binds
+to the port. Reserve the register in pci_reserve_dpc_state(), called
+from pci_dpc_init(), only if native_dpc is set, and save and restore it
+only if it was reserved.
 
-Reserve the registers in pci_reserve_tph_state(), called from
-pci_tph_init(). pci_tph_init() ignored allocation failure of the old
-buffer; a failure to allocate the store is now reported once during
-device setup.
+PCI Firmware r3.3, Table 4-6, bit 7 says the OS must not modify DPC
+unless firmware granted it control of DPC. Until now, DPC Control was
+only saved once the DPC service bound to the port, since dpc_probe()
+allocated the save buffer. The store has to be complete before device
+setup finishes, so check the grant itself instead. native_dpc is final
+before any device below the host bridge is enumerated.
 
-No other functional change intended.
+Key the save and restore paths off dev->dpc_cap rather than
+pci_is_pcie(). The old code relied on the save buffer existing only when
+the capability did, and the store has no per-capability entry to check.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/tph.c | 47 ++++++++++++++++++-----------------------------
- 1 file changed, 18 insertions(+), 29 deletions(-)
+This patch should be applied after commit b7e91bf93854 ("PCI/portdrv:
+Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
+aer branch. Without that commit, the DPC service can also bind on ports
+where the OS owns AER but not DPC. DPC Control is not saved on those
+ports, so DPC is left disabled after the port is reset, e.g. during
+error recovery.
 
-diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
-index 4d064b86befc..12b513b3a353 100644
---- a/drivers/pci/tph.c
-+++ b/drivers/pci/tph.c
-@@ -441,10 +441,7 @@ EXPORT_SYMBOL(pcie_enable_tph);
+ drivers/pci/pcie/dpc.c | 42 +++++++++++++++++++++---------------------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index 2b779bd1d861..1cf683ef813d 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -45,34 +45,20 @@ static const char * const rp_pio_error_string[] = {
  
- void pci_restore_tph_state(struct pci_dev *pdev)
+ void pci_save_dpc_state(struct pci_dev *dev)
  {
 -	struct pci_cap_saved_state *save_state;
- 	int num_entries, i, offset;
--	u16 *st_entry;
--	u32 *cap;
- 
- 	if (!pdev->tph_cap)
+-	u16 *cap;
+-
+-	if (!pci_is_pcie(dev))
+-		return;
+-
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
+-	if (!save_state)
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
  		return;
-@@ -452,29 +449,19 @@ void pci_restore_tph_state(struct pci_dev *pdev)
- 	if (!pdev->tph_enabled)
+ 
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, cap);
++	pci_saved_config_save_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+ }
+ 
+ void pci_restore_dpc_state(struct pci_dev *dev)
+ {
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap;
+-
+-	if (!pci_is_pcie(dev))
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
  		return;
  
--	save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_TPH);
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
 -	if (!save_state)
 -		return;
 -
- 	/* Restore control register and all ST entries */
--	cap = &save_state->cap.data[0];
--	pci_write_config_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL, *cap++);
--	st_entry = (u16 *)cap;
-+	pci_saved_config_restore_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL);
- 	offset = PCI_TPH_BASE_SIZEOF;
- 	num_entries = pcie_tph_get_st_table_size(pdev);
- 	for (i = 0; i < num_entries; i++) {
--		pci_write_config_word(pdev, pdev->tph_cap + offset,
--				      *st_entry++);
-+		pci_saved_config_restore_word(pdev, pdev->tph_cap + offset);
- 		offset += sizeof(u16);
- 	}
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_write_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, *cap);
++	pci_saved_config_restore_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
  }
  
- void pci_save_tph_state(struct pci_dev *pdev)
- {
--	struct pci_cap_saved_state *save_state;
- 	int num_entries, i, offset;
--	u16 *st_entry;
--	u32 *cap;
- 
- 	if (!pdev->tph_cap)
- 		return;
-@@ -482,21 +469,14 @@ void pci_save_tph_state(struct pci_dev *pdev)
- 	if (!pdev->tph_enabled)
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_TPH);
--	if (!save_state)
--		return;
--
- 	/* Save control register */
--	cap = &save_state->cap.data[0];
--	pci_read_config_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL, cap++);
-+	pci_saved_config_save_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL);
- 
- 	/* Save all ST entries in extended capability structure */
--	st_entry = (u16 *)cap;
- 	offset = PCI_TPH_BASE_SIZEOF;
- 	num_entries = pcie_tph_get_st_table_size(pdev);
- 	for (i = 0; i < num_entries; i++) {
--		pci_read_config_word(pdev, pdev->tph_cap + offset,
--				     st_entry++);
-+		pci_saved_config_save_word(pdev, pdev->tph_cap + offset);
- 		offset += sizeof(u16);
- 	}
- }
-@@ -508,16 +488,25 @@ void pci_no_tph(void)
- 	pr_info("PCIe TPH is disabled\n");
+ static DECLARE_WAIT_QUEUE_HEAD(dpc_completed_waitqueue);
+@@ -400,6 +386,19 @@ static irqreturn_t dpc_irq(int irq, void *context)
+ 	return IRQ_HANDLED;
  }
  
--void pci_tph_init(struct pci_dev *pdev)
-+static void pci_reserve_tph_state(struct pci_dev *pdev)
- {
- 	int num_entries;
--	u32 save_size;
- 
-+	pci_saved_config_reserve(pdev, pdev->tph_cap + PCI_TPH_CTRL,
-+				 sizeof(u32));
++static void pci_reserve_dpc_state(struct pci_dev *pdev)
++{
++	/*
++	 * The OS may only modify DPC Control if firmware granted it control of
++	 * DPC (PCI Firmware r3.3, Table 4-6), so only save and restore it then.
++	 */
++	if (!pci_find_host_bridge(pdev->bus)->native_dpc)
++		return;
 +
-+	num_entries = pcie_tph_get_st_table_size(pdev);
-+	if (num_entries)
-+		pci_saved_config_reserve(pdev,
-+					 pdev->tph_cap + PCI_TPH_BASE_SIZEOF,
-+					 num_entries * sizeof(u16));
++	pci_saved_config_reserve(pdev, pdev->dpc_cap + PCI_EXP_DPC_CTL,
++				 sizeof(u16));
 +}
 +
-+void pci_tph_init(struct pci_dev *pdev)
-+{
- 	pdev->tph_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_TPH);
- 	if (!pdev->tph_cap)
+ void pci_dpc_init(struct pci_dev *pdev)
+ {
+ 	u16 cap;
+@@ -408,6 +407,8 @@ void pci_dpc_init(struct pci_dev *pdev)
+ 	if (!pdev->dpc_cap)
  		return;
  
--	num_entries = pcie_tph_get_st_table_size(pdev);
--	save_size = sizeof(u32) + num_entries * sizeof(u16);
--	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_TPH, save_size);
-+	pci_reserve_tph_state(pdev);
++	pci_reserve_dpc_state(pdev);
++
+ 	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
+ 	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
+ 		return;
+@@ -499,7 +500,6 @@ static int dpc_probe(struct pcie_device *dev)
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_SW_TRIGGER), pdev->dpc_rp_log_size,
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_DL_ACTIVE));
+ 
+-	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_DPC, sizeof(u16));
+ 	return status;
  }
+ 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
