@@ -1,70 +1,58 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E272606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 14 Dec 2026 22:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A64606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 00:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=chmkab+Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpF9J47Bjz30FP;
-	Tue, 15 Dec 2026 09:24:52 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1245"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797287092;
-	cv=none; b=lEpqW7oV9T/p13N8vITHytrHXjOme3jbIFnRwEn5GL5SdAVQfXN1cB6FGIhJD6S5qxrSmBygmi7JB8SmWYBlNmWpVxwC7u8VomXxPaADcyPaXQffD4H5mcuotHAjavPQ4iSmszpfHdz/jzIz9HvEZqYind1A0k4Ru3w7n+ExfDj6qPUD9qd2vf0Bi2OWX43Zd+kBJNEcFTRkYLmRemURtdsNRHhamM6OsTVadqq+h5LazHV2kVtsCkmH6u9U2R+yLT47/ct8y+V4PPHOSOHCx5b1dTD7mn0btXcgM25V7vHhaPkiLj23RGcOaMo+JEYQxu432vKI1UgHxHgLmkO6cQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpJBR14mNz30Vf;
+	Tue, 15 Dec 2026 11:41:03 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797295263;
+	cv=none; b=k7QGzm7KlOdnXiGta/rGzHh0BE/OO2KmuT8C6+gK/jsLn2Iz6EcEjJacYgBtZGZyRjWOdL6WzMEZGoEmvzLmmo+04YJtkXgNod8RJugNzip5oEZw9Cx3XxuPWBYFQImR67PJC4Gdo51GLnPKwJsH+q8WgSBSHZ6KCsj+3w+4t8dWxEfe/UX6Ds7W/6Jz1XlifsJ9fTp9cLGabv2U71w4Qvmu7QREY2cjb4moETd/nPDnlZNIJYYc2lr0FuFs/8ZQx3n3+xjwGw+UkrhBvcJGgDV62GOkdRVMPzQ1P5Txj4pVf+T1PGDPAJD4lE5698AIlQ6xr+V3MKFyxUbh5vc3eQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797287092; c=relaxed/relaxed;
-	bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
-	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=g2CqJlbb2kt3rZYaEKDvZW1cJNyq8Oh4kHYCZF6amKmxvyua1D5XxZNGbW50nyTujF0p5wqpJz9RWgapkn1ECoFJ2F38aOqhzY9n2SUk5uUxrGS0nvik1oKzS2ZKV11Cq+6vM3qKCtZU+QVWN88KRwiN5pZ8impVJ5IDgP0Dh8+LEh2nwc32y74q5pxzDx7FgYptHVjDhZQ2Q+DiLRJ99WXKGYCnxI6Ui51W79L37LYbDdLrZH66DEZtal/DLPt1ogtMxtMMP8W7WcQ2jYb93piHIRSQY7AgX2LbCzIFVN6lOs69iFXjQz3Y34AGwkxZBcJbNYRCcAAez6+bysD41g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=chmkab+Z; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1245; helo=mail-dl1-x1245.google.com; envelope-from=3r2wgawukdgomtsqvowwotm.kwutqvcfxxk-lmdtqaba.whtija.wzo@flex--elkin.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--elkin.bounces.google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1797295263; c=relaxed/relaxed;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=Yzk1Xk9+qzSQYQTyGc4+k+InPt65r3pQprk3LRG/OXeoQ2KfYPCpb68AK+/eqkvxwORoGjSUTF/CaAVbpvK/Vz0dUxEgYmx1KWS0gdmM0pELkGTyDL4JKW4ND4QDFq9KtRH6PDFTWDXZKBGLnYaGMWVyhzjfsOTXRepfcOFYnxHXBQpaikHZKc98Q1kaqj36bbEYzbhQDYniBBN0UP1t9pOOD93PIL3bAP7SYlRJ9bttN23jt1MscoNXp+DCdrNuJ/kPFsbWZfLSpeVinqAcyfJtz80wIKaCob/AnOpMFr21u57JDGYDa6JMfYVGpv0Et9D7mJamYPa/Zl1GC5ADMg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=chmkab+Z;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--elkin.bounces.google.com (client-ip=2607:f8b0:4864:20::1245; helo=mail-dl1-x1245.google.com; envelope-from=3r2wgawukdgomtsqvowwotm.kwutqvcfxxk-lmdtqaba.whtija.wzo@flex--elkin.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1245.google.com (mail-dl1-x1245.google.com [IPv6:2607:f8b0:4864:20::1245])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpF9H2jlDz2y06
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 09:24:50 +1100 (AEDT)
-Received: by mail-dl1-x1245.google.com with SMTP id a92af1059eb24-1b77be1cc6dso134004c88.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 14:24:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797287088; x=1797891888; darn=lists.ozlabs.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
-        b=chmkab+ZBrmBMIlgWJuDQ/dKupSY3lk2o7zhcRl290tdXDaoemC59B7MUWxLBgObdd
-         gOvBJ0VaCXZ3D9teRa2gfAVfZ3RNviPgHCEPNFHDM8/MtrCXW78cFhVvnYdKjql9zwZl
-         yvBLgYs9mQRWX8JHVejhXs++9MdfAl7t1wuMXd+449d/Hy9WozO2C3JSCQzDR31dirRg
-         J/HiwYDalHed1Qo7qHk57qDZyqDTQDmeGGReZrDrROtc70H2ytNlANuOAWriNPDBrVdK
-         F60sm1rirD29FpIuQWXD7jdMwmW05LnoSd7D/SBUf1iJBcacxDsMBtrQaAPysEtLNZ3c
-         iU5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287088; x=1797891888;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
-        b=S1HjNTAazr8PzVS8lvjycT21x44bwmh4Blz96UL7WrK/glA3aUTY9zhFVq38Svh2kq
-         vvmq1gBMfLiH8v+HILFJOBBz7Qm1bjyeRUWpWoRDpMecGWdOyJs/bx/mvjVTmFA8w5yy
-         rX7MQzAL6QB2CEELO9K2GjjtXgROYkLRvnetTJGf589paZqnSqJsRdGuTOeIu8tXjBzm
-         XAgE3tOGrSG5FmL92/WQ4i5Aa1rGfnNCMRu2DMDGn1TI3K5djyQ/6uvCO+oRilV7SdKU
-         Onruy+EuaamPUH+bCkKiFk2KF7Q9JkYnzOlI8J/qB/troG5D2xNA42Z7/9qhXK5SLnfB
-         vGNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCWlH38KDbdq9wlG8SWdHQXUB6SHKAUF2Qgf4Kx17h73ldTr1LRD26diXUXpanUFOLw7JPwQF4C+gDsEY=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/yuFNP8c3oF+1oAjdqZSuWX82mOXHltadcoCFf2XplE1mMejW5
-	l9vuuOPSyqIVu9dd2aXGtIFtiW5IjIkPV4eXKdlMAhkumXbrOYkEDFl36iiNTjt4VyyTVUwza1y
-	VHA==
-X-Received: from dlar27.prod.google.com ([2002:a05:701b:21db:b0:1b5:f910:ce1a])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc91:20b0:1b7:3ad5:7c45
- with SMTP id a92af1059eb24-1b783bf4fa2mr38330c88.15.1797287087181; Mon, 14
- Dec 2026 14:24:47 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:24:43 +0000
-In-Reply-To: <2026121427-angelic-release-e0f8@gregkh>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpJBQ0MMCz30Vb
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 11:41:01 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E85CE6235B
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5321F01570
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797295258;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mMcGMzR2JI9051xJoaW5MnXBVidqN3EiuNmWkKok7aIxJYDMNg9ygGqLInH+09zH8
+	 Jw8JkrCuoB8s7edX4z3RlZBKWRkJ65z0UrMQVlKSVbmfy/F5kd8F9CODCsd0v3xeF8
+	 Fv3Cc3x0l3sH3lskrS49VnxYfsDUi08UeYB91b0557OECzFCxk5O1irD7WZSM3dU8E
+	 vL7vfWbuBBbh1zcZ+Xw/Je4YwUnMPl7iXil6mgZGeowCbzXzwwHdBKoBmeSkaohuIR
+	 y64sTsTx4s5GDbkuSH2k5L6gT+GoOhdeXVVOAIU1kWKCRMkPcVqnEEArvqS8h1K7J6
+	 2XD8pH77Zkf1Q==
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f20b304c0so14480285a.3
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 16:40:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEQfkuTiz593acOisAuwTSGFGJYBIMOquCDjjm1l5HGiPpMw0pAFGrD1MCy3FxzFlFW4YWzW1qJFdwQWGs=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z8p+SqdWJVh4L4xXgza0SRcmEARFEjBLfYTZBcImE3QRk2aBu+8
+	n8ForcYaOqOeL9Q9N/kLPkv6NokY8Oar8/IKU9U9IxXM+guGg3WdYmLYXQQeWyhvUobjXZ1XFXd
+	qsuVFv0C3VTOFNy6DmPwOPiKZ8tWGlrc=
+X-Received: by 2002:a05:620a:44d4:b0:949:bcc0:d05c with SMTP id
+ af79cd13be357-94caea9f512mr105055085a.51.1797295257144; Mon, 14 Dec 2026
+ 16:40:57 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -77,35 +65,89 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <2026121427-angelic-release-e0f8@gregkh>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214222443.2469120-1-elkin@google.com>
-Subject: Re: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL hvc_task
-From: Elkin Cruz <elkin@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>
+MIME-Version: 1.0
+References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+ <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
+In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Mon, 14 Dec 2026 16:40:45 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+X-Gm-Features: Aa3M54rbNiZCEQQQaUMllq_CYC6ksXeJZkoH3G58Izpif5TFpS3kc3YktOCgX3I
+Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-14, Greg Kroah-Hartman wrote:
-> With the changes here, you have to find, and then test, this on real
-> hardware before we can take it.
+On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
+g> wrote:
 >
-> thanks,
+> On Mon, 14 Dec 2026 10:48:15 -0800
+> Song Liu <song@kernel.org> wrote:
 >
-> greg k-h
+> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
+e:
+> > >
+> > > Hi Masami,
+> > >
+> > > Could you please review this version?
+> > >
+> > > Hi Steven,
+> > >
+> > > How should we proceed from here? We are already at 7.4-rc6. Shall
+> > > we add this to linux-next soon?
+> >
+> > Hi Steven and Masami,
+> >
+> > Could you please share your thoughts on the plan for this work? If we
+> > decide to delay the set, maybe we should land some of these
+> > s/inline/__always_inline/ changes soon?
+>
+> I would rather have each of the subsystem maintainers pull in their own
+> changes. I could take the ftrace ones now too.
+>
+> If they do not and they have no objection, I could get this ready for aft=
+er
+> the merge window and make a release shortly after -rc1 or -rc2 comes out.
+> Then we can give the maintainers the rest of the release cycle to complai=
+n
+> about it.
 
-Understood. I don't have access to real HVC hardware to test this on, so
-please drop this patch.
+Sounds good. Let's try to land some changes via subsystem trees.
 
 Thanks,
-Elkin
+Song
 
