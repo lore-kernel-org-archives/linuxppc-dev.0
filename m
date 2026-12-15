@@ -2,68 +2,68 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFCF60A2617
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC09C606A693
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HzJVb1Rw
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lmYEXeeP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jprRW3MYxz3cKQ;
-	Wed, 16 Dec 2026 08:54:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::c45"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797371655;
-	cv=none; b=Twi9taFoFEQD6XpAfNHcuzABqY3pVRBdM5dg3aY4LV56J4tLRcpfbB6N0wixVfmJur81dw/MbCVGfxB3HL5OqMhLvcheAIiMhDPQWmEX4ECjw6URpLmATXGSlmyb0LjUpdNT2mKdLGHWlXxqThc8BpDXL9aXaIS8jEPBa7H6Xy6zypipfVgV89Q9VoQErk7AO79X5ArpoCsiAgTp09qedPrvptHT6W5jw7GHkHPuz8y8nCnQ7mweF+ekBlz0zk97DynsQ5u5iRhIAVxhY14cj87MAa2xQGqg/RfmdIvZ/23jLyzO5WVihPuPfmG/X8i/a1/jN5ICVK6uD2mqx/kwJg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jprRY2pyvz30Tm;
+	Wed, 16 Dec 2026 08:54:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::c48"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797371657;
+	cv=none; b=ABFyvQracT3YXXRUMdgBO6z5aTe6VH37AnXikIFmCkU2P+sfJrneL0nqOzzSnJYKLGqy9oK3hZWbtXbh3jy+TAPbHIY9189fNs8hKN6VEyYqCgzQiSVHymk94Drn4xWAdgntdwx2f9LQ25+alOhA9O5jRqOEyoddrHRncvA9k1bnRj0Nlnc/uwl/YfmE9Dgs6gZPnIarQfXzLcSLBz7ybX5gEVaaFt1ySQSe6r2K98Q9x5Wut/PshPxoSRtq4tHeAtNfHnYEaWMj3vp8IWQ0BJmFSL9t4CvefYfGDsPpAr7zrnIyROsNAHA3Sd7CEQE/axlZoRxaD0LLHHenDTZMYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797371655; c=relaxed/relaxed;
-	bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
+	t=1797371657; c=relaxed/relaxed;
+	bh=hI2l/spf3cMgMx4gb8YKPyG/S5wFcS36QLoVkZQEf44=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=dzG64d+uHHmFvZXMouZY4oQX28VrFwnYSv+TpJQwKEfUrRDwboG7lDVv57nyU2X/gBZkh6OEFDQGcBw7zyjJYEg+THPnFrSBflS0SIO0Y7EVrGO8Y+A4XVnCBK9V04aKWEJulZt+zqsubYDvwfF9A3Gg3mHcXY9pKyR0u3cfpPf7vZ3fV/XI9HEwbo7yfDpU2A49yqOANcb1T/O+4uBZ2GlqTTPEXv0yPt5EGRi5OWRZTqa6RHxJtYQb8aSqzy0c3nZiDTmCNQ4xCCkUOjqAtbNqEfh5HYN5vsFQb2z7TvnftmxSkKD2UyMyolyBNkU8/xlRQLl5lLYP8NjTS0brIg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HzJVb1Rw; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::c45; helo=mail-oo1-xc45.google.com; envelope-from=3a7chawgkdfg3c0jb02a6ee6b4.2ecb8dknff2-34lb8iji.epb01i.eh6@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--dmatlack.bounces.google.com
+	 To:Cc:Content-Type; b=owg4k9ENyFSSKO6AHs4eZanvJydJLauUGmIc8iLb5AQNqF6cj/37B5oVyQJ6T0wDMrpQLVtE6IZeOOmEO93kffMpaiOO2yKxCX4Ile0Sg/phY0wLpGPhrQe9UZjhufYMd0bqOE4nJoLmU6d54xNMUcI1u4ZLKqgvub39L4NZNxTBOsswecP0KvDF1i8LNc95kdqFuPt0QkV0DY840731yOMevN0rL3neycVtSeGBlY09OkXQBBsuMhYiBVG2NgboRHckG/3OQoY+PeWqicybWNMG9ZsQP9ar9doyuo+ZOy6g4gMkci9L1cfRoALgIyxiQS/Mywy8uw9IHbYku91Rjw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lmYEXeeP; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::c48; helo=mail-oo1-xc48.google.com; envelope-from=3bbchawgkdfo5e2ld24c8gg8d6.4gedafmphh4-56ndaklk.grd23k.gj8@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HzJVb1Rw;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lmYEXeeP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--dmatlack.bounces.google.com (client-ip=2607:f8b0:4864:20::c45; helo=mail-oo1-xc45.google.com; envelope-from=3a7chawgkdfg3c0jb02a6ee6b4.2ecb8dknff2-34lb8iji.epb01i.eh6@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-oo1-xc45.google.com (mail-oo1-xc45.google.com [IPv6:2607:f8b0:4864:20::c45])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--dmatlack.bounces.google.com (client-ip=2607:f8b0:4864:20::c48; helo=mail-oo1-xc48.google.com; envelope-from=3bbchawgkdfo5e2ld24c8gg8d6.4gedafmphh4-56ndaklk.grd23k.gj8@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-oo1-xc48.google.com (mail-oo1-xc48.google.com [IPv6:2607:f8b0:4864:20::c48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jprRV1jrhz30Tm
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 08:54:13 +1100 (AEDT)
-Received: by mail-oo1-xc45.google.com with SMTP id 006d021491bc7-71dfa6a0734so732704eaf.3
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 13:54:13 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jprRX2zLRz3cNB
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 08:54:16 +1100 (AEDT)
+Received: by mail-oo1-xc48.google.com with SMTP id 006d021491bc7-71c22aea877so1646455eaf.0
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 13:54:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371652; x=1797976452; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1797371654; x=1797976454; darn=lists.ozlabs.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
-        b=HzJVb1RwtGOh+Y7w7ZAS8kMFMXqIwalfagXQueP3h1V3J1I0CV9I+qSab6Zjg0vH73
-         FDgzN1ypLYv5YTA5Etxpw2E2o5+uK4h/4JpXfoaV5j52psKa+oFjWf/bmP1SxOr2/UwF
-         +gYcIij6n2UdESceAYTTTKX8p1VTeMoDTFCW+/i2PziK3ME2wCnvzOWQkELAdYOTtLfA
-         QEQqZZE9QbtlqOtdLSMiwkKq+cXb2zc6FHpUWINJaas42D332oqCz42wyCU5XIKhGg9R
-         lViDg5F41vxdkKIZvGmHwHZgsHWm8lvIJ81IO61V/5omSAsKVA9TpDBMniergci0TNbM
-         AcrQ==
+        bh=hI2l/spf3cMgMx4gb8YKPyG/S5wFcS36QLoVkZQEf44=;
+        b=lmYEXeePc8mznPzdgNRLew5MXFuQ24PLGO7RVlVKLWXgzztMS9OAY084NsBojA1DH5
+         /9U9I/OpQxWbl8hEWtasomAnXXISCwnkIJK6pIzlymU7zCXqjCqDhrl/MQGCQmLDtQGh
+         OYiUYMFRZEHNx5QS8y/sYR2gSHiJS8absfPBBGSQipbV8VQboMzaY6NMZMiNsl9inkWn
+         zK8jnYR4mu34QsNRrBrZDD9tmqv2dAFcw2ILQ7DhNGaXmjy6xJNdxUyOtdpZ0OGagUp6
+         vIEkR6pkQkLjL5nauWO1BjZ1kVDThMPfMQTlaPftuJUqUaP4nJ6tiRQgdpsYKLGc6gJf
+         g5Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371652; x=1797976452;
+        d=1e100.net; s=20260707; t=1797371654; x=1797976454;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
-        b=DALoSda9RuZ4wdxSNksfrlINS4GWYhYRvBLQXAUQR2/Vi5oqaAaZRIOK4ZMOqxfEdo
-         yEmdYMJsmPLqTcwgS58YFFe3Zfsl8OSIM0LGQIUT6YdqExRI63Qvq2SiCSESqrvPbsr0
-         cGFBg+M0oWYkE9+5kqDMnh79jMvHaIkxFECvQPIjKLPlsVePQHRD30heedBqrySC5jcY
-         A28Vkl9Uoe6a7H56kgUgpJ0q+1aUIz+97i3Oj0TnhulB3M2qVT2Fs+DqrK2yBK1Bt2BC
-         p2/h1h0xWHBq3dooV3CGBuzSOTRsVX/yTh4RVKfLFYxoMoFVwU6ydnb7whM3nR/8GZlN
-         DyJg==
-X-Forwarded-Encrypted: i=1; AL+hErHLOLvB+8h0B4UE23AL/1mxU4ro60NN0pZ6B+dosRU+KhLxn0UTs15FT+bg431ndFdk/OxeduJURRAF+IA=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFcHpl+Q/734HOArYHt9K6HSZDfwBzzZk+1a9GEjjFYuMOMPrkb
-	Gh6+rmRcx7WJlFqq6/oEiDVDRjbEaWOfvTvN9Pm9dYXYwMDQMnQ0uMKAquNVRiJvR/DV6U1ejdd
-	ilcNTZ8pltVP4NQ==
-X-Received: from ilnv4.prod.google.com ([2002:a92:c804:0:b0:53c:f2dd:1e17])
+        bh=hI2l/spf3cMgMx4gb8YKPyG/S5wFcS36QLoVkZQEf44=;
+        b=Bt5w6er9z2RS+iebWMePS/DGw+5TY9mG5+o4D/VcUMWI79lnjVRmcHRWWMEV/fb7Fe
+         yyJC2avIehhaD7X2EjYJhP7oC8+X7Qj5YK9e6dvKNIir1o9limR3RNGeqCtzEnct8N4/
+         3PqEx2cVZ2isLyL1Nhu4Uj9jkgu96IZqWrVXjYV7SEc/bU+JU6R0JYasbOn3gjq85EeL
+         YyuGAFZczt2zViaC2cooklzaMOzbb69r7+DrvCZ34liuj4l1q5uFp1V1vJd4SDhArSYc
+         3QiN0EHM3gUC6bmO4FX57K04N/3c0nOLqHu7YopBDTx+nm/nkuI9l7yOBbTAI/P8cGDg
+         t5gA==
+X-Forwarded-Encrypted: i=1; AL+hErF9XKnox+DDV3TgAzLBR5rH4Q7NF5U62BKWU40FYz1TSjY+bVj/SY5qzDA4fMfUwLbbSk3sTZWckX7zD6s=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFqBLkl215Abt+/TRq+T2R3gVCXmEYvvykPvVBr7g4RCoa1ZOZa
+	52aVJzZv1+M6QJK8HPy8ubfE3Myu4eo6TFULAY++Sq+Ls3fwas7oFnMpVvJ7AKfvzV6ciEIxdKj
+	dUDgMFc3WZh8ZNg==
+X-Received: from ioit2-n2.prod.google.com ([2002:a05:6602:89c2:20b0:9c7:75ad:5e7b])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:83d8:20b0:71b:bfdb:69c5 with SMTP id 006d021491bc7-71f69c4bae6mr363579eaf.53.1797371651528;
- Tue, 15 Dec 2026 13:54:11 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:48 +0000
+ 2002:a05:6820:603:b0:71b:7a73:de5d with SMTP id 006d021491bc7-71ffc569c50mr35825eaf.17.1797371653657;
+ Tue, 15 Dec 2026 13:54:13 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:50 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -80,8 +80,8 @@ X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-3-dmatlack@google.com>
-Subject: [PATCH v3 02/20] PCI: Add accessors for the saved configuration space header
+Message-ID: <20261215215406.985352-5-dmatlack@google.com>
+Subject: [PATCH v3 04/20] PCI: Move the saved config space header into struct pci_saved_config
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -103,160 +103,129 @@ Content-Type: text/plain; charset="UTF-8"
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add pci_saved_config_get_dword() and pci_saved_config_set_dword() to read
-and change the configuration space header that pci_save_state() saved,
-and use pci_saved_config_set_dword() in pci_std_update_resource() instead
-of writing pci_dev.saved_config_space[] directly.
+Add struct pci_saved_config, embedded in struct pci_dev as saved_config,
+and move the saved configuration space header from
+pci_dev.saved_config_space[] into its header[] array. Convert
+pci_save_state(), pci_restore_config_space_range(),
+pci_store_saved_state(), pci_load_saved_state() and the saved
+configuration space accessors to it.
 
-The PCI core is about to change how it stores a device's saved
-configuration space, so code outside the PCI core must stop accessing
-saved_config_space[] directly. Export pci_saved_config_get_dword() for
-amdgpu, which writes the saved header back by hand after a reset.
-pci_saved_config_set_dword() is only needed inside the PCI core.
+struct pci_saved_config will hold everything the PCI core saves from a
+device's configuration space, starting with the header. The header stays
+embedded in struct pci_dev, as before, so that saving it cannot fail.
 
-For now, both accept only DWORD-aligned offsets within the header and
-are backed by saved_config_space[].
+No code outside the PCI core accesses saved_config_space[] directly any
+more, so nothing else needs to change.
 
 No functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/Makefile       |  3 +-
- drivers/pci/pci.h          |  2 ++
- drivers/pci/saved-config.c | 56 ++++++++++++++++++++++++++++++++++++++
- drivers/pci/setup-res.c    |  4 +--
- include/linux/pci.h        |  1 +
- 5 files changed, 63 insertions(+), 3 deletions(-)
- create mode 100644 drivers/pci/saved-config.c
+ drivers/pci/pci.c          | 10 +++++-----
+ drivers/pci/saved-config.c |  4 ++--
+ include/linux/pci.h        | 14 +++++++++++++-
+ 3 files changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/pci/Makefile b/drivers/pci/Makefile
-index e8d003cb6757..55a32db2566f 100644
---- a/drivers/pci/Makefile
-+++ b/drivers/pci/Makefile
-@@ -5,7 +5,8 @@
- obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
- 				   remove.o pci.o pci-driver.o search.o \
- 				   rebar.o rom.o setup-res.o irq.o vpd.o \
--				   setup-bus.o vc.o mmap.o devres.o
-+				   setup-bus.o vc.o mmap.o devres.o \
-+				   saved-config.o
- 
- obj-$(CONFIG_PCI)		+= msi/
- obj-$(CONFIG_PCI)		+= pcie/
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 8fc4b18738bf..f703a00a3e41 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -267,6 +267,8 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
- struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
- 						   u16 cap);
- 
-+void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
-+
- #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
- #define PCI_PM_D3HOT_WAIT       10	/* msec */
- #define PCI_PM_D3COLD_WAIT      100	/* msec */
-diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
-new file mode 100644
-index 000000000000..8c0addc496c4
---- /dev/null
-+++ b/drivers/pci/saved-config.c
-@@ -0,0 +1,56 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Saved configuration space.
-+ *
-+ * pci_save_state() saves a device's configuration space header, and
-+ * pci_restore_state() writes it back. Code that needs to read or change the
-+ * saved values in between uses the accessors below, so that it does not
-+ * depend on how the PCI core stores them.
-+ */
-+
-+#include <linux/pci.h>
-+
-+#include "pci.h"
-+
-+static bool pci_saved_config_valid_off(unsigned int off)
-+{
-+	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
-+			     !IS_ALIGNED(off, sizeof(u32)));
-+}
-+
-+/**
-+ * pci_saved_config_get_dword - get the saved value of a 32-bit register
-+ * @dev: the PCI device
-+ * @off: offset of the register in configuration space
-+ *
-+ * Only the configuration space header can be read with this, i.e. @off must
-+ * be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
-+ *
-+ * Return: the value of the register saved by pci_save_state(), or 0 if @off
-+ * is not valid.
-+ */
-+u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off)
-+{
-+	if (!pci_saved_config_valid_off(off))
-+		return 0;
-+
-+	return dev->saved_config_space[off / sizeof(u32)];
-+}
-+EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
-+
-+/**
-+ * pci_saved_config_set_dword - change the saved value of a 32-bit register
-+ * @dev: the PCI device
-+ * @off: offset of the register in configuration space
-+ * @val: value to save
-+ *
-+ * Only the configuration space header can be changed with this, i.e. @off
-+ * must be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
-+ */
-+void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val)
-+{
-+	if (!pci_saved_config_valid_off(off))
-+		return;
-+
-+	dev->saved_config_space[off / sizeof(u32)] = val;
-+}
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 376f09630a4a..539d276c1248 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -102,7 +102,7 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index f3d58b5e7a5d..2b685df92a89 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -1968,9 +1968,9 @@ int pci_save_state(struct pci_dev *dev)
+ 	int i;
+ 	/* XXX: 100% dword access ok here? */
+ 	for (i = 0; i < 16; i++) {
+-		pci_read_config_dword(dev, i * 4, &dev->saved_config_space[i]);
++		pci_read_config_dword(dev, i * 4, &dev->saved_config.header[i]);
+ 		pci_dbg(dev, "save config %#04x: %#010x\n",
+-			i * 4, dev->saved_config_space[i]);
++			i * 4, dev->saved_config.header[i]);
  	}
+ 	dev->state_saved = true;
  
- 	pci_write_config_dword(dev, reg, new);
--	dev->saved_config_space[reg / 4] = new;
-+	pci_saved_config_set_dword(dev, reg, new);
- 	pci_read_config_dword(dev, reg, &check);
+@@ -2013,7 +2013,7 @@ static void pci_restore_config_space_range(struct pci_dev *pdev,
  
- 	if ((new ^ check) & mask) {
-@@ -113,7 +113,7 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
- 	if (res->flags & IORESOURCE_MEM_64) {
- 		new = region.start >> 16 >> 16;
- 		pci_write_config_dword(dev, reg + 4, new);
--		dev->saved_config_space[(reg + 4) / 4] = new;
-+		pci_saved_config_set_dword(dev, reg + 4, new);
- 		pci_read_config_dword(dev, reg + 4, &check);
- 		if (check != new) {
- 			pci_err(dev, "%s: error updating (high %#010x != %#010x)\n",
+ 	for (index = end; index >= start; index--)
+ 		pci_restore_config_dword(pdev, 4 * index,
+-					 pdev->saved_config_space[index],
++					 pdev->saved_config.header[index],
+ 					 force);
+ }
+ 
+@@ -2102,7 +2102,7 @@ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev)
+ 	if (!state)
+ 		return NULL;
+ 
+-	memcpy(state->config_space, dev->saved_config_space,
++	memcpy(state->config_space, dev->saved_config.header,
+ 	       sizeof(state->config_space));
+ 
+ 	cap = state->cap;
+@@ -2132,7 +2132,7 @@ int pci_load_saved_state(struct pci_dev *dev,
+ 	if (!state)
+ 		return 0;
+ 
+-	memcpy(dev->saved_config_space, state->config_space,
++	memcpy(dev->saved_config.header, state->config_space,
+ 	       sizeof(state->config_space));
+ 
+ 	cap = state->cap;
+diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+index 8c0addc496c4..26ffba2c7980 100644
+--- a/drivers/pci/saved-config.c
++++ b/drivers/pci/saved-config.c
+@@ -34,7 +34,7 @@ u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off)
+ 	if (!pci_saved_config_valid_off(off))
+ 		return 0;
+ 
+-	return dev->saved_config_space[off / sizeof(u32)];
++	return dev->saved_config.header[off / sizeof(u32)];
+ }
+ EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
+ 
+@@ -52,5 +52,5 @@ void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val)
+ 	if (!pci_saved_config_valid_off(off))
+ 		return;
+ 
+-	dev->saved_config_space[off / sizeof(u32)] = val;
++	dev->saved_config.header[off / sizeof(u32)] = val;
+ }
 diff --git a/include/linux/pci.h b/include/linux/pci.h
-index c77bfcc1d759..a8075a246b18 100644
+index a8075a246b18..1385ac94845c 100644
 --- a/include/linux/pci.h
 +++ b/include/linux/pci.h
-@@ -1541,6 +1541,7 @@ int pci_load_saved_state(struct pci_dev *dev,
- 			 struct pci_saved_state *state);
- int pci_load_and_free_saved_state(struct pci_dev *dev,
- 				  struct pci_saved_state **state);
-+u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off);
- int pci_platform_power_transition(struct pci_dev *dev, pci_power_t state);
- int pci_set_power_state(struct pci_dev *dev, pci_power_t state);
- int pci_set_power_state_locked(struct pci_dev *dev, pci_power_t state);
+@@ -334,6 +334,18 @@ struct pci_vpd {
+ 	u8		cap;
+ };
+ 
++/**
++ * struct pci_saved_config - a device's saved configuration space
++ * @header: the configuration space header
++ *
++ * Private to the PCI core, defined here only so that it can be embedded in
++ * struct pci_dev. The header is embedded so that saving it cannot fail. Use
++ * pci_saved_config_get_dword() to read a saved value.
++ */
++struct pci_saved_config {
++	u32		header[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
++};
++
+ struct irq_affinity;
+ struct pcie_bwctrl_data;
+ struct pcie_link_state;
+@@ -522,7 +534,7 @@ struct pci_dev {
+ 	atomic_t	enable_cnt;	/* pci_enable_device has been called */
+ 
+ 	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors */
+-	u32		saved_config_space[16]; /* Config space saved at suspend time */
++	struct pci_saved_config saved_config; /* Saved config space */
+ 	struct hlist_head saved_cap_space;
+ 
+ #ifdef CONFIG_HOTPLUG_PCI_PCIE
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
