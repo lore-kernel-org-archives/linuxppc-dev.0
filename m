@@ -2,68 +2,68 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD728606A32E
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53578606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q0TKm6im
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IbcV+YDT
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jprRb3py1z3cQL;
-	Wed, 16 Dec 2026 08:54:19 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::c45"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797371659;
-	cv=none; b=CAraW1pL9pXHiKIt2D6D14nwNMP48f/Krf+rawDn6Ulo3CjmPYVXNHis9xC5RmMoTL8OTrzhPM3xu6g/nUmqPgQpD0xuhItPJjl4bodXQCsiLyuomWcWHxqNUQOzZsPF01zkgMDhSFahwamTqROu+ea5O+ttwWK/6lEpf2JKKlDEHN9rZq2rUGXEZeqaPDmiuMADilRfRs4Ebq23nRpD7JCiRQXVTcMMhSqCYK94l6dXF4fDEFO3uJd1qCb6mP7J7XFP7uXAdGoZwpYe9BUfo39KEg1DSqwEaUHc7GrGfZi9ZZEWkdHVTctesv4epmrWX/yIfwk9MLMUeH78JiCt1Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jprRd1wR1z3cdB;
+	Wed, 16 Dec 2026 08:54:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::c47"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797371661;
+	cv=none; b=E7GiJQ5vOEHoGWWRSD9IZxbGwYXF385/u1Ogc0lf8CGo0m5bu7b06FrI3H0mwrR5+tE298auDjkVdqeKe3nvLdRO7xhhs2mUCXKiFM6meWK6VNq0UhU1E22Fht1tRfl6GREegXe9eo5BfMlsIo3batBOxj3oeZ+f7tn8m94WfjzPn/OLhakQYLBrVPiJiPMRFXOFA0XLnwLSR2OdHY6jqu9hg8Azphx0VwkanBlfVi7qhBTcuP3d0/4k/Up/1wWlgaDNlWPoQXzuOI+y4yZR04HrLjdO6wSoNlvO8a00yPA7HHvCCZA2LNMpMMFn0AMmOov8ZlrSZkFVZ0GBQ6cwGQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797371659; c=relaxed/relaxed;
-	bh=+WA7Da8OGjZ8k06wFbLiOit9X7IuFtng2O8MWoG82pg=;
+	t=1797371661; c=relaxed/relaxed;
+	bh=nlNV8SRLowVAlZ6UIFAtHdsHShXow7FC3nbDLcd5oaI=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=K5DPXnCRHDgDsvGKu0DMUNVPqBG41dKkiX/aH5kvZMVvwBIQb1ZEirX4GsozMFEHDZrbn0VkMmbRbGwXw3hWnpQobqJuTGn3wg2FqngRfAIOg8rFxTAJxVQXbYQKOTyaXTYP0DtIoKmHBEtzIsO4WbGOGMIzM/L63X8P3Yridwu6tcRSY0xVvKsvPNmYKbjzDtewmCw3YwKZPvpiqLSwFpu876UgAuzkSHHkkId01ukvXExivkxDHqCqxtcC59RjD7ZtY+6VGr1Z/u53Zu9meDD1FYLKsxMdrb49XF+jNrprHVEG9+IBmUOM3fHRYtkNbrw2uvNpzjiTRJndHurf5Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q0TKm6im; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::c45; helo=mail-oo1-xc45.google.com; envelope-from=3b7chawgkdfw7g4nf46eaiiaf8.6igfchorjj6-78pfcmnm.itf45m.ila@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--dmatlack.bounces.google.com
+	 To:Cc:Content-Type; b=E7xYcbOg8bP//WAFQJHCdiPa90fdTpVuLP4XXIlSD6WH4MEskhgGMQJlmK9berYvyHm1NqjsiDVriujpjdMLPMUoZmr3kD3ntop+1NmBMeyDldshbXJQrUwE98RmD5I81/pFpqOi/Qfc7KVBHCJluxmEwuz4V5CrMqZ89a2sG6IuL+eV8ZP0dqAEb4PiWK4ME9jwB7l80It2IMdbMKIQJmKcOZrz7/geq1va1JJm2PZI2H4W6fcDzLJWzsST3V0afO+05FWvC4/sbCqADoBENPMYbsr73sQnmo/K4foy1Gmr2ocIgFzdsJWRzwpTbV8E/cAPgOVQXWBrBr2k1vB/Aw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IbcV+YDT; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::c47; helo=mail-oo1-xc47.google.com; envelope-from=3cbchawgkdf49i6ph68gckkcha.8kihejqtll8-9arheopo.kvh67o.knc@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q0TKm6im;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IbcV+YDT;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--dmatlack.bounces.google.com (client-ip=2607:f8b0:4864:20::c45; helo=mail-oo1-xc45.google.com; envelope-from=3b7chawgkdfw7g4nf46eaiiaf8.6igfchorjj6-78pfcmnm.itf45m.ila@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-oo1-xc45.google.com (mail-oo1-xc45.google.com [IPv6:2607:f8b0:4864:20::c45])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--dmatlack.bounces.google.com (client-ip=2607:f8b0:4864:20::c47; helo=mail-oo1-xc47.google.com; envelope-from=3cbchawgkdf49i6ph68gckkcha.8kihejqtll8-9arheopo.kvh67o.knc@flex--dmatlack.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-oo1-xc47.google.com (mail-oo1-xc47.google.com [IPv6:2607:f8b0:4864:20::c47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jprRZ22rdz3cPm
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 08:54:18 +1100 (AEDT)
-Received: by mail-oo1-xc45.google.com with SMTP id 006d021491bc7-71f0c240aeeso249201eaf.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 13:54:18 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jprRb4QqLz3cQg
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 08:54:19 +1100 (AEDT)
+Received: by mail-oo1-xc47.google.com with SMTP id 006d021491bc7-71fbd0db145so135427eaf.1
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 13:54:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371656; x=1797976456; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1797371657; x=1797976457; darn=lists.ozlabs.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+WA7Da8OGjZ8k06wFbLiOit9X7IuFtng2O8MWoG82pg=;
-        b=Q0TKm6imvVO3uwpAGyrcItT1HG3+2mm/NMEBfSgoRgn2NwCGYm7ayeUD+lPsoKX8pc
-         V/kh3MEAnzQ7P3JFsv/Z+9ChISCbVFZK0//EXgvzBe+agtsP+9SHV74Z75vYd8guNKeM
-         yO0cmv+1qeE7ep6QyOADgCDElS7baOUxiloPSN6zm1X32FiLvSapTA8C3HbziDclsbst
-         m4K51kUJyx+Xm/UvDjvMfePZiN1OtuxZHJI3+hjcyzl7ysD3IXZHZbj0mq368gd6iXe1
-         Eju8Z4LgIiyZee1SWpB2KGPP3NkObH3Pfg8pZtp8pcKydaQ4s14ugptcS2QzsbmrRITn
-         xX9Q==
+        bh=nlNV8SRLowVAlZ6UIFAtHdsHShXow7FC3nbDLcd5oaI=;
+        b=IbcV+YDTVCm/FQXW4HXmdahvGxS0GxT8Pl01k8yXkVhanS/HkihkEILH+B9X7MJo2D
+         ELmCYWPWs0zKUEtqW4F/DJ3kqe1H1PnX1OE5vAZmO0SEYWfdnkVvZscf3NcIe2gvo13U
+         02PipRywiNPBp1QO7sS2R5f6ieZz8T8TxWbYzWDY2ekqotLVqJK/JSxzEpLUT36q4vj7
+         YphvEYGh5EgOvW+QZvNpZoa/KQq8is9y8K1Oqgkl5tRkdlbA8hVBEmuLpc5QUmVdm6HU
+         P6lNsatVWvfstVObkOZPIIoYO+clfdaGQJgKqzyf7ZlJ03i/wz056zoa+XinY9DW+tfK
+         YoEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371656; x=1797976456;
+        d=1e100.net; s=20260707; t=1797371657; x=1797976457;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+WA7Da8OGjZ8k06wFbLiOit9X7IuFtng2O8MWoG82pg=;
-        b=hXI1xgNmlRVVIUQrjBxl4tb7S09CI9WgTJF82ysdlAlnIHYGBYAs3xAh0U5KcKM7Is
-         wUx/a9ZG5X0WwO7GlFloc/mRnBYUnVOPoyMgWeX9z2/rfw/H/cDnLl5gx8OsWThPN1lD
-         uYz4T5rtYgkdR1RRA+RocDFoIGlaICU+QXlujh/s3XV6sLK2pGOlR9s2HgE3tTa0DASI
-         qf6xq5f8V77gJpgs3iN9hQijYkQtc3D0A/lh3AXeobotpEdO1lAkEs27IuLuZam6KljR
-         EvCbLsQFGFA7GHwf27vbJHXkIdPi87omRiIr7ITlgF1GiVaekD+gJJ2DKtuAJQ3DhCbf
-         BN+g==
-X-Forwarded-Encrypted: i=1; AL+hErHkgInCaGGvIoLuGoWEZa7GJJnhkrlh3sVyJCfJSTbPCXZHdCq3jcPGMoWV7A3BtE/f8w2Au3DJqh7aOSU=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uG3UDNTFi3IOZQ3nMi1C6XG3qTzEsa89BYp2rw3dJ2eu7uHVSJa
-	sFNe3rzSq0bS6mpl0j7cb9jxWEBJuay4U9gXD+1Ed80iAhG4UyhIL6HjVZWj9w0QonTWNNF8zaI
-	rhcWfScbHqlZCQg==
-X-Received: from ilb12-n2.prod.google.com ([2002:a05:6e02:530c:20b0:520:6d86:da98])
+        bh=nlNV8SRLowVAlZ6UIFAtHdsHShXow7FC3nbDLcd5oaI=;
+        b=u5TcAR10E1wo3aEv+nR+WPsd1kY8bJiPQh3Ke3KrCRhXMVoojlfmTshYeQYS65c7dy
+         bJAStk+nSuzvi91TqS6q/bkH3dezs3Ygf2Pc0i6A5tYDSo5xNmLD8fK7P7ikcC24V9hK
+         8u8ndfb0aXOXxsQT6Fb0tgD8qcQoun+PWyplySzFnopWcJFaiHPh0Db2x0NlOJQBi29B
+         Yeu6IRjZGtQiJcSNSSEQrUh4kCZsytSPhUAEPSY9OIcBjbm5Suo8Q5+a1Thd6aC9Smth
+         B4h3IL6uHxp7snjL9nQYHpdCyfNcT/z9Wgkxyju1k5kdfuNFHkTx38jnUDrKzA5gDd7/
+         04yw==
+X-Forwarded-Encrypted: i=1; AL+hErHC0bIIz34sFzXh/9E/cpZ1qeRERrFEXidpk/SIRhXwlN6a1lnZNwV1x6B3nUWPYI6bPxky24lMMvBiTPM=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHa6J/rVQZD/ftwuLV0F41BhDOuUtUxy27sjSp/cFvya2z07Sfz
+	Pl2CZbD51XYtEdZjT2v1EjUybLcYkuZe4q4jcj3Yx/QscuQns9/miO4WicMqiE1Fkrrfc5/DBya
+	qRBXuRK79wb9YCA==
+X-Received: from iohg7-n1.prod.google.com ([2002:a05:6602:a647:10b0:9ea:27fe:e46e])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1990:b0:71b:78f0:73b6 with SMTP id 006d021491bc7-71ff43dc8d4mr85166eaf.48.1797371655990;
- Tue, 15 Dec 2026 13:54:15 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:52 +0000
+ 2002:a05:6820:7087:20b0:71b:1c49:5f21 with SMTP id 006d021491bc7-71f66622d97mr394362eaf.30.1797371657160;
+ Tue, 15 Dec 2026 13:54:17 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:53 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -80,9 +80,8 @@ X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-7-dmatlack@google.com>
-Subject: [PATCH v3 06/20] PCI: Lay out struct pci_saved_state by configuration
- space offset
+Message-ID: <20261215215406.985352-8-dmatlack@google.com>
+Subject: [PATCH v3 07/20] PCI: Save PCIe state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -104,194 +103,371 @@ Content-Type: text/plain; charset="UTF-8"
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Store a device's saved state as a bitmap of the configuration space DWORDs
-that were saved plus their values, instead of a copy of the configuration
-space header followed by a list of pci_cap_saved_data records.
+Save and restore the PCIe capability control registers through the
+per-device saved config store instead of a private pci_cap_saved_state
+buffer.
 
-The old layout is defined by the kernel that saved the state, which ties
-the blob to that kernel, so VFIO cannot carry a device's saved state
-across a Live Update. In the new layout, a value's position follows from
-the offset of its register in the device's configuration space.
+Drop the save buffer that quirk_intel_qat_vf_cap() builds by hand. The
+quirk handles a device whose PCIe capability is missing from the
+capability list: it finds the capability and sets pdev->pcie_cap. The
+core allocated the PCIe save buffer only if
+pci_find_capability(PCI_CAP_ID_EXP) found the capability, which it never
+does on such a device, so the quirk had to build the buffer itself. The
+registers are now reserved based on pci_is_pcie() instead, which the
+quirk makes true, so the device gets saved state like any other PCIe
+device.
 
-The saved config store already describes the header and every reserved
-register the same way, so pci_store_saved_state() copies whatever
-pci_saved_config_reserved() reports as saved, and pci_load_saved_state()
-writes each value back with pci_saved_config_set_dword(). In
-pci_load_saved_state(), keep refusing state that the device has nowhere
-to put, the equivalent of the old check that the capability existed and
-its record was the expected size, since state saved from a different
-device or kernel may name an offset that this device did not reserve.
+The private buffer is an opaque array of u16s whose layout is a contract
+between pci_save_pcie_state() and pci_restore_pcie_state(). Anything
+else that needs to touch the saved state has to know that contract, e.g.
+pci_update_aspm_saved_state() hard-codes that cap[1] is LNKCTL, and
+pcie_update_saved_devctl() that DEVCTL comes first. Indexing the saved
+state by configuration space offset removes the coupling, so convert
+both to pci_saved_config_get_word() and pci_saved_config_set_word().
 
-No capability uses the store yet, and the patches that follow move them
-into it one at a time, so keep appending the records of the capabilities
-that still have their own buffer after the saved DWORDs. The blob
-therefore continues to describe all of a device's saved state at every
-step; a later patch drops the records once there are none left.
+Describe the registers in pcie_saved_regs[] and drive the reservation
+in pci_reserve_pcie_state() and the save and restore loops from it, so
+that all three agree on which registers are included.
 
-The bitmap adds 128 bytes to the blob. For example, once every
-capability has moved into the store, the blob for an endpoint with PCIe,
-AER, LTR and L1SS state grows from 146 to 236 bytes.
+Keep using pcie_capability_read_word() and pcie_capability_write_word()
+to access the hardware. Reserve only the registers the device
+implements, which those accessors skipped anyway: the PCIe capability of
+a device that implements fewer registers, e.g. a version 1 capability,
+may be followed directly by another capability, whose registers must not
+be reserved as part of it. Make pcie_capability_reg_implemented()
+available to the rest of the PCI core for this. It does not cover
+PCI_EXP_SLTCTL2, so that register is still never saved or restored. Save
+and restore only the registers that were reserved, which also skips any
+whose reservation was refused.
 
-struct pci_saved_state is opaque to everything outside drivers/pci, so no
-caller needs to change.
+Likewise, skip pci_update_aspm_saved_state() unless the device
+implements the Link Control register. This also covers a device without
+a PCIe capability, whose pcie_cap of 0 would otherwise point into the
+saved header.
+
+Make pci_save_pcie_state() void, so pci_save_state() no longer fails with
+-ENOMEM when the PCIe save buffer is missing. If the saved config store
+could not be allocated, which is reported once during device setup, skip
+the PCIe registers when saving, restoring, or updating the saved state.
+
+No other functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/pci.c | 76 ++++++++++++++++++++++++++++++++++++++++-------
- drivers/pci/pci.h |  3 ++
- 2 files changed, 68 insertions(+), 11 deletions(-)
+ drivers/pci/access.c    |   2 +-
+ drivers/pci/pci.c       | 114 +++++++++++++++++++++++-----------------
+ drivers/pci/pci.h       |   1 +
+ drivers/pci/pcie/aspm.c |  16 +++---
+ drivers/pci/quirks.c    |  30 +----------
+ 5 files changed, 77 insertions(+), 86 deletions(-)
 
+diff --git a/drivers/pci/access.c b/drivers/pci/access.c
+index b123da16b63b..f30fc9a04b9e 100644
+--- a/drivers/pci/access.c
++++ b/drivers/pci/access.c
+@@ -383,7 +383,7 @@ bool pcie_cap_has_rtctl(const struct pci_dev *dev)
+ 	       type == PCI_EXP_TYPE_RC_EC;
+ }
+ 
+-static bool pcie_capability_reg_implemented(struct pci_dev *dev, int pos)
++bool pcie_capability_reg_implemented(struct pci_dev *dev, int pos)
+ {
+ 	if (!pci_is_pcie(dev))
+ 		return false;
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 2b685df92a89..83a0e412b173 100644
+index 83a0e412b173..1b4028de81c1 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -2071,11 +2071,37 @@ void pci_restore_state(struct pci_dev *dev)
+@@ -1816,7 +1816,22 @@ int pci_set_power_state_locked(struct pci_dev *dev, pci_power_t state)
  }
- EXPORT_SYMBOL(pci_restore_state);
+ EXPORT_SYMBOL(pci_set_power_state_locked);
  
-+/**
-+ * struct pci_saved_state - a device's saved configuration space
-+ * @dword_map: one bit per DWORD of configuration space, set if that DWORD
-+ *	       was saved
-+ * @dword_val: saved values, in ascending configuration space offset order
-+ *
-+ * Capabilities that have not moved to the saved config store yet keep their
-+ * own buffer, and their records trail @dword_val until the last of those
-+ * buffers goes away. Both areas vary in length and only one of them can be a
-+ * flexible array member, so the records are reached with
-+ * pci_saved_state_records() rather than declared here.
-+ */
- struct pci_saved_state {
--	u32 config_space[16];
--	struct pci_cap_saved_data cap[];
-+	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
-+	u32		dword_val[];
-+	/* struct pci_cap_saved_data cap[] follows dword_val */
- };
- 
+-#define PCI_EXP_SAVE_REGS	7
 +/*
-+ * The records that follow the saved DWORDs, one per capability that still has
-+ * its own save buffer, terminated by an empty record.
++ * PCIe capability registers saved and restored by the PCI core. Only the
++ * registers a device implements are reserved, since the PCIe capability of a
++ * device that implements fewer of them, e.g. a version 1 capability, may be
++ * followed directly by another capability. Registers that are not reserved
++ * are neither saved nor restored.
 + */
-+static struct pci_cap_saved_data *
-+pci_saved_state_records(struct pci_saved_state *state)
-+{
-+	unsigned int nr_dwords = bitmap_weight(state->dword_map,
-+					       PCI_CFG_SPACE_EXP_DWORDS);
-+
-+	return (struct pci_cap_saved_data *)&state->dword_val[nr_dwords];
-+}
-+
- /**
-  * pci_store_saved_state - Allocate and return an opaque struct containing
-  *			   the device saved state.
-@@ -2085,16 +2111,27 @@ struct pci_saved_state {
-  */
- struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev)
- {
--	struct pci_saved_state *state;
-+	DECLARE_BITMAP(map, PCI_CFG_SPACE_EXP_DWORDS);
- 	struct pci_cap_saved_state *tmp;
- 	struct pci_cap_saved_data *cap;
-+	struct pci_saved_state *state;
-+	unsigned int dword, i = 0;
- 	size_t size;
++static const u16 pcie_saved_regs[] = {
++	PCI_EXP_DEVCTL,
++	PCI_EXP_LNKCTL,
++	PCI_EXP_SLTCTL,
++	PCI_EXP_RTCTL,
++	PCI_EXP_DEVCTL2,
++	PCI_EXP_LNKCTL2,
++	PCI_EXP_SLTCTL2,
++};
  
- 	if (!dev->state_saved)
- 		return NULL;
- 
--	size = sizeof(*state) + sizeof(struct pci_cap_saved_data);
-+	bitmap_zero(map, PCI_CFG_SPACE_EXP_DWORDS);
-+	for (dword = 0; dword < PCI_CFG_SPACE_EXP_DWORDS; dword++) {
-+		if (pci_saved_config_reserved(dev, dword * sizeof(u32)))
-+			__set_bit(dword, map);
-+	}
- 
-+	size = struct_size(state, dword_val,
-+			   bitmap_weight(map, PCI_CFG_SPACE_EXP_DWORDS));
-+
-+	/* Room for the buffers that are left, and for the terminator */
-+	size += sizeof(struct pci_cap_saved_data);
- 	hlist_for_each_entry(tmp, &dev->saved_cap_space, next)
- 		size += sizeof(struct pci_cap_saved_data) + tmp->cap.size;
- 
-@@ -2102,16 +2139,22 @@ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev)
- 	if (!state)
- 		return NULL;
- 
--	memcpy(state->config_space, dev->saved_config.header,
--	       sizeof(state->config_space));
-+	bitmap_copy(state->dword_map, map, PCI_CFG_SPACE_EXP_DWORDS);
-+
-+	for_each_set_bit(dword, map, PCI_CFG_SPACE_EXP_DWORDS) {
-+		unsigned int off = dword * sizeof(u32);
-+
-+		state->dword_val[i++] = pci_saved_config_get_dword(dev, off);
-+	}
- 
--	cap = state->cap;
-+	cap = pci_saved_state_records(state);
- 	hlist_for_each_entry(tmp, &dev->saved_cap_space, next) {
- 		size_t len = sizeof(struct pci_cap_saved_data) + tmp->cap.size;
-+
- 		memcpy(cap, &tmp->cap, len);
- 		cap = (struct pci_cap_saved_data *)((u8 *)cap + len);
- 	}
--	/* Empty cap_save terminates list */
-+	/* Empty record terminates the list */
- 
- 	return state;
+ static struct pci_cap_saved_state *_pci_find_saved_cap(struct pci_dev *pci_dev,
+ 						       u16 cap, bool extended)
+@@ -1840,41 +1855,49 @@ struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev, u16 cap)
+ 	return _pci_find_saved_cap(dev, cap, true);
  }
-@@ -2126,16 +2169,27 @@ int pci_load_saved_state(struct pci_dev *dev,
- 			 struct pci_saved_state *state)
+ 
+-static int pci_save_pcie_state(struct pci_dev *dev)
++static void pci_save_pcie_state(struct pci_dev *dev)
  {
- 	struct pci_cap_saved_data *cap;
-+	unsigned int dword, i = 0;
+-	int i = 0;
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap;
++	unsigned int i;
++	u16 val;
  
- 	dev->state_saved = false;
+ 	if (!pci_is_pcie(dev))
+-		return 0;
++		return;
  
- 	if (!state)
- 		return 0;
+-	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
+-	if (!save_state) {
+-		pci_err(dev, "buffer not found in %s\n", __func__);
+-		return -ENOMEM;
+-	}
++	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
++		u16 reg = pcie_saved_regs[i];
++		int pos = dev->pcie_cap + reg;
  
--	memcpy(dev->saved_config.header, state->config_space,
--	       sizeof(state->config_space));
-+	for_each_set_bit(dword, state->dword_map, PCI_CFG_SPACE_EXP_DWORDS) {
-+		unsigned int off = dword * sizeof(u32);
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &cap[i++]);
+-	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &cap[i++]);
+-	pcie_capability_read_word(dev, PCI_EXP_SLTCTL, &cap[i++]);
+-	pcie_capability_read_word(dev, PCI_EXP_RTCTL,  &cap[i++]);
+-	pcie_capability_read_word(dev, PCI_EXP_DEVCTL2, &cap[i++]);
+-	pcie_capability_read_word(dev, PCI_EXP_LNKCTL2, &cap[i++]);
+-	pcie_capability_read_word(dev, PCI_EXP_SLTCTL2, &cap[i++]);
++		if (!pci_saved_config_reserved(dev, pos))
++			continue;
 +
-+		/*
-+		 * Refuse state that the device has nowhere to put, e.g.
-+		 * because it was saved from a different device.
-+		 */
-+		if (!pci_saved_config_reserved(dev, off))
-+			return -EINVAL;
-+
-+		pci_saved_config_set_dword(dev, off, state->dword_val[i++]);
++		pcie_capability_read_word(dev, reg, &val);
++		pci_saved_config_set_word(dev, pos, val);
 +	}
  
--	cap = state->cap;
-+	cap = pci_saved_state_records(state);
- 	while (cap->size) {
- 		struct pci_cap_saved_state *tmp;
+ 	pci_save_aspm_l1ss_state(dev);
+ 	pci_save_ltr_state(dev);
++}
  
+-	return 0;
++static void pci_reserve_pcie_state(struct pci_dev *dev)
++{
++	unsigned int i;
++
++	if (!pci_is_pcie(dev))
++		return;
++
++	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
++		u16 reg = pcie_saved_regs[i];
++
++		if (!pcie_capability_reg_implemented(dev, reg))
++			continue;
++
++		pci_saved_config_reserve(dev, dev->pcie_cap + reg, sizeof(u16));
++	}
+ }
+ 
+ static void pci_restore_pcie_state(struct pci_dev *dev)
+ {
+-	int i = 0;
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap;
++	unsigned int i;
+ 
+ 	/*
+ 	 * Restore max latencies (in the LTR capability) before enabling
+@@ -1883,8 +1906,7 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
+ 	pci_restore_ltr_state(dev);
+ 	pci_restore_aspm_l1ss_state(dev);
+ 
+-	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
+-	if (!save_state)
++	if (!pci_is_pcie(dev) || !pci_saved_config_available(dev))
+ 		return;
+ 
+ 	/*
+@@ -1894,32 +1916,33 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
+ 	 */
+ 	pci_bridge_reconfigure_ltr(dev);
+ 
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pcie_capability_write_word(dev, PCI_EXP_DEVCTL, cap[i++]);
+-	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
+-	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
+-	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
+-	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
+-	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
+-	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
++	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
++		u16 reg = pcie_saved_regs[i];
++		int pos = dev->pcie_cap + reg;
++		u16 val;
++
++		if (!pci_saved_config_reserved(dev, pos))
++			continue;
++
++		val = pci_saved_config_get_word(dev, pos);
++		pcie_capability_write_word(dev, reg, val);
++	}
+ }
+ 
+ /*
+  * Update the saved copy of the Device Control register after changing it, so
+- * that pci_restore_state() doesn't put back a stale value.  Device Control is
+- * the first register saved by pci_save_pcie_state().
++ * that pci_restore_state() doesn't put back a stale value.
+  */
+ static void pcie_update_saved_devctl(struct pci_dev *dev, u16 clear, u16 set)
+ {
+-	struct pci_cap_saved_state *save_state;
+-	u16 *devctl;
++	int pos = dev->pcie_cap + PCI_EXP_DEVCTL;
++	u16 devctl;
+ 
+-	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
+-	if (!save_state)
++	if (!pci_is_pcie(dev) || !pci_saved_config_available(dev))
+ 		return;
+ 
+-	devctl = (u16 *)&save_state->cap.data[0];
+-	*devctl = (*devctl & ~clear) | set;
++	devctl = pci_saved_config_get_word(dev, pos);
++	pci_saved_config_set_word(dev, pos, (devctl & ~clear) | set);
+ }
+ 
+ static int pci_save_pcix_state(struct pci_dev *dev)
+@@ -1974,9 +1997,7 @@ int pci_save_state(struct pci_dev *dev)
+ 	}
+ 	dev->state_saved = true;
+ 
+-	i = pci_save_pcie_state(dev);
+-	if (i != 0)
+-		return i;
++	pci_save_pcie_state(dev);
+ 
+ 	i = pci_save_pcix_state(dev);
+ 	if (i != 0)
+@@ -3767,10 +3788,7 @@ void pci_allocate_cap_save_buffers(struct pci_dev *dev)
+ {
+ 	int error;
+ 
+-	error = pci_add_cap_save_buffer(dev, PCI_CAP_ID_EXP,
+-					PCI_EXP_SAVE_REGS * sizeof(u16));
+-	if (error)
+-		pci_err(dev, "unable to preallocate PCI Express save buffer\n");
++	pci_reserve_pcie_state(dev);
+ 
+ 	error = pci_add_cap_save_buffer(dev, PCI_CAP_ID_PCIX, sizeof(u16));
+ 	if (error)
 diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index b59464296827..000ac60b8dfe 100644
+index 000ac60b8dfe..ad0ae5fd0f14 100644
 --- a/drivers/pci/pci.h
 +++ b/drivers/pci/pci.h
-@@ -270,6 +270,9 @@ struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
- /* DWORDs of the configuration space header, i.e. pci_saved_config.header[] */
- #define PCI_STD_HEADER_DWORDS	(PCI_STD_HEADER_SIZEOF / sizeof(u32))
+@@ -128,6 +128,7 @@ extern struct mutex pci_rescan_remove_lock;
+ bool pcie_cap_has_lnkctl(const struct pci_dev *dev);
+ bool pcie_cap_has_lnkctl2(const struct pci_dev *dev);
+ bool pcie_cap_has_rtctl(const struct pci_dev *dev);
++bool pcie_capability_reg_implemented(struct pci_dev *dev, int pos);
  
-+/* DWORDs of the largest configuration space a device can have */
-+#define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
-+
- void pci_saved_config_init(struct pci_dev *dev);
- void pci_saved_config_finalize(struct pci_dev *dev);
- void pci_saved_config_release(struct pci_dev *dev);
+ /* Standard Capability finder */
+ /**
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index b039b57f8466..ba096fb4d5a6 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -324,26 +324,24 @@ static int policy_to_clkpm_state(struct pcie_link_state *link)
+ 
+ static void pci_update_aspm_saved_state(struct pci_dev *dev)
+ {
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap, lnkctl, aspm_ctl;
++	u16 lnkctl, aspm_ctl;
+ 
+-	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
+-	if (!save_state)
++	if (!pcie_capability_reg_implemented(dev, PCI_EXP_LNKCTL) ||
++	    !pci_saved_config_available(dev))
+ 		return;
+ 
+ 	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &lnkctl);
+ 
+ 	/*
+-	 * Update ASPM and CLKREQ bits of LNKCTL in save_state. We only
++	 * Update ASPM and CLKREQ bits of LNKCTL in the saved state. We only
+ 	 * write PCI_EXP_LNKCTL_CCC during enumeration, so it shouldn't
+-	 * change after being captured in save_state.
++	 * change after being captured in the saved state.
+ 	 */
+ 	aspm_ctl = lnkctl & (PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
+ 	lnkctl &= ~(PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
+ 
+-	/* Depends on pci_save_pcie_state(): cap[1] is LNKCTL */
+-	cap = (u16 *)&save_state->cap.data[0];
+-	cap[1] = lnkctl | aspm_ctl;
++	pci_saved_config_set_word(dev, dev->pcie_cap + PCI_EXP_LNKCTL,
++				  lnkctl | aspm_ctl);
+ }
+ 
+ static void pcie_set_clkpm_nocheck(struct pcie_link_state *link, int enable)
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index fb3c5d517f91..191b722ab612 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -5665,10 +5665,9 @@ int pci_dev_specific_disable_acs_redir(struct pci_dev *dev)
+  */
+ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+ {
+-	int pos, i = 0, ret;
++	int pos, ret;
+ 	u8 next_cap;
+-	u16 reg16, *cap;
+-	struct pci_cap_saved_state *state;
++	u16 reg16;
+ 
+ 	/* Bail if the hardware bug is fixed */
+ 	if (pdev->pcie_cap || pci_find_capability(pdev, PCI_CAP_ID_EXP))
+@@ -5699,10 +5698,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+ 	pci_read_config_word(pdev, pos, &reg16);
+ 	if (reg16 == (0x0000 | PCI_CAP_ID_EXP)) {
+ 		u32 status;
+-#ifndef PCI_EXP_SAVE_REGS
+-#define PCI_EXP_SAVE_REGS     7
+-#endif
+-		int size = PCI_EXP_SAVE_REGS * sizeof(u16);
+ 
+ 		pdev->pcie_cap = pos;
+ 		pci_read_config_word(pdev, pos + PCI_EXP_FLAGS, &reg16);
+@@ -5714,27 +5709,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+ 		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
+ 		if ((ret != PCIBIOS_SUCCESSFUL) || (PCI_POSSIBLE_ERROR(status)))
+ 			pdev->cfg_size = PCI_CFG_SPACE_SIZE;
+-
+-		if (pci_find_saved_cap(pdev, PCI_CAP_ID_EXP))
+-			return;
+-
+-		/* Save PCIe cap */
+-		state = kzalloc(sizeof(*state) + size, GFP_KERNEL);
+-		if (!state)
+-			return;
+-
+-		state->cap.cap_nr = PCI_CAP_ID_EXP;
+-		state->cap.cap_extended = 0;
+-		state->cap.size = size;
+-		cap = (u16 *)&state->cap.data[0];
+-		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL, &cap[i++]);
+-		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &cap[i++]);
+-		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &cap[i++]);
+-		pcie_capability_read_word(pdev, PCI_EXP_RTCTL,  &cap[i++]);
+-		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL2, &cap[i++]);
+-		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL2, &cap[i++]);
+-		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL2, &cap[i++]);
+-		hlist_add_head(&state->next, &pdev->saved_cap_space);
+ 	}
+ }
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x443, quirk_intel_qat_vf_cap);
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
