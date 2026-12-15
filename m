@@ -2,57 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A64606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 00:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEF7606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 00:51:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpJBR14mNz30Vf;
-	Tue, 15 Dec 2026 11:41:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797295263;
-	cv=none; b=k7QGzm7KlOdnXiGta/rGzHh0BE/OO2KmuT8C6+gK/jsLn2Iz6EcEjJacYgBtZGZyRjWOdL6WzMEZGoEmvzLmmo+04YJtkXgNod8RJugNzip5oEZw9Cx3XxuPWBYFQImR67PJC4Gdo51GLnPKwJsH+q8WgSBSHZ6KCsj+3w+4t8dWxEfe/UX6Ds7W/6Jz1XlifsJ9fTp9cLGabv2U71w4Qvmu7QREY2cjb4moETd/nPDnlZNIJYYc2lr0FuFs/8ZQx3n3+xjwGw+UkrhBvcJGgDV62GOkdRVMPzQ1P5Txj4pVf+T1PGDPAJD4lE5698AIlQ6xr+V3MKFyxUbh5vc3eQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpJQg2zCsz30Vf;
+	Tue, 15 Dec 2026 11:51:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797295899;
+	cv=none; b=BjbZNI5xB6TX+IJCLONuCkhmCvhAxudnDB3J1FF02XgDh0CRQuU/S5K1LlZllXfYmdTzKc4lJSqAy4kF9b6bSkfIU4Dr66cYCdykSuTpThOQTK+y7nvA+JrU2mClaVG+u+1qdVYt5+FWK6M+08aCnAhSYUULV/9V+PmxpcmOjKZYy5cEe4aap2+MK7IhsUA0n4qYhDBlJc3zDgqONfNoR1m/AAeSdfyNivGeWTjV2KekKusgove7iNTr7kScidFSkT0zWwuXAOks0QyRgypQRATaemOLgpwspZNN/qna14PDKG6VnNoJ+g/ZSiaGPgp8+CS5Wwv/dXa9ViocsH6mBw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797295263; c=relaxed/relaxed;
-	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	t=1797295899; c=relaxed/relaxed;
+	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=Yzk1Xk9+qzSQYQTyGc4+k+InPt65r3pQprk3LRG/OXeoQ2KfYPCpb68AK+/eqkvxwORoGjSUTF/CaAVbpvK/Vz0dUxEgYmx1KWS0gdmM0pELkGTyDL4JKW4ND4QDFq9KtRH6PDFTWDXZKBGLnYaGMWVyhzjfsOTXRepfcOFYnxHXBQpaikHZKc98Q1kaqj36bbEYzbhQDYniBBN0UP1t9pOOD93PIL3bAP7SYlRJ9bttN23jt1MscoNXp+DCdrNuJ/kPFsbWZfLSpeVinqAcyfJtz80wIKaCob/AnOpMFr21u57JDGYDa6JMfYVGpv0Et9D7mJamYPa/Zl1GC5ADMg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 To:Cc:Content-Type; b=Ht3jnJLi2EwXm2w76c/W1D8DqAnopl5TtCXgOxe4jPCI7GbUWVWHk50u2ar+0RfgXcGjzCTlc/xrmnsAU8ZppjM9kvNi388xpJ9S4yD3rkFYD+JHk8WR28C+Y0tMvozq5zkOyk2cU26PezVzPlp1d5DE3YHMs80SpICR1n6weleRrTLO5Eu2qyCijlIEPuUT4rvxsXqKEgi7dCsXZpnFlW2Nyb2l89rhOgeZoOlhZ7dRxqYATJzSWwYxTSfQoMmT+ooENG+fcE6FLPptvXONyq2QKQFxYjSNJ3huraFzacgc6cY1U81eQml6OFvOEfo55/mFbmvkUBSNVBILDxEStw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=song@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpJBQ0MMCz30Vb
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 11:41:01 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpJQf45MYz30Vb
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 11:51:38 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E85CE6235B
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5321F01570
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C3ED745693
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89F601F01573
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295258;
-	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	s=k20260515; t=1797295896;
+	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mMcGMzR2JI9051xJoaW5MnXBVidqN3EiuNmWkKok7aIxJYDMNg9ygGqLInH+09zH8
-	 Jw8JkrCuoB8s7edX4z3RlZBKWRkJ65z0UrMQVlKSVbmfy/F5kd8F9CODCsd0v3xeF8
-	 Fv3Cc3x0l3sH3lskrS49VnxYfsDUi08UeYB91b0557OECzFCxk5O1irD7WZSM3dU8E
-	 vL7vfWbuBBbh1zcZ+Xw/Je4YwUnMPl7iXil6mgZGeowCbzXzwwHdBKoBmeSkaohuIR
-	 y64sTsTx4s5GDbkuSH2k5L6gT+GoOhdeXVVOAIU1kWKCRMkPcVqnEEArvqS8h1K7J6
-	 2XD8pH77Zkf1Q==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f20b304c0so14480285a.3
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 16:40:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEQfkuTiz593acOisAuwTSGFGJYBIMOquCDjjm1l5HGiPpMw0pAFGrD1MCy3FxzFlFW4YWzW1qJFdwQWGs=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z8p+SqdWJVh4L4xXgza0SRcmEARFEjBLfYTZBcImE3QRk2aBu+8
-	n8ForcYaOqOeL9Q9N/kLPkv6NokY8Oar8/IKU9U9IxXM+guGg3WdYmLYXQQeWyhvUobjXZ1XFXd
-	qsuVFv0C3VTOFNy6DmPwOPiKZ8tWGlrc=
-X-Received: by 2002:a05:620a:44d4:b0:949:bcc0:d05c with SMTP id
- af79cd13be357-94caea9f512mr105055085a.51.1797295257144; Mon, 14 Dec 2026
- 16:40:57 -0800 (PST)
+	b=JF/iakXsNqK5ON0UIl8lUXq7AoAkKE9g7CDs8DudGWZzKctTIUqKsgcrBx2ZU2lt+
+	 RFRRuOWP0MdfZ++QaGrv+jO/X6Te4ijBZ9xOFCeq79D4kJdbtR6so7NdNmdR2ZSU/l
+	 Sy6VpAMKbur3AdGete219XTkQHdUEjMbnTwurhgZ7THobUPT4IOrLujwBEM7j6+hcL
+	 /RDe6rSpaV9QyJU3hMs4C0ew9MrTre3m49G/tjDG+ESC36ggcPVD+HQzmevcThDmMq
+	 B/Wt0RjQNbm0slJT0nFjOBleTu2M8zW1wNj1BWBIJ/Duupriz8+D0G+w4rUMXEI3Hc
+	 DNSgQoNF9LZIg==
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94c95320a9fso24458585a.3
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 16:51:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFDtILaWrf6tx7XsYQXganVkJk0LxT+4IIKFljM3oEU+9oCQYVfJZhUd7LVYIrMldQtESbeI0cE3fUK4T4=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9C1scygrMIBWrZ4TISqCkxgbgSGT4bPyQcOeDU95e2XMPQ8Ah0
+	l58ExqGpAW99XnZLOB/eKgxBnE6br4lDHLeJdx+ohoUa/C1d40591GImX/XvlLhvmKXYW5G9XEX
+	xt0E1VLhcAxdCtIENtfFjPRUB5zi7yJA=
+X-Received: by 2002:a05:620a:f04:b0:94a:73ca:671f with SMTP id
+ af79cd13be357-94cae950cb8mr106202485a.38.1797295895525; Mon, 14 Dec 2026
+ 16:51:35 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -70,10 +70,10 @@ References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71Ue
  <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
 In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
 From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:40:45 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
-X-Gm-Features: Aa3M54rbNiZCEQQQaUMllq_CYC6ksXeJZkoH3G58Izpif5TFpS3kc3YktOCgX3I
-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+Date: Mon, 14 Dec 2026 16:51:24 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rXRvxKqTK49oF27tMHIieTKEgGc6g5_1XsZSw7plf6g0nL-IpKR9xcWAQ
+Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
 Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
 To: Steven Rostedt <rostedt@goodmis.org>
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
@@ -112,6 +112,8 @@ X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Steven,
+
 On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
 g> wrote:
 >
@@ -146,7 +148,9 @@ er
 n
 > about it.
 
-Sounds good. Let's try to land some changes via subsystem trees.
+Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for=
+ the
+tracing subsystem. Shall we apply them to 7.5?
 
 Thanks,
 Song
