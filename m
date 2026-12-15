@@ -2,69 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1EF606A680
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6660B606A334
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=f9ET7Fc/
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZcCF8ULH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpVyW0Bmcz3cLN;
-	Tue, 15 Dec 2026 19:46:27 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpVyg1yYDz3c8W;
+	Tue, 15 Dec 2026 19:46:35 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797324386;
-	cv=none; b=Nd3ojAr5vaarhccwyHT4GL62MHsg0uLD1hKdsfeihVxYVV75Y589LTWQzjQgAdy/ckKRDo51IjerQpLgW7PH71sZKwyAYbiPLnllCIEsMdIi4PDGT7wD80guFApEIz2TzLS/OIgo2n16yiW75X9SuvkIGsj+cf5lrEFR6BZetXnfmzjP8lKNczG3ROOLje7qAFqAwV9iM3nX8SUgHXtJPLD4ePUOM372NoPWWCKo/kdosLb4sgZlxMyluoLFPHac3C3GZsNHrgFXmelwPZK1+BsDKGjDWtrdJAfNRaU5C3w5zGkxKLDw0jj3iL5Ng3F3o5sL9DbO5S51mpGNr/wX2A==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797324395;
+	cv=none; b=laiDFDqmerpCD4CtVo6I6z6J3mvXhImW8Z0ZVo1SxR7M4qe8AvJhCTbJi9hzbmHdmsO3GlR/qyIkaw5YbxAAPxXCYymVz1dx0FSaOiII0bbH90LQ0Au9UBCikqZMl2nh3etFyWlwELlYS2wu1JUscTjyNjfJyWU/AWGalz4dsqHZN7+vd0S7wVFuFUzklbrExo6KFotDF5V24sihBabM9aHO3nQSHtFnzslCsxgu/d5cJzksaoxLZ2IDnaifSqLNFMbDN4R9+tL0q38cSaNtU+ClISuxYy2JLNh0UQ2RQZNyLrlRViufIk1Mb7k62jZdlDPUXNwCvrLPXjPqirdfJQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797324386; c=relaxed/relaxed;
-	bh=RZoSvKPC4SPok0yiEC99YpKD4QBlvYTsVX3ZSb4fioU=;
+	t=1797324395; c=relaxed/relaxed;
+	bh=EduLh2e3DtFHfM/ime+75d0qWwAXGj46ixtiWr/uCng=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=fd1lovaLv38ZocyK1cZcJc2EYm1Zt0slotPk4gUgMZVOZb7yzj4wulHcQWowuYJSFb4OGe81TW22qJLSYu+AbmA56K6uxtdBu11m2U2QWMYZ4G1rGeW9BDYcTCPbarBOS5b3RutyStFBrFTBTUFVaEg1vhnCICQtSwtqmvoOwv4a6HdRdfRNQmn8AfIG+To3jggDWoz1DMLEPDKi8Mqy/AI+t2UGKwAFkMZ7+lx3i0+RfoDbLDxZyrZ33JyaBBy9ogQXgfDZVduo40wK9XSzeQ4A9dbTQqlmuWzws2GgOsZbPXENdFRqU49s4SOk4mcFvpiqFtfiaENogEdSNpR8mw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=f9ET7Fc/; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=ssrish@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 MIME-Version; b=I9JBbQQN+q8sr0e++9xu3m1ZqLZlh1IcVR5MmlJ4vkrDgh/B9dou9To1gL5csUsWBTj1Yblcz/pvfzJPfEUH+GTog0Yv1TCfexoaf5cJ2XWAKm5s8DuQblBkkAqJxb8azvHhe0E/sSq6c/mBtCmuMCemFCYXmMTEPXIxqASc+RcGmlnO86BaPKRkZi4+Goha1nq7cIc7OR+86xG2plekJrgUnw2LuzQm7YG3k2bQu/wvSkWi+BvaD35YlAiSztA5nlinA+LU15IMrymTB5af+Iy6cE281/UDAN1EjR0fjKhcO2AK0tow0klzxv79XNUlBGwj7LJVJcHoKcMhG3kyLw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZcCF8ULH; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=ssrish@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=f9ET7Fc/;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZcCF8ULH;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=ssrish@linux.ibm.com; receiver=lists.ozlabs.org)
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpVyV1Ygsz3c7n
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 19:46:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpVyd756rz3c8D
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 19:46:33 +1100 (AEDT)
 Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3U9B63624878;
-	Tue, 15 Dec 2026 08:46:13 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3U7H83624857;
+	Tue, 15 Dec 2026 08:46:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=RZoSvKPC4SPok0yiE
-	C99YpKD4QBlvYTsVX3ZSb4fioU=; b=f9ET7Fc/YtY2GVJ05QSaIg2Iigc55B3RK
-	Rl1SuXkgXqY+w2emMrHggmBDmT3B5SSpB3DdzQkXhO46bKMbKh8UNcDPmJo44VYe
-	YZWpixZIXU8zEHVWHaYM5NcQbRyqI23z86bD2JobjYhl57O+o3rchJRwQoAyqGWX
-	qv28EKswU+2Gsb2UvXNQhDpiakKUrOgQFZpw3rTYYUtaa9t8QjbCTUKcMAxwDrnD
-	jw3qH0uXO8AoW4H7bT5DhBBkuvkTP6VT4FAruwhHblLlmCv0MfpRUX4Mn5AI1Y2G
-	7coH6rnzbRK4zpiBeKxnHbiqP9uwK21X7HCWZbt1qsi5kX3Hu6NSQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpjttv-1
+	:mime-version:references:subject:to; s=pp1; bh=EduLh2e3DtFHfM/im
+	e+75d0qWwAXGj46ixtiWr/uCng=; b=ZcCF8ULHWva7nJiFbqeJGhnejTNkKT0f2
+	fFlvK/GDsGWmqJo6IrzLU9xZTLX/YERqkYEanKXq18KKgu9eM0Eszdq3lq5n6mSU
+	3idSi5S8Z5745v0yZ84F4vEYD0GQou47aPpOjfzP1kI3yalY5BEIvY9msiDX1awi
+	gyFsqE43EAznnLnmJrpgyAbFK7RvbaDfkyS0wyAAb04iHgVnp3IiPal0toX1Cby3
+	ZMzUWXiHSqi/V6FREFKoSYZyxSWlgahANjpwma9SpHwNUaxVVk+dZ33bq4G56clB
+	VLkYKv217c+EQ2nlKhawL9btOQnfr3xKtkt78FENOwqxppPs1dTpA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpjtua-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:46:12 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8KWAo2976940;
-	Tue, 15 Dec 2026 08:46:11 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h0j93-1
+	Tue, 15 Dec 2026 08:46:20 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8T7iJ1752658;
+	Tue, 15 Dec 2026 08:46:19 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhgkprrqv-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:46:11 +0000 (GMT)
+	Tue, 15 Dec 2026 08:46:19 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8kANa6161250
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8kH8T35652336
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 08:46:10 GMT
+	Tue, 15 Dec 2026 08:46:17 GMT
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1B7535805A;
-	Tue, 15 Dec 2026 08:46:10 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 5DF3B58051;
+	Tue, 15 Dec 2026 08:46:17 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 676745805C;
-	Tue, 15 Dec 2026 08:46:04 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4D4885805C;
+	Tue, 15 Dec 2026 08:46:11 +0000 (GMT)
 Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.122.238])
 	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 08:46:04 +0000 (GMT)
+	Tue, 15 Dec 2026 08:46:11 +0000 (GMT)
 From: Srish Srinivasan <ssrish@linux.ibm.com>
 To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
         linuxppc-dev@lists.ozlabs.org
@@ -73,10 +73,10 @@ Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
         James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
         zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
         linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
-        rnsastry@linux.ibm.com, ssrish@linux.ibm.com, stable@vger.kernel.org
-Subject: [PATCH v7 6/9] pseries/plpks: fix length types for wrapping operations
-Date: Tue, 15 Dec 2026 14:15:13 +0530
-Message-ID: <20261215084516.445037-7-ssrish@linux.ibm.com>
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
+Subject: [PATCH v7 7/9] pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
+Date: Tue, 15 Dec 2026 14:15:14 +0530
+Message-ID: <20261215084516.445037-8-ssrish@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215084516.445037-1-ssrish@linux.ibm.com>
 References: <20261215084516.445037-1-ssrish@linux.ibm.com>
@@ -96,24 +96,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: MGqun-OdlY5VY1yFDrja_ePsz_pxUqch
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b20fe55 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-GUID: aXYsiP9phSr60YsfbjOcAm-_yxwBGH6R
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b20fe5c cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=9fGkF-8gFJ1lMNA_rXYA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX2nBfPmnB3u3g
- +SKqPYO92kCEdvzr80DoukB2o6McT5xoRxYkTaMOgxhhG+QofDs04yTWByuCqw4N6aDEnTeNz0E
- iFrwijj6Z3zLNiXPuMvPW+tZj1iXbwE=
-X-Proofpoint-ORIG-GUID: Qu2_Sj67JO42cnHfOb48zz9p-a7synk4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfXx+B8/RY43Y9n
- 6pdtuL7TUfMefzO77P4w8a2eOsAdjPSm7Sbu4xCwG3KeIHnBA55lkhNfBI/cCimopWGdh8c0ujI
- bdXhRJzyjBjWgm+MFd1G5KHpxWjVt+KG9GhLZ+KAszl1LzQjbb5zRoOJzxp+oSx4TP+GXANb6C6
- Og59qNON6bL48R+truZDdrvDvbdyNGlGgqBbK25vaND3guvSsqHbl0Tg+2e9f4kKb+ZOPfZowbY
- 41A2WhNbqtc9GXNgURy+XuZdqt9xkD/KeeYZb+VmBqP7HDKoVObl2nYmx61omM9dZNS21zY9mt0
- uHPXERyC6WoQsumy15fx2rAXHdzSvlYgOUHLoHZxTMNMMKQznaU0He3JbIOGLKJtJYuLLX0fmHl
- KpA6TRkLy1jYG2cJxRRZ3ZLv23PmnE0n7X0tmtd3anZotnTJhuD9jcP3xR7P/v4pN/9Jb7y2rbX
- ZdG2v3qig1196OOlWSg==
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=_NBI02lyZyL55jlE1CsA:9
+ a=nI5ohH7EWcweQLtP:21
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX9oDKqnFimi36
+ qBvM7glLvZ5CFKeLb6Xj38PMOzYdrURhNUQ7ySXoiygM/5GV9RxX6vbswlL7Vu3v6r0E34I4SKT
+ tLOrIMXSgwQqbmwpPUjkWOYc9sHd8L8=
+X-Proofpoint-ORIG-GUID: ij-cad1S7HFyN3-SASUdfOMif_is9fof
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX3m88Qt2hBzxr
+ 96qBwc5Ot3ZES9mPOoPg4uwoY+acKpxpBLudtG4P+VtkZ+fXnXHp7rnlgTXq87CXH3nDFBAef+u
+ FB7rDe2GP+GPSFLi13TIaApMpSWcvKRK2C01beP0BY24y9KsvMgVkSZAA384BeEoaILWuWihko3
+ YsPXfnFw0+BV+sHDhRddg90S7otdFFGi3TvUbNeKD5P6zFYWjVxZH5aVbcyY8U9LejMhvFUA3iA
+ hASTZWoXHOAstWs+l5JQOmpmkRMm3p39fXJ/819Tw6iKRHLhwOGZI7Ui/bz49pF66Xe8gzzWjkZ
+ Xu6xdYAdaGO4clcqwOS1OBg/DLSPhSZL6EGNNRWqtgAXyUNfyljHn45hnAfEmOcWprvOu7eIval
+ nN40d7ITTlTfLv7L+FDmp02HBUEdf+L+i2Wx9bLb2FDpFlOyW/RWeSNjZhI/2i/56gHmQPF0RWw
+ hJUE9IGf/tL8yKB2XsQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
@@ -129,142 +129,699 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The object wrapping and unwrapping HCALLs use 64-bit length values, but
-plpks_wrap_object() and plpks_unwrap_object() currently use u32 for the
-input and output length parameters.
+The PKWM trusted source uses a single wrapping key per LPAR, created only
+once during trust source initialization. All the wrap and unwrap requests
+are bound to this default wrapping key.
 
-Use u64 for the length parameters to match the underlying HCALL interfaces,
-and update the PKWM consumer accordingly. Validate input lengths against
-the HCALL-defined limits before calculating output buffer sizes.
+Implement H_PKS_REVOKE_OBJECT, H_PKS_UNREVOKE_OBJECT, and
+H_PKS_GET_OBJECTLABELS HCALLs to enable support for revoking and unrevoking
+PKWM wrapping keys, and for retrieving wrapping key labels. The label
+retrieval operation (H_PKS_GET_OBJECTLABELS) applies to all wrapping keys
+including the default one, while the life cycle operations
+(H_PKS_REVOKE_OBJECT/H_PKS_UNREVOKE_OBJECT) apply only to user-created
+wrapping keys.
 
-Fixes: 133aa79e211d ("pseries/plpks: add HCALLs for PowerVM Key Wrapping Module")
-Fixes: c99fcb0d735b ("keys/trusted_keys: establish PKWM as a trusted source")
-Cc: stable@vger.kernel.org # 7.0
 Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
 ---
- arch/powerpc/include/asm/plpks.h          |  8 ++++----
- arch/powerpc/platforms/pseries/plpks.c    | 23 +++++++++++++++++------
- security/keys/trusted-keys/trusted_pkwm.c |  4 ++--
- 3 files changed, 23 insertions(+), 12 deletions(-)
+ Documentation/arch/powerpc/papr_hcalls.rst |  33 ++
+ arch/powerpc/include/asm/hvcall.h          |   5 +-
+ arch/powerpc/include/asm/plpks.h           |  15 +
+ arch/powerpc/platforms/pseries/plpks.c     | 511 ++++++++++++++++++++-
+ 4 files changed, 560 insertions(+), 4 deletions(-)
 
+diff --git a/Documentation/arch/powerpc/papr_hcalls.rst b/Documentation/arch/powerpc/papr_hcalls.rst
+index 44c9c8b32ae3..776ceb8cc54e 100644
+--- a/Documentation/arch/powerpc/papr_hcalls.rst
++++ b/Documentation/arch/powerpc/papr_hcalls.rst
+@@ -343,6 +343,39 @@ is returned to the caller.
+ H_PKS_UNWRAP_OBJECT is used to unwrap an object that was previously wrapped with
+ H_PKS_WRAP_OBJECT.
+ 
++**H_PKS_REVOKE_OBJECT**
++
++| Input: authorization, objectlabel, objectlabellen, flags
++| Out: *object policy*
++| Return Value: *H_Success, H_Function, H_State, H_Parameter, H_P2, H_P3, H_P4,
++                H_Authority, H_Not_Found, H_Busy, H_Aborted*
++
++H_PKS_REVOKE_OBJECT is used to revoke an object in Platform Keystore.
++
++
++**H_PKS_UNREVOKE_OBJECT**
++
++| Input: authorization, objectlabel, objectlabellen, flags
++| Out: *object policy*
++| Return Value: *H_Success, H_Function, H_State, H_Parameter, H_P2, H_P3, H_P4,
++                H_Authority, H_Not_Found, H_Busy, H_Aborted*
++
++H_PKS_UNREVOKE_OBJECT is used to unrevoke an object that was previously revoked
++with H_PKS_REVOKE_OBJECT in Platform Keystore.
++
++
++**H_PKS_GET_OBJECTLABELS**
++
++| Input: authorization, continueToken, out, outlen
++| Out: *number of object labels in the returned list, continue-token, object
++        label list*
++| Return Value: *H_Success, H_Function, H_State, H_Parameter, H_P2, H_P3, H_P4,
++                H_Authority, H_Busy, H_Aborted, H_Continue*
++
++H_PKS_GET_OBJECTLABELS is used to retrieve a list of object labels owned by the
++specified consumer.
++
++
+ References
+ ==========
+ .. [1] "Power Architecture Platform Reference"
+diff --git a/arch/powerpc/include/asm/hvcall.h b/arch/powerpc/include/asm/hvcall.h
+index dff90a7d7f70..4d4c2ce1dd87 100644
+--- a/arch/powerpc/include/asm/hvcall.h
++++ b/arch/powerpc/include/asm/hvcall.h
+@@ -340,6 +340,7 @@
+ #define H_PKS_GET_CONFIG	0x41C
+ #define H_PKS_SET_PASSWORD	0x420
+ #define H_PKS_GEN_PASSWORD	0x424
++#define H_PKS_GET_OBJECTLABELS	0x428
+ #define H_PKS_WRITE_OBJECT	0x42C
+ #define H_PKS_GEN_KEY		0x430
+ #define H_PKS_READ_OBJECT	0x434
+@@ -362,7 +363,9 @@
+ #define H_GUEST_DELETE		0x488
+ #define H_PKS_WRAP_OBJECT	0x490
+ #define H_PKS_UNWRAP_OBJECT	0x494
+-#define MAX_HCALL_OPCODE	H_PKS_UNWRAP_OBJECT
++#define H_PKS_REVOKE_OBJECT	0x4AC
++#define H_PKS_UNREVOKE_OBJECT	0x4B0
++#define MAX_HCALL_OPCODE	H_PKS_UNREVOKE_OBJECT
+ 
+ /* Scope args for H_SCM_UNBIND_ALL */
+ #define H_UNBIND_SCOPE_ALL (0x1)
 diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
-index e87f90e40d4e..8b2ffb27db5a 100644
+index 8b2ffb27db5a..707c9ce14365 100644
 --- a/arch/powerpc/include/asm/plpks.h
 +++ b/arch/powerpc/include/asm/plpks.h
-@@ -118,11 +118,11 @@ bool plpks_wrapping_is_supported(void);
+@@ -25,6 +25,7 @@
+ #define PLPKS_SIGNEDUPDATE	PPC_BIT32(7) // Object can only be modified by signed updates
+ #define PLPKS_WRAPPINGKEY	PPC_BIT32(8) // Object contains a wrapping key
+ #define PLPKS_HVPROVISIONED	PPC_BIT32(28) // Hypervisor has provisioned this object
++#define PLPKS_REVOKED		PPC_BIT32(30) // Object is revoked
  
- int plpks_gen_wrapping_key(void);
+ // Signature algorithm flags from signed_update_algorithms
+ #define PLPKS_ALG_RSA2048	PPC_BIT(0)
+@@ -123,6 +124,20 @@ int plpks_wrap_object(u8 **input_buf, u64 input_len, u16 wrap_flags,
  
--int plpks_wrap_object(u8 **input_buf, u32 input_len, u16 wrap_flags,
--		      u8 **output_buf, u32 *output_len);
-+int plpks_wrap_object(u8 **input_buf, u64 input_len, u16 wrap_flags,
-+		      u8 **output_buf, u64 *output_len);
- 
--int plpks_unwrap_object(u8 **input_buf, u32 input_len,
--			u8 **output_buf, u32 *output_len);
-+int plpks_unwrap_object(u8 **input_buf, u64 input_len,
-+			u8 **output_buf, u64 *output_len);
+ int plpks_unwrap_object(u8 **input_buf, u64 input_len,
+ 			u8 **output_buf, u64 *output_len);
++
++int plpks_revoke_wrapping_key(struct plpks_var *var);
++
++int plpks_unrevoke_wrapping_key(struct plpks_var *var);
++
++int plpks_del_wrapping_key(struct plpks_var *var);
++
++int plpks_is_wrapping_key_revoked(const struct plpks_var *var);
++
++int plpks_get_object_labels(u8 **output_buf, u64 *output_len,
++			    char *comp_prefix);
++
++bool plpks_revoke_is_supported(void);
++
  #else // CONFIG_PSERIES_PLPKS
  static inline bool plpks_is_available(void) { return false; }
  static inline u16 plpks_get_passwordlen(void) { BUILD_BUG(); }
 diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
-index 376c50d459fc..d5adc563f71f 100644
+index d5adc563f71f..1338f264cce5 100644
 --- a/arch/powerpc/platforms/pseries/plpks.c
 +++ b/arch/powerpc/platforms/pseries/plpks.c
-@@ -22,6 +22,9 @@
-  * than the input buffer's length during the WRAP H_CALL
-  */
- #define PLPKS_WRAPPING_BUF_DIFF	1024
-+#define PLPKS_MAX_WRAPPING_INPUT_SIZE	(32 * 1024)
-+#define PLPKS_MAX_WRAPPED_OBJECT_SIZE	\
-+	(PLPKS_MAX_WRAPPING_INPUT_SIZE + PLPKS_WRAPPING_BUF_DIFF)
+@@ -26,8 +26,20 @@
+ #define PLPKS_MAX_WRAPPED_OBJECT_SIZE	\
+ 	(PLPKS_MAX_WRAPPING_INPUT_SIZE + PLPKS_WRAPPING_BUF_DIFF)
  
++/*
++ * Base buffer size for ten maximum-sized object labels.
++ * The allocation size is rounded up to a power of two.
++ */
++#define PLPKS_OBJLABEL_BUF_BASE_SIZE	2570
++#define PLPKS_OBJLABEL_BUF_SIZE	\
++	roundup_pow_of_two(PLPKS_OBJLABEL_BUF_BASE_SIZE)
++
++#define PLPKS_OBJLABEL_LEN_FIELD_SIZE	2
++#define PLPKS_OBJLABEL_PREFIX_LEN	8
++
  #define PLPKS_WRAP_INTERFACE_BIT	3
  #define PLPKS_WRAPPING_KEY_LENGTH	32
-@@ -989,7 +992,7 @@ EXPORT_SYMBOL_GPL(plpks_gen_wrapping_key);
-  * plpks_wrap_object() - Wrap an object using the default wrapping key stored in
-  * the PLPKS.
-  * @input_buf: buffer containing the data to be wrapped
-- * @input_len: length of the input buffer
-+ * @input_len: length of the input buffer (non-zero, at most 32KB)
-  * @wrap_flags: object wrapping flags
-  * @output_buf: buffer to store the wrapped data
-  * @output_len: length of the output buffer
-@@ -1026,8 +1029,8 @@ EXPORT_SYMBOL_GPL(plpks_gen_wrapping_key);
-  *
-  * Returns: On success 0 is returned, a negative errno if not.
-  */
--int plpks_wrap_object(u8 **input_buf, u32 input_len, u16 wrap_flags,
--		      u8 **output_buf, u32 *output_len)
-+int plpks_wrap_object(u8 **input_buf, u64 input_len, u16 wrap_flags,
-+		      u8 **output_buf, u64 *output_len)
- {
- 	unsigned long retbuf[PLPAR_HCALL9_BUFSIZE] = { 0 };
- 	struct plpks_auth *auth;
-@@ -1044,6 +1047,9 @@ int plpks_wrap_object(u8 **input_buf, u32 input_len, u16 wrap_flags,
- 		.component = PLPKS_WRAPKEY_COMPONENT
- 	};
++#define PLPKS_REVOKE_INTERFACE_BIT	4
  
-+	if (!input_len || input_len > PLPKS_MAX_WRAPPING_INPUT_SIZE)
-+		return -EINVAL;
+ #define WRAPFLAG_BE_BIT_SET(be_bit) \
+ 	BIT_ULL(63 - (be_bit))
+@@ -49,6 +61,8 @@
+ #include <linux/libfdt.h>
+ #include <linux/memblock.h>
+ #include <linux/bitfield.h>
++#include <linux/unaligned.h>
++#include <linux/mutex.h>
+ #include <asm/hvcall.h>
+ #include <asm/machdep.h>
+ #include <asm/plpks.h>
+@@ -70,6 +84,10 @@ static u32 maxlargeobjectsize;
+ static u64 signedupdatealgorithms;
+ static u64 wrappingfeatures;
+ static bool wrapsupport;
++static bool revokesupport;
 +
- 	auth = construct_auth(PLPKS_OS_OWNER);
++/* Serialize wrapping key unrevoke against revoked-check + removal */
++static DEFINE_MUTEX(plpks_wrapkey_lock);
+ 
+ struct plpks_auth {
+ 	u8 version;
+@@ -149,6 +167,9 @@ static int pseries_status_to_err(int rc)
+ 	case H_ABORTED:
+ 		err = -EIO;
+ 		break;
++	case H_CONTINUE:
++		err = -EAGAIN;
++		break;
+ 	default:
+ 		err = -EINVAL;
+ 	}
+@@ -315,6 +336,7 @@ static int _plpks_get_config(void)
+ 	signedupdatealgorithms = be64_to_cpu(config->signedupdatealgorithms);
+ 	wrappingfeatures = be64_to_cpu(config->wrappingfeatures);
+ 	wrapsupport = config->flags & PPC_BIT8(PLPKS_WRAP_INTERFACE_BIT);
++	revokesupport = config->flags & PPC_BIT8(PLPKS_REVOKE_INTERFACE_BIT);
+ 
+ 	// Validate that the numbers we get back match the requirements of the spec
+ 	if (maxpwsize < 32) {
+@@ -838,9 +860,6 @@ static int plpks_read_var(u8 consumer, struct plpks_var *var)
+ 	if (var->namelen > PLPKS_MAX_NAME_SIZE)
+ 		return -EINVAL;
+ 
+-	if (var->policy & PLPKS_WRAPPINGKEY)
+-		return -EPERM;
+-
+ 	auth = construct_auth(consumer);
  	if (IS_ERR(auth))
  		return PTR_ERR(auth);
-@@ -1114,7 +1120,7 @@ EXPORT_SYMBOL_GPL(plpks_wrap_object);
-  * plpks_unwrap_object() - Unwrap an object using the default wrapping key
-  * stored in the PLPKS.
-  * @input_buf: buffer containing the data to be unwrapped
-- * @input_len: length of the input buffer
-+ * @input_len: length of the input buffer (more than 1KB, at most 33KB)
-  * @output_buf: buffer to store the unwrapped data
-  * @output_len: length of the output buffer
-  *
-@@ -1145,8 +1151,8 @@ EXPORT_SYMBOL_GPL(plpks_wrap_object);
-  *
-  * Returns: On success 0 is returned, a negative errno if not.
-  */
--int plpks_unwrap_object(u8 **input_buf, u32 input_len, u8 **output_buf,
--			u32 *output_len)
-+int plpks_unwrap_object(u8 **input_buf, u64 input_len, u8 **output_buf,
-+			u64 *output_len)
- {
- 	unsigned long retbuf[PLPAR_HCALL9_BUFSIZE] = { 0 };
- 	struct plpks_auth *auth;
-@@ -1154,6 +1160,11 @@ int plpks_unwrap_object(u8 **input_buf, u32 input_len, u8 **output_buf,
- 	u64 objwrapflags = 0;
- 	int rc = 0, pseries_status = 0;
+@@ -910,6 +929,23 @@ bool plpks_wrapping_is_supported(void)
+ }
+ EXPORT_SYMBOL_GPL(plpks_wrapping_is_supported);
  
-+	/* outlen = inlen - 1KB must be non-zero */
-+	if (input_len <= PLPKS_WRAPPING_BUF_DIFF ||
-+	    input_len > PLPKS_MAX_WRAPPED_OBJECT_SIZE)
++/**
++ * plpks_revoke_is_supported() - Get the H_PKS_REVOKE_OBJECT and
++ * H_PKS_UNREVOKE_OBJECT interfaces availability status for the LPAR.
++ *
++ * Successful execution of the H_PKS_GET_CONFIG HCALL during initialization
++ * sets bit 4 of the flags variable in the PLPKS config structure if the
++ * H_PKS_REVOKE_OBJECT and H_PKS_UNREVOKE_OBJECT interfaces are supported.
++ *
++ * Returns: true if the H_PKS_REVOKE_OBJECT and H_PKS_UNREVOKE_OBJECT interfaces
++ * are supported, false if not.
++ */
++bool plpks_revoke_is_supported(void)
++{
++	return revokesupport;
++}
++EXPORT_SYMBOL_GPL(plpks_revoke_is_supported);
++
+ /**
+  * plpks_gen_wrapping_key() - Generate a new random key with the 'wrapping key'
+  * policy set.
+@@ -1205,6 +1241,475 @@ int plpks_unwrap_object(u8 **input_buf, u64 input_len, u8 **output_buf,
+ }
+ EXPORT_SYMBOL_GPL(plpks_unwrap_object);
+ 
++static bool plpks_is_default_wrapkey(const struct plpks_var *var)
++{
++	return var->namelen == sizeof(PLPKS_DEFAULT_WRAPKEY_LABEL) - 1 &&
++	       !memcmp(var->name, PLPKS_DEFAULT_WRAPKEY_LABEL, var->namelen);
++}
++
++/**
++ * plpks_revoke_wrapping_key() - Revoke a wrapping key stored in the PLPKS.
++ * @var: variable representing the wrapping key to be revoked
++ *
++ * The H_PKS_REVOKE_OBJECT HCALL revokes an object stored in the PLPKS.
++ *
++ * Possible reasons for the returned errno values:
++ *
++ * -ENXIO	if PLPKS is not supported
++ *		if the {un}revoke interfaces are not supported
++ * -EIO		if PLPKS access is blocked due to the LPAR's state
++ *		if PLPKS modification is blocked due to the LPAR's state
++ *		if an error occurred while processing the request
++ * -EINVAL	if invalid authorization parameter
++ *		if invalid wrapping key label parameter
++ *		if invalid wrapping key label length parameter
++ *		if invalid or unsupported wrapping key revoking flags
++ * -EPERM	if access is denied
++ *		if the specified wrapping key is the default wrapping key
++ * -ENOENT	if the requested wrapping key was not found
++ * -EBUSY	if unable to handle the request or long running operation
++ *		initiated, retry later.
++ *
++ * Returns: On success 0 is returned, a negative errno if not.
++ */
++int plpks_revoke_wrapping_key(struct plpks_var *var)
++{
++	unsigned long retbuf[PLPAR_HCALL_BUFSIZE] = { 0 };
++	struct plpks_auth *auth;
++	struct label *label;
++	u64 objrevokeflags = 0;
++	int rc, pseries_status;
++
++	if (!var || !var->name || !var->namelen)
 +		return -EINVAL;
 +
- 	auth = construct_auth(PLPKS_OS_OWNER);
- 	if (IS_ERR(auth))
- 		return PTR_ERR(auth);
-diff --git a/security/keys/trusted-keys/trusted_pkwm.c b/security/keys/trusted-keys/trusted_pkwm.c
-index be69d2b6d46b..b5c3d17be475 100644
---- a/security/keys/trusted-keys/trusted_pkwm.c
-+++ b/security/keys/trusted-keys/trusted_pkwm.c
-@@ -83,7 +83,7 @@ static int trusted_pkwm_seal(struct trusted_key_payload *p, char *datablob)
- 	struct trusted_key_options *options = NULL;
- 	struct trusted_pkwm_options *pkwm = NULL;
- 	u8 *input_buf, *output_buf = NULL;
--	u32 output_len, input_len;
-+	u64 output_len, input_len;
- 	int rc;
- 
- 	options = trusted_options_alloc();
-@@ -130,7 +130,7 @@ static int trusted_pkwm_seal(struct trusted_key_payload *p, char *datablob)
- static int trusted_pkwm_unseal(struct trusted_key_payload *p, char *datablob)
- {
- 	u8 *input_buf, *output_buf = NULL;
--	u32 input_len, output_len;
-+	u64 input_len, output_len;
- 	int rc;
- 
- 	input_len = p->blob_len;
++	if (!plpks_revoke_is_supported())
++		return -ENXIO;
++
++	if (plpks_is_default_wrapkey(var))
++		return -EPERM;
++
++	auth = construct_auth(PLPKS_OS_OWNER);
++	if (IS_ERR(auth))
++		return PTR_ERR(auth);
++
++	label = construct_label(PLPKS_WRAPKEY_COMPONENT, var->os, var->name,
++				var->namelen);
++	if (IS_ERR(label)) {
++		rc = PTR_ERR(label);
++		goto out;
++	}
++
++	rc = plpar_hcall(H_PKS_REVOKE_OBJECT, retbuf, virt_to_phys(auth),
++			 virt_to_phys(label), label->size, objrevokeflags);
++
++	pseries_status = rc;
++	rc = pseries_status_to_err(rc);
++
++	if (rc) {
++		pr_err("H_PKS_REVOKE_OBJECT failed. pseries_status=%d, rc=%d\n",
++		       pseries_status, rc);
++	}
++
++	if (!rc || (rc == -EPERM && retbuf[0]))
++		var->policy = (u32)retbuf[0];
++
++	kfree(label);
++out:
++	kfree_sensitive(auth);
++	return rc;
++}
++EXPORT_SYMBOL_GPL(plpks_revoke_wrapping_key);
++
++/**
++ * plpks_unrevoke_wrapping_key() - Unrevoke a revoked wrapping key in the PLPKS.
++ * @var: variable representing the revoked wrapping key to be unrevoked
++ *
++ * The H_PKS_UNREVOKE_OBJECT HCALL unrevokes a revoked object stored in the
++ * PLPKS.
++ *
++ * Possible reasons for the returned errno values:
++ *
++ * -ENXIO	if PLPKS is not supported
++ *		if the {un}revoke interfaces are not supported
++ * -EIO		if PLPKS access is blocked due to the LPAR's state
++ *		if PLPKS modification is blocked due to the LPAR's state
++ *		if an error occurred while processing the request
++ * -EINVAL	if invalid authorization parameter
++ *		if invalid object label parameter
++ *		if invalid object label length parameter
++ *		if invalid or unsupported object revoking flags
++ *		if the specified wrapping key is the default wrapping key
++ * -EPERM	if access is denied
++ * -ENOENT	if the requested object was not found
++ * -EBUSY	if unable to handle the request or long running operation
++ *		initiated, retry later.
++ *
++ * Returns: On success 0 is returned, a negative errno if not.
++ */
++int plpks_unrevoke_wrapping_key(struct plpks_var *var)
++{
++	unsigned long retbuf[PLPAR_HCALL_BUFSIZE] = { 0 };
++	struct plpks_auth *auth;
++	struct label *label;
++	u64 objrevokeflags = 0;
++	int rc, pseries_status;
++
++	if (!var || !var->name || !var->namelen)
++		return -EINVAL;
++
++	if (!plpks_revoke_is_supported())
++		return -ENXIO;
++
++	if (plpks_is_default_wrapkey(var))
++		return -EINVAL;
++
++	auth = construct_auth(PLPKS_OS_OWNER);
++	if (IS_ERR(auth))
++		return PTR_ERR(auth);
++
++	label = construct_label(PLPKS_WRAPKEY_COMPONENT, var->os, var->name,
++				var->namelen);
++	if (IS_ERR(label)) {
++		rc = PTR_ERR(label);
++		goto out;
++	}
++
++	mutex_lock(&plpks_wrapkey_lock);
++	rc = plpar_hcall(H_PKS_UNREVOKE_OBJECT, retbuf,
++			 virt_to_phys(auth), virt_to_phys(label),
++			 label->size, objrevokeflags);
++	mutex_unlock(&plpks_wrapkey_lock);
++
++	pseries_status = rc;
++	rc = pseries_status_to_err(rc);
++
++	if (rc)
++		pr_err("H_PKS_UNREVOKE_OBJECT failed. pseries_status=%d, rc=%d\n",
++		       pseries_status, rc);
++
++	if (!rc || (rc == -EPERM && retbuf[0]))
++		var->policy = (u32)retbuf[0];
++
++	kfree(label);
++out:
++	kfree_sensitive(auth);
++	return rc;
++}
++EXPORT_SYMBOL_GPL(plpks_unrevoke_wrapping_key);
++
++/**
++ * plpks_is_wrapping_key_revoked() - Check if a given wrapping key has been
++ * revoked.
++ * @var: variable representing the wrapping key to be checked
++ *
++ * When the H_PKS_READ_OBJECT HCALL tries to read an object that exists but
++ * whose policy is not met, it returns H_AUTHORITY along with the 4-byte
++ * object policy. This policy is inspected to determine if the object has
++ * been revoked.
++ *
++ * Possible reasons for the returned errno values:
++ *
++ * -ENXIO	if PLPKS is not supported
++ * -EIO		if PLPKS access is blocked due to the LPAR's state
++ *		if reading a wrapping key unexpectedly succeeds
++ *		if an error occurred while processing the request
++ * -EINVAL	if invalid authorization parameter
++ *		if invalid object label parameter
++ *		if invalid object label len parameter
++ *		if invalid output data parameter
++ *		if invalid output data len parameter
++ * -EPERM	if access is denied
++ * -ENOENT	if the requested object was not found
++ * -EFBIG	if the requested object couldn't be
++ *		stored in the buffer provided
++ * -EBUSY	if unable to handle the request
++ *
++ * Returns: 1 is returned if the wrapping key has been revoked. 0 is returned if
++ *	    the wrapping key has not been revoked. Otherwise, a negative errno
++ *	    is returned.
++ */
++int plpks_is_wrapping_key_revoked(const struct plpks_var *var)
++{
++	struct plpks_var read_var = { 0 };
++	int rc;
++
++	if (!var || !var->name || !var->namelen)
++		return -EINVAL;
++
++	read_var.component = PLPKS_WRAPKEY_COMPONENT;
++	read_var.name = var->name;
++	read_var.namelen = var->namelen;
++	read_var.os = var->os;
++
++	rc = plpks_read_var(PLPKS_OS_OWNER, &read_var);
++	if (!rc) {
++		/*
++		 * Reading a wrapping key is expected to fail with
++		 * -EPERM and return its policy.
++		 */
++		rc = -EIO;
++	} else if (rc == -EPERM) {
++		if (read_var.policy & PLPKS_WRAPPINGKEY) {
++			if (read_var.policy & PLPKS_REVOKED)
++				rc = 1;
++			else
++				rc = 0;
++		}
++	}
++
++	return rc;
++}
++EXPORT_SYMBOL_GPL(plpks_is_wrapping_key_revoked);
++
++/**
++ * plpks_del_wrapping_key() - Delete a wrapping key from the PLPKS.
++ * @var: variable representing the revoked wrapping key to be deleted
++ *
++ * The plpks_remove_var function removes the specified variable and its data
++ * from the PLPKS by invoking the H_PKS_REMOVE_OBJECT HCALL.
++ *
++ * The revoked check and the removal are serialized against
++ * plpks_unrevoke_wrapping_key().
++ *
++ * Possible reasons for the returned errno values:
++ *
++ * -ENXIO	if PLPKS is not supported
++ * -EIO		if PLPKS access is blocked due to the LPAR's state
++ *		if PLPKS modification is blocked due to the LPAR's state
++ *		if an error occurred while processing the request
++ * -EINVAL	if invalid authorization parameter
++ *		if invalid object label parameter
++ *		if invalid object label len parameter
++ * -EPERM	if access is denied
++ *		if the specified wrapping key is the default wrapping key
++ *		if the specified wrapping key has not been revoked
++ * -ENOENT	if the requested object was not found
++ * -EBUSY	if unable to handle the request
++ *
++ * Returns: On success 0 is returned, a negative errno if not.
++ */
++int plpks_del_wrapping_key(struct plpks_var *var)
++{
++	int rc;
++	struct plpks_var_name vname;
++
++	if (!var || !var->name || !var->namelen)
++		return -EINVAL;
++
++	if (plpks_is_default_wrapkey(var))
++		return -EPERM;
++
++	mutex_lock(&plpks_wrapkey_lock);
++	rc = plpks_is_wrapping_key_revoked(var);
++	if (rc == 1) {
++		vname = (struct plpks_var_name) {
++			.name = var->name,
++			.namelen = var->namelen
++		};
++
++		rc = plpks_remove_var(PLPKS_WRAPKEY_COMPONENT, var->os,
++				      vname);
++		if (rc)
++			pr_err("deletion of <%.*s> failed. rc=%d\n",
++			       var->namelen, (char *)var->name, rc);
++	} else if (!rc) {
++		pr_err("revoke <%.*s> before deletion\n", var->namelen,
++		       (char *)var->name);
++		rc = -EPERM;
++	} else {
++		pr_err("revocation status check failed for <%.*s>. rc = %d\n",
++		       var->namelen, (char *)var->name, rc);
++	}
++	mutex_unlock(&plpks_wrapkey_lock);
++
++	return rc;
++}
++EXPORT_SYMBOL_GPL(plpks_del_wrapping_key);
++
++/**
++ * plpks_get_object_labels() - retrieve a list of object labels for the objects
++ * stored in the PLPKS
++ * @output_buf: buffer to be allocated to store the retrieved object labels, to
++ * be freed by the caller
++ * @output_len: number of object labels retrieved
++ * @comp_prefix: component prefix string
++ *
++ * The H_PKS_GET_OBJECTLABELS HCALL retrieves a list of object labels for the
++ * objects with the given component prefix stored in the PLPKS.
++ *
++ * Possible reasons for the returned errno values:
++ *
++ * -ENXIO	if PLPKS is not supported
++ * -EIO		if PLPKS access is blocked due to the LPAR's state
++ *		if PLPKS modification is blocked due to the LPAR's state
++ *		if an error occurred while processing the request
++ * -EINVAL	if invalid authorization parameter
++ *		if invalid output buffer parameter
++ *		if invalid output buffer length parameter
++ *		if invalid continue token parameter
++ *		if the provided component prefix is NULL
++ * -EPERM	if access is denied
++ * -EBUSY	if unable to handle the request or long running operation
++ *		initiated, retry later.
++ *
++ * Returns: On success 0 is returned, a negative errno if not.
++ */
++int plpks_get_object_labels(u8 **output_buf, u64 *output_len,
++			    char *comp_prefix)
++{
++	unsigned long retbuf[PLPAR_HCALL_BUFSIZE] = { 0 };
++	u8 *labels_buf = NULL;
++	u8 *tmp_buf = NULL;
++	struct plpks_auth *auth;
++	struct label_attr *metadata = NULL;
++	u8 prefix[PLPKS_OBJLABEL_PREFIX_LEN];
++	u16 label_len;
++	u64 labels_count;
++	u64 continuetoken = 0, output_buf_len = 0;
++	int rc, pseries_status;
++	size_t labels_buf_offset = 0, output_buf_offset = 0;
++	size_t obj_label_entry_size, i;
++
++	if (!output_buf || !output_len || !comp_prefix)
++		return -EINVAL;
++
++	*output_buf = NULL;
++	*output_len = 0;
++
++	memset(prefix, 0, sizeof(prefix));
++	memcpy(prefix, comp_prefix, strnlen(comp_prefix, sizeof(prefix)));
++
++	auth = construct_auth(PLPKS_OS_OWNER);
++	if (IS_ERR(auth))
++		return PTR_ERR(auth);
++
++	do {
++		labels_buf =
++			kzalloc(PLPKS_OBJLABEL_BUF_SIZE, GFP_KERNEL);
++
++		if (!labels_buf) {
++			rc = -ENOMEM;
++			goto out_free_output_buf;
++		}
++
++		rc = plpar_hcall(H_PKS_GET_OBJECTLABELS, retbuf,
++				 virt_to_phys(auth), continuetoken,
++				 virt_to_phys(labels_buf),
++				 PLPKS_OBJLABEL_BUF_SIZE);
++
++		pseries_status = rc;
++		rc = pseries_status_to_err(rc);
++
++		if (rc && rc != -EAGAIN) {
++			pr_err("H_PKS_GET_OBJECTLABELS failed. pseries_status=%d rc=%d\n",
++			       pseries_status, rc);
++			goto out_free_labels_buf;
++		} else {
++			/*
++			 * Setting an incorrect continuetoken upon
++			 * receiving H_CONTINUE would result in H_P2. Since
++			 * the continuetoken is being set to the expected
++			 * value from the previous call, H_P2 must not be
++			 * returned.
++			 */
++			continuetoken = retbuf[1];
++
++			labels_count = retbuf[0];
++			if (!labels_count) {
++				kfree(labels_buf);
++				labels_buf = NULL;
++				/* H_CONTINUE with no labels cannot progress */
++				if (rc == -EAGAIN) {
++					rc = -EIO;
++					goto out_free_output_buf;
++				}
++				break;
++			}
++
++			/*
++			 * Filter out object labels that don't have the provided
++			 * component prefix.
++			 */
++
++			output_buf_len += PLPKS_OBJLABEL_BUF_SIZE;
++
++			tmp_buf = krealloc(*output_buf, output_buf_len,
++					   GFP_KERNEL);
++
++			if (!tmp_buf) {
++				rc = -ENOMEM;
++				goto out_free_labels_buf;
++			}
++
++			*output_buf = tmp_buf;
++
++			for (i = 0; i < labels_count; ++i) {
++				if (labels_buf_offset +
++				    PLPKS_OBJLABEL_LEN_FIELD_SIZE >
++				    PLPKS_OBJLABEL_BUF_SIZE) {
++					rc = -EIO;
++					goto out_free_labels_buf;
++				}
++
++				label_len =
++					get_unaligned_be16(labels_buf +
++							   labels_buf_offset);
++
++				obj_label_entry_size =
++					PLPKS_OBJLABEL_LEN_FIELD_SIZE +
++					label_len;
++
++				if (label_len < sizeof(struct label_attr) ||
++				    labels_buf_offset + obj_label_entry_size >
++				    PLPKS_OBJLABEL_BUF_SIZE) {
++					rc = -EIO;
++					goto out_free_labels_buf;
++				}
++
++				metadata =
++					(struct label_attr *)(labels_buf +
++					labels_buf_offset +
++					PLPKS_OBJLABEL_LEN_FIELD_SIZE);
++
++				if (!memcmp(metadata->prefix, prefix,
++					    PLPKS_OBJLABEL_PREFIX_LEN)) {
++					memcpy(*output_buf + output_buf_offset,
++					       labels_buf + labels_buf_offset,
++					       obj_label_entry_size);
++
++					output_buf_offset +=
++						obj_label_entry_size;
++					(*output_len) += 1;
++				}
++				labels_buf_offset += obj_label_entry_size;
++			}
++			kfree(labels_buf);
++			labels_buf = NULL;
++			labels_buf_offset = 0;
++		}
++	} while (rc == -EAGAIN);
++
++	if (!*output_len) {
++		kfree(*output_buf);
++		*output_buf = NULL;
++	}
++
++	goto out;
++
++out_free_labels_buf:
++	kfree(labels_buf);
++	labels_buf = NULL;
++out_free_output_buf:
++	kfree(*output_buf);
++	*output_buf = NULL;
++	*output_len = 0;
++out:
++	kfree_sensitive(auth);
++	return rc;
++}
++EXPORT_SYMBOL_GPL(plpks_get_object_labels);
++
+ /**
+  * plpks_read_os_var() - Fetch the data for the specified variable that is owned
+  * by the OS consumer.
 -- 
 2.52.1
 
