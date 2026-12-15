@@ -2,96 +2,73 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B14606A33C
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 11:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39E3606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 11:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qKolZNV2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDck/n6G
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpZ4G4dYQz3c52;
-	Tue, 15 Dec 2026 22:06:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::633"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797332393;
-	cv=none; b=VReYo2BsLUEDayk/XQyt9McYyqnvk+SSJSbPl4wmKbdFYeOSQj1iVm2kf2mrD5+8eDyI9EdNTNq/MrhUzXAN6qx/Ox+AIu7PrlI39cUaSce/WuNpVR8BdPeI5PhrfxJUlo/jcMLQy8lAPU9CF1vYQzKW8FvRPjEEQeMTnOC4QQLISI+RB6GSDtUECY5+6djXO7sncze3LPYY5kq+3JZLLdxBrjovbVCU7e0zGyWy2NGSPBaMjBNlpLFBjafmQOPcTm8x2yjJccBtW/I0UCABjdKWrc0T6wQQIths94GR/6E974JXbCi/lPx7tAJXG2vXr8cEuVhwgHMGp9Ycc73H/w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpb9732wSz3c2h;
+	Tue, 15 Dec 2026 22:55:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797335755;
+	cv=none; b=UEMePQ4sxF6oG1ac1J4NyTuq7v1JBBfGFM+VMQA8SBQQeSYx3pwzJZQ/jI4+K8xyqZu6ApP+b/hdcBXzJenaTcLu47kxQ6q3Px5ZPZckINEuiaKxH2atramMX7/HB9saST4tmCzE+mVOms3/Ap3ZA8EFlNyFTPmJltKfwaMqNeWw2NEjtNLdAdMQGClTcTW09LWCFbtC9pwHNhFiffG9qQUEFnk9JTL277tgHry2x01OS4LGJzxjFQVP2RwjlSSEJLMHRBK8BF1uaCJjIBR8I8bo/nLrBBgfYKSWOVuCRwN0jcXbpjdRh7JwyGq2pYWTbmshNvNLHg3O6LRLnXZJbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797332393; c=relaxed/relaxed;
-	bh=akHbtq8MpnW/BViCi03udCmapEbNddsvHWqbrak+ybE=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=Ys8B64b0/VWF11cFV6Cs/SLRJy76S8246tcmqh912gcDYgMkDOahKpB3uBXgIJYSniFsonPtNguHN3RCVQuow40zunhR6uvLxTVx+uQAQv95Y1EVk7X5LYXgthafgh8zRkLhLG6ixJeP706SJ7nNLFn9Opwfhnr37eAoYnsnFxwWfk2BIrH6uwksJzsLcJEeheqU5zL8MCJLG/c2CRquPQuGm2cNwt4+kMWZQbFDXzn6CV3md78XEd26VDukDqlvtCJFuUJGCSkABYmMkQZvsCg5ppU6oHwadQnkL9SzSF/VyIdUBjUhRH5ah26O6mBG8R/d0R/8GPL/7lU+E6wliQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qKolZNV2; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::633; helo=mail-pl1-x633.google.com; envelope-from=laurentiumihalcea111@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797335755; c=relaxed/relaxed;
+	bh=O6thULM7R5/BNeEPfrRHXrko1JKZ2fHfJPlMLx8SJi0=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=UCd9vxEPzP0iFGHJz7eJwOn34/j5V8r8wj/31IGNt+tXM3NnF4pH0Mxo2Dx5A8fwgK4Hv5/s6JNl/PHXLLG3YCpknLW6rJpSSw8MlKDWx4ATd0YBIxzxbZBcd+wqHsfiTb8fUl6q+D1JFj6y9Zum7lB8u2XoTZX0wMqqCqFhT17vrZ2aqWAXQLRC0k1/8QrHZaThQX3ax9p9rQvngkfRft0e3RlT1wgbiNOXbMHgTj3S9ZHvWlH0ree1k3cXaPxSwbJrbRtu7rAkL39F/uclRdPijhHZskKvMcH9o3ZMk2Uo7pBZBqlpp6ING2HK3iUgDYlpLNLCq+RVp0UJzLJhDg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDck/n6G; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=vkoul@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qKolZNV2;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDck/n6G;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::633; helo=mail-pl1-x633.google.com; envelope-from=laurentiumihalcea111@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x633.google.com (mail-pl1-x633.google.com [IPv6:2607:f8b0:4864:20::633])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=vkoul@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpYwS4937z3c1S
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 21:59:52 +1100 (AEDT)
-Received: by mail-pl1-x633.google.com with SMTP id d9443c01a7336-2f03920c477so5025585ad.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 02:59:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797332390; x=1797937190; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=akHbtq8MpnW/BViCi03udCmapEbNddsvHWqbrak+ybE=;
-        b=qKolZNV20uay5SOoLvGEinnrfdiyNPjp3zFGMuhM5wYFtoHHkDXdSQcYjD/cdTHNZG
-         snQOoFHCtpuDAyGHG/A/5d3g3XX5ZVUscaU9tokEhux41VJAZ9MFNFfrvrakjwZy+M4V
-         UhJEfFInQ+wtkURapynocRRd8hyO4LrvC5glIGfFbE+CQANGHiA1lJ/nSNcY5YJpsgL6
-         oIxLlCxJncw9bMLpBLlK2gnLlWnGLVrgXycALwGtIuPXFsA8yKY6d1qp6WccXkFOh/0v
-         d4SJc4UP2O3Pa2GdpKxG2+bt2O8gsGgf94Af9RkNqH7wwMR46HmyZqcid2pF9DQgIGXV
-         0Lfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332390; x=1797937190;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=akHbtq8MpnW/BViCi03udCmapEbNddsvHWqbrak+ybE=;
-        b=cUwXR/+XxcznFo99iN4rlanSi0sZ2opNB1ypwwqE6lU/IhQUlYZnFeRbRPrBjmMU59
-         alduSuECD4NIvVNRuksfL4OytMFsVwFTgipUL5SHqmSkQJ+t9qFYuRjMc5gfZtSQCLPE
-         E3dq6sgrazk/cc+nvujPOp4nwds6D9hqdd0XX4osJTOvv3lwOMkVxgY1OqxVuDijZUxw
-         UzXrvQYFLhMfEP4Uvb03LalOOKlchdtQGN+g8E5kBTyFHr+dqXfWnNFLx96cNIDdfgMo
-         InyLOPAo+QbbYB0vPNJPpSdKf8BMkNn4bXZNNUQn5o71nqKb1eMG8sqylnjEz7k5ipCw
-         vCiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfUyPu8qZmQvkvU0Lw7ojtnz31uTWXqyntlRlB8lcv+mN1z2+kx79q9jN4JXbCQiT77c79zsR3yA072fA=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEDxaL0+qwbHiO3ISbY1P0q+gFugMichBT8tl59Flw1IhDcnIAt
-	TAi0SH7Rnleq0SH9lZmYUrtnUgxqrGZHlll278W9FaLafhl3Vfh4+SdI
-X-Gm-Gg: AZFdTZelsapjAeh27Z8jgDchqpyohO+L4VPJ2JJsx2yP88LsYvfldPecs6/sAGFca6l
-	9O+OTgkvwm/LQb5feDFfA70F9kPTtxhyennOrdb2qlH9qtni/eQeVly87Ln3J3/c2Yv33JBIABE
-	ZtailMJtEJg8/boTk9WT/tLfIFpgCLdyOeEHWBOLWDSB1gjbn9dWRjovM8Vdf8dhh3YspYisJco
-	AIBFqs0s1xJb+8OYuVaV3oETISbW8yGPRos4bKUyAhzUnQjs+NtDIynNkGGf34O4Cy2Q9YKoNeC
-	e75F4Ev75HpwLh3aabdZGcmxsZ9hhNXKuKYgILISPF8H3VVtnmt1V1uZ77HGtkyrdwthnom8oWl
-	f0yCeCxdY7Hpe6dLtPSxVjpAe6ivl3xnZbjvVOzb+deZAi9XJ/2FDn5H427Hmko5PnVa9dzHVY0
-	X2szYZV+wd4OlIm7y3GhNRKvJUl0z5rt838uZq6yMRn0wHoSm+jC8lYRSqmvK7oMFRt4UZKEjBL
-	9O4P6Ph1naF1SS/b0S2JwEZVV/RXsTvnQtT1P/V4umTmbDyKWi8/AtWPgrYQUQyLKYMipUngTQS
-	aHZIgmqX+Yp+0kjHIhMkpuFCAiXmM5Il9+M2TeM4QVA2+mcpJuVI3FN8jQ==
-X-Received: by 2002:a17:903:1b0c:b0:2e9:66f6:7894 with SMTP id d9443c01a7336-2f4a92d0b59mr76615785ad.40.1797332390292;
-        Tue, 15 Dec 2026 02:59:50 -0800 (PST)
-Received: from SMW032656.wbi.nxp.com ([165.85.218.237])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509baeff3sm15338875ad.54.2026.12.15.02.59.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:59:50 -0800 (PST)
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpb963qrrz3c1S
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 22:55:54 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 86F66620BC;
+	Tue, 15 Dec 2026 11:55:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633441F00936;
+	Tue, 15 Dec 2026 11:55:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797335751;
+	bh=O6thULM7R5/BNeEPfrRHXrko1JKZ2fHfJPlMLx8SJi0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MDck/n6GfebdN4dqCZ3yl8cCw6vw6W6KxUtZcL4fgq4zDz0YiDELS0I7pgYNWMkSN
+	 d4nABdrTxga7cZ15dA+RRK+T1sPSpUb0oWOWvs7+TSADbp5g5t5zVfYD5gDxPxv7oN
+	 zERG7JMzz+nkjTg02bVURxCs48Yv+JwdioN79nX73SUx6U7qDOxnRB2o0x6z88GqfN
+	 Sj7LOT/Epr3HqYtPTrg/EyAHjkCquTMyUpFEZ2YPjq7/Ms5WBJhXT86vdfUvTVVFS3
+	 l7olXMqzhSIzgYKEZ+mmgdL4rIE9FcP1o3tJuUEmJscgGVnR0s56t+/75TyzbgOFqa
+	 Zv8YSWlYUnwmw==
+Date: Tue, 15 Dec 2026 17:25:47 +0530
+From: Vinod Koul <vkoul@kernel.org>
+To: Brian Masney <bmasney@redhat.com>
+Cc: Ludovic Desroches <ludovic.desroches@microchip.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Viresh Kumar <vireshk@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Andreas =?iso-8859-1?Q?F=E4rber?= <afaerber@suse.de>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>
-Cc: linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 2/2] ASoC: fsl-asoc-card: handle MR-NAVQ95 quirk
-Date: Tue, 15 Dec 2026 12:58:11 +0200
-Message-ID: <20261215105811.704-3-laurentiumihalcea111@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
-References: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
+	Linus Walleij <linusw@kernel.org>, Zhang Wei <zw@zh-kernel.org>,
+	linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org,
+	imx@lists.linux.dev, linux-actions@lists.infradead.org,
+	linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 0/3] dmaengine: convert to subsys_platform_driver() and
+ subsys_platform_driver_probe()
+Message-ID: <ayEqw3xkFixGpFXH@parshuram>
+References: <20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -105,62 +82,24 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com>
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+Hey Brian,
 
-As opposed to other NXP WM8962-based boards, the WM8962 codec on the
-MR-NAVQ95 board has an external XTAL tied to the XTI/MCLK pin. As such,
-the PLL ID should be that of the XTAL and not the MCLK.
+On 06-11-26, 19:06, Brian Masney wrote:
+> Reduce boilerplate code in these drivers and convert them over to use
+> the macros subsys_platform_driver() and subsys_platform_driver_probe().
 
-Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
----
- sound/soc/fsl/fsl-asoc-card.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+The fails to apply on current code, can you please rebase
 
-diff --git a/sound/soc/fsl/fsl-asoc-card.c b/sound/soc/fsl/fsl-asoc-card.c
-index c21bd0da145a..e0153dbc0b17 100644
---- a/sound/soc/fsl/fsl-asoc-card.c
-+++ b/sound/soc/fsl/fsl-asoc-card.c
-@@ -744,6 +744,22 @@ static const struct fsl_asoc_card_pdata fsl_asoc_wm8962_pdata = {
- 	.num_dapm_routes     = ARRAY_SIZE(audio_map),
- };
- 
-+/*
-+ * MR-NAVQ95 quirk: codec uses external XTAL for clock generation.
-+ * Otherwise, same configuration as the generic "fsl,imx-audio-wm8962".
-+ */
-+static const struct fsl_asoc_card_pdata fsl_asoc_navq95_wm8962_pdata = {
-+	.codec_dai_name      = "wm8962",
-+	.dai_fmt             = DAI_FMT_BASE | SND_SOC_DAIFMT_CBP_CFP,
-+	.codec_mclk_id       = WM8962_SYSCLK_MCLK,
-+	.has_pll             = true,
-+	.codec_fll_id        = WM8962_SYSCLK_FLL,
-+	.codec_pll_id        = WM8962_FLL_OSC,
-+	.exclude_format      = SNDRV_PCM_FMTBIT_S20_3LE,
-+	.dapm_routes         = audio_map,
-+	.num_dapm_routes     = ARRAY_SIZE(audio_map),
-+};
-+
- static const struct fsl_asoc_card_pdata fsl_asoc_wm8960_pdata = {
- 	.codec_dai_name      = "wm8960-hifi",
- 	.dai_fmt             = DAI_FMT_BASE | SND_SOC_DAIFMT_CBP_CFP,
-@@ -1405,6 +1421,7 @@ static const struct of_device_id fsl_asoc_card_dt_ids[] = {
- 	{ .compatible = "fsl,imx-audio-nau8822",        .data = &fsl_asoc_nau8822_pdata },
- 	{ .compatible = "fsl,imx-audio-wm8904",         .data = &fsl_asoc_wm8904_pdata },
- 	{ .compatible = "fsl,imx-audio-spdif",          .data = &fsl_asoc_spdif_pdata },
-+	{ .compatible = "fsl,imx95-navq-wm8962",        .data = &fsl_asoc_navq95_wm8962_pdata },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, fsl_asoc_card_dt_ids);
 -- 
-2.53.0
-
+~Vinod
 
