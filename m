@@ -1,95 +1,82 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8BB606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 07:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42613606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBujzk8o
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CC9azs65
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpTrS6HgQz2xyj;
-	Tue, 15 Dec 2026 18:56:08 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::232" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797321368;
-	cv=pass; b=mPYPc5Z4f/VE4jNxwFuocMtGUJGVFSCusZfueDYrsI2Ko7mN3y66u/NRqi6ocqf6n5KbyPo4/YZjFer+1FWc1ecX/BsV5v1lN9xd9uy7cgHFX/JU+ezIpNWEt4OFeHMdp35aDBMdMZ9LiZsxE8OQ+wPvI9kO4q4xRvLRZ3trqzK4tNS9t7qiP3fdhKQSg2uEKxrR1OeT5qxcRvZutZeWIACImp+ltFvyCbwKwUohNQ7W++Akl+qpZYAmVuEtBWDMfh7W4N7e8wMTMRlfiLohB0NssiwyBmcZx993kActNRoxFuI9u6fiyZExsLb33nIlXnJEDiRUTXFqqC2OROG6qw==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797321368; c=relaxed/relaxed;
-	bh=rFSR/Qk3dIWwTvqBeXi5JPgR5D2hYQz4XLJVa1FQTUk=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=GJljveyhscukd6ytAUn3mGzt1NliTwdK29Mca6aPWfPaXaVZNk719uUxdSq9fs2+dEzZd0ifC2aE1tiU5MwTDFNnokUuhboBMXsRINlxU1D+lsI7/KVAefLNEQo6x9KL4TxmwW+PzjFPPAfxZ4GKx4G+8mCNdo/K61VPQWs83ydhEyRnpQTnAI0Yi9TCZ4hu6rFhzKIEZnEFGTAHMbLlmaYUPu5QJmM3/iWcEu0d7leEj1vJuuW0pf2jXDjytgfR0SJlbZHNgwGGx1ZYV1MQq3+Zfe1u5ZUeE25it8MwGwAwsLJqNg6b+cv6O+syqCkv9tp/DCgAZYFkLSCHB1hXFw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBujzk8o; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::232; helo=mail-lj1-x232.google.com; envelope-from=urezki@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpVxp61zSz30Qv;
+	Tue, 15 Dec 2026 19:45:50 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797324350;
+	cv=none; b=TVvgP7tADLVpTJZd1Qg5ad1xzpqo75MEK8W1FbvdJHktR1s1tH0rHsPCA5sqq6XXyXRbF6hcYmfgi2L/Y21rBVFlE5AoMOl+2T9kCe3iUlYD8D3FIjlLQxY3nsN2tHkJP+NGzz67pgebd/qdXPSDLI/q9wG44S6kG8ylwViulEPr55WFrAXUo+5pl02/7nQt/uh3DBDM7/C27qkxGYPgOFE8rXjkCfTk51xSVePsKZZFTXt9EOsrytE2p+hi8+VvDB1QbVscotnDRaDm8VLVgLDd5oW/lNA8okBOZCnGeg51m18xYhnCpH4nL5uaueFCcffQc/I9mcbHq5KbnIriiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797324350; c=relaxed/relaxed;
+	bh=Ia47f2Tk2LFAL6TFVdwOz7bmWaDCcb09EHiZEEfZeww=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=LQy0Creq9RfyOJSNCZ49G0Smdx3Pm5NtxvKTIquWoaY0Gbo0G7WenM4KLVYlOfcfJo1bwHLVY712FTK6dvONRyFtZ3EUKKNQVqrm/u6i2d6tPju2oYmJgfBQVAP/Lh4JDnt8a1oZRIA4MgGTBkf721sNyXKnjT0rrHlC5TGZ0KLJ9QELrw9R0kGUY+5xBqoNHcAHQ/NQKU8OquE08o5q+99VCSGS5D9Jo/aEADWzGbrlIA/JnNMsEiS//9j/NDFi+MpZmiesxb9pFAHuEh81tCYF7Ofz3JVyLpB9LhaivovUkAw8HPeYmdaWjQiLdjgkWsaAZhrscn4tz77juqVcrA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CC9azs65; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=ssrish@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBujzk8o;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CC9azs65;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::232; helo=mail-lj1-x232.google.com; envelope-from=urezki@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-lj1-x232.google.com (mail-lj1-x232.google.com [IPv6:2a00:1450:4864:20::232])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=ssrish@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpTrR07w1z2xmk
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 18:56:06 +1100 (AEDT)
-Received: by mail-lj1-x232.google.com with SMTP id 38308e7fff4ca-3aff917a861so4245741fa.2
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 14 Dec 2026 23:56:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797321362; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OvVngm/9NoDtyp2LtQyr5lM9hgf7lDb011DfOtRnNPgYpGgB9BLEEtLLOMPL5wd6IY
-         Hv0NxF7gPzcxI8RUQLtNp2cg5EEtKFf8ap3NpOKamRFH0sk0iezntzygGvBepH15TjC4
-         P1WIsVwuYRgcLjluDMhyH4m9coDt4Dp21pgAI53/iq/qigfavU1kKd4dvLohBYUrz43H
-         WtPitcvp1yj2HiayM7sCAnYYWiVhq22YNpSbvi0eufqoo9825LiMzZftt9FkbwhvCTYq
-         miqydhTEzP/2TLfUYJ/MDV++oq//rVCqkkctwoCEvEplSGV2gN5KVNDwc7bQwPPC074U
-         QcDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rFSR/Qk3dIWwTvqBeXi5JPgR5D2hYQz4XLJVa1FQTUk=;
-        fh=cg3QK5LSgQgwH3IzL3IGDFtPEFlORPQ6RX+/2bay2GY=;
-        b=ivwIaE9eMIj1agQRE9neyYNVGBAvnPhEUGdNHScyVV7nr4kceRu7qOw7zYTIY/01+r
-         Wdj/5NHJ5mvuNYaM53SLr8PBfZgskzrRDve7LGDSqq1jEXi1qEQQEoQrW4gSKSBhp3iO
-         502n8Xnte3xirZfGaono9YzL3f48gW5tok8G5kr/mJnTc0W5IkIiK5c1xA0KSS0wMjEx
-         1+k42+FswH9MfC9wyY7jZJ/64QDU6xuO/vSc43kjjwuAODsBxYs9LV4wuGacE0BR80Nk
-         ysNwD83boqfITHTNRC+U5VkN3/2FdX6edcgTSUkFUJ4l6x79Rrsupf2cUc92jdF8fucd
-         T9oQ==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797321362; x=1797926162; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rFSR/Qk3dIWwTvqBeXi5JPgR5D2hYQz4XLJVa1FQTUk=;
-        b=yBujzk8oF+FNu589OIpoWjxb0jNt9bpwuSwiHt9O/0wDKxKmgAWpGvxrg/CgVjRHAc
-         p+l6zTCOdg9XqVv/Z/dh41o7610wxHPinAyDPklipkxY2zjhp5TH1G1LcaGE7XJ4+F5b
-         y6RMfX0jxcakwG7SO/TiVuBJkYBws+mnf6/1IwM11ziK7BqGgGW8sjSSkucHV7EkiC67
-         oFbu5bwMUIOiK6ozcgVGH++rDi8i+k0FCaaykr/doeJaDE+hvB8j55LaF/ooogd8kqWI
-         xELBUnGv84BvfP7ke84Sw7FMXGjdyl9Sxoz+89mPxUMMXmv1gzupkmsiOW6j+cUDjpyh
-         zwmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797321362; x=1797926162;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rFSR/Qk3dIWwTvqBeXi5JPgR5D2hYQz4XLJVa1FQTUk=;
-        b=OPfHFiupGoQQItHNC7tSHFIZLJCIr7Zp8SaUtUkvTn6R5bL03AW4qsl2dwggPRssfh
-         HnYioBLyDBA+uVdZStjoXS9Vm2nLGcJWuOqOVZT6KXZAzAko/YxSqiCMIkNrWDbjLsJX
-         WZdaITRi1yRWkee8jFJUphe6kaI344O+bOL3P71T5W5x5l2l7+k5qApwG/TizpMgg5Zu
-         AQAsyJ60BVjaMlcGymEQeP1hoL0YDKTgq7ZtSs2oJ8PKkzLZi1HSae0Mw7sbvSI5YSH/
-         lgZogs2Cd2TphKGUxFopo/JG9WusxRxsOM51h0uhYqyDnLQvv2A8T8o4+OycQ2AKoTsN
-         ib4g==
-X-Forwarded-Encrypted: i=1; AL+hErF78nUOgSeoxMUG2G941enhfCq3021A9K6jkXzDiiS0V8rUlkcaQuDb7xf1+sWFFacvs6mgLfa75HD81CM=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEL69f5O80jCXIYsphVbf1MkcjD4Dfdu3J4xU+uUBj5o2CiSPUX
-	3AJ0VUiFkFIbrC3LlGPHtDpmjboK0CM2bdUwozGU6nITwayR0Yg89qSk5C97v8XiRPm8TV6uw1P
-	C3Vn16zVhIlRswt8JnY0vjgZtz+INjmk=
-X-Gm-Gg: AZFdTZdkSaU+dPpmo1Cy3AfQ6ynDI3Rbvb88OcUMMk76Hi0g8PzIB9SRoGhQlRc3ymL
-	UIYAmXWVCSsNJRhEVKoMPNG2YOgz6EPxlxvB5HmgXhhfGcGL5cwQXqyLOQlhUiKM0YpP9q7LRY5
-	LmyxNMY4STIzm2ciIBGaeIaNSyQTva9mDEovB6/Pf2RIiNQCfZnC4OZGPIVs4Zp18+tlssRJY9j
-	4FWyQqeAbiCIQXmYyBoVBmeOBgj61zjBrNTkLdGxVtzOfnTv/OnunBN8dJwiWFkdlrmkFE3bgfE
-	j/xlErkDVpxe7dlXSzkElwvY6gxONlpW6+KYq5+mWIovWmyyLOFopOgLh6XUy7KMnYaxSVwEeJR
-	Rejq2siafnwCb+zfKGUs+cIvKsEd6B+UrX//x
-X-Received: by 2002:a05:651c:981:b0:3ab:3bf3:1606 with SMTP id
- 38308e7fff4ca-3b875b139camr5689221fa.24.1797321361917; Mon, 14 Dec 2026
- 23:56:01 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpVxn4v8Jz30DY
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 15 Dec 2026 19:45:49 +1100 (AEDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3U6SD3624780;
+	Tue, 15 Dec 2026 08:45:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=Ia47f2Tk2LFAL6TFVdwOz7bmWaDCcb09EHiZEEfZe
+	ww=; b=CC9azs65vjK6qASeaCqdb9yrD0PyxoIXNouzrM1nVyUorri6XjllcVD6e
+	cMYe0PIJP7Ap1dzWx0Ih8GmW86mp297jiWdOeyZYQu6nGKbKwb2XPLDJTIOpOEAG
+	u8aXPoFr1eFB9i46YwgSxGmnHcQNOJVzrM1WmIXFRg/p42ke2/lq5lr47GsSED+I
+	wtARDrBdnnDyJaUC0rDKAB7n/BQf0H1O+OKKCNSXRwTzQ8LM93VgF1eBk8A1f5se
+	xg50eoxysQlCkoQTfNd7Mkpcfy8YNC3LY66eS2kq3UCH5txC+Bm2pW61ryxMJhBV
+	TXlT6xQRsIqjRQroY9PBsLxDgu7uQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpjtra-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:45:28 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8IWFq740338;
+	Tue, 15 Dec 2026 08:45:27 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtggeg6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:45:27 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8jPDD13042324
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 08:45:26 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B420558060;
+	Tue, 15 Dec 2026 08:45:25 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1BE055805C;
+	Tue, 15 Dec 2026 08:45:20 +0000 (GMT)
+Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.122.238])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 08:45:19 +0000 (GMT)
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
+        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
+Subject: [PATCH v7 0/9] Extend PKWM to support user-created wrapping keys
+Date: Tue, 15 Dec 2026 14:15:07 +0530
+Message-ID: <20261215084516.445037-1-ssrish@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -103,205 +90,150 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203092728.157806-1-hao.ge@linux.dev> <20261203092728.157806-8-hao.ge@linux.dev>
- <axmSYSASzxsGQLou@milan> <2f703c03-fe7e-4eb3-b39d-2c80f79d0cfd@linux.dev>
- <axp9dfB6gVAGu0UH@milan> <axrc9EENNEUQMr7m@milan> <8682ec45-d1c1-4c4c-b77f-b3794a5bb5f3@linux.dev>
- <96a72139-cbe6-4a00-90ca-d4fd07eb7bc9@linux.dev>
-In-Reply-To: <96a72139-cbe6-4a00-90ca-d4fd07eb7bc9@linux.dev>
-From: Uladzislau Rezki <urezki@gmail.com>
-Date: Tue, 15 Dec 2026 08:55:51 +0100
-X-Gm-Features: Aa3M54qy9xUdv-oi_XX0ndW9x7dTEgC-XfpTD12A80K95ySxUDLeHlsu2EC7udo
-Message-ID: <CA+KHdyWipphrocBDwzFQyFv_-pD2zZw-KZSY4PNf1xT3opqSVA@mail.gmail.com>
-Subject: Re: [PATCH v6 07/10] mm/vmalloc: undo what a failed vmap_page_range() installed
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Suren Baghdasaryan <surenb@google.com>, Dev Jain <dev.jain@arm.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
-	linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com, linux-mm@kvack.org, 
-	Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: G9G8QD2aLlyccLTZ-A0934grKLwNoLi4
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b20fe29 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=nZs6LokO8riUzepm8dwA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfXwj1tjjejovn5
+ 5WeeQqsjeVO3BWoh82PsUs1HQ+Ata8Ody/TPM7vC5TzHQm1hHk8EZsbbpXdf2BDaTfibBrOz9tD
+ +Kg14m89+BuKA9kZgW+94uqtOj2eoaI=
+X-Proofpoint-ORIG-GUID: 7wuFVtPuVLv7PSgngMG3bXNGmC7KIhMY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX+W9wy7JbnatL
+ 0kkixKqT14QwgseAKIsm/Zligsp9Ni6UTZ66Gdlk2aEcLgWuu0dVfKnAvGkOaACEaFf3/C2ckXC
+ Aq/0rN2hc0lZsPNeGBsNMp0qx0Z3rVXcEg48ecq8Y8uzJps5ju4obUwj6epHQljAwvmCuMFOIYX
+ g6I+Z7/+IABzAfHtYx6EstbQhGcOUgQoRFJ2RuJUnWIrBnu79hHgK7sYFpw6bZNQWiZSHgaYCDA
+ f5tDLWEsd6KCuARbHpnswtBIxzvcYhgWnIxL/Q7eRPzMqm4MJe+DTsKSGwGAmPj40KzpDils5Zx
+ aZrcF24Q4izh4075AedvEUgKyK15Pmtpt2QdZ+SZrqpihZO0qj8LYSUpJpbKmg68zcqa1F41Kw7
+ 8zMLmy0WBoenkTop25xlHsyROWYMsCsgoUUi8fWc5zoeoJYzPcr12vwc8atJ5SYOqUM/3qESb56
+ JV1gXD9yYyfGc/jWvtg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, Hao!
+The PKWM trusted source currently uses a single default wrapping key per
+LPAR. This key is created during trusted source initialization, and all
+trusted keys backed by PKWM are sealed and unsealed using it.
 
-I will come back.
+Recent versions of PKWM allow users to create and manage their own wrapping
+keys through a set of lifecycle operations. This patch series brings these
+PKWM capabilities into the kernel, allowing users to create, manage, and
+select wrapping keys for sealing their trusted keys, rather than requiring
+all trusted keys to use the default wrapping key.
 
-On Tue, Dec 15, 2026 at 8:53=E2=80=AFAM Hao Ge <hao.ge@linux.dev> wrote:
->
-> Hi Ulad
->
-> On 2026/12/11 14:26, Hao Ge wrote:
-> > Hi Ulad
-> >
-> > On 2026/12/11 01:10, Uladzislau Rezki wrote:
-> >> Hello, Hao.
-> >>>
-> >>>>>>  int vmap_page_range(unsigned long addr, unsigned long end,
-> >>>>>>                      phys_addr_t phys_addr, pgprot_t prot)
-> >>>>>>  {
-> >>>>>> +        unsigned long mapped_end =3D addr;
-> >>>>>>          int err;
-> >>>>>>
-> >>>>>>          if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
-> >>>>>> @@ -372,11 +384,26 @@ int vmap_page_range(unsigned long addr, unsi=
-gned long end,
-> >>>>>>                  return -EINVAL;
-> >>>>>>
-> >>>>>>          err =3D vmap_range_noflush(addr, end, phys_addr, pgprot_n=
-x(prot),
-> >>>>>> -                                 ioremap_max_page_shift);
-> >>>>>> -        flush_cache_vmap(addr, end);
-> >>>>>> -        if (!err)
-> >>>>>> +                                 ioremap_max_page_shift, &mapped_=
-end);
-> >>>>>> +        if (err) {
-> >>>>>> +                /* Undo the part the walk installed before it fai=
-led. */
-> >>>>>> +                if (mapped_end > addr)
-> >>>>>> +                        vunmap_range_nokmsan(addr, mapped_end, tr=
-ue);
-> >>>>>>
-> >>>>> Why do we use vunmap_range_nokmsan() here? Shall we just remove PTE=
-s
-> >>>>> without flushing? Since the mapping failed and should not have been
-> >>>>> used.
-> >>>>>
-> >>>>> Just __vunmap_range_noflush()? Why do we need to flush the caches a=
-nd TLB?
-> >>>>
-> >>>> Yes, the mapping failed and should not have been used. But we
-> >>>> cannot guarantee that nobody maps the same address with different
-> >>>> pages later and then accesses it. We do not flush the TLB when
-> >>>> mapping, so the stale entries stay wrong until somebody flushes
-> >>>> them.
-> >>>>
-> >>>> This is based on my limited understanding; I may well be wrong.
-> >>>>
-> >>> No problem, i also may be wrong.
-> >>>
-> >>> We have a reserved vmap address space, i.e. via allocator. If we
-> >>> fail to setup PTEs. Do you have a real example how, when and whom
-> >>> it can be reused?
-> >
-> > Yes, back when I dug deep into vmalloc, I was already impressed
-> > by how well designed this whole vmap logic is. For the users
-> > that go through the allocator you are right, the lazy purge
-> > covers the reuse. But there is another kind of user: it takes
-> > its VA once and then manages it itself. alloc_tag is the
-> > example, let me show how it works.
-> >
-> > At boot:
-> >       vm_module_tags =3D execmem_vmap(MODULE_ALLOC_TAG_VMAP_SIZE);
-> >       module_tags.start_addr =3D (unsigned long)vm_module_tags->addr;
-> >
-> > execmem_vmap() is a __get_vm_area_node() over the EXECMEM_MODULE_DATA w=
-indow.
-> >
-> > So the whole tag region is one vm_area, allocated once. It is never ret=
-urned:
-> > there is no vfree() in its life at all, the area sits in the busy tree =
-until reboot.
-> >
-> > It grows on demand as modules load: module_tags.size tracks how far the=
- reservations reached,
-> > vm_module_tags->nr_pages how far the mapping got.
-> >
-> > For brevity, I'm not going into the code, just describing the concept.
-> > When a reservation extends past the mapped region, vm_module_tags_popul=
-ate() needs to set up
-> > mappings for it.
-> >
-> > vm_module_tags_populate
-> >     alloc_pages...
-> >         vmap_pages_range...
-> >             fail halfway
-> >
-> > Even though alloc_tag disables further population when vmap_pages_range=
-() fails, it will not
-> > attempt to call vmap_pages_range() again later. But some other module m=
-ight adopt the same approach
-> > to manage its own memory region someday. If that module does not disabl=
-e the feature after a
-> > vmap_pages_range() failure, a subsequent vmap_pages_range() call could =
-trigger the issue I described.
-> >
-> > So to sum up: callers may grow and shrink their privately reserved addr=
-ess range via vmap/vunmap,
-> > and we should do our best to support them.
-> >
-> >>>
-> >> OK.
-> >>
-> >> <snip>
-> >> 5.10.2.3 Details of TLB Use
-> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
-> >> ...
-> >> Subject to the limitations given in the previous paragraph, the proces=
-sor may cache a translation for any linear
-> >> address, even if that address is not used to access memory. For exampl=
-e, the processor may cache translations
-> >> required for prefetches and for accesses that result from speculative =
-execution that would never actually occur in
-> >> the executed code path.
-> >> ...
-> >> <snip>
-> >>
-> >> So, TLB has to be flushed.
-> >
-> > Right. make sense.
-> >
-> > Let's think about how to fix the issue reported by Sashiko.
->
-> Sorry to keep coming back to this one.
->
-> I've thought about it some more and wanted to run one idea by you,
-> though I'm not fully sure it's the right one:
->
-> +void vunmap_range_nokmsan(unsigned long addr, unsigned long end,
-> +                         bool can_resched)
-> +{
-> +
-> +       WARN_ON_ONCE(irqs_disabled());
-> +
-> +       flush_cache_vunmap(addr, end);
-> +       __vunmap_range_noflush(addr, end, can_resched);
-> +       flush_tlb_kernel_range(addr, end);
-> +}
->
-> My thinking is that the case the report describes isn't reachable anymore=
-.
-> kvmalloc() bails out when irqs_disabled() since 693c2e04e3f1, and I could=
-n't
-> find another in-tree caller doing a gets here with IRQs off.
->
-> I'd appreciate your valuable feedback.
->
-> Thanks
-> Best Regards
-> Hao
->
-> >
-> > Thanks
-> > Best Regards
-> > Hao
-> >
-> >>
-> >> --
-> >> Uladzislau Rezki
+This series extends PKWM to support user-created wrapping keys. It adds
+the required HCALLs, allows users to select a wrapping key by label when
+creating PKWM-backed trusted keys, and introduces a sysfs interface for
+managing wrapping keys from userspace.
 
+This patchset also includes six preparatory fixes. These correct double
+conversion of PLPKS write, remove, and wrapping key flush errors; align
+wrapping length types with the underlying HCALL interfaces; preserve the
+original error returned when default wrapping key generation fails;
+initialize PKWM output buffer pointers before cleanup; and clear sensitive
+PKWM seal and unseal buffers before freeing them.
 
+Changelog:
 
---=20
-Uladzislau Rezki
+v6 -> v7:
+- Addressed issues reported by Sashiko:
+  - Fixed handling of no-match and empty H_CONTINUE responses in
+    plpks_get_object_labels()
+  - Replaced the PAGE_SIZE-limited list_active and list_revoked
+    attributes with per-key directories
+  - Serialized wrapping key lifecycle operations to prevent races
+    between deletion and state changes
+- Replaced the revoke and unrevoke attributes with a per-key state
+  attribute
+- Excluded the default wrapping key from the sysfs interface
+
+v5 -> v6:
+- Hardened wrapping key lifecycle HCALL helpers
+  - Default wrapping key check
+  - Component prefix and wrapping key handling
+  - Label length validation
+  - -ENXIO when revoke/unrevoke are unsupported
+- Rejected non-ASCII characters in wrapping key labels
+- Added stable prerequisite to the wrapping key flush error fix
+- Re-ordered the stable fixes
+
+v4 -> v5:
+- Addressed issues reported by Sashiko
+  - Added HCALL-defined length validation for wrapping operations
+  - Cleared stale PLPKS sysfs kobject pointers on initialization failure
+  - Documented "default-wrapping-key" as a reserved label without assuming
+    it exists
+- Dropped Tested-by tags from modified patches
+
+v3 -> v4:
+- Addressed issues reported by Sashiko
+  - Fixed double conversion of PLPKS object flush errors
+  - Initialized PKWM output buffer pointers before cleanup
+  - Corrected the documented H_PKS_GET_OBJECTLABELS output field order
+  - Prevented stale policy use and caller data modification during
+    revocation checks
+  - Fixed wrapping key sysfs kobject cleanup
+  - Restricted wrapping key sysfs initialization to pseries
+- Dropped Tested-by tags from modified patches
+
+v2 -> v3:
+- Moved most of the refactoring and hardening patches into a separate
+  series:
+  https://lore.kernel.org/all/20260923182816.151451-1-ssrish@linux.ibm.com/
+- Added a fix to clear sensitive PKWM seal and unseal buffers before
+  freeing them
+- Added Nageswara's Tested-by tag
+- Refined error handling and documented default wrapping key restrictions
+
+v1 -> v2:
+- Addressed parameter validation issues reported by Nageswara
+- Tweaked PLPKS_WRAPKEY_SYSFS Kconfig help text
+- Added two preparatory bug-fix patches
+- Cc'd stable@vger.kernel.org where applicable
+
+Srish Srinivasan (9):
+  keys/trusted_keys: propagate wrapping key generation errors
+  keys/trusted_keys: fix PKWM output buffer cleanup
+  keys/trusted_keys: clear sensitive PKWM buffers
+  pseries/plpks: fix double conversion of write and remove flush errors
+  pseries/plpks: fix double conversion of wrapping key flush errors
+  pseries/plpks: fix length types for wrapping operations
+  pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
+  keys/trusted_keys: enable PKWM wrapping key selection by label
+  pseries/plpks: expose PKWM wrapping key management to userspace via
+    sysfs
+
+ .../ABI/testing/sysfs-firmware-plpks          |  97 +++
+ Documentation/arch/powerpc/papr_hcalls.rst    |  33 +
+ .../security/keys/trusted-encrypted.rst       |   4 +-
+ arch/powerpc/include/asm/hvcall.h             |   5 +-
+ arch/powerpc/include/asm/plpks.h              |  40 +-
+ arch/powerpc/platforms/pseries/Kconfig        |  15 +
+ arch/powerpc/platforms/pseries/Makefile       |   1 +
+ arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
+ .../platforms/pseries/plpks-wrapkey-sysfs.c   | 363 +++++++++++
+ arch/powerpc/platforms/pseries/plpks.c        | 600 ++++++++++++++++--
+ include/keys/trusted_pkwm.h                   |   3 +
+ security/keys/trusted-keys/trusted_pkwm.c     |  52 +-
+ 12 files changed, 1165 insertions(+), 62 deletions(-)
+ create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
+
+-- 
+2.52.1
+
 
