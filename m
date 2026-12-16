@@ -2,89 +2,65 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6E4606A33F
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 03:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586A7606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 03:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc
+	dkim=pass (2048-bit key, unprotected) header.d=ozlabs.org header.i=@ozlabs.org header.a=rsa-sha256 header.s=201707 header.b=J/33DIAd
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpzdT46psz3cPq;
-	Wed, 16 Dec 2026 14:18:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797391101;
-	cv=none; b=aB0uXbyhYwo7kUDN+sofJURBkDR1+JeNG2WBalMu4HqK2tGfKRQQ7lHft+3PkaeulL2jf0/93NErLEQEtwJs8S2ayKOYVk+3cObm0HkMIG+4tSvV+f122cRwB7kOScmrn4QMd5wUlM3Ly6BJfVxazdNa7tcq53TGnz+5RRu02XrVMEPxGlv0/3GoE9OyiylCcEBTgmhym/FPVIUo/6tVMJP7lSco0fErmx/shSrsTpBZKoH2H4CrHtMO19cHjg72n+uOdY9AqL2rFlAQsarI1l0jA2ka7zZQE+DDAF/UZSM51VFaDtsXWthxq+Yzx/xIkaMT6usUgwRsYT+7zMRPzQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpzlQ5cT4z3cJQ;
+	Wed, 16 Dec 2026 14:23:30 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2404:9400:2221:ea00::3"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797391410;
+	cv=none; b=aAJ3xMtkPZy1SAksKwTY/1NDR1Io002zWy40IK6V3N25pduQvVLAAqgcjGkrnKm/ln66zhlwMC4SRrtnTgTHiF1rINR/bZUF7rxhhEOwqzM1Jkxq9d5RX7pXSY3WZabTQMBURxIH2WY8CUqrgcanao+Q3yZ4tWi8P8quXArHiFcPJhJDOb44EWg7nmHs41rC+XfiIl0+e+FdKHv2LrI52RnPhdpdFaVuSl7l1J6gfPo5oLzYazLDMY1vKlCJEd/ICZQ8tQTcJMeVNjQ3MW9GZhah6nFiYzgYp0RFAJvd2ARxbO90gRtbCbY/uqEtDiKyMu0zgPUECMNNnSXLFibE5Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797391101; c=relaxed/relaxed;
-	bh=LINYlMLVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=IQfIRpEgxLLcZkJMc9wKgV0ovStsuQr3ozmcAaa5yc9oRpoasDToUxKbwq4ykQDdubWJ+SGuLXxiINwvVJlAMIh53EwpWsFAOnSK4QL+Lzskizu7sg1yrdXGwh0nifezHAruhhVCvlViuPkxkFc+KKC3WGUFl5951rr+HdoF0vvZG00oLwLIXzsw6S4d+vXTM2mxjwpGM7BFQoFcwxj6xionNojZ6kNX+daZCv6tjY9H3Q73RAcmmFJzW+9HHIfuIbR9Xl3dhq2q+Vd0NZDbxOx9/DJbpi13WLW42Cch3PKAQhz3I6Mh4omWAX0xqmEVm4r8S2V8zM4S2Lb7DuK6hA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1797391410; c=relaxed/relaxed;
+	bh=NNiy6mL27LRZCX+xU+/rWu+Vy9g8ssaEwcjCt/LN530=;
+	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:MIME-Version; b=bXUOUNaepWyNtvY16oDJxxe4RKb9kd5pxbpINZy4X3N6OIJxrPzZDB3AzQNO007PW0M9FVqyE5lGrbPUX9QZmlJG2HMgLUT5Ln2dNKNGOL3fOSHswdu86Fm9PiQUCXsZLDXc7j31EjF1yAzIFjiO1uMh5U/fu6aVKf9yg/oEpyoHDbmSvIVoW8kbOA6hUkYEVmDqqIB63Se+GRrYXADHuCUuRXpySTCIE1Vt499d4t7fXv2uVKwwFeo9g+/LM9ip5onR38k+UwfiQI10NTZKKg3DfQBUM0/gwUs0hWjdubMqrbmFPBPdJJFVERbFooGrAfEtrO3EHqTSDeWcaBjWXQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=ozlabs.org; dkim=pass (2048-bit key; secure) header.d=ozlabs.org header.i=@ozlabs.org header.a=rsa-sha256 header.s=201707 header.b=J/33DIAd; dkim-atps=neutral; spf=pass (client-ip=2404:9400:2221:ea00::3; helo=mail.ozlabs.org; envelope-from=jk@ozlabs.org; receiver=lists.ozlabs.org) smtp.mailfrom=ozlabs.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=ozlabs.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc;
+	dkim=pass (2048-bit key; secure) header.d=ozlabs.org header.i=@ozlabs.org header.a=rsa-sha256 header.s=201707 header.b=J/33DIAd;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=maddy@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=ozlabs.org (client-ip=2404:9400:2221:ea00::3; helo=mail.ozlabs.org; envelope-from=jk@ozlabs.org; receiver=lists.ozlabs.org)
+Received: from mail.ozlabs.org (mail.ozlabs.org [IPv6:2404:9400:2221:ea00::3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bit raw public key) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpzdS4dxsz3cPN
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 14:18:20 +1100 (AEDT)
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20OU82395871;
-	Wed, 16 Dec 2026 03:18:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LINYlM
-	LVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=; b=K1zNIgIcS5cS4jgkFK36/8
-	B7wRZVjZczHpU5HDyF6m6Y/eLFRMUGBmsyhDiDuY0D9mF4vVGFEPfyzT5OYgw9TI
-	O27oXWK/mpg3oYg8h6f8NfLCTwz+9/gXZCy18mGHTMNlnY95NYjT4Q2y5QjUbsFx
-	cOc9dWglJ1XKru+bNjqPBju4h6yqBihygoe4YsJ8y9uDt3oS8T4jaFvR4vFhh2ib
-	byBV3FOYAPysb9EjUS8ZDNklVR8XHF9wxXeaJvl2Z2t3GDQ8iNK1vUDNuKr7RUMa
-	9CPjmRadx2Fq2TXuOhxRB625MzyByKrBasFUCZ5kdeh01ZBfeHW8MAUinxw1jCYA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmkb5a-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1ndRn2257645;
-	Wed, 16 Dec 2026 03:18:09 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb927n-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:09 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3I8ne18875062
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 03:18:08 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2CCEC5806F;
-	Wed, 16 Dec 2026 03:18:08 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7C64758068;
-	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Michael Ellerman <mpe@ellerman.id.au>,
-        Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
-        =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-        Andrew Lunn <andrew@lunn.ch>, devicetree@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: Re: [PATCH] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
-Date: Wed, 16 Dec 2026 08:47:59 +0530
-Message-ID: <179739038674.235156.10176914810459128574.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
-References: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpzlP1v2tz2yjV
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 14:23:29 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ozlabs.org;
+	s=201707; t=1797391404;
+	bh=NNiy6mL27LRZCX+xU+/rWu+Vy9g8ssaEwcjCt/LN530=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=J/33DIAdGJdDbn9u9z7KcvNgdD4XUbz6yyjbccoVob94X/8YFfxoeSd9PsNkCm96v
+	 WAmpqFfatd5yhsM4+svX+04tJi7wnW6YpnU3AkmaIaoh0kXgJTPv7fYCciwHPwf4Jk
+	 MPR/adOhuzpafS+RfxWBkODAG1CBJrOLd09eseVFulwJ+oKxwoZTWOIQWBlkm5U3x+
+	 4L+++DnH2VO6L/XpRNQUQpIisOBhMVj/qyeOCZYdFf4LgbA4b+1L+Z9/yrE7y2Hdlp
+	 7wA+l36nn2NfeIuWiGUBcUd/B+TMF67RdXfmkvA6bO+k8g7Ixx3Yj/uMIOnkPfwzWC
+	 oNRTXj6JF7OGg==
+Received: from authenticated.ozlabs.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mail.ozlabs.org (Postfix) with ESMTPSA id 4jpzlH5H74z4w9b;
+	Wed, 16 Dec 2026 14:23:23 +1100 (AEDT)
+Message-ID: <c63e11a819ae5b0700d577c0696d85e7d808b586.camel@ozlabs.org>
+Subject: Re: Ozlabs patchwork very very slow very often
+From: Jeremy Kerr <jk@ozlabs.org>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Stephen Rothwell
+	 <sfr@canb.auug.org.au>
+Cc: linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, Thorsten Blum
+	 <thorsten.blum@linux.dev>
+Date: Wed, 16 Dec 2026 11:23:21 +0800
+In-Reply-To: <ae23692a-afc7-4c10-82b6-3af032c66355@kernel.org>
+References: <8f6e5825-9468-4499-9bbd-4588a1eccc94@cs-soprasteria.com>
+	 <13ad3474-77c1-4edf-9d35-5af102bf7d43@kernel.org>
+	 <9f14b4080d6581db6ccdd61dd0fef938d79ff10f.camel@ozlabs.org>
+	 <ae23692a-afc7-4c10-82b6-3af032c66355@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -98,59 +74,43 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2202f2 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=jLwNSzrLI3J3wEE-Nw4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 8xeAY2lol68GIUV2eCboRJj6_Gxq3tV_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXzXLJPgfEIu6z
- F8gt9ZULRM5koiENZPIxpyU8OY7E+qypWi+GNb7rw7XEX9US5Vb5OgrNsromcv0t0xmbSWpUBsq
- Hrv5EuHxWS8e8nGENhqBdE+XVkd/e4U=
-X-Proofpoint-GUID: xolzgdHxoJgMznbr1Me-bMoW57DZ7ftL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxeZOtMv1Wc1+
- zcmHrbh5WY8QjoLinVOV1bW11uiRSetn4zb47bSYisa9UZAEQQ4yI/UQdWQ1BUhDoTnbSYy2hiq
- PQvhy2F0b0isQ/JFaSZwX2L3bhWXpjQ7ZKfO5D7Ms0WRI5ZWgxoU+oCEoTs/++Npzuhvs81oZjZ
- 4LQ6o8hYSqE1WnXIgQwXOusuPrdNOpzSteLOa73APNRnTgAcCyVWHgA4TVeV/zjg93peQ7XCsoV
- 2iAaS4t1QAWkMTbitbYWFRVbYKcJAbGmxS6sBcRE/10m2a3TeG1gZu6jn3CnIiHxdzV0cVmLJtJ
- F0Xr74ngq3GevXSjNvb6eyuk2Sr2Dbv5WjxYPAijSQch1HVEduvHgDijhVCnjjFXbEz02N9xChz
- pgEAIb3DUvNt3nwsEiOl1YYVDGIo6iR5/A413n1Vssb8i08EqlN2yS5VlmScO27aYUoGERWDT6R
- clf6TWstC4q046afsAg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160011
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 18 Oct 2026 03:53:11 +0200, Josef Schlehofer wrote:
-> The QCA8337's integrated PHYs are visible on the same MDIO bus as the
-> KSZ9031, at addresses 0–4. Since they are not described in the device
-> tree, qca8k accesses them through the switch's MDIO master.
-> 
-> Describe the PHYs and reference them from the switch ports so phylib
-> accesses them directly through the MDIO bus. This fixes intermittent
-> WAN link recovery failures on Turris 1.x.
-> 
-> [...]
+Hi Christophe,
 
-Applied to powerpc/next.
+> For some time now, I'm facing a new problem with patchwork. I very very=
+=20
+> often get a 502 PROXY Error with below text:
+>=20
+> Proxy Error
+>=20
+> The proxy server received an invalid response from an upstream server.
+> The proxy server could not handle the request
+>=20
+> Reason: Error reading from remote server
+>=20
+>=20
+> This hapends after the Anubis query has succeded, so it is unlikely a
+> problem with Anubis.
 
-[1/1] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
-      https://git.kernel.org/powerpc/c/4db0ccf57cab7e34694d26a346c5793a7586a1b1
+This occurs when we hit application server connection limits; so
+clients that have passed the Anubis checks, and the request is being
+handled by the patchwork application server.
 
-cheers
+I can bump that limit up a little, but we do need to be careful on
+hitting machine capacity there.
+
+> There are days it works, but the problem occur more often than not.
+
+Do you have any detail on that? I do keep an eye on things, but a
+general time and/or frequency (what is "very very often"?) would help.
+
+Cheers,
+
+
+Jeremy
 
