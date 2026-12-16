@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1041606A69E
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:08:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5261606A332
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPc/z+4v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZKNqbw/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ2564Dtz3fTj;
-	Thu, 17 Dec 2026 07:07:41 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451661;
-	cv=none; b=EykULByYAOuFvSsjdu2qcleDBfNvvU0g//ybI3i6gMydgzejax3O0C0Hij5rMlrOO9m/NZbEF8zv3voPR0UQ89V+PA67fEowipYpZmmMltCx6NuJj6wcv3YvtS8S3u/9Jmj1ME/ENJVF65Eaeyq16p3M6f0gEEe4TCALFXApM/ZL+TSNzU4srd1mMWO7Fu6KzHOac6MkXJwReRxB0hnseccHTYzUWNCniXOz40Nx8fYTSsRP6TluzNg4VKZcVe317a2l5AA2Ss6D6XDEphZQ1HvJSk136oqx2RacdVOqvaYa+X04lMu0upzPz/k384YHNUBitUlUw09UQtH3JGpijw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ2h4ZgSz3fVZ;
+	Thu, 17 Dec 2026 07:08:12 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451692;
+	cv=none; b=HZbQPY/xfW7tLYE/XeHaFWEX+xLUgQ3pIliQHDNiD57yP9Snt/onceCeU1cCQg2FZhOSsQ/XOjqZG+9pkvewW1q+RWeU+lR0Cle/A4+5LVIZ8MxSla9+v8MM4hNv6Gm1lqDkOZKsnAgZ8DQdlJcs4JHeYAIj7+EA0TOiHOEdsd0h6U08A/eNfbPpdI//FtJst9/R4hlskt/Lbp73LUfgLpZkrX9EpbuAKbdUnWKH3S0nfMb0IM8uY12tIIM3hAR1texiJtFudPTnlBVMr+vQvD/qLavQQrwwZzDuEIkkxyEeDBJPccylXCdnvXYXUa0Vd24j51ZAJgcP65xGydRzlg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797451661; c=relaxed/relaxed;
-	bh=P5Tp3pvqncehOM3avae2KQJApkcJpPd+hNWWC79G8Ns=;
+	t=1797451692; c=relaxed/relaxed;
+	bh=OnJYHNpdLJXUCC2OnlZOiBZFLIf594/SJl8RmpzoDZ8=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=oM1fuizPLxtq8wVLx27Q2+DkJM8opAfMEw0OL8s3DMj1Ux1uSdMSfWT0/9GShJWZaGOZwEoXjFaHkLvQh9kVsqXzMg2MbJFAbyduuz2XgK1mpXSHA0iM7IkBe3Sjb32huHVPKzdjjvM6rFvwhwpFXtVKR/Sv4IJT5BT2TB47t8r4Z/3I+VHm/g/MoYiAmSF43xX8lt35nIjv613EoIXvv+zkr8k/kmlLWFl3BGasoM92FOdCTuQ6jlm5ojVg4jCGBUwObQ337+0Ip5bFsTfW2gQ9dqFxTQymMfbcUHRBUi+0HJ1BnyLlCJP/hhZyrbsxSHYFmQUyIY6qv6X+wen1GQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPc/z+4v; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=ldd0gBMysHr14yKcy3pE7JPJdz7+f2/hXz698289f9D0Vfk029QUam8YY6Fu+hHbELf7KLtmtO8SJELmivBDaFp45CSDxJAF7pHO/gywb6ALppUaRXWCStmFzqK41ES2NhNOZJqMlwCEXuy0aNh+aSKpFYXaKe0175rEU97diQlclc6k2ghbhigSXJFsWvNnANx4OZz/9f4bmJhsZ8+ZH6URKAQmsTgmINW8sELtbX8MJeBUT3TAIzGDzVnjRiE3nN7NMac7yT5Bza++w8nZJKib4TyrkN7XR/3FYCrCZNDCJChZ1S86uzPXqe5qAw1Lfv8LkF3xL9gVMDK3uG++Jw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZKNqbw/; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPc/z+4v;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZKNqbw/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ2513lhz3fTf
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:07:41 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ2g4jhqz3fVW
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:08:11 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9C8F045942;
-	Wed, 16 Dec 2026 20:07:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278D51F00936;
-	Wed, 16 Dec 2026 20:07:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BA8CB61D3D;
+	Wed, 16 Dec 2026 20:08:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1230A1F00936;
+	Wed, 16 Dec 2026 20:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451659;
-	bh=P5Tp3pvqncehOM3avae2KQJApkcJpPd+hNWWC79G8Ns=;
+	s=k20260515; t=1797451689;
+	bh=OnJYHNpdLJXUCC2OnlZOiBZFLIf594/SJl8RmpzoDZ8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=fPc/z+4vfPibNY1pcUcQ4+jMMCGgKwlxNM8NaP/nQYgfWR4lLqxsX7bsqSi7Ki9xK
-	 1GgDVYo0tiV8WsJrWWRuPEPfxBuk0HFChXnpyRs4WceCXqIWMp+DGmVicHzE9XCLw4
-	 d91a/u+/Jibi1HSB3IbMC+HECqoFpJPOTuTv/m0QPiTd30HVFOqXEMHXkrBajGqkoI
-	 Ziyqbs1QJs7AdpXgeiIVIBBxvFdWQNOqbXSOxYkM+4VY5JfgUzdq+/J0ufqO+QSsIy
-	 c8kCoj7usYSVBWiYSvJE6j6oVKAzCnoqnLTupdd+/bMipgkiuYLSuWlXfDeF47LrMw
-	 jJ3rY3wW2Dc9g==
+	b=NZKNqbw/vfBPtIrJDn3xwazPQ10Fm3YiJ5+RYOTTIzNc7UBKC2QYAIiU1lUsRBrrN
+	 j+7bYk0oChT6YajxEa6mTvDbfR2nYBA6xwal2SPlj+n3kB9RegDNK7zAwiOjs39d/2
+	 lcs4h5XeIO6GbX7E9HTlALvyyKNLA6e/U/o0RZzkbKeivwD5BjP2yzqoKInJeFNsFR
+	 iqHEokwYnbRFZQZ7cpmNdUb66FYnqCrjKteZ2A/m/L4TKlY1cVXznmPHbP8PeRD2dS
+	 MG3Ge66hW7pPTdEJ22PHMvOizZy5D5EJsD6owW6zcbbhsvzXhcEy5ydYyHR5+Djb18
+	 bRP4rq6thGm3g==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:17 +0100
-Subject: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
- folio in snapshot_page()
+Date: Wed, 16 Dec 2026 21:03:19 +0100
+Subject: [PATCH 19/28] mm/shmem: don't splice zeros for a hole filled by a
+ racing write
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -63,7 +63,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-19-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -103,14 +103,14 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1635; i=david@kernel.org;
- h=from:subject:message-id; bh=E/neAHBCV1SIL3jm4e2lBxNZmbD1gUuwQVxDF0ePjc8=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUoayhLrq1keuZ+RmBZ1IO71rvlknRciv9stJNfc
- zNdMWZBRwkLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABOp+MPwT4U3J7SaN37ZpeSm
- +gWLXG88YA2SaOOW4r2mop/pc8dFh+HHYSOvyxzPtv5ZGiUw44n1NTPLad/idhb/PJS3fM3Rz2q
- MAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2565; i=david@kernel.org;
+ h=from:subject:message-id; bh=ERIA2uyjSjLE0/HOTBXYPi/L4c0TJVmYWSm8QcNKhQ4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUuFS184y/2QoEjcWff5S1d7I0iBlbfekJb26YIL
+ AzdeTKwo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIksUGFkOLhjceBZ+Q+yf8PY
+ Ghcend40rzk7z+aV8gQJ2xUZB/beO87wv+Ksat+xiRZL+A5fm3pm3TYb51uLN8zr8F929HhcU4G
+ BBz8A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -121,42 +121,76 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When splitting a large folio, __split_folio_to_order() reinitializes the
-second page as a new folio while the first page is still a head page.
+When shmem_file_splice_read() finds a hole, it splices the zero page up
+to i_size. It runs without i_rwsem; therefore, it re-reads i_size after
+looking up the folio. If the file was truncated concurrently, it will
+not return zeros beyond EOF.
 
-If snapshot_page() copies the first two pages in that window, the folio
-size it reads from the second page can be garbage.
+However, a concurrent write can fill the hole and grow the file after
+the folio lookup. Consequently, we splice zeros up to the new i_size,
+within the hole's page, instead of the data that was just written,
+although these bytes were never zero: they were either beyond EOF or
+contained the new data.
 
-snapshot_page() then copies a third page if the bogus size is larger
-than 2. For an order-1 folio, that page might lie past the memory map,
-for example if the next memory section is not present, so we can fault.
+For example, if a file was grown using ftruncate(), a reader racing
+with a write that crosses the old end of the file can end up with zeros
+instead of the written data.
 
-Let's improve it by only copying the third page if the folio is aligned
-to four pages, as any folio with more than two pages is.
+Let's fix it by limiting the zeros for a hole to the i_size we read
+before the lookup.
 
-This is very hard to hit, as it requires snapshotting an order-1 folio
-right before a memory hole while it is being split. Mostly only debug
-mechanisms via root trigger this. So it is not even worth a Fixes: tag.
+This has low urgency, as it requires racing with a write that both
+fills a hole and grows the file. No need to CC stable.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: bd194b187115 ("shmem: Implement splice-read")
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/util.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/shmem.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/mm/util.c b/mm/util.c
-index 8073af6708fbc..ef572bdff4a1c 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const struct page *page)
- 		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
- 		/* On races, or when freeing pages, we can read 0. */
- 		nr_pages = folio_nr_pages(&ps->folio_snapshot) ?: 1;
--		if (nr_pages > 2)
-+		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
- 			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
- 			       sizeof(struct page));
- 		set_ps_flags(ps, foliop, page);
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 44311de947be5..be722b480f7ed 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -3728,6 +3728,18 @@ shmem_write_end(const struct kiocb *iocb, struct address_space *mapping,
+ 	return copied;
+ }
+ 
++static loff_t shmem_reread_isize(struct inode *inode, struct folio *folio,
++		loff_t isize)
++{
++	if (folio)
++		return i_size_read(inode);
++	/*
++	 * Without a folio, a write might have filled the hole and grown the
++	 * file since the lookup: don't return zeros beyond the old i_size.
++	 */
++	return min(isize, i_size_read(inode));
++}
++
+ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	struct file *file = iocb->ki_filp;
+@@ -3931,7 +3943,8 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
+ 		pgoff_t index;
+ 		size_t size;
+ 
+-		if (*ppos >= i_size_read(inode))
++		isize = i_size_read(inode);
++		if (*ppos >= isize)
+ 			break;
+ 
+ 		index = *ppos >> PAGE_SHIFT;
+@@ -3963,7 +3976,7 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
+ 		 * part of the page is not copied back to userspace (unless
+ 		 * another truncate extends the file - this is desired though).
+ 		 */
+-		isize = i_size_read(inode);
++		isize = shmem_reread_isize(inode, folio, isize);
+ 		if (unlikely(*ppos >= isize))
+ 			break;
+ 		/*
 
 -- 
 2.56.1
