@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765EA606A326
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29731606AC65
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm3nLdHx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUlqB6+A
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPyQ2hJdz3fKG;
-	Thu, 17 Dec 2026 07:04:30 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPyg6Zz5z3fKy;
+	Thu, 17 Dec 2026 07:04:43 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451470;
-	cv=none; b=WitEs+9WgG95+j5LSOVGJs+oIBVVak3fH8nbrsLskzKXRw1WI5KFqYLChUwglLT+sQc8MxitfJJKEkUcqo4OQ1/sLbwqGkUJ7lrjpaY37Hm+WJHphRQav+OzjeaRFeIIr+7OM7dfJU+0Ik9Wu+r4CvKjw/Qvhb6G1s6fY18KokgK5dwXGC+un2QrhoofoSUR/8uGwVlM1nCgEyzmZYn+0Xo/tWczuF1jYjxju6zrxmSK4f/5ovcF15CdK1EHRTFZIIIyit6DszFNX5N6Ldp/+oNxrwUg6ItHvn3IC/Wb+b7u2e0cAm+5wwogBamzRSJghovgAOOtEJ8/2S1FsuCygw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451483;
+	cv=none; b=JdbZin2CKt36pBDk51GjoFW/4G0GfEWXf99ifOMZMXMxB/iZ7Faq7lPjvooO6ukvqKY7LKnd/GXMnojtxM3bwXESFUHVePJ69W3EMCapznWk7Hs+GyKSvakDttZs1+JGWGaq5lXgREMM+IXev2HgTmSIXrGxfqmjD55psYU7lQ6vfCTFFsMrdxzaLKpKpSGjvyY9Y68wrR4KCyKJZQ/HrZ1tl3TC09+XqiM7Wrqb1V9QqybD6jTllsx4b12xyeAtHlPEtOqd58J6sgDaAA2H9NTlpkLjoitIdV6gYyLbKnIKYjduaoBpbR1oqqy0us1PP97qKtjR7BK6xRPokmM8UA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797451470; c=relaxed/relaxed;
-	bh=jNO/oEomoBXxfRgCetNpnGIL3ZTOFGehBE8hgULzkDc=;
+	t=1797451483; c=relaxed/relaxed;
+	bh=03Rsmu1LLR0qv2O0ygkv+V6fTKo958cpAhcmmS1i4Fw=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=GWFd9iR6FPo+EvWhPIeyuHPVZSzbx7LBCMS7IpRCms/YVWJADWlvZyzTTsddnsG/pGwczlXkT0LsHSIVpZxNY5utjz2QGujpLTBVrfit6LdSp51FY49O67B8YyG41naoY5dn0QHcPUIywUG5zkpIqpBmidGyL0OkAMC7qF+jEEJR82/eFuHsNEJI6W0g17RYAk+Tq3A8avqc5KgnPlC68i544FeIG2NN65ycjvt/Zb6x/wHH7kgkWdm9ocn2y51z7LoRJPDxg1ktUKTMajZcpWXhQVf4Xi1xHUyOpacKCu2Ejk+qEbDQtI0WrEA+UbpcdGzN8tzxwmgVplvRpgv7gw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm3nLdHx; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=GgkpSiIPuiNJu4/TCk7JmeEb5RUptCnsPIb98j3FFa/GYPiJkNjxz85NC5pnlQmoH6vsh2P82F1D6mAwmQhrE6ksEMYXKX/mWqAEPA2IJIPxL2qYSp9VdfWkgQy9jdqreswC3BeNgEGUUSY8JsfSZ3h9vXxtDhbQkenaTM+rrQZU7iIDxxsO39BeuSEgCU0d5Gq5rFf/XZgSFTwMCg6COTa4amUg4dAcCG+iDa/sqiRaSvPZeEA1BLvvXlU7rF30dbfGUDLLRwAM88QuD42Cvj4oeNN452tnP8vCwOmQy+EOXc3jT1Crn/+vWkNupViFmi7EeEiG1za7EajMpjPi6g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUlqB6+A; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm3nLdHx;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUlqB6+A;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPyP11rzz3fKH
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:04:29 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPyg10XZz30gY
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:04:43 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AE7F5624EC;
+	by tor.source.kernel.org (Postfix) with ESMTP id 3C90C6186C;
+	Wed, 16 Dec 2026 20:04:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDDC61F01562;
 	Wed, 16 Dec 2026 20:04:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6101F01565;
-	Wed, 16 Dec 2026 20:04:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451466;
-	bh=jNO/oEomoBXxfRgCetNpnGIL3ZTOFGehBE8hgULzkDc=;
+	s=k20260515; t=1797451480;
+	bh=03Rsmu1LLR0qv2O0ygkv+V6fTKo958cpAhcmmS1i4Fw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Rm3nLdHxWMDHqp3s/FVdVk4eUGXIsS4MYVUgOcXMVFdyo+m1DHYFcFDtBn5XhNBve
-	 KbNmNNRj4RkWUOsxIptMiI+Kxy33HpMGz0Y3iU8ALLn1uXKM+ZryUW1T+SPJPkxGRn
-	 wrqR95UBdaDVeFpk6QvoG3P4IALiQNFxnXOvVDPhF56ohUgOTI59wHCmsS0gcRT+rO
-	 Bm2KVizhlc0ZfBIl5T6I627ktTwieYgOplJkHQsYS7Qp5UYK5fgmDogTo/8s7cGUU+
-	 23a6qu9zf3cfluKpic5Yevnn0o7UcUi18cKbZOjUZrFsifHyvX0kCwKf3A75cemRWW
-	 U+/lqIG3usWBQ==
+	b=TUlqB6+APk/c5fieoZWcuUaBEWTDRIzRzZng9wHTt6HaMHImcgxpWlJwUHhYFGSKp
+	 QDUpavBrpu1TdlSs1JEvGv+DvPjnD5VnFTxYbOyDHRSu2f4j9hlMXAV7Z4pyXT0Mgg
+	 kczTyGUdl+hUsftpry5yyyAswhhn+8YVMoef5c5LlEgVU6F5MbMZjGtE/nUZtvhyb8
+	 pmSV6TBS9MK2rJF++/29wur7P0sxPSCD98jqJA2USy83pSl6UbLWQgPT1dTgibQLlr
+	 qMjTil1EqQ8FjFmNRQFN1CRr/vH7YcvyTMeyUny6pMXs7kalVzYtZPuZ2OV77fxZBa
+	 pzifCmUzByEAw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:04 +0100
-Subject: [PATCH 04/28] mm/migrate_device: reject unaligned ranges in
- migrate_vma_setup()
+Date: Wed, 16 Dec 2026 21:03:05 +0100
+Subject: [PATCH 05/28] mm/migrate_device: account KSM zero pages that get
+ replaced
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -62,8 +62,8 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-4-294d43c772ab@kernel.org>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -102,14 +102,15 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1741; i=david@kernel.org;
- h=from:subject:message-id; bh=1aQaJGIG9dm1c+jKsnEPR2XX7b6BVJzbcnW4H+Oh9g0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tUfZTnuXLDz2lyeKb73dkz12jljdeCrt3OPdKxj+
- xa3dePBmR2lLAxiHAyyYoosQcH3DV6+XFdb7cbHDDOHlQlkCAMXpwBMRLSJkeF6fhHjkSXqO5+r
- NLjqtcv+m7TgxLfI8u2tMw649SeVyzxm+Gf5ffHCFjtPjquta1+GT8k7wr7HQDdJROrmxOigDIX
- djpwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1371; i=david@kernel.org;
+ h=from:subject:message-id; bh=7W/r5WzXjqUCcfv7SvlAIxI4fAq9APHg2Og3Q7KREQw=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXfqpsX4p4jcpVhYWjE+tV5bvzpAcuWWPKr2No29
+ bietc3sKGVhEONgkBVTZAkKvm/w8uW62mo3PmaYOaxMIEMYuDgFYCJSzxkZOiTD3N88bJ+mP8M2
+ RfuUmrOx/eLdyi6BNQJiN9eEnp8XzMiwOdfQxO3mnP9lq7df/rZNqMn/y9nFaYdM3fzXV+av6T3
+ BBQA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -120,46 +121,46 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-migrate_vma_setup() computes nr_pages from the unaligned start and end,
-but then rounds both down to page boundaries.
+migrate_vma_insert_page() can replace a PTE that maps the shared
+zeropage. If KSM placed that zeropage, we don't decrement the KSM zero
+page counters.
 
-If "start" is not page aligned, the rounded range can cover one page more
-than "nr_pages", and things will start to go south when filling in the
-array, as we would write past the end of the caller's src and dst arrays.
+Let's fix it by calling ksm_might_unmap_zero_page(), like other code
+unmapping / replacing such PTEs does.
 
-All in-tree callers pass page-aligned ranges. Let's make sure nobody in
-the future stumbles into that by just rejecting unaligned ranges.
+It's a shame that migrate_device code duplicates core-mm code in broken
+ways ...
 
+This has very low urgency, as only statistics are affected. No need to
+CC stable.
+
+Fixes: e2942062e01d ("ksm: count all zero pages placed by KSM")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate_device.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ mm/migrate_device.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 4f2f9f5576005..07bf84f6a8f38 100644
+index 07bf84f6a8f38..e5841f5a3c39c 100644
 --- a/mm/migrate_device.c
 +++ b/mm/migrate_device.c
-@@ -723,6 +723,8 @@ static void migrate_vma_unmap(struct migrate_vma *migrate)
-  * Returns: negative errno on failures, 0 when 0 or more pages were migrated
-  * without an error.
-  *
-+ * The start and end of the range in @args must be page aligned.
-+ *
-  * Prepare to migrate a range of memory virtual address range by collecting all
-  * the pages backing each virtual address in the range, saving them inside the
-  * src array.  Then lock those pages and unmap them. Once the pages are locked
-@@ -785,8 +787,9 @@ int migrate_vma_setup(struct migrate_vma *args)
- 	const struct vm_area_struct *vma = args->vma;
- 	long nr_pages = (args->end - args->start) >> PAGE_SHIFT;
- 
--	args->start &= PAGE_MASK;
--	args->end &= PAGE_MASK;
-+	if (WARN_ON_ONCE(!PAGE_ALIGNED(args->start) ||
-+			 !PAGE_ALIGNED(args->end)))
-+		return -EINVAL;
- 	if (!vma)
- 		return -EINVAL;
- 	/* The migrate_vma page walk has no hugetlb support. */
+@@ -5,6 +5,7 @@
+  * Originally written by Jérôme Glisse.
+  */
+ #include <linux/export.h>
++#include <linux/ksm.h>
+ #include <linux/memremap.h>
+ #include <linux/migrate.h>
+ #include <linux/mm.h>
+@@ -1180,6 +1181,7 @@ static void migrate_vma_insert_page(struct migrate_vma *migrate,
+ 	if (flush) {
+ 		flush_cache_page(vma, addr, pte_pfn(orig_pte));
+ 		ptep_clear_flush(vma, addr, ptep);
++		ksm_might_unmap_zero_page(mm, orig_pte);
+ 	}
+ 	set_pte_at(mm, addr, ptep, entry);
+ 	update_mmu_cache(vma, addr, ptep);
 
 -- 
 2.56.1
