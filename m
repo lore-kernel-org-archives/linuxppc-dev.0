@@ -2,52 +2,102 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8A3606A33E
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C92E606AC4D
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5kN0PH6
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JnJj8vRL
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPxv2bFNz3bSw;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPxv3pJ5z3f20;
 	Thu, 17 Dec 2026 07:04:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451443;
-	cv=none; b=HZDqmckfhh7Uq1C9KcbLXDjjV8OtSmWSy4hXm1QO0e0VhswzQAiF4IAYhvZKstLtR0Vrf/gwQljwMA4gBQiudXyNQGIkTJgW8OeNr4Hz+texiNGhfUjkwNGK68mVJU8sF/03PjOJXBppOEW84YF5iGMrGmxsnMQ+yhMx2BFHJPiPL6OxhEZR82xLkAxksbnPUgU1fVHoPdQ+oZJixT+9fcwEYIT7q8lK6/zSkq+/DvUJGXOihJdshO4TmtzyPLxKtkjy0iYyp+lEt4mpZELVD1X4KQ4+kXak2uRSUtraDEKASTWht8BRlQh2TtXqP7UIODtsZ8TuyRE1hCKhri5b6Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c101::7" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451443;
+	cv=pass; b=hobbDvxjTyuFRHjM3BkHSIiiG+30Ldu0HAcaR4DB+V4U/Y6QhnRfQ+35cX5a6YOqBQWxbiQVtiFSNReAVdQvMHxRMmWxLlMN9fXPZ4w7I1a3qhXoeA/dGhTg80ty64fP5y2sxneWiGLdZk44mM4RM+WoJFSnivNmr3EXCdLnWBCa72XTEAtCBjPWeEOEcQJIA6tIBuD20VRqhfQNzE/lWy2UZva1yN9rwpnQCr1JaQulghNVCj7qr4wQbCSxQeSY2w7KW5t4fhTVGMBzjuPd6oztcsD6dJIY971VGxAV9sRbmXbNXKfWaAmB+DEjNUkpDEYeKGntBB8kVziTLDh85w==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797451443; c=relaxed/relaxed;
-	bh=z5O6U+ujkWlj64cqx4U8hnHfjaJ4M2AGKSTnJBFx3Xk=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=mrv5sRCq5mjfOHTkKWAlIgjEBDLviFPsBnbe9yayys58K7hq3+GHrth1EcXU3XAyFmpq+fCsDZQ3ST4waacc1z8tsL9qzRB/OewroCddOStkFAIbOvJrVxx93jqloJh3NHf+D30o7/IXc5QDApsB7u9LHfAxXYjCyn/1lyCDA/WTCZiQNTtY2alxvhpZeKsuqr2MzEle+M0OkXWCAIsnVo6k06fmIA77tHGvbDFNghR9/IJ6ZFuJNToy8OfSflxYA1NaXm3Tg1d8ZTRPajvEUfRCxwNn/IBac/vR5MTflo1iRcoV8+8dfI13hsaQbpNlT/F7/eorEjP3wH5B1mjDIQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5kN0PH6; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	bh=4L825EoDmxEqByTqVwJpGHC/noOXq22AuOJMA040/YE=;
+	h=From:Date:Subject:Content-Type:Message-Id:References:In-Reply-To:
+	 To:Cc:MIME-Version; b=lZBljLTqtzk98eCZEIa58FdImAzkBrwfqNegUOCXDzRdMfPZc2BfmrzyM58jM0HCn/3ZuFXzMqelkAl3yoFpGcvZyq53MHlnYtdWmkxKbE4sVbhz1aul1cp4ECq5WzGUN4ZQmBW5EBSQGcEHP7+ZvMLPU/cATtOEQfu1Wk0P/Mc+88LbThYHxsO6+b+557dyNXWUKwQNoJQ01jG8DYEMefq4pu881gMZU+3zSfRYZlSZU2xMce6jG6kNZFIDL4Mkb5yS4+p/K1w7rxATa/hYVMKgBhqQF3JPckilhZT388vyez+AEcgXM5LFlgRoIS/O/v46ei0RhIFdywoMe1Cxyg==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com; dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JnJj8vRL; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c101::7; helo=bl0pr03cu003.outbound.protection.outlook.com; envelope-from=ziy@nvidia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nvidia.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5kN0PH6;
+	dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JnJj8vRL;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nvidia.com (client-ip=2a01:111:f403:c101::7; helo=bl0pr03cu003.outbound.protection.outlook.com; envelope-from=ziy@nvidia.com; receiver=lists.ozlabs.org)
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazlp170120007.outbound.protection.outlook.com [IPv6:2a01:111:f403:c101::7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPxt0Ngvz3ccv
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPxt1mh1z3cX1
 	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:04:02 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E9F4862C8E;
-	Wed, 16 Dec 2026 20:03:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A7E1F0156A;
-	Wed, 16 Dec 2026 20:03:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451438;
-	bh=z5O6U+ujkWlj64cqx4U8hnHfjaJ4M2AGKSTnJBFx3Xk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=a5kN0PH6sEJ36iMD92bBBktcue6aGiXuywcbhz8bZxQoCv6MWv0XJtS4J4G65OD8z
-	 qZWBKc0Ivb8K3z+O9ouAx6dKinVPLW4UpYgY0fXcfhpJPLeJQ0V8JH3/latRJoRcZJ
-	 btY+zr2I3umQ8urALpZpk4a+R2nCkQrVFFfg2cgBewnsOaGq9sY9XAr+6yrHOO03QM
-	 JE4P/MauzLnQCGRwcht7q6s97PewkFnVWL7D8d+DylMSeAzq+yOi+J+zlrYXZEI8xn
-	 rGwCGCQluxRenDWpzrlBlo8NIgoQrxj9Yn7mbSDzuJ9pdH3kR4s1KMcxlCaAS14JYu
-	 wFTdgNf0xAOrg==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:02 +0100
-Subject: [PATCH 02/28] mm/migrate_device: split PMD migration entries of
- all processes
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z5P0Wlhxc34jiKzpaspwA4+iVays5u0owOXN9j8NOl5Vo6AED2wP1D+GQLL3lXece9BkApaj4oBpDTTcJN2ndgbiNd2HvCF7uivBiHt50DP71FYcy6k+8WEinDwCLCBY+ogE41ONNvMqfxVGhEBoC7H5rI6AbuJrCZ+7BtyZtMvWpFocavRRlRtKFsqzSZ5G5/fWP81um5/SToCKLnqVP2K+/uC3GyHf+OfLcvvcI+BlrhvyleBemn2bOvzPNH46StrQHy7invq2B589HN1PWI2d5tHeYQwk0iOklpmD5ak9ye5Q6pc4r6k8KHF92HCcQarWA3hTm4ekIbdGsjzM2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4L825EoDmxEqByTqVwJpGHC/noOXq22AuOJMA040/YE=;
+ b=o2ZcA/ZhKMn4dhiP8+ctHJXlRQMrcaj6roJlubaq2GFHJO7tZ92Daez1yILZQU8bhmDzqvkdosMebr3+RjEOobMCpViYIU9Ez4PPU/7sul9LifCIKFBZ2c57h5p2Y4JRGJUrmMOUphTQ9nD9bW6iPjRIUk7kUNCgv5JhugIHPMi/acm4VTjmCCVHkD46aszdVXTWPDYwLquzAKLht9pxV8CIUYSHdwjSCdCeKYljAs3fkhuijeMRLJXpXaGHTLVa2kbZ2aNdKWT2vP1QMxqnvrmqx4LzMUhw/3JP2qjejWhC1ot8y78CgkFT+tEbJIi3+XOLXPAJhZpJy/VfQ+MGCg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4L825EoDmxEqByTqVwJpGHC/noOXq22AuOJMA040/YE=;
+ b=JnJj8vRLcfMJrA6f2/VOBvGWbqviRtWfgS45mgGdSXRN/jHADHJP0bDoqQZgnvCtr2o+AmNw9z0W6UPTaUcoXTzdT2CHSIuSPHtC+WC/vGpnmVA0zOYg4SQtITzk1sf32uaCawJr0i9/3S0QdmEZ5iOtUjd9HG2KU1K+S8/K098IuBlzg6stZwNUnXOBcKfG/LG0tOTBcVGw2HtWZERjRaCNu9VwEQPXWwqu54FzoLwnBZeIGIM+XX8tV9kq95rNoSgjUB9ruxYpXn1HJAI+wOp1N2fZ4ZomhERw1sPnPdWhtdy69SRAko0ehrWBLuQ7rS+uAIRLYA43dvhY6+Qcrw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
+ PH7PR12MB6859.namprd12.prod.outlook.com (2603:10b6:510:1b5::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 20:03:44 +0000
+Received: from DS7PR12MB8371.namprd12.prod.outlook.com
+ ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
+ ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 20:03:44 +0000
+From: Zi Yan <ziy@nvidia.com>
+Date: Wed, 16 Dec 2026 15:03:12 -0500
+Subject: [PATCH for 7.6 21/26] sh/mm: use folio_maybe_mapped() in aliasing
+ D-cache helpers
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-add_pg_folio-v1-21-ee31b3b253a3@nvidia.com>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>, 
+ Balbir Singh <balbirs@nvidia.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, 
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>, 
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>, 
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>, 
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Usama Arif <usama.arif@linux.dev>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org, 
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
+ linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Zi Yan <ziy@nvidia.com>, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+ Rich Felker <dalias@libc.org>, 
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: YQZPR01CA0165.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:8c::16) To DS7PR12MB8371.namprd12.prod.outlook.com
+ (2603:10b6:8:e9::18)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -61,58 +111,69 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3886; i=david@kernel.org;
- h=from:subject:message-id; bh=k7D89dhoHXHU+YOaytIAfzr6uNXfbeIQ6vgPWPfo9Us=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tUXPxOvOCMcsUxBessFkbnNC3aZF2RJ/ZgTu+Lne
- fWZ25ff6ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAi8+MZ/soXtARm175+WSP8
- +H1A6O7/O9ZIHD/kLnQ+yFc21CX++wpGhudCbt/v/cpXbxEKDZM4cYjRqul7s4bN1blmzkxHOK/
- 3MgEA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|PH7PR12MB6859:EE_
+X-MS-Office365-Filtering-Correlation-Id: cda1cd4f-43c6-40c3-c94c-08df5bafb02f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|11063799006|56012099006|22082099003|18002099003|261022113327099003|261021133027099003|261026130827099003|261021121427099003|261026121527099003|261022105027099003|261022115727099003|261021123027099003|261026140227099003|261028144727099003|261022075727099003|261026135527099003|261021130227099003|261021135927099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	XMviWH/HBGcVtEa7ci1VYxJh+/Rsr668IHtxowVtW3Q+jKXGRgtZ69lWA66Eyew4qC68WGpTHs3B/G15PnlCDq88PjigM5y1ebL3wooRsMfAPJ1ON+zMGQZEbOTbknbc403VzT5THi08EIUZlttQ9Yq7wq9X6fCvekfl7jfXs/CagunIsLepVX+2dRKw/2KPpJoTKNxdDhBJU2wAdsHTTB2/7uwA4mmjmQ3mlX2fdy2w+/zx7r/sBTHM91+D5++LSgjbUg93vgfubP04NfHkE+3pgldbx9cQ78NU2e0KknTRLgZyTTzicFOxmmHSX/MQDA/2QPoRZr4C5lNcCB2tDWGYuUVME1RVOAU/papU668XTATtYu/i226p/sSM5cOdlbnO0V5UI3D5CY2+wJTflW89LjwprycRDDLP1oNks4Y2wfFUpnjvW/TN08TMafcLJmjpBi4kO0wA8+0ud5oUur0NW0a+SoDHGb3XMBSyIbJF8juAWJcP44p6izoWdqjjtWueX091WJU7ENz2LdRfvPxqhgXQJFGROJPrmCm8kVv3E0VPyvq/TWjFsuUoLQPTBEi4VyTDLBvjEB858dNW4DwOHNpMcmJ9VpmEVqNfJiJIdwDW71llcRQ1BfSl9fMGsL2j43M+lFNHE50Za+nZJcRRqxHttupAxczKmoOnow4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(11063799006)(56012099006)(22082099003)(18002099003)(261022113327099003)(261021133027099003)(261026130827099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022115727099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022075727099003)(261026135527099003)(261021130227099003)(261021135927099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Mmh3eEtxM0xLWWFWYnNRVXJZdG5USy9PdnZPU01SM1YwQTlZODFIMEN2Rm93?=
+ =?utf-8?B?Yy8vMXhDL2UwbzRrckdnRUtGYWNQVW9lVDhhdmkwMUlkZlpkdFFRenBZMm55?=
+ =?utf-8?B?d0xBaG82aE9ZWWgza1ArcXMxTEd0bllla0pKOHVsMVpTWjUrYUpZc0NIMFdH?=
+ =?utf-8?B?YzYxUnFxSzFjNldYZ0tNdHZnaGdncHUxZkREZk1VUWVyZ2tTZTYzSndHZ3FP?=
+ =?utf-8?B?NVVTK0pIQ2tjTmc0SzlvcGtGdTFnRzYzaHlDR3RhcGg2clNaVW9GYWJKdmFa?=
+ =?utf-8?B?NWc0bTBVZ2I1dDFCU0RQblNXZThtRVFFdXRQNmo3a3FLUlBiOEd5eHFMalZa?=
+ =?utf-8?B?RTlkZlhqdGQ3L1cxMlozdEY4RXAwQ3dTYW0yN0EyQTA1NjVJRk1RcVZubm9V?=
+ =?utf-8?B?YU5ZSktnTlhDejhqd2s5SVk1aWRDSnI3MnpHeTRUQ3B3WDlwL1BnWm8wMmRs?=
+ =?utf-8?B?MGJodWV1NUFTOXRNcEdpS0FDV2cvbUJ0dWlQZDJ4aGtEYkVkczMzT1JQU0JS?=
+ =?utf-8?B?YTJPczdCd2U4UDJiVmdtZURaRUhYb252OERRNkZMNEpGdlJrUHhWa3dNZHA2?=
+ =?utf-8?B?dk1BR1NYSHg0dHNkREs0NjhsRExpSU5zVDNzSS9OeVpvRnovTnQ3dVFhSXNK?=
+ =?utf-8?B?MjZYZG16cFFLd1p2aU03TVIzUHp5ZjhERUJrUmEvMHJQN0k1Tjg3MlBtZlFl?=
+ =?utf-8?B?ZTFicnEzWmRnQkNVd0EyeS80RllmMW8veVJRdWVXYnB2V0tUMWVBRUhKanZ1?=
+ =?utf-8?B?OTIyVFhvMHE1aVVRaWFESHhxRERyUGI2TURHOXZxUldTMWJpYWZTK3dVbFJO?=
+ =?utf-8?B?ZVBpUE9UN1JKTUtsMDVvUFVQeXhqYWNvTUFOZG5pOEpGZG9UdDNNdWRMcVc2?=
+ =?utf-8?B?YUlYT0xjMjNtQmpjbmlaYjZLK3FIamNpak1XTVhrS1ZPYlh6ZnNCRHNSY0tS?=
+ =?utf-8?B?MUtBRm1Ha2ZpVk9mdGhEVDlBL0hsSU1JallPVjNwT2ZHbGNuRytiVGdpaHE2?=
+ =?utf-8?B?U2VpS3JKZkVhUk5rODVRLy9qSHF4bVEvTS9nck00OUZkT2VjcHhUZk9HZEJJ?=
+ =?utf-8?B?WnJUcnMzQkFBMmY3QmZ0bnhGMm1mOEdybUhTY09UdEhnSm5PQnZkQ1JMaVNT?=
+ =?utf-8?B?OFpGRUxGQkxoL3ZtQWVUdkk1SSt6aGJwTzNydHUzVDZVMVZ2WDF2SGhSWE5Q?=
+ =?utf-8?B?c2tabnlaQzFOMmxSdmFiVU1nVXFseXl0VlRPMXNUc0VRU2V2L2VkdlVQSHdQ?=
+ =?utf-8?B?OHQwd0REd0pmbU13cExiVmNCenNWZHRHclVJNEtPTnljY3REVGNPOHVOMmE3?=
+ =?utf-8?B?bEl0YjhQRCtNMFZaZ0dUUDhuZkRaTzRpb1NxbWdLQUNNUEV3QVhnZVpGZEVx?=
+ =?utf-8?B?blJZWWNCNWJXVUJDbWdKNGpWN2xBakdlM2VFMG4rY2FBdEZEN0tta1Q4SElK?=
+ =?utf-8?B?NDVoNjE4OFdRSEt6WURFNVR1L1JGczRueWFOSzRDMjZDRE1NSzJnNExod3FC?=
+ =?utf-8?B?aUVQM0lHWnJjMkcvV3ZBeUhPeXJ0YWtjM3NtcEJka0swSndSeU9CTjhlci9y?=
+ =?utf-8?B?dmlmY0h4YlVHOUlENFZIQzR2RDFIUWlSWXY2VzJvbkd2aXJTbThhaHNITm5v?=
+ =?utf-8?B?a3h5QjFRbkVQaGZNd25hTlBFM004VUpkSTNzY1V6WERvZnByS2JhRnBXcFpT?=
+ =?utf-8?B?L2xIUGY0OWJUUFkwc3Q3VFk2YjFlWFhkTVFWUElyeCtEcGY3WWQ0NHUzUUVW?=
+ =?utf-8?B?YXM5dktJemNBWTlRQ1gyd0FOd0ovdTdUcEpJdXpXUHhqNzJiN3JsN2RwNFhZ?=
+ =?utf-8?B?MzhOd0hFTmRUQjRZNUVha1N1ZWtxNlBGWWNDK2Iwd3R5Nk5VMmxnTlc4dXhD?=
+ =?utf-8?B?em5HV2Roa1FUQlRpeG1qcVhyTUVPRXc2dkpXN2dUb2h0Y0VJTEdPM3dzK2g1?=
+ =?utf-8?B?YWU0Z3VONTM2SmF1VG02NXkwZ1ZLZ3dvYnk3aW4xa3c3K2xpdGRHZE1oemsx?=
+ =?utf-8?B?ZjVrN0Rmc0FRL1cxV0NVOG5wcVB0RmNDamhFa2FrUE9qTGZaeTFYc3hwdEhu?=
+ =?utf-8?B?Sk1jTXV2UEs0UVFHL0REeFA2bDMyRXlIRUdhZ0VobVdIMkZOVkF6MzdIRkhu?=
+ =?utf-8?B?Y2FFYUNvcEtsdjRzY0dzOU9mKzlBWXhsOGVBZGVyZ3lSODNldC9VemFyMytt?=
+ =?utf-8?B?b01ndHhwNUFaQnY3Tk11RmJMR2JyYW9qZlB2SkZCZTZrNWlnZ2FiVW9Md1Fy?=
+ =?utf-8?B?UzlXM3JHbHVEbXRnekJ5N3JpcjhXWDh3eFFaRlh6cUszVTNjcExsZ3RUblVh?=
+ =?utf-8?Q?ek9vQjpeK+ysl7SXM+?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cda1cd4f-43c6-40c3-c94c-08df5bafb02f
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:44.4856
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: D/8cPiEXDl5xy+EzHuI8+mQGp6GzZ0sjFfjZ4aAKGNePDW0alfuDHoeW6t0SaNj6
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6859
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -121,112 +182,81 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ordinary folio migration allocates the destination before unmapping
-the folio, which installs migration entries. If it fails allocating a THP,
-it splits the source folio while it is still mapped, and only afterwards
-unmaps the source folio.
+Upcoming changes will skip rmap operations for user-mapped pages without
+PG_folio, leaving their mapcount at 0. On SH CPUs with aliasing
+D-caches, helpers that check folio_mapped() to choose kmap_coherent()
+would treat such user-mapped pages as unmapped and could read stale data
+through the kernel alias.
 
-Device migration, however, installs the migration entries first, and
-the driver allocates the destination pages afterwards. If the driver
-falls back to small folios, migrate_vma_split_unmapped_folio() splits the
-folio and the single PMD, but leaves PMD migration entries in other
-mappings in place.
+Switch the SH aliasing D-cache helpers to folio_maybe_mapped().
 
-If the THP is shared with other processes, for example, after fork(),
-remove_migration_ptes() then finds PMD migration entries with a folio
-that is not pmd-mappable, triggering the VM_BUG_ON_FOLIO() in
-remove_migration_pte(), and installing a PMD that maps a small folio.
-
-Let's fix it by splitting the PMD migration entries of all processes
-through an rmap walk.
-
-Reproduced with test_hmm by migrating a THP shared with a child process to
-device memory with HMM_DMIRROR_FLAG_FAIL_ALLOC set:
-
-  kernel BUG at mm/migrate.c:377!
-
-This has medium urgency, as it requires migrating a THP shared with a
-child to device memory and failing to allocate a destination THP.
-
-Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Zi Yan <ziy@nvidia.com>
+To: Yoshinori Sato <ysato@users.sourceforge.jp>
+To: Rich Felker <dalias@libc.org>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: linux-sh@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 ---
- mm/migrate_device.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ arch/sh/mm/cache-sh4.c | 2 +-
+ arch/sh/mm/cache.c     | 9 +++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index d59413d92b089..c7c7752657298 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -964,16 +964,33 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
- 	return 0;
- }
- 
-+static bool migrate_vma_split_pmd_one(struct folio *folio,
-+		struct vm_area_struct *vma, unsigned long addr, void *arg)
-+{
-+	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, addr,
-+			      PVMW_SYNC | PVMW_MIGRATION);
-+
-+	if (page_vma_mapped_walk(&pvmw)) {
-+		if (!pvmw.pte)
-+			split_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, false);
-+		page_vma_mapped_walk_done(&pvmw);
-+	}
-+	return true;
-+}
-+
- static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
--					    unsigned long idx, unsigned long addr,
--					    struct folio *folio)
-+		unsigned long idx, struct folio *folio)
+diff --git a/arch/sh/mm/cache-sh4.c b/arch/sh/mm/cache-sh4.c
+index 8bc9ce541c141..71e7bfd150e30 100644
+--- a/arch/sh/mm/cache-sh4.c
++++ b/arch/sh/mm/cache-sh4.c
+@@ -248,7 +248,7 @@ static void sh4_flush_cache_page(void *args)
+ 		 */
+ 		map_coherent = (current_cpu_data.dcache.n_aliases &&
+ 			test_bit(PG_dcache_clean, folio_flags(folio, 0)) &&
+-			folio_mapped(folio));
++			folio_maybe_mapped(folio));
+ 		if (map_coherent)
+ 			vaddr = kmap_coherent(page, address);
+ 		else
+diff --git a/arch/sh/mm/cache.c b/arch/sh/mm/cache.c
+index c3f028bed0497..411a3b47b9d66 100644
+--- a/arch/sh/mm/cache.c
++++ b/arch/sh/mm/cache.c
+@@ -63,7 +63,7 @@ void copy_to_user_page(struct vm_area_struct *vma, struct page *page,
  {
-+	struct rmap_walk_control rwc = {
-+		.rmap_one = migrate_vma_split_pmd_one,
-+	};
- 	unsigned long i;
- 	unsigned long pfn;
- 	unsigned long flags;
- 	int ret = 0;
+ 	struct folio *folio = page_folio(page);
  
--	split_huge_pmd_address(migrate->vma, addr, false);
-+	/* Process all PMD migration entries installed by try_to_migrate(). */
-+	rmap_walk(folio, &rwc);
- 	ret = folio_split_unmapped(folio, 0);
- 	if (ret)
- 		return ret;
-@@ -995,8 +1012,7 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
- }
- 
- static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
--					    unsigned long idx, unsigned long addr,
--					    struct folio *folio)
-+		unsigned long idx, struct folio *folio)
+-	if (boot_cpu_data.dcache.n_aliases && folio_mapped(folio) &&
++	if (boot_cpu_data.dcache.n_aliases && folio_maybe_mapped(folio) &&
+ 	    test_bit(PG_dcache_clean, &folio->flags.f)) {
+ 		void *vto = kmap_coherent(page, vaddr) + (vaddr & ~PAGE_MASK);
+ 		memcpy(vto, src, len);
+@@ -84,7 +84,7 @@ void copy_from_user_page(struct vm_area_struct *vma, struct page *page,
  {
- 	return 0;
- }
-@@ -1166,7 +1182,6 @@ static void __migrate_device_pages(unsigned long *src_pfns,
- 	struct mmu_notifier_range range;
- 	unsigned long i, j;
- 	bool notified = false;
--	unsigned long addr;
+ 	struct folio *folio = page_folio(page);
  
- 	for (i = 0; i < npages; ) {
- 		struct page *newpage = migrate_pfn_to_page(dst_pfns[i]);
-@@ -1240,8 +1255,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
- 					goto next;
- 				}
- 				nr = 1 << folio_order(folio);
--				addr = migrate->start + i * PAGE_SIZE;
--				if (migrate_vma_split_unmapped_folio(migrate, i, addr, folio)) {
-+				if (migrate_vma_split_unmapped_folio(migrate, i, folio)) {
- 					src_pfns[i] &= ~(MIGRATE_PFN_MIGRATE |
- 							 MIGRATE_PFN_COMPOUND);
- 					goto next;
+-	if (boot_cpu_data.dcache.n_aliases && folio_mapped(folio) &&
++	if (boot_cpu_data.dcache.n_aliases && folio_maybe_mapped(folio) &&
+ 	    test_bit(PG_dcache_clean, &folio->flags.f)) {
+ 		void *vfrom = kmap_coherent(page, vaddr) + (vaddr & ~PAGE_MASK);
+ 		memcpy(dst, vfrom, len);
+@@ -104,7 +104,7 @@ void copy_user_highpage(struct page *to, struct page *from,
+ 
+ 	vto = kmap_atomic(to);
+ 
+-	if (boot_cpu_data.dcache.n_aliases && folio_mapped(src) &&
++	if (boot_cpu_data.dcache.n_aliases && folio_maybe_mapped(src) &&
+ 	    test_bit(PG_dcache_clean, &src->flags.f)) {
+ 		vfrom = kmap_coherent(from, vaddr);
+ 		copy_page(vto, vfrom);
+@@ -161,7 +161,8 @@ void __flush_anon_page(struct page *page, unsigned long vmaddr)
+ 	unsigned long addr = (unsigned long) page_address(page);
+ 
+ 	if (pages_do_alias(addr, vmaddr)) {
+-		if (boot_cpu_data.dcache.n_aliases && folio_mapped(folio) &&
++		if (boot_cpu_data.dcache.n_aliases &&
++		    folio_maybe_mapped(folio) &&
+ 		    test_bit(PG_dcache_clean, &folio->flags.f)) {
+ 			void *kaddr;
+ 
 
 -- 
-2.56.1
+2.53.0
 
 
