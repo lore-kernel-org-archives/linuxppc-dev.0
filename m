@@ -1,85 +1,149 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31E3606A684
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 10:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CD2606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 11:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XgkchHP0
+	dkim=pass (2048-bit key, unprotected) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc;
+	dkim=pass (2048-bit key) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jq9lK3JB6z3cdT;
-	Wed, 16 Dec 2026 21:54:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797418445;
-	cv=none; b=WoqAwPo/udjZUNhUSMTx4JuWDRAnyIFWZhH3Xbj+aLqo/lgi7ydaOItoCsX2Z7iSANVI6bNglrgmsq66ac/xVAvWKtQVWgA3TWZc6mNs4mhuCyObFTeNo/xcmjuHB1ZIRKZDgxF+wtvBdSY5zZkZYad+auHjvDV1XErZmyLOWLb7ABFC3VkLJg8UteSfuiACuvPU1vg7uBB0NROMcfqhen402GuNpFoMX662Fy88j+CcoaZmWesUWY9DbN45oRflDjtMOTduqvdzDtRkyUcUnHYXYsi7nJnA8ccfDorR3GlOP2BJyJimT8AL3Xd+hxd/IXHbRFVkP5AlWcnNbfORbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797418445; c=relaxed/relaxed;
-	bh=NMDb8/2PlbmhZ4XP9L5won8VGUGx/nUvamOb5NvJ9vE=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=MdAomdEDFY5lbALoCf8jLYmgY2ry8qkonlEuuK6UhZRptrvo8iPMYlkAuyAColGDr+2xw6m8z5GsU1bkaHd2xQ/0gp5fraUwuW5vAzKdvaEliFQQXuRQFzuNt9uGOnJwkpwhDWTsFE9bYDHSxdjpGsGM08k9mZDzhgUrxMUc5Q5A4hU5ctARBqSzMhYNmIc9OF92UTpXAgy+mHqwXjX9bCE56PDlBuNDV3IAs4iG+DNt0qgiMhOLZGexUoOgQm6WNRxDeUjTFNvWz+F9Hs73k6jyev8GoBwkniIC2lcM/bGmKKmVp4Ax2HBjTlSgUZB56AmSEhXss5WIkRPhhbbVWg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XgkchHP0; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=ssrish@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqBbB63zdz3cdT;
+	Wed, 16 Dec 2026 22:32:06 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c200::5" arc.chain="microsoft.com:checkpointcloudsec.com:microsoft.com"
+ARC-Seal: i=4; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797420726;
+	cv=pass; b=bQVHcQQTqkfsKGjv1KjFNgDlAO7w+vrxQFZGfT0X24LSIYNRTpagfpvBIPJLlH/jNuMJIQwrqJzV7XcRjpgJPrQHBDm9WPqQgDMqK3cRoUbKqHXLFlZAzO8ouFg75T1/yLY2lMxl30ZwrQ0ui9WhPBC16PjVh9nnPaf61qjdiYySd1svdY67bL9EW4YUZzj/TndvS97wt/HVuobtZP0b9qi3EacQe8mjRH1CTCS8ZYIMmUgxgLyll9Swnb312nAwKF0W0iRJxfY0h3VxhIkXT421TN+v4UrfU7RFXxdHt4cRQrKM4y43sRnPV+hyLxc2EqkC04HuQCHFVKqV1FzrDA==
+ARC-Message-Signature: i=4; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797420726; c=relaxed/relaxed;
+	bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:MIME-Version; b=QlPWg2OWGEns0MOgUHrXqm72Ez8b4z8pvr36SkgHabwoiydkDNHCejUZpqaXroKaNLtAgqKOh1P3MwgULH/q30AKFfWy5FV08vA1+JyisF+7ymMPro1X7hTHt5lhKBFihalJrSAlL+0FOceteNdkw5tGwb9rRt1Dm/FB33nWnb98HCat/XAUa5BrLzxDUZl/X0ok0g48lc5DsGuKM2S24pjqOUk0VuKyXluzdxvv4djGF8gqNBgGS3wwN3ph30gaFuShtrRB+moyid7Wp6GPztg/5tKM1VdSn98yNoRkY4iIvRfqCuxVL9DWJVPsTemYTPNLFCEpB4ay/gA92pBKqA==
+ARC-Authentication-Results: i=4; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=solid-run.com; dkim=pass (2048-bit key; unprotected) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc; dkim=pass (2048-bit key) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c200::5; helo=duzpr83cu001.outbound.protection.outlook.com; envelope-from=josua@solid-run.com; receiver=lists.ozlabs.org) smtp.mailfrom=solid-run.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=solid-run.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XgkchHP0;
+	dkim=pass (2048-bit key; unprotected) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc;
+	dkim=pass (2048-bit key) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=SPZfdcEc;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=ssrish@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=solid-run.com (client-ip=2a01:111:f403:c200::5; helo=duzpr83cu001.outbound.protection.outlook.com; envelope-from=josua@solid-run.com; receiver=lists.ozlabs.org)
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazlp170120005.outbound.protection.outlook.com [IPv6:2a01:111:f403:c200::5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq9lJ1vxbz3cN4
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 21:54:03 +1100 (AEDT)
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8URdp3194842;
-	Wed, 16 Dec 2026 10:51:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=NMDb8/2PlbmhZ4XP9
-	L5won8VGUGx/nUvamOb5NvJ9vE=; b=XgkchHP0O766KG7ud7fOYD80RG373bp3M
-	SNRw7PxxTG3W66ZjzFx9W0k+xQdmbRSLKCYzKTws/qbAmdTcL0gFvWIV/CkV/ruy
-	/X7hDD7xHp4GHs51RExj1SoiA25FFcmEWG1vvj4XiJga6v0apqH9HKrpXTBhuR2i
-	U4KszxrRlfBPhfdJ4xetw/RsFDH3KltNaGbIawhb9qjd+6sq3kTHqxBn0AnYefYk
-	t89+dagmXESmCWj7FgdgA9ClQsfprvBjK5d3M71g+lSkzduwlP6i9r2Tg4fSVrxh
-	aLaF78/ynpIkX1LHcQl/uXJJy3EV4ghA3rKxFB11/LeH2E/CCFNlQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbmppn-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:51:38 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JIYd714830;
-	Wed, 16 Dec 2026 10:51:37 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h5y2g-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:51:37 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGApaWr18285236
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 10:51:36 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 262D858061;
-	Wed, 16 Dec 2026 10:51:36 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A3B3F58059;
-	Wed, 16 Dec 2026 10:51:30 +0000 (GMT)
-Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.109.149])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 10:51:30 +0000 (GMT)
-From: Srish Srinivasan <ssrish@linux.ibm.com>
-To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
-        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
-        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
-        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
-        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
-Subject: [PATCH v8 9/9] pseries/plpks: expose PKWM wrapping key management to userspace via sysfs
-Date: Wed, 16 Dec 2026 16:20:19 +0530
-Message-ID: <20261216105019.981823-10-ssrish@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216105019.981823-1-ssrish@linux.ibm.com>
-References: <20261216105019.981823-1-ssrish@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqBb84SZfz3cd3
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 22:32:04 +1100 (AEDT)
+ARC-Seal: i=3; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=i7Gu3XNcLkbzpeni3anGTYnGrKAJSYqvmFtzSnv01NROGqdD/t7RpGiyBcqS6r1sbvPG3oPIvCtUwUn7DwUCv4ng/O2oX3/F8hMSfNP8hUoiEqP9OmVxWwO1H1Xsv/vEA1gfjKT8ydaGvrDeMY1fOuigraaWl1WitogmXVPmnA/m2pFT0IMPbkbVPB+JLbGaSe4lCDprd0IL7s+N1QfhjQDhsxQTNsOe4I6RZAo7N2T2fBG3pWpVTCu9jxzLZk6563qM/7xA9APvmWL5a6/nKVPZySXQuSIdYEXToCaWoZCdzxsYMRqbXvbYI5xiR0U9aJ4TxFE9+J6z+cO93cRYkA==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
+ b=Mqd+VZDFkhq6jHbi1FXEzZNv+xrfojO+/3tKRR9H0KKo5SB+u2sapcSRU371LC7w2mzl6nFoZvQ9qnnOzew5GiZRy+fIfTryaYVGihp4G88Q0swT2I2yCeTIHqucKBkSlX2fBCMwmaTLtOf55e9EO82vKejIQIhZpzbaOtFo75GKI0omj6lE7bhm9H/oMjvv3hfE3ueJPL4tKDVKxbfQtStnRCjRuyRXqE/pXUSEhHaMGtx+nUbl3hlWE9ipAi8kfBGmVoGdm1rFaUI5r9fWFkG1zhAQjCbuLHhReGtiR0cuwPOBQzwfBdw1N3+URQTrypQKeMqdBuCgAwVJMn3Dzw==
+ARC-Authentication-Results: i=3; mx.microsoft.com 1; spf=fail (sender ip is
+ 52.17.62.50) smtp.rcpttodomain=kernel.org smtp.mailfrom=solid-run.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=solid-run.com; dkim=pass (signature was verified)
+ header.d=solid-run.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=solid-run.com] dkim=[1,1,header.d=solid-run.com]
+ dmarc=[1,1,header.from=solid-run.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
+ b=SPZfdcEcCaTR6HFvB8CJik3hgNbryBXCipM38dUAEiHCquUABTNCIU+9TF1jpHiKIKFsljBGwQbcx4w1pHJrv+J+NXdsap71BWT+Bny+9i9cm0LGR1uQAlddLEi0hNJdZYaa5RjQcSUyOGTMi6QOJHg+12pT79ZTwdALW+GTfcZIsaLl5pg2FHcWpXgif4NA+5qUyb4aahSC8QPuuQBhMPohaJrUYq0RXoMcGW0VZR7cRbKrZKmOIG4KNIYHmuxZGRBYwa1ushJbsHUX4J/qRDr5M27wRurefrpYUMdn6LpR31LslwWOsTZhV+ggN20JqvlGqfXpHf5eYHkzo8loWA==
+Received: from PA7P264CA0475.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:3dc::14)
+ by VI1PR04MB10003.eurprd04.prod.outlook.com (2603:10a6:800:1e1::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 11:31:44 +0000
+Received: from ZR1PEPF0000E45F.eurprd04.prod.outlook.com
+ (2603:10a6:102:3dc:cafe::29) by PA7P264CA0475.outlook.office365.com
+ (2603:10a6:102:3dc::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 11:31:43 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 52.17.62.50) smtp.mailfrom=solid-run.com; dkim=pass (signature was
+ verified) header.d=solid-run.com;dmarc=pass action=none
+ header.from=solid-run.com;
+Received-SPF: Fail (protection.outlook.com: domain of solid-run.com does not
+ designate 52.17.62.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=52.17.62.50; helo=eu-dlp.cloud-sec-av.com;
+Received: from eu-dlp.cloud-sec-av.com (52.17.62.50) by
+ ZR1PEPF0000E45F.mail.protection.outlook.com (10.167.241.55) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Wed, 16 Dec 2026 11:31:43 +0000
+Received: from emails-5172536-12-mt-prod-cp-eu-2.checkpointcloudsec.com (ip-10-20-6-148.eu-west-1.compute.internal [10.20.6.148])
+	by mta-outgoing-dlp-526-mt-prod-cp-eu-2.checkpointcloudsec.com (Postfix) with ESMTPS id 5E7157F290;
+	Wed, 16 Dec 2026 11:31:43 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=checkpointcloudsec.com;
+ s=arcselector01; t=1797420703;
+ b=ckgLX/TVComWLPZ2+SBXgfcboDD55/PLoQ3dg0MiMLx2MYwoHLnJhSq01+FcP446zXEmF
+ 398stC30UOp4BL9TaEiMi9dJXSIIzbCpIRak0CD7WJ/OT7nAhfT8c0uj/eEm9m22wi3D1p2
+ XY4QPNh0BIxX11Qbryu9tsz3IVt8l+c=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=checkpointcloudsec.com; s=arcselector01; t=1797420703; h=from : to :
+ subject : date : message-id : content-type : mime-version;
+ bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
+ b=MT2bHf4rOxxWTNPCz7oW+qWLuV/VoWZkNm/AUbfT6pVj5/8hyhT3GiloKjBHd83tu8kU4
+ BqAPXihkpBVi9t5fX9fz6oG2nf5noIE9MiZIeKZTpvOewBNto2ea5FwVzS6IFPN2VF19d85
+ zDU66Gzq3jU8ghL4wJHaGkTlK3mKcgU=
+ARC-Authentication-Results: i=2; mx.checkpointcloudsec.com;
+ arc=pass;
+ dkim=none header.d=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
+ b=SPZfdcEcCaTR6HFvB8CJik3hgNbryBXCipM38dUAEiHCquUABTNCIU+9TF1jpHiKIKFsljBGwQbcx4w1pHJrv+J+NXdsap71BWT+Bny+9i9cm0LGR1uQAlddLEi0hNJdZYaa5RjQcSUyOGTMi6QOJHg+12pT79ZTwdALW+GTfcZIsaLl5pg2FHcWpXgif4NA+5qUyb4aahSC8QPuuQBhMPohaJrUYq0RXoMcGW0VZR7cRbKrZKmOIG4KNIYHmuxZGRBYwa1ushJbsHUX4J/qRDr5M27wRurefrpYUMdn6LpR31LslwWOsTZhV+ggN20JqvlGqfXpHf5eYHkzo8loWA==
+Received: from MMZPR04MB400504.eurprd04.prod.outlook.com (2603:10a6:190:28::8)
+ by DU2PR04MB8662.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 11:31:33 +0000
+Received: from MMZPR04MB400504.eurprd04.prod.outlook.com
+ ([fe80::2f52:2d22:c7b3:4292]) by MMZPR04MB400504.eurprd04.prod.outlook.com
+ ([fe80::2f52:2d22:c7b3:4292%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 11:31:33 +0000
+From: Josua Mayer <josua@solid-run.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Ioana Ciornei
+	<ioana.ciornei@nxp.com>
+CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Haiying Wang
+	<haiying.wang@nxp.com>, Stuart Yoder <stuart.yoder@nxp.com>, Roy Pledge
+	<Roy.Pledge@nxp.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linuxppc-dev@lists.ozlabs.org"
+	<linuxppc-dev@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] soc: fsl: dpio: Unlink the notification context on
+ registration failure
+Thread-Topic: [PATCH] soc: fsl: dpio: Unlink the notification context on
+ registration failure
+Thread-Index: AQHdi8AhzAO6wEjfu0ORGzmU5daUv7deTX+AgAAb+QCAASEIgA==
+Date: Wed, 16 Dec 2026 11:31:33 +0000
+Message-ID: <0bbaf123-5ed0-4a67-8d9a-2134096a070b@solid-run.com>
+References: <20261214-dpio-notify-ctx-unlink-v1-1-7290298d033b@solid-run.com>
+ <zkwxokeuu7ggjohospgavaq43lprnvcruzwmh5vyf6d2etca3a@xhrulmducwzc>
+ <8f0537dd-b1fa-4b91-aa7d-3cbbe32f42ad@kernel.org>
+In-Reply-To: <8f0537dd-b1fa-4b91-aa7d-3cbbe32f42ad@kernel.org>
+Accept-Language: de-DE, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=solid-run.com;
+x-ms-traffictypediagnostic:
+	MMZPR04MB400504:EE_|DU2PR04MB8662:EE_|ZR1PEPF0000E45F:EE_|VI1PR04MB10003:EE_
+client-request-id: a44eb45d-7577-4584-b5b0-2d79268663ec
+request-id: 9ab12905-179b-4bdd-bba1-08df5b68232e
+X-MS-Office365-Filtering-Correlation-Id: 6b81dcbb-f4f2-4091-99f1-08df5b682953
+x-cloud-sec-av-info: solidrun,office365_emails,sent,inline
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|56012099006|4143699003|7136999003|261009223027099003|38070700021|22082099003|18002099003|261026121527099003|261026140227099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ k86gbczJNO6Wqf/PemBWaduPW49OpH8SJNEsKA2hYMO7Sv2exJfYQ0BMW8TPWXQLRD1gREob+HEnq6oLlAA76l5f3SMvFcMh7DQhlbsgWWCkZE+fEx+KwGN0vG9YV7RKfcg1gJ/ZutCQV1Vg/VxCi6PNKPsesfU88Vb6ukMVeTSJvDVUjAK500bEcJrbfomRwzSpEUddbWvB+X2WlK789QhAi1hySqn67wUvbkUIekaPxaX9IKHBGH/P/USv7E7pqfal+n14zIVkTh0oDp3rQ+NB+I4WMCjwbuQofD6JZsko2LqOEedp/2Ds3ilRWZ7srPHqzFjkeEAXkOrqoIaEChNyslQl/++Sfx2gqLk6yQsyV/LkeBj6+4b4wMRetbO6T3kALPkMmthgH/LT3Srq3FFhql9dr7+v9Xtsskh3eC2NACeXT1vqHYMKKBy+3g9DRjMWdTeOEoK7/RJ1vJw6VMIV1KPivrEz8BCXvehIwvGXxN8Et8vCCVURbugzBOjWSGXzBz0gOLstwYn8mbd2/qFd9LAn0/xLFtN9+yD9OP5BeTmNESstXUEMg907im5WNferKFxL5JWehPpBWf2UrR6fcxkMpTcBUg5MdjPV8vhah04xquSqNS+B+QGDPhLDbz508FZPDYADE3ASQNGI/LEjqBS0jmHY97F5yOYIUA4Fo2OJ65A3tpE6ASvCnlcc2G//DygJLhrVQ9tgVca7IiAZLaRKV69mkhlQOtEo8UI=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(56012099006)(4143699003)(7136999003)(261009223027099003)(38070700021)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <8594093898494D429B4FFB2C1D536ED6@eurprd04.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -93,714 +157,72 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: EXpqIQMG1R0XyodI1ZNi2euek9ZkVbvp
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b226d3a cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=Y0FlyFdgmAsgZhL4CSIA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX21LanDe5luuf
- h8WHSYoB/Y5ch0KatPSWwrHao9FZy5unIcXS3lnWyEGaTDsUpYotmfEj+GX6pOFAXQWrqvq2nvr
- Gg2NNq6ZSDyloMROazSPoY7sbI7TvRIhbHho9/LmU5wEpZDPwNOMpuToUu39QVNPpXkL6DHlRQe
- 8k/lsUy9pYY1p4UIQ05Q+8VYfbeb48vKuax+09WiJFS333jiKEbredzLlARokQ1vEVE1xpZHTH2
- szpZA2V0s/8jtWeW5vCi3+zSEqPIR1l2/xt1RdMYJPuxTUrtsyuwObVb1WqUxzn1Mr/aV0U0MXl
- aHLz4uBFGl+5y0FaKrfy9de+MAA3d8SdOE4I41uNEUuY6w740BjTSdl9d+mIK1sJE4Slx2G+oZU
- 469gwMeLsZbbfiHjqpaucsGlV41clfZb4yJISZTnpX8NIQvJn0uQrVRyvm389f1wZPn1pDfWun8
- 3PD6BSr6J4e5E3PiWvQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX9SgwKXSYjg5W
- 1Td423ajT8iNA2lI9ASoh1tVbUmYpm7QLVTCyHV8xlxdmdlu76qkToZ/xeQgXf8Z5tMwxAUK5c3
- geMpWLjO21O46enm0bX0zprNfJw2g5k=
-X-Proofpoint-GUID: IPuFuPyQ1Ldo55D-ZHtViHYghw8EI1PC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160041
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Exchange-RoutingPolicyChecked:
+ AEYLhJTSVJosnp98sKY9toyu02rem5EzHev7mEB+jlIl+xFetTJOGeB8p6SnhjO3F/LQfoqOVNg+Awh1z+JFHwX50vjTFrllSv02LpROnoDepQCXssgLyI5hQSjaDZZhyq1juOcKsPIZ/sRRAIuMzoW8jJ4cjJ0YxqkpX8HrD1MVmzsujd+kt5KaZYKi1E1d+dEACcEhXgRm2sWTUN0KxyFk8A6uzbe4MApg1sevtDQki9jdVEF90kpfpHp2Z1kruR5hhvBw1QCa0hiL6iZYwjTr4q9sCmRD8HSDonrDsQS0CVRDPf9Vh8gFpSw+JHz7+jvY91DcFEclDvyoKMn/2w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8662
+X-CLOUD-SEC-AV-UUID: ade7e3af8f14454895a7f261cf1d5184:solidrun,office365_emails,sent,inline:69ebfb4fdd620a8b3a3d63e619c39298
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dZzon2palEhwb32k9E9CXIbIGl9O0ZLk1kMSutGsXPbuz+CVvu7lDAc/QmGfaD0He2gfTGsgmtOyQheNpBEjxJiOREvFqAvU2czm4C2kLENhr/ptKeuoFOTjf32Pg82dC5HDx1Uhc6lLr/sKSACzWblPJb6gk2tu3Vqx48P8FZB+q4TA5WA2lKzwSWSXg3ad6sS6AEspkbJMBqvpY+UzI1gl7C8juwKO2z/7844pbgmiUC6sQ2Th/6qqz+5m37vGI31VJyuHejPMIqhOWv5bA2dcDHWqpEOpHgUIYgfdllXOssWkuEJLPy5gRZpoX8uReKtQsdcRiSlnLwaudtVHaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=f4eblWGDyewH5k+fHuj4qW/V5cSJV9H4T17wBxxd8UE=;
+ b=aDkz1e+LZnAhBU5G13bqvSkKEPD88cSfrEL0Y3mOTnN5+GfQ7d/6cMcr8yc46SxRkqii0KvJYqjkh5PHt75nFPeDfZ6x56ylTgNjezcdEr7gGuYeFXHOlIzG+b8P0Is19xYhec5Oh5dbTbmijR6CQj+vPhm+LO6k1pDuvVMkKyLHy4Rkic8WO8S9L33WQn0Rx+txV7AD4vp8WuXnzzUtilkPCDrqw9KrK6sfDsoQ/IpfqMRXDsnGa6CqNwVhgHUiHYJ0EqHM9e+z+Mevaz9YkZmFbLuDasefpKSUDMLm/kpj6gXPJyzU1HZhuAv1Njg83xDJiRthAmXbXKCJ946fPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=solid-run.com; dmarc=pass action=none
+ header.from=solid-run.com; dkim=pass header.d=solid-run.com; arc=none
+Authentication-Results-Original: mx.checkpointcloudsec.com; arc=pass;
+ dkim=none header.d=none
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ ZR1PEPF0000E45F.eurprd04.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	9ab12905-179b-4bdd-bba1-08df5b68232e
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|35042699022|36860700016|1800799024|376014|14060799003|56012099006|4143699003|261009223027099003|7136999003|18002099003|22082099003|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	GZ6fnetvitQzh/RsPDoENpUvMSTDSFoqAiHDEeTiNX52ZcG2+0mup9vzcoTFhllbQn6hXoWe+mqV9IUKVH9Un1ONiwXpu8nho9UnOAnjUBRfSyxsOoTHnMfSeLWBItGv5J4eMZ8lsaerTE+AlqGpX0MhxNkqyNGWIzIUE/qYKPQFGBz9zvXGaU3PY84QYywsLxlY8hHWanSzLJIVqpUCbZA53Eq2GkEz1qgyOBDqIqXNP0bb+1LT2uctSob30fjbtLG+VFJ3O4Bc0uglRkCn1tL2qq4rthxQoh/qJdIOZzc9/1aPpMuGHISYFuS76oIDAo0AeiGAaREC144Kvrcxd1qhro3dAxqDC8V9YerQd4zsf+SFhJVQinZsu5Yj6Nzh9Lgcixo9TMO2KPRcI3exHUm6vSvnRO3yeJ7TBwd0FYjfcDpGHI8CF/4WA2XnWhvP0kjFUbZFhM7/BL9uLfmGOMReMU7jrMuZYzhCQg1WTB3ayY+eBR9N90X144Hii5AS+v5BxIZSGXHFqdKLct9E5xaEimCtY6nRRBNlBAyGefOD3HdV5e/Y43UlDU00+dMgo+XV0zjf1/lFVRmlIPkOljkYP/Ml1LcMNyz8VY5xO2WPcTsTwkRIRlJZnoGbM+psNZLp6mQKti9T8/QzzPoFIGfQISXp2OkwyPYhr6+5Bu3hpITfzbuIuUjff2edrhmoAQk9ogbuM4BIvAPlxizsDA==
+X-Forefront-Antispam-Report:
+	CIP:52.17.62.50;CTRY:IE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:eu-dlp.cloud-sec-av.com;PTR:eu-dlp.cloud-sec-av.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(35042699022)(36860700016)(1800799024)(376014)(14060799003)(56012099006)(4143699003)(261009223027099003)(7136999003)(18002099003)(22082099003)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	kwsm3wJZQ0I9sTYjYhHMf1iLwoGm+/2mTWlvBePxtHey4X94RlFQpmXnT4ImO4zjwa0ROWCA8QAl0ez9A5FYuqAp59rWvt4MpWAQ1aEFleVP12Jouh+9u0GWdSMM3GfBlV5MdIQcZxMFsVqFtIefWPqMckbHp7L4RMRvQJGlTblh9Pk5V1H6lL3k1wctcBIcCMkx71eXIz80POeMy/zKV0UQRg65NvdkxJoHOPHKA8pfdUP30mc5Vegt8j0bw1Y0etZq//ARVkBBQf8p3gNc0Bqja9f8KcWJ4iV3u028FW58Qx7v9FBZCCDN3gPodUrZgFr3a3a6Uhzuvv1Hj0KxjObSbXmTb/Q2JQEaj8pFZ6dJZwAUZrUkR3zQVd4rd3svgphZWjAlIshrawJJl4cn9DoaHrbwZ+q/gF5C9vhAXmtXT6bppoozurbuVumzs5LD
+X-OriginatorOrg: solid-run.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:31:43.6745
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6b81dcbb-f4f2-4091-99f1-08df5b682953
+X-MS-Exchange-CrossTenant-Id: a4a8aaf3-fd27-4e27-add2-604707ce5b82
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=a4a8aaf3-fd27-4e27-add2-604707ce5b82;Ip=[52.17.62.50];Helo=[eu-dlp.cloud-sec-av.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	ZR1PEPF0000E45F.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB10003
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PKWM trusted source currently uses a single default wrapping key
-created during initialization. However, PKWM also supports user-created
-wrapping keys for better isolation between trusted keys.
-
-Expose wrapping key lifecycle operations through sysfs to allow users to
-create and manage their own wrapping keys.
-
-Create a sysfs interface at /sys/firmware/plpks/wrapkey with the following
-attributes:
-
-  create              - Create a new wrapping key with a user-provided
-			label
-  delete              - Delete a revoked wrapping key by label
-  keys/<label>/state  - Read the state ("active" or "revoked") of a
-                        wrapping key. Write "revoked" to revoke it or
-                        "active" to unrevoke it
-
-Represent each user-created wrapping key as a directory under keys/, named
-after the key label, with a state attribute for querying and changing its
-state. Enumerate the wrapping keys by listing the keys/ directory. Key
-labels may contain only alphanumeric characters.
-
-Wrapping key lifecycle constraints:
-- A wrapping key must be revoked before it can be deleted
-- Revoked wrapping keys cannot be used for {un}wrap operations until
-  unrevoked
-- The label "default-wrapping-key" is reserved for the default wrapping
-  key and cannot be used when creating a wrapping key through this
-  interface
-- The default wrapping key cannot be deleted, revoked, or unrevoked through
-  this interface and is not listed under keys/
-
-Wrapping keys are stored as confidential objects in PLPKS and are not
-exposed to userspace. Only the labels of user-created wrapping keys are
-exposed for identification and management.
-
-User-created wrapping keys can be selected for seal operations using the
-wrapping_key=<label> option.
-
-Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
----
- .../ABI/testing/sysfs-firmware-plpks          |  97 +++++
- arch/powerpc/include/asm/plpks.h              |   9 +
- arch/powerpc/platforms/pseries/Kconfig        |  15 +
- arch/powerpc/platforms/pseries/Makefile       |   1 +
- arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
- .../platforms/pseries/plpks-wrapkey-sysfs.c   | 389 ++++++++++++++++++
- arch/powerpc/platforms/pseries/plpks.c        |   1 -
- 7 files changed, 525 insertions(+), 1 deletion(-)
- create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-
-diff --git a/Documentation/ABI/testing/sysfs-firmware-plpks b/Documentation/ABI/testing/sysfs-firmware-plpks
-index cba061e4eee2..03ba5f11c249 100644
---- a/Documentation/ABI/testing/sysfs-firmware-plpks
-+++ b/Documentation/ABI/testing/sysfs-firmware-plpks
-@@ -56,3 +56,100 @@ Description:	Bitmask of the wrapping features indicating the wrapping
- 		algorithms that are supported for the H_PKS_WRAP_OBJECT requests
- 		, represented as a 8 byte hexadecimal ASCII string. Consult the
- 		hypervisor documentation for what these flags mean.
-+
-+What:		/sys/firmware/plpks/wrapkey
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	This directory provides an interface for creating and managing
-+		user-created PKWM wrapping keys.
-+
-+		The directory is present only when CONFIG_PLPKS_WRAPKEY_SYSFS is
-+		enabled and the system supports the H_PKS_WRAP_OBJECT and
-+		H_PKS_{UN}REVOKE_OBJECT interfaces.
-+
-+		Wrapping key labels may contain only alphanumeric characters.
-+		The wrapping keys themselves are stored as confidential PLPKS
-+		objects and are not exposed to userspace. Only the labels and
-+		states of user-created wrapping keys are exposed for
-+		identification and management.
-+
-+		Each user-created wrapping key is represented by a directory
-+		under keys/, named after the key label. User-created wrapping
-+		keys can be enumerated by listing the keys/ directory.
-+
-+		The label "default-wrapping-key" is reserved for the default
-+		wrapping key and cannot be used for a user-created wrapping key.
-+		The default wrapping key cannot be deleted, revoked, or
-+		unrevoked through this interface and is not listed under keys/.
-+
-+What:		/sys/firmware/plpks/wrapkey/create
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(WO) Create a wrapping key with the specified label, except
-+		"default-wrapping-key", which is reserved for the default
-+		wrapping key.
-+
-+		On success, the keys/<label> directory is created and the
-+		initial state of the wrapping key is "active".
-+
-+		For example, to create a wrapping key labelled "wk1":
-+
-+			echo -n wk1 > /sys/firmware/plpks/wrapkey/create
-+
-+		or:
-+
-+			printf '%s' 'wk1' > /sys/firmware/plpks/wrapkey/create
-+
-+What:		/sys/firmware/plpks/wrapkey/delete
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(WO) Delete a revoked wrapping key identified by the specified
-+		label. A wrapping key must be revoked before it can be deleted.
-+		The default wrapping key, named "default-wrapping-key", cannot
-+		be deleted.
-+
-+		On success, the directory keys/<label> is removed.
-+
-+		For example, to delete a revoked wrapping key labelled "wk1":
-+
-+			echo -n wk1 > /sys/firmware/plpks/wrapkey/delete
-+
-+		or:
-+
-+			printf '%s' 'wk1' > /sys/firmware/plpks/wrapkey/delete
-+
-+What:		/sys/firmware/plpks/wrapkey/keys
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	This directory contains one subdirectory for each user-created
-+		wrapping key, named after the label of the wrapping key. The
-+		wrapping keys can be enumerated by listing this directory. The
-+		default wrapping key, named "default-wrapping-key", is not
-+		listed.
-+
-+		For example:
-+
-+			ls /sys/firmware/plpks/wrapkey/keys
-+
-+What:		/sys/firmware/plpks/wrapkey/keys/<label>/state
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(RW) Read or change the state of the wrapping key identified by
-+		<label>.
-+
-+		Reading the attribute returns one of the following values:
-+
-+			active
-+			revoked
-+
-+		A revoked wrapping key cannot be used for seal or unseal
-+		operations until it is unrevoked.
-+
-+		Write "revoked" to revoke the wrapping key. Write "active" to
-+		unrevoke a revoked wrapping key.
-+
-+		For example, to revoke and then unrevoke a wrapping key
-+		labelled "wk1":
-+
-+			echo revoked > /sys/firmware/plpks/wrapkey/keys/wk1/state
-+			echo active > /sys/firmware/plpks/wrapkey/keys/wk1/state
-diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
-index 8b49f93dae91..2c149da43a47 100644
---- a/arch/powerpc/include/asm/plpks.h
-+++ b/arch/powerpc/include/asm/plpks.h
-@@ -56,6 +56,8 @@
- // Component for a PKWM wrapping key
- #define PLPKS_WRAPKEY_COMPONENT	"PLPKSWR"
- 
-+#define PLPKS_OBJLABEL_LEN_FIELD_SIZE	2
-+
- struct plpks_var {
- 	char *component;
- 	u8 *name;
-@@ -144,6 +146,9 @@ int plpks_get_object_labels(u8 **output_buf, u64 *output_count,
- 
- bool plpks_revoke_is_supported(void);
- 
-+int plpks_init_child_kobj(struct kobject *kobj, const struct kobj_type *ktype,
-+			  const char *name);
-+
- #else // CONFIG_PSERIES_PLPKS
- static inline bool plpks_is_available(void) { return false; }
- static inline u16 plpks_get_passwordlen(void) { BUILD_BUG(); }
-@@ -151,6 +156,10 @@ static inline void plpks_early_init_devtree(void) { }
- static inline int plpks_populate_fdt(void *fdt) { BUILD_BUG(); }
- static inline int plpks_config_create_softlink(struct kobject *from)
- 						{ return 0; }
-+static inline int plpks_init_child_kobj(struct kobject *kobj,
-+					const struct kobj_type *ktype,
-+					const char *name)
-+						{ return 0; }
- #endif // CONFIG_PSERIES_PLPKS
- 
- #endif // _ASM_POWERPC_PLPKS_H
-diff --git a/arch/powerpc/platforms/pseries/Kconfig b/arch/powerpc/platforms/pseries/Kconfig
-index 7d125e288f6e..a2279da80387 100644
---- a/arch/powerpc/platforms/pseries/Kconfig
-+++ b/arch/powerpc/platforms/pseries/Kconfig
-@@ -215,3 +215,18 @@ config PPC_SVM
- 	 those guests.
- 
- 	 If unsure, say "N".
-+
-+config PLPKS_WRAPKEY_SYSFS
-+	bool "Enable sysfs interface to manage user-created PKWM wrapping keys"
-+	default n
-+	depends on PSERIES_PLPKS
-+	depends on SYSFS
-+	depends on TRUSTED_KEYS_PKWM
-+	help
-+	  The PKWM trusted source supports user-created wrapping keys that are
-+	  managed by the OS. These wrapping keys can be created, revoked,
-+	  unrevoked, and deleted through sysfs. Their labels can also be viewed
-+	  through sysfs.
-+
-+	  Say Y if PLPKS and PKWM are enabled and you want to isolate trusted
-+	  keys using user-created wrapping keys.
-diff --git a/arch/powerpc/platforms/pseries/Makefile b/arch/powerpc/platforms/pseries/Makefile
-index d5f9beec33cc..cad969818b0c 100644
---- a/arch/powerpc/platforms/pseries/Makefile
-+++ b/arch/powerpc/platforms/pseries/Makefile
-@@ -36,6 +36,7 @@ obj-$(CONFIG_FA_DUMP)		+= rtas-fadump.o
- obj-$(CONFIG_PSERIES_PLPKS)	+= plpks.o plpks-sysfs.o
- obj-$(CONFIG_PPC_SECURE_BOOT)	+= plpks-secvar.o
- obj-$(CONFIG_PSERIES_PLPKS_SED)	+= plpks_sed_ops.o
-+obj-$(CONFIG_PLPKS_WRAPKEY_SYSFS) += plpks-wrapkey-sysfs.o
- obj-$(CONFIG_SUSPEND)		+= suspend.o
- obj-$(CONFIG_PPC_VAS)		+= vas.o vas-sysfs.o
- 
-diff --git a/arch/powerpc/platforms/pseries/plpks-sysfs.c b/arch/powerpc/platforms/pseries/plpks-sysfs.c
-index f2436229f323..f462dc50a341 100644
---- a/arch/powerpc/platforms/pseries/plpks-sysfs.c
-+++ b/arch/powerpc/platforms/pseries/plpks-sysfs.c
-@@ -55,6 +55,17 @@ static umode_t plpks_config_attr_is_visible(struct kobject *kobj,
- 	return attr->mode;
- }
- 
-+int plpks_init_child_kobj(struct kobject *kobj, const struct kobj_type *ktype,
-+			  const char *name)
-+{
-+	kobject_init(kobj, ktype);
-+
-+	if (!plpks_kobj)
-+		return -ENODEV;
-+
-+	return kobject_add(kobj, plpks_kobj, "%s", name);
-+}
-+
- int plpks_config_create_softlink(struct kobject *from)
- {
- 	if (!plpks_config_kobj)
-@@ -89,6 +100,7 @@ static __init int plpks_sysfs_init(void)
- 	if (!plpks_config_kobj) {
- 		pr_err("Failed to create plpks config kobj\n");
- 		kobject_put(plpks_kobj);
-+		plpks_kobj = NULL;
- 		return -ENOMEM;
- 	}
- 
-@@ -96,7 +108,9 @@ static __init int plpks_sysfs_init(void)
- 	if (rc) {
- 		pr_err("Failed to create attribute group for plpks config\n");
- 		kobject_put(plpks_config_kobj);
-+		plpks_config_kobj = NULL;
- 		kobject_put(plpks_kobj);
-+		plpks_kobj = NULL;
- 		return rc;
- 	}
- 
-diff --git a/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-new file mode 100644
-index 000000000000..e838f9896d12
---- /dev/null
-+++ b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-@@ -0,0 +1,389 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2026 IBM Corporation <ssrish@linux.ibm.com>
-+ *
-+ * This code exposes wrapping key management options to the user via the
-+ * sysfs
-+ */
-+
-+#define pr_fmt(fmt) "wrapkey-sysfs: " fmt
-+
-+#include <linux/capability.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/ctype.h>
-+#include <linux/kobject.h>
-+#include <linux/mutex.h>
-+#include <linux/sysfs.h>
-+#include <linux/unaligned.h>
-+#include <asm/machdep.h>
-+#include <asm/plpks.h>
-+
-+/* Serialize wrapping key create/delete with their sysfs directories */
-+static DEFINE_MUTEX(wrapkey_lock);
-+
-+static struct kobject *wrapkey_kobj;
-+static struct kset *wrapkey_keys_kset;
-+
-+static bool is_wrapkey_label_alnum(const char *key_label, size_t len)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i++) {
-+		if (!isascii(key_label[i]) || !isalnum(key_label[i])) {
-+			pr_err("key label <%*pE> is not alphanumeric\n",
-+			       (int)len, key_label);
-+			return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+
-+static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			  char *buf)
-+{
-+	struct plpks_var var = { 0 };
-+	int rc;
-+
-+	var.name = (u8 *)kobject_name(kobj);
-+	var.namelen = strlen(kobject_name(kobj));
-+	var.os = PLPKS_VAR_LINUX;
-+	var.component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	rc = plpks_is_wrapping_key_revoked(&var);
-+	if (rc < 0)
-+		return rc;
-+
-+	return sysfs_emit(buf, "%s\n", rc ? "revoked" : "active");
-+}
-+
-+static ssize_t state_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			   const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	bool revoke;
-+	int rc;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (sysfs_streq(buf, "revoked"))
-+		revoke = true;
-+	else if (sysfs_streq(buf, "active"))
-+		revoke = false;
-+	else
-+		return -EINVAL;
-+
-+	var.name = (u8 *)kobject_name(kobj);
-+	var.namelen = strlen(kobject_name(kobj));
-+	var.os = PLPKS_VAR_LINUX;
-+	var.component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	if (revoke)
-+		rc = plpks_revoke_wrapping_key(&var);
-+	else
-+		rc = plpks_unrevoke_wrapping_key(&var);
-+
-+	return rc ? rc : count;
-+}
-+
-+static struct kobj_attribute state_attr = __ATTR_RW(state);
-+
-+static struct attribute *wrapkey_state_attrs[] = {
-+	&state_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group wrapkey_state_group = {
-+	.attrs = wrapkey_state_attrs,
-+};
-+__ATTRIBUTE_GROUPS(wrapkey_state);
-+
-+static void wrapkey_key_kobj_release(struct kobject *kobj)
-+{
-+	kfree(kobj);
-+}
-+
-+static const struct kobj_type wrapkey_key_ktype = {
-+	.release	= wrapkey_key_kobj_release,
-+	.sysfs_ops	= &kobj_sysfs_ops,
-+	.default_groups = wrapkey_state_groups,
-+};
-+
-+static int wrapkey_key_add(const char *label, int len)
-+{
-+	struct kobject *kobj;
-+	int rc;
-+
-+	kobj = kzalloc_obj(*kobj);
-+	if (!kobj)
-+		return -ENOMEM;
-+
-+	kobj->kset = wrapkey_keys_kset;
-+	rc = kobject_init_and_add(kobj, &wrapkey_key_ktype, NULL, "%.*s", len,
-+				  label);
-+	if (rc)
-+		kobject_put(kobj);
-+
-+	return rc;
-+}
-+
-+/*
-+ * Add a directory for each user-created wrapping key that already exists in
-+ * the PLPKS. The default wrapping key is not managed through this interface.
-+ */
-+static int wrapkey_populate_keys(void)
-+{
-+	u8 *obj_labels_buf = NULL, *entry;
-+	u64 obj_labels_count = 0, i;
-+	u16 obj_label_len, namelen;
-+	const char *label;
-+	int rc;
-+
-+	rc = plpks_get_object_labels(&obj_labels_buf, &obj_labels_count,
-+				     PLPKS_WRAPKEY_COMPONENT);
-+	if (rc) {
-+		pr_err("Retrieving object labels failed. rc=%d\n", rc);
-+		return rc;
-+	}
-+
-+	entry = obj_labels_buf;
-+	for (i = 0; i < obj_labels_count; i++) {
-+		obj_label_len = get_unaligned_be16(entry);
-+		namelen = obj_label_len - PLPKS_MAX_LABEL_ATTR_SIZE;
-+		label = (const char *)entry + PLPKS_OBJLABEL_LEN_FIELD_SIZE +
-+			PLPKS_MAX_LABEL_ATTR_SIZE;
-+		entry += PLPKS_OBJLABEL_LEN_FIELD_SIZE + obj_label_len;
-+
-+		if (!namelen)
-+			continue;
-+
-+		if (namelen == strlen(PLPKS_DEFAULT_WRAPKEY_LABEL) &&
-+		    !memcmp(label, PLPKS_DEFAULT_WRAPKEY_LABEL, namelen))
-+			continue;
-+
-+		if (!is_wrapkey_label_alnum(label, namelen))
-+			continue;
-+
-+		rc = wrapkey_key_add(label, namelen);
-+		if (rc)
-+			pr_err("Failed to add <%.*s>. rc=%d\n", namelen, label,
-+			       rc);
-+	}
-+
-+	kfree(obj_labels_buf);
-+	return 0;
-+}
-+
-+/*
-+ * Validate a label written to create or delete and set up @var. On success
-+ * var->name is allocated and must be freed by the caller.
-+ */
-+static int wrapkey_prepare_var(const char *buf, size_t count,
-+			       struct plpks_var *var)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!count)
-+		return -EINVAL;
-+
-+	if (count > PLPKS_MAX_NAME_SIZE)
-+		return -ENAMETOOLONG;
-+
-+	if (!strcmp(buf, PLPKS_DEFAULT_WRAPKEY_LABEL))
-+		return -EPERM;
-+
-+	if (!is_wrapkey_label_alnum(buf, count))
-+		return -EINVAL;
-+
-+	var->name = kstrndup(buf, count, GFP_KERNEL);
-+	if (!var->name)
-+		return -ENOMEM;
-+
-+	var->namelen = count;
-+	var->os = PLPKS_VAR_LINUX;
-+	var->component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	return 0;
-+}
-+
-+static ssize_t create_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			    const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	struct kobject *exists;
-+	int rc;
-+
-+	rc = wrapkey_prepare_var(buf, count, &var);
-+	if (rc)
-+		goto out;
-+
-+	var.policy = PLPKS_WRAPPINGKEY;
-+
-+	mutex_lock(&wrapkey_lock);
-+
-+	exists = kset_find_obj(wrapkey_keys_kset, (char *)var.name);
-+	if (exists) {
-+		kobject_put(exists);
-+		rc = -EEXIST;
-+		goto out_unlock;
-+	}
-+
-+	rc = plpks_gen_wrapping_key(&var);
-+	if (rc) {
-+		pr_err("creation of wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+		goto out_unlock;
-+	}
-+
-+	rc = wrapkey_key_add((char *)var.name, var.namelen);
-+	if (rc) {
-+		pr_err("adding sysfs entry for wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+
-+		/* Do not leave a key that cannot be managed behind. */
-+		if (plpks_revoke_wrapping_key(&var) ||
-+		    plpks_del_wrapping_key(&var))
-+			pr_err("rollback of wrapping key <%s> failed\n",
-+			       (char *)var.name);
-+		goto out_unlock;
-+	}
-+
-+	rc = count;
-+out_unlock:
-+	mutex_unlock(&wrapkey_lock);
-+out:
-+	kfree(var.name);
-+	return rc;
-+}
-+
-+static ssize_t delete_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			    const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	struct kobject *key_kobj = NULL;
-+	int rc;
-+
-+	rc = wrapkey_prepare_var(buf, count, &var);
-+	if (rc)
-+		goto out;
-+
-+	mutex_lock(&wrapkey_lock);
-+
-+	rc = plpks_del_wrapping_key(&var);
-+	if (rc) {
-+		pr_err("deletion of wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+
-+		/*
-+		 * On -ETIMEDOUT the key was removed and only the flush is
-+		 * unconfirmed. On -ENOENT there is no such key. In both
-+		 * cases drop the directory.
-+		 */
-+		if (rc != -ETIMEDOUT && rc != -ENOENT)
-+			goto out_unlock;
-+	}
-+
-+	key_kobj = kset_find_obj(wrapkey_keys_kset, (char *)var.name);
-+
-+	/*
-+	 * kobject_del() is safe under wrapkey_lock:
-+	 * no keys/<label> attribute takes it.
-+	 */
-+	if (key_kobj) {
-+		kobject_del(key_kobj);
-+
-+		/* reference from kset_find_obj() */
-+		kobject_put(key_kobj);
-+
-+		/* reference from kobject_init() */
-+		kobject_put(key_kobj);
-+	}
-+
-+out_unlock:
-+	mutex_unlock(&wrapkey_lock);
-+
-+	if (rc)
-+		goto out;
-+
-+	rc = count;
-+out:
-+	kfree(var.name);
-+	return rc;
-+}
-+
-+static void wrapkey_kobj_release(struct kobject *kobj)
-+{
-+	kfree(kobj);
-+}
-+
-+static struct kobj_attribute create_attr = __ATTR_WO(create);
-+
-+static struct kobj_attribute delete_attr = __ATTR_WO(delete);
-+
-+static struct attribute *wrapkey_attrs[] = {
-+	&create_attr.attr,
-+	&delete_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group wrapkey_attr_group = {
-+	.attrs = wrapkey_attrs,
-+};
-+__ATTRIBUTE_GROUPS(wrapkey_attr);
-+
-+static const struct kobj_type wrapkey_ktype = {
-+	.release	= wrapkey_kobj_release,
-+	.sysfs_ops	= &kobj_sysfs_ops,
-+	.default_groups = wrapkey_attr_groups,
-+};
-+
-+static __init int wrapkey_sysfs_init(void)
-+{
-+	int rc;
-+
-+	if (!plpks_is_available())
-+		return -ENODEV;
-+
-+	if (!plpks_wrapping_is_supported()) {
-+		pr_err("H_PKS_{UN}WRAP_OBJECT interfaces not supported\n");
-+		return -ENODEV;
-+	}
-+
-+	if (!plpks_revoke_is_supported()) {
-+		pr_err("H_PKS_{UN}REVOKE_OBJECT interfaces not supported\n");
-+		return -ENODEV;
-+	}
-+
-+	wrapkey_kobj = kzalloc_obj(*wrapkey_kobj);
-+	if (!wrapkey_kobj)
-+		return -ENOMEM;
-+
-+	rc = plpks_init_child_kobj(wrapkey_kobj, &wrapkey_ktype, "wrapkey");
-+	if (rc)
-+		goto out_put;
-+
-+	wrapkey_keys_kset = kset_create_and_add("keys", NULL, wrapkey_kobj);
-+	if (!wrapkey_keys_kset) {
-+		rc = -ENOMEM;
-+		goto out_put;
-+	}
-+
-+	rc = wrapkey_populate_keys();
-+	if (rc)
-+		goto out_unregister;
-+
-+	return 0;
-+
-+out_unregister:
-+	kset_unregister(wrapkey_keys_kset);
-+	wrapkey_keys_kset = NULL;
-+out_put:
-+	kobject_put(wrapkey_kobj);
-+	wrapkey_kobj = NULL;
-+	return rc;
-+}
-+
-+machine_late_initcall(pseries, wrapkey_sysfs_init);
-diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
-index 3a5b5b6bfa53..c87a71d0fd30 100644
---- a/arch/powerpc/platforms/pseries/plpks.c
-+++ b/arch/powerpc/platforms/pseries/plpks.c
-@@ -31,7 +31,6 @@
- #define PLPKS_OBJLABEL_BUF_SIZE	\
- 	roundup_pow_of_two(PLPKS_OBJLABEL_BUF_BASE_SIZE)
- 
--#define PLPKS_OBJLABEL_LEN_FIELD_SIZE	2
- #define PLPKS_OBJLABEL_PREFIX_LEN	8
- 
- #define PLPKS_WRAP_INTERFACE_BIT	3
--- 
-2.52.1
-
+DQpBbSAxNS4xMi4yNiB1bSAxOToxNyBzY2hyaWViIENocmlzdG9waGUgTGVyb3kgKENTIEdST1VQ
+KToNCj4NCj4NCj4gTGUgMTUvMTIvMjAyNiDDoCAxNzozNiwgSW9hbmEgQ2lvcm5laSBhIMOpY3Jp
+dMKgOg0KPj4gT24gTW9uLCBEZWMgMTQsIDIwMjYgYXQgMTI6NDE6NTZQTSArMDEwMCwgSm9zdWEg
+TWF5ZXIgd3JvdGU6DQo+Pj4gZHBhYTJfaW9fc2VydmljZV9yZWdpc3RlcigpIGFkZHMgdGhlIG5v
+dGlmaWNhdGlvbiBjb250ZXh0IHRvIHRoZSBEUElPJ3MNCj4+PiBsaXN0IGJlZm9yZSBlbmFibGlu
+ZyBDREFOIGdlbmVyYXRpb24uIElmIGVuYWJsaW5nIGZhaWxzLCB0aGUgZXJyb3IgaXMNCj4+PiBy
+ZXR1cm5lZCB3aXRoIHRoZSBjb250ZXh0IHN0aWxsIG9uIHRoZSBsaXN0LiBDYWxsZXJzIHN1Y2gg
+YXMNCj4+PiBkcGFhMl9ldGhfc2V0dXBfZHBpbygpIHRoZW4gZnJlZSB0aGUgY2hhbm5lbCB0aGF0
+IGVtYmVkcyB0aGUgY29udGV4dCwNCj4+PiBsZWF2aW5nIGEgZGFuZ2xpbmcgbGlzdCBlbnRyeSB0
+aGF0IGxhdGVyIGxpc3Qgb3BlcmF0aW9ucyB3cml0ZSB0aHJvdWdoLg0KPj4+DQo+Pj4gUmVtb3Zl
+IHRoZSBjb250ZXh0IGZyb20gdGhlIGxpc3Qgd2hlbiBlbmFibGluZyBDREFOIGdlbmVyYXRpb24g
+ZmFpbHMuDQo+Pj4NCj4+PiBGaXhlczogNzgwYjYyNjMyM2Q3ICgiYnVzOiBmc2wtbWM6IGRwaW86
+IGFkZCB0aGUgRFBBQTIgRFBJTyBzZXJ2aWNlIA0KPj4+IGludGVyZmFjZSIpDQo+Pj4gQXNzaXN0
+ZWQtYnk6IExMTQ0KPg0KPiBUaGlzIGlzIG91dGRhdGVkLCBzZWUgY29tbWl0IDFlMDM1Mjk3ZmZk
+YSAoImRvY3M6IHJlbW92ZSBBc3Npc3RlZC1ieSANCj4gcmVmZXJlbmNlcyIpDQpJJ2xsIGtlZXAg
+aXQgaW4gbWluZCBmb3IgZnV0dXJlIHN1Ym1pc3Npb24hDQo+DQo+IEkgd2lsbCByZW1vdmUgaXQg
+d2hpbGUgYXBwbHlpbmcuDQpUaGFua3MhDQo+DQo+Pj4gU2lnbmVkLW9mZi1ieTogSm9zdWEgTWF5
+ZXIgPGpvc3VhQHNvbGlkLXJ1bi5jb20+DQo+Pg0KPj4gUmV2aWV3ZWQtYnk6IElvYW5hIENpb3Ju
+ZWkgPGlvYW5hLmNpb3JuZWlAbnhwLmNvbT4NCj4+DQo+
 
