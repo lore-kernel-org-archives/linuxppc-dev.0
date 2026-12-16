@@ -1,52 +1,52 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D04606A686
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97148606B93A
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ig4L0Ync
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfewXwRp
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqMR31nkjz3cfn;
-	Thu, 17 Dec 2026 05:10:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.70.43.19
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797429512;
-	cv=none; b=HiXf7vZUj97tkvT0pR2H1vbA0RLk+i+mvJB9FS9h964l0ZOZN/LsPELQ+Gixk0Lc5lBvkedz55g/i58ZqVlApc+twiRhTXjGaYOCDNXKa8vawafwRAOpd8dj1oN77AatRn5vuOcUm1p7+aXv1vpBqJUmwkyGwL9bbbTUwkNU45FReccos7Rp2qLWPUMAhMy1U03X0YoezcXGeGw71MBvNFIO49vApeBzVRvx3e/NizPTxJJI4rrvivJfnyILBrtddmpH1oOVTKTMN09ZUZD94P5Srbd+9Jab4jOj3Fgn3/DjX0KGW31Nz2kpcBR7sac4szOcBLyIe2W2l1C3eAiWgw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPxN1Cd7z30g6;
+	Thu, 17 Dec 2026 07:03:36 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451416;
+	cv=none; b=I1DBkdB7YUOws6M7kF2c2fyViM1zKn/Yq9eKqyg2jGtFeleUCjT8eiPrmV/o3i9PPHrydok8BiKtLL/GMBZfX1iHYJD5Pv0Cx89Nl9+/00RRSHi7MWeZR21YKsI06Af/0tc6zgioAPmoK9Q639LB4DQ4u+dJLoFg8wtQ9Ep/e2z+MT//ta7kLkLxSczNNN3rDvZV/WKHkS8bdAUPSDQsEXdPYwOmZwVmfBhilSkUJ3la4DSXfVBd4kP4rjvKzTihtWEddW6mJ9ZjsQvcKGpt7dVwxUYUtUkf9uCAdMgNRkarWWjkFNcP9qZOk0rhdkrLyEOIFYnYFEzTlER1tFlKAA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797429512; c=relaxed/relaxed;
-	bh=73y+bAw5hHk3XhMHuWJ234qljucNZ7eWjhJ85AbMpss=;
-	h=Date:To:From:Cc:Subject:Message-ID:MIME-Version:Content-Type; b=C2VxwrjHFgeduXgmJQcFIGUASwXfZ30K7NCMnriync5gV1B3+kAyVN1gR+ojfCxeWeKHFG2HFtf9Zvgp0iBt3c/vp1SkEG5fQe5s6rzAhAQXPNnBrVsvZ5isDNR6Z+gFqGIowylDqtg00u43LUHpbye0Iab0pdDqTJ4F9JQ0GuOoAu5+S3oDYlxS3+VGu1Y99AvpHDwRjgTEsFOoLRFT3ahzT9OfN9RbpBO2/ATPEm3zj8PancVL2ykh9lPvMEm6mPOgmv8eCDQWDzyGWriwKgXF+vFtVdOJdsGNM7v2+0SAU29nKpeLPNFI8S6eQMQEZCdWis7KwiUOVO7/cVJnlw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me; dkim=pass (2048-bit key; secure) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ig4L0Ync; dkim-atps=neutral; spf=pass (client-ip=185.70.43.19; helo=mail-4319.protonmail.ch; envelope-from=binast.c@proton.me; receiver=lists.ozlabs.org) smtp.mailfrom=proton.me
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+	t=1797451416; c=relaxed/relaxed;
+	bh=yoJ2VikKNbHfy2f4SjXpQqbeq76VbVKQtV4jDSzyHh4=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:Cc; b=KIgYd3MoIuGnlgU17t3Vj4IB7sDZ7oxUlQShwiLXA5SMOU/SxHuQLsPFQqAxrtfTbs4YRTblmMv04IVwhqyqK3adp8P0a9mZ+2x7FqQfhBGJzsGtUexCFh45+XRxVQO2+fV2PBu4VdeT3RkMvPIJAhejdAwrRukzYZ8/0Unwz1omeXDn/TqpeUJJ+Fbama16wqL+mbdf+pftO1urcatsnr0563BU8CEpfdNvO7PvhH5AB3w5Xl3pfZgaTePbbwMTQ6zB4010jUtK6FNGp94LlLK7Bj5FgiVHrf/nyb2RfiAlnsfN3kvNQEMENF2yWgxk7zrgmdYZ/+xhFgGzAigG/A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfewXwRp; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ig4L0Ync;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfewXwRp;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=proton.me (client-ip=185.70.43.19; helo=mail-4319.protonmail.ch; envelope-from=binast.c@proton.me; receiver=lists.ozlabs.org)
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bit raw public key) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqFr40JHlz3cdh
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 00:58:27 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429502; x=1797688702;
-	bh=73y+bAw5hHk3XhMHuWJ234qljucNZ7eWjhJ85AbMpss=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Ig4L0YncpDjybDRxX4WcneiYWdYnA4I4vtj2ZXgvwW8lrguBg6DQlRQ4sJJSR0NXK
-	 xjyYKlmQhcIE1BgFxHhz3uEZe3Q/S9H+F0BHJK278ZyNN7l+vDAhCCb+kwfXSlZGwh
-	 kwaR+nWO83ULnT4Mz+KRlDD/5aBcXfGr/9B3VVlMefID0Tcx3HLbWEbzgT0uHmwW7J
-	 JM5xBMSf+y2eOCSLoL5UHRn3wegaPWGisXBpRMu/AAXYdo90dlifDeIi++CM/LcFHv
-	 L7owb7m1a9PHXnT2/83dgN9esrdvqWWbqQjj3q+M6y4QcBy0YlJASIlPD1EU0R4KuS
-	 NzGGVZuqBvd4w==
-Date: Wed, 16 Dec 2026 13:58:19 +0000
-To: Shengjiu Wang <shengjiu.wang@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Xiubo Li <Xiubo.Lee@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH] ASoC: fsl: imx-rpmsg: Release codec OF node after card teardown
-Message-ID: <BBvyHAMYgveeNEeXY7pj48ExWZevWszFG9UeTmTUGTdlrjEb7yrBaHBAWVerxhh0bzgY_8vkLRp2Csic5M8i37od6DOYy-1rVImzzMdcLoA=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: b02f945fc3343ab3564fa3a794f7acaca3a5c68a
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPxL0Yvsz30V4
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:03:33 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 603454228A;
+	Wed, 16 Dec 2026 20:03:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9F801F01566;
+	Wed, 16 Dec 2026 20:03:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797451409;
+	bh=yoJ2VikKNbHfy2f4SjXpQqbeq76VbVKQtV4jDSzyHh4=;
+	h=From:Subject:Date:To:Cc;
+	b=QfewXwRpVBFzlZXYD4VCmaexHzhGkA92mKd/gLrCk8oxFNgIN+b9wMZPLT6u8xWE0
+	 TVRdn02thOvTcoB+lyDrxROqY9xOvkW/LTW9mUMqLdnWzB7J2L0RMFRU3Tebx2wBda
+	 4t9HKmjUuk7ZfIfXPSEibXnAL1/3uLz1owzFPwlY0D8sgjc6bhK0YbMCoAW3Aylry3
+	 4+YKhfAHRpyX9d8NSPRmtZtKI1eqAImIIR+C2mc0dHTjEiwTtJKVjXeYB5qtw+YY3P
+	 sSNPbwTdkXW3BGMeUGfCnooHiumdKUkfrJvHe4b+I8JZI7D8HArBHeu9SEOTc1sXkM
+	 CkEc9fF/zO16w==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
+Date: Wed, 16 Dec 2026 21:03:00 +0100
+Message-Id: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,69 +60,162 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQrCMBBF0V8Z3rqBJpRK8ysiJY0vOl20klEpl
+ P67qMvLgbvDWJWGKDsq32q6LojiG0G+p+VGp1dEQWhD730YXNGNNua1cuxcyX46lSEw9QmN4FH
+ 5c0Q5X/5tr2lmfn4fOI4PyX5Yq3AAAAA=
+X-Change-ID: 20261129-fixes_core_4-fc1b7f92ea6a
+To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4246; i=david@kernel.org;
+ h=from:subject:message-id; bh=u2uyXAQpjS00h6/VOGf1RN95VdluB0dDWnwRALNd/Tw=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3lUoiYk+W7+1Zf9WpdcSZuvqknYcvrwsJcFrb1qCe
+ EUp75urHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkmwPDP60TbPUs6itMxPcx
+ eLCGS17zWBH/c9bNFwdFtv82O31rRRYjwxWDSpZLPukLnXN8lu15oioa1P/zyhZG1WK/mzFbzvh
+ 0MAEA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RPMsg machine driver retains a referenced codec node after phandle
-parsing. A deferred codec lookup and normal card removal both leave that
-reference behind.
+Hi,
 
-Register a managed node put before card registration. The node remains
-available to the DAI link until the card is torn down. A QEMU KUnit test
-checks the deferred lookup path.
+here is another set of fixes for core MM that I will pick up once
+ready. Nothing really urgent, mostly just low-priority things we should
+be fixing.
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+Primarily fixes for AI-reported issues, with some fixes found while
+redoing some of them properly. I include 3 patches that I rather consider
+improvements than real fixes.
 
-Fixes: 39f8405c3e50 ("ASoC: imx-rpmsg: Add machine driver for audio base on=
- rpmsg")
+There are some nasty migrate_device issues, but they either need OOT
+drivers or are harder to trigger with selected devices:
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
+- "mm/migrate_device: don't block on folio locks when splitting"
+- "mm/migrate_device: split PMD migration entries of all processes"
+
+And some nasty GUP corner cases:
+
+- "mm/gup: don't follow special PMDs and PUDs"
+- "mm/gup: fail memfd_pin_folios() if folios overlap"
+
+I did a bunch of testing (selftests, some targeted reproducers/tests).
+More testing is always appreciated.
+
+I'm planning on picking most of the stable fixes for rc1, and leaving all
+the other stuff for the next merge window.
+
+But if review takes longer, rc2 is also still appropriate for most
+stable fixes in here.
+
+So no need to rush any of this before the break.
+
+As always, review is highly appreciated :)
+
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- sound/soc/fsl/imx-rpmsg.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Chris Mason (5):
+      mm/zone_device: clear stale page flags on reuse
+      mm/huge_memory: read i_size after unmap in file splits
+      mm/memory_hotplug: abort offlining when the system goes down
+      mm/memory: compute vmf.pmd after checking the PUD
+      mm/mempolicy: make mmap_lock waits for write killable
 
-diff --git a/sound/soc/fsl/imx-rpmsg.c b/sound/soc/fsl/imx-rpmsg.c
-index f6a2633bb812d26b705db4a4a233350044fd4f5d..bab0417ed447aaeff06e28d1786=
-86b144ae8b7ce 100644
---- a/sound/soc/fsl/imx-rpmsg.c
-+++ b/sound/soc/fsl/imx-rpmsg.c
-@@ -23,6 +23,11 @@ struct imx_rpmsg {
- =09struct simple_util_jack hp_jack;
- };
-=20
-+static void imx_rpmsg_put_codec_node(void *data)
-+{
-+=09of_node_put(data);
-+}
-+
- static struct dev_pm_ops lpa_pm;
-=20
- static const struct snd_soc_dapm_widget imx_rpmsg_dapm_widgets[] =3D {
-@@ -210,6 +215,12 @@ static int imx_rpmsg_probe(struct platform_device *pde=
-v)
- =09} else {
- =09=09struct clk *clk;
-=20
-+=09=09/* Keep the node until the card using the codec is unregistered. */
-+=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
-+=09=09=09=09=09       imx_rpmsg_put_codec_node, args.np);
-+=09=09if (ret)
-+=09=09=09goto fail;
-+
- =09=09ret =3D snd_soc_get_dlc(&args, data->dai.codecs);
- =09=09if (ret) {
- =09=09=09dev_err(&pdev->dev, "Unable to get codec_dai_name\n");
+David Hildenbrand (Arm) (23):
+      mm/migrate_device: don't block on folio locks when splitting
+      mm/migrate_device: split PMD migration entries of all processes
+      mm/migrate_device: fix splitting the fault folio
+      mm/migrate_device: reject unaligned ranges in migrate_vma_setup()
+      mm/migrate_device: account KSM zero pages that get replaced
+      mm/memremap: remove the KASAN shadow under the hotplug lock on errors
+      mm/userfaultfd: don't move KSM zero pages with UFFDIO_MOVE
+      mm/ksm: don't merge a migrated KSM folio into another KSM folio
+      mm/gup: don't follow special PMDs and PUDs
+      mm/gup: don't treat truncated folios as non-secretmem in GUP-fast
+      mm/gup: fail memfd_pin_folios() if folios overlap
+      mm/gup: stop populating on a fatal signal
+      mm/khugepaged: don't collapse anonymous memory in a reaped mm
+      mm/huge_memory: deposit page table before mapping the PMD in UFFDIO_MOVE
+      mm/util: don't copy a third page of an unaligned folio in snapshot_page()
+      mm/shmem: don't pin inodes in the huge shrinker without __GFP_FS
+      mm/shmem: don't splice zeros for a hole filled by a racing write
+      mm/shmem: don't read zeros for a hole filled by a racing write
+      mm/memory: fix marker drops in unmap_mapping_folio()
+      mm/highmem: don't truncate offsets in zero_user_segments()
+      mm/pagewalk: only walk PTE tables we observed without a VMA
+      mm/migrate: reject move_pages() of more than INT_MAX pages
+      mm/backing-dev: remove debugfs files before shutting down wbs
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
+ include/linux/highmem.h |  8 ++---
+ include/linux/mm.h      | 16 +++++++---
+ mm/backing-dev.c        |  4 ++-
+ mm/gup.c                | 47 +++++++++++++++++++--------
+ mm/highmem.c            |  8 ++---
+ mm/huge_memory.c        | 42 ++++++++++++++----------
+ mm/internal.h           |  2 ++
+ mm/khugepaged.c         |  3 ++
+ mm/ksm.c                | 15 +++------
+ mm/memory.c             | 69 ++++++++++++++++++++++++++-------------
+ mm/memory_hotplug.c     |  7 ++++
+ mm/mempolicy.c          | 13 +++++---
+ mm/memremap.c           | 24 ++++++++------
+ mm/migrate.c            |  3 ++
+ mm/migrate_device.c     | 85 +++++++++++++++++++++++++++++++++++--------------
+ mm/pagewalk.c           | 12 +++++--
+ mm/shmem.c              | 37 ++++++++++++++-------
+ mm/truncate.c           |  2 +-
+ mm/userfaultfd.c        |  5 +++
+ mm/util.c               |  2 +-
+ 20 files changed, 273 insertions(+), 131 deletions(-)
+---
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+change-id: 20261129-fixes_core_4-fc1b7f92ea6a
 
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
 
 
