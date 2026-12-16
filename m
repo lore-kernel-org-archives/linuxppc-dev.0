@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E3F606A692
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AEC606A6A9
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4y9KX4r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cstiNiQ3
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ4S4wLJz3fnf;
-	Thu, 17 Dec 2026 07:09:44 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451784;
-	cv=none; b=dtIVX8UGyeWIicH3IfJUG7DKx2vp5sAlM9c7vxu1bJC0P22GiN/7VRr5tFeQuWE0/SriVxzInRT2utUz6Vi6vigm8k78lUREgZQHFZ4qNJWgxFpGeBpWoP/nBHz/4sVSN27KtFxLDQi4yKgB1qBX7d46A1kLpHCMdaVBRx+CY/v7ZgAbwyR4h9cdx9bhb48EyMP+CnoKefs9j6Vsds0EmTRb+Lj1b1Bmgw8lZGeT80yZe1XFgX+FTpJHofnvixKLpRZ3b/U4BPB4mu9p50NIIncidCXdnCkG+7eMgXIc0bC1fMskYnJ5XRcVwsOXhhHa9ccjF8P8VZcPFku+1raO6A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ4l4Dvnz3fp4;
+	Thu, 17 Dec 2026 07:09:59 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451799;
+	cv=none; b=MyOgJkBDcWdq824PIVoTW7V0mNafaMc/DYYF4m+Suf67JD3mukMYXNq2Up2asueEtpAd5Wt7QL0MYz7k09vGf7rPj1ByUAGEOfseoNT0wEfks7O4zZXqpWQ0GJOxcZMBLw3blsjm2F7XFTdyCrG7Y3CKilm+RcwDfVvbWZIUAVT3OuGtYzOv21M2+kwGt+kgt4Dqguyqn/69xvk1VyNclrC75tcAdGlT0fja+vdtoX88E0QZ8/IK/le7dNePC+AVddgO+kIWTpz16ImUwld4Hmev8RaTyT/vtKoceZCRI4RaYDxMPiaEH4piQJ5pMNqEjTUyE7gbnJhS1dkMqglx7A==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797451784; c=relaxed/relaxed;
-	bh=gJjVBs3jAbDg5V3SsqFomWMxk4fpfAiW2MxIOAZpqy0=;
+	t=1797451799; c=relaxed/relaxed;
+	bh=K8RmkXU43TLTNAUFmWZVNpILM0SfzOeUzdX0Xkv5WfI=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=IyZhVltEYeCvP7n/GVpuc/UkICxBEitjTxS9E/cD8vz2uuKBtFlTJEzq+SWr1iNP76/c0o6H108tOAwh5tnAp5VubT+lGxIenxWixTUFlgtAhzcF7RTJjPcPnqBAkUp8MIMKAO5s2P08rV8uxzw822vDPV63WUA2q7OVEUxILUpVVq6c3F9nbK/BhCZCAizM2gXEayLfHmLHOpBrUwpQxlnuq7E/EFKrD+p6m4jdAKjWgl424WHX5fTg2xMDI9zG2miAwmMGXgqA0n7zG7X+xM3AqwvDY42KFYekEKipG3EEgqM+TC1SAOKLD2rlrANFbjFsLC61mhi0y21u1OIK8Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4y9KX4r; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=K3hI5xHzuQQml/JLBC25z1TsjvUnFIS2e5XC6iGbLUL+AFo0XvcX8jkPJglNYc8DraYdcW1L54cq4ic83ni0Yc4rlPF1iAEpQKofkyqWWkJ9VJCihJ3qf8BN56TvjqLSWucsn6kGLLQRW1C+WrEn2IX9v1CiKKX71EiirLFLJdj+hpL2Vvs7nyunbKLbuehd47OPDw+JXJBx4vEzDmGi+WNyuqLRduedRu5W4RfsUOy43Z0NH52bvMz7uAuIlZJX7u4hjT9BXdWFNDGBPQqxLhcLhAfhWq/iqFEFF09w9IvqIBtFSbHnaZUQtAXn5pzJKOoAqtY0uD+St4atPX+61Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cstiNiQ3; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4y9KX4r;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cstiNiQ3;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ4R6LZNz3fnh
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:09:43 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ4k5kkGz3fp3
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:09:58 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DB9B161D3D;
+	by tor.source.kernel.org (Postfix) with ESMTP id E8CC561F6C;
+	Wed, 16 Dec 2026 20:09:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27C3F1F01566;
 	Wed, 16 Dec 2026 20:09:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4141F0156B;
-	Wed, 16 Dec 2026 20:09:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451781;
-	bh=gJjVBs3jAbDg5V3SsqFomWMxk4fpfAiW2MxIOAZpqy0=;
+	s=k20260515; t=1797451796;
+	bh=K8RmkXU43TLTNAUFmWZVNpILM0SfzOeUzdX0Xkv5WfI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=J4y9KX4r+W3PDTHViJikGloi3+IPOIZxJI4hjupCaREoRMph1YDZKSxJzdzd+ZaV9
-	 0rzzNx13QV040o+xLQ96rXZuvQiVNdHcLzqNYJDYJFyVrSU160wpbAqD7Rd9knUdEa
-	 D0sa0bCNPsc9+yXe7k5VYelB+xS4c1GpBjG1WEzZk0BEe2CAAsLWR3SwJg1bBI+BMk
-	 rsIugORTZlIL8BIC8UBSa6xu+fWN3asKnH9chxZaPLU14w3uDHyrOaM9DIORTolfY4
-	 hMO3YjtHQi8MmYJWNOBFV+z3WPHi4zQIdItj3ezeSH42jgh3YqTQinvnD0+Yzn1EOM
-	 no3TnuYAJ/2zw==
+	b=cstiNiQ3/JXTICM1EtkjSUfDyyVho3fT+73G+4IgaqMK8UxH0Z7/gyQNWwNf2Qe3f
+	 LSFLG+g/XXSwtDCri+aE6+hS6B+5BRkGlAviMxOPpdlo+hC6ADf5O3/jHkejrRexwC
+	 tZDhC7v5m3qWAc67TTooQtDnStUkN7dE0pQjLihdmykAu1ZTIMwTYSYw2uqFWCIowC
+	 f0Qo9cvrmXCSUyqhVqnaJx9XQNXQRiB3VCVvORmFGpPZ0/7YWo/IOfq6+tdvKbF46H
+	 U9LwofxCf2wv+AuxqXAxrGBrPjjM0p5pxvRPu9haTeZVo5GBdx0IcXkVQ0Zdz9RROW
+	 imRfJi5KGQgwg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:25 +0100
-Subject: [PATCH 25/28] mm/pagewalk: only walk PTE tables we observed
- without a VMA
+Date: Wed, 16 Dec 2026 21:03:26 +0100
+Subject: [PATCH 26/28] mm/mempolicy: make mmap_lock waits for write
+ killable
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -63,7 +63,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-25-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-26-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -103,14 +103,14 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1893; i=david@kernel.org;
- h=from:subject:message-id; bh=I8PzJG1XDh7AZliLOhDam3U01Yly8oES3NP4V+XxMV0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jX5yeieSQ5ZbqFx/VTSBrlt96Jq97EXHC74+lhm9
- 6n5k7eldpSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjARg02MDO2rpe39fKffWVCX
- JXgq4mv4ah33y7MiHJyX6M4LOJ7qnc7wP7pZLeGeZcOxudGSz+t+ui4QFjUXbAlZ/8zP5diJeHd
- XHgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2127; i=david@kernel.org;
+ h=from:subject:message-id; bh=mVGc7X4KWw+fS8QRHyfYzeXwwsaas+40lM5rRE1FTdc=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jX9Wj+Rff7iBdpu7rdtQ3k8bhu+9Fp+5YSL3Ofvn
+ S8P/NBZ3VHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEntQzMiyfn2GjsEt3y6Ea
+ 84klzdYevS98NqU9tIw6/3Lp+xnhL2MYGbqOZpVnrf/fFON0cOr5wsL69ry3f890fNq9JTSUa3m
+ YIzsA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -120,53 +120,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Without a VMA, walk_pmd_range() reads the PMD multiple times to check
-whether it points to a page table, and walk_pte_range() then reads it
-again to walk that page table.
+From: Chris Mason <mason@kernel.org>
 
-However, ptdump only excludes page table freeing, not vmalloc clearing a
-huge PMD and installing a new one. So the PMD can turn from none into a
-huge mapping in between, and we walk the huge mapping, such as an
-ioremap'ed PCI BAR, as a PTE table.
+The OOM reaper reaps the mm of an OOM victim after grabbing the mmap_lock
+for read using mmap_read_trylock(). With a writer waiting for the
+mmap_lock, mmap_read_trylock() fails.
 
-Let's fix it by reading the PMD only once when walking kernel page
-tables, and retrying if it does not point to a page table, like
-pte_offset_map() does.
+However, mbind() and set_mempolicy_home_node() wait for the mmap_lock
+for write using mmap_write_lock(), so killing the OOM victim does not
+stop such a wait. Consequently, if an OOM victim waits there while
+another thread holds the mmap_lock for read, the OOM reaper fails to
+grab the mmap_lock, and eventually gives up without reaping the mm.
 
-This has low urgency, as it requires ptdump racing with vunmap and vmap
-of huge mappings. No need to CC stable.
+Let's fix it by using mmap_write_lock_killable() instead, like most other
+syscalls already do.
 
-Fixes: 488ae6a2b933 ("mm: pagewalk: allow walking without vma")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+This has low urgency, as it requires an OOM victim waiting in these
+syscalls while another thread holds the mmap_lock for read. No need to
+CC stable.
+
+Fixes: aac453635549 ("mm, oom: introduce oom reaper")
+Fixes: c6018b4b2549 ("mm/mempolicy: add set_mempolicy_home_node syscall")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: simplify description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/pagewalk.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ mm/mempolicy.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/mm/pagewalk.c b/mm/pagewalk.c
-index e6493bbe6919e..b7b85f2221c7e 100644
---- a/mm/pagewalk.c
-+++ b/mm/pagewalk.c
-@@ -72,10 +72,16 @@ static int walk_pte_range(pmd_t *pmd, unsigned long addr, unsigned long end,
- 		 * fit its pmd_bad() check (_PAGE_NX set and _PAGE_RW clear),
- 		 * and CONFIG_EFI_PGT_DUMP efi_mm goes so far as to walk them.
- 		 */
--		if (walk->mm == &init_mm || addr >= TASK_SIZE)
--			pte = pte_offset_kernel(pmd, addr);
--		else
-+		if (walk->mm == &init_mm || addr >= TASK_SIZE) {
-+			/* The PMD might change concurrently: read it once. */
-+			pmd_t pmdval = pmdp_get(pmd);
-+
-+			pte = NULL;
-+			if (pmd_present(pmdval) && !pmd_leaf(pmdval))
-+				pte = pte_offset_kernel(&pmdval, addr);
-+		} else {
- 			pte = pte_offset_map(pmd, addr);
-+		}
- 		if (pte) {
- 			err = walk_pte_range_inner(pte, addr, end, walk);
- 			if (walk->mm != &init_mm && addr < TASK_SIZE)
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 8d1f9cec580bc..cce6875c06531 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1591,10 +1591,12 @@ static long do_mbind(unsigned long start, unsigned long len,
+ 	{
+ 		NODEMASK_SCRATCH(scratch);
+ 		if (scratch) {
+-			mmap_write_lock(mm);
+-			err = mpol_set_nodemask(new, nmask, scratch);
+-			if (err)
+-				mmap_write_unlock(mm);
++			err = mmap_write_lock_killable(mm);
++			if (!err) {
++				err = mpol_set_nodemask(new, nmask, scratch);
++				if (err)
++					mmap_write_unlock(mm);
++			}
+ 		} else
+ 			err = -ENOMEM;
+ 		NODEMASK_SCRATCH_FREE(scratch);
+@@ -1860,7 +1862,8 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned long, start, unsigned long, le
+ 		return -EINVAL;
+ 	if (end == start)
+ 		return 0;
+-	mmap_write_lock(mm);
++	if (mmap_write_lock_killable(mm))
++		return -EINTR;
+ 	vma_iter_init(&vmi, mm, start);
+ 	prev = vma_prev(&vmi);
+ 	for_each_vma_range(vmi, vma, end) {
 
 -- 
 2.56.1
