@@ -2,62 +2,62 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF7E606A327
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 22:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981F0606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 23:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VAfu7Hoa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjAfIsHT
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqTmc50dNz30Vv;
-	Thu, 17 Dec 2026 09:56:16 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797461776;
-	cv=none; b=XGJukNzkTx0cXs7SUyQ+0JZ5UqgtWtzq8Y2kV9SLLZHpQOI+aHdjQMhmHtg40v/W1nwuJcnLuYkTDhbE7C6zz7c3hEE9lOOlSnZQVw4QgVRv8koZc6MEWGz/yoQSxvSvDFQkM6tzJYiBvZV1imPgxTkYB05Sr91lKDacUxXP39f0dwh+3YpfVL9Eu297qCTWAOPs9tKMNv7tFafrrY2n0ftyCQGoiaz6iaG4Whraaz9Uly4ga83CM7twARx64OA8RUSCZs1ypYGKSYbo052nCBwd9Rx6Mn0plyCG2AbjrZ9X3rNIIvUau1V9M/GFbgvUQ+HTHxNTaEn3zQZpB7eYKQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqW7t037Pz3bV5;
+	Thu, 17 Dec 2026 10:58:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797465481;
+	cv=none; b=N8NzbwoYgZxXdTivg7bEHJTY5RprX54TQ0NujmzIHmmTFUdPv8PKnUvbEq4ko051HSTYga/8Fb7lbGEOBS81booH3CbVhXEmWsx0ch9i9ecQNX7xS2CDid/D24tL1fgp4CQaV7iGpWGZ+h42zV8AWP/ua15nlitb3KNsqw0ZcOpE4ID7JsIXPREe7lX9coXI1oubJwaUltKZKiq/8fdIrYW5CHdcVEqcLAXfSc6O9oJ/W5AHI710MYv33nguc9Pxs+PElQjINauA4svRMtBlOPu2WSywoUECuAFw0NmWONYL2SW3xVGtPmfac5P1iOxGiVskO1ggvRajoLjM8e4GmQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797461776; c=relaxed/relaxed;
-	bh=YwzEkeAVlHaO/urpdRH2R053NJ5WYx6Api+9VvlR88s=;
-	h=Date:From:To:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=Zntc0CbR2pXcvb3QlliixZ8zPM4qakgzKa0eZnA4auKNKfnuEsSpRZ7WukQZHpbh+yRT6P7aV9iz7UIkmvijbJLy0tZZwo99rt6x1rX7Ivez/cqAIbieaoPcQAQl48+Djk8q4ABYt+8Ukjf3F1NwPiCeuwhn4zFA9mkWTaW5QSZuFMi95KX7VRw3xPdliSTYucGfLfluS4TQmaFeScp6kxn2U84Ef7y5J8sNKtqo7oXiG7jlzs9EFydGaDe+U5e98XmkCjkQUfX/ycfBRJ87YyKomV3gl/6tiSYl2BNBIL0OyDnufSfZB4x++Jve0uwS8bo9FMWmvKYjs6U0AsCxdw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VAfu7Hoa; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797465481; c=relaxed/relaxed;
+	bh=qXCa0oP4svj2Xf3QWCLghSIjnzuvp+4eI2oOuG+CrEw=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=HLodSAOKe3YIH2V9H6uiCtE7W3bxKrQ2JUZFK7Kla0+EEIN9J3imgOyS71jkjMi1kYPLOZNLLJtjtT9fRBGVizj5H8Eht6cpEb4efJlQoMtsKpJ6CZAk5yR67FJw92Tyx1ZXj4V+f5ilQFpF8kz37tl6gqCy9nvxxSz2mbATk08FzWqGXOFUP1b7fq+nkBhqbSR4qMrgc30eYk4WnYzX/0G2ekK1V5TsdAppEPDXr8gEtDkdwbRPtFruDl9ZrlA9G8bl4xEo8ZZnxh+bhSmkpW9/NONoDbZf9wA4fw9+HpgUeiU7+d6X8iJFOnhWvpxbPeRA6b9CTCPPX9EfmuNITQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjAfIsHT; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VAfu7Hoa;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjAfIsHT;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=blum@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqTmb5BkQz30Vb
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 09:56:15 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqW7s0SS6z3bSw
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 10:58:00 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3D679601EF;
-	Wed, 16 Dec 2026 22:56:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768A51F00936;
-	Wed, 16 Dec 2026 22:56:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 90A174683B;
+	Wed, 16 Dec 2026 23:57:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04F551F00936;
+	Wed, 16 Dec 2026 23:57:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797461772;
-	bh=YwzEkeAVlHaO/urpdRH2R053NJ5WYx6Api+9VvlR88s=;
-	h=Date:From:To:Subject:References:In-Reply-To;
-	b=VAfu7Hoa4mCFq2pKoFoLMXF1Mfc9wWfdm5vxV2/ibD8j6SaNJco2V6RZxnBXFMAeb
-	 6eZX2/GMBtDzQvb/rfgKz50nHUjawUGK1hR98vIBIAxz2Un3hME3ewQVQi1Le2o4KF
-	 HFDXQ6Mgen9ohQBJ9pQ2LW1/K5MSGdEFDvOlYMrT7S/r8VMHg1/osQoakcEwPW/LUU
-	 rQCDoiQ6btEksrxM43zAAM5IElX9Mv5OhjZai2A3eH4Jt1BnNGDHVf6+ZForiadzJX
-	 B0rLvGCMd2LwVyBnaksp4E3+UZbpqgcRbqjYBPnlLWI1qejD9GtPfz7hM8PetBGPGQ
-	 469K1eIZBbgGA==
-Date: Wed, 16 Dec 2026 23:56:08 +0100
-From: Helge Deller <deller@kernel.org>
-To: sparclinux@vger.kernel.org, Geert Uytterhoeven <geert@linux-m68k.org>,
-	Chris Zankel <chris@zankel.net>, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Max Filippov <jcmvbkbc@gmail.com>, linux-parisc@vger.kernel.org,
-	Andreas Schwab <schwab@linux-m68k.org>,
-	TAKANO Mitsuhiro <takano32@gmail.com>, linux-mips@vger.kernel.org,
-	deller@gmx.de
-Subject: Re: [PATCH v2 1/6] uapi: Fix struct msqid64_ds for big-endian
- architectures
-Message-ID: <ayMXCEfDBdeLuNxR@p100>
-References: <20261216213059.23508-1-deller@kernel.org>
- <20261216213059.23508-2-deller@kernel.org>
+	s=k20260515; t=1797465477;
+	bh=qXCa0oP4svj2Xf3QWCLghSIjnzuvp+4eI2oOuG+CrEw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hjAfIsHTgX1GqsoGDVs95E5tyJFBaWQ3zmRRcaZfX+1bl0wpeleKFw0C8mhr+YJIZ
+	 TXUuIKVEwyx1Ym/rURA7+X67pGrEXZEKfINNhlk1yU1BVapm9ejrOQEOEK1lYpKWkx
+	 5JuSUkyjrRseyU+R4iek9ptqdvrCvl0K8zFDrg+kn5VOsmDQokaHOWtlBW50SHZ9kn
+	 L/2+Gt3c8HdB3FzctM4ZKvdBF3bd189UBTMPe72umpb6oDp2yXwAQ8Alf/X3S9J3fh
+	 UKxo9u/K5VrOPytGyE7aNi9zW8LLuIDf17rm6z5h9qtE/oVQPj/Gj51qZ8MdV0aLPS
+	 zmnSaQbROGzlw==
+Date: Thu, 17 Dec 2026 00:57:52 +0100
+From: Thorsten Blum <blum@kernel.org>
+To: Jeremy Kerr <jk@ozlabs.org>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Stephen Rothwell <sfr@canb.auug.org.au>,
+	linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com,
+	Thorsten Blum <thorsten.blum@linux.dev>
+Subject: Re: Ozlabs patchwork very very slow very often
+Message-ID: <ayMlgI0oVkMAXY-8@kernel.org>
+References: <8f6e5825-9468-4499-9bbd-4588a1eccc94@cs-soprasteria.com>
+ <13ad3474-77c1-4edf-9d35-5af102bf7d43@kernel.org>
+ <9f14b4080d6581db6ccdd61dd0fef938d79ff10f.camel@ozlabs.org>
+ <ae23692a-afc7-4c10-82b6-3af032c66355@kernel.org>
+ <c63e11a819ae5b0700d577c0696d85e7d808b586.camel@ozlabs.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -73,91 +73,47 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216213059.23508-2-deller@kernel.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <c63e11a819ae5b0700d577c0696d85e7d808b586.camel@ozlabs.org>
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Here is a preliminary v3 version of this specific patch, which includes feedback
-by sashiko-bot:
+On Wed, Dec 16, 2026 at 11:23:21AM +0800, Jeremy Kerr wrote:
+> Hi Christophe,
+> 
+> > For some time now, I'm facing a new problem with patchwork. I very very 
+> > often get a 502 PROXY Error with below text:
+> > 
+> > Proxy Error
+> > 
+> > The proxy server received an invalid response from an upstream server.
+> > The proxy server could not handle the request
+> > 
+> > Reason: Error reading from remote server
+> > 
+> > 
+> > This hapends after the Anubis query has succeded, so it is unlikely a
+> > problem with Anubis.
+> 
+> This occurs when we hit application server connection limits; so
+> clients that have passed the Anubis checks, and the request is being
+> handled by the patchwork application server.
+> 
+> I can bump that limit up a little, but we do need to be careful on
+> hitting machine capacity there.
+> 
+> > There are days it works, but the problem occur more often than not.
+> 
+> Do you have any detail on that? I do keep an eye on things, but a
+> general time and/or frequency (what is "very very often"?) would help.
 
-From: Helge Deller <deller@gmx.de>
-Subject: [PATCH v3] uapi: Fix struct msqid64_ds for big-endian architectures
+Most of my requests end up with the same proxy error. Just now, I had to
+reload https://patchwork.ozlabs.org/project/linuxppc-dev/list/ 4 times
+until it worked and I got through. The error seems to occur at random
+times/intervals, but it happens rather frequently.
 
-The comment for the msqid64_ds states that:
-"On big-endian systems, the lower half [of the 64-bit time entries] is
-in the wrong place."
-
-This is wrong for some big-endian architectures which have an own copy of this
-struct and store the 64-bit value at the correct place in high/low layout.
-
-Drop this statement and add an implementation for 32-bit big-endian targets,
-so that upcoming patches can drop the architecture-specific headers and switch
-to this generic header instead.
-
-Note that this patch does not affect 64-bit architectures since they continue
-to use the 64-bit "long" entries.
-
-Signed-off-by: Helge Deller <deller@gmx.de>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: Andreas Schwab <schwab@linux-m68k.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-mips@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: linux-parisc@vger.kernel.org
-Cc: sparclinux@vger.kernel.org
-Cc: Chris Zankel <chris@zankel.net>
-Cc: Max Filippov <jcmvbkbc@gmail.com>
-
-diff --git a/include/uapi/asm-generic/msgbuf.h b/include/uapi/asm-generic/msgbuf.h
-index 6504d7b741ce..87664cc3e909 100644
---- a/include/uapi/asm-generic/msgbuf.h
-+++ b/include/uapi/asm-generic/msgbuf.h
-@@ -11,13 +11,16 @@
-  * Note extra padding because this structure is passed back and forth
-  * between kernel and user space.
-  *
-- * msqid64_ds was originally meant to be architecture specific, but
-- * everyone just ended up making identical copies without specific
-- * optimizations, so we may just as well all use the same one.
-- *
-  * 64 bit architectures use a 64-bit long time field here, while
-  * 32 bit architectures have a pair of unsigned long values.
-- * On big-endian systems, the lower half is in the wrong place.
-+ *
-+ * Note that
-+ * - powerpc uses the high/low layout for both big-endian and little-endian
-+ *   userland
-+ * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
-+ *   __BITS_PER_LONG == 32
-+ * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
-+ *   sh-be, and arc-be use the low/high layout
-  *
-  * Pad space is left for:
-  * - 2 miscellaneous 32-bit values
-@@ -25,10 +28,19 @@
- 
- struct msqid64_ds {
- 	struct ipc64_perm msg_perm;
--#if __BITS_PER_LONG == 64
-+#if (__BITS_PER_LONG == 64) || defined(__mips64)
- 	long		 msg_stime;	/* last msgsnd time */
- 	long		 msg_rtime;	/* last msgrcv time */
- 	long		 msg_ctime;	/* last change time */
-+#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
-+      defined(__PPC__)      || defined(__powerpc__)	|| \
-+      defined(__sparc__)    || defined(__hppa__)
-+	unsigned long	msg_stime_high; /* last msgsnd time */
-+	unsigned long	msg_stime;
-+	unsigned long	msg_rtime_high; /* last msgrcv time */
-+	unsigned long	msg_rtime;
-+	unsigned long	msg_ctime_high; /* last change time */
-+	unsigned long	msg_ctime;
- #else
- 	unsigned long	msg_stime;	/* last msgsnd time */
- 	unsigned long	msg_stime_high;
+Just my two cents.
 
