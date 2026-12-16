@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F40606A680
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:09:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72ABB606A683
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N00860aT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ2Q4DV8z3fV8;
-	Thu, 17 Dec 2026 07:07:58 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ2z2rVjz3fW1;
+	Thu, 17 Dec 2026 07:08:27 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451678;
-	cv=none; b=QlaUtIak/r3sA3wKS64E2T+NGzbLBboCProyLtEmrkihNLUSfnAb2tyw9h0kVSYyFnzqFX5dmPUYvbMw/LSBrGpuKhLHl/1nzj4OvCrhiHEB5dJRpN51xrywFriQ0+0XYEl1CCJpIvkCncDcMOZxJPCZ/8D+LNF0o1evqH6qu2n1jWUieRBJ7wAYQ8X8gbpsiMJ9g+mXyTD+JDktyUc8JyNlCXl1ggajawef/5hHejjOs+kqpWComac/kEWlczLuRkkPcFibf5jjuYopn/+4yzOy6x3JtIfrub04SbDGNVJDERSSbpklgmq9JFk1BJfp6OnnEHmRPz05Z21gDhUyaA==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451707;
+	cv=none; b=Zgx17OdFcXyxSKFXxdIkpiKp8g92v1dSlYZ7ExUdA5L5G/3kXXa5aF6+FHfJmJd6T8DtDz05IDaN9trX4Qj3W9WiE08n/jRmNRm7FkO/hpGW4lDpmdy/KhLhvvLZIZ89/GdzwphqUgoNLWXQrERpWtz2EWFxnQCSj4YYCvxWs5XZ+bA7bsaiMnXvH4IpEX08Y8+JBMEO5K4uZbYnTWXwvifmhRNiVM0/UfzMAiXHusAHuDUayln0H3/IuRiRtSHcKAv7B7w6PM06iJ1jovi0tsm1KlhWJOPU7zS6+Q/t/9LmIDY7DX+OhCNBw8fHZvXtOfDoiuz6VzLP0O5t7TTmvg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797451678; c=relaxed/relaxed;
-	bh=rNSl27cPQflB7uI5TYJFgkuWqF64NlJggUMniQYY59Y=;
+	t=1797451707; c=relaxed/relaxed;
+	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=NFqSq1WwcptoDFlvZY4tVe8A5ambIlgDRTyKuOQtsUVCjRDk6mra5vc863tmOPCBuTJp1hIA1Qff3/JJ/L6H+6JsDZYKKBx8katXIQ1YgYJh7stkzNuo8ibCjtVlGt7VCrZUkmeX6DFjhgutAHpG+g4idPaKFTNcH5eTzmkOgorgLpZBQiIcu5VYb41YUXELzpcjoLn/bVDeK8ciObdt7BNxB1zfZUw9Q2ddit55T17K8juZt4REw8HTpH8eaU8bGhlUgJAwuGxR1FddBvFOBjvWvqQfn3OfOfFJqVNUVabbAGL3dE1kKnTp1Yd8lhO+dBL2Ff8XO0/vIDfmtD864A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N00860aT; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=k4QM8bKEJAOsmsYEo2jOlQ+rsXHnNVhNnXJqfo8OioYpnV7tUhrFbga44ZLgOhhg+ZE6FABKz0CZb+jzvOjFGZ87cIQCEK0cDbxDt2Vh7R4erR8943xKDEW0SupIHWGKxh8plMO6r5hPIkjAteqg09DvnCQ01WDr632eHaW0jNbXsrTOcTxipd8aCBJFS8dePgrKufQwtO41ZdCZzfo/yKlHnthYhQsBMTji0VLUjSqQ3gqF0V5dPAFfXhU6xZAc5WYTzyb5O8Im49oGxyHKp9olByLeYBLQGRGDek4AZxA7AvIIPlB5CojzXv71buGy9nJe6Kx6xNwCItLvgTdpTA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N00860aT;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ2P568Tz3fV7
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:07:57 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ2y49qQz3fW0
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:08:26 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CA71B60E64;
-	Wed, 16 Dec 2026 20:07:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182E61F00936;
-	Wed, 16 Dec 2026 20:07:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A8F1260F91;
+	Wed, 16 Dec 2026 20:08:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AAC1F00936;
+	Wed, 16 Dec 2026 20:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451675;
-	bh=rNSl27cPQflB7uI5TYJFgkuWqF64NlJggUMniQYY59Y=;
+	s=k20260515; t=1797451704;
+	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=N00860aTvhE0h93QId1ooNUN/TzCuN98rgGY988KnHeDcmAeiXcgzpTEoBPm3GK+s
-	 AeqJecRusUdiib88qI9LTdZvyNKr1Im+/hEfBmYcQL0XdABkseGNAXYUHfH0mNsj8p
-	 4CiJCiVrKTGPZOGusLq6io26BZPlmbUDU6FxwOzNqunXRzo7/GmqGlIknj2D9llpjr
-	 h7iBoxG/ja6C02Xuj+G0PFmFZoMdpitwZT/Sdhzw2Fv3kMHp5cMxVb2b9QLzffbz1u
-	 nP2RL8BhWpKdOW+qrX2bwXCzPSlOCEoevoTyrX8wDGgjD3zpy8wGY+87bOt0nuYii2
-	 aD4+e2iVsX+5g==
+	b=a9c46crmTYrnzWah/ZlXJDtLYA2rUtXtUCUaFnu1YavHMMAv5WUaLusc5lhlkZ7U9
+	 HkE3eM6LLk0+wEeok9U62URFI/Jb673EbEBaAPvhBuwWPxm+tadi4j0SVCN5871xjD
+	 c9RfDoOsX0tiBiWA1HudwxHvd++gsiVCbImbSeD4zopz0oo/+LRQhdMfay/ik4F7eY
+	 7D/6MnSY0jkpim/QEJRsK4kQ1+ADKbmMBysEJbfD+18fKyjqV7JlIq1btaP8upRbm2
+	 C8jCb8sKoCmjfpm8wEQmOanCtTXGtf2wbDLB4OJVd8nfJgvG0Wo0SrUdJyD4iJH/yH
+	 A1Wurp7KjS/yg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:18 +0100
-Subject: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
- without __GFP_FS
+Date: Wed, 16 Dec 2026 21:03:20 +0100
+Subject: [PATCH 20/28] mm/shmem: don't read zeros for a hole filled by a
+ racing write
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -63,7 +63,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -103,14 +103,14 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4340; i=david@kernel.org;
- h=from:subject:message-id; bh=3f5KUZ1LSE/pwLcaWLmnKhT1F+DpyqPgcmCmYSWwmJ4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jXm/kw7IMK+xj7pxZf3D6+o5V75P8nw91/VaXZLY
- 62ORP7g7yhlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiu8sYGZ7kdMSfqDg5Sf7O
- PoPJJcfPf9v1//7zvTL3ElewdjoLn1ZnZOiNZP3W269+56THjmnNftm5xh21vkcYeqa2aMRvK16
- rzQkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1744; i=david@kernel.org;
+ h=from:subject:message-id; bh=1xLmD7S3/uY+larLCh8HdlhwZqOy6+KWUwOShUCxziU=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jU2n79/ceW5XrEbFm/vb+YPn5/Heuro/n/TC+tq9
+ KXerxL/0FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBE8gMZ/ooueiW0dWaUfk7L
+ jUNZHyYxPT2asXX2jRV2qXwe7iab3csYGf6mBl3U4vHnaYnaf/nK1iVaL7x5/7C/OftIKuKt48b
+ pJlwA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -121,115 +121,47 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-shmem_alloc_and_add_folio() unconditionally calls
-shmem_unused_huge_shrink() when running out of space to split large folios
-beyond i_size.
+When shmem_file_read_iter() finds a hole, it zero-fills the buffer up to
+i_size. It runs without i_rwsem; therefore, it re-reads i_size after
+looking up the folio. If the file was truncated concurrently, it will
+not return zeros beyond EOF.
 
-However, as it doesn't check for __GFP_FS, shmem_unused_huge_shrink() might
-drop the last reference to an inode. Eviction then waits for swapoff (or,
-since commit 8f59173b5ca3 ("mm/shmem: hold off eviction in
-shmem_writeout()"), writeout) of that inode, which might in turn wait for
-us.
+However, a concurrent write can fill the hole and grow the file after
+the folio lookup. Consequently, we return zeros up to the new i_size,
+within the hole's page, instead of the data that was just written,
+although these bytes were never zero: they were either beyond EOF or
+contained the new data.
 
-For example, the loop worker of a tmpfs-backed loop device used for swap
-can trigger this.
+For example, if a file was grown using ftruncate(), a reader racing
+with a write that crosses the old end of the file can end up with zeros
+instead of the written data.
 
-Let's fix it by not grabbing temporary inode references without
-__GFP_FS, like we already do when eviction is disallowed. To have that
-check next to where we grab the reference, forward the gfp mask to
-shmem_unused_huge_shrink().
+Let's fix it by limiting the zeros for a hole to the i_size we read
+before the lookup, using shmem_reread_isize() like splice does.
 
-Without __GFP_FS, we therefore no longer split large folios beyond i_size
-when running out of space. That only affects unusual setups, such as
-tmpfs-backed loop devices or NFS localio, or writers in NOFS/NOIO
-contexts.
+This has low urgency, as it requires racing with a write that both
+fills a hole and grows the file. No need to CC stable.
 
-Maybe in the future we can just avoid the temporary inode reference?
-That would clean all that up.
-
-This has low urgency, as it requires an unusual setup, and we were not
-able to reproduce it. Still, CC stable.
-
-Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reported-by: Chris Mason <mason@kernel.org>
-Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ mm/shmem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 52d061d054562..44311de947be5 100644
+index be722b480f7ed..8b0bd5ae8804c 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -864,6 +864,7 @@ static void shmem_unused_huge_del(struct inode *inode)
- struct shmem_unused_huge_scan {
- 	struct list_head list;
- 	struct shrink_control *sc;
-+	gfp_t gfp;
- };
- 
- static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
-@@ -885,11 +886,11 @@ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
- 		return LRU_SKIP;
- 
- 	/*
--	 * Do not grab temporary inode references if eviction is disallowed, as
--	 * we might later put the last remaining one and deadlock (e.g.,
--	 * swapoff).
-+	 * Do not grab temporary inode references if we might not be able to
-+	 * put the last remaining one: without __GFP_FS, or if eviction is
-+	 * disallowed (e.g., swapoff).
- 	 */
--	if (atomic_read(&info->stop_eviction)) {
-+	if (!(scan->gfp & __GFP_FS) || atomic_read(&info->stop_eviction)) {
- 		spin_unlock(&info->lock);
- 		return LRU_SKIP;
- 	}
-@@ -991,7 +992,7 @@ static void shmem_unused_huge_requeue(struct inode *inode, struct folio *folio)
- }
- 
- static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
--		struct shrink_control *sc, unsigned long nr_to_free)
-+		struct shrink_control *sc, unsigned long nr_to_free, gfp_t gfp)
- {
- 	struct shmem_unused_huge_scan scan;
- 	struct inode *inode;
-@@ -1002,6 +1003,7 @@ static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
- 
- 	INIT_LIST_HEAD(&scan.list);
- 	scan.sc = sc;
-+	scan.gfp = current_gfp_context(gfp);
- 	if (sc)
- 		list_lru_shrink_walk(&sbinfo->shrinklist, sc,
- 				     shmem_unused_huge_isolate, &scan);
-@@ -1088,7 +1090,7 @@ static long shmem_unused_huge_scan(struct super_block *sb,
- 	if (!list_lru_shrink_count(&sbinfo->shrinklist, sc))
- 		return SHRINK_STOP;
- 
--	return shmem_unused_huge_shrink(sbinfo, sc, 0);
-+	return shmem_unused_huge_shrink(sbinfo, sc, 0, sc->gfp_mask);
- }
- 
- static long shmem_unused_huge_count(struct super_block *sb,
-@@ -1112,7 +1114,7 @@ static void shmem_unused_huge_del(struct inode *inode)
- }
- 
- static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
--		struct shrink_control *sc, unsigned long nr_to_free)
-+		struct shrink_control *sc, unsigned long nr_to_free, gfp_t gfp)
- {
- 	return 0;
- }
-@@ -2334,7 +2336,7 @@ static struct folio *shmem_alloc_and_add_folio(struct vm_fault *vmf,
- 		 * Try to reclaim some space by splitting a few
- 		 * large folios beyond i_size on the filesystem.
+@@ -3787,7 +3787,7 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 		 * We must evaluate after, since reads (unlike writes)
+ 		 * are called without i_rwsem protection against truncate
  		 */
--		shmem_unused_huge_shrink(sbinfo, NULL, pages);
-+		shmem_unused_huge_shrink(sbinfo, NULL, pages, gfp);
- 		/*
- 		 * And do a shmem_recalc_inode() to account for freed pages:
- 		 * except our folio is there in cache, so not quite balanced.
+-		i_size = i_size_read(inode);
++		i_size = shmem_reread_isize(inode, folio, i_size);
+ 		if (unlikely(iocb->ki_pos >= i_size)) {
+ 			if (folio)
+ 				folio_put(folio);
 
 -- 
 2.56.1
