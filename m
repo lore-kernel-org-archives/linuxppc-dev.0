@@ -2,104 +2,72 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9809A606A321
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 07:31:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1F6606A333
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 07:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ftAVpa2J;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1INTYxSH
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DK3w93o2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jq5Fw2Bdnz3cMc;
-	Wed, 16 Dec 2026 18:31:48 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=202.12.124.157
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797406308;
-	cv=none; b=JclOlLh5ymZ/SV0KpRUO/qbs9SnT9jHV8xQWZxreKAHnsdSzetrF75uFq3ITYScyPkjU8cSq1fgwO50JrEeH7YB8mCgV+nDFZfPhZ2gAYm0W+MGfP1LmP/X65toYxVT9K/ZzFpIXsUzLVUHwniPb9PXX6615DmUJLij2XawnSKjkLXHODLBcyrfQXvXDuUildDeFkxTI+hxr9Y2gjPr+eVcyuGDuMnR5R41ctxSbmJlkOFjAvsb+wiRG3/HXstd09y4XHvdBi4vDcJ/gelGXUqHxp913+zAikrtrG6o42PEQ2kKMaaWluiEnl3vB+JLivXGS8j60RlsbpguR3zZfFQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jq5Ps0gyHz3cM8;
+	Wed, 16 Dec 2026 18:38:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797406721;
+	cv=none; b=QfsWQxvXpFoBNAEB5MXNVbzMv4J8f0CIiNIyBD9V047Mz5yFtitsa6zlZXEoexjnAVxLEY+QquvKwXtIrhMNbOfqiwE7776Zw33npREEeVFGnFZ6+6GCj33Lok/XyI3ffhB14eLTF6j+MANeRijoKN8sMjyxrz8rvcSfDdEcKW+JUKvv4AMG8KZBHLEnxdDWGTULpPUMJtk67jUQBexrce/AgnKLq/wB7jnGzUvn0LActJQJEuyiZBQTORYMkqpiOvZDRSk6jqhUugSV+XZ7/FXfllqeigswDoHWDH5w1pBqiVfYyIuSp29LZSHPkQau/7aKHYuXUTyXP8QVj6qHqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797406308; c=relaxed/relaxed;
-	bh=4cwvt5p74Y+mVEMAYhqdWjGhMBY3mQLEL4P36qFRY9c=;
-	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type; b=KDHBxdoM9R2MLb/ZBg0klY+AP5MJ6fCCkWvt7nT+OO1NySChLZAxxHgulGt3EflhvYB6k/nktj/jeTPirxhoSfvKioUMukfuxK3BYC+Wf14ROWv3M7YJvI3lY1ahk4GXG8r92rSe+t2OkL+BS4F6hnjPYJfAaivEK7Cl182EEl6UcRp+S0aFRFA4AKbx4HlVFrUvCcKbr/4TVrif6woXh11PpidqCEx+nLUMXDbO3nc+MUI5oTsbZJ4PnntXG8Cqtdm9MJddcRO9U81yiHA6h18qD8hI27a0iN10+gC44OVuataUPxQiqiPK0unVcl/AmNx4iFgnfzb2hLuqblQ0Pw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de; dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ftAVpa2J; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1INTYxSH; dkim-atps=neutral; spf=pass (client-ip=202.12.124.157; helo=fhigh-b6-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org) smtp.mailfrom=arndb.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+	t=1797406721; c=relaxed/relaxed;
+	bh=C/isC0tO4rhReHw+IRZ8ChYLYDsQAiMorJUA7Qj28e4=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=hlH6Z5aLXQjfNEKyQ2V0I6GimG8tyayc0xThdb4BWjM6yc8tP4nzX3Tkq/OwF+OkH1x2Ti41YeR/983eB/4fDE8+7NTN44c21lcpkg+xBFn3OmqIWOPO/RfWkvfUy3pQfgTVtf9//Waoq/YY71Bw0eNuApoKn1TPZlDY7TRuuKREkr659Tp7/9+NuXH8k533vrCqPyy9qZAYzVZyGuoGaBIovaNTgpAoPI+5whyA0Hnq1f2+jwWV3bDfxtFjkGPCicpjC4JDSTSVUbEKM/dk3EcrosSBTGjZdrjVgyW3JLs+/BD3Se4LdN69ZvB1huSaY+ze+ytIwEKbpjHP/2kvrg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DK3w93o2; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=shivani@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ftAVpa2J;
-	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1INTYxSH;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DK3w93o2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arndb.de (client-ip=202.12.124.157; helo=fhigh-b6-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org)
-Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=shivani@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq5Fr232bz3cM8
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 18:31:43 +1100 (AEDT)
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 5D73F7A0176
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 02:31:35 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 02:31:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797406290;
-	 x=1797492690; bh=4cwvt5p74Y+mVEMAYhqdWjGhMBY3mQLEL4P36qFRY9c=; b=
-	ftAVpa2J680swZ9zISBQPVvkwRV0tiZVh3HYF6Xyw09Vrk4jkx4ilAe0RGdXm+wc
-	bbfMsZiTvhB5YmWiPOSwi40JjvU4uU+cenA930YjfI6PWrndBTfsJbeWN4SNWdKC
-	w76g9aAWYU5OM7XQi1UBus14RHPf86rWMsdPG5zUkx5Y3o+rCTwm1da1O30Og4OV
-	UcfdP9FK8YlbjEiSQcGG03dK1atnGRzMuB5+uoSgRPpTvIjP5OQPogd4FXNSJMAC
-	8pfa8M2dcFwhNhEGiPCAiqV3CqM2syfNRczj4Oyq/gWZyc7SmCCyG2ALHJ/sktMI
-	WKJVMT1Xl/btU83m8hHoRQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797406290; x=
-	1797492690; bh=4cwvt5p74Y+mVEMAYhqdWjGhMBY3mQLEL4P36qFRY9c=; b=1
-	INTYxSHaVCWBVtzTe3axEuYvyn7e/PtgfhCmPov+pGb1z2Yhws9JzN8C+52mfhV1
-	5L7p8XmHxP7TlSySlyvfBxQMzQnt26NwfTeNuGhrCxTCkyNE5NfGWBic0y6+nynZ
-	z3qnb9eCHFu50tmOQV1v2lvvFbYipJlevk1iFL8O6u5RYm00p/XNLWbJdR3TRHRj
-	uC4jK5EHrgn5XEnMtJeCNqIsnAV5GAw3rRb2eqCJUeCUxKwMkGkpOaYWa/LnDMin
-	Hgxaz/KcQExEodxexoNfCdv65w350XNosIWEpGr58bAmZAXVfXPnio+3hR4zXafS
-	dMQ1JMdYoikh0EYe03NmA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797406290; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
-	s=fm3:rsa-sha256:VEW3XG15v2H/O0BLEkFnADoA8m77iWjAb/gBZHxGaoSPHCY
-	M0bMJWylFOi0bzjenf9D8Va9q2o3Jbo16v8T1jfhQsSAJAW5DNHcQK2e8+epwCfv
-	P9raxlxuwlR2ncv24SRxuzWBijlQcWIIoyF2QrakaN5LLpdSE9NcnXcQ9nOGRRhE
-	ph1PqRxXnWTF66yEc60RVYxLmwRi6yPmB6uSY4ztY7sLb8inHVg7XLF8OrrOFAjy
-	uPFescg+OWVRWexRlp8InII1S1A6iyUzx7BBxvBtRuQMni/y5XRDy3MmipXJoUia
-	Ufr/Jez2Noq47J3ywJvwi4QP3KB5y+AqgL/o7lA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:CrjOuXDkkOy47pJKM6ecYcRmX1xo4cT6UdeH7AyHHwI=:UaOJCLJ4H+JmEW9289QrVmNj+0RGAJj64JpJCVHhLy4=;
-X-ME-Sender: <xms:Tj4ia9Yv-PdEY4XqrJzdExnQqfL6GU9neXrKa0VlE3P7R8PYdX-ozQ>
-    <xme:Tj4ia_N1fRiyaRHfd2J7yL79n66KMN8VuT0i9OXgfNUGdgoN2-DODFeO2OdqnIkGG
-    gLl448nuX-X5vy-rMuuFRKfEeTqHvuMazLln0D7b4PaXHjXca9BdpY>
-X-ME-Proxy-Cause: dmFkZTENkWrnMd2O2DcH85mJVStZDe5O9gMGGDbCnI4fl1okGB3Pqu473ihI8rdiYmnOTn
-    MmvgtuTHjOdym2LKDJsjv5OwUDXPWRbZ1hYHFBArVDJ9nGczZt2Om+QayeIsVYb6JJXl+I
-    YSqQTaeG5j8jnfjdjT7KtynoyRGDF0ijQ2sjh/Dfwrc848fnGpxAMpCcCYea7MAq4obpXU
-    WAFjtdkadsri3PSgRWKHk7kyc3LE6LqSvT/bGQmzDw50ajvndDsujpwRGm4eMBL+ZRBXAM
-    tuDUxqIfbNuF3kmiGsa3drEIKJMpHkNCmvQWFV3Tma/ZYqpM6cQqqpECdb95N+3c73rnio
-    8wOxzTDD/PIUKq4c4cc3Yxb4KfvG8zTRjJ0X+DEd5/5Nj6bN9u3KVVjQA6r1pEglCNrekm
-    +PVu5uYPX9OnhDi8xAnwtVKDbgfmVhA8U1p/dxD9AeqAM4mhn/AgUPPIASH5UDxkMNogkz
-    xKx5PiuhmSvTD0D4o8LrhhzhZm9SqepaYnQYWHBfoCHcn2Ngl2X6e/9BNcvASVj2KBGzsG
-    o02S5lWaWP4iVKJTfBI2qp/77uD4AiifMONZ+FCpSxSUJHusEzgyFlYQPt0XPmLQi1koLQ
-    OKsAssUSoeMjrHfL+puMxCKO/lpOdOFc5Vt2R34mPAMhXur8jgwQmoaMGkNQ
-X-ME-Proxy: <xmx:UD4ia8NwawyVya_Yz8kXvJ_5b1xzNdFc9mhlKStZDPaY8DpntjxaGQ>
-    <xmx:UD4ia_qAfOxw5Rt8PSlpNZeUil-49yYe7x5TT3I33VUrYXlAiuBFYA>
-    <xmx:UD4ia3JpSbkGDAlM4aZ0pm4Vr1s9gGq3Lff8FAgxNB41TP7LEG8kZw>
-    <xmx:UD4ia-1E3IeSxRiSkkmGCO4NJIr6pGsNnpwAP5JBWb6rgRZAPfEIGQ>
-    <xmx:Uj4ia5apLP9YAaH5Mj8IlsdYa2JQOQh7Rr3nRzmqdlbFKu5ReBIhOQMe>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 4471132A009C; Wed, 16 Dec 2026 02:31:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq5Pq5XLwz3cLj
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 18:38:39 +1100 (AEDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20HbW2476551;
+	Wed, 16 Dec 2026 07:38:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=C/isC0
+	tO4rhReHw+IRZ8ChYLYDsQAiMorJUA7Qj28e4=; b=DK3w93o2MPaekRxDo83xwi
+	C/3WDsl08qwT9u2A60cV6A5b/SNkLtXecCr6rxdP5BZAvZJtCwsKsyjzfnTNQ36P
+	QPdlaFRo5M5b1TbI/hMsn3KDS81jy4LuvdEgzEbb7G61bUb9NuyUqGmgyixBq2FQ
+	KwOZDO6tiIKzipqZhJEky/+RscM72vzlfhlh39C9DdGQANvZPKn+RFdIz41F3KKh
+	Tk1ZhNtNXFqbmJLrXU6BQAfiKBjASq7VVTCXUTBt0/BlBwaZliFOenCqpSz+nMyF
+	XBNavWv/7OgiXlA2ljcP+rBpZ1GxLQ+twVkeM3HJt//SaAjb7JgNKedOKZNMzFwQ
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjps5y9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:38:15 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7AoAO2257197;
+	Wed, 16 Dec 2026 07:38:14 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb9snm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:38:14 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7cCCn23724660
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 07:38:12 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B82615804B;
+	Wed, 16 Dec 2026 07:38:12 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DE1E458055;
+	Wed, 16 Dec 2026 07:38:02 +0000 (GMT)
+Received: from [9.124.218.215] (unknown [9.124.218.215])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 07:38:02 +0000 (GMT)
+Message-ID: <07a7961d-9707-45b5-b944-7680e8db0313@linux.ibm.com>
+Date: Wed, 16 Dec 2026 13:08:00 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -113,66 +81,151 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: Ap6DvqNGUZWN
-Date: Wed, 16 Dec 2026 08:31:05 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Helge Deller" <deller@kernel.org>, linux-kernel@vger.kernel.org
-Cc: "Helge Deller" <deller@gmx.de>, "TAKANO Mitsuhiro" <takano32@gmail.com>,
- "Andreas Schwab" <schwab@linux-m68k.org>,
- "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org,
- sparclinux@vger.kernel.org, "Chris Zankel" <chris@zankel.net>,
- "Max Filippov" <jcmvbkbc@gmail.com>
-Message-Id: <7650299c-9365-4e6b-b96f-8d865c9b9659@app.fastmail.com>
-In-Reply-To: <20261215230446.22864-2-deller@kernel.org>
-References: <20261215230446.22864-1-deller@kernel.org>
- <20261215230446.22864-2-deller@kernel.org>
-Subject: Re: [PATCH 1/6] uapi: Fix struct msqid64_ds for big-endian architectures
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] powerpc: Implement cmpxchg128()
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+        David Laight <david.laight.linux@gmail.com>,
+        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        "David Hildenbrand (Arm)" <david@kernel.org>,
+        Ryan Roberts <ryan.roberts@arm.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+        Usama Arif
+ <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org
+References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+Content-Language: en-US
+From: Shivani Nittor <shivani@linux.ibm.com>
+In-Reply-To: <20261210134202.1595683-1-nysal@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: GzRin_8WG5iIQyfogh_URh5xNrcg3r7p
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b223fe7 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=NEAV23lmAAAA:8 a=mDV3o1hIAAAA:8 a=N6iGPqatvn0fOt08pU4A:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX5fce98/PN2P5
+ VaP+XaZeHsJoPqx11pN9VE5ouYMwCCPEnRbM4NQ3/bYSt2ssA+C3O1mx82+kiGyQZWsu7yKc1nT
+ 3D5l+uMiDZ4EAd4RQlBkwkTz4JB8cHE=
+X-Proofpoint-ORIG-GUID: Dzl1bugM0KKRdshMDgh3JWBJXzjtvQgy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX/n+Mjw3sbkDZ
+ bIpsi2IWZ7XQ0FKjibIogT6iSLgRI9Jgi9mrHPqcRimqNaBxUVnxl9Jj6j5s3j8Q7b+qdSBME5j
+ b26QfEeIgJfRO2hk/WbR7BzqTXT9zQNtVPTnhljjmuspYLK/+z7YGO3VIXiG+hjwFEXb0me9Rr1
+ PIDwV9YF2LWMpK6SXyQgEZEkywAJsw8ZyRpGSc8yZKn6viknT2HkGb19L7U+IMfnKtcWDksCWMo
+ yw0SJEoc5+X0adButUcbix8Tb3aR4qOGPA6mldfcMO+nbNlbpOGLu7mztftfQ1ATzPigoY/ah53
+ YFsOGck4ABhYzCe3HU8Ym2f23/m+9bi1bCzvu0gbR5w70LpzgR1T8/19yq2cb05p0XqqEXSFh7z
+ 3O85VQ1SQOBYle+VlFRt1zCK1rjTTeDE2S/2X+uLnHxib2QyXII7xMNeYoaySKXlJ1/V/QW+OsB
+ 1PwBK68Gw96WBSMsPWA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160029
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026, at 00:04, Helge Deller wrote:
-> From: Helge Deller <deller@gmx.de>
+Hi Nysal,
+I tested the patch series on PPC64 in linux-ppc tree. The following BPF 
+selftests, which were failing previously, are now passing with the patch 
+series applied:
+- arena selftests
+- task_local_data
+- struct_ops_assoc
+
+Feel free to add:
+Tested-by: Shivani Nittor <shivani@linux.ibm.com>
+
+On 12/10/26 19:11, Nysal Jan K.A. wrote:
+> This series adds arch_cmpxchg128() and arch_cmpxchg128_local() for
+> little-endian POWER8 and later, using lqarx/stqcx. This enables
+> HAVE_CMPXCHG_DOUBLE and HAVE_ALIGNED_STRUCT_PAGE, which gives us:
 >
-> The comment for the msqid64_ds states that:
-> "On big-endian systems, the lower half [the 64-bit time entries] is
-> in the wrong place."
+> * SLUB's lockless __update_freelist_fast() path (avoiding slab_lock()).
+> * kmalloc_nolock(), without which BPF task-local storage creation fails
+>    with -ENOMEM, and the selftests task_local_data_race and
+>    struct_ops_assoc (timer subtests) fail. BPF Arena kfuncs were changed
+>    to be callable from any context. kmalloc_nolock() replaced kvcalloc()
+>    in the arena allocation paths because kvcalloc() may sleep and take
+>    ordinary allocator locks, while kmalloc_nolock() can run in NMI or
+>    non-sleepable contexts.
 >
-> This is wrong and does not reflect the reality.
-> Every big endian architecture in the tree has an own copy of this struct and
-> stores the 64-bit value at the correct place, which is that the higher half is
-> stored first at the lower address.
+> The lqarx and stqcx. instructions require the 128-bit operand to reside in
+> a consecutive even/odd register pair. In the Power ISA, the operand uses
+> big-endian register layout where the most significant and least
+> significant 64 bits are in the even and odd registers respectively.
+> Until now this could not be expressed in inline asm without hard
+> register constraints or local register variables [1].
+>
+> GCC now supports this through the PTI mode attribute [2,3] for PowerPC
+> and it will be available in the upcoming GCC 17.0.0 release and has been
+> backported to 16.2.0, 15.4.0, and 14.5.0. For older GCC releases and Clang
+> there is a fallback implementation with local register variables. A feature
+> request to add similar support in Clang has been opened [4].
+>
+> Additionally, this series enables PPC_HAS_LBARX_LHARX for Power10, which
+> was previously omitted in the Kconfig.
+>
+> Changes in v2:
+> - Leave the exchange from Big-endian to Little-endian in C for better
+>    code generation
+> - Switch to using volatile registers in the fallback case to avoid the
+>    save/restore sequence for non-volatile registers
+> - Add a comment in Kconfig about compiler versions supporting PTI mode
+> - Move usage of PTI mode variable into an anonymous union to work
+>    around an issue with BPF self test failures. GCC uses an internal type
+>    for PTI mode, which gets included in BTF and breaks BPF program builds
+>    with Clang.
+> - Select PPC_HAS_LQARX for Little-endian POWERPC64_CPU as TARGET_CPU
+>    defaults to power8 in this case
+> - Add link to Clang feature request for PTI mode
+>
+> v1: https://lore.kernel.org/linuxppc-dev/20261125174035.1412724-1-nysal@linux.ibm.com
+>
+> [1] https://github.com/linuxppc/issues/issues/463
+> [2] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
+> [3] https://gcc.gnu.org/pipermail/gcc-patches/2026-April/712831.html
+> [4] https://github.com/llvm/llvm-project/issues/246292
+>
+> Nysal Jan K.A. (3):
+>    powerpc: Add support for 128-bit cmpxchg
+>    powerpc: Implement 128-bit cmpxchg fallback
+>    powerpc: Enable lbarx/lharx for Power10
+>
+>   arch/powerpc/Kconfig                   |  11 +++
+>   arch/powerpc/include/asm/cmpxchg.h     | 117 +++++++++++++++++++++++++
+>   arch/powerpc/platforms/Kconfig.cputype |   5 ++
+>   3 files changed, 133 insertions(+)
+>
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
-The statement is obviously meant only for big-endian architectures
-using the asm-generic/msgbuf.h header instead of their own, i.e.
-arc, arm, m68k, microblaze, openrisc, s390 and sh.
+-- 
+Regards,
+Shivani Nittor
 
-Historically, we already had the low/high layout on big-endian
-arm, m68k, s390 and sh when they were initially merged. When we
-created the asm-generic header there was a discussion about whether
-to fix this for new architectures, but the version we ended up
-with was the one without the check because that is what most
-architectures were using already.
-
-> +#elif defined(__BIG_ENDIAN) || \
-> +      defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
-> +      defined(__PPC__)      || defined(__powerpc__)	|| \
-> +      defined(__sparc__)    || defined(__hppa__)
-
-I don't mind adding the check for the extra architectures here
-if that helps eliminate their headers, but the check for __BIG_ENDIAN
-breaks all existing BE targets that use the low/high layout.
-
-The powerpc one may need to be mentioned because that uses
-the high/low layout for both big-endian and little-endian
-userland (I don't know if any users of LE ppc32 compat mode
-remain, but it is technically supported on ppc64le kernels).
-
-       Arnd
 
