@@ -2,52 +2,51 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72ABB606A683
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61ECC606A6AB
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJ0FCdth
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ2z2rVjz3fW1;
-	Thu, 17 Dec 2026 07:08:27 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451707;
-	cv=none; b=Zgx17OdFcXyxSKFXxdIkpiKp8g92v1dSlYZ7ExUdA5L5G/3kXXa5aF6+FHfJmJd6T8DtDz05IDaN9trX4Qj3W9WiE08n/jRmNRm7FkO/hpGW4lDpmdy/KhLhvvLZIZ89/GdzwphqUgoNLWXQrERpWtz2EWFxnQCSj4YYCvxWs5XZ+bA7bsaiMnXvH4IpEX08Y8+JBMEO5K4uZbYnTWXwvifmhRNiVM0/UfzMAiXHusAHuDUayln0H3/IuRiRtSHcKAv7B7w6PM06iJ1jovi0tsm1KlhWJOPU7zS6+Q/t/9LmIDY7DX+OhCNBw8fHZvXtOfDoiuz6VzLP0O5t7TTmvg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ3H1mW2z3fln;
+	Thu, 17 Dec 2026 07:08:43 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451723;
+	cv=none; b=K5aUqdFUEAtVW8gfwXuWcZmULnI+eScVKaB1eG1n4wQD6iV6uOOj6M0ZgVjASGlP//1eQ1TDKpykKqLnQfvGBevZaZEllWea/SVwwD7RENiHSj87gcmIOYnPt40c7BJmcU5QEjapLi6ZEHytyq8UDBYI8zJVlJs1taYNoN8ovEk5t2/afjgFcFUMSMGSrka+IoQidwjNZmV4+KIZLaYlKNqI5soetg4hj5JyehQ4MhcxaRTBc3fwtv5JqOtSJmXxL1LlaUw7m6p0BD1+pXFLLOocSsfKJ27oCAmv85kTWclmOvti3CplKFBLOPRHomieRbC+GvRQvCh6mz5jeg+iYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797451707; c=relaxed/relaxed;
-	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
+	t=1797451723; c=relaxed/relaxed;
+	bh=N2peigGQ2Gpkc2hQcSU9faXqH13PHh08KAAw2XRDf/I=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=k4QM8bKEJAOsmsYEo2jOlQ+rsXHnNVhNnXJqfo8OioYpnV7tUhrFbga44ZLgOhhg+ZE6FABKz0CZb+jzvOjFGZ87cIQCEK0cDbxDt2Vh7R4erR8943xKDEW0SupIHWGKxh8plMO6r5hPIkjAteqg09DvnCQ01WDr632eHaW0jNbXsrTOcTxipd8aCBJFS8dePgrKufQwtO41ZdCZzfo/yKlHnthYhQsBMTji0VLUjSqQ3gqF0V5dPAFfXhU6xZAc5WYTzyb5O8Im49oGxyHKp9olByLeYBLQGRGDek4AZxA7AvIIPlB5CojzXv71buGy9nJe6Kx6xNwCItLvgTdpTA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=nWl4Zwe15se3awwNzLdN+v+rORCr+nyVqGFsRgO3d/VMDZDs45yFc4AQyYYEPhG8vTUv5Hxl7Borbk0Vl3tfpVGkARpVu8MgAM0Kb7pwAZEl5XhZU5WF457FARGjBIpu/MHPc34ZbYnkJou+icO3gyx7fTLk3bRdQV7SFrL0ufdkKQ7ghJWqV2eVeHRQJKLGRtRYMa/hFqfjtK/BLq21lSX4pdBDPPECkXxEJWhNuc4Ih2Qg3WoAeCWbzlOUd4mI3pHKrIvOQn9Iy0X1cH3Jc/0n2l8FUuIpv3a9uKM+q7+XpFFWZb4Rop3XVV+7p54UYR/xcn3RWPX93ygK8CDq2A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJ0FCdth; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJ0FCdth;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ2y49qQz3fW0
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:08:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ3G39L6z3flm
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:08:42 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A8F1260F91;
+	by sea.source.kernel.org (Postfix) with ESMTP id C509F46070;
+	Wed, 16 Dec 2026 20:08:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E61241F00936;
 	Wed, 16 Dec 2026 20:08:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AAC1F00936;
-	Wed, 16 Dec 2026 20:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451704;
-	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
+	s=k20260515; t=1797451720;
+	bh=N2peigGQ2Gpkc2hQcSU9faXqH13PHh08KAAw2XRDf/I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=a9c46crmTYrnzWah/ZlXJDtLYA2rUtXtUCUaFnu1YavHMMAv5WUaLusc5lhlkZ7U9
-	 HkE3eM6LLk0+wEeok9U62URFI/Jb673EbEBaAPvhBuwWPxm+tadi4j0SVCN5871xjD
-	 c9RfDoOsX0tiBiWA1HudwxHvd++gsiVCbImbSeD4zopz0oo/+LRQhdMfay/ik4F7eY
-	 7D/6MnSY0jkpim/QEJRsK4kQ1+ADKbmMBysEJbfD+18fKyjqV7JlIq1btaP8upRbm2
-	 C8jCb8sKoCmjfpm8wEQmOanCtTXGtf2wbDLB4OJVd8nfJgvG0Wo0SrUdJyD4iJH/yH
-	 A1Wurp7KjS/yg==
+	b=LJ0FCdthoXuC1+Ovo050WQDfgyM3/6IO1+XeAxqQNC70nnV4hy0zmvA8llhvWm4LG
+	 RZDee0GqhS2LDg4PrFXakjT9LKr/453JPTcN3VKaB1HYmSgeOTiFuCU3WZ2in5siO2
+	 UVoT5D7KSN35miDPqWxY+Im/wNEFz2UTuc2ScJUVDGhK3OWy2kRrvgtyYF7mG+k62o
+	 Xu0V0iEXVT7o9satzkccb2oNYRkUZvtKzLw29gxbwireThq2r72iHBXYqB5CZP4rIO
+	 wu1vf3fREgZ8MwiS6svL1mRrdknfApeqTnTb1dmbP7m/1/pKSntB+CKM9fXI8QNGbY
+	 AdzeHpsgL7vpA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:20 +0100
-Subject: [PATCH 20/28] mm/shmem: don't read zeros for a hole filled by a
- racing write
+Date: Wed, 16 Dec 2026 21:03:21 +0100
+Subject: [PATCH 21/28] mm/memory: fix marker drops in unmap_mapping_folio()
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -63,7 +62,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-21-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -103,14 +102,14 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1744; i=david@kernel.org;
- h=from:subject:message-id; bh=1xLmD7S3/uY+larLCh8HdlhwZqOy6+KWUwOShUCxziU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jU2n79/ceW5XrEbFm/vb+YPn5/Heuro/n/TC+tq9
- KXerxL/0FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBE8gMZ/ooueiW0dWaUfk7L
- jUNZHyYxPT2asXX2jRV2qXwe7iab3csYGf6mBl3U4vHnaYnaf/nK1iVaL7x5/7C/OftIKuKt48b
- pJlwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8824; i=david@kernel.org;
+ h=from:subject:message-id; bh=2UhW+QFVrEk5BPkBBwGWFtNpiVEBwKzVrjs/yU24ar4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jWGy/UvEzRf12+a3d/JWlU0ZYc7g4rvo/tcH6ztH
+ S+/kunvKGVhEONgkBVTZAkKvm/w8uW62mo3PmaYOaxMIEMYuDgFYCIt8xj+x/1WeHTWu7i9kfvT
+ fc4lAcVJIa0uBQmvTqeZZH49dLM/hOGfltkR5tMtWe1Pgx02MmrOmNi3+8ADi6e8DgZnBTpuczJ
+ xAgA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -121,47 +120,223 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When shmem_file_read_iter() finds a hole, it zero-fills the buffer up to
-i_size. It runs without i_rwsem; therefore, it re-reads i_size after
-looking up the folio. If the file was truncated concurrently, it will
-not return zeros beyond EOF.
+Guard markers belong to the VMA, so we must only drop them when unmapping
+the VMA. In contrast, uffd-wp markers of file-backed memory must persist
+until a page gets truncated.
 
-However, a concurrent write can fill the hole and grow the file after
-the folio lookup. Consequently, we return zeros up to the new i_size,
-within the hole's page, instead of the data that was just written,
-although these bytes were never zero: they were either beyond EOF or
-contained the new data.
+However, unmap_mapping_folio() currently sets ZAP_FLAG_DROP_MARKER and
+ends up dropping both, which is wrong. As it is used when truncating and
+invalidating folios that are still mapped, we can silently remove guard
+regions, and when invalidating, also uffd-wp protection.
 
-For example, if a file was grown using ftruncate(), a reader racing
-with a write that crosses the old end of the file can end up with zeros
-instead of the written data.
+Reproduced by mapping the first page of a loop device twice, faulting it
+in through one mapping and installing a guard region in the other:
+BLKDISCARD on the loop device removes the guard region.
 
-Let's fix it by limiting the zeros for a hole to the i_size we read
-before the lookup, using shmem_reread_isize() like splice does.
+Let's fix it by splitting ZAP_FLAG_DROP_MARKER into ZAP_FLAG_DROP_UFFD_WP
+and ZAP_FLAG_DROP_GUARD, and only dropping uffd-wp markers when
+truncating, using the new unmap_mapping_folio_for_truncate().
 
-This has low urgency, as it requires racing with a write that both
-fills a hole and grows the file. No need to CC stable.
+To reduce churn, keep ZAP_FLAG_DROP_MARKER for unmapping the VMA and in
+hugetlb. For hugetlb this is fine, as it does not support guard regions.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+This has low urgency, but as it can silently remove guard regions, do
+CC stable.
+
+Fixes: 999dad824c39 ("mm/shmem: persist uffd-wp bit across zapping for file-backed")
+Fixes: f807123d578d ("mm: allow guard regions in file-backed and read-only mappings")
 Reported-by: Chris Mason <mason@kernel.org>
+Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/mm.h | 16 +++++++++-----
+ mm/internal.h      |  2 ++
+ mm/memory.c        | 64 +++++++++++++++++++++++++++++++++++++-----------------
+ mm/truncate.c      |  2 +-
+ 4 files changed, 58 insertions(+), 26 deletions(-)
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index be722b480f7ed..8b0bd5ae8804c 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -3787,7 +3787,7 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 		 * We must evaluate after, since reads (unlike writes)
- 		 * are called without i_rwsem protection against truncate
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 3826e51b1bc59..6672e51b09fb1 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3407,14 +3407,20 @@ struct zap_details {
+ };
+ 
+ /*
+- * Whether to drop the pte markers, for example, the uffd-wp information for
+- * file-backed memory.  This should only be specified when we will completely
+- * drop the page in the mm, either by truncation or unmapping of the vma.  By
+- * default, the flag is not set.
++ * Whether to drop the uffd-wp information for file-backed memory. This should
++ * only be specified when we will completely drop the page in the mm, either by
++ * truncation or unmapping of the vma. By default, the flag is not set.
+  */
+-#define  ZAP_FLAG_DROP_MARKER        ((__force zap_flags_t) BIT(0))
++#define  ZAP_FLAG_DROP_UFFD_WP       ((__force zap_flags_t) BIT(0))
+ /* Set in unmap_vmas() to indicate a final unmap call.  Only used by hugetlb */
+ #define  ZAP_FLAG_UNMAP              ((__force zap_flags_t) BIT(1))
++/*
++ * Whether to drop guard markers. This should only be specified when unmapping
++ * the vma. By default, the flag is not set.
++ */
++#define  ZAP_FLAG_DROP_GUARD         ((__force zap_flags_t) BIT(2))
++/* Whether to drop all pte markers, for example, when unmapping the vma. */
++#define  ZAP_FLAG_DROP_MARKER        (ZAP_FLAG_DROP_UFFD_WP | ZAP_FLAG_DROP_GUARD)
+ 
+ #ifdef CONFIG_MMU
+ extern bool can_do_mlock(void);
+diff --git a/mm/internal.h b/mm/internal.h
+index de48d84ab65c2..e8714ec33fa58 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -944,6 +944,7 @@ struct anon_vma *folio_anon_vma(const struct folio *folio);
+ 
+ #ifdef CONFIG_MMU
+ void unmap_mapping_folio(struct folio *folio);
++void unmap_mapping_folio_for_truncate(struct folio *folio);
+ extern long populate_vma_page_range(struct vm_area_struct *vma,
+ 		unsigned long start, unsigned long end, int *locked);
+ extern long faultin_page_range(struct mm_struct *mm, unsigned long start,
+@@ -1170,6 +1171,7 @@ static inline bool vma_supports_mlock(const struct vm_area_struct *vma)
+ 
+ #else /* !CONFIG_MMU */
+ static inline void unmap_mapping_folio(struct folio *folio) { }
++static inline void unmap_mapping_folio_for_truncate(struct folio *folio) { }
+ static inline void mlock_new_folio(struct folio *folio) { }
+ static inline bool need_mlock_drain(int cpu) { return false; }
+ static inline void mlock_drain_local(void) { }
+diff --git a/mm/memory.c b/mm/memory.c
+index 9abcc4e3a06a3..94d9ef5135690 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1654,12 +1654,20 @@ static inline bool should_zap_folio(struct zap_details *details,
+ 	return !folio_test_anon(folio);
+ }
+ 
+-static inline bool zap_drop_markers(struct zap_details *details)
++static inline bool zap_drop_guard(struct zap_details *details)
+ {
+ 	if (!details)
+ 		return false;
+ 
+-	return details->zap_flags & ZAP_FLAG_DROP_MARKER;
++	return details->zap_flags & ZAP_FLAG_DROP_GUARD;
++}
++
++static inline bool zap_drop_uffd_wp(struct zap_details *details)
++{
++	if (!details)
++		return false;
++
++	return details->zap_flags & ZAP_FLAG_DROP_UFFD_WP;
+ }
+ 
+ /**
+@@ -1741,7 +1749,7 @@ zap_install_uffd_wp_if_needed(struct vm_area_struct *vma,
+ 			      unsigned long addr, pte_t *pte, int nr,
+ 			      struct zap_details *details, pte_t pteval)
+ {
+-	if (zap_drop_markers(details))
++	if (zap_drop_uffd_wp(details))
+ 		return false;
+ 
+ 	return cond_install_uffd_wp_ptes(vma, addr, pte, pteval, nr);
+@@ -1890,15 +1898,14 @@ static inline int zap_nonpresent_ptes(struct mmu_gather *tlb,
+ 		 * For anon: always drop the marker; for file: only
+ 		 * drop the marker if explicitly requested.
  		 */
--		i_size = i_size_read(inode);
-+		i_size = shmem_reread_isize(inode, folio, i_size);
- 		if (unlikely(iocb->ki_pos >= i_size)) {
- 			if (folio)
- 				folio_put(folio);
+-		if (!vma_is_anonymous(vma) && !zap_drop_markers(details))
++		if (!vma_is_anonymous(vma) && !zap_drop_uffd_wp(details))
+ 			return 1;
+ 	} else if (softleaf_is_guard_marker(entry)) {
+ 		/*
+ 		 * Ordinary zapping should not remove guard PTE
+-		 * markers. Only do so if we should remove PTE markers
+-		 * in general.
++		 * markers. Only do so if explicitly requested.
+ 		 */
+-		if (!zap_drop_markers(details))
++		if (!zap_drop_guard(details))
+ 			return 1;
+ 	} else if (softleaf_is_hwpoison(entry) ||
+ 		   softleaf_is_poison_marker(entry)) {
+@@ -4600,18 +4607,7 @@ static inline void unmap_mapping_range_tree(struct address_space *mapping,
+ 	}
+ }
+ 
+-/**
+- * unmap_mapping_folio() - Unmap single folio from processes.
+- * @folio: The locked folio to be unmapped.
+- *
+- * Unmap this folio from any userspace process which still has it mmaped.
+- * Typically, for efficiency, the range of nearby pages has already been
+- * unmapped by unmap_mapping_pages() or unmap_mapping_range().  But once
+- * truncation or invalidation holds the lock on a folio, it may find that
+- * the page has been remapped again: and then uses unmap_mapping_folio()
+- * to unmap it finally.
+- */
+-void unmap_mapping_folio(struct folio *folio)
++static void __unmap_mapping_folio(struct folio *folio, zap_flags_t zap_flags)
+ {
+ 	struct address_space *mapping = folio->mapping;
+ 	struct zap_details details = { };
+@@ -4625,7 +4621,7 @@ void unmap_mapping_folio(struct folio *folio)
+ 
+ 	details.skip_cows = true;
+ 	details.single_folio = folio;
+-	details.zap_flags = ZAP_FLAG_DROP_MARKER;
++	details.zap_flags = zap_flags;
+ 
+ 	i_mmap_lock_read(mapping);
+ 	if (unlikely(mapping_mapped(mapping)))
+@@ -4634,6 +4630,34 @@ void unmap_mapping_folio(struct folio *folio)
+ 	i_mmap_unlock_read(mapping);
+ }
+ 
++/**
++ * unmap_mapping_folio() - Unmap single folio from processes.
++ * @folio: The locked folio to be unmapped.
++ *
++ * Unmap this folio from any userspace process which still has it mmaped.
++ * Typically, for efficiency, the range of nearby pages has already been
++ * unmapped by unmap_mapping_pages() or unmap_mapping_range(). But once
++ * invalidation holds the lock on a folio, it may find that the page has been
++ * remapped again: and then uses unmap_mapping_folio() to unmap it finally.
++ * Truncation uses unmap_mapping_folio_for_truncate() instead.
++ */
++void unmap_mapping_folio(struct folio *folio)
++{
++	__unmap_mapping_folio(folio, 0);
++}
++
++/**
++ * unmap_mapping_folio_for_truncate() - Unmap single folio for truncation.
++ * @folio: The locked folio to be unmapped.
++ *
++ * Like unmap_mapping_folio(), but also drops the uffd-wp information for the
++ * range of the folio, as truncation removes the folio from the file.
++ */
++void unmap_mapping_folio_for_truncate(struct folio *folio)
++{
++	__unmap_mapping_folio(folio, ZAP_FLAG_DROP_UFFD_WP);
++}
++
+ /**
+  * unmap_mapping_pages() - Unmap pages from processes.
+  * @mapping: The address space containing pages to be unmapped.
+diff --git a/mm/truncate.c b/mm/truncate.c
+index bd571a7f46a19..47c8bfeefaaf3 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -154,7 +154,7 @@ EXPORT_SYMBOL_GPL(folio_invalidate);
+ void truncate_cleanup_folio(struct folio *folio)
+ {
+ 	if (folio_mapped(folio))
+-		unmap_mapping_folio(folio);
++		unmap_mapping_folio_for_truncate(folio);
+ 
+ 	if (folio_needs_release(folio))
+ 		folio_invalidate(folio, 0, folio_size(folio));
 
 -- 
 2.56.1
