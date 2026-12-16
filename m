@@ -2,52 +2,51 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AB3606A68F
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57057606A683
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkxDibMy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QehKivZR
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPzn617lz3fNv;
-	Thu, 17 Dec 2026 07:05:41 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451541;
-	cv=none; b=AqYv2UiptFNFTRcOyjZ5LrvdzfnXsRxjmZVlQkgU6VfQRi+dH6lSBa8vOJvKZE0QNa/Rs/DZKD22hQnbpZ32cK3SgruZPsjwPFzQY7YrZRVOxhmP3nF6Fl4bLEGZn/ScGHFWItNlhsyaFSnrTbyn+dRzgo+wn9PEDA1JVrbVBOoiFokWdxZd1MKh9Fi/ebPGXCrl7I5OCJkvrnkj1a7JEgac5W+WkHyeFquAF9DWelTO0Xvm20MvTktJboQg2AWyyzDcVt0XdTXG7RvtO4oNeqd0+OiOIj2P5mUpYOPhPxzOixn+QLqUagyveLuXfRiuwRJPy35gY/W82wcpoORjqw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqQ046dK8z3fQv;
+	Thu, 17 Dec 2026 07:05:56 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451556;
+	cv=none; b=PsRYFwl9aB9kWVWxrSBKXRqbUU3gc/QWDkdxU10r0K1SlAZ+gcDPFJLs8UrX2RsLaGJ5lwi2kHldGngV4HHDrIvw0JW+OxvvYepcLyrdMSmTJfL0M8I86E4jp98hsl4UVEc+WiehYgCTr9cuh+fKZx6XVHKhilRKj9fWNSQbMQ68W1pA9jF6AacPzcdOBeG4GBm1l/FExqk16fmyCS3jJhA7vnJnEUj3xa9XyN5rdc0cIiOk0AjEY4wp6l6FNGPci0W12jLGBV8KMH2lK6zPLnTTwA4CI6uuOBHyNhaZh0ImNUbZ2jUA2S1ZaDxsc3cQsGCB4qSCfg5A7LG/bh46qQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797451541; c=relaxed/relaxed;
-	bh=eT8MK9gdFvt8uqQPwKMk9UU/YCjEXf/LXzjTy7tyKLA=;
+	t=1797451556; c=relaxed/relaxed;
+	bh=WlifPOE7hEeatsqS4iogGQFp3U/Q1j0+03dB+gH2hyY=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=iLw+qNwyDq9KsgayzguQpARQ4K3dtgzLxJh1zcf+5fzqmqk+4sJjMEIhVCVzR58aiNTSGf3DdBfb7TNzGCq1WmaHpRqrWEih1z6eUYm4vKdDFmcDw2V6TpNVA3HaLXyyO46Dw6/CX6r+7IXDrOndpibMHYgmyFRkX6+Fr4lr3NKAj4unE66sCl7XguliMWVdLwa4NBbrsvGEHxVvgHXGPunloMVaIh5AUyB0jh4/G5KhzBSVUuZ7/WDLOxdKdSb4UD3CWoB5h62XFj9fkLZDuj5cGAz5qjp+f1rOW+ChLUK/f4cQ8JMYKge+HkswrQiscibmH8zcvn8UU2st06R6tw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkxDibMy; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=RYsw9QmapOrLxOnlW6N/3Gv0OLjGF2uWYIRbZPSPXmHNxFRq1TL9eRkN1qxdmbr/0pPv9Nmmi2Vs8PsRx2Zn//lk3ZvhuF+7DQJIejR8bPEJ6JawvoAxk/4WF59JLtrK2yqf3kufK/JiBydzYa1fWQCFdfnX6oajDhEaI2ZIrl2UpFZCwyi47u2fPM6kuNjHp7zZZpHZwsxv+VxkkX/mqniOLZ6zqB3avh2HFr+fMMYj+zCdhDY/guGOGd5DMc1Cm0sAzResTt+U4dj/TrU5VF6zFueUe5zOdyjiEjZhSH+CzoB37YTps6iwpIqA7CGi+6yjJCE08u/pd4WvqBeyDA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QehKivZR; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkxDibMy;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QehKivZR;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPzn054Hz3fNg
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:05:40 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqQ040VWbz3fQj
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:05:56 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1C50362ED6;
+	by sea.source.kernel.org (Postfix) with ESMTP id F1A1846902;
+	Wed, 16 Dec 2026 20:05:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABBA1F01562;
 	Wed, 16 Dec 2026 20:05:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C601F01562;
-	Wed, 16 Dec 2026 20:05:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451538;
-	bh=eT8MK9gdFvt8uqQPwKMk9UU/YCjEXf/LXzjTy7tyKLA=;
+	s=k20260515; t=1797451553;
+	bh=WlifPOE7hEeatsqS4iogGQFp3U/Q1j0+03dB+gH2hyY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IkxDibMyGZJSa/elVS+5x4VkqkrFouQtaopBEL/a7P6ijgRSQGGZCuwNZwEI2O97w
-	 SvKeX91NcGxYbGosvIkHaXRgm204aAYJ7o0vU4GPe30FMleW7p9I7xB+icsMdMbfad
-	 IBE/0bFsHhm5u42QathRk4/f1FX5UWzRMhYOJMSFHWZeHOPwIUH+KZvZ2xW3NGisyQ
-	 QLoPuaUGcSkDh3w2sqxgU9mPzEfMD4BM0YbGNTjsq7qmY44iz1Qg9o1bJDwrH3bYoi
-	 j7ofrQ9G2d0ZglL0Y2YcT3rXmcOMpFtGMn0l6BZuNYlSeIzoktQfrAtx0srENa9gpF
-	 mDL2drPX24yVA==
+	b=QehKivZRE269ab3wHPH5PPoyH71Mu1Krw68Oc029bKbfKfffnmI5vtfd8q3IAgHqz
+	 BvPUofyUjkkP9v88w/BY/wiOcXOQ+BtgbxdU8CJEP1Vd7tAN4C5khkzVzT6E+WSKfs
+	 8WUSRt6qC3bHEBHYfoAWh4hzCTmTAo/lVVfmgMnNay/9328aNrMJZzfk51pjwwQgdI
+	 UJe06rjbw/Vl0jwwjYGSKzC6M7fNMQFRs8hODJwq3xpOY+zH5NLjwT98y0++9CmhcF
+	 ORcgtSCQGpkKH24BuGKSxSO8xY+/8eccqmhKLDh9GMiUnus/HZNFwc/+lqceeWts3c
+	 81C/KfAM25grg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:09 +0100
-Subject: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
- another KSM folio
+Date: Wed, 16 Dec 2026 21:03:10 +0100
+Subject: [PATCH 10/28] mm/gup: don't follow special PMDs and PUDs
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -63,7 +62,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -105,12 +104,12 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2616; i=david@kernel.org;
- h=from:subject:message-id; bh=lw/UQteH2uZMKUPXh0E5Ncg2jNSo+va/Pob8fqVPaOA=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXble2/dGDBTqcqk/7Dhvfsrpgc+XXK1MCs/OzTb
- 2tWqOQVdpSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRT0wM/wwu8DVYnYgTL5mc
- 9C+0bs6Sqte/Bd48eDdzx9uq8ikiv0UZ/nCYHJ6zg9/kfPwEmb1GicqiCmEb2g63H4pILeI7znF
- zOSsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2975; i=david@kernel.org;
+ h=from:subject:message-id; bh=SMP2VRccmODtUGVu779bbuJlcl9lrc7G7nLhRoZ0qXs=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jV8CT418VNYo330tN695yZPtq///vbCyq6Cbz53l
+ jULOPB4d5SyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRXcsYGf7tOGc/VTjm9SPP
+ nd3764pqr797e+M7w976U9KlXG8ji9sZGRqe7baLcEw9uVC54VKSqFKLwZsNrTYPX1/KtOuucbP
+ WYgYA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -121,70 +120,86 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With merge_across_nodes disabled, stable_tree_search() inserts the stable
-node of a KSM folio that was migrated to another NUMA node into the
-stable tree of the new node.
+follow_huge_pmd() and follow_huge_pud() are so far not aware of special
+mappings that don't map a normal folio; they only handle the huge zero
+folio correctly. vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() can
+install such special mappings.
 
-If it finds an identical KSM folio and the migrated folio is mapped at
-most once, it returns that KSM folio, so the caller will try merging
-the migrated folio into it.
+GUP-fast rejects such entries (special PTE/PMD/PUD bit set), but ordinary
+GUP only rejects VM_PFNMAP, not VM_MIXEDMAP.
 
-However, that never worked as intended: try_to_merge_one_page() always
-fails for a KSM folio, because it has no anon_vma. While that wouldn't
-be the end of the world, cmp_and_merge_page() already removed the rmap_item
-from our stable node.
+With VM_MIXEDMAP, as used by /dev/mshv_vtl_low with large PMD/PUD,
+GUP can end up grabbing a reference on whatever pfn_to_page() returns.
+If the PFN has no memmap, we can crash. Otherwise, we might grab
+references on free or frozen folios. If the PMD/PUD spans multiple
+folios, we take all references on the first folio, but unpinning drops
+references of the other folios: we leak references on the first folio
+and underflow the refcounts of the others.
 
-Consequently, the folio stays mapped without the stable node tracking
-it, so rmap walks no longer find the mapping; it can no longer get
-reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
+Let's fix it by using vm_normal_page_pmd() and vm_normal_page_pud(), and
+handling special entries just like follow_page_pte(): fail with -EFAULT
+for FOLL_DUMP, keep allowing the huge zero folio, and return -EEXIST
+otherwise.
 
-Reproduce in a VM with two NUMA nodes: merge two identical folios on node
-0 and two on node 1, zap one of the mappings on node 1 and migrate the
-remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
-it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
-fails.
+This has medium urgency, as it can corrupt folio refcounts, but only
+privileged user space on OpenHCL can trigger it through
+/dev/mshv_vtl_low.
 
-Let's fix it by always adding the stable node of a migrated KSM folio to
-the chain, like we already do if it is mapped more than once.
-
-This has low urgency, but let's CC stable.
-
-Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
+Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/ksm.c | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ mm/gup.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index 251aa801483d2..58490a1a0e5e3 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -1975,18 +1975,13 @@ static struct folio *stable_tree_search(struct page *page)
- 			new = &parent->rb_right;
- 		else {
- 			if (page_node) {
--				VM_BUG_ON(page_node->head != &migrate_nodes);
-+				VM_WARN_ON_ONCE(page_node->head != &migrate_nodes);
- 				/*
--				 * If the mapcount of our migrated KSM folio is
--				 * at most 1, we can merge it with another
--				 * KSM folio where we know that we have space
--				 * for one more mapping without exceeding the
--				 * ksm_max_page_sharing limit: see
--				 * chain_prune(). This way, we can avoid adding
--				 * this stable node to the chain.
-+				 * We cannot merge a migrated KSM folio into
-+				 * another KSM folio, so add its stable node to
-+				 * the chain.
- 				 */
--				if (folio_mapcount(folio) > 1)
--					goto chain_append;
-+				goto chain_append;
- 			}
+diff --git a/mm/gup.c b/mm/gup.c
+index 00e61a5aebcf7..86a9447d3ca91 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -746,10 +746,14 @@ static struct page *follow_huge_pud(struct vm_area_struct *vma,
  
- 			if (!is_page_sharing_candidate(stable_node_dup)) {
+ 	assert_spin_locked(pud_lockptr(mm, pudp));
+ 
++	page = vm_normal_page_pud(vma, addr, pud);
+ 	if ((flags & FOLL_WRITE) &&
+-	    !can_follow_write_pud(pud, pfn_to_page(pfn), vma, flags))
++	    !can_follow_write_pud(pud, page, vma, flags))
+ 		return NULL;
+ 
++	if (!page)
++		return ERR_PTR((flags & FOLL_DUMP) ? -EFAULT : -EEXIST);
++
+ 	pfn += (addr & ~PUD_MASK) >> PAGE_SHIFT;
+ 	page = pfn_to_page(pfn);
+ 	folio = page_folio(page);
+@@ -797,16 +801,20 @@ static struct page *follow_huge_pmd(struct vm_area_struct *vma,
+ 
+ 	assert_spin_locked(pmd_lockptr(mm, pmd));
+ 
+-	page = pmd_page(pmdval);
+-	folio = page_folio(page);
+-
++	page = vm_normal_page_pmd(vma, addr, pmdval);
+ 	if ((flags & FOLL_WRITE) &&
+ 	    !can_follow_write_pmd(pmdval, page, vma, flags))
+ 		return NULL;
+ 
+-	/* Avoid dumping huge zero page */
+-	if ((flags & FOLL_DUMP) && is_huge_zero_pmd(pmdval))
+-		return ERR_PTR(-EFAULT);
++	if (!page) {
++		/* Avoid dumping the huge zero folio. */
++		if (flags & FOLL_DUMP)
++			return ERR_PTR(-EFAULT);
++		if (!is_huge_zero_pmd(pmdval))
++			return ERR_PTR(-EEXIST);
++		page = pmd_page(pmdval);
++	}
++	folio = page_folio(page);
+ 
+ 	if (pmd_protnone(*pmd) && !gup_can_follow_protnone(vma, flags))
+ 		return NULL;
 
 -- 
 2.56.1
