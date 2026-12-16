@@ -2,67 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4C2606A324
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 21:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720D5606A321
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 22:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1qzOjjl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKFYlSBC
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqRtk2hY6z3fSK;
-	Thu, 17 Dec 2026 08:31:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqSf10Kzcz3f4Z;
+	Thu, 17 Dec 2026 09:05:29 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797456686;
-	cv=none; b=XcbfnqNWbHIEtyMixLJB3XZUBQt+hXvluOkjP51rgX30JN3zNiLDYwNdfgGFGlQlcKPUhxE/oOHBY4Y9QUV28eFMfdG5gAYRtk+Gkxg4h5JSYRvkvMc+JeJGwfQUMSEfViBro7R2qYQDWR4EhP9vCoa52oN7ynHDMqMejMudjKVifE1XJVjc08fTPs9b98Yn9b/9Knsl/R32Cew1W0/hUz0UoFB3ak86PSXRh5vIEJusy8YbC02QORgcAPfcipsT7kytM9J4STS+o7NZcguoW1hZQ9jLudBFaxxWUNWsM3kSTYVCRKiwHqp0SBIk5xuq1llCAk0M/VZjgWE5Qx3IZw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797458728;
+	cv=none; b=H0YNOA8Dq4OTvsYv6IZGf0tk/oM/imoqLI0MP0TEtSUsAagT2ceVAARUxt0vZjEl6/Cn5pTduRR+OxGXfrcG5P9zxOf52+i23uM7M0w4jjux/JONuBjmHTToymupqFHvQER557ywAE6g5/t28dhcv73Xp0ddmH/hYHIH1nYBLARDix8pVqLY2DJAXi2hqaTIQyfwjJlLrrY9YnV6QzgPIjsg5FQQo5hmE6TcLdaZCd9cm/LyJsuc+A2BW5JxfGOdk507Tm/gzDNwQJ5P/vKgHpEGmIsO8JGR9EXhM/tuq+lnbCOeggRLDgJHMmYmIQb7DvtDXDC0maYDJhdipBRI6g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797456686; c=relaxed/relaxed;
-	bh=+WU5qxzaFapFC+iko0EkcTuDcTK8m7nRP7RVmNVzBSM=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=SZAtiDVTrBLg3oTLlaiB2pJBpRHttHInT89kOtMqckH2n/1WKo/bna3Gg4c4knBXtHt5/SaUKhP+QfYPEu0aOR3dBwe3Rcyzus3BW3hHGV8RSLnVPG7DUlgXNW5PP4j9LoFxVUN5w+joXXvtkV/eWqlJJ0saCPsPRJA7GRgo2S5C1uiv45/8DNPS9/AmJCw/PjbMzY7vjMgaYy50nV0oNsoK7QqOsxdUkZDp1XLVPvZ+yDJBcW6zdlr6VVEtmN1ISkKYCyeFKyTz58a4sHf0FRboqNJwxVRemnJm7Lq91FjxQ8t6YVWmbpbRnvpDQOgRiOh14Bt9imwRYgbzq5qUIg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1qzOjjl; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797458728; c=relaxed/relaxed;
+	bh=00g1Gg94t4LYhUN3JAEes16EuUhnZfWCcPFpJbNHfhM=;
+	h=Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To; b=kqzg+5wPEZ5mxDGgZdIz5R7tjUi44+o5ZiOeDue3BVF2EtFlNyJdFf58/uk22c9EkPmau0Xv3SX717IBnHUav2hjrYiRQQwxuiemc4iw9d3Y1qWyi00hr1h/asUYW/ke2Wifw9c1H+VjwmImJ2UE32SwLPRH1M39pPy3ciVEdD/2Ll31XatCdnz8x1sCpAkfc1v2meEywRCsuYBTjR4hr7ItAP2HlbNuQMSLenKAIECcQqJ+HhxP3zY+8MXs1lAwDic+9Vv3frIpAtnHyKJNKx6tIxJ7paMCSToR9+AqcWykQ3Cry50LttcAhqlFIkBT4rr8FfI0tTxrlJSwkyS/WQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKFYlSBC; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=helgaas@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1qzOjjl;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKFYlSBC;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=helgaas@kernel.org; receiver=lists.ozlabs.org)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqRtj4Rh5z3fSC
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 08:31:25 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqSf01s3Jz3f41
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 09:05:28 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8DA9160D20;
-	Wed, 16 Dec 2026 21:31:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0F31F01569;
-	Wed, 16 Dec 2026 21:31:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 952BF60154;
+	Wed, 16 Dec 2026 22:05:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A5841F00936;
+	Wed, 16 Dec 2026 22:05:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456683;
-	bh=+WU5qxzaFapFC+iko0EkcTuDcTK8m7nRP7RVmNVzBSM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P1qzOjjlDbPyBzIpWH8rTxuDYbLnuaZbtXA2EVqKPxRL1aemn8NzqsctRo91uR9vI
-	 tjLPGh49+q1vyBYDtwPfsWBQsW7lb7SDl0P467GiXvxAluIuaBYMmRIq2rBuId6BzF
-	 oreO1nqK1HkIM7J+kjQrP89RcrKfHLxAHZn7FtHZgdf8RpKZOEhmhyZn+qpgTdmIaG
-	 G983xhvCSLuvXwyY+Nu9mhARubTiNXn5v/F4GBRDyBY0GDzCKcMDbDDKWwjEmT8dal
-	 kQYWUD/vryg6C9c3CImukIfOpgsNGl5tIk8DgZiQeE+xe6DftrL2A7/jDrrzXwDvLT
-	 89mUgCb/nCZAg==
-From: Helge Deller <deller@kernel.org>
-To: sparclinux@vger.kernel.org,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Chris Zankel <chris@zankel.net>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	Max Filippov <jcmvbkbc@gmail.com>,
-	linux-parisc@vger.kernel.org,
-	Andreas Schwab <schwab@linux-m68k.org>,
-	TAKANO Mitsuhiro <takano32@gmail.com>,
-	linux-mips@vger.kernel.org
-Cc: deller@gmx.de
-Subject: [PATCH v2 6/6] mips: Use generic uapi/asm/msgbuf.h header file
-Date: Wed, 16 Dec 2026 22:30:59 +0100
-Message-ID: <20261216213059.23508-7-deller@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216213059.23508-1-deller@kernel.org>
-References: <20261216213059.23508-1-deller@kernel.org>
+	s=k20260515; t=1797458725;
+	bh=00g1Gg94t4LYhUN3JAEes16EuUhnZfWCcPFpJbNHfhM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=TKFYlSBCaYQGupykS7epWB5gmU8ixHQqp2titFWIJ3G0UwxVkOxnPvo98qOucWKv6
+	 2CIfqr/JhwF+PL8GLMLlV0sFTCVxzS8/lscNp+P8FZl8UHJtPfuiUv+cv7+KYNEZF1
+	 g/gAHgCQOg57gaW0YWLHP4s01IGovPzJ7Vlgmd8EfGkR63ShZP9J+Oe8BQHA2/gCO3
+	 awqnviY6MbRxxuL2MarfedFKf5OzMh7rmvPCT5Eq+5oYdMWt7wgqzX8JkiltkphAiQ
+	 4bDJAnJhK0DLgn5h5lCbRxz+DS69s2GjnesgjdnJIpBWQFZmwG+3uk5gsbAet4jJyB
+	 WWdeYH9RfpP4g==
+Date: Wed, 16 Dec 2026 16:05:23 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Shawn Lin <shawn.lin@rock-chips.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
+	imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+	linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
+Message-ID: <20261216220523.GA2712664@bhelgaas>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -76,100 +66,59 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Helge Deller <deller@gmx.de>
+On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
+> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
+> callback but ignores its result, so a platform that fails to send
+> PME_Turn_Off still has the link brought down as if the handshake had
+> completed.
+> 
+> Turn the callback into an int returning function and propagate its
+> error from dw_pcie_suspend_noirq(), matching how the generic
+> dw_pcie_pme_turn_off() path is already handled.
+> ...
 
-The generic header now handles the big-endian case correctly.
+I think these can be simplified slightly:
 
-Signed-off-by: Helge Deller <deller@gmx.de>
-Cc: linux-mips@vger.kernel.org
----
- arch/mips/include/uapi/asm/msgbuf.h | 68 -----------------------------
- 1 file changed, 68 deletions(-)
- delete mode 100644 arch/mips/include/uapi/asm/msgbuf.h
+> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
+> ...
+> -	if (ret)
+> +	if (ret) {
+>  		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+>  }
 
-diff --git a/arch/mips/include/uapi/asm/msgbuf.h b/arch/mips/include/uapi/asm/msgbuf.h
-deleted file mode 100644
-index d546642fc67e..000000000000
---- a/arch/mips/include/uapi/asm/msgbuf.h
-+++ /dev/null
-@@ -1,68 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
--#ifndef _ASM_MSGBUF_H
--#define _ASM_MSGBUF_H
--
--#include <asm/ipcbuf.h>
--
--/*
-- * The msqid64_ds structure for the MIPS architecture.
-- * Note extra padding because this structure is passed back and forth
-- * between kernel and user space.
-- *
-- * Pad space is left for:
-- * - 2 miscellaneous unsigned long values
-- */
--
--#if defined(__mips64)
--struct msqid64_ds {
--	struct ipc64_perm msg_perm;
--	long msg_stime;			/* last msgsnd time */
--	long msg_rtime;			/* last msgrcv time */
--	long msg_ctime;			/* last change time */
--	unsigned long  msg_cbytes;	/* current number of bytes on queue */
--	unsigned long  msg_qnum;	/* number of messages in queue */
--	unsigned long  msg_qbytes;	/* max number of bytes on queue */
--	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
--	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused4;
--	unsigned long  __unused5;
--};
--#elif defined (__MIPSEB__)
--struct msqid64_ds {
--	struct ipc64_perm msg_perm;
--	unsigned long  msg_stime_high;
--	unsigned long  msg_stime;	/* last msgsnd time */
--	unsigned long  msg_rtime_high;
--	unsigned long  msg_rtime;	/* last msgrcv time */
--	unsigned long  msg_ctime_high;
--	unsigned long  msg_ctime;	/* last change time */
--	unsigned long  msg_cbytes;	/* current number of bytes on queue */
--	unsigned long  msg_qnum;	/* number of messages in queue */
--	unsigned long  msg_qbytes;	/* max number of bytes on queue */
--	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
--	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused4;
--	unsigned long  __unused5;
--};
--#elif defined (__MIPSEL__)
--struct msqid64_ds {
--	struct ipc64_perm msg_perm;
--	unsigned long  msg_stime;	/* last msgsnd time */
--	unsigned long  msg_stime_high;
--	unsigned long  msg_rtime;	/* last msgrcv time */
--	unsigned long  msg_rtime_high;
--	unsigned long  msg_ctime;	/* last change time */
--	unsigned long  msg_ctime_high;
--	unsigned long  msg_cbytes;	/* current number of bytes on queue */
--	unsigned long  msg_qnum;	/* number of messages in queue */
--	unsigned long  msg_qbytes;	/* max number of bytes on queue */
--	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
--	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused4;
--	unsigned long  __unused5;
--};
--#else
--#warning no endianness set
--#endif
--
--#endif /* _ASM_MSGBUF_H */
--- 
-2.54.0
+  if (ret)
+    dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
 
+  return ret;
+
+> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
+>  {
+> ...
+> -	if (ret)
+> +	if (ret) {
+>  		dev_err(dev, "Failed to get ready to enter L23 message\n");
+> +		ret = 0;
+> +	}
+> +
+> +	return ret;
+>  }
+
+  if (ret)
+    dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
+
+  return ret;
 
