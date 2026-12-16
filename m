@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D72606A688
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:07:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE542606A32E
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6H1zPQF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW12GtwD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPzD28KNz3fM9;
-	Thu, 17 Dec 2026 07:05:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451512;
-	cv=none; b=UH8T8WfmQaCJF5AH0o8r65cQgcWWIRmC97XnBpvqvZP4Kfz73wscxcZlXG8TECkPbREA/MBDe/3y36PlNj+7ETWKzMxQ73+nJpfJjT8yjA2yR8kOMve5ZO0nFpnffg9x/cuH+Ps1GG3SYQNbLY1dCRKCG95UsaQ29SCJbM+Ps6NEKV4kFO7mckmgBXwskscrtD82wjopEoZjbOJ1QmsjyvOFdj9QPGiF3dzkcxVGhaqSrjKZQfeBisidgHb2/gunBU68P5roOAQbOR5bP7bSTx2uylMAu6cWG0dHHDGFpQkOrwgN18d4CpBuCj2WIKUYB7LBJBvMCAbCYEsQaXCA6w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqPzV4Xblz3fMw;
+	Thu, 17 Dec 2026 07:05:26 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797451526;
+	cv=none; b=mVKJkO+j57v/EVJwaAAdzrQT6DqcN546DDmza9bgYKd9RyJAKUXf6An+FlZheNO7ucAmxBadc0f+kBYppNatk8tmIJgHveYtIpnjPcbmZ8YtsVjq/3H9yowJNpRYV+wd2ATNIU5c2Uj6Scw7iJepuUhBVdGfiZP8eLeJf/m4YFW0cWhdr+IhKv8+S6rFf/puGh7xbcQeerJYxL7HI/ZsXMezuRb64JVZL+IAXuSFy88EafO0+jUSG5vv7lo2K0BAjimBdCsCXf+eGixBjZ7+rTYj7d88it2rJVe2UuS9xvBq5Y12ggOwxW85A9JT7iDVM6tJGO34058X9EoCSKWFCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797451512; c=relaxed/relaxed;
-	bh=38JzkfmN9GVtfv4j8RyvH67a2If2lhYkEK5KlSS81F0=;
+	t=1797451526; c=relaxed/relaxed;
+	bh=rEkhJLHRjm/peNaQPA6kENCPd78CVCV1pSboTWnijao=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=Wn6yU7UrHq/WS09HrcY32+FCZjX1YZU3X2YegckFnWD71NOiztPfwNMtB5ndaDwPyuVttJuRIMExcn8Y7XqU4CIl+J1W1SVk9R5DSoGepZE1s/j3Ga08cBq2j2vzzgaVQf0YF4GUSnnB/xNJ7Kfetk/9WqBRNYccybwWfq7f6dibxEfrgSxaCqI3O2ZbZOu/J1Rq9WvKgvwuJpq4i/5ZxK938LXas8/cSUTxss6kkq1Yxv9slhAUiGpqj0YfqzWHHki65HUwgbUxTVkN0C5NDaYi6PJJR3kofp2DDDqadR0IYTLX4xJwVlVvjQMso2Wf22gyUiw03PFWoq5Vq+jTFw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6H1zPQF; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=oG2X29QRIRqnXXUf5S/HG5TdAGlCqyFowWmJwKlwLDKTRbyEaPcprieoUb/Mh7f4n30wrgUowJme0RqRFptDP7SXuINcvl6Rh0SzRxQx8V3rj4KgjADPixogEBtT86BXnWjEohSZUrAJtMHBtX0XpR8bFkA7zpAjPECShMexoM94pkb1jUEdJK1Pev2xGGpxVCt+FrmrozxJnQ9nUOB6IDxpEE5Q9fLQwADJOY4S90U1oGuBvKlEmr3t+cUY3DxeTqWoKb0D+r38lS5Rsp0BCndGINtQr3Zh78nATwfl0WsWLT/HpqhMYp+tyr5k9RUFUIbVVcACXrJpfIhgPvWr5Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW12GtwD; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6H1zPQF;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW12GtwD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPzC40wkz3fLW
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:05:11 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqPzT5XHlz3fMn
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 07:05:25 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ECB2843F2B;
-	Wed, 16 Dec 2026 20:05:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAEB31F01562;
-	Wed, 16 Dec 2026 20:04:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D9888620AA;
+	Wed, 16 Dec 2026 20:05:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584031F00936;
+	Wed, 16 Dec 2026 20:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451509;
-	bh=38JzkfmN9GVtfv4j8RyvH67a2If2lhYkEK5KlSS81F0=;
+	s=k20260515; t=1797451523;
+	bh=rEkhJLHRjm/peNaQPA6kENCPd78CVCV1pSboTWnijao=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=f6H1zPQFCEliYsglj+ThwYq/IezEJsXg1/lZzZKyhmEyB81dpn8k2c3fTbdafgoFj
-	 MrXQMJO87muTMccor5h1TYcJFphNbGI36oBErlylXynTLU4/QZPU7eOwcXyhdbBvbS
-	 Fc+dgshi2xi7FU4OCUe52cwPU/cSHVXWio9iQH4II5I7uvsNFMGJ6pTXQsvS6EziYE
-	 rk1xC3Rq3k8fEElqtKZhZhQA0cGBHaNnnaaXFWO6R1de0mOFjE8CsJHWrJu95obAT7
-	 SoOYp4AeSKVwlj1h+tMYQaaMhPPec3hnSe0DB3RAmsLoM3DLFBWJs74mQSgC0PdhKz
-	 FcT4iI+90gBUA==
+	b=cW12GtwDawUKvjwoW9CeUWqPnzd5rf46Ca7mk0EPjPoYCnB7qZuQwsLBDuSftAbUs
+	 1uCrgLcXVvEC4GMmwzvds17dBdNBdaZqElwPdjIGZv5vc0b2yywyGZ/mBz/2BVLfij
+	 mwf2drIowyRNUHHITu8nm+rvXQ2t2eIWzyJvtBOAe0qBmZGt/rmxbICx220mjw9X2B
+	 6T070Chnz7ecZ9JnmjCqibyc6YDpQRIueNfpQwqi+A1SlgliiotQn0swCekTB2hv0Y
+	 trC4FnnwhCRBf/XgTyMkS4cN2WS19rONtCt5HWWqvd1VoFKJEHrcd7IT0qGqAmgvJO
+	 QGACSW+pcl/Iw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:07 +0100
-Subject: [PATCH 07/28] mm/memremap: remove the KASAN shadow under the
- hotplug lock on errors
+Date: Wed, 16 Dec 2026 21:03:08 +0100
+Subject: [PATCH 08/28] mm/userfaultfd: don't move KSM zero pages with
+ UFFDIO_MOVE
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -63,7 +63,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-7-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-8-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -102,15 +102,14 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2076; i=david@kernel.org;
- h=from:subject:message-id; bh=jtL928N+Y3qTirtCiWCsu/tcA0ggF8WAqF0nsTxPwjI=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXfe8XSq9x1+WWxSsoyjrN1ArO/vL0lMTFq4baDi
- y6FROz+1FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBErNcwMiySijq9oSphV0pt
- juWbpoqLXeHPP6fe1bwrbDRv4qOe6fsZ/gq4rHzKdOuFpf/p6IVvvaPlTOdVdk/O/Xi7xtf9xD2
- ROTwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1312; i=david@kernel.org;
+ h=from:subject:message-id; bh=whWbEvDdEXlzspfbOdlTXYdZZJas8aEQ3W2OQskx5ZM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tVz7Hvewhom3F5SN/P87NYs9/IJvwqvBedmZl8MC
+ hb+0G/dUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwETiPzAyfPuWY2KX6CGzrkRd
+ 8qv4+sn/nPee+b/ipej9DqaWXz9KlBn+aT1Yvzs52P35nOkCpwR+/LQumSL2qPGSzoxfu/2Nbbm
+ WsAAA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -121,65 +120,45 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pagemap_range() adds the KASAN zero shadow for the range under the
-memory hotplug lock, and pageunmap_range() removes it under that lock.
+move_zeropage_pte() installs a new zero page PTE at the destination. If
+KSM placed that zero page, we lose the KSM marker (dirty bit), so the KSM
+zero page counters never get decremented.
 
-However, if arch_add_memory() fails, pagemap_range() drops the hotplug
-lock before removing the shadow in the error path.
+UFFDIO_MOVE refuses to move KSM folios. Let's fix it by refusing to
+move KSM-placed zero pages as well.
 
-Consequently, kasan_remove_zero_shadow() can free page tables while ptdump
-walks them, or modify them concurrently with other users of the hotplug
-lock.
+This has very low urgency, as only statistics are affected. No need to
+CC stable.
 
-Let's fix it by removing the shadow right after arch_add_memory()
-failed, before dropping the hotplug lock.
-
-This has extremely low urgency and was not reproduced as the setup is
-pretty special. No need to CC stable.
-
-Fixes: 0207df4fa1a8 ("kernel/memremap, kasan: make ZONE_DEVICE with work with KASAN")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/memremap.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ mm/userfaultfd.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/mm/memremap.c b/mm/memremap.c
-index 96e61b93469fb..d5510b133a394 100644
---- a/mm/memremap.c
-+++ b/mm/memremap.c
-@@ -220,6 +220,12 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
- 
- 		error = arch_add_memory(nid, range->start, range_len(range),
- 					params);
-+		if (error) {
-+			kasan_remove_zero_shadow(__va(range->start),
-+						 range_len(range));
-+			mem_hotplug_done();
-+			goto err_kasan;
-+		}
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 4bcf18a2188b5..8f95f866311b1 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -19,6 +19,7 @@
+ #include <linux/userfaultfd_k.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/hugetlb.h>
++#include <linux/ksm.h>
+ #include <linux/list.h>
+ #include <linux/sched/mm.h>
+ #include <linux/mm_inline.h>
+@@ -1455,6 +1456,10 @@ static int move_zeropage_pte(struct mm_struct *mm,
+ 		double_pt_unlock(dst_ptl, src_ptl);
+ 		return -EFAULT;
  	}
++	if (is_ksm_zero_pte(orig_src_pte)) {
++		double_pt_unlock(dst_ptl, src_ptl);
++		return -EBUSY;
++	}
  
- 	if (!error) {
-@@ -233,7 +239,7 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
- 
- 	mem_hotplug_done();
- 	if (error)
--		goto err_add_memory;
-+		goto err_kasan;
- 
- 	/*
- 	 * Initialization of the pages has been deferred until now in order
-@@ -247,9 +253,6 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
- 		percpu_ref_get_many(&pgmap->ref, pfn_len(pgmap, range_id));
- 	return 0;
- 
--err_add_memory:
--	if (!is_private)
--		kasan_remove_zero_shadow(__va(range->start), range_len(range));
- err_kasan:
- 	pfnmap_untrack(PHYS_PFN(range->start), range_len(range));
- err_pfn_remap:
+ 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+ 					 dst_vma->vm_page_prot));
 
 -- 
 2.56.1
