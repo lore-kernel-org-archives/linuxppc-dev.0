@@ -2,50 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFC0606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 06:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1D1606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 16 Dec 2026 06:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8yrl6DV
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BjAU3zjH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jq3SY3X4Xz3cLN;
-	Wed, 16 Dec 2026 17:10:53 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797401453;
-	cv=none; b=Lu08DpzqMFpGLu+P6q/RLfxJtBmf8DiCzrwWgfdWK/2iRxUKlelvmVndkJpx18VrYQKQhRyWrVw21uVavndWtR1XMt3tTXVtWRwK85krqOOJvY8kbwXzkpweOsb1gt/H75wJ5QTRQ4U0/NQGex3DWssS2TAGX2rkfoGAOMnWBg/uV6FSlGJt6f7eKD46/KEVs0Lhs6QPlw5SXFw926jf8RTDiQtU4Ifk3V/rUF248dDIHpomwFox5PYDRkYykaEbMyV9Q8vQcd79bIuquN121zSBLEMTZSwChYUf26rSjl9ptek/+ZsYbc0pmI1HRkiPaGcpxd5fnQF7cZLC/WyI8Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jq3Xd6Sfpz3cLQ;
+	Wed, 16 Dec 2026 17:14:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::56"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797401665;
+	cv=none; b=DAMz89leCpQ4ipGtYEPF7cqnHuSofh+cVJC2mSDN7XoE1qRECwGFxe9dM2EnOlfynXN6h15kEwyIjweB3fLuvABi30FZ1444/ZNU0QENiyudFjrsI6nJ8p/ckd/xOkrsI6I7ucDO6CNRDINnKlFDH4eIVldJ3MiXVFlRY1vgU3v+7+uKJs/yHa0SYe9yPpiugxlUgltM+xwnALLKRNOXc+jZHPVhBciXyyf14hM7vGWbSzKpkqSnGptiwMSmcXIxeebwKuhp4cItqbGncQyMEZgzw6mHm6HY/MT4pmAS+B8pxwGD5CwO/EbyPp2FM+NPsohkGo8DULyk4AVsJEWS8A==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797401453; c=relaxed/relaxed;
-	bh=x4TiX2A+i9Zwg3a7x0fnYiIf4B+ReM6CUlDjmVmxe0Q=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=Jn+NCXmO0vieIsQtvL26Siq1wI8YzsXUhMXZq3E4rtrUghXO9nd4J/VSP/+TevQa5fByyHS+Hh8m8HNFDK/S77MVvGPJirbi/PPT+2IlI3VKhNSwUnxTVgt55ma5YtKR7zkfekVD6Q7HF5xba5ri5elqNMxubGtDcOrD6sAMu8GFzjF9k0SHyOclC0LLI1XQWrYOAYA4gtSWFPcs7YEZ2S8TGeg2pTKJgGgx2kf6AjtZHAmzrErLJDm/x0ElLkNutx7mghhOwBCPtaMFJG5RKLInLuDKdUZPWZYlv+6kb4o6rAtmchcxXy4Sd6CuKg7wQRJOI0s4ndYI7BJkv9HMbQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8yrl6DV; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1797401665; c=relaxed/relaxed;
+	bh=KA5Nqa+v8MP1qwnMkyCW6Ui6WIq/k25BGBULA/jMSec=;
+	h=Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Message-Id:References:To; b=HtCS/1ztcL1D24imLLx9x/Sh86Y+T2flKvLrDe3v9k0GWt+P2cuSi+drEfrCKOBb2HHOeCQUeu4t0LZvT1o+Ds1iXUTEV91vmn4784iZvqyo+RLHzCgV5KPkNwWdUFiU1G/WGAPBMCnDpv5Pas7qwcwv04VqROOPznsGP+X41QtVHYAlmx7p15ezbgEiutIlKAAGTnN1rED1EPyzQGH5kJZbSimL8IKpDwnOIZKTXML1Q1MHldUioPMWiKo0plq+G8QQD1E71SN9woFZQRED8LZhfw6aqt0LIo73XpyfrcuwxixcXcqudAo7vpLdc2p/INb4nrBWz+SN8hnP6TrLAQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BjAU3zjH; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::56; helo=mta1.migadu.com; envelope-from=muchun.song@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8yrl6DV;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BjAU3zjH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::56; helo=mta1.migadu.com; envelope-from=muchun.song@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta1.migadu.com (out-86.mta1.migadu.com [IPv6:2001:41d0:203:375::56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq3SX66dnz3cL8
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 17:10:52 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 286B142489;
-	Wed, 16 Dec 2026 06:10:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33981F00936;
-	Wed, 16 Dec 2026 06:10:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797401449;
-	bh=x4TiX2A+i9Zwg3a7x0fnYiIf4B+ReM6CUlDjmVmxe0Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=h8yrl6DV9tecBfg45L5apJyTiix59v6dKQ92OkVTixcfUJSnp7I99H6UhJaul2sD1
-	 vWuymrLujZIOeYdXTf9918vq3jiPO4LwqQ/yi2InsENY3TFZS3el0AulgqOV6zVi7J
-	 q77ZuPa+6m/TKSf1l+Hya6dV3i6gxXagi2XC/4rHpvjDt2VqU8vAvIBHqd30jqx+76
-	 0G4dEQAA+GK5xrvOY4LLMEmxOPtHmT5o6GLqppSd4VDYN7KfeH3B72f6M8sT2pp3EY
-	 lOBM8frvNnLXHwOYMoy0YfZHsNPYzzbi9eTjguRdTEjC1x6Qyt8etlQuGBhu2Hoy7N
-	 N2qLZ6lJDyDOQ==
-Message-ID: <85f27dc6-1c4d-4182-b8a9-f832e6024024@kernel.org>
-Date: Wed, 16 Dec 2026 07:10:42 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq3XZ0b40z3cLN
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 17:14:20 +1100 (AEDT)
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+DKIM-Signature: a=rsa-sha256; bh=izs7dh6hA/1Qs87oO33m3eHFhcA1Hu7Nmcos0iWUSxc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797401637; v=1; x=1798006437;
+ b=BjAU3zjHY2qHWdE8jschK0tIYlPPkEAjH8qr3OBjqYlU8O4EyYdJvL1mEBZhv8+ZPRdPHF0C
+ zEqAtghWOXDdxeGo9jy1IGr/+FXUmEaY71vTsUs2b4nQtRQm4NR3Cs7MfJc1oDHev8T+sCMWVoB
+ 9pvnQy3zI6HCqGws+T4QEGi4=
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+Received: by smtp.migadu.com with ESMTPS id ad5b82d2621ed8db;
+	Wed, 16 Dec 2026 06:13:57 +0000
+X-Mizu-Trace-ID: ad5b82d2621ed8db
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -58,73 +56,91 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] powerpc/85xx: Add fsl,ifc to CoreNet device ids
-To: Pawel Dembicki <paweldembicki@gmail.com>, linuxppc-dev@lists.ozlabs.org
-Cc: rosenp@gmail.com, Scott Wood <oss@buserror.net>,
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2] powerpc/mm/radix: map only the requested vmemmap range
+ with base pages
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
+Date: Wed, 16 Dec 2026 14:13:39 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ linuxppc-dev@lists.ozlabs.org,
  Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Frank Li <Frank.Li@nxp.com>,
- Li Yang <leoyang.li@nxp.com>, linux-kernel@vger.kernel.org
-References: <20260922210531.1103068-2-paweldembicki@gmail.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20260922210531.1103068-2-paweldembicki@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+ Michael Ellerman <mpe@ellerman.id.au>,
+ Christophe Leroy <chleroy@kernel.org>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Donet Tom <donettom@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <CADB6739-49A5-4074-A3CD-3FCF0BE7B605@linux.dev>
+References: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
+To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-Le 22/09/2026 à 23:05, Pawel Dembicki a écrit :
-> [Vous ne recevez pas souvent de courriers de paweldembicki@gmail.com. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> Commit 0bf51cc9e9e5 ("powerpc: dts: mpc85xx: remove "simple-bus"
-> compatible from ifc node") removed the incorrect compatible string from
-> IFC nodes. Commit 25957f7c3dac ("powerpc/85xx: Add fsl,ifc to common
-> device ids") subsequently added an explicit match to mpc85xx_common_ids,
-> allowing of_platform_bus_probe() to create the IFC platform device.
-> 
-> CoreNet platforms use a separate of_device_ids table, which still lacks
-> the corresponding match. As IFC is a direct child of the root node on
-> these platforms, its platform device is not created and the controller
-> and its flash children are never probed.
-> 
-> Add the missing match to the CoreNet device table.
-> 
-> Fixes: 0bf51cc9e9e5 ("powerpc: dts: mpc85xx: remove "simple-bus" compatible from ifc node")
-> Signed-off-by: Pawel Dembicki <paweldembicki@gmail.com>
+> On Dec 16, 2026, at 13:37, Ritesh Harjani (IBM) =
+<ritesh.list@gmail.com> wrote:
+>=20
+> From: Andrew Morton <akpm@linux-foundation.org>
+>=20
+> On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
+> failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
+> vmemmap allocation fail, and kept failing after the fsdax namespace =
+was
+> destroyed:
+>=20
+>  WARNING: mm/sparse-vmemmap.c:268 at =
+vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
+>=20
+> If the PMD_SIZE allocation for a vmemmap block fails,
+> radix__vmemmap_populate() falls back to base pages, starting from the
+> PMD-aligned address rather than start.  That maps vmemmap pages =
+outside
+> the requested range.  A later hotplug overlapping that PMD finds PTEs
+> already present and hits the WARN.  The device DAX namespace then =
+fails to
+> probe.  Skip addresses below start in the base page loop.
+>=20
+> This can also be reproduced with the following sequences
+> (with -m 2^N + 1G):
+>  ndctl create-namespace -r region0 -m raw              -s 1280M
+>  ndctl create-namespace -r region0 -m devdax -M dev -a 2M -s 256M
+>  ndctl create-namespace -r region0 -m devdax -M mem -a 2M -s 256M
+>  ndctl destroy-namespace -f namespace0.2
+>  ndctl destroy-namespace -f namespace0.1
+>  ndctl destroy-namespace -f namespace0.0
+>  ndctl create-namespace -r region0 -m devdax -M mem -a 1G # this =
+causes the warn
+>=20
+> The rounding came with f5164797284d, before "mm: Generalize HVO =
+vmemmap
+> population", which makes the left-over entries fatal.
+>=20
+> Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start =
+alignment")
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Cc: Donet Tom <donettom@linux.ibm.com>
+> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
+> Cc: <stable@vger.kernel.org>
 
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> ---
->   arch/powerpc/platforms/85xx/corenet_generic.c | 3 +++
->   1 file changed, 3 insertions(+)
-> 
-> diff --git a/arch/powerpc/platforms/85xx/corenet_generic.c b/arch/powerpc/platforms/85xx/corenet_generic.c
-> index c44400e95f55..fe9e7ba5b77e 100644
-> --- a/arch/powerpc/platforms/85xx/corenet_generic.c
-> +++ b/arch/powerpc/platforms/85xx/corenet_generic.c
-> @@ -70,6 +70,9 @@ static const struct of_device_id of_device_ids[] = {
->          {
->                  .compatible     = "fsl,fpga-qixis"
->          },
-> +       {
-> +               .compatible     = "fsl,ifc",
-> +       },
->          {
->                  .compatible     = "fsl,srio",
->          },
-> --
-> 2.43.0
-> 
+Thanks.
 
 
