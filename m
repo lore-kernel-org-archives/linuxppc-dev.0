@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BC1606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 05:09:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2238606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 05:10:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QwIVJVbx
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=IMCAVmv0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqf2y5L9fz2ySc;
-	Thu, 17 Dec 2026 16:09:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::733"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797484154;
-	cv=none; b=AGsoDkFh9udJumbmZW0QskUzPlPuLKej05IxPHl+m/BfISXFjumWuL4bhhDCQuQ2951oa0xUWOvxPu+BQe6bs53JUUiINy3A4MAdO7W52aKWaV7A3acR45UVLYhsvbF8C1/WxmTX/+oHhyZHZD9Dod65ZRFjGIduEnjyrl5Qvhz6WYPxY9enevEmALUOuAmrfXVcaFKLmja5ZzkLiO7HoxJwNbv5Ob2sKPP27uP1k/SgCezAsh/50P+8H7Up+ydXOs264TmcXhfuV8kxHFi98ieRLks+UrGVIJ9JfSODE4i9rcjyg+DKy4b1yQERC96aDBLtqN3gL3cBbcBcLVZ3NQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqf4v4Rkcz2yf0;
+	Thu, 17 Dec 2026 16:10:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::834"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797484255;
+	cv=none; b=REZfIhFsy6rI3+HGygRoSiFGUymmNJNE2sHqfJkyib2euv0rDftkKFj6/8dO5dPxAhHVn/onDIIpUQ46PHe0ff+FtP3cvSz1ch1ejwTMtYTAlMHWCsipYHgtZgXTMCZC+y/XYV0BhXNCDLHSuVbW+SF4r8cP5fuigA02imN+gf9hLc74ymngDc8IQC8WxUsSOnWhaEN0FGa0a275fY3KKkSMU4U9mapNrC/airMSqOOx0SqS04N9f9+2abxFgptW/gTBDlNrdKIgov5HHtq3tVKecLNvMKMmQnoBVaGiRPCc6Fy8jjuMI+39Wv2RTTO1b6NyiXskA0QiBtgHnvgOuw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797484154; c=relaxed/relaxed;
-	bh=6EBWTAmh34EI9bmXy780Q8vbCnE0/abTB6Q02wbSmJw=;
+	t=1797484255; c=relaxed/relaxed;
+	bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
 	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id; b=gUSmsKI5nq5HoQvdYLaekM0j2b+CGh7cQLvCV/hqW7AkURja+ThK1hjVqI6eoIpT6XlXvPm5h+jamSN/PQH1CFSJOo4pBvv1YBDbBiYbnNP5WAzWL9W04mqGgGqInrYJ4WcpkpTATOJADWycsGhFiSZSgTNOrHEtdWQS2ZcCCh8uTgO1JAYelfdRil4buFMI6/OpWbQryC97rj/MJrNguTaon4E+P6QIoS/9mCMRRhuna/Btcc9QBNdzLPY7c2TIasFQaGcKi2TTyFJ8f8iMcjao3smBGCLCt7FDtCdFVDd5YZJ3H0F0x+vUSD4z5kYzfajPL+kjMDhpe+f/CmUS/Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net; dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QwIVJVbx; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::733; helo=mail-qk1-x733.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org) smtp.mailfrom=gourry.net
+	 References:Date:Message-Id; b=KPulUK9n7XygG3vHmZT3iOt4Fc9Th3s3MeTgG/LWHtmV+5XGiT5wC3pcqr3SIq4ylsw3GZ/6jvUFvMH2B9ObmQxlv/nVZT3hkvncwK8oLAtcrzHkf/H1icOW0Pt9D41+3+CO2fanE2bu+wBXZK6wPWjtxCrwMfb+Pi119wNbXk4dXRi982/vCcCx2CoYvYN1jsX/eRaFG+UJKF1MAPKhU9FmksEZ5JoB2iEDnyoTxhKnRUKc8ZmMJVMNWmXun124BS3SrO+IUHnKpGTHEKDnN6PNXjoL0CHI9P3vWi8u8vymtTLxqwVJaA32iyfaJ710vdd6Di0EYTME8o01PPadxA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net; dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=IMCAVmv0; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::834; helo=mail-qt1-x834.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org) smtp.mailfrom=gourry.net
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QwIVJVbx;
+	dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=IMCAVmv0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gourry.net (client-ip=2607:f8b0:4864:20::733; helo=mail-qk1-x733.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org)
-Received: from mail-qk1-x733.google.com (mail-qk1-x733.google.com [IPv6:2607:f8b0:4864:20::733])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gourry.net (client-ip=2607:f8b0:4864:20::834; helo=mail-qt1-x834.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org)
+Received: from mail-qt1-x834.google.com (mail-qt1-x834.google.com [IPv6:2607:f8b0:4864:20::834])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqf2x0kbrz2y2h
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 16:09:12 +1100 (AEDT)
-Received: by mail-qk1-x733.google.com with SMTP id af79cd13be357-94c71ef500aso26145485a.2
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 21:09:12 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqf4t5SkHz2yb9
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 16:10:54 +1100 (AEDT)
+Received: by mail-qt1-x834.google.com with SMTP id d75a77b69052e-55fc7e8596fso5415731cf.0
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 21:10:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797484150; x=1798088950; darn=lists.ozlabs.org;
+        d=gourry.net; s=google; t=1797484252; x=1798089052; darn=lists.ozlabs.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=6EBWTAmh34EI9bmXy780Q8vbCnE0/abTB6Q02wbSmJw=;
-        b=QwIVJVbxU2+/T9brqJLRPvntuugG8kvDUvMZBy0WOg5HhgHJjJHlEBSZ3P5AKxHym4
-         9HDD8Nh+80KUQ0TDavKxsasOdQnMxu7a1sR3tfhDfZ0eFMrpBT+tScjQktBin+vR/F55
-         gMQmRoEPxzp7Lch07BIcszIk5sbbtGDAMNjI014Vpp675CCyDFu86C2nNTYJc1sFgVdk
-         QDK0SEyIDQPJ1IlwkhLtMz6XXqJQjYatep5MrPYatYglC9JbBXaf2UqDeCtuwZ80nH8j
-         Xjd/Ve24icN4YnU0czhI8XtWNGvlDwCsugJjZebY7gtdd31MdmVdbOEYIFbv5gumuS/N
-         J9wA==
+        bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
+        b=IMCAVmv0M1T8jR4wtIFsoj5DwX0y5pMDtxaLEvIs7iC7ftXJeFRHVx0GZncoAnR67S
+         Eg55gqXpAEgNU28zSus/unyfWAIfTxPEzo/oXdeKsWk1zYvyrUU483+Noi9mH4f5t0uj
+         zR9GOtSZR6AzL6Nfi1wlMuljNLe7TcxA88dBlZEaYkrUHgKoxdipDmJrX2dJjmgNL9mh
+         BjpU1w1OG0jW9nfnOy9zFYflIb+PxJ7RG1GrqsG8FJXzsuUr1t3nd9nNsmWg4R2crZzL
+         fmrwjvIAHej1IRuGY13HUPxC8HxIPSatSCWeKq/4+dTwG5vGVJ5ESxjjLhNGDoDuxqDW
+         JRyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797484150; x=1798088950;
+        d=1e100.net; s=20260707; t=1797484252; x=1798089052;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6EBWTAmh34EI9bmXy780Q8vbCnE0/abTB6Q02wbSmJw=;
-        b=debOeIVKDwE7dWhN3SisHPDZs/jYEOd7Z5/DVo8MiGaayAaM3AyKjqdN51QK3gm6En
-         iLTeT3v1IGMNV7oUvYkn0FtEGcZq1BY/k4JMdAUY7tKDxrez5QbSNIuUnNDll8jOSfRh
-         OpiMSVm+aFVewvLGjJM+8Y3QStXpp0Re4NNUgGABSOx+dmJl5OgTIheLrgYJgbiZ6K8n
-         08sNav3UYhc7PCQ34MdIMn2sQhkZo3O5q5A8GAfC1TbgpIooGqEQPpaJeAnotJp+MUVz
-         tEBLVLzJLi2ERIEuu+tfo2mGl1vNkOzzX2w46Nr8DcxbgDnllwISXUjTp9JCCj5FvKEi
-         mNcw==
-X-Forwarded-Encrypted: i=1; AL+hErEyJpLWbFfzMaK4sQwPkILXRJJQd7lr0jQoDDwGND0Vd8qE9nZT60xMEuNjRkzmX6WhV0Ft8HOE4TjgBKg=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFkLev6iDOu24ViZl8yzfWOZsV1M47DR4l+G14EmEx95ObdhwdF
-	UsZ1yIn8cjGkrUDL9ugh3sV5wiqLxOyAUCKN6QxdPwBKymYMkxyGGsBdvG3QvhiJOMk=
-X-Gm-Gg: AZFdTZdcFRtezCjiJ1XeLGbwLJPTYgMcIfQUpb97v23LEBSuZcSOi8S7cWbsHMX0UsG
-	v+f/HOgqpUtI2pBFTnvxg+8HVKL8maQb2jZ/C1vIEgHZNWLCxIdxY4WX201+Gu76Vnc/J24j2Qv
-	yB0y24HD5qlL7SEHW+ngdWolbb7uSKs/Lh3g1FrzsmBJy65DJ0w+RxAsRMTs2GawMySvx2kZdlT
-	4pBZ63ovSehzGYe0g2lNQ24ONLXJ/a1Cukxjw+/aTp/YuXYs1jpBO1RY0v/SLHdDpJJQ4JHKEUu
-	8E7NtlBgmlrjpmZzNso7gLRAz4lZrMYIemzaUCdw5tIZr5GbKxzFzQo8xp2HfTuc/LBFR0CPfhA
-	Z0aby05u4TKah1eyaJm0898LjUzENZ7thMvRfoCyXbRs3k0NdZsqVuFS9EOofPxfMEJN3PRL32k
-	Fh7kmwrLCIfzmU2VXiVdIBO0BcM+S4KrYEassjJzLiZMFMG1ycDIlI3NTj+4OeZfc7fPbhAHaxg
-	TbhOw/V17+7T39xNcXirWm9Lwl7p4IZ7fr8LDxFStY07H31+Z8EJcPH1yn5VmSkIs9ZziRQ9hQy
-	FXxh677yThVGMNJGmkr4B75vC4ghi95YMxGTY5FNdKblpMiSj1y5jgMYV+HwId4RtrpwW+P97bp
-	QbEb+75EURdSTUB948SlNEMfj4AE=
-X-Received: by 2002:a05:620a:2308:20b0:949:6193:acc2 with SMTP id af79cd13be357-94f129afadcmr71206685a.69.1797484150264;
-        Wed, 16 Dec 2026 21:09:10 -0800 (PST)
+        bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
+        b=QAWKtWXvk0aOQWFILItQ16pI5IQgqjn7uWzEjXp5700T5950j92lKa9Mchbs/VXMA3
+         hOFNqttJEq2v46TcyHtSnC99h0XprDhKiUrAQHu3NRBkMx3VN7xgpQN6260dJQt2KJHW
+         0K7/hBWTF1At0nZpAgK3Y1KU8Z64iET3bJUoBJ7BUsUmkkNe5uMTCTOejMVM4unAAkCQ
+         Osqf2PrjXNw4A95NM90I2Vw5uOsbnRRk75Cy+TY5KO1GTCxYbwiZ60QJOMmUBaSB4VzN
+         /S7xB2uRRE+DPFGWvEV3iM2KO2k0w2lZk0MNbz9xBX7usvoroiPRSu3CwwxjVnPCBm1g
+         mf3g==
+X-Forwarded-Encrypted: i=1; AL+hErG14g1pIMDL8oymtVGzViQrN5uXC0bZw1ZNv/zs9cDBktTC7OXlDL8GM71+RgCnreBlId42NVNKQhG132g=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHSUnNAu3inDxBunSueI2j/98iDDB3IE4ddETfsFND54SDzYNlp
+	ssyErwEtABtcrt23bpO9tWznO+hWL4BtX6ZQ5ebWp0T17eFS6TLpDASvPZJMFU2AA1A=
+X-Gm-Gg: AZFdTZeYJAHbYF7+5JwbVxGXXNUClWd2OWBrIC0kTh8zMSt3tBnRC9gaz+tTLcH37QI
+	fbtDgXMq+2O9qOnAg6/ISiYIiXfo5ASXhg+vPBrV42qRK+1E3uZEONyq3n1gLQBJlwmtZutXQIr
+	DPpmVd4yQaDEs1zqfPyZscwRTbUOf8GRTqHJGmhdUTFeK/noqlnDykEJebWHonA5KgsKcfl5aea
+	5DpnsJNY4qJCHnBCdeX6sGl1+920EFGqwtuTONJpR232z+agi5FNLn5EOiBCRRGUBfIAYV36WMO
+	HknBxN74zc8XYdxA0uvNFtIQOJ1omcMpjOztlB822RdsoRKKloRJ+4TltahqNVSPpO5Ke6icPx7
+	WuuHTEBBmm6DZdZlWrpI79m53yXiF+tdnUitYRzaCILTtMOdLsW5ktzhhR4yW4QYd+tTt0stWV5
+	ltQ5tPFhlDiCklMvohWygBwGvGtm9QV0dqsCy9jq5ZoAxsgcLPjArrLJnCAuhK6WLhpueYj1h6R
+	c/NBriRrdkomz/USSYdwL7vok5TgZynw2AbDteHK3Fp5hu7IVpSf99Xk4Zw6hjFxhvTf1zlNRGM
+	0hzIbGEmgTwmlluPPZqkr1LazV6C/c/6OT42Yzu9smJHhniGIcp4HqhI+cV0j1E12xfKglgKzdI
+	quuezGSxBvPHnnnt6CmideQ/P+Fk=
+X-Received: by 2002:a05:622a:350:b0:560:4001:cc1 with SMTP id d75a77b69052e-56050afb590mr9030511cf.29.1797484252066;
+        Wed, 16 Dec 2026 21:10:52 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f5a6ac2sm335844985a.42.2026.12.16.21.09.08
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0d0a31sm36946591cf.26.2026.12.16.21.10.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:09:09 -0800 (PST)
+        Wed, 16 Dec 2026 21:10:51 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -90,8 +90,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 21/28] mm/memory: fix marker drops in
- unmap_mapping_folio()
+Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the
+ system goes down
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -129,55 +129,49 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261216-fixes_core_4-v1-21-294d43c772ab@kernel.org>
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-21-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 00:09:08 -0500
-Message-Id: <179748414845.2329398.6883312153432095563.b4-reply@b4>
+ <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 00:10:50 -0500
+Message-Id: <179748425053.2329398.16556641939539473639.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> Guard markers belong to the VMA, so we must only drop them when unmapping
-> the VMA. In contrast, uffd-wp markers of file-backed memory must persist
-> until a page gets truncated.
+> From: Chris Mason <mason@kernel.org>
 > 
-> However, unmap_mapping_folio() currently sets ZAP_FLAG_DROP_MARKER and
-> ends up dropping both, which is wrong. As it is used when truncating and
-> invalidating folios that are still mapped, we can silently remove guard
-> regions, and when invalidating, also uffd-wp protection.
+> offline_pages() runs under the device lock of the memory block, and can
+> take an unbounded time trying to migrate pages, until a signal arrives.
+> A concurrent reboot, power-off, halt or kexec can therefore hang waiting
+> for that device lock in device_shutdown().
 > 
-> Reproduced by mapping the first page of a loop device twice, faulting it
-> in through one mapping and installing a guard region in the other:
-> BLKDISCARD on the loop device removes the guard region.
+> Offlining triggered by user space is usually not affected, as user space
+> gets killed first, and virtio-mem is not affected either, as it
+> fake-offlines all memory before offlining it. However, ACPI eject and
+> pseries DLPAR hotplug events offline memory from kernel workers, which
+> are not killed.
 > 
-> Let's fix it by splitting ZAP_FLAG_DROP_MARKER into ZAP_FLAG_DROP_UFFD_WP
-> and ZAP_FLAG_DROP_GUARD, and only dropping uffd-wp markers when
-> truncating, using the new unmap_mapping_folio_for_truncate().
+> Let's fix it by just aborting offline_pages() when we detect a system
+> shutdown.
 > 
-> To reduce churn, keep ZAP_FLAG_DROP_MARKER for unmapping the VMA and in
-> hugetlb. For hugetlb this is fine, as it does not support guard regions.
-> 
-> This has low urgency, but as it can silently remove guard regions, do
+> This has low urgency, as we haven't hit it in practice yet. No need to
 > CC stable.
 > 
-> Fixes: 999dad824c39 ("mm/shmem: persist uffd-wp bit across zapping for file-backed")
-> Fixes: f807123d578d ("mm: allow guard regions in file-backed and read-only mappings")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Cc: stable@vger.kernel.org
+> Fixes: ecde0f3e7f9e ("mm, memory_hotplug: remove timeout from __offline_memory")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify comment and description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-reproduced and validated the fix, though there are pieces of the zap
-code here i'm unfamiliar with so will circle back around with an R-b
-later.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+This bug made me chuckle. Didn't bother trying to reproduce.
+
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
 Gregory Price (Meta) <gourry@gourry.net>
