@@ -1,40 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75EC606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 02:14:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ADB606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 02:15:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T3aWgEWU
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqZ9J3shyz3bQq;
-	Thu, 17 Dec 2026 13:14:28 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.195.24.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797473668;
-	cv=none; b=JSPC/uKDvz6QLut3G1qeIXVe9z76uC8m49hjUj7LjyUVahwUnjIarPi2HfAq/yRmyfhPm/frxdeX9JEytJq4vqjsZRcnX1du6yWl/lQFRQp2QO3JUirS+YerTRz7XQhGkMuhPT/m+SbUwqOOe/nHBoyDmOoHXla3LqFHOiWbZdTGSZgMLITxUr+1/BVk6mFu/tRE1cAd9uZ7vHtrUMjGJ3ODCcGh1cgxrrIc0qsuuixDGyTfONpuP8CBrnASBzv56PSVD9NcMmil+hRjrV0NRbde+sF+UJpJ7ExEevKPvXNGMUclWhju+AU59JzmD/LvFOBJMmtod4SSI8P61wt4qg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqZBb1VJqz3bV5;
+	Thu, 17 Dec 2026 13:15:35 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::447"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797473735;
+	cv=none; b=SoL57ZyPMpa4xSulSx6/vmosAIzavTcf1yoTm4OzWnyj/4Gd+VO2lOz/gu/CvQLrQBk3DNF3rz7lELcbxgDLdZYGngK+GNBVSFjlNDIDIKpN6UqlXOENJNh/1Qo1T7rHuYJqRT3H0H8XZ7X0tVqLNxNEnwyQjmvPwkLSfB910UfOzF1uvqi4VM/B7x1ixZS9aHsTHvxRCKdAKWhod9FhNeAHPyuO41mOe3SGiR7+XkurrSJTBrRYGNNfSQzgZAQ4jWND6CuYu+3CpdERZnqdi67lqRtTTEDvetijLaXZ9xoo6HaFg+7M1tv+BKmKjLzU2vldbFD6I87K+OZsaBBq3g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797473668; c=relaxed/relaxed;
-	bh=NSQkhB48PGtpGPLSDrdE6PkY9Gos+jMezcJ2kiYFm6A=;
-	h=Message-ID:Date:MIME-Version:Cc:Subject:To:References:From:
-	 In-Reply-To:Content-Type; b=LOwk5ut59hQdE8hbkxLcN0m8mydr/d2+H0Rm9YpDAR5+l4Ug+Iv4ru8E23VUiwhm55vJnvG6MAboC8rPyzfQNNFmerzm6henj7Tg8WoCI8ANCFI9q5aoSeMZDTSp2up4QE8wS+bFp4P79qHzA4XMpvv312KVxlbGRFUau1kX8phSIt/ODvl78kuhopa5T+OUOPMeRPtVhCCtpeF0BnNvtnOc+3r1zSr1wJYyfKCJ8U21PDEE3GB3VevUoSsgwTOGgYYCWZmaRlScGbNIFuSdQ88Jb8uf1Chk6zxuzw9dygyEMzdd/J190oWbD36D5MS0AkAJa7MZa3d96p9EBi+Deg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com; dkim=pass (1024-bit key; unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw; dkim-atps=neutral; spf=pass (client-ip=45.195.24.31; helo=mail-m2431.xmail.ntesmail.com; envelope-from=shawn.lin@rock-chips.com; receiver=lists.ozlabs.org) smtp.mailfrom=rock-chips.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+	t=1797473735; c=relaxed/relaxed;
+	bh=Ewb9MB6NiUt1G5JIupfpA6yFoUSp6ReL7Gt7igFX8G4=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=d2md56OHNdAtRX96Qzcb2HIMUB9uoLAoWC03yG4f6goL1fzEKXNYmyEbXxrMuoXfCX5WqaGygrJKQavxd08PqVnIzQVtGk2dFaJrP05h0IvzjjkKTlpArXZAmA0FR9dCpEkwMwlwwlL8Zgme6JSfckSXFot2CAD8RJYt6J9xNfjCum3ElDfiRpgjeu5dyr9xq3Aw+ZgMLGzgvCLCrkcOq+OxeVSrw4c4WJ5ITLmYj333Kpls5Dj+gma/SAU1dbBRbf0qFlP86tdaCPE6Jfk3GetoWeuNYoXLLrKtEOYkSz64wWnqxcyh09cgd3jQKKFafOeXCW6Cmptrbg1TLiLfzg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T3aWgEWU; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::447; helo=mail-pf1-x447.google.com; envelope-from=3wkujaw0kddsoxqelamofvxkhdlldib.zljifkrummz-absifpqp.lwixyp.lod@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T3aWgEWU;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=rock-chips.com (client-ip=45.195.24.31; helo=mail-m2431.xmail.ntesmail.com; envelope-from=shawn.lin@rock-chips.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 304 seconds by postgrey-1.37 at boromir; Thu, 17 Dec 2026 13:14:24 AEDT
-Received: from mail-m2431.xmail.ntesmail.com (mail-m2431.xmail.ntesmail.com [45.195.24.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::447; helo=mail-pf1-x447.google.com; envelope-from=3wkujaw0kddsoxqelamofvxkhdlldib.zljifkrummz-absifpqp.lwixyp.lod@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x447.google.com (mail-pf1-x447.google.com [IPv6:2607:f8b0:4864:20::447])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqZ9D6DcXz30DH
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 13:14:24 +1100 (AEDT)
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 713962ff6;
-	Thu, 17 Dec 2026 10:09:10 +0800 (GMT+08:00)
-Message-ID: <a1886f88-1cba-48c2-923e-8576f7f9df6e@rock-chips.com>
-Date: Thu, 17 Dec 2026 10:09:09 +0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqZBY5Nvpz3bQq
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 13:15:33 +1100 (AEDT)
+Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-8e2f375c58cso197046b3a.0
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 18:15:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797473731; x=1798078531; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ewb9MB6NiUt1G5JIupfpA6yFoUSp6ReL7Gt7igFX8G4=;
+        b=T3aWgEWU1EjP207Y+LHBw8suYz+a0elI7oR7SrYVfYjizwnt7YKHJIQ9CTmkZAQI60
+         JB28vyvddW3+33Wzn6/2GkjRF0nr3dec+cQMe4ebRFfbCWtFXot2yc1Wky2Pq1tBzfsI
+         xpH8aCwXl8XIhQcSeAw2KqB745cW5qVuxlELIFAKUOzY08omZLFOY2RGT03wJMaANeKl
+         Eii+wc4k0fjnh7vxMGeqD1vuW/ff1ZBaRgq4iGidXij60PANPIDS4+v3AsxtLnSHamWN
+         UYfvfKnOI6y2s4JrMB9DhTpTQhWp/P/x4Tw24phRM7xW59GrE0dDBJfOcLpMUmz3um/T
+         5zcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797473731; x=1798078531;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ewb9MB6NiUt1G5JIupfpA6yFoUSp6ReL7Gt7igFX8G4=;
+        b=w1bmjfz43qr5Cc2cRk76qTBzL/CuCQf+S1vtY9iz94wDiE9tzJZ9QUhZh0Gx6rQ1Ti
+         42QX9+CfInAYvpOG4vivAgyZbdGr88/2zz2LXxZRzfZlMUWTJto6RjxEI5Ir1VC4YWm4
+         C61/Qu9k4eTLpU3+FclGHYQNQIxqzQIdeKUzXbdodPbEIcvbrs54Ie7N289oq/irL8u5
+         Ke4689cirLHvXMl/XYHbhxJMzoaW6uKychSrwcSje1Bh/q5xTH5tpf9O4cID9/pAamow
+         fmoFI26WHvPxjsggt8BBgbOANuSMSoLR5VWW5w1Mqa3i/WLKf1ZSjWwiEPWHUourD32g
+         bn3A==
+X-Forwarded-Encrypted: i=1; AL+hErEGicrUaIUL8kf4QoqOYoHL1rTgPGJt4xQMP1mSZQFlmhxUGogEEJSV7pSeAEsvKAV1YIMu0qcJ9vCOlCA=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEeHcMACNs5h3YMj4OaPaUwGMGZUMKN03TmZylXOiJHT8H+Fx8g
+	CQa7flSPV3msgU6PuPeuSo7zjzfHLU3c0qfnXlcVf6zGXPjcmB81V1Lx2pL2DZLyVEAF5sG21tu
+	kjlHbuvaqwqX+9Gu+EVLuphnLPUyFPArsHQ==
+X-Received: from ploq3.prod.google.com ([2002:a17:903:1aa3:b0:2f4:9e50:37f4])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:d551:b0:2e9:7dda:bfc7 with SMTP id d9443c01a7336-2f548cad6abmr2983975ad.66.1797473730734;
+ Wed, 16 Dec 2026 18:15:30 -0800 (PST)
+Date: Thu, 17 Dec 2026 02:15:30 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -47,89 +74,99 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Bjorn Helgaas <bhelgaas@google.com>,
- Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
- imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-To: Bjorn Helgaas <helgaas@kernel.org>
-References: <20261216220523.GA2712664@bhelgaas>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261216220523.GA2712664@bhelgaas>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa281c2b19a03a4kunm9f13638d5c9d6
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk1IVhhCHk5NGUJKT0JKGlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RihKh2FwJ3Dwkjg73nfDoaD1/SU3SXzUbMx/UYVSjWyoTT/GBvLkRdfh+2l17+SMs2xfCI+2tmjWAWXdmw9i1VuidzjP5XDOE4JkdrcGtv5zoF5K882mg0mtmuL9M3TnHXGifwgcgWHGqeYkWrlb7jvSx6YgNz53xKJtkzDxDAI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=NSQkhB48PGtpGPLSDrdE6PkY9Gos+jMezcJ2kiYFm6A=;
-	h=date:mime-version:subject:message-id:from;
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217021529.2588799-2-rathodpriyank@google.com>
+Subject: [PATCH] PCI/DPC: Don't inherit firmware ERR_COR signaling settings
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Mahesh J Salgaonkar <mahesh@linux.ibm.com>, "Oliver O'Halloran" <oohall@gmail.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Bjorn
+dpc_enable() preserves all DPC Control bits other than DPC Trigger
+Enable and DPC Interrupt Enable, so ERR_COR signaling configured by
+firmware stays in effect after the OS takes control of DPC:
 
-在 2026/12/17 星期四 6:05, Bjorn Helgaas 写道:
-> On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
->> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
->> callback but ignores its result, so a platform that fails to send
->> PME_Turn_Off still has the link brought down as if the handshake had
->> completed.
->>
->> Turn the callback into an int returning function and propagate its
->> error from dw_pcie_suspend_noirq(), matching how the generic
->> dw_pcie_pme_turn_off() path is already handled.
->> ...
-> 
-> I think these can be simplified slightly:
-> 
+- If DPC ERR_COR Enable is Set, and either Correctable Error Reporting
+  Enable in Device Control or DPC SIG_SFW Enable is Set, the port sends
+  an ERR_COR Message each time DPC is triggered (PCIe r7.0 sec
+  6.2.11.2).  DPC SIG_SFW Enable alone sends nothing; it is an
+  alternative to Correctable Error Reporting Enable for gating DPC and
+  DL_Active ERR_COR signaling (sec 7.9.14.3, Table 7-281).
+- If DL_Active ERR_COR Enable is Set, and either Correctable Error
+  Reporting Enable or DPC SIG_SFW Enable is Set, the port sends an
+  ERR_COR Message each time the Link transitions to DL_Active (sec
+  6.2.11.5).
 
-Sure, will improve it later on top based on your suggestion.
+The kernel uses DPC interrupts (and Data Link Layer State Changed
+interrupts) and doesn't use these Messages.  DPC and DL_Active ERR_COR
+signaling do not Set Correctable Error Detected, so AER logs them
+without any associated error status.  The spec recommends that operating
+systems use interrupts and describes ERR_COR signaling as primarily
+intended for firmware.
 
-Thanks.
+Define the three DPC Control register bits used for ERR_COR signaling
+(PCI_EXP_DPC_CTL_ERR_COR, PCI_EXP_DPC_CTL_DL_ACTIVE, and
+PCI_EXP_DPC_CTL_SIG_SFW; PCIe r7.0 sec 7.9.14.3, Table 7-281) and clear
+them in dpc_enable().  Clearing these bits is safe even when the
+corresponding optional capabilities are not implemented, as their
+default value is 0b.  This is a policy change: DPC Completion Control
+and Poisoned TLP Egress Blocking Enable are left unchanged, and firmware
+that handles DPC itself via EDR is unaffected because dpc_enable() is
+only used when the OS controls DPC natively.
 
->> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->> ...
->> -	if (ret)
->> +	if (ret) {
->>   		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
->> +		return ret;
->> +	}
->> +
->> +	return 0;
->>   }
-> 
->    if (ret)
->      dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> 
->    return ret;
-> 
->> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->>   {
->> ...
->> -	if (ret)
->> +	if (ret) {
->>   		dev_err(dev, "Failed to get ready to enter L23 message\n");
->> +		ret = 0;
->> +	}
->> +
->> +	return ret;
->>   }
-> 
->    if (ret)
->      dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> 
->    return ret;
-> 
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
 
+I've seen firmware leave DPC ERR_COR Enable set on a Switch Downstream
+Port, so AER logged a correctable error on every DPC trigger with no
+matching status.
+
+ drivers/pci/pcie/dpc.c        | 8 +++++++-
+ include/uapi/linux/pci_regs.h | 3 +++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index e030811a43c7..3d936615d007 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -461,7 +461,13 @@ static void dpc_enable(struct pcie_device *dev)
+ 			      PCI_EXP_DPC_STATUS_INTERRUPT);
+ 
+ 	pci_read_config_word(pdev, dpc + PCI_EXP_DPC_CTL, &ctl);
+-	ctl &= ~PCI_EXP_DPC_CTL_EN_MASK;
++	/*
++	 * DPC events are signaled with DPC interrupts.  Disable ERR_COR
++	 * signaling of DPC and DL_Active events, which firmware may have
++	 * enabled but the kernel doesn't use.
++	 */
++	ctl &= ~(PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_ERR_COR |
++		 PCI_EXP_DPC_CTL_DL_ACTIVE | PCI_EXP_DPC_CTL_SIG_SFW);
+ 	ctl |= PCI_EXP_DPC_CTL_EN_FATAL | PCI_EXP_DPC_CTL_INT_EN;
+ 	pci_write_config_word(pdev, dpc + PCI_EXP_DPC_CTL, ctl);
+ }
+diff --git a/include/uapi/linux/pci_regs.h b/include/uapi/linux/pci_regs.h
+index facaa324bd86..e9bf7f4d7594 100644
+--- a/include/uapi/linux/pci_regs.h
++++ b/include/uapi/linux/pci_regs.h
+@@ -1092,6 +1092,9 @@
+ #define  PCI_EXP_DPC_CTL_EN_FATAL	0x0001	/* Enable trigger on ERR_FATAL message */
+ #define  PCI_EXP_DPC_CTL_EN_NONFATAL	0x0002	/* Enable trigger on ERR_NONFATAL message */
+ #define  PCI_EXP_DPC_CTL_INT_EN		0x0008	/* DPC Interrupt Enable */
++#define  PCI_EXP_DPC_CTL_ERR_COR	0x0010	/* DPC ERR_COR Enable */
++#define  PCI_EXP_DPC_CTL_DL_ACTIVE	0x0080	/* DL_Active ERR_COR Enable */
++#define  PCI_EXP_DPC_CTL_SIG_SFW	0x0100	/* DPC SIG_SFW Enable */
+ 
+ #define PCI_EXP_DPC_STATUS		0x08	/* DPC Status */
+ #define  PCI_EXP_DPC_STATUS_TRIGGER	    0x0001 /* Trigger Status */
+
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
 
