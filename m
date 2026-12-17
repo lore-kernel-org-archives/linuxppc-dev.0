@@ -2,72 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2080606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 06:04:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4204606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 06:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L009RZh5
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=cnVYkRXM
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqgGk1Kk2z2xmk;
-	Thu, 17 Dec 2026 17:04:30 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797487470;
-	cv=none; b=AnH+ZztSN9dsre8A86K8Dg8NZ8rnarJkX/XsHxCmVqa7E4+2mTW1uEcUH0PvoRlde8t+y/Q24aFose3G+PbB3STy6Uk+53KAInBFnYiax7JnSqanAskmUBiJuA52I/ev91Hj1eXV5wjeSRWASLVUBhyCfnjvI/8PC8YYXc5rA3K73FfIJWSAsdNEyBRic51EjcyNqxwR27PW8OkeX7ly/KG9mcGoCtuqLuP0DsgNCmi3Nm/NqOgUbCQFbWE31S5lgC1pS8iNjghI/IqrHEHtbvldnKNHnSeYP7jxYdfS7e8hkADgiLzR3rVNZiwn6ylIFvSE2xlWlifVhuSqPVt2Ug==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqgWz2VqRz30VQ;
+	Thu, 17 Dec 2026 17:15:59 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::f32"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797488159;
+	cv=none; b=iz/YtP3lEjA11tAvf/aLg5aipLSNDdd30d4I/KxAhFZCFVO1qd3KcJomKNDpZxoVu5Ex7saRUwMUTpkNUrSuR5sTCKyxIfFQylVe1+pEuxFNChqgnDovTnhJaxIhDlLWGU/raZShNNscu4Sc7h2yt/5BVoSsvEPWJ97daNY6p/xC7ToLeRjKekoT07Ul/Ua58dR7NzIagAi73w8RkmfqHtjADPOUbdO5lXTwe91Wlm8HjO1BbfeKS9Vhiaui0iDsvTmN1cd1malH5P0C6uKUBHLKKbalfV+7XPg9io+V0sWOwKZWbvT75812q7/THju9Gky5qW3ES0Z5wAhJkj1C1g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797487470; c=relaxed/relaxed;
-	bh=iASINaGW56DYg3yrhyn5qIhF50HubedLyJk8iOjPzdo=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=kN1NVg+HokIXHpYP7MsgaINJFpzEu8F6qQy5oL68ph5KYtwZ4YLYMMpEjQ7DwdxSbma08NTsj7T0rwMhl1L9cPIUOgJBIiH7gZfKri0a1Mh5Ow0hgTpOIIaBibjJKumEEyKSbO1elv3671Q9KP6DVB0gf/JhBRY+wFEDppAs/aDAb+VclDsWJcYES6LvWMil1mzNn1h3vLVag+edsPADVBboyUY2Phr0YerRA5ViM6iJfj8e9dbHz33IfXjh1X23xtaSV2QJ0Opahy/YT9/tP024LLiKjR2wbZTo1al+sRQX4p1LWJI/Zh9+nC4d2dMGGdn8R14InQSCTXzV0nq8FQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L009RZh5; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1797488159; c=relaxed/relaxed;
+	bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
+	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id; b=DgV+V0ChqH1SEXSPdUBBuQEBuCb+WKRd7BvXntVpRqTS00dLM31Xrwo+qmlZzNA+advQaVucILwPCm6rUY2AOLT+PbNBey/zA/qL3D4Nw14gqzx+3kGCKyoNoTYwr/vhKt07FX+vgs/JEGQIxSqOKa+KiFggNs+UbjFL/EGAoXbR8lrjMsIInvl5+jewUHtQ3okHIvxBPEI8bRNqg4B6u/LngklyrFAI6pWLFp+y7dFRqhKB5+uANYl56hhBalEJktuDwIaT0/O13Slx6ljpQ7Svq63b4Q0jYTueGBaTqfWto00mXMqOBbM7/gPRhJt93eoCVZ3wZ8hINwpDksgseQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net; dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=cnVYkRXM; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::f32; helo=mail-qv1-xf32.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org) smtp.mailfrom=gourry.net
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L009RZh5;
+	dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=cnVYkRXM;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gourry.net (client-ip=2607:f8b0:4864:20::f32; helo=mail-qv1-xf32.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org)
+Received: from mail-qv1-xf32.google.com (mail-qv1-xf32.google.com [IPv6:2607:f8b0:4864:20::f32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqgGj0shcz2xSN
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 17:04:28 +1100 (AEDT)
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH40Bt31569168;
-	Thu, 17 Dec 2026 06:03:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iASINa
-	GW56DYg3yrhyn5qIhF50HubedLyJk8iOjPzdo=; b=L009RZh5vf1Mlce6hbC81m
-	a7XQJ4kzuX+cFnM/KfT1vohL8O0J2NvEiRzN3KVBq5ZFJ6d5fkgqtip4LLkhWhC6
-	wbggljgrYDAFR4jQAZ+On1FPC+pzrRewOz9LpEevhh8zApmY9fBdZXyWy4r9RQBO
-	0CH4r0jZbxfzsbIht8j0t1JF4JDCTqPO+0gp/cr3OdfGaI5y+DJw8JJ8yLb/G8Hp
-	jfADZWuJivYMl7KjcwnIl2C3ikgJyqRwRwoHm9t2CfITdsZ5GWHQBXyeLTHjxXIJ
-	Ax4rFY+A80YgCAUYp7Zvby9qGWOnbtuRKz2A/GWReKVi3akp1m/38K5fqrxXoaOA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpwt4d-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 06:03:55 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3nRve772687;
-	Thu, 17 Dec 2026 06:03:54 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk4ptgjy9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 06:03:54 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH63oYE15139084
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 17 Dec 2026 06:03:50 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 42AA320043;
-	Thu, 17 Dec 2026 06:03:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DD9B520040;
-	Thu, 17 Dec 2026 06:03:43 +0000 (GMT)
-Received: from [9.124.209.3] (unknown [9.124.209.3])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 17 Dec 2026 06:03:43 +0000 (GMT)
-Message-ID: <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
-Date: Thu, 17 Dec 2026 11:33:42 +0530
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqgWw6BtGz30V4
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 17:15:56 +1100 (AEDT)
+Received: by mail-qv1-xf32.google.com with SMTP id 6a1803df08f44-92446832f5cso2702696d6.3
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 22:15:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797488153; x=1798092953; darn=lists.ozlabs.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
+        b=cnVYkRXMF6YHg+rH/9Y6IYt1Tsf2ygYf3m4t2uVtTK6TtoudYeNl4pZ2m+XTVzkDdx
+         HdjCXP4/pXE7wD2r3PqmB747O4sbBVBlsa6iXhwQNrAfM7/zVXHn6foVWmELHjVxe5sk
+         e9eH7BOtS/hntSFngtW3neuhHPRVGxdkgpFn41Q1KAkj+7gHLT0XXBnU3XZHbfHhbHs/
+         xToB6QtlwUTvMHYY6VobK9eivh22WYX5un4AJt8Zg6+YEpB94E5eJAdsQQqrRBK+NRp7
+         X85+wN2OBsJCAZ2caOtN8n0c/vzA/gwrXj2IA51Mhngdt6pG4jIvVT+wF+UlfPiF9+LF
+         0Uuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797488153; x=1798092953;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
+        b=etGc8IboCot4E04aKnGr1Zy/8o3Csz1XOC32xQKlfteJh58PZc/od+DzsRtV2yAwSu
+         zlLPjN5eVqhZcriK3WuUaKUVbg5IyoOHZN/MRcl4hPvOGBMZWnne/sj6mmNu3k2oP+Co
+         2OBRvyFT1ouFp/fSZXzs7nFsPt/PUNgLxasi2OoSSJjSa99urMOYQHalVc4Z//2m/sRG
+         spMa4mToUYuMMf15w/YOtxc91bBnyYpZP2b00iXFRNsOyxmgtRUJevAU3Hp78B6SHqhW
+         IGBmkbO3f1cdIbG8jAkJzgt7NwqD6SkQCkE1yAc5i4tHFy9QyysQzwYTdTxEyvyfyTUP
+         BHsw==
+X-Forwarded-Encrypted: i=1; AL+hErEicwPkxcM3xNaGspExNgbpK7w71BgYBgAnRl3Nzyh+K/qaoG7o5/OofLHC2dLWP7mQrflOc4XfW8LPT5U=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGOad/55iWNpKYkoYx1K82OegB45RQfrj5yM2DyT1k0OTXjoUmT
+	4aNYUEeee2mlm1o3dWPSe5bLD5NaphPIz4i0X6my95BqXVg1EGthWvc4+GJWmJ8TjT0=
+X-Gm-Gg: AZFdTZezfS0GwTVklf0X1LngeLVJidsjQaZpEA+5osQ3J/JkpQb53BxPGDYJwa74p0g
+	Bc9g31OuzSh8xqjMIw5/IDjQNc69kVOE/ZHcuD3S3UEvgOxkfw9pFkPxKzi2ccM7HloC3NOQffa
+	GFXpO+hTrbukPELlckSSAs74JBnU84DcqwayUTYfsZr+BXY8lFCRbU27itRSlVkael1HZ8LQtvD
+	cjqsco52JxxH0E1CsGNA6M4G2eeLvxLAitTEpAPEkVDxO/X14t59aIisL5ZnoVbpcypMFlVspov
+	32zZ9dCbREBgwiTiojdFd0sIh7KjSjh52yNt393zNcfQMSiXALD3JfVid+gnt3NZqRZkFiDReia
+	LMk8nVClvaOjG+1heuasN4oiiyJPUSupSW7U6A/ve7HK3vweMcMcLyMI2j8G/YNEuKh6pLaySv2
+	9GExM1h8R5meSVxjweIgMJljK93I9m9rSOHi3CmUJG69puCxy7LxWYnTjaI7uG1Eb/UC0hgWfqP
+	G4XoCT+AMbLKzfvyPa1YDcfE8q8bQBVxZL+t/BuweytC6JF7NG0BT5ZgF+ck6vhssGsb88yQPTi
+	9rNzsKIRU3SCe5UN4jVIuqw//KOG3ELniJdt6hjbrjVTL9dgyVlINXpacM6e4lcwYHfTBFlewdv
+	A86Qnzj/ESCeUQXABsEYJS2KEWa4=
+X-Received: by 2002:ad4:576c:0:b0:921:7815:2632 with SMTP id 6a1803df08f44-924533bbf82mr15180136d6.57.1797488153333;
+        Wed, 16 Dec 2026 22:15:53 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92455fd410csm1810426d6.24.2026.12.16.22.15.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:15:52 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,106 +88,96 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: Matt Turner <mattst88@gmail.com>,
-        Christian Zigotzky <chzigotzky@xenosoft.de>,
-        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
-        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
-        erhard_f@mailbox.org, chris.packham@alliedtelesis.co.nz,
-        joakim.tjernlund@infinera.com
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
-        kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
-        samir@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: ozVmoeZ8f90yfVHNjSsW6z3jaqXg7-rI
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b237b4b cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=pGLkceISAAAA:8 a=IbhQaLjfJ6SHB6wSb8IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMyBTYWx0ZWRfXx/yCxs4cOvjy
- ZqblofLwSa9+47aAUVGyowOw0PMI6b8OGzwcj8k1QzkL48kS7MU2wQm1hfRckV0vARRH6fTqUdB
- frKdM8kY4OXkaLM2YOrMX78svNHW6yE=
-X-Proofpoint-ORIG-GUID: J3fTiyThNbOmZSqNoRftRJ78E6vH07Q3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMyBTYWx0ZWRfX14rx6RcZ3Dbw
- px29ez9SCjJS/hKEtfnD4NcgvvoOre68cDlLOiUehsTu1nKPhsY5NB2SljewAzhOHmyu9+QFH7O
- vXO0nJ5VzSCuzj5IHmK40QbJupNgOzjUpNjvrezqnCW0Frpnb2lkvLKxzdpQ0uCOQsSSVriDI9V
- X1KkxjkiHZ21P+HXCKSbrYhkrZIcCwt/L3dsCd4BnPb5W1z6JBe1N2vbMcFuz6HRGgKLeFNQCXn
- euDWVeF1EDInEbsCDT+s9sjxeBIU/p3+94n0W9+UipfnbM8JdQoegeNzHvTXfC7q2GUtXPsErbx
- SWdMn3PYt8I4vtiz06siy6ffOCDRC7dLh8dhuVJCEyTJ/euscLF5L3C3GhG1yBltTpTjvnko3DK
- gqNKX6zbJBMfdjsxh2mctJf0D9UbnzaxM/OUzUdWPRzrFkUzGMnW7MHZ67iMqu12p1icdHa3EEe
- UKqc/4gAlDYz114B2NA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170023
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 25/28] mm/pagewalk: only walk PTE tables we observed
+ without a VMA
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-25-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-25-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 01:15:51 -0500
+Message-Id: <179748815160.2329398.14679420506482638529.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Matt, Thanks for trying it. Appreciated!
-
-On 12/15/26 1:00 AM, Matt Turner wrote:
-> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde <sshegde@linux.ibm.com> wrote:
->> Please test this series on other PowerPC platforms, particularly those
->> with different device-tree cache descriptions.
+On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+> Without a VMA, walk_pmd_range() reads the PMD multiple times to check
+> whether it points to a page table, and walk_pte_range() then reads it
+> again to walk that page table.
 > 
-> Tested on an iMac G4 (PowerMac6,1, 7448, ppc32, CONFIG_SMP=n) on top
-> of v7.4-rc6.
+> However, ptdump only excludes page table freeing, not vmalloc clearing a
+> huge PMD and installing a new one. So the PMD can turn from none into a
+> huge mapping in between, and we walk the huge mapping, such as an
+> ioremap'ed PCI BAR, as a PTE table.
 > 
-> Open Firmware on this machine describes only the L1 caches, as
-> d-cache-* and i-cache-* properties on the cpu node. There is no
-> l2-cache node, so the unified and split L2 paths (patches 2 and 4) are
-> not exercised here.
-
-So far, we haven't seen split L2 caches, Which sashiko was quite
-confident of.
-
-Let me cc few mores folks in MAINTAINERS file and ones i see may have
-a different platform. Apologies in case i have missed anyone.
-
-Feel free to shout at me if it breaks your system.
-
-If i don't hear from anyone about split L2/L3 cache, i  plan to drop
-PATCH 4 "cacheinfo: Support higher level split caches"
-
+> Let's fix it by reading the PMD only once when walking kernel page
+> tables, and retrying if it does not point to a page table, like
+> pte_offset_map() does.
 > 
-> /sys/devices/system/cpu/cpu0/cache/index{0,1} report the same values as
-> before (Data and Instruction, 16K, 4-way, 128 sets, 32-byte lines), and
-> lscpu -C output is unchanged. No cacheinfo errors or warnings in dmesg.
-> The only new file is uevent.
+> This has low urgency, as it requires ptdump racing with vunmap and vmap
+> of huge mappings. No need to CC stable.
 > 
-> There is no id file, though. cache_of_set_id() never finds a match for
-> a leaf whose fw_token is the cpu node itself, because
-> match_cache_node() starts walking from the next level. So "additionally
-> exposes id" in the cover letter is true for L2 and up, and for L1 on
-> big-core systems through cacheinfo_get_arch_id(), but not for L1 in
-> general.
-> 
-> Tested-by: Matt Turner <mattst88@gmail.com>
+> Fixes: 488ae6a2b933 ("mm: pagewalk: allow walking without vma")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Thanks again!
+one question below, though i don't think it makes a difference
+
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
+> +		if (walk->mm == &init_mm || addr >= TASK_SIZE) {
+> +			/* The PMD might change concurrently: read it once. */
+> +			pmd_t pmdval = pmdp_get(pmd);
+> +
+
+I think there's a preference for pmdp_get_lockless() here isn't there?
+
+silly things like x86 PAE will tear the read, but also I'd like to
+forget about x86 PAE some day bleugh... some day.
+
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
 
