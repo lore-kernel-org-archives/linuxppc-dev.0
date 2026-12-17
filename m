@@ -2,67 +2,39 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3097606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 01:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75EC606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 02:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ozlabs.org header.i=@ozlabs.org header.a=rsa-sha256 header.s=201707 header.b=qcFPRwkc
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqXXK10Qfz30V2;
-	Thu, 17 Dec 2026 12:00:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=150.107.74.76
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797469249;
-	cv=none; b=ggebVD7+Fiu0RgJLaastCWgF8XGfvEPrC0a5aHW76C5ntmWWPLegJRSp+INBSPTKiIw9974jzHenZ+rYLkpSkkn7O9MRz1CyW4jzy8TFiwN6Eh3G+PnjWFfuYg3prCYqlT8ghZDMnTFae/4HEoNnNI8E6jwGSaeN33LNKEqP1+pV3aWP6oVSkKBv2isXu43e7NOHLZpgMAv37njL+F+yM9qRleeUl1Ahgzmc43xtTdN99eT8BMifnrHuOKASCRDjhGb+CEVQlCa1+O1amO+CQnEkM3PVBX7Nb236aN2Ydf5eQ7qcPrekXSc7u9rNTK6veCJI0ZACc7BAdyft7XjEhQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqZ9J3shyz3bQq;
+	Thu, 17 Dec 2026 13:14:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.195.24.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797473668;
+	cv=none; b=JSPC/uKDvz6QLut3G1qeIXVe9z76uC8m49hjUj7LjyUVahwUnjIarPi2HfAq/yRmyfhPm/frxdeX9JEytJq4vqjsZRcnX1du6yWl/lQFRQp2QO3JUirS+YerTRz7XQhGkMuhPT/m+SbUwqOOe/nHBoyDmOoHXla3LqFHOiWbZdTGSZgMLITxUr+1/BVk6mFu/tRE1cAd9uZ7vHtrUMjGJ3ODCcGh1cgxrrIc0qsuuixDGyTfONpuP8CBrnASBzv56PSVD9NcMmil+hRjrV0NRbde+sF+UJpJ7ExEevKPvXNGMUclWhju+AU59JzmD/LvFOBJMmtod4SSI8P61wt4qg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797469249; c=relaxed/relaxed;
-	bh=+wN8XwpbNXUBiWcFT4t0pSpTObADpr1DwyYW54TQXuI=;
-	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=jQx30BTj3ehhPNuJuhIa9qlV+9MUkgfjEdBr9A0NXwauVwiUZcbPdL6HbNOg6WCCJr480oMafjSUX61VbJ/k1BFhpXbZ4j0UMyh5gpB0tnWC0ibGcP4fMAI1zWrhmEw9vtUs+g0oe7zSDlOtYwcHhHJw/NXJ0t7QK9vbc3PkNjP6j+jh6YX0ipJZPceUl7AdkW+pGHwpz9eWMVeyIbDPUC5Gkv+YLpx2a6+BLlPDCskZ9fo0aIzZFtKgs6nEoDqPK8sjnMhZg1E+tA+B5koMcq76uaioYt3H0F0LRqHwraAtv5BsYpVxmqAO2VTifgJQ+KWqw0w+Wy0HtcVB68+uNQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=ozlabs.org; dkim=pass (2048-bit key; secure) header.d=ozlabs.org header.i=@ozlabs.org header.a=rsa-sha256 header.s=201707 header.b=qcFPRwkc; dkim-atps=neutral; spf=pass (client-ip=150.107.74.76; helo=mail.ozlabs.org; envelope-from=jk@ozlabs.org; receiver=lists.ozlabs.org) smtp.mailfrom=ozlabs.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=ozlabs.org
+	t=1797473668; c=relaxed/relaxed;
+	bh=NSQkhB48PGtpGPLSDrdE6PkY9Gos+jMezcJ2kiYFm6A=;
+	h=Message-ID:Date:MIME-Version:Cc:Subject:To:References:From:
+	 In-Reply-To:Content-Type; b=LOwk5ut59hQdE8hbkxLcN0m8mydr/d2+H0Rm9YpDAR5+l4Ug+Iv4ru8E23VUiwhm55vJnvG6MAboC8rPyzfQNNFmerzm6henj7Tg8WoCI8ANCFI9q5aoSeMZDTSp2up4QE8wS+bFp4P79qHzA4XMpvv312KVxlbGRFUau1kX8phSIt/ODvl78kuhopa5T+OUOPMeRPtVhCCtpeF0BnNvtnOc+3r1zSr1wJYyfKCJ8U21PDEE3GB3VevUoSsgwTOGgYYCWZmaRlScGbNIFuSdQ88Jb8uf1Chk6zxuzw9dygyEMzdd/J190oWbD36D5MS0AkAJa7MZa3d96p9EBi+Deg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com; dkim=pass (1024-bit key; unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw; dkim-atps=neutral; spf=pass (client-ip=45.195.24.31; helo=mail-m2431.xmail.ntesmail.com; envelope-from=shawn.lin@rock-chips.com; receiver=lists.ozlabs.org) smtp.mailfrom=rock-chips.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=ozlabs.org header.i=@ozlabs.org header.a=rsa-sha256 header.s=201707 header.b=qcFPRwkc;
+	dkim=pass (1024-bit key; unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=ozlabs.org (client-ip=150.107.74.76; helo=mail.ozlabs.org; envelope-from=jk@ozlabs.org; receiver=lists.ozlabs.org)
-Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=rock-chips.com (client-ip=45.195.24.31; helo=mail-m2431.xmail.ntesmail.com; envelope-from=shawn.lin@rock-chips.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 304 seconds by postgrey-1.37 at boromir; Thu, 17 Dec 2026 13:14:24 AEDT
+Received: from mail-m2431.xmail.ntesmail.com (mail-m2431.xmail.ntesmail.com [45.195.24.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bit raw public key) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqXXH58DBz2yPq
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 12:00:47 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ozlabs.org;
-	s=201707; t=1797469247;
-	bh=+wN8XwpbNXUBiWcFT4t0pSpTObADpr1DwyYW54TQXuI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=qcFPRwkcrBhb4ZLqXCYvbuSsqNSKn0NttXYvreehh79fzynCnpfr++6tg2oezisFg
-	 DLOn9dru5mBPFLAXX44OSVADMYOjMlJtQ8l7EuOzY6Ints5eDHrAnbEXck/QN7pN9u
-	 WJ/pKJaYM/dbTNmmSOePYmFRp7lxPNDSwvmtnTpS+UWybaSrypEGqi0u3ygVj3uoA1
-	 OwHCoAuKIoayR57RgeIStsvquWX8L+0Anu8Sm21Buxn/4F88B51UZrHX1QfdgGqoV9
-	 QHmyt8h+Hca8WsqYmpmEjKVy0jFKQqO2PLfNs2cgyNehVN9Od/rsKTPrICpAMEQlz4
-	 qwK1OyUF6zmXA==
-Received: from authenticated.ozlabs.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	by mail.ozlabs.org (Postfix) with ESMTPSA id 4jqXXH23ypz4w1N;
-	Thu, 17 Dec 2026 12:00:47 +1100 (AEDT)
-Message-ID: <a60e2944187d28793cb7bdcc892a9cb7ccb70431.camel@ozlabs.org>
-Subject: Re: Ozlabs patchwork very very slow very often
-From: Jeremy Kerr <jk@ozlabs.org>
-To: Thorsten Blum <blum@kernel.org>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Stephen Rothwell	
- <sfr@canb.auug.org.au>, linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com,
-  Thorsten Blum <thorsten.blum@linux.dev>
-Date: Thu, 17 Dec 2026 09:00:45 +0800
-In-Reply-To: <ayMlgI0oVkMAXY-8@kernel.org>
-References: <8f6e5825-9468-4499-9bbd-4588a1eccc94@cs-soprasteria.com>
-	 <13ad3474-77c1-4edf-9d35-5af102bf7d43@kernel.org>
-	 <9f14b4080d6581db6ccdd61dd0fef938d79ff10f.camel@ozlabs.org>
-	 <ae23692a-afc7-4c10-82b6-3af032c66355@kernel.org>
-	 <c63e11a819ae5b0700d577c0696d85e7d808b586.camel@ozlabs.org>
-	 <ayMlgI0oVkMAXY-8@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqZ9D6DcXz30DH
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 13:14:24 +1100 (AEDT)
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 713962ff6;
+	Thu, 17 Dec 2026 10:09:10 +0800 (GMT+08:00)
+Message-ID: <a1886f88-1cba-48c2-923e-8576f7f9df6e@rock-chips.com>
+Date: Thu, 17 Dec 2026 10:09:09 +0800
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -76,43 +48,88 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, Bjorn Helgaas <bhelgaas@google.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
+ imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
+To: Bjorn Helgaas <helgaas@kernel.org>
+References: <20261216220523.GA2712664@bhelgaas>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261216220523.GA2712664@bhelgaas>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa281c2b19a03a4kunm9f13638d5c9d6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk1IVhhCHk5NGUJKT0JKGlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=RihKh2FwJ3Dwkjg73nfDoaD1/SU3SXzUbMx/UYVSjWyoTT/GBvLkRdfh+2l17+SMs2xfCI+2tmjWAWXdmw9i1VuidzjP5XDOE4JkdrcGtv5zoF5K882mg0mtmuL9M3TnHXGifwgcgWHGqeYkWrlb7jvSx6YgNz53xKJtkzDxDAI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=NSQkhB48PGtpGPLSDrdE6PkY9Gos+jMezcJ2kiYFm6A=;
+	h=date:mime-version:subject:message-id:from;
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Thorsten,
+Hi Bjorn
 
-> Most of my requests end up with the same proxy error. Just now, I had to
-> reload https://patchwork.ozlabs.org/project/linuxppc-dev/list/=C2=A04 tim=
-es
-> until it worked and I got through. The error seems to occur at random
-> times/intervals, but it happens rather frequently.
->=20
-> Just my two cents.
+在 2026/12/17 星期四 6:05, Bjorn Helgaas 写道:
+> On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
+>> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
+>> callback but ignores its result, so a platform that fails to send
+>> PME_Turn_Off still has the link brought down as if the handshake had
+>> completed.
+>>
+>> Turn the callback into an int returning function and propagate its
+>> error from dw_pcie_suspend_noirq(), matching how the generic
+>> dw_pcie_pme_turn_off() path is already handled.
+>> ...
+> 
+> I think these can be simplified slightly:
+> 
 
-OK, thanks for the info; does this look like you?
+Sure, will improve it later on top based on your suggestion.
 
-2a09:bac3: - - [17/Dec/2026:10:32:12 +1100] "GET /project/linuxppc-dev/list=
-/ HTTP/2.0" 502 457 "https://patchwork.ozlabs.org/project/linuxppc-dev/list=
-/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (K=
-HTML, like Gecko) Version/27.2 Safari/605.1.15"
-2a09:bac3: - - [17/Dec/2026:10:32:36 +1100] "GET /project/linuxppc-dev/list=
-/ HTTP/2.0" 502 468 "https://patchwork.ozlabs.org/project/linuxppc-dev/list=
-/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (K=
-HTML, like Gecko) Version/27.2 Safari/605.1.15"
-2a09:bac3: - - [17/Dec/2026:10:33:23 +1100] "GET /project/linuxppc-dev/list=
-/ HTTP/2.0" 502 468 "https://patchwork.ozlabs.org/project/linuxppc-dev/list=
-/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (K=
-HTML, like Gecko) Version/27.2 Safari/605.1.15"
+Thanks.
 
-There was a high load of requests to the /api endpoint this morning,
-which isn't currently protected by anubis; if that's causing the 502
-errors, I can look into requiring user auth for the API.
+>> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
+>> ...
+>> -	if (ret)
+>> +	if (ret) {
+>>   		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	return 0;
+>>   }
+> 
+>    if (ret)
+>      dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
+> 
+>    return ret;
+> 
+>> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
+>>   {
+>> ...
+>> -	if (ret)
+>> +	if (ret) {
+>>   		dev_err(dev, "Failed to get ready to enter L23 message\n");
+>> +		ret = 0;
+>> +	}
+>> +
+>> +	return ret;
+>>   }
+> 
+>    if (ret)
+>      dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
+> 
+>    return ret;
+> 
 
-Cheers,
-
-
-Jeremy
 
