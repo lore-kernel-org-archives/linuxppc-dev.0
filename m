@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7F5606A321
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 00:11:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F0A606A322
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 00:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6h1CT6B
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbGEOQOL
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqWR65TxHz3bdQ;
-	Thu, 17 Dec 2026 11:11:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::631"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797466274;
-	cv=none; b=MCUz5eQ2L2yLH9WQ+2ewIT9tf3UyTT+nT40EsB7YnZmQ6y+XxV8N/5UgETJI5qT6e1CB3mDVp8U/jsFzm+MjQUhgAIDQY9PFnhc8JzenBl97k1G7qOGRDvI6Qnm96wp132Dx+rQEQgqBAGr6qxVMl5Swu1KxpCgXnvMzJb/T3VNt/LZBLhamqI7wKqK1t0l0RXnsEkdbaietAOgZPeSPEUSuUhy8uhHHxT6r8Kq2CLiWhhxUQSg4S8eKZqo4XGPTztT+VG3XqV1nVuFO9Ubv+edei9EPFVnZosE8G18SkeldLLgwJxlhFAIvHH7CR+zXwn8Pk4yYo+xAD1aXB/rN2A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqWRD5q7rz3bWn;
+	Thu, 17 Dec 2026 11:11:20 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62e"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797466280;
+	cv=none; b=CLx/G9L6ShRq/rbeMeNgKfhpXKWGRxQD6FVv+S0vkmiFXooDyBRfx0yA8WbhnHsEjtmjvlFsk5OyLOPaSxasT0BcCR0U0L5fj9s+wUSjQx7j4M5RxZoY74DYwP+zTuNHAOnlDzDhY3VY4LTHfaSptTP6o6eNnYTOnDgIGtfTnXEbFizcXp+zVD6jOEu7pyioY0ETeYtB8lTvQYfghCzWXdGXWp9ZIBKRSfHGp80mrJ7L3faKeEMdGpW5x/KBWYXbCmlrxZD43FRzQJYDsyXXG7KOwXEvZDBQtBBFsypzCKug5DMQq5mv/4px34oRuVED1rx9D+emYKZxAtnJA7l8Kw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797466274; c=relaxed/relaxed;
-	bh=d/DNfBA5Fh4BXeh5vtryxiqh4fHckeMgaERzK9jivn4=;
+	t=1797466280; c=relaxed/relaxed;
+	bh=ZdjAa6uGg3P5ZNFmV3QzX3LLCKifcCZ2KYZeXyk/Nwk=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=Bxc5QJpDR2H8gSoiKBu8cmWE/wUgaVQRxkzGJ8MfUDYX0jxju03jGpMNHff2sLIevi+UWsam3msTz53ZPBzFIOtpe6y3bKj+hSqurFZUwSYNOViuL8KoSQBh0FIlhVV4SEHl5jpbrRCcY+cNO+ruxtLntEqxW2cMxflcGhksZE+vsJ/LE9TKjbBAj7ZVljNMXn0BFvzr3WH/bnjpk3/Q2FXCHAwLQKFPwXF+JgcvVFs3gbuU4OulHXZJp5M7zGx4eqApeQhnfXOCuukdhySFOM+0nGtTH17tyq39mlU7vwhxZTpkDOxnS7nbyll40IdmWL985YjKWeh6V5zM0QgjKw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6h1CT6B; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=phucduc.bui@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=crM7GLSL8vA0Drf9PNz0OwExwlotok057B9ofBc2tCGgvg6zy1KBnXUFjh1zeYCPPbsqrajn0oNeEhDDaMMXnigcAM6z79gaYIG6adfcAnR5Zw3omVy0tUDbIIRcjhiAXqAbjKas5butssiL7rr6gNH2nw/Wp58IQ518eYdCu9+BF4OiUIG6kDwT9GF55aXSoaSuBn+nd1a//G5l0Nv5ON6Ps7/UvT0uRz8RPqmFiNgbzdo0uAwJUXmT28pJYikStcEnlMHPZYhB+H0qrZzCqZZnXEofSRFg2GQdMj11o5IqhKLpGeJ0bBo0OtCuVQC02/QQM6ZR8wrpXwcynm7h2g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbGEOQOL; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::62e; helo=mail-pl1-x62e.google.com; envelope-from=phucduc.bui@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6h1CT6B;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbGEOQOL;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::631; helo=mail-pl1-x631.google.com; envelope-from=phucduc.bui@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x631.google.com (mail-pl1-x631.google.com [IPv6:2607:f8b0:4864:20::631])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::62e; helo=mail-pl1-x62e.google.com; envelope-from=phucduc.bui@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x62e.google.com (mail-pl1-x62e.google.com [IPv6:2607:f8b0:4864:20::62e])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqWR60CQZz3bV5
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 11:11:14 +1100 (AEDT)
-Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f04e3bf46dso1164085ad.2
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 16:11:13 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqWRD00yzz3bWX
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 11:11:19 +1100 (AEDT)
+Received: by mail-pl1-x62e.google.com with SMTP id d9443c01a7336-2f1d18fbb98so1308785ad.3
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 16:11:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466272; x=1798071072; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797466278; x=1798071078; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d/DNfBA5Fh4BXeh5vtryxiqh4fHckeMgaERzK9jivn4=;
-        b=d6h1CT6Bpia3b0CQGHOdjlz/sg/HAj0XJRkB+tWLo6rHaYNtMRnmOot5M0PpMbvG2S
-         YyCECbYwV3qSd6Ib6mKXdj0Z7RJ75BkGU3pQY74p9tpUb2S2cUHKKOPV1TuK/QhPnG4f
-         V0Wld7O2vaEBTfZTHArJhJ25QXmNc69QcI5HP2yyCoEvIlwfDJsRgd/kekMumg01egTb
-         rGTcZGgr0z3yu1SIh9j7Pcp846e2e7IQ3kJKx+stYQds4+w8Yw9CGa3/XQFmlzyVUjcV
-         eO7q8Ju60J9d9kxis5Sqd4yCw0NblbvZRdJoGf67e1Q4T9ORjsr4W3A1QpNMYzYU+MUT
-         qsbQ==
+        bh=ZdjAa6uGg3P5ZNFmV3QzX3LLCKifcCZ2KYZeXyk/Nwk=;
+        b=RbGEOQOLfTjCud1gfJwzRlU4EojF6emGtE8Z72sAIJXhZhJyV3FlYD2CSo3IBDwjSP
+         yTC2WnjWqMJK2rIcQhg8EyuMwb9VtxArG4E05A7/y5shB8Gsg+nZ7d1DFRORmvIFWEwR
+         iUTcsuKOhxS4h+YPlpppqLj5jB2qh8O9aGTQNlV1QKOwqZIWt/yvSXCw2/IRXGVlYsX2
+         iReJgvk5KMHBPhDu3wMVDRm9RqVZNAgCzVWAuE0jHkdo17hZ/ZKL5IGxRKwhC8zGqjYC
+         yMhRRT9zvx5//APTWtWHbueKDr5qqwKp5CyBdckaVef7iMLYlgufd4ssUwFuzFw/6SmO
+         j0fA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466272; x=1798071072;
+        d=1e100.net; s=20260707; t=1797466278; x=1798071078;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d/DNfBA5Fh4BXeh5vtryxiqh4fHckeMgaERzK9jivn4=;
-        b=MlKACYzm0IPQpJ0EDT9EDC/om3Neua8b9PaQTv8j0oo+ljkCPjwBAoyJZk8ArBkWzB
-         gS+4u40CMOpnKC8MYCndBMfN2dgRhEpRH3xJeadCfVmf0yAQUx5Fnnrrjt8GFpS4lAEq
-         wJfM156scsKZaC+OYRrGOooehwogQ5ve9GakeZGU2HzI7luCD/JWfyrD4Hc3SdS0Sjqi
-         WLvJicvnKAqudk0zZJ0JVRhBNoH5xDxhcvjJvbPyuSvZ6+1gdY2HUL4NgmpQ7Pi1cOrD
-         YRewJLMhVhsRO0MBY6Nv71M6fpDEvf/sArsee6ihYgcdevvkzlqyK7xTo2rHP3RVbmsi
-         kaLg==
-X-Forwarded-Encrypted: i=1; AL+hErEe/HEfqtQJ+me4lDc7sSOJR2NC0hzCY71HbjSIJhMdDmKaJse+A622ZZyfmD9TO+LSJQphlyo+9HVh4Vw=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFfr/PNsn3ofNeTE+LBa+m7/EQKIIQX336IvaTgvnGab8KY6EGI
-	PcQ6JujrLwsLVUbqJUKNrIKTC71C0fSLYUbUTWQdWYhQz7BOkNjEqdgq
-X-Gm-Gg: AZFdTZeguItswyFQQM92UIa24Z+0LceV0Xxlcc1OD52pRg2DuAk83qti3kHyfKx0p7e
-	8jZKtwSl2Jn75ux/0ynKenJS0pO7W0NAccUhQ81O78oHglafpu3WWgNAp04slI/4U6YnflH0Oh4
-	9aWZzENNKZ1cEtuBUHE/IjYSRRO2VdWAuggyz44LhKo8zR5rUx5Pb8XoTByyB6LRy+ygDmwlqWV
-	1jH//9U1E26CB/8f5akYhON2CBsWXa/rznwwytnkRbE/Xb+CiMpLS7ePbBlF3m/5HrM0vwbNtKr
-	6GP4SoMuvE28zjfszcUKD5cjSK757HubseS5CpG16MfvGRS2b5r0BEfk2YuKFro1JaZZ2Q1V6+P
-	Xj3zneqDnaZH816hzsiSDoxyKXbVSuLaThPIk7x/uL1N+qH7zG1dv0BispS1m4RTiztWUjJ4EIA
-	ZHfwrKCGBZb+nXQ5N0gX95e0O85TByb3/tCscB8MMVELyxyAbVHDti1PHhGyd9dX7yT6BhNivoZ
-	6uC64q2e5cNjG2oHvypTyW2czKyyqeBY8ugH/8wcnE6kMcxXt39rZlp34+tW3Jwrxlthbg4+4PZ
-	dGCQZMnBoOwgir2y9CJmNVdid9FuM7sef1hl2ktFipU2ZswIa9cQsZWpgUGx8+lPZJbEdFru/ib
-	ri4HjjM1M1z2YvKJOmzLheGfxDNgGYj0osZ3S8s5DU2rBJ+OyGDK6zolbLmeIfBE7FSrO2Qed0l
-	FdBZdXzVDASse1e/gIJ0fkP41LLOo=
-X-Received: by 2002:a17:902:fd83:b0:2f5:3364:7270 with SMTP id d9443c01a7336-2f548cc7b6fmr1152565ad.41.1797466271902;
-        Wed, 16 Dec 2026 16:11:11 -0800 (PST)
+        bh=ZdjAa6uGg3P5ZNFmV3QzX3LLCKifcCZ2KYZeXyk/Nwk=;
+        b=QxRI50h5VSQB7QZHflRB5ZgvWK90uAivG88y8fHmazSFfniCGiwKvq+B7YvsNtKEXH
+         7bAoKfCNRie6avnGgQnvXaXgstELtBW0nDfHDY5YDAoSu9U8rOaHjw9DugPCLgXshFj2
+         UmY9b4peAkyWIN6QZlu+7yNffKjN80mNk/ACoQ5mYoFB2LAy5DYZArw4xQNSS159+6Id
+         uAC25zMbwtiyUQNGwiJ3oNi8IKT0m9RK59Gp0f1SNBoPxQ63jlCrluePS3Y7CqC2+Tbq
+         0ijeP7CVn2eehWyJqWGjTnCNiiQOFcfoFzczmpGMjj/xGoadw7cH19B2544f/yJ8i16d
+         +xCQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3Ln1ps6p2cCYnGe6Pgnzf229HRDL5cdl73xEvEKL8cpGxmSdlImEkqW0EHjSvxUL0p4AD604AKVxW/Dg=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEi/t8dfepzAZiUIhrgFxMd8MKT9G0vlLVOL5SuceFRwaE5Epx+
+	1dni4jhVs+WfXYf3r+do2+jOeyAqFdplVWahuYv7MgMCLFqQdXFv36JA
+X-Gm-Gg: AZFdTZdL30ZCf0NjEfqFUT0fbOW4sBwZCGgSEatufZ7zochdAa3Oa0QftPx//lW5srD
+	g4cl2p2lqNnCFBV9Dg4YrSsxcUfa6mR0+WWi9L/tKiqpLSxy8SLIyjeM5O1FBvA9Nq6yXS+xp9f
+	JTU+tHQnrGdSn46/JBr1wm76AImD1HXH8o0o409mjLxEQ2/L36Y4KhQ5Wp5Pj0l4ZiKVB2sK9NI
+	oSseHf6kU84cISSuha9plLnKFzcYrr3751wDjyHmSarsK8LKuCOTiEsdpP/uN3sxC0PgCwyGSaW
+	Kz3/Ihd1BGw55jpUfr8GoNWlCKLbM7smA4VijISJgERDuqkqj4IuWHK67ejpDVGD5tiUmdVFiCn
+	YklNcC06PYRO7ZkpQFMAWrVbJfdZVFh9mWh9T8tpVp5zYt8wCNISnHrYztIuU9xJBlpqH26J2sO
+	qikjQ0Cw8YYLyTEzU1hcdiM8AvUoJL6Z3ckv9WYFYMEe75QtZYwfrV8ACbXvTSnDIx1rOyAuzbe
+	ANGkbk2LoQY4qpRskFBY7rETfhNX4edtDP/u7TxrFMVzo/wm4PSFQO5mnLSbZ7y41N1Hcssj+hk
+	LaVnRWfoUwXMm/i/8Ifi+vivwSjkEbeBvUpwFD97t7Z5xn8zVIMLJfGM+ckbLMTCAU3Bx4Ihpe4
+	ynPdrEOmNqfRvhyMeuz+6/1MenToqX1ToW+j70GuU0LXqaSVAqAMHZEzWhAH5HID7o3DPGcS05Z
+	XeFzYhhVI7VS28XODSRfNonLkYjl0=
+X-Received: by 2002:a17:902:f791:b0:2df:991b:4368 with SMTP id d9443c01a7336-2f54902677emr1183585ad.53.1797466277782;
+        Wed, 16 Dec 2026 16:11:17 -0800 (PST)
 Received: from localhost.localdomain ([2001:ee0:8204:a678:cc19:40b8:6400:d405])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54078ff43sm4516735ad.18.2026.12.16.16.11.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54078ff43sm4516735ad.18.2026.12.16.16.11.13
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 16:11:11 -0800 (PST)
+        Wed, 16 Dec 2026 16:11:17 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Shengjiu Wang <shengjiu.wang@nxp.com>,
@@ -90,9 +90,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v5 1/4] ASoC: fsl_micfil: Fix regmap stuck in cache-only mode without runtime PM
-Date: Thu, 17 Dec 2026 07:10:46 +0700
-Message-Id: <20261217001049.1309-2-phucduc.bui@gmail.com>
+Subject: [PATCH v5 2/4] ASoC: fsl_micfil: Fix clock leak on probe error path
+Date: Thu, 17 Dec 2026 07:10:47 +0700
+Message-Id: <20261217001049.1309-3-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
 In-Reply-To: <20261217001049.1309-1-phucduc.bui@gmail.com>
 References: <20261217001049.1309-1-phucduc.bui@gmail.com>
@@ -120,18 +120,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-The probe function explicitly enables regmap cache-only mode after
-pm_runtime_put_sync(), but cache-only mode is only disabled again in
-fsl_micfil_runtime_resume().
+With CONFIG_PM=n, the clocks enabled by the manual call to
+fsl_micfil_runtime_resume() must be disabled by calling
+fsl_micfil_runtime_suspend() manually if probe fails.
 
-With CONFIG_PM=n, fsl_micfil_runtime_resume() is called only once,
-manually in probe, and never again afterwards. The regmap therefore
-stays in cache-only mode and all register writes never reach the
-hardware.
+However, if registering the PCM or the component fails, the error
+path jumps to the wrong label (err_pm_disable) and skip this step.
 
-The explicit call is redundant when runtime PM is enabled, as
-fsl_micfil_runtime_suspend() already enables cache-only mode. Remove
-it so that the regmap stays writable with CONFIG_PM=n.
+Jump to err_pm_get_sync instead.
 
 Fixes: 367365051b06 ("ASoC: fsl_micfil: Add fsl_micfil_use_verid function")
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
@@ -140,22 +136,31 @@ Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 Changes since v1:
  - Updated the Fixes tags based on Sashiko's review.
 
- sound/soc/fsl/fsl_micfil.c | 2 --
- 1 file changed, 2 deletions(-)
+ sound/soc/fsl/fsl_micfil.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/fsl/fsl_micfil.c b/sound/soc/fsl/fsl_micfil.c
-index 588b3b8b68c5..00711900b2c1 100644
+index 00711900b2c1..976cac4ba383 100644
 --- a/sound/soc/fsl/fsl_micfil.c
 +++ b/sound/soc/fsl/fsl_micfil.c
-@@ -1658,8 +1658,6 @@ static int fsl_micfil_probe(struct platform_device *pdev)
- 	if (ret < 0 && ret != -ENOSYS)
- 		goto err_pm_get_sync;
+@@ -1665,7 +1665,7 @@ static int fsl_micfil_probe(struct platform_device *pdev)
+ 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to pcm register\n");
+-		goto err_pm_disable;
++		goto err_pm_get_sync;
+ 	}
  
--	regcache_cache_only(micfil->regmap, true);
--
- 	/*
- 	 * Register platform component before registering cpu dai for there
- 	 * is not defer probe for platform component in snd_soc_add_pcm_runtime().
+ 	fsl_micfil_dai.capture.formats = micfil->soc->formats;
+@@ -1675,7 +1675,7 @@ static int fsl_micfil_probe(struct platform_device *pdev)
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to register component %s\n",
+ 			fsl_micfil_component.name);
+-		goto err_pm_disable;
++		goto err_pm_get_sync;
+ 	}
+ 
+ 	return ret;
 -- 
 2.43.0
 
