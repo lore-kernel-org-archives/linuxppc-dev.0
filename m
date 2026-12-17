@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5506C606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF52606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:40:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7k16Qlr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glf1j/kE
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jr2j14ykhz3bbf;
-	Fri, 18 Dec 2026 07:40:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797540005;
-	cv=none; b=Qvgj2QW8Pu3PCcKU6/XoEY6O6D3/3ZrFz3Xc/+Gpq724sfFZ8Wr54Dt3jBg7+Ox9CIQYVVPXAwEMKLoWCjErNUrYYk5pkZ+vCAvRQo7RrpRNR0Hb5ttEzkIJbyvnkFlLktIbJOfSJOoxsHvjEZxqD8rwplX/vVN275JnFR93Zlk9dmp/WUuE2JA4R4+nZjLPDZK4ZaF/sqS5QZ+xuxfW+kCGe7Z1S1L6rAxf0DunNLMU4wfeGY2hgrvnK2ccVD9U6IdMHJ3UYfAc5m32njcwUg51rgdYcEQhQIrqh4eX09X+aVZHkSCry7PRY8+Z3VYsDxseKHm8BWjijleodchxZg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jr2j54WMjz304Q;
+	Fri, 18 Dec 2026 07:40:09 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797540009;
+	cv=none; b=ifdI8nh5qL1Y9F8fKCcsnJZUGcs2EZkTAvHAAtlX8m98zikFFfeRCGymbKfVMVDb/5GP+TDZknMnBjrdisMP6RvonKSI8bZzKoRj350fYWQzRIib4+FOP1bgRIlceHD4SxwQAE3kpKYR1zlE3z6+73LveoGw0YdPYlpmLSD3NPLGmHSY+SIf7eY69AIdxqadbIuh2kS1uogTL/14POv2aWTmw3Jn0FCI7O4KgZQbFEkf/jpt8mlHbrHkcZ+lLsmBm02azV7csWLOWzmlTveIEKEybbTJjJD24JYWMtxQm/UahZUOhImg4ZqjZ8Y7QcOEX+NH+c3Prr8qRzuzU8C4sg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797540005; c=relaxed/relaxed;
-	bh=urBSxc49Q14xykU0d1fEqyu9MKULznI6Aq2bokn2auQ=;
+	t=1797540009; c=relaxed/relaxed;
+	bh=krqpnsaF3wGQZHT0aCekd+SRg0ychUa3bhdUrhrFjyE=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=F0IFpVdIrCaQeYRtX1GDbM7fz1tMXKLHKubQqzexc4rN6WlbBVwTlflnULA8JumjugWGqdvuHfGZgvJBCjResSSdbssTSbYWr0Za0Yi1lZPiPOP0w7eNkZyDjTLoZKen7bwMpyT9x9MLUybtxQxfX2lEaMPQyY8x2oloisyqQ0JuWtEbxYGcvVKSUmDyWsgzuNjrrjz4Gf4AvKn5Z2LqkGzWzzQVuShulKz/6uR6pZ8pFFTJ3gnFxW51c7j6VXoAjPm3VEhhEoC99O4ltGZ4wMoNVI+dVwQuDW1IzphXwD2qzHdTYVTZFzT09uxWuDD3ybQ4QC2y+E8Kz2qYWIrWYA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7k16Qlr; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=E1L0hR1BN626fPOC/SxFbvD8b+9B+/IqNDfL/arzSPErXZpqLEmoHGysG8LH0nMfBpwDv7fW97aSvNpdHnsCWlZ7D55PlDg9RMAFf6mS5Ht5U1msVuiUYVK/XHM5TkIsilMTvg1j7wxevfupNIw4CLzyWND2oF0pqec3F8wd2dkJ/AFUQ5kafSUJZJO3aeApaOsEBigf3fWc562RYuhIFSfucLxteABfglkdzmudrLES2dQh13o/QCF/3i3ArexYbv05o9Pb8A4QUDdpn1p29UhDDjvJbx375RtqY0sWnX3p2cX2VRxUe/D3dpQ53ZN0QOLZsHkB2spNnYfK9uqyhg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glf1j/kE; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7k16Qlr;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glf1j/kE;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=deller@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jr2j10vGwz2yr7
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 07:40:05 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jr2j50PHwz2yr7
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 07:40:09 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9A5E540622;
+	by tor.source.kernel.org (Postfix) with ESMTP id D7C9D62163;
+	Thu, 17 Dec 2026 20:40:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECFDE1F000D9;
 	Thu, 17 Dec 2026 20:40:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAF821F000DA;
-	Thu, 17 Dec 2026 20:40:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540003;
-	bh=urBSxc49Q14xykU0d1fEqyu9MKULznI6Aq2bokn2auQ=;
+	s=k20260515; t=1797540006;
+	bh=krqpnsaF3wGQZHT0aCekd+SRg0ychUa3bhdUrhrFjyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l7k16QlrAcpStawqTmi6SPU/t8/IZU6+ivn4mjCn3bKDjwVsb3Z32AKSN8wNs89Bi
-	 9A7t7vpynnrB7HTyL3F+hlXfmhBLCGy1tOAkn4lEDqOQfSj2N+oePnTUNGsfX4nqNj
-	 8szAZUaNBK7gZGhXmE+aDxdb3IJphqUp485depisdnbSDoF8XtOJfFYKnpRp4AsZZ4
-	 oaXYjkCy0LlNFuGRIakS4jEUduHQo/iqcrDQ5DoWtTgz6c3huIGzoucJx2Qlasj0dX
-	 tUd2mtIdwH4y3Bw/4Fs2msC5AzWpEyWIEGqoflvwKGhsMelz9DV27306Mmd6RY1i2F
-	 5mhdlWGE3o8kw==
+	b=glf1j/kEnDK6VxNrTilW+o2k+Ir7QLxKdj562FDWVFaZEPYqCHg1iPLucNBBDpGvz
+	 AadwLiM3GomROWXsDJmIKYL6x2AINOZTQ+bv/XPIwU5HbtvPKoGXZP8hFvJYiMCdF+
+	 TpkaaqwqHH4/Yn8c/XSzmjSC9APYN8b4KDjjlvmKqyJ+MY4j0eMaJ54p5oqdSB9jU2
+	 N7wrDDFhCd1jh4I4QmZJfb1b8MxsjDSEk5EsJqEcguFTNxJkktSHxBPuam0w3O8eZm
+	 WDfS5mOmyBZg+7A066biyR6EJB473s0GZtktehtM89jUNBeBw7n2SkGF3IFzERet36
+	 VM1pjmkgaMs0Q==
 From: Helge Deller <deller@kernel.org>
 To: Max Filippov <jcmvbkbc@gmail.com>,
 	linux-kernel@vger.kernel.org,
@@ -58,9 +58,9 @@ To: Max Filippov <jcmvbkbc@gmail.com>,
 	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	Andreas Schwab <schwab@linux-m68k.org>
 Cc: Helge Deller <deller@gmx.de>
-Subject: [PATCH v4 4/7] sparc: Use generic uapi/asm/msgbuf.h header file
-Date: Thu, 17 Dec 2026 21:39:43 +0100
-Message-ID: <20261217203946.4540-5-deller@kernel.org>
+Subject: [PATCH v4 5/7] powerpc: Use generic uapi/asm/msgbuf.h header file
+Date: Thu, 17 Dec 2026 21:39:44 +0100
+Message-ID: <20261217203946.4540-6-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261217203946.4540-1-deller@kernel.org>
 References: <20261217203946.4540-1-deller@kernel.org>
@@ -90,55 +90,54 @@ From: Helge Deller <deller@gmx.de>
 Switch to the generic header which now supports big-endian targets too.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
-Cc: sparclinux@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
 ---
- arch/sparc/include/uapi/asm/msgbuf.h | 37 ----------------------------
- 1 file changed, 37 deletions(-)
- delete mode 100644 arch/sparc/include/uapi/asm/msgbuf.h
+ arch/powerpc/include/uapi/asm/msgbuf.h | 36 --------------------------
+ 1 file changed, 36 deletions(-)
+ delete mode 100644 arch/powerpc/include/uapi/asm/msgbuf.h
 
-diff --git a/arch/sparc/include/uapi/asm/msgbuf.h b/arch/sparc/include/uapi/asm/msgbuf.h
+diff --git a/arch/powerpc/include/uapi/asm/msgbuf.h b/arch/powerpc/include/uapi/asm/msgbuf.h
 deleted file mode 100644
-index 0954552da188..000000000000
---- a/arch/sparc/include/uapi/asm/msgbuf.h
+index 7919b2ba41b5..000000000000
+--- a/arch/powerpc/include/uapi/asm/msgbuf.h
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,36 +0,0 @@
 -/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
--#ifndef _SPARC_MSGBUF_H
--#define _SPARC_MSGBUF_H
+-#ifndef _ASM_POWERPC_MSGBUF_H
+-#define _ASM_POWERPC_MSGBUF_H
 -
 -#include <asm/ipcbuf.h>
 -
 -/*
-- * The msqid64_ds structure for sparc64 architecture.
+- * The msqid64_ds structure for the PowerPC architecture.
 - * Note extra padding because this structure is passed back and forth
 - * between kernel and user space.
-- *
-- * Pad space is left for:
-- * - 2 miscellaneous 32-bit values
 - */
+-
 -struct msqid64_ds {
 -	struct ipc64_perm msg_perm;
--#if defined(__sparc__) && defined(__arch64__)
--	long msg_stime;			/* last msgsnd time */
--	long msg_rtime;			/* last msgrcv time */
--	long msg_ctime;			/* last change time */
+-#ifdef __powerpc64__
+-	long		 msg_stime;	/* last msgsnd time */
+-	long		 msg_rtime;	/* last msgrcv time */
+-	long		 msg_ctime;	/* last change time */
 -#else
--	unsigned long msg_stime_high;
--	unsigned long msg_stime;	/* last msgsnd time */
--	unsigned long msg_rtime_high;
--	unsigned long msg_rtime;	/* last msgrcv time */
--	unsigned long msg_ctime_high;
--	unsigned long msg_ctime;	/* last change time */
+-	unsigned long  msg_stime_high;
+-	unsigned long  msg_stime;	/* last msgsnd time */
+-	unsigned long  msg_rtime_high;
+-	unsigned long  msg_rtime;	/* last msgrcv time */
+-	unsigned long  msg_ctime_high;
+-	unsigned long  msg_ctime;	/* last change time */
 -#endif
 -	unsigned long  msg_cbytes;	/* current number of bytes on queue */
 -	unsigned long  msg_qnum;	/* number of messages in queue */
 -	unsigned long  msg_qbytes;	/* max number of bytes on queue */
 -	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
 -	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused1;
--	unsigned long  __unused2;
+-	unsigned long  __unused4;
+-	unsigned long  __unused5;
 -};
--#endif /* _SPARC_MSGBUF_H */
+-
+-#endif	/* _ASM_POWERPC_MSGBUF_H */
 -- 
 2.54.0
 
