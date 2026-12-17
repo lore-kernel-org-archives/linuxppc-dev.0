@@ -2,75 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89791606A323
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 15:03:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B4F606A331
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 15:09:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boys/NMo
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqvF70L1Vz3bmR;
-	Fri, 18 Dec 2026 02:03:55 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797519834;
-	cv=none; b=UNnb99Vi3/I+sNWu+IgTJ1r5iI1y45Xzw8nDX1e35CI+TgyBU8MScI6i/MuSF8HQh3GskBbnDK+hksjNkVgLUxiF2X64akomh33BpZgD4aMZXYUBnhgwcKZiVumVArcR7fe2WVTR4gcA2bh5ZDzPTcAcIsMox8MNvEuTBTiM6XPZYVRgQuFWMr1zQkT4C1z2xlb/SGLqbCXXnWr5+xZad66dToT13r/Lu3pe597iNCe9nqKnOCKxVu62M4vuC/glPwjKC2C3OPUYVt8xGXaw0jKETBUN61nc69S9qaqXEbYJzqJ2rMHTZ4DKxdFN1kt+Q8/PrJbPmRsMXQYaR6z4Dg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqvMZ3Zb4z3bmM;
+	Fri, 18 Dec 2026 02:09:30 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797520170;
+	cv=none; b=MOiSarwrWPxlkdtDs/tQ42IKFQcJbdDs8tzOT+L6yg7g3PdShL0NKdG0PTv5GSJT+iaxGeYunUAeXZnrCuY5YVw6rEFz609I6MxSad1G0eTVfURUJORZ4veNbyId8Hjv2b0VJ6+ieMWg4J3mbqq2qXS0y/JJ8XdpS0s8e4I5SkfHFkDvXryJTV4YwXqO0ia4Z9xdm8f+GfV9Xu1vxJ79p5/S7rpdy4552zj42+LBqpunojYWJ0PHnXjQDR5ZrGBg66ITw+wJoA9CPga95hm11ljDOCoti7TNIulOP7c+4jvp698SnYmeKB91xXQlmXuovMZqhlFd3PLKL6dG8JIoLw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797519834; c=relaxed/relaxed;
-	bh=nR3jETB78626sDVdBtDLGsbgcIO6nlIdiwmYBCrvGkc=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=ernilsi9rSMnDHCkcqr+a99Al2GdJFCNzQDoBGDOg3V1Jb7pQ6G2bX+gn+QWaQHlufGhwQlXGrWqZojsieHRsclnrkfSr73NA4rd+vfsNuQWQf/BgyMvvcyZejk8uxmn1bLZymxIPCjDHEKX/FmoGm5D1kU1lhaqR+Q+nvfJjb8TP1eMHx562JOZ9FW5XmmB5tuuaSIG6SvNg6by5aTMQLUA6JswQIA0o12UjnjNx4tbzkTgSO16tSg4Zvk+DDi0CvzJrXpKbzbXgYtCZdQAOs0PoDMVEdQxr3f13vi+aFCQWuAgSEBMQtMoLd/nMlR/lxzS9y4sevzTp6KeVqJK3A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com; dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa; dkim-atps=neutral; spf=pass (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=catalin.marinas@arm.com; receiver=lists.ozlabs.org) smtp.mailfrom=arm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com
+	t=1797520170; c=relaxed/relaxed;
+	bh=PiFZXfPZkRu0+gYNXq3TvvalsKYHsynLO2U8UNIDMc0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=ZqWSGQwTIaBNaI0sAfp/vUp/N/wBYk0oQTw5fmd8Pwz/6J4HGPJdfbqenNbTzFaHFrKsjVDsbtJyeBubsWTKmZtPoCkSvEoDW0iMQ3qypQVXtOtJarYNAgjPF0oyFuTdDcaw+a1ksq3VomVQXAABK+yLglcUJHVPeyMKbnd0tiDbspRihwcOVfnjjzeZ9a0FjmzKtNmCAh6KFPdYEW25BwXeW0jzCKQpC8FhIgCJp666PMUEU5kHzI4CSbN8pnEEQUb8eaS7yAenB6LAuL5oooWFMr3A8bvNwiAR7JokrXd1on7Vy9qMuX9Xz8ZFOMstkskFAnqB6NXvsUeGxT9ySw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boys/NMo; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=srs0=8p9j=ke=oss.qualcomm.com=manivannan.sadhasivam@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boys/NMo;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arm.com (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=catalin.marinas@arm.com; receiver=lists.ozlabs.org)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqvF45qt2z3bl5
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 02:03:51 +1100 (AEDT)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 64A7D1476;
-	Thu, 17 Dec 2026 07:03:16 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C54DF3F632;
-	Thu, 17 Dec 2026 07:03:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797519799; bh=VyKcN3Pxne+6vSJhF/BTdmsM4dbjycGFIR1ZTMDusHs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=VTewGGWaHS7j4zhKAlLWBdkCChnkMBHxsQA+kMkkj+hDnq2yzDwR56MVodgcEKJof
-	 2vIXf1Qydtl1QuQuyxlecdkJKue0s68Z7eamq25WzNBGkhzWcGzBiulK1qHSt4pkl8
-	 dxyshKVtyjvb9SfiBHjca3nJWNLPmMzB255Jw8i4=
-Date: Thu, 17 Dec 2026 15:03:06 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
-	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
-	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
-	sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
-	aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
-	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org,
-	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org,
-	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev,
-	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com,
-	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com,
-	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com,
-	blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com,
-	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org,
-	gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
-	vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org,
-	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org,
-	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com,
-	shradhagupta@linux.microsoft.com, thuth@redhat.com,
-	ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com,
-	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH v9 03/11] arm64: kexec_file: Load the other segments with
- common helpers
-Message-ID: <ayP5qrWsfi8zhCxs@arm.com>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-4-ruanjinjie@huawei.com>
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=srs0=8p9j=ke=oss.qualcomm.com=manivannan.sadhasivam@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqvMY2gP3z3bl5
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 02:09:29 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D17106060D;
+	Thu, 17 Dec 2026 15:09:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE32D1F01825;
+	Thu, 17 Dec 2026 15:09:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797520165;
+	bh=PiFZXfPZkRu0+gYNXq3TvvalsKYHsynLO2U8UNIDMc0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Boys/NMo2QhntIYPFha0Ngxby52Cb0wjVyYKGbGD0r+gRDpEHd39bBoGz5Jy8QylK
+	 YslsgAiiMDoMVBmjYLBqOrRmMtpR0KpTjOpFmQrAkI6rCjD8t2utn0tGnSTxwiiq7c
+	 dEy6niNq+f655x3CJgDpuBawqixHSBI0BAIzTek4LqrRO2S//McP6EYZWEO6B7iVMV
+	 /hVK59RqYp73A7boA/aBXnDsEM5laRQy3pj9lKv3gl7GsnrKxEWLP8LRWvt7z2m2vS
+	 FwsZjVX+VdLrFSK3tUhep+rW5WkWeIL9qeDsFwKvO3ew1sRHPVNZak+r16XN968i+3
+	 LZx8LpxbwmcHQ==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: bhelgaas@google.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
+ minghuan.Lian@nxp.com, mingkai.hu@nxp.com, roy.zang@nxp.com, 
+ Hans Zhang <18255117159@163.com>
+Cc: robh@kernel.org, linux-pci@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ Liwen Gan <1006811761@qq.com>
+In-Reply-To: <20261212104130.2574701-1-18255117159@163.com>
+References: <20261212104130.2574701-1-18255117159@163.com>
+Subject: Re: [PATCH] PCI: layerscape-ep: Use threaded IRQ for PME event
+ handler
+Message-Id: <179752016131.120983.5651652539958536032.b4-ty@b4>
+Date: Thu, 17 Dec 2026 20:39:21 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -84,29 +70,36 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-4-ruanjinjie@huawei.com>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 06:09:17PM +0800, Jinjie Ruan wrote:
-> Use the common segment helpers to load the elf core header, the initrd
-> and the DTB instead of open coding them.  The initrd and the command line
-> come from the image.
+
+On Sat, 12 Dec 2026 18:41:30 +0800, Hans Zhang wrote:
+> ls_pcie_ep_event_handler() is registered with devm_request_irq() as a
+> hard IRQ handler and calls dw_pcie_ep_linkup()/dw_pcie_ep_linkdown() on
+> Link Up/Down events. Those call pci_epc_linkup()/pci_epc_linkdown(), which
+> take the epc->list_lock mutex, so they must not run in atomic context.
 > 
-> Cc: Catalin Marinas <catalin.marinas@arm.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Register the handler with devm_request_threaded_irq() so it runs in
+> process context.
+> 
+> [...]
 
-IIUC with patch 3 there's no function change for arm64.
+Applied, thanks!
 
-Acked-by: Catalin Marinas <catalin.marinas@arm.com>
+[1/1] PCI: layerscape-ep: Use threaded IRQ for PME event handler
+      commit: 34bb50ce3411bafda7cd9011ec7867cde91aaeda
+
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
+
+
 
