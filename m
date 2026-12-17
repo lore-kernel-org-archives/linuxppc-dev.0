@@ -1,93 +1,65 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A62606A331
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 12:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD38606A323
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 12:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Ro/uHCzd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brS9xajP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqqZ10Qhpz3blv;
-	Thu, 17 Dec 2026 23:18:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=180.181.231.80
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797509896;
-	cv=none; b=AHEjFWY17QRqvWscMFiMsSK/A7o+LFw4UYIV+s9p0cRTsOj6iK0q9hm8sOmPAdtbB4jtn0iYUHMBjM8ucEUg56UBmkwREV9AY1LXrPAvokPU9dMNWQEKFP3XyMDV0yLEuLnlsfWDiERurv27ooRAiTO+GDVU9mz3bOInW2K2rRcklqrw/Ln6F4OI9YUrizlmqUz2WRZl0MdPjqMOce+oQQCy6jfcQ4xg71sq3aO3MLYaFJp6pxsYzmMnj6ifrKtRi26JEi4LMMT3BbCkeyAliHdkW+CmdMpwPMFTQa65F8te6fj5jOZ88cYdBh87CNeiEfgPAr5F9/ESDXoDd0nQkQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqrCl6gyQz3bl5;
+	Thu, 17 Dec 2026 23:47:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797511651;
+	cv=none; b=OYfoGTgSqO5GLsIDDsXRkWHmS6/eY6+1ZB+RMaUaCOGLxSkRdHYQCdVAEBDvRXslEx09aitPfKRnI7X1SPWAMm/0e1QPoQ8m78fCwrg5bf7ByPprr/g6ARlkjcAiEKhna73VT2WRS/TWJebVyPDSFK+84KK7vKdqZLcmAnmPIIhvWnCY9sv2j4jal90IcODdbrN32o6+dcIXSUTlxqytMFvxtC80PGGqmWrbz8gsvWXrxutDIzCIpmoK20DzPED6XYavVF0Y4MmpaWJ8OLI0wup5Z7gs+WDU3Uy3FUi15zHZHo+vfiAH+Tg9K4ByFVOgY5zm31Emp7EqCuWI002spQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797509896; c=relaxed/relaxed;
-	bh=6OPhIZkwpe5dPprNPELtRdBbzVCsmOtkjPUIucBuqkU=;
+	t=1797511651; c=relaxed/relaxed;
+	bh=cofrl0W7SxOE8YCh2STXfNfB0CM7QQ6V4JLFydOomVk=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=YSE+zOGD3a0iAaHJjOfAYYZEKkom7Kzrg2EIU72FHr5immqbN9UV9+RAyXkvR7goOkAqsfR5DnfK6WgCTnSmTn0GyVFVagIDX7acGFdZVdN2sNJSIQnmERsazEqs2FLX6EcNB8iStg2Ky8nL5bzcH+Z7uGp2kIWGFVkOagqApvBdiGkvG8CMIQoi8fciCltSyEZBrMA4atLXXXGdZ6aVNmYsloalq+cLAO/EUz/g7jq7IBsozZAhl1ZOssYrK3ByxsV/YYWUzEaGFat93GQWgJU61xXDJCJlUjpgsYcp90RTiacumXku1RPSK7utoWCdXCJUo9f81MPbYxx8dnkLbQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au; dkim=pass (2048-bit key; unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Ro/uHCzd; dkim-atps=neutral; spf=pass (client-ip=180.181.231.80; helo=abb.hmeau.com; envelope-from=herbert@gondor.apana.org.au; receiver=lists.ozlabs.org) smtp.mailfrom=gondor.apana.org.au
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+	 Content-Type:Content-Disposition:In-Reply-To; b=N2gvuCie2DVAFfSzbwAYqgVrV2NrgCncgy5APJoSphhiJrd8la08GPF23wFuAZk+ZMRYf9Ev0+VJY0Rnuxs50H+Qg2kyn6BTJS+jNgSvDzP3z0P1Rx0qA3/5Q10rZWj7EY55V1SzERbavTgrpQRg8TU76qUJ9gHr8uGxhIJ/uHrebptsGAai2a2FPvmXj0s1JIrzrE+uQMcBsMVzpgu4k6L41IBgfxG+VG8q5qh3VUt7Ijt1byD68vFh8krAz5nkikGiiWfxQaZ7mHpsz6TcU5xNQb3QphPkyCqwA1BBGdsPL4mpA5M6+FKwL4kz3WLrVTFbmu6CqzNszBgUme6AgA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brS9xajP; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Ro/uHCzd;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brS9xajP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gondor.apana.org.au (client-ip=180.181.231.80; helo=abb.hmeau.com; envelope-from=herbert@gondor.apana.org.au; receiver=lists.ozlabs.org)
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqqYy5Blvz3bfY;
-	Thu, 17 Dec 2026 23:18:13 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=6OPhIZkwpe5dPprNPELtRdBbzVCsmOtkjPUIucBuqkU=; 
-	b=Ro/uHCzd0U24BySeKXISNzyWFlJRDoI4lMkYglXxEzfOsb5SIiB1ltN1vnKZmGM6Mjw+H0W1Rm9
-	vnhr9MnOadQUaEdgejdU2nVJ/fKZ45dAZWT1YVJFeiAUUcWCszPJF2C2ZyqMJG8sGrEAQEpbKVdAs
-	aDITOXKNDhiFRYB5UAt+eQfSDnvpOj7b+27w3LDfIYHaYVBFm9f3E/3C69maZPTiLKzOw/4FML++c
-	5l9hkQdj6t+GkO7+8dH1gVx5KLKJmUUxea0DllJtMBXWRU3Dh35omNK2+jyvY6iEdS6H3S/IbWQog
-	JqDHzohA2yWe1fUvspICyrFABflrpPvKIIYQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeAQd-0000000AK8m-3lnb;
-	Thu, 17 Dec 2026 20:17:49 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:17:47 +0800
-Date: Thu, 17 Dec 2026 20:17:47 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Horia =?utf-8?Q?Geant=C4=83?= <horia.geanta@nxp.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Brijesh Singh <brijesh.singh@amd.com>,
-	Bulent Abali <abali@us.ibm.com>,
-	Changwei Zou <changwei.zou@canonical.com>,
-	Dan Streetman <ddstreet@ieee.org>,
-	Dhananjay Phadke <dphadke@linux.microsoft.com>,
-	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
-	Gary R Hook <gary.hook@amd.com>, Haren Myneni <haren@us.ibm.com>,
-	Joel Stanley <joel@jms.id.au>,
-	Johnny Huang <johnny_huang@aspeedtech.com>,
-	Kim Phillips <kim.phillips@freescale.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-crypto@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Neal Liu <neal_liu@aspeedtech.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Paul Louvel <paul.louvel@bootlin.com>,
-	Robert Jennings <rcj@linux.vnet.ibm.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>,
-	Seth Jennings <sjenning@linux.vnet.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Thara Gopinath <thara.gopinath@linaro.org>,
-	Thomas Huth <thuth@redhat.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
-Subject: Re: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path
- issues (batch 2)
-Message-ID: <ayPS6xjKrGW-QSng@gondor.apana.org.au>
-References: <20261211171522.144882-1-lee@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqrCl2Cddz3bjG
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 23:47:31 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D86B9457BA;
+	Thu, 17 Dec 2026 12:47:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D04B1F00936;
+	Thu, 17 Dec 2026 12:47:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797511648;
+	bh=cofrl0W7SxOE8YCh2STXfNfB0CM7QQ6V4JLFydOomVk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=brS9xajPzurza/mFs+91WzOo5zFAzw604FoFOvF+9Th1IVIeKbQrBzhe0PqIv4Es1
+	 kX+b03ohj6MHGafMxcN70SZASL8yHOM1QHC8ZznhOB2pivitMr48c9VTJR2kzXNiVT
+	 LOCFVZCW+uIzolw8oaFbPAHsUoRl+swp5gPmr7Y2kehwliPDvsNZXX/Bm/AzRbql7A
+	 P6VeH/gAwSwIFjEcG5KjkLeMliXvr1ucPSo2rBbEGiHdpQITgAfqB3PdDWJ3HeQ6j5
+	 /JXPJZ0C9SvHRS5G/tTtHCttIQeMlEl4t+qiHWMAN81hnZxE6H7PylZ137/qhIhfYS
+	 GhqEgcyij2o3A==
+Date: Thu, 17 Dec 2026 12:47:23 +0000
+From: Mark Brown <broonie@kernel.org>
+To: phucduc.bui@gmail.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, Xiubo Li <Xiubo.Lee@gmail.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Nicolin Chen <nicoleotsuka@gmail.com>,
+	Viorel Suman <viorel.suman@nxp.com>,
+	Chancel Liu <chancel.liu@nxp.com>, linux-sound@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH v5 0/4] ASoC: fsl_micfil: Fix runtime PM and resource
+ handling
+Message-ID: <397ee82e-6993-4f5c-862e-2d3e926b73aa@sirena.org.uk>
+References: <20261217001049.1309-1-phucduc.bui@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -101,99 +73,48 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="OAIPaYHcsLit2KN2"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+In-Reply-To: <20261217001049.1309-1-phucduc.bui@gmail.com>
+X-Cookie: You are magnetic in your bearing.
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 05:14:07PM +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This second crypto batch fixes twelve DMA-mapping, bounds-checking,
-> buffer-lifetime, and error-unwind bugs across crypto drivers.
-> 
-> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: "Horia Geantă" <horia.geanta@nxp.com>
-> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-> Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-> Cc: Ashish Kalra <ashish.kalra@amd.com>
-> Cc: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: Billy Tsai <billy_tsai@aspeedtech.com>
-> Cc: Brijesh Singh <brijesh.singh@amd.com>
-> Cc: Bulent Abali <abali@us.ibm.com>
-> Cc: Changwei Zou <changwei.zou@canonical.com>
-> Cc: Dan Streetman <ddstreet@ieee.org>
-> Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
-> Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
-> Cc: Gary R Hook <gary.hook@amd.com>
-> Cc: Haren Myneni <haren@us.ibm.com>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Joel Stanley <joel@jms.id.au>
-> Cc: Johnny Huang <johnny_huang@aspeedtech.com>
-> Cc: Kim Phillips <kim.phillips@freescale.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-aspeed@lists.ozlabs.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Neal Liu <neal_liu@aspeedtech.com>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
-> Cc: Paul Louvel <paul.louvel@bootlin.com>
-> Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
-> Cc: Ryan Chen <ryan_chen@aspeedtech.com>
-> Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
-> Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
-> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-> Cc: Tan Siewert <tan.siewert@9elements.com>
-> Cc: Thara Gopinath <thara.gopinath@linaro.org>
-> Cc: Thomas Huth <thuth@redhat.com>
-> Cc: Tom Lendacky <thomas.lendacky@amd.com>
-> Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
-> 
-> Lee Jones (12):
->   crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
->   crypto: aspeed - Use software fallback when cryptlen exceeds DMA
->     buffer size
->   crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
->     path
->   crypto: nx - Account for hdrsize when sizing compress() bounce output
->   crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
->     check
->   crypto: ccp - Validate firmware-returned blob lengths before
->     copy_to_user()
->   crypto: talitos - Include eptr upper bits in
->     unmap_single_talitos_ptr()
->   crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
->   crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
->   crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
->   crypto: talitos - Check dma_map_sg() return values in
->     common_nonsnoop()
->   crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
-> 
->  drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
->  drivers/crypto/caam/caampkc.c              |   5 +
->  drivers/crypto/ccp/sev-dev.c               |  30 +++++-
->  drivers/crypto/nx/nx-842.c                 |   5 +-
->  drivers/crypto/qce/aead.c                  |   2 +-
->  drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
->  6 files changed, 124 insertions(+), 22 deletions(-)
-> 
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
 
-All applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+--OAIPaYHcsLit2KN2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Thu, Dec 17, 2026 at 07:10:45AM +0700, phucduc.bui@gmail.com wrote:
+> From: bui duc phuc <phucduc.bui@gmail.com>
+>=20
+> Hi all,
+>=20
+> Fix several runtime PM and clock handling issues in the
+> MICFIL driver, simplify probe error handling.
+
+This doesn't apply against current code, please check and resend.
+
+--OAIPaYHcsLit2KN2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj2doACgkQJNaLcl1U
+h9DxYgf9H7iWl420fr/UoRf7WER3Cchx9oVmmwJi3Jk6GrZgO7iUmxTlMnKKSF0E
+Zw97Y5JegR8FThbVLImCDAdsraz6VwUkIrKze8F+b/cJoazLZIZnH4dm4xhrYFYL
+PcIRpjwi9ClePwB2Wlvsd7I+STBsz6+ZxvyEq1CsSW+036OeFCW+iVioloVvmJBf
+oJs8kc9Ma6QH1h5ZM6uOPzAwu9GkvECr4RYB8esQlRzYKrHONwWAxoNUQQ1ra7I+
+RvxPdcdSGNCrgsNsKZOHRKsgDq93KCqblILA2JKiVHl+H3+8I746ulZSf+X+fde5
+Czum+a98/y/Q5AIyCCMH75s85cOXRA==
+=+2tt
+-----END PGP SIGNATURE-----
+
+--OAIPaYHcsLit2KN2--
 
