@@ -1,80 +1,80 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98592606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 04:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01B8606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 04:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=B3d6x/+K
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=IL3AE5Zj
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqddz1X3Qz3bf2;
-	Thu, 17 Dec 2026 15:51:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::f2f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797483063;
-	cv=none; b=DeDDGG+kqrB8dfn2Ufbc0WpRyX3crdlRoXW8t4DpVj8EJfK30i+ll+YFKhriYQaaFgpxiBTpo0VySEttslLU4fDitXBq1HU5gXoM08rP8T46CyRqaMYm51+LiYOslDjShsgiAGiBcGG2HCAXhFNUTHKdHg0i8VCbdTDX5PnKYgAKQYLa+fbZuh9Bv2abJ8YNzLYvCWZYIG/Bz3EQfGpGz9iRhCBIurObZrqtAn9kzy9yIoC0TMh6GBSOX/bf22WSS+8PhW1eD6uJR7iWIg67zogApC+WUOXp/WHyZ45X2b0zOrba/cSeemMhSSHiAuwYRN54TCIN97+avRxBLuTWiw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqdkh50dlz3bf2;
+	Thu, 17 Dec 2026 15:55:08 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::72a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797483308;
+	cv=none; b=Lpos7N7QQ7QEcusn2jIv7dzqTo3Kt+BmPJWPF1QzQpqRAYrjkXu6ChZeDsItJwD1g3uuSJrR0gwDzRk/FfE7kjwR3aK9bigCwBNSQyO3bFnlzWuP/3etTWzJhIcZvUcAtDD3jbUzjHZ0RWn6DFRqL+5NjPRZZz+wQyzT2V1J14E92SKT0bWnlAmjCXNe7dZzmQNdzQ9q9Va0LBYA79mHWWamOsRXXVyGXT1VOP6QGOXLc24bNP1t1lAaE6fyJU/uG4orAqvSlgfi9gB1F9cg1tsz2PjLbjSUKMPzIIXUVHypIAQcGpGw8llRNKIc4KUoQJpuRFWmWAANgcBO5QhZ2g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797483063; c=relaxed/relaxed;
-	bh=i7KtDUvkazEU0+S3hGUb7RfJT8zRyWx4HAD8Z6Vgjrg=;
+	t=1797483308; c=relaxed/relaxed;
+	bh=0TsCdJdrQvHionUJl5Hq1OMpaVY8/CRUo5edZR5nOJg=;
 	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id; b=QuhHhqEksDag/V1UhssK2ZmIm3LBcQhLhOB3jCtJOWLRjkxALA4LTji9z9xixo4CCYB2Y3FLLDOYQcPljYQPc9n4npZmMpt2AgVJt3VPDO6Ubx7G0df38CKeXTbr1ymvZbZDodqaOO0os8xUhg3VS8dvWowGKwUm5OYfiY+S/f0+DiTmBkl/ShhNrf1i6VQKTVssyQJlZZGGHYapOq33OniuCOQkaEbgIcb1ICCJTciM0Zu2lC/+0gcYBtePa4eCiBM40nlqMRlbwaLY5ubdRVp9MIhsSvRVaWfF1D0hmoGDI+EZQ0UynklpBcLLKMghqo6MdrN8PHXhgOJhK7OkGg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net; dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=B3d6x/+K; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::f2f; helo=mail-qv1-xf2f.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org) smtp.mailfrom=gourry.net
+	 References:Date:Message-Id; b=FykgcwgVZb4wjPs4CuqAxsrmQbngenU7Pu30CPj9laDlBJt8O007WaWbOZgR8RJBCowr1AbWTNdjyIVggvEQsJ/45v3EQCyklvmiJCk+5pgGfTiKHOudyQiBVGJdNNwlu7HDo4R4Zkp9pCfzUbtBmIH/39hxz1tbZOvwJZbdFBWAavo9S5PFp6BJMhXfUSFzzkOySFi6nSAFPZf+IKji3OhtbB2u0GoNfGlZW7znhkSkNSG/mVh2dBHqlsIK4RVuiOn0X/Z0JyvydCiiDiWhb31SPKSWhzwtsUe4xFSWd7XhBIWJPDVFO8U6fcpmXleDQXdN3qtLK3DfDFxfi+sA+Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net; dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=IL3AE5Zj; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::72a; helo=mail-qk1-x72a.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org) smtp.mailfrom=gourry.net
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=B3d6x/+K;
+	dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=IL3AE5Zj;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gourry.net (client-ip=2607:f8b0:4864:20::f2f; helo=mail-qv1-xf2f.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org)
-Received: from mail-qv1-xf2f.google.com (mail-qv1-xf2f.google.com [IPv6:2607:f8b0:4864:20::f2f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gourry.net (client-ip=2607:f8b0:4864:20::72a; helo=mail-qk1-x72a.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org)
+Received: from mail-qk1-x72a.google.com (mail-qk1-x72a.google.com [IPv6:2607:f8b0:4864:20::72a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqddx5s9Tz30Vm
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 15:51:01 +1100 (AEDT)
-Received: by mail-qv1-xf2f.google.com with SMTP id 6a1803df08f44-9213922de73so3485386d6.1
-        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 20:51:01 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqdkg6nMcz30Vv
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 15:55:07 +1100 (AEDT)
+Received: by mail-qk1-x72a.google.com with SMTP id af79cd13be357-94965745d92so41860985a.2
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 20:55:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797483058; x=1798087858; darn=lists.ozlabs.org;
+        d=gourry.net; s=google; t=1797483305; x=1798088105; darn=lists.ozlabs.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=i7KtDUvkazEU0+S3hGUb7RfJT8zRyWx4HAD8Z6Vgjrg=;
-        b=B3d6x/+Km+F4/p9xpEPqC5+O5Y4ZL9DjS/UCxmtAHoL41OXejw8NsmC6w0vpsncHcp
-         T8T/ZUhvTdjvmQnR2ki+LjbNylawTq6suyeblunS+uB8F6UHH9ScIh7FyaV2Ggkab/mQ
-         kuRjcv6fyS5+zSlgwWFBrpJLULHhKx7VRrJSndVXmKfbPP480xkJP5zNZP7H0rA8EQO8
-         Nm3O/FmE0bzOb9ECciKNtwZqSJsY9iajTSq53NP+EXxLa3m0u4fql8XhNujJShsDP5OM
-         /kF3p43UoE7aDpCpjdA0lz5I/yD4sdu3uSAEOaznS0xxXlEp4V0cvtBiWvPGBIfxpTSp
-         O9Iw==
+        bh=0TsCdJdrQvHionUJl5Hq1OMpaVY8/CRUo5edZR5nOJg=;
+        b=IL3AE5ZjnLOSUxTLf8IBadHVRnzhGRQLHslfLQ9H2r9QtTmu/JcYHqqozHILq/TQmP
+         obyn8wd/ZuclgHAp+uzAOARznmEibF8dGhXMPA4SF1YqBw1vT3Szm2T7n68nmHhP5tnf
+         1sO5N+XdezpUlxeBSAaRRckqIuqmWQa/XmL5LmZmMRPkHDQS34kWCIVWBCX0KXfMOL7+
+         RpJ7v37SCHzEJoIaXWSKOOzNADOy1Q7fOjuyOnd8a2YBtbvJZtGz3LDecSUHLIIi6rhA
+         r5w60WJTV62Zeloa/vwc1BdP5UrflvxHF3A45+6Zy313uBsEk5msax+sY8+Klmr8ATyT
+         FxzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797483058; x=1798087858;
+        d=1e100.net; s=20260707; t=1797483305; x=1798088105;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=i7KtDUvkazEU0+S3hGUb7RfJT8zRyWx4HAD8Z6Vgjrg=;
-        b=kdmW3YIb0kQKEQZ9Sd2vKWPuh7Uw2BXmA3S3A7qW0bHXug99n1TV3ymhog4S8BVCIW
-         quyqHNrr5ruWRSAxkhkfwkecTJ0DF5c73gk0vUhH2QZpig9YtLifRpq6gWOpAIXh8l4w
-         TGFbSDrX11A9jp9k9YAdtKiVFelAkyo9DfIoPWpH02a4Jxd4krOJ7ejscpPNTMcpn7tN
-         TdRMXL2VAj2aIfkvypgyCUHq+n6JDg6qCbaadbdoV+pJfwA/5JAjYo7KABshfu1lUy91
-         f5EiPQTCA7Rv1aPhfPOXIyR8M61ZkKJG6JKNoS5cOYpY0PRbqGvT958WjWIhNTui9Xw1
-         iYgw==
-X-Forwarded-Encrypted: i=1; AL+hErHfxMEFck3lySfCWmm2uTyPDl1bgSw6Ro5Sl4ORnIBSGcZvWL58JrVNAQ4ToKmft9m/YFX5kipNsN4Z+o4=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uH3+Eo7NBkn7sLRYmE33HBDUvluQ5UC4n5OoJzGNbwhKMDzawZl
-	51uKo2WOQ1IWdWHW5pZwozfwzFAqoRdN/O7d495SJaXZ80mGk8u0g/ruiuw3mkXGUgA=
-X-Gm-Gg: AZFdTZcQn07THAFft5xsHZhxPBp3PtxLKuko6Jk+KcY1KN2TtkZnvqHuqDTXNj3L0Cu
-	ZoxhtmpZJ9RD6tHTFBWRfrWxREgXvvhXDuan27NUJVJhokfx+Sv7yZw4FaiGi58uvBL6kWZ0szV
-	HJija8TlxAxRp6QrhBKnuJA0Vp1OORibeeLZ1PPcGtdlW5aw4+YOyRjLrByF2jN4h5WlqXjANE0
-	oJDX4cubPPatLG7BsJIank0je18BmF9I227cKPjM+93Tyzj7uC1Z7YK8iV8iwGDu2vYz3Z8q7oq
-	iWGl1P1EwcS91ppz8Nvq5ifoI3Dd4yffDIkhhZ3jaAevO+MGbmfEV/5wEle5UHBGerECPessuBF
-	c332CY455/7yZfbiOnTic+XBSmQ+4nzQ5cFlrJZSBomT3wNPpiq5gAgNa+TtZffN3BV4Ss/ccnf
-	YTfF2SyzZzc06v8QsH1/KCULTmPkZp/FvGRqXsaAIXPoQRF18tdScVJicEKtjRcjq8ZRuUf4N/i
-	Gh5dmY1tAz7NDisctKRsQvK22PKE6zz//MZdVFDseujVAXUc2b8MsBhe1E/hp1nh5h4/eHEm2xy
-	94otNGHXiNIkQlOlWJfnW4kUYKopAAXssKmd0Vvw44eXKXXeTZc8ngwEh/J/bIes+8xXLZxiDOx
-	mml4N/z2hDzlCTL/rvn/l8SqUmtw=
-X-Received: by 2002:a05:6214:3017:b0:924:421b:f806 with SMTP id 6a1803df08f44-924533a8bffmr11938156d6.23.1797483058508;
-        Wed, 16 Dec 2026 20:50:58 -0800 (PST)
+        bh=0TsCdJdrQvHionUJl5Hq1OMpaVY8/CRUo5edZR5nOJg=;
+        b=KZCKMVYFbsQUHEe8zf7lXTnE7jK7duDIgHyc56WD/mq3VgG3NH7HhucTZUiUfd+3rV
+         mxPI0RbpPq81jYET03ONqAMQdQC5mTmI5DJSEGQFrMvDhfUM9aTPgxZsb9U1NaABJAV1
+         cVGVUTngL5OPShp9jkYy6zoo59m6t1KJsYRJURhW9lljCAfucauxAKWL8I6v/1WZW5/W
+         6CAdEdg6rKM0+FD875ZGPJaC1MnOJEjyI0kN3jNYQAopWTaYKx7fcqfjh3RYiqLs2izk
+         kDws1RqgiQR/3qoqwGKbi/2M1q67/wxar6hyu/PVJOXfb8/qrYjpaSwYrHP13kmhoe4z
+         iY2g==
+X-Forwarded-Encrypted: i=1; AL+hErEiHCCyl1vCuSo73NSYqe9ul6xB7N0Xodhi5LdKSaZD914HT121QFn6c79HswHPKABdE4AoQZZfL47bJDI=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFOWoqMJk0hS/4jKjvI2TCEenWFPm2NFWV07nvOwDqil/66ny3G
+	DLRUbH6Wr7UGcAlSYgoSPDuaYlofC+1tuX/yLOv15R0/PnLNH4ZETTM6M4dl3L3tNJ0=
+X-Gm-Gg: AZFdTZfuyJB8AngUOLLef5TUfZSgCYJMs/fgGvadWquntwclHUH0zZD5Nwoi7xk7//W
+	n1YjbWOggcFdTRyd9670htRwqWgT8fdH1+a3iTPMX7KyeXRw8IgGlKhYZTTUWMN7QLMi+2CSth3
+	ahiVKYLv7Be2IOxRdC1aD+WoGgDRtSipVTE6UM+/W0jHkXgnBiemL6lizCUPrupc2RoHqEiM5Pj
+	xUnjfTnQGvIQagPdyEFsh7tz6v8OSBEZghWO9WqeMDsfccpgH9nariMe7uYe16YeTC9SlBiIBst
+	zEpbgrVimlOQL3nK+Pt6xImY7mW20cWMoX0ieHtFHKiVw3at2pPRlHSjNkSb/6EIh1iLghgR8MO
+	jNMJ+YI3MT6fzPycmXIWijfwcl0cyJ58vza5W+yxYKX3N5aJgmzKlTCDWSUnQsj4nw9tiDHiyFb
+	0/b9RdYvCmArYVMU4PbM+IIIXi9Gokcj4jUMM0nJHVeHc2mE37iJi0uXANkkgLqGA5DQ97v9n3Y
+	YYmjptyDqvReNM/Pjmseh1nsz3bn/wXJJlDrAYauDw5T8v8CfHE3yUrB1SJsJfCDo3NgFpuS0Hv
+	4h6SUUeMLLyEXxJ1V8cP1x0WsXMX4FFebAyOU6J0FrR9SXFLnPuKCn0+VAMF97llAl/scFm5W2U
+	JG/mZ7F5CsUOkbBqEiRXPk6q3nw9kun3oPRGSo0hZOXgbcXpc
+X-Received: by 2002:a05:620a:288d:b0:94c:9063:a9ed with SMTP id af79cd13be357-94f0b74d5acmr111958985a.0.1797483305294;
+        Wed, 16 Dec 2026 20:55:05 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243584536esm35026316d6.38.2026.12.16.20.50.57
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9244fc4d319sm10399336d6.37.2026.12.16.20.55.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:50:58 -0800 (PST)
+        Wed, 16 Dec 2026 20:55:04 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -90,8 +90,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 01/28] mm/migrate_device: don't block on folio locks
- when splitting
+Subject: Re: [PATCH 02/28] mm/migrate_device: split PMD migration entries
+ of all processes
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -130,51 +130,55 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
-Date: Wed, 16 Dec 2026 23:50:56 -0500
-Message-Id: <179748305674.2329398.12665948015953312670.b4-reply@b4>
+ <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
+Date: Wed, 16 Dec 2026 23:55:03 -0500
+Message-Id: <179748330376.2329398.4656512806978071581.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> In migrate_vma_collect_pmd(), the fault handler still has the fault folio
-> locked, while the function collects and locks more folios.
+> Ordinary folio migration allocates the destination before unmapping
+> the folio, which installs migration entries. If it fails allocating a THP,
+> it splits the source folio while it is still mapped, and only afterwards
+> unmaps the source folio.
 > 
-> To avoid deadlocks, it only trylocks folios it collects, similar to
-> other migration code that works in batches.
+> Device migration, however, installs the migration entries first, and
+> the driver allocates the destination pages afterwards. If the driver
+> falls back to small folios, migrate_vma_split_unmapped_folio() splits the
+> folio and the single PMD, but leaves PMD migration entries in other
+> mappings in place.
 > 
-> However, migrate_vma_split_folio() uses folio_lock() on any large
-> folio other than the fault folio. Therefore, a device-private page-fault
-> can deadlock with a migration that already collected a THP as a whole and
-> now wants to split the fault folio:
+> If the THP is shared with other processes, for example, after fork(),
+> remove_migration_ptes() then finds PMD migration entries with a folio
+> that is not pmd-mappable, triggering the VM_BUG_ON_FOLIO() in
+> remove_migration_pte(), and installing a PMD that maps a small folio.
 > 
->   CPU0                              CPU1
->   do_swap_page()
->     folio_trylock(folio_B)
->                                     migrate_vma_collect_huge_pmd()
->                                       folio_trylock(folio_A)
->                                     migrate_vma_split_folio()
->                                       folio_lock(folio_B)
->     migrate_vma_split_folio()
->       folio_lock(folio_A)
->
-...
+> Let's fix it by splitting the PMD migration entries of all processes
+> through an rmap walk.
 > 
-> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+> Reproduced with test_hmm by migrating a THP shared with a child process to
+> device memory with HMM_DMIRROR_FLAG_FAIL_ALLOC set:
+> 
+>   kernel BUG at mm/migrate.c:377!
+> 
+> This has medium urgency, as it requires migrating a THP shared with a
+> child to device memory and failing to allocate a destination THP.
+> 
+> Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
 > Reported-by: Sashiko <sashiko-bot@kernel.org>
 > Cc: stable@vger.kernel.org
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-lgtm, did not both reproducing, but from prior tests with
-test_hmm this seems very straight forward.
+reproduced and fix validated
 
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
