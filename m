@@ -2,85 +2,75 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044A0606A32C
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 14:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89791606A323
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 15:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqt6L3k1Yz3bmR;
-	Fri, 18 Dec 2026 01:12:58 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797516778;
-	cv=none; b=Zu1OrDaZaM6YXLOFlmSn3/M7qKYOULicY/yKD5yghqnHwLiCeZs5bINO8ROOQkHCsZIRxLm192DEnJMHVAQQO+lM2mCt0Jb0jspKJaHpeg8WJF5bMtSHPAN8Zwe/zmgddKS0vToNGq7KXOWdB27m2NL3aDnawQR8zZvtg2N+PcPi205LCCpiFJpRxoo5t2fmyoXxIwDmhLPdvySvcyz5GQINqDcCJOoYm1AjDMQ76eZbNh+YfDog5pPYgThocsHQoiPcer+wBF4ZvzkYljXisKFdnJrO4q+JY328bjuzhmHc6wZBQu5dtTqbNcSS292ef1eGE3Dcjn/DwuMxfvo5SA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqvF70L1Vz3bmR;
+	Fri, 18 Dec 2026 02:03:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797519834;
+	cv=none; b=UNnb99Vi3/I+sNWu+IgTJ1r5iI1y45Xzw8nDX1e35CI+TgyBU8MScI6i/MuSF8HQh3GskBbnDK+hksjNkVgLUxiF2X64akomh33BpZgD4aMZXYUBnhgwcKZiVumVArcR7fe2WVTR4gcA2bh5ZDzPTcAcIsMox8MNvEuTBTiM6XPZYVRgQuFWMr1zQkT4C1z2xlb/SGLqbCXXnWr5+xZad66dToT13r/Lu3pe597iNCe9nqKnOCKxVu62M4vuC/glPwjKC2C3OPUYVt8xGXaw0jKETBUN61nc69S9qaqXEbYJzqJ2rMHTZ4DKxdFN1kt+Q8/PrJbPmRsMXQYaR6z4Dg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797516778; c=relaxed/relaxed;
-	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
+	t=1797519834; c=relaxed/relaxed;
+	bh=nR3jETB78626sDVdBtDLGsbgcIO6nlIdiwmYBCrvGkc=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=TPCYfvvef+hRmlLPxbtM3ZLirn0H31o1SfOAggneiZD6dlbozo6SOwe/1eQRkbM3wr4ODM+0pt6OaOXhVmdmvLQflk3lDzQst4jHp8CBWhVyaIKQlBLV4X104gVuxAFsg5E2RwWhcziK9mcTw4jxSi0NVuNLccNj2L/CAC+UiuX21q7J5fkMrmGh7v772IkO9R8N7bKi/ZwP4wTV/JZ58Zz50/C5XZ2geC5DbGoVa0oEW1SfIHjfKnh0MaG+sdgeMLg5cN5L69de5o+5/2FE1X+8iJOrK7Crc8JXq5lSIrIYR9JWiVF6w57F5fwBEV8BmTuW1K/JhzIEduEYz0RZnQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=ljs@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	 Content-Type:Content-Disposition:In-Reply-To; b=ernilsi9rSMnDHCkcqr+a99Al2GdJFCNzQDoBGDOg3V1Jb7pQ6G2bX+gn+QWaQHlufGhwQlXGrWqZojsieHRsclnrkfSr73NA4rd+vfsNuQWQf/BgyMvvcyZejk8uxmn1bLZymxIPCjDHEKX/FmoGm5D1kU1lhaqR+Q+nvfJjb8TP1eMHx562JOZ9FW5XmmB5tuuaSIG6SvNg6by5aTMQLUA6JswQIA0o12UjnjNx4tbzkTgSO16tSg4Zvk+DDi0CvzJrXpKbzbXgYtCZdQAOs0PoDMVEdQxr3f13vi+aFCQWuAgSEBMQtMoLd/nMlR/lxzS9y4sevzTp6KeVqJK3A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com; dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa; dkim-atps=neutral; spf=pass (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=catalin.marinas@arm.com; receiver=lists.ozlabs.org) smtp.mailfrom=arm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f;
+	dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTewGGWa;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=ljs@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqt6K57Vcz3bmH
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 01:12:57 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7875D618A6;
-	Thu, 17 Dec 2026 14:12:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDF61F00936;
-	Thu, 17 Dec 2026 14:12:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516775;
-	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AAaQvN0fQ0nub3Lz7+EhLZNYzQc8wwkfUQGbsFDRFxsf3UTegI6ZSwfkFCp8G2DcF
-	 eBPNK5EO8jFk6SqDCk0cbUcZiWw45JmmAXC2tvN/OWe5ZTg0KHmSCtQ1bR2RXtdoZo
-	 /t5vhvZK49KIMLAuQp6c5K2lrmY/B0oLHnoL57MUMQVXe0ZgP07t/BCngSMiReA0f3
-	 ujdQNIfHgu3MZbNtKppDCFqi7AZ3RIiZ2hMVvs/7+Q9en2YmWRXpv0uwmcqYqSar3o
-	 4Je1mb9Z7DbI0DPto5IBhQ/OQ3sJkX/fO/DJpFXeWY2bLKrwGwFxlBADJtPbKusM0N
-	 /QDlEnRZ5d36Q==
-Date: Thu, 17 Dec 2026 14:12:43 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
-	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
-	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
-	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
-	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 01/28] mm/migrate_device: don't block on folio locks when
- splitting
-Message-ID: <ayPt1KCwifBKhFBC@gremlin>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arm.com (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=catalin.marinas@arm.com; receiver=lists.ozlabs.org)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqvF45qt2z3bl5
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 02:03:51 +1100 (AEDT)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 64A7D1476;
+	Thu, 17 Dec 2026 07:03:16 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C54DF3F632;
+	Thu, 17 Dec 2026 07:03:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797519799; bh=VyKcN3Pxne+6vSJhF/BTdmsM4dbjycGFIR1ZTMDusHs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=VTewGGWaHS7j4zhKAlLWBdkCChnkMBHxsQA+kMkkj+hDnq2yzDwR56MVodgcEKJof
+	 2vIXf1Qydtl1QuQuyxlecdkJKue0s68Z7eamq25WzNBGkhzWcGzBiulK1qHSt4pkl8
+	 dxyshKVtyjvb9SfiBHjca3nJWNLPmMzB255Jw8i4=
+Date: Thu, 17 Dec 2026 15:03:06 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
+	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+	sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
+	aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
+	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org,
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org,
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev,
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com,
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com,
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com,
+	blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com,
+	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org,
+	gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
+	vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org,
+	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org,
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com,
+	shradhagupta@linux.microsoft.com, thuth@redhat.com,
+	ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com,
+	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	kexec@lists.infradead.org
+Subject: Re: [PATCH v9 03/11] arm64: kexec_file: Load the other segments with
+ common helpers
+Message-ID: <ayP5qrWsfi8zhCxs@arm.com>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-4-ruanjinjie@huawei.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -96,88 +86,27 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+In-Reply-To: <20261127100925.3019877-4-ruanjinjie@huawei.com>
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:03:01PM +0100, David Hildenbrand (Arm) wrote:
-> In migrate_vma_collect_pmd(), the fault handler still has the fault folio
-> locked, while the function collects and locks more folios.
->
-> To avoid deadlocks, it only trylocks folios it collects, similar to
-> other migration code that works in batches.
->
-> However, migrate_vma_split_folio() uses folio_lock() on any large
-> folio other than the fault folio. Therefore, a device-private page-fault
-> can deadlock with a migration that already collected a THP as a whole and
-> now wants to split the fault folio:
->
->   CPU0                              CPU1
->   do_swap_page()
->     folio_trylock(folio_B)
->                                     migrate_vma_collect_huge_pmd()
->                                       folio_trylock(folio_A)
->                                     migrate_vma_split_folio()
->                                       folio_lock(folio_B)
->     migrate_vma_split_folio()
->       folio_lock(folio_A)
->
-> No in-tree driver can trigger this as is. But two page faults can deadlock
-> the same way if a third thread zaps folio_A using MADV_DONTNEED at the
-> right time.
->
-> Consequently, both tasks hang while holding the mmap lock in read mode.
->
-> Reproduced with a modified test_hmm that migrates larger ranges at once
-> and sleeps in the fault handler: after fork(), the child faults on a THP
-> while the parent migrates that THP and the one before it back to system
-> memory.
->
-> Let's fix it by only trylocking the folio, and failing the split if
-> trylocking fails. The callers then skip the remaining range, which is
-> fine as migration is only best effort.
->
-> This has low-medium urgency as we can trigger a deadlock, but the race is
-> hard to trigger.
->
-> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Fri, Nov 27, 2026 at 06:09:17PM +0800, Jinjie Ruan wrote:
+> Use the common segment helpers to load the elf core header, the initrd
+> and the DTB instead of open coding them.  The initrd and the command line
+> come from the image.
+> 
+> Cc: Catalin Marinas <catalin.marinas@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 
-Seems reasonable:
+IIUC with patch 3 there's no function change for arm64.
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> ---
->  mm/migrate_device.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index 3e5bd8a2ee136..d59413d92b089 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -96,7 +96,10 @@ static int migrate_vma_split_folio(struct folio *folio,
->  	if (folio == fault_folio)
->  		return split_huge_page(fault_page);
->
-> -	folio_lock(folio);
-> +	if (!folio_trylock(folio)) {
-> +		folio_put(folio);
-> +		return -EAGAIN;
-> +	}
->  	ret = split_folio(folio);
->  	folio_unlock(folio);
->  	folio_put(folio);
->
-> --
-> 2.56.1
->
-
---
-Cheers, Lorenzo
+Acked-by: Catalin Marinas <catalin.marinas@arm.com>
 
