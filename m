@@ -2,116 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE0C606A320
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 06:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B146606A320
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 06:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hSUDFR8p
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=rw98lKWj
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqgXF5z2Kz30Vb;
-	Thu, 17 Dec 2026 17:16:13 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::ef"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797488173;
-	cv=none; b=MxaSk9knk6mGlJFrs+GKefwBaetFp/x3E8eXbi9b4hh+orD9HU4G0zYKEkX6frNc6OYcVh0yXU/caN14Drjh5wYcPS8tdh8cKyS1U+zSPTnF6VnfDBBrv21GBPyYk9+0qTqdaRNCnCJhd/h1eir8AeX9n5/rTBTCPu3fR13rcePMoA+K40SQ/4IZ2g6yLQJu0n4tKzVcOok+bQvQ4so3YLOW5MPBBjJbMXv5kIBdRTjdgNbNgJi0+7bRGzvxeIRG0/ohR8oxp9Ec9tkeqEfROmofqNJEXBa1JsHKna+ZTzBBzCXXTwynWjpW0Xh2dUVVlKsyiwCJBpGeId75SDfHKw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqgck5N9Pz30WT;
+	Thu, 17 Dec 2026 17:20:06 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::831"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797488406;
+	cv=none; b=OYvf6D9vUG0Kd8cbuuJgO3o/iAuvQuQbZ8gN+Callufh4CxZ1AnLFxTZKMoO66HEf6j2daRTAcdtOO9A93LHUvG+rQ/x5ains7x4ssM/X/VULHd9Bxo0l0X9VTPr/7xm+zfLzRwpUJ6wMS1k7JAZnWWttmoDkE8QDPoVZaH1ki/FD97AWMA3RhiqZI3fFMzOKrb62Vu4HNoUKJbshZc6VEyqX25eAG24aT2IXwQCOkR+1xswZiPo129KYoEkK7qncqAXgZ7KGWcRy8KEIlIKpiu4qqBvwSMXsbHyKiaUa5QC1oMWE2ln+ez/WTvQ+qT/K44i0sCFMqli2qwLkzOOGQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797488173; c=relaxed/relaxed;
-	bh=Z8j2koAsjR5VLkUQH7e3MSyN15HjnnIDnZAk4kIfyqU=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=BO17km6soOK0Tq/gwx0Py9X42L+ky9PZ5cMxPfs0gqNOu488tzz719YbQFHRl47Mxhqrfi43+vktwXzy0JCEBlOITsbDbxSsNYQFQI/KycBRH2zN4t3OWMB8bk5aIAmrvAEOGQ+AW2T5ADwoMRRDuvjFVZsv8r0g35LYoVx71kfoYn3KBNtLLsHE/t7HFgvZA6L/726z8FREwGjMNGeZ/XBTYs5fDFvb2SoUZQL2+Tf1Z9mlxmCVJNkZp42VfTEGV5gJjTRmA2yYi39Ja8QlLDuDWCjuUmnpvfFMJSJEVZxQ7LqvYmT7t8sM1xEAlqnyIYJmAax32E9j1+aFnIQjQw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hSUDFR8p; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::ef; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	t=1797488406; c=relaxed/relaxed;
+	bh=F9p+Ogl5vJogk2JhoZaEtpLfpnV4AH5crpT7HeZyGMM=;
+	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id; b=YOZiPk69ekUKpIBgswNzZSAVJYr9b7kKxKht4No0eiEVnMp/nUVTCVs350t25GeI7+/UO2PcKnx0t0T3rSAux4j0pSBXwq09gB91CWlYJ+HWJ8eE4AQG1Ypvo3gTlcjKBMksXyWX7ZfGxVW1zpsQEYMVFjfJgoOqB9vBXdKS1mVE8IPiDIsbOVguJZkbvOVtpZ7qlvCMY89W/MjKrxyLOs8SP2hbOhf8oIwTP+CDLBVPRpgCN2JHZ4babMsm0gSkJYMfyLGfV9nzIFW2ikqK21XEnLgxp5kAHadZ931acKgW9jue7lgmWwl99kwbm8y3KExBnAaTIJFswjBIokwCxw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net; dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=rw98lKWj; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::831; helo=mail-qt1-x831.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org) smtp.mailfrom=gourry.net
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hSUDFR8p;
+	dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=rw98lKWj;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::ef; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-239.mta0.migadu.com [IPv6:2001:41d0:1004:224b::ef])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gourry.net (client-ip=2607:f8b0:4864:20::831; helo=mail-qt1-x831.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org)
+Received: from mail-qt1-x831.google.com (mail-qt1-x831.google.com [IPv6:2607:f8b0:4864:20::831])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqgXB64tzz30VV
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 17:16:09 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=eVDPwLHbQMSqAYPO4CGxdSahotC8xY+HIMB9AQOWPDw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797488146; v=1; x=1798092946;
- b=hSUDFR8pVxihgERAwhKmN5TDwTNu20e4cRmGOU6U+LEeW2eU801xAGLf2l3WbgD4k4GcMQHo
- EAGdYvdV5JjBnqDBBJan9y/rZhk4VRHUCbJhc4Rp7btobI7riJ9RzjZprw4XCftdZe7FiEjBD/E
- cSzRHSLxFUBhN3hUwOfnoPs8=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 1613460a3e6866a4;
-	Thu, 17 Dec 2026 06:15:45 +0000
-X-Mizu-Trace-ID: 1613460a3e6866a4
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org
-Cc: ziy@nvidia.com,
-	matthew.brost@intel.com,
-	joshua.hahnjy@gmail.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	ying.huang@linux.alibaba.com,
-	apopple@nvidia.com,
-	akpm@linux-foundation.org,
-	balbirs@nvidia.com,
-	yang.yang29@zte.com.cn,
-	xu.xin@linux.dev,
-	ran.xiaokai@zte.com.cn,
-	osalvador@suse.de,
-	djbw@kernel.org,
-	ryabinin.a.a@gmail.com,
-	rppt@kernel.org,
-	peterx@redhat.com,
-	surenb@google.com,
-	chengming.zhou@linux.dev,
-	hughd@google.com,
-	jgg@ziepe.ca,
-	jhubbard@nvidia.com,
-	ssengar@linux.microsoft.com,
-	wei.liu@kernel.org,
-	namjain@linux.microsoft.com,
-	mhklinux@outlook.com,
-	romank@linux.microsoft.com,
-	airlied@redhat.com,
-	kraxel@redhat.com,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	anshuman.khandual@arm.com,
-	vbabka@kernel.org,
-	mhocko@suse.com,
-	axboe@kernel.dk,
-	dhowells@redhat.com,
-	willy@infradead.org,
-	jack@suse.cz,
-	muchun.song@linux.dev,
-	dave.jiang@intel.com,
-	steven.price@arm.com,
-	rakie.kim@sk.com,
-	mgorman@suse.de,
-	rientjes@google.com,
-	aneesh.kumar@kernel.org,
-	shikemeng@huaweicloud.com,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	vivek.kasireddy@intel.com,
-	ljs@kernel.org,
-	richard.weiyang@gmail.com,
-	linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	sashiko-bot@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into another KSM folio
-Date: Thu, 17 Dec 2026 14:15:38 +0800
-Message-ID: <20261217061538.60478-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqgcj4r14z30WQ
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 17:20:05 +1100 (AEDT)
+Received: by mail-qt1-x831.google.com with SMTP id d75a77b69052e-55e6cf94434so4399171cf.3
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 16 Dec 2026 22:20:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797488403; x=1798093203; darn=lists.ozlabs.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=F9p+Ogl5vJogk2JhoZaEtpLfpnV4AH5crpT7HeZyGMM=;
+        b=rw98lKWj3TUHBEWn5T1oLtQZZ3DGlU2SQtsBFizwsVMTS/5Bj4N84Ot/PusOWVnDCP
+         AwEENPWa0FHnviHm57/X/luVgXCw/4X9xtNWv3WAXzkE+gmLqNLrAbYJmGPguD7EBRQa
+         zeVF6ZmtFxAkm7E2J1r2gZx0Q+/IfwjW2eaXI6N7LByzTZo1P7waz/0ulyZsogwciajx
+         aYjLnPUit/zVNNl0+YVqf1DrvE4FAylJ2xzsun59QOVuLk11ClvY2tsBEfSe8Mch6X61
+         rbKM/1yhHl427nzmp7deEQddPx8Dd+gEA5FCUFLvEs+st2+nRLokO9E9Q9WhXIFlAffm
+         TrTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797488403; x=1798093203;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F9p+Ogl5vJogk2JhoZaEtpLfpnV4AH5crpT7HeZyGMM=;
+        b=ohNeMWe7kfF/UL0OBihFrOYSlkR6xUAcP/DR2ejwbiVEt0n2Flcw3Splwrx5exnisz
+         aw+IbVvsRvgdloL2fl/ZHpZeXvaSwIrWIolBjkFBu6zdx152YejD5IWq+S5FFUWZdGwy
+         elv8fOo2qvlMDO6XvFgRm5bt3rQcKZutUq8Z4Px3IrgVAhFoEEg/JwiWyfbgleOZkIFK
+         b3vvx4l3VxHeN5LaIZoeZjKhaZI3g1G/RtSJCdxfWfJefIyghpnmTGadl9Of7cNxvnXA
+         A/21baYYeX7cTrlUivs+kE4W1FYIuzdaZ99SwcWJ16Uq7wlm449qMfJAh3zVJP4d6WOK
+         5hcw==
+X-Forwarded-Encrypted: i=1; AL+hErGW5LoOxZ3zvclEv6ydObupfyMhLei/FIoe6NpKFxwsVFd5Q4L+qSJ3gSURnI1HUedC3bXw/W8Qurm+A10=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFs/8ek/tqEltYLtJIzBViul3bY9Ah0ewAbnYRwk5w7Bmi9oax0
+	VqV4ZrDidtff4ASUy/fw0XA7cSOsS/ciBw17QVTGKArHZkdowenTH11EGjHkeDEVMtU=
+X-Gm-Gg: AZFdTZcC8ol87oUoRD36Y2Bv1JBl1k1GhOgxmOBb59qliDp/Ut8WDiSXcCsza3Z6SE9
+	ihwQcsxC+1/ToBPZr3RBINRqlcWy9UtDo0SWAkSPEF3GBCTEZjer6pYz9UuPRQ0fUZpl9mHQgot
+	wAkj/nTCE5gPEAKKkKq+39BxS4z+SLiuU1s7JA5ocWJR73MDAPQrKMOGymzibF5iH2DGLl2WkeI
+	XBJHz5i7iIcmksKvBAZEQ2iGrpu9qIdiUoHsXKztwWGcrfd6BWziJh1bRwC5GpKpGFy8y4i/jOB
+	sfhVpg7dzn2pVO+knusUyMhmDsrdNQ0Axx0nqKJEA73+msyfbfi4WRBUa3O2FO/zrhYmSelsheu
+	SNCT9GOHJdyn07t5L85Snv4fj3PMPV9jOtzMHaum3OxhKIswZIxjC5mbWfXO6iAlwFK139W8CP2
+	6T5rFdKabSc8KZ7dkAjGTqZanqIHC9Ox+T3M4NzBa9KTIMfCg7lrzMt1HFsUYhXLwYa+7TBPjtg
+	zUeexgrQQpuOjNGwLt/YjlBMggNX6hy16uDgKWiNcpwIkpj6+LP8bI4Wf2LU3joQ9vQXIuIuHMI
+	lLAh8JKmvk6HJgqNiiqndPXC2M/mYu1s0jf0ku/NC/re4j5YRTMYDVvEzo32IIYt4/+MEgbDN0E
+	Gn3OCAd0I95hXHbDEb9wYDxTsHnk=
+X-Received: by 2002:ac8:650d:0:b0:55e:e89:9ef3 with SMTP id d75a77b69052e-56050ae2883mr8413071cf.55.1797488402868;
+        Wed, 16 Dec 2026 22:20:02 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa7fcsm36824626d6.16.2026.12.16.22.20.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:20:02 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -125,97 +88,98 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
+ splits
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 01:20:01 -0500
+Message-Id: <179748840132.2329398.10969343167292660801.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Wed, Dec 16, 2026 at 09:03:09PM +0100, David Hildenbrand (Arm) wrote:
->With merge_across_nodes disabled, stable_tree_search() inserts the stable
->node of a KSM folio that was migrated to another NUMA node into the
->stable tree of the new node.
->
->If it finds an identical KSM folio and the migrated folio is mapped at
->most once, it returns that KSM folio, so the caller will try merging
->the migrated folio into it.
->
->However, that never worked as intended: try_to_merge_one_page() always
->fails for a KSM folio, because it has no anon_vma. While that wouldn't
->be the end of the world, cmp_and_merge_page() already removed the rmap_item
->from our stable node.
->
->Consequently, the folio stays mapped without the stable node tracking
->it, so rmap walks no longer find the mapping; it can no longer get
->reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
->
->Reproduce in a VM with two NUMA nodes: merge two identical folios on node
->0 and two on node 1, zap one of the mappings on node 1 and migrate the
->remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
->it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
->fails.
->
->Let's fix it by always adding the stable node of a migrated KSM folio to
->the chain, like we already do if it is mapped more than once.
->
->This has low urgency, but let's CC stable.
->
->Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
->Reported-by: Sashiko <sashiko-bot@kernel.org>
->Cc: stable@vger.kernel.org
->Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->---
-> mm/ksm.c | 15 +++++----------
-> 1 file changed, 5 insertions(+), 10 deletions(-)
->
->diff --git a/mm/ksm.c b/mm/ksm.c
->index 251aa801483d2..58490a1a0e5e3 100644
->--- a/mm/ksm.c
->+++ b/mm/ksm.c
->@@ -1975,18 +1975,13 @@ static struct folio *stable_tree_search(struct page *page)
-> 			new = &parent->rb_right;
-> 		else {
-> 			if (page_node) {
->-				VM_BUG_ON(page_node->head != &migrate_nodes);
->+				VM_WARN_ON_ONCE(page_node->head != &migrate_nodes);
-> 				/*
->-				 * If the mapcount of our migrated KSM folio is
->-				 * at most 1, we can merge it with another
->-				 * KSM folio where we know that we have space
->-				 * for one more mapping without exceeding the
->-				 * ksm_max_page_sharing limit: see
->-				 * chain_prune(). This way, we can avoid adding
->-				 * this stable node to the chain.
->+				 * We cannot merge a migrated KSM folio into
->+				 * another KSM folio, so add its stable node to
->+				 * the chain.
-> 				 */
->-				if (folio_mapcount(folio) > 1)
->-					goto chain_append;
->+				goto chain_append;
-
-Hm, what if alloc_stable_node_chain() fails?
-
-We'd still end up removing the rmap_item from the stable node in
-cmp_and_merge_page(), leaving us with a mapped KSM folio that
-rmap_walk_ksm() can no longer find any mappings for ...
-
-Can't we simply leave the stable node on the migrate_nodes list with its
-rmap_items intact and retry on the next scan?
-
-Cheers, Lance
-
-> 			}
+On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> 			if (!is_page_sharing_candidate(stable_node_dup)) {
->
->-- 
->2.56.1
->
->
+> When splitting a large file folio, __folio_freeze_split_file() drops the
+> new folios beyond EOF from the page cache. As i_size_read() cannot nest
+> inside the i_pages lock on 32-bit, it reads i_size early, before
+> unmapping the folio, relying on the folio lock to serialize against
+> truncation.
+> 
+> However, i_size can grow without the folio lock, and shmem maps large
+> folios across EOF. Consequently, a task can grow a shmem file through
+> ftruncate() and store beyond the old EOF through an existing mapping, or
+> through a GUP pin, while we are splitting the folio. We then drop the
+> written pages based on the stale i_size, losing data.
+> 
+> Let's fix it by reading i_size only after unmapping the folio and making
+> sure that nobody else holds a reference, so nobody can write to the folio
+> anymore. For that, we now freeze the folio before taking the i_pages lock,
+> like we already do for anon folios.
+> 
+> This has low urgency, as it is hard to trigger in practice. But do CC
+> stable as we can lose data.
+> 
+> Fixes: 006d3ff27e88 ("mm/huge_memory: fix lockdep complaint on 32-bit i_size_read()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify comments and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+This did not seem hard to trigger, i reproduced it on the first
+iteration of a (somewhat contrived) test purely in userland that
+raced /sys/kernel/debug/split_huge_pages against ftruncate() on
+a highly shared file.
+
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
 
