@@ -2,82 +2,82 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E6D606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 09:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F80606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 09:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dve3PF6z
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MUhMHYvN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqmFR2Yzcz3bkb;
-	Thu, 17 Dec 2026 20:48:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797500923;
-	cv=none; b=HOpvQ9DaXkOqzyWVzgFHUNzB5QEag7SJ+H1nu/w0eqNmVnF2BbNebpkzrt2utTUnt3EixaJwH6fDNrPUY1d96sTRolRDF1zg+tTSF/iajsBLggPfTm5JguZ6WZGT1bJZVLu16UInHjQ0lCKF2PWYM6y+pZpdG658shGwvbHEshsXfkEjwOj9mPSmNbJ+4twRfFFKLkfbDIYAxXcZY9LkGKIzcXIWdnruBHO2xP8ydf7pBwFXSblv81/P2G+s4SFoXniCyP+YAjmb83bh5IBxQ2BrbjHR9kh4BLTqZtqTP5gBJYgtY6M/eQPXnyfYmOYARF4WtQ/uliHRhIWPP+3PuQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqmFb5KzPz3bn4;
+	Thu, 17 Dec 2026 20:48:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797500931;
+	cv=none; b=TFq6dTIiSmfqZqCNPaR51odpBbI157e+tQFvXDOOqadAN5IGeVmdQSuTPeGVnGmV8kleHIQpfqKWDaBP7XSeadxGr2Kmm1kTOiKFQA3sbJg7QH82arz73hbesJrTUes0mKVAKxVWJzlnuc0jRhBEWtPyylrhe5+dxNfNyQMSAERzh7IMAcMno4UbAhavnrQKEKurSD/IwKoySs/9yUNWtyy9NdDHj0uegysUc8mmjgZ+pymt+w2cjHMZJUcgCiKSeDhIi2drm6qckDAEPCAUMUKyrcUHli0g7Wzy97AifPYwRxx/XWOKQbSAoXJgZlnvmieCCXs9pGQpSQDzJu5MBg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797500923; c=relaxed/relaxed;
-	bh=MTjC8y7AxrYeh/gJPDBUINo/ZZ/8Ai/DmWQJ3zHox28=;
+	t=1797500931; c=relaxed/relaxed;
+	bh=RZJc7epQMEbJys6pV9s/77Uq6So5WU4nTpZ9Y48aCkI=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=DjBUb4fTTgE0gU7weaAdxDAtx8kEyimIXzuAQ/BjoMg0TKGmr25rpVAqcm4d8vBWWzd2CUN9XteBZQ8x7HbzI06EDF+4V9wJPjUQEEA4xNzTGxgmLzbSrNrGbqxfxyAbgMg97gzpNksFi2jpxI6Mlj8U5w2RGm4hQHiXZl4htmGs8OvEzjpIpcFBk1xLZndveq5+zHxAueeQEwyzh32HeVDSZtgFroBdGoTFhHLpfxE4cke5wvKzpc+xJ1yr/xePfGGo8nmMyXI144a2z3RMTMtYgXzwTInL5tFjKMCMsQzZG6QcBj663hBPEULNgolh7skA5/iBX7Z4zt8V+aoM8A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dve3PF6z; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com; envelope-from=azpijr@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 In-Reply-To:Content-Type; b=Y6ZQ5cFnCT3Qe5YKS8oS3eYcAHDmqx7ctAvOBhZKG545E46U/PkL/PJOaMzIh8rbkqzuigYiKRCY0P0QmdV+gOMrwqIoILUuTUCsS6+hLRKGltYeiKXaXWZ6jFgcjjn2nqPm8rcZVqjRSlbqAjB9N2GiDFHqtAarrUItGvlkEf0+ebCH7hXI6F71B4puFvzcTg8tkUYIyDm0+Tcevxq6NJKmd/zobH4fWQLYanR+1TZgip1XoGU9j3O4vFkIdLkh8ilwBWWPqvQ0QPX2a1L9v30s3qJruOSst8A/wurYoCMFIYgInMrwZcO/tpevGdD32PUwNmPEw6z+ZPIw02ydrg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MUhMHYvN; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com; envelope-from=azpijr@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dve3PF6z;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MUhMHYvN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com; envelope-from=azpijr@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com [IPv6:2a00:1450:4864:20::42b])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com; envelope-from=azpijr@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com [IPv6:2a00:1450:4864:20::42f])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqmFQ2k6Zz3bfF
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 20:48:42 +1100 (AEDT)
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4ec860521d9so189521f8f.3
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 01:48:42 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqmFZ5lSwz3bmN
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 20:48:50 +1100 (AEDT)
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-498f5fa5103so274163f8f.2
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 01:48:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500919; x=1798105719; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797500927; x=1798105727; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MTjC8y7AxrYeh/gJPDBUINo/ZZ/8Ai/DmWQJ3zHox28=;
-        b=Dve3PF6zosnYnE9OQJ6n5OKagNBpkbGYF2CaS5k7kue4bmE1daBmi1ZETMgvuS1sh2
-         QtvI5Ww4X2AVzPp2uTf3+9YxXbYZpclaEwhMZfTpKSBph4wcOInouaTTvRvvgfsGFOnJ
-         TwuipMw1y5YuHZvcMUq4CNZ0cLqPVbESRzmzIbmERq6f0TE3TPkTtr0nkAbxDR63WZHY
-         OwSByRMwR/axeTbqVzRF7rCoZgcFy+k53I7eY5f3Eqhzf9HEt+BozWvaHzigARSnupDW
-         UI57S/shFeaoLq04YrTpCkGBGYr+vKeciH070OTVogcl8T6kDxBcaxESEl57iMRImTiu
-         uLtQ==
+        bh=RZJc7epQMEbJys6pV9s/77Uq6So5WU4nTpZ9Y48aCkI=;
+        b=MUhMHYvNd0yaQmcmiCe3VdDqQiwXADBTDhOZEWjwvJG09lwRzcRc9SdzXSUrp1leMQ
+         4kVXB0Qo4TyXI2u8Gp5+3cYBKOVqqvYnUdYoFNnCxIe23FrlAllwLwgyypw655SfBukI
+         1yzmRUct8WaOWiZ0wmgIALNIEgwCirLmrc9HkIoMYmxbGgN5zKDkeZYymV07JI1J/6Fd
+         BJlozjyxfyyeOvzgHyinLX+0+6NECwHKVsgT7cnYCzfOuubZe99b2Q1B00ANm11X8BVX
+         Mr34USmNxI0H5SMZY7VB7OTEhAzVgYHXmdHD4pzVLxlE+M++rmZJMeKoTc7UZpMv0MsM
+         5LvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500919; x=1798105719;
+        d=1e100.net; s=20260707; t=1797500927; x=1798105727;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MTjC8y7AxrYeh/gJPDBUINo/ZZ/8Ai/DmWQJ3zHox28=;
-        b=tNi6dPAV+snrI0SUT4Vobjj8EJMKWfF/5vioPG5lktGpqE/A4U4psQjNBl9ExY2K7J
-         GnrYdtOpPINoJkPllRUSkbwZcnWkAWXBGau2O1UHI2jEu3DZ3TO80wUtLaK4VmrnQeyX
-         1F1J6A6dpsPClHZwPsg2bJ9dqp98nBVFWtAoB+qyv6j++g62jUlKVVcbzJeKwHmyslDB
-         aHyjkDyCsVoThlLXQzVbkMChjYzqGNxlJXe3oRpN0GfbAaZc1oIHxdDnbt3tpYF8ba2x
-         n0oyi2lIPbmMxaIiDtotTsU8Nr1mCv6knh03KmHSriREEjmBhbSlBhEYDGpr7/hC4x3E
-         l45g==
-X-Forwarded-Encrypted: i=1; AL+hErE4SyLCBhA4SUNp2lcGP8pQDyoJ2Rcweps+n+kkq/ckW+HRSJGs/NzdBeZ5lOzo1X/tDLaUZF7BkNLPlOs=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGMaz0IvplJ6PHfv6VFtfCqu3JDqQFG1KlA1L3/o3s70jYjQy8+
-	Su0flV+OyA8bqiXdGGL/+RmUZexvPRzQZYMY5uiaykyGk2oUWWxaCLJ6
-X-Gm-Gg: AZFdTZdbXoK2z8Dhv9vSgBZZ4mO9k+S56s/0rSgwLNYhoim8KtKc7p9jkO+XQbXMUBl
-	YlLAlvV2tec2SosQ6eOtAgB3gMwwuJ1lGFYCYk/IpmmVCG5Uosx/CcSrWwkqZbmKaNF46jRW2HZ
-	Jsn9t+s5W9p6wc4vvehsfO+XBVNRHvfTUYpMwZ1zL51c+70jyrelX1oAevycEUiBzkTVCW0ty6C
-	z8nlW0twyzfRpYpP5iqLnYBBPGsDe8Zar3jTs/9w8MYWzP0aDecFW4VH3d6dHy/udTCnjYWB/aU
-	t5gVyW2oHm7r3EugRcxB4mA0iK5ZgvzHbeE0sxFgDSoZRLF7XJbvlFTw7xrVT5N1xhcZ1KV3FY0
-	AmMvsru6G+l35d5PBiBTWhtH040+dbfNFbSj4OOqonyu+Crge4pJ+TUlRibVIr59Yoh7nkYgETp
-	WZ5UabKhncQxp2magyTBcFsXgRWoTvkL7UfPIDMcaYHj7BhyxFLwwAASnbaDmJvIiVroyEfo4NZ
-	G0TPJePlrppwuLhhp48wzl3mp86StBeF2RhOcRQ4DbSVU+a/An9U22YRdVYWy5L2kU5rRosnJqT
-	8Vv9pKnYHMtbwpml063Lt5KPRRIYlpZxbMQctvoyH679M+3ch+ABTyxkErAPDUbiUlHJHdxuC38
-	wTOuiu2H8VXpTJMq0HCDME4g=
-X-Received: by 2002:a05:6000:45ca:b0:49f:eb4b:faa3 with SMTP id ffacd0b85a97d-4ec1e6125cbmr1395327f8f.9.1797500919119;
-        Thu, 17 Dec 2026 01:48:39 -0800 (PST)
+        bh=RZJc7epQMEbJys6pV9s/77Uq6So5WU4nTpZ9Y48aCkI=;
+        b=ahhk4wi14m55cKpeF3MZvNntI6t6DNugJX7R97aCG/xZc9SIGmv+mYbJicBIrp6S7Y
+         /YBe/t7NVWB4bkvoMdx7cWYaXiA8wUmv2p+Enp8YcUL7rB3zdsUN6T4yqozm1pJowsXc
+         iDLumUstpd2rrfYuEBdYPTMK7xo1MC4fm9IHp9iee7TtFCNTLa4B1xaU2rKVd/uejq82
+         N8f5cgdMewo85LWnmCl6jvEZOVHHkKE3JgxxUAO4WdsVA0jamJC2zGSXB1N1z/2Fjk5S
+         DELdMB5fLIakdaObe8RNQ7nyeG8z+OCC9VuyvYJP0LlfkzYsZy+aAniUJUZXqE0HZE3Y
+         uZxg==
+X-Forwarded-Encrypted: i=1; AL+hErGEUI6Wlc4dKw/JmmdECjrRvxmJC5vp0cJ3odaoNBzElsuTI9d/wjJeOg6rX3o5fEXYAXa2jBGw7OPSDJM=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFM5/hkUAl6LrDrPoG51YmVdbBtcbeHDQqyaApBiNeTY3Dt5zYE
+	wooDVL/xU5NI5Uf8nXPe+tYvzWRMoOYD2KXy2vR/FthqgBdcdMvqqapF
+X-Gm-Gg: AZFdTZfoHz9gt6WAlAqHfsZJB1lzN28a23uIYX6VSo13IMGzxpPl9Dy61qnBEbHKKVV
+	3g340ZN3F3OVvxKLjDg66BV0i3CIyN0lXmUd0qQebRCFJfRJqfm6j3aX8H7OBjvNmyrrh563IWU
+	4jrsaQ5x97mSN9aqakZvaUg5OjJjEKk8aZGVoaNzjX3mRS27lxloaqmdwQhqe9Cywzz6nmmeKBf
+	+ypoexBGdFSy2klYhE0snHwP4S62iRiceOG8lm3TtGRbhrEfE/n04EZs7EWtQfihd74+yu7twIk
+	QeK3lETfkEc205pCaGWqfJbSb5q6Na6kToaemqEuWCNfaUtGZUxZTQiuDtUtNwLkdc9KsOLWbWc
+	1RAkGy6s8JevrDN/nuooOxelYj29t/oM9D1ND2J4tYoD+tgNpEqTW4z9oGlUDbC2dJWj9KtYl6l
+	nX+fShwwkP7iGtIfbVRB2p7azG8vADb7H6f5ClXVRgOM8scscnz/fWzl70BmH8LYloWHjK+Rjax
+	Obx495iG2sJ0k7JsqcOoPojFgiWlsvQZL8fzDAcXzU8gF68eaeR6OPJK+CLXSP6kX9GvOOwy76B
+	hF3+GPWgsv94Plgy4BUfbZgiSVBY2CWD9zFUy+uOGJ5Cv8rJ3H2lNB4+PNAYw+2H2TemJEo9N5K
+	c9Q==
+X-Received: by 2002:a05:6000:26d0:b0:4ec:b7a9:efa5 with SMTP id ffacd0b85a97d-4ecb7a9efccmr39715f8f.23.1797500927451;
+        Thu, 17 Dec 2026 01:48:47 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm12067465f8f.51.2026.12.17.01.48.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm12067465f8f.51.2026.12.17.01.48.44
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:48:38 -0800 (PST)
-Message-ID: <89129ba9-3032-44d8-8d96-25c611199b8c@gmail.com>
-Date: Thu, 17 Dec 2026 10:48:35 +0100
+        Thu, 17 Dec 2026 01:48:47 -0800 (PST)
+Message-ID: <e1bcb601-112e-4fe1-aaab-1bf6dc346035@gmail.com>
+Date: Thu, 17 Dec 2026 10:48:44 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -92,8 +92,7 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 21/28] mm/memory: fix marker drops in
- unmap_mapping_folio()
+Subject: Re: [PATCH 24/28] mm/memory: compute vmf.pmd after checking the PUD
 To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -132,10 +131,10 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-21-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261216-fixes_core_4-v1-21-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -147,33 +146,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/16/26 9:03 PM, David Hildenbrand (Arm) wrote:
-> Guard markers belong to the VMA, so we must only drop them when unmapping
-> the VMA. In contrast, uffd-wp markers of file-backed memory must persist
-> until a page gets truncated.
+> From: Chris Mason <mason@kernel.org>
 > 
-> However, unmap_mapping_folio() currently sets ZAP_FLAG_DROP_MARKER and
-> ends up dropping both, which is wrong. As it is used when truncating and
-> invalidating folios that are still mapped, we can silently remove guard
-> regions, and when invalidating, also uffd-wp protection.
+> In __handle_mm_fault(), pmd_alloc() computes vmf.pmd from the PUD entry,
+> and we only afterwards check through pud_trans_unstable() whether the PUD
+> entry actually points to a PMD table. Commit 625110b5e9da ("mm/memory.c:
+> fix a huge pud insertion race during faulting") added the check, but only
+> after computing vmf.pmd.
 > 
-> Reproduced by mapping the first page of a loop device twice, faulting it
-> in through one mapping and installing a guard region in the other:
-> BLKDISCARD on the loop device removes the guard region.
+> However, as page faults and some other operations (e.g., MADV_DONTNEED)
+> only hold the VMA or mmap lock in read mode, a PUD leaf (e.g.,
+> device-dax) observed by pmd_alloc() can get zapped and replaced by a PMD
+> table, for example, through a racing page fault, before we call
+> pud_trans_unstable(). Consequently, we would treat memory mapped by the
+> PUD leaf as a PMD table.
 > 
-> Let's fix it by splitting ZAP_FLAG_DROP_MARKER into ZAP_FLAG_DROP_UFFD_WP
-> and ZAP_FLAG_DROP_GUARD, and only dropping uffd-wp markers when
-> truncating, using the new unmap_mapping_folio_for_truncate().
+> Let's fix it by computing vmf.pmd only after pud_trans_unstable()
+> observed a PMD table, which cannot go away while we hold the VMA or mmap
+> lock.
 > 
-> To reduce churn, keep ZAP_FLAG_DROP_MARKER for unmapping the VMA and in
-> hugetlb. For hugetlb this is fine, as it does not support guard regions.
+> This has low urgency, as it is very hard to trigger and requires PUD
+> leaves. Still CC stable, as the fix is simple.
 > 
-> This has low urgency, but as it can silently remove guard regions, do
-> CC stable.
-> 
-> Fixes: 999dad824c39 ("mm/shmem: persist uffd-wp bit across zapping for file-backed")
-> Fixes: f807123d578d ("mm: allow guard regions in file-backed and read-only mappings")
-> Reported-by: Chris Mason <mason@kernel.org>
+> Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
 > Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify code and description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 LGTM:
