@@ -1,83 +1,55 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F80606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 09:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6811C606A333
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 17 Dec 2026 10:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MUhMHYvN
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=NuK8VYOw
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqmFb5KzPz3bn4;
-	Thu, 17 Dec 2026 20:48:51 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797500931;
-	cv=none; b=TFq6dTIiSmfqZqCNPaR51odpBbI157e+tQFvXDOOqadAN5IGeVmdQSuTPeGVnGmV8kleHIQpfqKWDaBP7XSeadxGr2Kmm1kTOiKFQA3sbJg7QH82arz73hbesJrTUes0mKVAKxVWJzlnuc0jRhBEWtPyylrhe5+dxNfNyQMSAERzh7IMAcMno4UbAhavnrQKEKurSD/IwKoySs/9yUNWtyy9NdDHj0uegysUc8mmjgZ+pymt+w2cjHMZJUcgCiKSeDhIi2drm6qckDAEPCAUMUKyrcUHli0g7Wzy97AifPYwRxx/XWOKQbSAoXJgZlnvmieCCXs9pGQpSQDzJu5MBg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqnMD5ynBz3bjb;
+	Thu, 17 Dec 2026 21:38:48 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=159.69.126.157
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797503928;
+	cv=none; b=Adk9WN8oev0zoP3nMMgfpljpG+lhX5L0slKa7H4mcqk+sNOWgrz7upUKbRIILcu92qBfxEGk/0s9vV1NfSKlDJNJn1JPtz7KG6PMj437o5yT/9hc5U7LX6KmnJQDZMfWWMQKe0hyieMISn4OvRE9Ltp/Wk9rbccsEXWb0GlO1G/fgLJ+LVuTFdJt38Ois2ZEWaJHUrVBWIHRkp6WF/vwPuzd06rsRT3XcCquRH9P9rPBXhZi1AZby5V8xgxcMxyRcpzVYgP8Ya5voBVTGBlNvfb7M3tZ8IisiJ5YhJIaICiJNIlDPdQKUhYZlRCQQaCnF7OL3Xu1NP6Xe2jC9j6jWg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797500931; c=relaxed/relaxed;
-	bh=RZJc7epQMEbJys6pV9s/77Uq6So5WU4nTpZ9Y48aCkI=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=Y6ZQ5cFnCT3Qe5YKS8oS3eYcAHDmqx7ctAvOBhZKG545E46U/PkL/PJOaMzIh8rbkqzuigYiKRCY0P0QmdV+gOMrwqIoILUuTUCsS6+hLRKGltYeiKXaXWZ6jFgcjjn2nqPm8rcZVqjRSlbqAjB9N2GiDFHqtAarrUItGvlkEf0+ebCH7hXI6F71B4puFvzcTg8tkUYIyDm0+Tcevxq6NJKmd/zobH4fWQLYanR+1TZgip1XoGU9j3O4vFkIdLkh8ilwBWWPqvQ0QPX2a1L9v30s3qJruOSst8A/wurYoCMFIYgInMrwZcO/tpevGdD32PUwNmPEw6z+ZPIw02ydrg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MUhMHYvN; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com; envelope-from=azpijr@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797503928; c=relaxed/relaxed;
+	bh=KdWabCV5uIGuG0E6/auuRh7fYbcnZOrAS1FnsaKMAaw=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=oQHDdGwJAZ6hLWsMHnntKuzSzW2QI5VSklhHk84J3/npUJXRDs9eW6Dw6MNOcVhcbT1tO7oA+bPXbM4ukkmQvzLs8lA94MYY7eo500kLfKfYiJAxJoFeDUuROT9vVyBeJC3Q5pESBt5/C4D/rCqauN7LWAzMd+WxahC/5mnqa99+bEPKXOhzUWSAxEmsMZEfjETF8emAn8bkl6n5/amNKIpuO9tmCToJCN3HhXrQRpeMl13FgRUfMt8KWvaHxj7hQncqwwcQETO9Pw8IRzAV5ctQyBdaHCO8dQJFmLMmpY/h00OQ0vtIHk54BVdh+TavGaEzKY1Tn+E135ogNwp9uA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net; dkim=pass (1024-bit key; unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=NuK8VYOw; dkim-atps=neutral; spf=pass (client-ip=159.69.126.157; helo=todd.t-8ch.de; envelope-from=linux@weissschuh.net; receiver=lists.ozlabs.org) smtp.mailfrom=weissschuh.net
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MUhMHYvN;
+	dkim=pass (1024-bit key; unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=NuK8VYOw;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com; envelope-from=azpijr@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com [IPv6:2a00:1450:4864:20::42f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=weissschuh.net (client-ip=159.69.126.157; helo=todd.t-8ch.de; envelope-from=linux@weissschuh.net; receiver=lists.ozlabs.org)
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqmFZ5lSwz3bmN
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 20:48:50 +1100 (AEDT)
-Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-498f5fa5103so274163f8f.2
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 01:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500927; x=1798105727; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RZJc7epQMEbJys6pV9s/77Uq6So5WU4nTpZ9Y48aCkI=;
-        b=MUhMHYvNd0yaQmcmiCe3VdDqQiwXADBTDhOZEWjwvJG09lwRzcRc9SdzXSUrp1leMQ
-         4kVXB0Qo4TyXI2u8Gp5+3cYBKOVqqvYnUdYoFNnCxIe23FrlAllwLwgyypw655SfBukI
-         1yzmRUct8WaOWiZ0wmgIALNIEgwCirLmrc9HkIoMYmxbGgN5zKDkeZYymV07JI1J/6Fd
-         BJlozjyxfyyeOvzgHyinLX+0+6NECwHKVsgT7cnYCzfOuubZe99b2Q1B00ANm11X8BVX
-         Mr34USmNxI0H5SMZY7VB7OTEhAzVgYHXmdHD4pzVLxlE+M++rmZJMeKoTc7UZpMv0MsM
-         5LvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500927; x=1798105727;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RZJc7epQMEbJys6pV9s/77Uq6So5WU4nTpZ9Y48aCkI=;
-        b=ahhk4wi14m55cKpeF3MZvNntI6t6DNugJX7R97aCG/xZc9SIGmv+mYbJicBIrp6S7Y
-         /YBe/t7NVWB4bkvoMdx7cWYaXiA8wUmv2p+Enp8YcUL7rB3zdsUN6T4yqozm1pJowsXc
-         iDLumUstpd2rrfYuEBdYPTMK7xo1MC4fm9IHp9iee7TtFCNTLa4B1xaU2rKVd/uejq82
-         N8f5cgdMewo85LWnmCl6jvEZOVHHkKE3JgxxUAO4WdsVA0jamJC2zGSXB1N1z/2Fjk5S
-         DELdMB5fLIakdaObe8RNQ7nyeG8z+OCC9VuyvYJP0LlfkzYsZy+aAniUJUZXqE0HZE3Y
-         uZxg==
-X-Forwarded-Encrypted: i=1; AL+hErGEUI6Wlc4dKw/JmmdECjrRvxmJC5vp0cJ3odaoNBzElsuTI9d/wjJeOg6rX3o5fEXYAXa2jBGw7OPSDJM=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFM5/hkUAl6LrDrPoG51YmVdbBtcbeHDQqyaApBiNeTY3Dt5zYE
-	wooDVL/xU5NI5Uf8nXPe+tYvzWRMoOYD2KXy2vR/FthqgBdcdMvqqapF
-X-Gm-Gg: AZFdTZfoHz9gt6WAlAqHfsZJB1lzN28a23uIYX6VSo13IMGzxpPl9Dy61qnBEbHKKVV
-	3g340ZN3F3OVvxKLjDg66BV0i3CIyN0lXmUd0qQebRCFJfRJqfm6j3aX8H7OBjvNmyrrh563IWU
-	4jrsaQ5x97mSN9aqakZvaUg5OjJjEKk8aZGVoaNzjX3mRS27lxloaqmdwQhqe9Cywzz6nmmeKBf
-	+ypoexBGdFSy2klYhE0snHwP4S62iRiceOG8lm3TtGRbhrEfE/n04EZs7EWtQfihd74+yu7twIk
-	QeK3lETfkEc205pCaGWqfJbSb5q6Na6kToaemqEuWCNfaUtGZUxZTQiuDtUtNwLkdc9KsOLWbWc
-	1RAkGy6s8JevrDN/nuooOxelYj29t/oM9D1ND2J4tYoD+tgNpEqTW4z9oGlUDbC2dJWj9KtYl6l
-	nX+fShwwkP7iGtIfbVRB2p7azG8vADb7H6f5ClXVRgOM8scscnz/fWzl70BmH8LYloWHjK+Rjax
-	Obx495iG2sJ0k7JsqcOoPojFgiWlsvQZL8fzDAcXzU8gF68eaeR6OPJK+CLXSP6kX9GvOOwy76B
-	hF3+GPWgsv94Plgy4BUfbZgiSVBY2CWD9zFUy+uOGJ5Cv8rJ3H2lNB4+PNAYw+2H2TemJEo9N5K
-	c9Q==
-X-Received: by 2002:a05:6000:26d0:b0:4ec:b7a9:efa5 with SMTP id ffacd0b85a97d-4ecb7a9efccmr39715f8f.23.1797500927451;
-        Thu, 17 Dec 2026 01:48:47 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm12067465f8f.51.2026.12.17.01.48.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:48:47 -0800 (PST)
-Message-ID: <e1bcb601-112e-4fe1-aaab-1bf6dc346035@gmail.com>
-Date: Thu, 17 Dec 2026 10:48:44 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqnMB5l3vz3bjG
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 21:38:45 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797503920;
+	bh=1s5nUhG1h2rCIpZnfHBODOHvn3Yrh3IFjqgdds/8V7Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NuK8VYOwfapF0es36VR+P6PyXQGv1X0G1UrcBwoWa3DBDJeYV/SYFOWCHfVVdxPzL
+	 2Sr8FlwbecXvNVwy8LguWqJD1usAsSatjIrONR5sW7ptD7RZoB5FcuXz4SEhx84Jan
+	 HW84NzWxipdab/wUSgX4cVR77iRlC/hkqigZsf6s=
+Date: Thu, 17 Dec 2026 11:38:40 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Helge Deller <deller@kernel.org>
+Cc: sparclinux@vger.kernel.org, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Chris Zankel <chris@zankel.net>, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Max Filippov <jcmvbkbc@gmail.com>, linux-parisc@vger.kernel.org, 
+	Andreas Schwab <schwab@linux-m68k.org>, TAKANO Mitsuhiro <takano32@gmail.com>, 
+	linux-mips@vger.kernel.org, deller@gmx.de
+Subject: Re: [PATCH v2 1/6] uapi: Fix struct msqid64_ds for big-endian
+ architectures
+Message-ID: <89c9b502-3014-4668-887e-0819b4b6c964@message-id.t-8ch.de>
+References: <20261216213059.23508-1-deller@kernel.org>
+ <20261216213059.23508-2-deller@kernel.org>
+ <ayMXCEfDBdeLuNxR@p100>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -91,94 +63,78 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 24/28] mm/memory: compute vmf.pmd after checking the PUD
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Naman Jain <namjain@linux.microsoft.com>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayMXCEfDBdeLuNxR@p100>
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 9:03 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> In __handle_mm_fault(), pmd_alloc() computes vmf.pmd from the PUD entry,
-> and we only afterwards check through pud_trans_unstable() whether the PUD
-> entry actually points to a PMD table. Commit 625110b5e9da ("mm/memory.c:
-> fix a huge pud insertion race during faulting") added the check, but only
-> after computing vmf.pmd.
-> 
-> However, as page faults and some other operations (e.g., MADV_DONTNEED)
-> only hold the VMA or mmap lock in read mode, a PUD leaf (e.g.,
-> device-dax) observed by pmd_alloc() can get zapped and replaced by a PMD
-> table, for example, through a racing page fault, before we call
-> pud_trans_unstable(). Consequently, we would treat memory mapped by the
-> PUD leaf as a PMD table.
-> 
-> Let's fix it by computing vmf.pmd only after pud_trans_unstable()
-> observed a PMD table, which cannot go away while we hold the VMA or mmap
-> lock.
-> 
-> This has low urgency, as it is very hard to trigger and requires PUD
-> leaves. Still CC stable, as the fix is simple.
-> 
-> Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify code and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Hi Helge,
 
-LGTM:
+On 2026-12-16 23:56:08+0100, Helge Deller wrote:
+(...)
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> diff --git a/include/uapi/asm-generic/msgbuf.h b/include/uapi/asm-generic/msgbuf.h
+> index 6504d7b741ce..87664cc3e909 100644
+> --- a/include/uapi/asm-generic/msgbuf.h
+> +++ b/include/uapi/asm-generic/msgbuf.h
+> @@ -11,13 +11,16 @@
+>   * Note extra padding because this structure is passed back and forth
+>   * between kernel and user space.
+>   *
+> - * msqid64_ds was originally meant to be architecture specific, but
+> - * everyone just ended up making identical copies without specific
+> - * optimizations, so we may just as well all use the same one.
+> - *
+>   * 64 bit architectures use a 64-bit long time field here, while
+>   * 32 bit architectures have a pair of unsigned long values.
+> - * On big-endian systems, the lower half is in the wrong place.
+> + *
+> + * Note that
+> + * - powerpc uses the high/low layout for both big-endian and little-endian
+> + *   userland
+> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
+> + *   __BITS_PER_LONG == 32
+> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
+> + *   sh-be, and arc-be use the low/high layout
+>   *
+>   * Pad space is left for:
+>   * - 2 miscellaneous 32-bit values
+> @@ -25,10 +28,19 @@
+>  
+>  struct msqid64_ds {
+>  	struct ipc64_perm msg_perm;
+> -#if __BITS_PER_LONG == 64
+> +#if (__BITS_PER_LONG == 64) || defined(__mips64)
 
--- 
-cheers,
-jose a. p-a
+If the architecture checks are in this header anyways, it should
+also be easy to add x32 support, to make the migration complete.
+
+-#if (__BITS_PER_LONG == 64) || defined(__mips64)
+- 	long		 msg_stime;	/* last msgsnd time */
+-	long		 msg_rtime;	/* last msgrcv time */
++#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
++ 	__kernel_long_t	 msg_stime;	/* last msgsnd time */
++	__kernel_long_t	 msg_rtime;	/* last msgrcv time */
+...
+
+>  	long		 msg_stime;	/* last msgsnd time */
+>  	long		 msg_rtime;	/* last msgrcv time */
+>  	long		 msg_ctime;	/* last change time */
+> +#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
+> +      defined(__PPC__)      || defined(__powerpc__)	|| \
+> +      defined(__sparc__)    || defined(__hppa__)
+> +	unsigned long	msg_stime_high; /* last msgsnd time */
+> +	unsigned long	msg_stime;
+> +	unsigned long	msg_rtime_high; /* last msgrcv time */
+> +	unsigned long	msg_rtime;
+> +	unsigned long	msg_ctime_high; /* last change time */
+> +	unsigned long	msg_ctime;
+>  #else
+>  	unsigned long	msg_stime;	/* last msgsnd time */
+>  	unsigned long	msg_stime_high;
 
