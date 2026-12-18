@@ -2,101 +2,66 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F04606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 03:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB47606A334
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 03:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U+sBVgmv
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrCTz1VTNz30NF;
-	Fri, 18 Dec 2026 14:16:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797563767;
-	cv=none; b=lAnhr0nBC9erhnTauwXmm7jPpdUomXTZXkJJ8vVDibrXQsb/fpo+OhCMH0Fsl6KPL2LkxNsiuIpOpF+Uj+7NxzVeuv1RLb7Hd1HLn9YDKQOwZ0BFl7b+z5vqcNOHaOotDQxTXE3P0IBJdr/zKzVYpc5vJOTS0QlIrn++gMKKoED9EPyHzOqdtxEBAd+Oyvd48UyohvY9DbqHcePNdLhTnvbgs+ViCkPislzcNOU6P0vVv+k2J0VCkDfrPt71RmPcvGFRzGDNUDGwZqrGgjDEDF4muQiPdc+iZVNXBI6fC1H1QTzP/DG4qZV9044zPqNU+k5H9QjAAlbmgSa17f/ajA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrCxZ5JFzz30NF;
+	Fri, 18 Dec 2026 14:36:34 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::648"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797564994;
+	cv=none; b=i7tNgOO9vyVHY4nHDFsJW+Yduiy+xhz/lwVFoldgjZcnOh1EkKCTjTGpo1bL3Q9StfREPz9mlzq91Rh4PemvozSYtoYwyMBqt+InW2Rth/u9WJQONJVVYlF5x6dmhO39bTVXqGxqxUxGWaJshKIUzX3XEFcEkOyOR6Fuh4SxsJWNWUruKKjEtfq894ia5VORk1ryyrvV6C0T7EXOJKttGGIvnj5RZRlAaERNmy8Y22JvPjy15n6aR5SAIlOlKm9Vg0oLmeTfOrubxzASMfC44jDwea3QK3epyK0viAx/RnuYdN4gfHS983jakrCZNbu1N43wlHNK1Bh0lo4t+6BOag==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797563767; c=relaxed/relaxed;
-	bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=W96J7SY/b10Y8i5NP3fAuK7SyIW2UaGZOwCooyrXDhwETYtQlCOlnwoLIN933gGBWUO+hn1S2Ca3vr1JvaljTb988PdRIgVJ9vzg39jOqDb7p71BTRHY8Q19J7AIQHriXExvLKdhQyEyctPEC4J90QLlNEm6lNv2H++rUw32lOWTMUNkZp7Irz8zw0j7+dY6cbnyjFIPkUqos/ZIMwOmAkVi+zr77qpFFAVfWKvInL92tAfgTmA10jgmXBqSjrGhw2clA4QvaaRYkuOCU2QIy1vwzv23Q9udIf9IOk+LmCOxXjnmG8zUe5rsSVFiEFmQrcpdex6iekhATCF9wNQlTw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com; dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH; dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH; dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH; dkim-atps=neutral; spf=pass (client-ip=170.10.129.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=jhladky@redhat.com; receiver=lists.ozlabs.org) smtp.mailfrom=redhat.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+	t=1797564994; c=relaxed/relaxed;
+	bh=7r1s/ubybaeuFPIy2ppkcw160c0CGJNGxtWfngStHsU=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=ht4KoZZ7Rkar8NpLyRHm9xmJjzrR13wkL9wkuEzDVztr12wdL8G4vBVgMmX9XITfh+fwWRJQvNas2oqWywFUmBETGt8XscQYa+n+4KsltJQ++NCISJRtPTL6sI2Qb8K9umUJzsW3bfERXMrFz5au54XekeyYfnVx1rLG6VlsPDK4V1yIa5/ZyhZGG1qfcpEyvmoskVLz3/rDzK5ygFKhwKE5S1cDNqETi+pT09HRBBxi2An4HxBuwXSfgZuzF6od5+TsB97GNp8Y65qg8dEUUuER9vgR6xV1H4XNKd9ag1ALdbY8ZvhRE4/lh9VyEFMukmGj3e75MNkyWJHni3yD0A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U+sBVgmv; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::648; helo=mail-pl1-x648.google.com; envelope-from=3paokaw0kdiqzi1pwlxzq6ivsowwotm.kwutqv25xxk-lm3tq010.w7tij0.wzo@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U+sBVgmv;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=redhat.com (client-ip=170.10.129.124; helo=us-smtp-delivery-124.mimecast.com; envelope-from=jhladky@redhat.com; receiver=lists.ozlabs.org)
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::648; helo=mail-pl1-x648.google.com; envelope-from=3paokaw0kdiqzi1pwlxzq6ivsowwotm.kwutqv25xxk-lm3tq010.w7tij0.wzo@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x648.google.com (mail-pl1-x648.google.com [IPv6:2607:f8b0:4864:20::648])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrCTx698kz2ySk
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 14:16:04 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797563760;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
-	b=Tbal+QqHaOnOPZvf0RMLE1rNVgZYc0lpVHH/R+yIDTzAa8apENRaskyUynFHXQElIzZN3I
-	ucGHG9AfX3e/IVDGjt50ZcBbtcmbcS6Isv+hR2js6PpmexiKt8f3B2Wyd2YUsorb5tBGDD
-	57a+v8HqLIVp5/P0o8HA786GGFgoRKU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797563760;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
-	b=Tbal+QqHaOnOPZvf0RMLE1rNVgZYc0lpVHH/R+yIDTzAa8apENRaskyUynFHXQElIzZN3I
-	ucGHG9AfX3e/IVDGjt50ZcBbtcmbcS6Isv+hR2js6PpmexiKt8f3B2Wyd2YUsorb5tBGDD
-	57a+v8HqLIVp5/P0o8HA786GGFgoRKU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797563760;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
-	b=Tbal+QqHaOnOPZvf0RMLE1rNVgZYc0lpVHH/R+yIDTzAa8apENRaskyUynFHXQElIzZN3I
-	ucGHG9AfX3e/IVDGjt50ZcBbtcmbcS6Isv+hR2js6PpmexiKt8f3B2Wyd2YUsorb5tBGDD
-	57a+v8HqLIVp5/P0o8HA786GGFgoRKU=
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com
- [209.85.221.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-503-hatH26WjPrS-uoZEkWLA8A-1; Fri, 18 Dec 2026 03:15:58 +0000
-X-MC-Unique: hatH26WjPrS-uoZEkWLA8A-1
-X-Mimecast-MFC-AGG-ID: hatH26WjPrS-uoZEkWLA8A_1797563757
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f047fc136cso441726e0c.2
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 19:15:58 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrCxY1vK1z2ySk
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 14:36:32 +1100 (AEDT)
+Received: by mail-pl1-x648.google.com with SMTP id d9443c01a7336-2f0ac2d8225so13701615ad.3
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 19:36:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797564990; x=1798169790; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7r1s/ubybaeuFPIy2ppkcw160c0CGJNGxtWfngStHsU=;
+        b=U+sBVgmvQ3FZakBfrEFu/q7ws07MAyIWJ19EyDYoVyT1Gs5Zg1O49AG77UIFp1OTcW
+         VYKeJYbKqzbK8VX8WlZKqFuD49t3uHO52hRj1Vk2ajPEVg+vapXTQqhysmAi4Qdxt2lk
+         Whys0oTRvV2HtfHCqOzJ+U+OMzUky9bswdMK9+88a0mGYjXt9uVPceMr+vT9/6tFuY3D
+         +Cm2O4Xvg6HDBllB2oTOizI2TaHPZClbIOM4rPfozadDegl04p4/sTPEaQAo1PvWOk+9
+         Kj/VxwbVpZ1XKbc3NyBZCsKF2943MzuvJ/HaF+OaaMpH1EPVjdtXs807D7wvzwZMeTCH
+         ZZ8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797563757; x=1798168557;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797564990; x=1798169790;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
-        b=RJFh6rbEo82fYGgQ0bqMC1BrHQVoLGS3vjYR7InBoejb0o1f2h2EHjSYOc9TD/hreZ
-         JvxzL75sGnwfM2EEXxb+POysB63AtITBg7sZU6HZV0Aeb5FGhWMXH4OLahiu6o+MQXxp
-         bMC3r1nl2s5OV8F9gFylg2r4YLaFwUr1NSyR0VzhnPUNtKhiSflnPvVJtVF9ADubr6s3
-         F4owX/Hu1C6I1n5QIW/LFay0nskKRPtQklUpELUArTX1WQ1DJuIx5vTMc7vHgGxhULMW
-         3+HmKrkinusVmjusmoEFzsJAddOMfyRGZ91o3EXh9AlX46EKG/B/hgIFTcTHwfuI1rMX
-         clEw==
-X-Forwarded-Encrypted: i=1; AL+hErFXFUB+e8NAo0qEw3FmK/dA/ptKZv/4k5UmtYX68/SqGCkHoBoTJrryTIDe9VYNSkmjaiFciSmfU7AYzgA=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHhk+tvynqzqQolptWRh7sZliG+Yngy7wuB4FQ1KqDRkEpvGb4/
-	ZLn1ffBIpePj3QMprTep41V8OMPqbhzoq1pLebedGugYRIzrycEyeXQcTgAirbYoNRQ5l2HvLX7
-	CxGn26OTiFBlHpJpxZ8HCRjrLB/q45ZFQVg3QqhdKv/vS/aPXH7OD6ngqqWNW9Odod5Tl9SD7hc
-	NvArB27VVF7hu+vtihqu6W0MIgerLF+uzW5SidLtvVZw==
-X-Gm-Gg: AZFdTZfooDOpxObTfEXGu6tOD1iolawEggVP6hDHvOtP2C6LaGhRiNBvx9fXmb3FyAB
-	8faHeL0WWq/3eiPuVMBRfjhsDw+r1qHfbzUGb0Xmym0ds4LZy+vgR7L7gvaZwqv9GTU36NejuOp
-	iQ3AAXvQ7VaDbgjOBXWXiMx9tEhfAj/EitjI1p36SFmtiKR8nLUxKkBubof2Gc80+Dsiw=
-X-Received: by 2002:a05:6122:616b:b0:5f0:4596:8a1e with SMTP id 71dfb90a1353d-5f1bfb641cbmr2017584e0c.8.1797563757380;
-        Thu, 17 Dec 2026 19:15:57 -0800 (PST)
-X-Received: by 2002:a05:6122:616b:b0:5f0:4596:8a1e with SMTP id
- 71dfb90a1353d-5f1bfb641cbmr2017567e0c.8.1797563756838; Thu, 17 Dec 2026
- 19:15:56 -0800 (PST)
+        bh=7r1s/ubybaeuFPIy2ppkcw160c0CGJNGxtWfngStHsU=;
+        b=YIxofnsGHZncxO62VBCuTC5invGe/NO2UnBFRMw89VSYay+w73kwTTlpuFOQ0cYXId
+         c2LoyuJdBX4GmqFEUgbmHMeqfM6p+GoeHR1KTxE5rPEtDezxAH0261OqxW9kB92z6GbT
+         eda2tG2mC8BwYu4hxcUusDA0doHo98CNOPNljoNDXyVr1Xaxjn0zD/4LsrGTOwxPY68j
+         jTNxV2bst+E0NPgTvQrltMP3zQ8czP7g2CDvVqQOHQCTn/S9k0/+DrKQ5cQSv1NbndSH
+         /cNPfLzfcl/yEnF1CxaiqqL0GW7EDn4OoUI89tH8K4RJ6a0ivJ2GnaUvfXMbzALR6AaQ
+         420Q==
+X-Forwarded-Encrypted: i=1; AL+hErGOBgsS6v2aT6w5mtJ589N9el8gcPKAF2doydMi7KmD0dGqiogST2wdICHagGiZebhyCmdElqrnCaxrRIE=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEq6Z9n4/z58DRK2Jrrs45tOitwNlJj62TKGWSZyOjSf1X+9DTI
+	IIThhQb0px74MVoVabEbr0dejqCLSwTYLSce7eYMl7bFL+fnnNDEkDYUGG4aYLsraVYcvC60kCS
+	rfnpl0zDykrBoIKSbuA3DYjBDa31C+wGN5Q==
+X-Received: from plbms5.prod.google.com ([2002:a17:903:ac5:b0:2ed:e740:3702])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:ea12:b0:2f4:9ef2:b431 with SMTP id d9443c01a7336-2f548b6a7e7mr37808865ad.9.1797564989563;
+ Thu, 17 Dec 2026 19:36:29 -0800 (PST)
+Date: Fri, 18 Dec 2026 03:36:25 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -109,341 +74,106 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
-In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
-From: Jirka Hladky <jhladky@redhat.com>
-Date: Fri, 18 Dec 2026 04:15:44 +0100
-X-Gm-Features: Aa3M54oc_sduykoHz8oklvo1rYrETs3A85O-M_5mRZaXiF5hEu3tE-sYl39WLYE
-Message-ID: <CAE4VaGD_J1Dqkg-Z4B7mko1yB9GsPmSN+GemKxvOHPwmNBqfmA@mail.gmail.com>
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
-	dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev, 
-	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
-	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
-	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
-	ritesh.list@gmail.com, blum@kernel.org, mattst88@gmail.com, 
-	venkat88@linux.ibm.com, samir@linux.ibm.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Uj2pLuwdHq8h7b9LZSu2s_41nXRjjXzM45VD1dk3Yfg_1797563757
-X-Mimecast-Originator: redhat.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218033629.3472820-1-rathodpriyank@google.com>
+Subject: [PATCH 0/4] PCI/ERR: Release pci_bus_sem across recovery callbacks
+ and disconnect on failed reset
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>, "Oliver O'Halloran" <oohall@gmail.com>, linux-pci@vger.kernel.org, 
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shrikanth,
+This 4-patch series fixes two PCIe error recovery problems hit on
+multi-function SR-IOV devices and switches:
 
-On Mon, Dec 14, 2026 at 11:44=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm=
-.com> wrote:
->
-> tl;dr
->
-> llc_bytes is used by cache aware scheduling for llc aggregation
-> decision. It derives that using cacheinfo framework. Since powerpc
-> had custom sysfs implementation, it was filling llc_bytes as 0.
-> This effort is moving powerpc towards the generic cacheinfo.
->
-> Sudeep, drivers/base/* maintainers,
-> can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
-> should I split it up? (which may be confusing without context)
->
-> Thomas, Peter,
-> A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
-> setup the of_node referrence at the correct place. i.e part of PATCH 7
-> It is for powerpc only. can it go via powerpc tree?
->
-> Peter, Ingo,
-> There is removal of powerpc comment in sched/topology.c.
-> i.e PATCH 9. Can that change go via powerpc tree? or should I send it
-> out later separately?
->
->
-> I have identified three independent patches around during review or
-> while going through sashiko's finding. I will send out those patches
-> separately.
-> 1. sched_ext's deriving llc mask is wrong. It should use llc_mask
->    instead as it is more accurate information.
-> 2. __store_smt_control file doesn't check cpu_hotplug_disabled. Based on
->    what is expected from cpu_hotplug_disabled, it ideally should.
-> 3. powerpc method of finding present CPUs for DLPAR Add/Remove is ineffic=
-ient.
->    It has cost of O(num_present_cpus * nr_smt_threads), instead it could
->    be O(num_present_cpus + nr_smt_threads) by finding the first cpu.
->    After finding the first cpu, it is always going to range of
->    [first_cpu, first_cpu+nr_smt_threads-1]
->
->
-> Detailed cover-letter:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Context:
-> =3D=3D=3D=3D=3D=3D=3D=3D
->
-> This is another attempt to move PowerPC to the generic cacheinfo
-> framework and is a spiritual successor to the earlier work from Sudeep
-> Holla [1].
->
-> The current motivation comes from enabling Cache Aware Scheduling on
-> PowerPC with the llc_override kernel parameter [2]. The scheduler obtains
-> the effective LLC capacity through get_effective_llc_bytes(), which uses
-> generic cacheinfo. Since PowerPC maintains a separate cacheinfo
-> implementation and does not populate struct cpu_cacheinfo, llc_bytes is
-> zero and the byte-capacity check effectively disables cache-aware
-> placement once a process has a visible memory footprint.
->
-> Rather than adding an architecture-specific fallback for the physical
-> LLC size and sharing information, this series moves PowerPC to generic
-> cacheinfo. This also removes the separate PowerPC implementation of the
-> cache sysfs interface.
->
-> The series has been tested on dedicated and shared Power11 LPARs and
-> PowerNV (Power9). The existing cache sysfs hierarchy and values are
-> preserved on the tested systems.
->
-> Challenges:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> 1. A PowerPC firmware cache node does not always identify one physical
->    cache instance. On Power11, one firmware CPU node can represent eight
->    threads, while ibm,thread-groups divides those threads into two SMT4
->    cache-sharing groups.
->
-> 2. PowerPC device trees commonly describe unified caches using d-cache-*
->    properties instead of the generic cache-* properties. Some older
->    PowerPC device trees also describe unified caches using cache-size
->    without an explicit cache-unified property.
->
-> 3. Generic OF cacheinfo currently has limitations with split caches at
->    L2 or higher levels.
->
-> 4. Generic cacheinfo normally retains per-CPU cache leaves across CPU
->    offline and online operations. This is suitable for ordinary hotplug,
->    but not when pSeries LPM replaces the firmware cache topology or DLPAR
->    detaches CPU and cache nodes.
->
-> 5. Generic cacheinfo runs at CPUHP_AP_BASE_CACHEINFO_ONLINE, before the
->    existing PowerPC dynamic CPUHP callback associates cpu_dev->of_node.
->    For DLPAR-added CPUs, this causes generic cache discovery to fail
->    because the CPU device's of_node is not yet populated.
->
-> Solutions:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> 1. Allow architectures to provide cache IDs derived from physical
->    cache-sharing topology. PowerPC uses the thread-group masks to
->    distinguish hardware cache instances represented by the same
->    firmware cache node.
->
-> 2. Extend generic cacheinfo to read d-cache-* properties for unified
->    caches while retaining CACHE_TYPE_UNIFIED. Also recognize the older
->    cache-size convention when identifying unified cache leaves.
->
-> 3. Add helpers to invalidate retained per-CPU cacheinfo and to tear
->    down and rebuild the complete cacheinfo hierarchy when firmware
->    topology changes.
->
->    During LPM, the existing CPU hotplug read lock is retained across
->    cacheinfo teardown, device-tree update and rebuild. This prevents
->    CPU online/offline operations which accesses the cacheinfo leaves.
->
->    During DLPAR removal, retained cacheinfo is invalidated after CPU
->    hotplug teardown and before the corresponding firmware nodes are
->    detached.
->
-> 4. Add an explicit PowerPC CPUHP state immediately before
->    CPUHP_AP_BASE_CACHEINFO_ONLINE. The resulting ordering is:
->
->        PowerPC associates cpu_dev->of_node
->        Generic cacheinfo initializes the cache hierarchy
->        PowerPC creates the remaining CPU sysfs attributes
->
->    CPU offline runs these callbacks in reverse order, ensuring that
->    generic cacheinfo is removed before PowerPC releases the OF-node
->    reference.
->
->
-> Testing:
-> =3D=3D=3D=3D=3D=3D=3D=3D
->
-> The series was tested on dedicated and shared Power11 LPARs and
-> PowerNV (Power9). The existing cache sysfs hierarchy and values are
-> preserved. Generic cacheinfo additionally exposes id and uevent.
->
->   - Normal boot on dedicated LPARs                 - Success
->   - Normal boot on shared LPARs                    - Success
->   - Normal boot with lockdep on dedicated LPAR     - Success
->   - CPU hotplug (dedicated and shared LPARs)       - Success
->   - CPU hotplug with lockdep                       - Success
->   - LPM cacheinfo teardown and rebuild             - Success *
->   - DLPAR CPU remove and add                       - Success
->   - DLPAR CPU remove and add with lockdep          - Success
->   - DLPAR add of CPUs not present at boot          - Success
->   - DLPAR reuse of CPU IDs from another NUMA node  - Success **
->   - Normal boot on PowerNV                         - Success **
->   - CPU hotplug on PowerNV                         - Success **
->
-> ** verified in v2.
-> *  verified in v3.
-> (Given the code changes, I expect v4 to hold good in above cases)
->
-> Validation script:
-> https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ib=
-m.com/
->
-> The script compares:
->   - Cache hierarchy and attribute values
->   - Online, offline, possible and present CPU masks
->   - lscpu topology, excluding the newly exposed cache ID
->
->
-> Limitations:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> 1. sched_ext enablement is the only user which could access info_list of
->    cacheleaves outside of hotplug handlers. It is unlikely that any
->    admin will do that during LPM window, but it is very rare race.
->    sched_ext should instead use existing llc_mask. patch will be sent
->    out separately for it.
->
-> 2. Generic cacheinfo can fail CPU online when cache hierarchy discovery
->    fails. The previous PowerPC implementation did not propagate such
->    failures, so this is a change in behavior.
->
-> 3. Full cacheinfo teardown and rebuild reuse the per-CPU hotplug callback=
-s,
->    which repeatedly update PCP state and scheduler LLC capacity.
->    These intermediate updates are redundant and may increase LPM time
->    on large systems. Batching them can be considered if needed.
->
-> 4. PowerPC releases CPU device OF-node references during CPU
->    hotplug without synchronizing against lockless dev->of_node readers.
->    This is a pre-existing issue. The DLPAR cleanup added here follows
->    the existing lifecycle. The broader reference-lifetime issue is
->    left for a separate fix.
->
-> Future scope:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> 1. Moving PowerPC to generic cacheinfo provides the physical LLC size
->    and sharing information required by get_effective_llc_bytes().
->
->    The llc_override series [2] will use this information to scale the
->    physical cache capacity to MC or package scope. The information is
->    also used by the page allocator.
->
-> 2. Investigate remaining cacheinfo failure-recovery cases if they are
->    observed in practice.
->
->
-> If the generic cacheinfo conversion is considered too intrusive due to
-> the required extensions, an architecture-specific LLC information hook
-> remains an alternative.
->
-> Please test this series on other PowerPC platforms, particularly those
-> with different device-tree cache descriptions.
->
-> Patches and changelogs were initially written by LLM under my guidance
-> and I have gone through all the changes and ensured it is correct as
-> per my understanding. I take the ownership for the patches.
-> I have kept the tag still. I know it isn't mandated anymore.
->
-> References:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> [1] https://lore.kernel.org/all/1424715500-21725-1-git-send-email-sudeep.=
-holla@arm.com/#t
-> [2] https://lore.kernel.org/all/20261123124730.1466978-1-sshegde@linux.ib=
-m.com/#t
->
->
-> v3->v4:
-> - fallback to using cpus_read_lock across LPM. This simplifies
->   the locking order and race cases there.
-> - Query the index once to avoid repeating device tree qeury (PATCH 3)
->   (new)
-> - Add support for higher level split cache. (PATCH 4) (new) (Given the
->   severity of the report, I added it before any users of powermac could
->   report and also change seemed straighforward)
-> - Keep rebuild best effort instead of any rollback.
-> - Remove any stale of_node reference of an offline CPU (PATCH 6) (new)
-> - Simplify register_cpu_of_node logic now that stale reference concern
->   is addressed already.
->
-> v2->v3:
-> - Don't take the write lock across device tree update since it
->   can run potentially for a long time.
-> - Also use cache-size for calculating unified leaves (sashiko)
-> - stale dev->of_node for CPU never onlined and potentially DLPAR
->   removed/added with different FW node.
->   Check and update the of_node reference on before online (sashiko)
-> - Use of_cpu_device_node_get instead of of_get_cpu_node since the
->   new hotplug state always sets it before cache_info hotplug handler.
->
-> v2: https://lore.kernel.org/all/20261127152242.306333-1-sshegde@linux.ibm=
-.com/
-> v3: https://lore.kernel.org/all/20261209141544.388107-1-sshegde@linux.ibm=
-.com/
->
->
-> Shrikanth Hegde (9):
->   cacheinfo: Allow architectures to provide custom cache IDs
->   cacheinfo: Support unified caches described by d-cache properties
->   cacheinfo: Get index once while setting the cache properties
->   cacheinfo: Support higher level split caches
->   cacheinfo: Add firmware topology replacement helpers
->   powerpc/dlpar: Clear any firmware node info of an offline CPU
->   powerpc: Set CPU device OF node before generic cacheinfo setup
->   powerpc/cacheinfo: Move to generic cacheinfo
->   sched/topology: Remove stale comment around llc_bytes on powerpc
->
->  arch/powerpc/kernel/cacheinfo.c              | 993 ++-----------------
->  arch/powerpc/kernel/cacheinfo.h              |  13 -
->  arch/powerpc/kernel/sysfs.c                  |  46 +-
->  arch/powerpc/platforms/pseries/hotplug-cpu.c |  50 +
->  arch/powerpc/platforms/pseries/mobility.c    |  10 +-
->  drivers/base/cacheinfo.c                     | 189 +++-
->  include/linux/cacheinfo.h                    |   4 +
->  include/linux/cpuhotplug.h                   |   1 +
->  kernel/sched/topology.c                      |  11 +-
->  9 files changed, 353 insertions(+), 964 deletions(-)
->  delete mode 100644 arch/powerpc/kernel/cacheinfo.h
->
-> --
-> 2.52.0
->
+1. pcie_do_recovery() holds pci_bus_sem across driver pci_error_handlers
+   callbacks, causing a circular locking deadlock if a PF driver calls
+   pci_disable_sriov() from .error_detected() (pci_bus_sem ->
+   pci_rescan_remove_lock -> pci_bus_sem).  Patch 1 snapshots the
+   affected devices before releasing pci_bus_sem, validates
+   dev->subordinate in all recursive bus walkers, converts the remaining
+   slot_reset() callers off pci_disable_link_state_locked(), and drops
+   that now-unused export.
+2. When a subordinate bus reset fails, pci_bus_error_reset() collapses
+   link-wait timeouts into -ENOTTY, aer_root_reset() maps all non-zero
+   returns to PCI_ERS_RESULT_DISCONNECT, and pcie_do_recovery() leaves
+   failed devices in pci_channel_io_frozen or pci_channel_io_normal so
+   driver teardown and sysfs remove keep issuing MMIO/config accesses to
+   dead hardware.  Patches 2-4 distinguish reset timeouts (-ETIMEDOUT)
+   from unsupported resets (-ENOTTY -> PCI_ERS_RESULT_NONE), and mark
+   snapshot devices and their SR-IOV VFs (including VFs on bridgeless
+   virtual buses) disconnected before error-status clearing and
+   perm_failure notifications.
 
-Tested on an IC922 (2x POWER9, PowerNV, SMT4, 160 CPUs), backported
-onto a RHEL 9 kernel together with Chen Yu's footprint series.
-Patch 1 needed adapting there because that kernel has no
-cache_of_set_id(), so the id path was not exercised.
+Note on prerequisite:
+This series builds on top of the standalone patch "PCI: Disconnect SR-IOV
+VFs on virtual buses" (https://lore.kernel.org/linux-pci/20261217174338.1012986-1-rathodpriyank@google.com/).
 
-Cache sizes and sharing in sysfs match the stock kernel (L1 32K per
-core, L2 512K and L3 10 MiB per core pair), there are no cacheinfo
-warnings in dmesg, and llc_bytes is now 10 MiB. Cache-aware
-scheduling then behaves as designed: memory-heavy NAS MG is kept out
-of aggregation, and small multi-threaded processes are aggregated.
-The stress-ng sem side effect is discussed in the footprint thread
-and predates this series.
+Testing:
+I verified these exact commits on QEMU q35 (x86_64, CONFIG_PROVE_LOCKING=y,
+CONFIG_DEBUG_LIST=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_PCI_IOV=y,
+CONFIG_PCI_PF_STUB=y, CONFIG_PCIEAER=y, CONFIG_PCIEAER_INJECT=y,
+CONFIG_PCIE_DPC=y, CONFIG_PCI_DOE=y, CONFIG_HOTPLUG_PCI_PCIE=y) with an
+igb SR-IOV PF + two igbvf VFs on a bridgeless virtual bus (bus->self ==
+NULL) and an e1000e NIC on a second Root Port:
+- Patch 1 (drop pci_bus_sem across recovery callbacks): a PF driver
+  calling pci_disable_sriov() from .error_detected() on fatal AER hits a
+  lockdep circular-locking warning and deadlocks in pci_destroy_dev() ->
+  down_write(&pci_bus_sem) without this patch, and completes recovery
+  cleanly with 0 lockdep warnings after; fatal AER recovery on e1000e
+  (e1000_io_slot_reset() -> e1000e_disable_aspm()) recovers cleanly with
+  0 lockdep or atomic-sleep warnings.
+- Patches 2-4 (-ETIMEDOUT, aer_root_reset() distinction, failed-reset
+  disconnect):
+  - With PCI_DEV_FLAGS_NO_BUS_RESET on the Root Port,
+    pci_bus_error_reset() returns -ENOTTY and aer_root_reset() now
+    returns PCI_ERS_RESULT_NONE (was DISCONNECT), leaving devices
+    unmarked.
+  - On simulated post-SBR link failure, pci_bus_error_reset() returns
+    -ETIMEDOUT (was -ENOTTY), aer_root_reset() returns
+    PCI_ERS_RESULT_DISCONNECT, the PF and both virtual-bus VFs are marked
+    disconnected and receive perm_failure callbacks and DISCONNECT
+    uevents while the Root Port stays normal, and subsequent sysfs remove
+    issues 0 config reads/writes (was 4 PF + 6 VF reads, 3 PF + 6 VF
+    writes).
+  - Successful fatal recovery, non-fatal NO_AER_DRIVER failure, and fatal
+    NO_AER_DRIVER failure after a successful reset all leave live devices
+    unmarked.
 
-On your patch 4 question: L2 and L3 are both unified here, so no
-split caches on POWER9 PowerNV either.
+Priyank Rathod (4):
+  PCI/ERR: Don't hold pci_bus_sem across recovery callbacks
+  PCI: Return -ETIMEDOUT from pci_bus_error_reset() on failed reset
+  PCI/AER: Tell unsupported from failed resets in aer_root_reset()
+  PCI/ERR: Mark devices disconnected if reset fails
 
-One small sysfs difference: besides the new uevent files, L2 and L3
-now show ways_of_associativity =3D 0, where the old code did not create
-the file. The generic code treats 0 as fully associative, which these
-caches are not.
+ drivers/net/ethernet/intel/e1000e/netdev.c |   40 +-
+ drivers/net/ethernet/intel/igc/igc_main.c  |    2 +-
+ drivers/pci/bus.c                          |   77 +-
+ drivers/pci/pci.c                          |   31 +-
+ drivers/pci/pci.h                          |    3 +
+ drivers/pci/pcie/aer.c                     |   34 +-
+ drivers/pci/pcie/aspm.c                    |   39 +-
+ drivers/pci/pcie/err.c                     | 1006 ++++++++++++++++++--
+ drivers/pci/probe.c                        |    2 +-
+ drivers/pci/remove.c                       |    2 +-
+ include/linux/pci.h                        |    3 -
+ 11 files changed, 1090 insertions(+), 149 deletions(-)
 
-Tested-by: Jirka Hladky <jhladky@redhat.com>
 
-Thanks,
-Jirka Hladky
-Red Hat
-
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+prerequisite-patch-id: a38b0ec1ce413b00e14bb284fdda0c4a090d2d01
 
