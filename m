@@ -2,43 +2,43 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7DD606A32E
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 10:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DE9606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 10:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FtCATwT+
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OUBURqDt
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrPh264KHz3bcf;
-	Fri, 18 Dec 2026 21:55:30 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrPjV22t8z3bjb;
+	Fri, 18 Dec 2026 21:56:46 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797591330;
-	cv=none; b=BfqooDrWKfiEG0vjDtmn4fzooAnvuruHO/7tVlX9xFrqP2Z+8tTh+JHbC1TMQ94VWQF12LBh7CtwUOLRGXdWdaU6GAFaSNOgi8uOTcOHn+9MI3p6iWuNBPHy7bPRG5ahxts7GPkrsE+ckC7105azlnMkvf20twkxhhoI+yIqT4YxpoUaq+aGlcd6zcZ+dQYJm6kPaWYbO6WA+RZSkDXe1QbXTALooUBdPSKAvKCkVWolmALI6GF0VO7OtajHhTwwUtvQkDXZyoVwW9RlxKoNkJSXuFxzGWOS4yW68Nuk4E0kcHaTe0rWWNA8L0XRjw/D+WQGObPyxPBtOpEtqaAhYg==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797591406;
+	cv=none; b=RPASPdsj7xfkMozXQv7klFccwjEuXr9bOwgke8MzqaTfueff9S1yrj3cb4Z3M5sEGrT/PgyD+yOBvOn8QlcUwKh/rrFdkGcbNYTA//Cj0pThhddzI9Q7onk1c6r51XHk80frslgIwzYOmSvgXrK3MlQNWyjsV1NjuRsD/15gkfIziFJ4WCXqmf87jwyMZmRcuTwM7mXnTLgRLLVnXAWNDq/MjO9FEW4hk8bsHuPP11dCM7yH0/pmiU+NIp7XcrXFTkwmbdnxf1X1W/DPx9s3e1Vp8ccDFQ+Z76+OyrF9T1KEG99sKpMNT8l2Te3It8/j+LZCOi/Q7VytQHxNxsMb4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797591330; c=relaxed/relaxed;
-	bh=C7i8FZRVvsmkqQAIN7GkFb2/QrQO9P4kVz+70QnyafM=;
+	t=1797591406; c=relaxed/relaxed;
+	bh=TFUUboHLSyVY2xeKIE/b4D3yEfKp3IR4CZTVMM67wCk=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=kI/+PvfyfBNIKvufucheotu/3oeGSApg9UmbX2vvaaDgun3rHZTwFo419iO+habemoCiwlorUdLLR0G2sZbDp9EqyoCTMO3G9UQSisHX2C96JUTdazvv5Ny2f/eA1HoP9I1CEmG/xbvdSH1biabwNY1khH1I6eAUPECWzPjA9MEB5YW1zQc2yk6i/NrScdT8ePzEBiqmut6+VJU9K2i5Fu9E9zSPPI5X9frIVL248LtyDUNsbgCIZ5DjB+Wv7kQDmCuf/Ri3kRl1STuStzkbT4/XoAcbQHprWgAQAlBWuKrzuvRvZyAbcVxqLessZiC9pou/ZukQ5K01kUFzebAVSA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com; dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FtCATwT+; dkim-atps=neutral; spf=pass (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=yeoreum.yun@arm.com; receiver=lists.ozlabs.org) smtp.mailfrom=arm.com
+	 Content-Type:Content-Disposition:In-Reply-To; b=aB9VzXiN8cltp1RgsTyRrweXW2NlFrwh16/7FMsy4TlUexW25/UtVy40zehQoMYcI4s5Y+3B5Td9iWyNAachm7z35qkwvLN14NkQtA50LzDk0uSIIyKHB0IDlnY0MGTCG1cRu9SbQzBe3YXm9jyW10gmH/vgH1Uv3wv89S0G1BFwepoK0GvZYPvHle2JkQptlR0Vphe3ShcHDEkFSUrnIVaJqgOLPBTUEDhWiZl3sWz4Bf1Mo660YatqW1ZP1tSN4RlLkvPEqoSwDg8VvERWN+dmJLPNCUa37fd0m2PmdzUs/TP714fcTlOE41HzVRf97wVscX/XNvOitsVsHCHV5Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com; dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OUBURqDt; dkim-atps=neutral; spf=pass (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=yeoreum.yun@arm.com; receiver=lists.ozlabs.org) smtp.mailfrom=arm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FtCATwT+;
+	dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OUBURqDt;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arm.com (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=yeoreum.yun@arm.com; receiver=lists.ozlabs.org)
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrPh00WKbz3bbf
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 21:55:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrPjT34Mrz3bcf
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 21:56:45 +1100 (AEDT)
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5EB28143D;
-	Fri, 18 Dec 2026 02:54:51 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 682371AC1;
+	Fri, 18 Dec 2026 02:56:11 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A9EA93F86F;
-	Fri, 18 Dec 2026 02:54:46 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7F0983F86F;
+	Fri, 18 Dec 2026 02:56:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797591294; bh=ZummpuNMj/fi0euRP9+JTfu6udDD0DIE4VZPGq0XZV0=;
+	t=1797591374; bh=uQ6XGx0VCZsN5EVsjrgRcePz7VjdXeVa41V57q/+VY4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=FtCATwT+6/a9oKaEYyrOG/9BIbcgz1NNc8VNVA8ZORM/k/dBLXGwHS3c69YALKwGB
-	 2+JykTL/cyllkGeDgOgCA9gYg9vgimu3zjR6kDdUe17ETJAmZ4vvWAV4dSSQk580fc
-	 KiPXj38AcOBRestfUxUYppHgRn183SWQV9hhSRM4=
-Date: Fri, 18 Dec 2026 10:54:44 +0000
+	b=OUBURqDtYfQSGnjQwHvGju52leZHYVcpa+nV1DICNjoZxIIQJuSEfj3MdunhZjhzn
+	 XTm/gsWlAOWTHZwdxEoqodkjQl1OmqufO9FRZiiisgaDuhCAUc6o5gIiIU+fUA4vps
+	 pwXjzxEbyLJ2NPfoh+lytDESHzs3yQVnFrihPpyQ=
+Date: Fri, 18 Dec 2026 10:56:02 +0000
 From: Yeoreum Yun <yeoreum.yun@arm.com>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
@@ -84,11 +84,13 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
 	Vivek Kasireddy <vivek.kasireddy@intel.com>,
 	Lorenzo Stoakes <ljs@kernel.org>,
 	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH 13/28] mm/gup: stop populating on a fatal signal
-Message-ID: <ayUQ9DOvNVAOdTAc@e129823.arm.com>
+	linuxppc-dev@lists.ozlabs.org, Chris Mason <mason@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 11/28] mm/gup: don't treat truncated folios as
+ non-secretmem in GUP-fast
+Message-ID: <ayURQvZbirqoPWr-@e129823.arm.com>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-13-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,7 +106,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-13-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -112,37 +114,66 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+LGTM.
+
 Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-On Wed, Dec 16, 2026 at 09:03:13PM +0100, David Hildenbrand (Arm) wrote:
-> __mm_populate() ignores errors when populating if ignore_errors is set, and
-> simply continues processing the next VMA.
+On Wed, Dec 16, 2026 at 09:03:11PM +0100, David Hildenbrand (Arm) wrote:
+> GUP-fast must not grab secretmem folios, as they do not have a direct map.
+> Since commit c494788faffe ("mm/gup: fix GUP-fast fallback for
+> NULL-mapping order-0 folios"), gup_fast_folio_allowed() treats a small
+> folio without a mapping as not being secretmem, assuming that secretmem
+> folios always have a mapping.
 > 
-> That includes -EINTR, which is returned on fatal signals. Consequently, a
-> killed task continues with all remaining VMAs, getting -EINTR for each of
-> them.
+> However, truncation clears folio->mapping while GUP-fast might already
+> hold a folio reference, and secretmem only restores the direct map
+> afterwards, in ->free_folio(). Consequently, GUP-fast can return a
+> secretmem page that is not in the direct map, and the kernel can oops
+> when accessing it. This only triggers if IPIs during TLB flush do not sync
+> with GUP-fast.
 > 
-> Let's just stop on -EINTR even when ignoring errors.
+> Let's fix it by detecting concurrent unmapping+truncation by looking at
+> the folio mapcount: if the folio is now unmapped, we must reject GUP-fast
+> and fall back to the slow path.
 > 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> This has low urgency, as the race window is tiny. Still CC stable, as
+> unprivileged users can trigger it and it is easy to backport.
+> 
+> Fixes: c494788faffe ("mm/gup: fix GUP-fast fallback for NULL-mapping order-0 folios")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Cc: stable@vger.kernel.org
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  mm/gup.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  mm/gup.c | 15 +++++++++------
+>  1 file changed, 9 insertions(+), 6 deletions(-)
 > 
 > diff --git a/mm/gup.c b/mm/gup.c
-> index c7fa85a4e71df..39eb0eb01b67e 100644
+> index 86a9447d3ca91..b3a914ff041f0 100644
 > --- a/mm/gup.c
 > +++ b/mm/gup.c
-> @@ -2069,7 +2069,7 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
->  		 */
->  		ret = populate_vma_page_range(vma, nstart, nend, &locked);
->  		if (ret < 0) {
-> -			if (ignore_errors) {
-> +			if (ignore_errors && ret != -EINTR) {
->  				ret = 0;
->  				continue;	/* continue at next VMA */
->  			}
+> @@ -2922,13 +2922,16 @@ static bool gup_fast_folio_allowed(struct folio *folio, unsigned int flags)
+>  	 * determine whether the folio is file-backed, so a long-term writable
+>  	 * pin must fall back to the slow path.
+>  	 *
+> -	 * Otherwise, a NULL mapping proves this is not a secretmem folio
+> -	 * (secretmem folios always have a valid mapping to the secretmem
+> -	 * inode's address_space), so in that case, we can continue with the
+> -	 * fast path.
+> +	 * Otherwise, a folio that is still mapped cannot be a secretmem folio,
+> +	 * as truncation unmaps folios before clearing their mapping.
+>  	 */
+> -	if (!mapping)
+> -		return !reject_file_backed;
+> +	if (!mapping) {
+> +		if (reject_file_backed)
+> +			return false;
+> +		/* Pairs with the fully-ordered atomic in __folio_remove_rmap(). */
+> +		smp_rmb();
+> +		return folio_mapped(folio);
+> +	}
+>  
+>  	/* Anonymous folios pose no problem. */
+>  	mapping_flags = (unsigned long)mapping & FOLIO_MAPPING_FLAGS;
 > 
 > -- 
 > 2.56.1
