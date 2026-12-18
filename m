@@ -1,101 +1,105 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5B8606A33B
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 15:37:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D22606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pyWScJET
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrWwv5734z3bsR;
-	Sat, 19 Dec 2026 02:37:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797608223;
-	cv=none; b=JlFWXOh+Elk8Bik1BEvM57EdrZzgiFQ6YMDcpPlpni8jrzP8pBJyRJAamzwvwg6SveJSgBDpwAi/G1ZMGk1Nj+Z2YB7nbLnBFvqefldn0uKmaAZtCmeQeHuvQSG3Nyd45euMiM+tELjKHmH57e3ToPi5B+DYwmim7iFMIlE9SWz+frn3jBr3m6xE/OIbn2SDfjqH4VKzNyDRJ+tKklnkswPhLwa9juUEQHIfYw6UM5DqMDmiHDLr9Rvt3VamJOaUyh0tyg6uWjeyxgnKW7X9FGAjxiA1/y1fMcHxGuVRRawBT4xQG+2cYge1w5qdbZIscQqYjgcXzPpcEGQbceCilw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrXn22PJYz2yqx;
+	Sat, 19 Dec 2026 03:15:18 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=103.168.172.144
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797610518;
+	cv=none; b=Z+eoJcjv2PwqT6lFG1QuYyxWBiQC7b1lmir4zIewzEErztqqXGp+Du7nYLa9qRokRbqTqWV7wQV7G1Gu25W5q0PHePWLU3HiaVM1VxIkdk2y69PTyJxeTJQWKhLjNFamaZPnLQ3qvDfCpAuxBbVTcL+T9vIgQfCGSeCRVu64g+upVVnejodJAJzV92z0ZrrGQSoKJ5ATukWL3a2DiHSxwkNzF92KMBIRzG6bPSwOvdY6VZaJBGH6qfxKPcg9NqIYyt1rDdY+DCnVt8J264uEcqxNZK8nQBgH8YAYWuqcIflrwd2+E/YDyBgo4qU1vZHCj6aq/EQGn4P/c/gMX6+V5Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797608223; c=relaxed/relaxed;
-	bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=YPmoKsQw9l5J9kjK87WUNUtznTUHwNRrP4eHojFKDRRe2Q6KD7rO5iahH4vRc2hnWgrvC8p+S3Tvz06LdwqDvlO8bXqSHactI389sTIJSxsqcEInDuH6mvurT36/PXesSE13XAAvrOvygLpU04OvHXx0y7MtU4Mdd+H8XJ8W1IvTbRSC213xqft8N+5wyCMhl25nE/XhPbMWp/q44mMI2bQzSeKKntOaRYYphb8tXT20gnHNQh3uo8F0FzLF4OUfGucOO/JWBt/eg1x4r2sNLP7G+M8lZMtkDLS8rqaVwrukBbyY36pWjThCf3YvAo+3R5PkJgXcHQT/f5tOY9aUvg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pyWScJET; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797610518; c=relaxed/relaxed;
+	bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=;
+	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type; b=GivX1k2e0aSE7Jj8cVW0Kcz48rpIIThFPdvpNnMs6wWrKyf8PSooG94xBvw/wj7WGKyhm+uTJMFiEpZGAyTbI+DB0v0oiuM9Fusq9CRQWT7aYot52qyeeSHpjvDT1KcHcPzlXRErpklaDni533GvL22chLKHLgvPz6MUs9pVchECKgm7VY1dFy6tZqhLpL+sOIGKw4XA6gTwvGY+LMrOAFZ37bfYp8l73kx2jeIqQIubIaRGqgV4+gcR3bGa9TJWYROn5r0g/HPQXnAM05Jv1A/TG0pjpBWoqtN8OFAGsUfDaaO7JajAszNBCzpFgTV5+9lEtDesAkenzyyJIJAgHw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de; dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+; dkim-atps=neutral; spf=pass (client-ip=103.168.172.144; helo=fout-a1-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org) smtp.mailfrom=arndb.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pyWScJET;
+	dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz;
+	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com; envelope-from=david.laight.linux@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com [IPv6:2a00:1450:4864:20::32b])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arndb.de (client-ip=103.168.172.144; helo=fout-a1-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org)
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrWwt2cWVz3bW7
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 02:37:02 +1100 (AEDT)
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so10945615e9.1
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 07:37:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797608219; x=1798213019; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-        b=pyWScJETNDU7WB5bJRjLmfa6FIazYt3zAD4joFOc7dXPASwH1/l9FKJoYXvU2x6OAd
-         DFYM1j71YQCfyyre3cyjWjdW3F9Vvd5Hqo91HnywpW/Bhu+qpdk+fyecqQjQg+rwGaaq
-         qFiijvw7qJMTa/n6/WGH+HhI5bPdOFP+das/r85Qz4nRXlB0DeDEN9qptxVrgoDSv20p
-         zqDklotbXLOQYGRJBD3/2lNijUArTiudmtOKDnEwPOhjUQf+3CKFGS1RhObNZhicHl/m
-         I3A+PI4Pkm2tRqyR+U/8ATfP8hU3a96b3GXq35N/zgTQfcs0keEkz6anlBrix/LpnN+4
-         nxZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608219; x=1798213019;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-        b=PSjrLka8ouCgpWs8SojYkV+Hu3h6jW1LmdurzFNSy3NGOLif4AYbflAFZ80rikXeKF
-         Zio6d2zIJWqxSUTNlvMRgEvHByMS49E0IUTjB/RHPItLxvAm6oOm96bCJc1jy+jevLjv
-         ZRTpjd+d23ZrMfctXxb7unjzHu2PfU4YP12TOj9rzfh8sdE0aWvSK+4GragA/RYjm9EP
-         7ck/cD3+W1ZJ1AsJYM5SrxVLa+bhLB99PIhiYNHaWqgUUss37ul3nPEvs7Ajo1OeZ2md
-         0FzsIZ0TKacowsch9F9IB3SG3JQiuB5utNL+ebYx7NyEsB+5B95IX9700OM9uTBnI8s9
-         G4wg==
-X-Forwarded-Encrypted: i=1; AL+hErHQlVCs7izCxnGMEjrmcUk+mUHYmWhyZx2knMpclqeZmjzf0gs6AbWtnxP+mT6qG5N5MPjFvGFwH6pJz0k=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEvY+aNRl0XYq62UJ8TADGI/LbxbBz8w6DqpKs0qsXSDxi+M5Bt
-	4P8moN6wi6C84VPC2ghYqFLyVKeaiGiQUywDYSZ/HpLBbs6icGCcnx2q
-X-Gm-Gg: AZFdTZfT+wV87p08TLK6mzpXVCitHiYDdwOBDHm5t2FMhQIoyj5w24nffB5ZaIJ8hzT
-	Ou0KKriGdWN4ebkvqYwsw6DKQfSx4OFIND2PyIqphfR+v+Phyb6kf9tvzvTz/qqY1Tddii8ifu7
-	lG28dQDx2EcY9ffDDrIWOS/pkfnNoYK/YWg0YA5j1rNJqXwE2pxdM3FhqSPbxYKzbDKhDvwO4Vy
-	bQDkhYFoU4LohQptZznQDYVFh/csvnwBTCvGoce+Acsx02ApCc/A0RL3AnNU7h+cr96e7carY2k
-	/s7OG08yMo2a1l9MbHnU4pdqktQiVUBJgyEJyZdULD0JnxF/vfYAwUiOlFiErqd4X5tWlsQWQW6
-	pZEpHwV6f+xF/EBrRxZAERaGcYDm8vccjvr53EVT7Vkt7b9W14H/kZiyQxp75Sk8wD65hE3tLPf
-	k2os0rmvPL9YEdE8C1Z4/fqBomxTaxeTh/ZV2+v6vj54/9Yhdono0s1C0YGslxAyRgr0H/CmqSS
-	SDBpiTOsbiCGJLTpPVEFOWJu7JzGispZpO4CTmMpzMD56FLufLy8cvA0cqqa/dMo/+s/jU9gCgE
-	OVIqM3/2aDjt33voAqF+t8cHogVPMFXRFcrrHxGD2mVJN32OLN7ZF+WYEoIeeqbBLD9WGOMWKMW
-	oJB2yYsRP4daX
-X-Received: by 2002:a05:600c:3ba2:b0:4bd:8fea:5795 with SMTP id 5b1f17b1804b1-4bda5ee1f50mr48682765e9.4.1797608218606;
-        Fri, 18 Dec 2026 07:36:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf5d87csm3558925e9.0.2026.12.18.07.36.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:36:58 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:36:56 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Arnd Bergmann" <arnd@arndb.de>
-Cc: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- linux-mips@vger.kernel.org, "Max Filippov" <jcmvbkbc@gmail.com>,
- linux-kernel@vger.kernel.org, sparclinux@vger.kernel.org, "Chris Zankel"
- <chris@zankel.net>, "Geert Uytterhoeven" <geert@linux-m68k.org>,
- linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org, "TAKANO
- Mitsuhiro" <takano32@gmail.com>, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
- <linux@weissschuh.net>, "Andreas Schwab" <schwab@linux-m68k.org>
-Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian
- architectures
-Message-ID: <20261218153656.382f5af9@pumpkin>
-In-Reply-To: <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
-References: <20261217203946.4540-1-deller@kernel.org>
-	<20261217203946.4540-2-deller@kernel.org>
-	<20261218132811.70a09a6a@pumpkin>
-	<94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
-	<9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrXmz0bD4z2yb9
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 03:15:13 +1100 (AEDT)
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 16614EC0258
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 11:15:10 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:15:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797610505;
+	 x=1797696905; bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=; b=
+	GZLUNVbzn5U15Mgu/BGWIj313EOqmR86JCbEgzt4VgwnpR7h92EZx236Wddb3ofk
+	gRxSZvJOcMi4UU23X8fSaMz84kwFL3XIAwl9TUtPsIha64EUfpM6TPJjQZZWvcp5
+	uQEDSzhimVkuzVVv+v3XQrFzGVS0fXlPGLpVAg7DvgXlXeYKTcDS56+15Gkg6wlc
+	vzfmACKOr2uiMetN8BTegYcHWeiStrTjVrRtuPUg0hWJKfsO37cO8snsYDW/sQ40
+	tXnMgAcN8ZD/C2ZffSU2uO3Cq42Hr0b/S7l4jMQP8AkVc+HTP9hSE9mWBZ6Pq4cQ
+	MyygWSqz9ABA37+HHft3mQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797610505; x=
+	1797696905; bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=; b=T
+	eNktOv+P6fNEa29r8mRpgxYrDzkn+bmlwkNPzxMr8cl0kv8GfdsrrzDRmjjuYNRj
+	y0UMzQrqM/zQQmPSOZZy8okakbyhgblUH2pqP5cxClW1FnKZmFYSII5kWRfdCT6h
+	OYCpYxCTiVerWzynUd1dqfBMauMab/8gu6iiKqabJJJpDnB+JFStyTmzjdz3jFY8
+	99eeHo2go+4VkRScq9MNmfNyIyiTLc7JvKUZ0HGFQxNURq7yCSZiej9gobs2AYyz
+	yj1KKEzeFfOCSWMX9HtofhN0xVUryYNnpBLXfYYIdK/F34dPD+Jv8qZJ2UtLNYDS
+	aj4QRwWwPo1K9vKDV8ryQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797610505; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
+	s=fm3:rsa-sha256:Zn+RbpnRenjh2GezTPWMt+DnP8JJHGx4QMNYeNjqdLgfw1Q
+	AOzQ9YYDlR0HW0mt7ayX/dC8Bz3YWpv1Bmv/IEGDwGRmBjB+FrZ6cRjF4ka4StRm
+	qfUbertyGrUNoewLhsGSUfNJcDT+luENN+qn3mg++RWFllclmssRM/dybHjqxIdo
+	DJHXemL0xqmwBgY4620LfT2mA8Pai3jsfussnBEkEw+pBrMNUbBgHN7is1DzXuSi
+	zwr6V1hVGEjM3zmkwPf0uSFOGKew7PRKYgvZh3tofAcukrzs44XEqRpZUx+Un/AT
+	mkiOVCE9sR28J847B/nCwUo1jT3FcoS8UNH9V+w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:kBc3QIM3ykmTkzKmOH9DzSMlIGbe7YKFv3cU+4I6+3I=:S59Q78XzF+JgD6op+xdjeNxCKFfkyF506gfWonNxq60=;
+X-ME-Sender: <xms:A1wla42uAli3vuPRT3PgppBYtY0_lWf_XMo5m1gLqDmS-2s-0vepiw>
+    <xme:A1wla97Tge28B7hxTojQsjrBP9dSQsn98qPCC8os20mOyUZE7gGvWdUfZ_HN40I-W
+    AlJIMhTgKA7urIoDq-eY0q2AB8GyLWFzQ_Tn0Pa3UJ4WGFz1SZhplC0>
+X-ME-Proxy-Cause: dmFkZTEiCeilTM0J26Zoo3z53Zsq7nDGUGI8org2FHFRUGxfrRi7YjjFpb1Rq40LT8WerC
+    wSj/YJ45Ddz315pTgoQqbBlvXKbmi+1ZAbWOIdnxOjEdqPdFmkyAjOK9JyYsuVgajqXTen
+    PlkZBKZPsDISBjeeappLwNh8xZH9hUleYHtuvf0P/MhsxgQfksmRHxsvjIYsqdm0SZ8o15
+    Uv6lHyy97yooKD5vT7KbG89UT6MDSLFuEV+6FMBONJTGOVbq1T4LZMIiY0MaYxGmgG156m
+    +vBkpFj25W6WrQUIkGtyaOm6bJoTMuJGAi325XhT7ATdY8jIZki3ul4/fXFoRmtFXe4SMG
+    KB7v0OvGXCWZekxmpgBIUGFn74+mlYwJ+aRkD3XE8FqYwCMgUsVP9QZJrE8kKpd0zTOQyn
+    vUYBmiRu5oZtfIcVnJwhp4FRVOQyOUrkO+WGNYKSnFf3pOCxNpnB0VFdg7TS4o4DP7X2EF
+    gD9lba9unJLkGURhzuXaloBlR7s/cQIYfSsQmm3K7ZBZAHugtoi0Jq/XrY/EfGNYwEkv6A
+    ivj95BdreKbJU0ZZDkM0lbtm59rbWRmzbTAGPpwHbgtwuIRptbQuLT0R5XMFNzaUN0qvQk
+    jp+fw9512L9FBakIr7hvEwAa4pzlGziGP5zCgxtOUzRa8vD+/mvZwiKHMW5Q
+X-ME-Proxy: <xmx:Blwla_hZR-FKMc5iBS61FkzKzr1F2iGfCbhoyK-7aeIhaWwa8i9O0A>
+    <xmx:Blwla2460nzlHxPDQFp4meb0EcblJ7ARK5nf8H3w08mJoVgNuPtbvg>
+    <xmx:Blwla5QA0Bj4mg2SeCL_OrGtm97rq_6AOwrC_L5ocCR3CB42p_n4ng>
+    <xmx:Blwla990hCHAgMk07jFal0IobmOQw1Lc0XQ7GIbcvB6lA_a2OkDJ1A>
+    <xmx:CVwla6OXvsehH87NjPr43usySZAt66HL8c8oPKBZD9pEx2UFhWJ2o-Zv>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 634BF32A00A0; Fri, 18 Dec 2026 11:14:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -109,136 +113,141 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-ThreadId: AYZaIUTNiTkk
+Date: Fri, 18 Dec 2026 17:14:39 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "David Laight" <david.laight.linux@gmail.com>
+Cc: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, "Max Filippov" <jcmvbkbc@gmail.com>,
+ linux-kernel@vger.kernel.org, sparclinux@vger.kernel.org,
+ "Chris Zankel" <chris@zankel.net>,
+ "Geert Uytterhoeven" <geert@linux-m68k.org>, linuxppc-dev@lists.ozlabs.org,
+ linux-parisc@vger.kernel.org, "TAKANO Mitsuhiro" <takano32@gmail.com>,
+ =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+ "Andreas Schwab" <schwab@linux-m68k.org>
+Message-Id: <615d8080-4dd9-4daa-83ef-2a50ccb87506@app.fastmail.com>
+In-Reply-To: <20261218153656.382f5af9@pumpkin>
+References: <20261217203946.4540-1-deller@kernel.org>
+ <20261217203946.4540-2-deller@kernel.org> <20261218132811.70a09a6a@pumpkin>
+ <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
+ <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
+ <20261218153656.382f5af9@pumpkin>
+Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2 autolearn=ham
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 16:03:50 +0100
-"Arnd Bergmann" <arnd@arndb.de> wrote:
+On Fri, Dec 18, 2026, at 16:36, David Laight wrote:
+> On Fri, 18 Dec 2026 16:03:50 +0100 "Arnd Bergmann" <arnd@arndb.de> wrote:
+>> On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
+>> Please just leave x32 out of the change, to make it easier to remove
+>> that later along with the other __kernel_ulong_t references, and
+>> that means you don't have to pretend that these fields can ever
+>> be accessed together on 32-bit architectures.
+>
+> Doesn't that also mean that the __kernel_long are always just long?
+> (which does let you use %lu)
 
-> On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
-> > On 12/18/26 14:28, David Laight wrote:  
-> >> On Thu, 17 Dec 2026 21:39:40 +0100
-> >> Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
-> >> for the msg_time fields.  
-> >
-> > It might be "clearer", but that would be very wrong.
-> > __kernel_ulong_t resolves sometimes to "long long" (u64) even on a 32-bit
-> > platform. x32 and MIPS n32 seem to be such platforms.  
-> 
-> It's only x32, and that is probably going away in the next merge window.
-> MIPS n32 has the normal 32-bit __kernel_{u,}long_t.
+Correct.
 
-That means that n32 needs to be excluded from the initial check and
-select the correct one of the two 32-bit options.
-See bit lower down...
+>> On new compilers, we could use the
+>> builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
+>> userspace toolchains.
+>
+> Would that be wrong for x32?
+> Isn't long still 32bits.
 
-> 
-> Please just leave x32 out of the change, to make it easier to remove
-> that later along with the other __kernel_ulong_t references, and
-> that means you don't have to pretend that these fields can ever
-> be accessed together on 32-bit architectures.
+Once x32 is gone from the uapi headers, it won't matter any more.
 
-Doesn't that also mean that the __kernel_long are always just long?
-(which does let you use %lu)
+>> >>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
+>> >>> + *   sh-be, and arc-be use the low/high layout
+>> >>> + * - x32 uses the same binary layout as 64-bit x86_64
+>> >>>    *
+>> >>>    * Pad space is left for:
+>> >>>    * - 2 miscellaneous 32-bit values  
+>> >> 
+>> >> That pad is 64-bit values for 64-bit kernels
+>> >> (and you might be changing it for n32 (which matters) and x32 (which
+>> >> probably doesn't)  
+>> >
+>> > Right. I should change this in a v6...  
+>> 
+>> In practice we can only use two 32-bit values for any portable
+>> extensions. In theory we could use a 'long' or a pointer.
+>
+> What to glibc and musl have for the pad?
 
-> Note that things are more complicated for shmbuf.h which only has 48-bit
-> timestamps on mips32 and sembuf.h, which has 64-bit timestamps but
-> has the upper bits out of sequence there.
-> 
-> >> And/or test sizeof(__kernel_ulong_t) == 8 instead of __BITS_PER_LONG == 64.  
-> >
-> > Not 100% sure. I kept the __BITS_PER_LONG because it was there before.  
-> 
-> You cannot use sizeof() checks in preprocessor conditionals, so __BITS_PER_LONG
-> is the correct thing to check for.
+unsigned long int __unused1; __unused2;
 
-Brain-slap...
+> The kernel shouldn't do a RMW that goes beyond the end of the user
+> structure - if you are really unlucky it might break something. 
 
-> On new compilers, we could use the
-> builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
-> userspace toolchains.
+That is obviously true for all userspace access from the kernel.
 
-Would that be wrong for x32?
-Isn't long still 32bits.
+In this case, musl does put 64-bit copies of the time_t members
+at the end:
 
-> 
-> >>> + * Note that
-> >>> + * - powerpc uses the high/low layout for both big-endian and little-endian
-> >>> + *   userland
-> >>> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
-> >>> + *   __BITS_PER_LONG == 32  
-> 
-> It looks like this was the case until 2019, but I broke the uapi header
-> with commit caf5e32d4ea7 ("y2038: ipc: remove __kernel_time_t reference
-> from headers"), failing to realize that __mips64 was defined on n32.
-> 
-> I checked glibc and musl, both of which have their own definition for
-> msqid64_ds that matches the compat_msqid64_ds layout that is actually
-> being used for n32, so neither kernel nor userspace actually used the
-> broken definition.
-> 
-> >>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
-> >>> + *   sh-be, and arc-be use the low/high layout
-> >>> + * - x32 uses the same binary layout as 64-bit x86_64
-> >>>    *
-> >>>    * Pad space is left for:
-> >>>    * - 2 miscellaneous 32-bit values  
-> >> 
-> >> That pad is 64-bit values for 64-bit kernels
-> >> (and you might be changing it for n32 (which matters) and x32 (which
-> >> probably doesn't)  
-> >
-> > Right. I should change this in a v6...  
-> 
-> In practice we can only use two 32-bit values for any portable
-> extensions. In theory we could use a 'long' or a pointer.
+struct msqid_ds {
+        struct ipc_perm msg_perm;
+#if _MIPSEL || __MIPSEL || __MIPSEL__
+        unsigned long __msg_stime_lo;
+        unsigned long __msg_stime_hi;
+        unsigned long __msg_rtime_lo;
+        unsigned long __msg_rtime_hi;
+        unsigned long __msg_ctime_lo;
+        unsigned long __msg_ctime_hi;
+#else
+        unsigned long __msg_stime_hi;
+        unsigned long __msg_stime_lo;
+        unsigned long __msg_rtime_hi;
+        unsigned long __msg_rtime_lo;
+        unsigned long __msg_ctime_hi;
+        unsigned long __msg_ctime_lo;
+#endif
+        unsigned long msg_cbytes;
+        msgqnum_t msg_qnum;
+        msglen_t msg_qbytes;
+        pid_t msg_lspid;
+        pid_t msg_lrpid;
+        unsigned long __unused[2];
+        time_t msg_stime;
+        time_t msg_rtime;
+        time_t msg_ctime;
+};
 
-What to glibc and musl have for the pad?
-The kernel shouldn't do a RMW that goes beyond the end of the user
-structure - if you are really unlucky it might break something. 
+>> >>> @@ -25,25 +29,34 @@
+>> >>>   
+>> >>>   struct msqid64_ds {
+>> >>>   	struct ipc64_perm msg_perm;
+>> >>> -#if __BITS_PER_LONG == 64
+>> >>> -	long		 msg_stime;	/* last msgsnd time */
+>> >>> -	long		 msg_rtime;	/* last msgrcv time */
+>> >>> -	long		 msg_ctime;	/* last change time */
+>> >>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
+>> >>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
+>> >>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
+>> >>> +	__kernel_long_t msg_ctime;	/* last change time */  
+>> >> 
+>> >> Any idea why those are signed?  
+>> >
+>> > No idea. Seems historic.  
+>> 
+>> The reason is that time_t is signed.
+>
+> I guess it doesn't matter unless you set the system clock to 1960.
+> Splitting signed values in two is a recipe for bugs.
+> Especially since the static checkers (and clang?) don't like you
+> using shifts (in either direction) on signed values.
 
-> 
-> >>> @@ -25,25 +29,34 @@
-> >>>   
-> >>>   struct msqid64_ds {
-> >>>   	struct ipc64_perm msg_perm;
-> >>> -#if __BITS_PER_LONG == 64
-> >>> -	long		 msg_stime;	/* last msgsnd time */
-> >>> -	long		 msg_rtime;	/* last msgrcv time */
-> >>> -	long		 msg_ctime;	/* last change time */
-> >>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
-> >>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
-> >>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
-> >>> +	__kernel_long_t msg_ctime;	/* last change time */  
-> >> 
-> >> Any idea why those are signed?  
-> >
-> > No idea. Seems historic.  
-> 
-> The reason is that time_t is signed.
+This is mostly about code that relies on the type being compatible
+in some way, e.g. you may get a warning for incorrect signedness if
+you take a pointer of the member and build userspace with -Wextra.
 
-I guess it doesn't matter unless you set the system clock to 1960.
-Splitting signed values in two is a recipe for bugs.
-Especially since the static checkers (and clang?) don't like you
-using shifts (in either direction) on signed values.
-
-(I wish they wouldn't, it is only a problem for non 2's compliment
-systems (which I think the next C standard requires and I don't think
-gcc or clang support), and cpu without a sign replicating right shift
-(nothing I know of for the last 50 years). Next they'll be warning
-about memset() of structures containing pointers because NULL need
-not be the all-zero bit pattern.)
-
-David
-
-> 
->     Arnd
-
+      Arnd
 
