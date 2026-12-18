@@ -2,62 +2,53 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DE0606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 17:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDECC606A33D
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMYgzpdh
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2hq7XdD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrZjp4Vk5z3bs2;
-	Sat, 19 Dec 2026 04:42:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797615758;
-	cv=none; b=hSXPELq11Mc84VABSzuL8J+iO6ZnY1pocJ8B6JJHN9ozF05lgTVS02nalEWYHsddRjPoHIgKtcR23rTfVYWC5vXylyUZEWlLcThiwkDPEmhbNqM9aXSYRAImBzNvt9TGNQkCkx5jpqZOaKCO4mKSGjjfCGflBpddYw5B9A8rIcQI1EW/fGskOJ2eYzGz6No5GO06gE7/9Ya9suxP69+MegvE+GebDy9grKMC5LhroCa5kDv/rMrTTvsuTXTIj/1HXwzsJJiFFa5AHM2iiZPXI8oEf1FuAb2xHg0SeaG07lTiEdLW7eYB8+OPOCgQmrzLg56ohmfSw1F6O35Uj3zAdQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrbMj3zFcz3bsR;
+	Sat, 19 Dec 2026 05:12:01 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797617521;
+	cv=none; b=enhEMd1OhJvZ/TFjR3YjGibYGFHI0sCzEDaERYEen3r+X+udb7vFC9yvcxL1FVhQLF2ta8s3hqCo70MgT9WFLvsmOcEWnJ6L8w0zMg8wTiwcXi9S04vCNgXTONgOPUs5/mN5/+WxxtvO6A2EyvaKWmfQ1RXB+MWTLW5J4DogEpMoQQbOQNvhkMlPGULG7/hLTRchQD9T523acLWVnFB2SwFgkiozF+HGk8SL0Fxz3qZKMYP8T9NpvhCsYi6M/dx0X3HVUYmB4+r92ybf866Rqg9h/WLaxNhdREBvhVHMelcTAnWa8q5M/NyYPJ60XePsjPGxqLaKxsa6JxQEMjuhlg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797615758; c=relaxed/relaxed;
-	bh=yWO/pOjq68dlPyPLCkSb1QGbEuLglCYuM0tKPz/jhLc=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=khZsNvVEXWQTV+OJrlivYS017UF+JjDq6DlE0HJ55Zv9EtSHr/UBYfFVAHQM8xrRtgdhTWIehceiS+W1rsEYSZ72TpYQcHO8dNtGl3BJ1S/CaIRpF7cS4Ba3bJs8eEyFFuPftw43DWnLqxbVxsWTth0Kt2FH1mhMbIMiqMAwsBeNkW9XfZhZV/N/69nK8wZqtZDYTn/bqYdEqZmwNQBvZdLoGOcn0LbSsh7GnIhzMc7G5DGqBl8t1nxyteKU1Fv8nwx3iSbb66zrZAfsxmHdXXALc7pOHdE7s0DSf89s4g7TBq9h3hmKJ+k3YF5dKAiMlKJd2iz8d+aFgFTupsKwEg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMYgzpdh; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=kuba@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1797617521; c=relaxed/relaxed;
+	bh=7PfE5paxkdnNhfLouVcAy8TJFgKx3vxRdR8OgsxzBMQ=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=BkYnxf5WaCcWrFvNz6Q/dV3er2GWGLqZCdzV//q3gbQEj9VB+BbjWWcdGmGtkUAQObh3DgQzUX7nMTLgj6l3Rg5vGrUXbSdotVBGthtstuf1nKO+XqdRDW9AuV+MI3lNi7jfpfZjJwBVQJrjTd8p2WBmACAKfFWM3soXeWvA1k+ZZ5N5PgQmdUiKS6VAGb0vJcRKKMhplUaAYgOUuYpesZLKWnRUhEKX7ctOEv5Zqh4hH6CugqOX9hD3RC9z7cPJOXv1xxtzl20zWkUC4v8KX21MTnDXR85FZHYg0gW6isql73bA19YmXOQFL0S5eZA/1WSs6RmbUhxvyTtgt7I2Qw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org; dkim=pass (1024-bit key; unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2hq7XdD; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=gregkh@linuxfoundation.org; receiver=lists.ozlabs.org) smtp.mailfrom=linuxfoundation.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMYgzpdh;
+	dkim=pass (1024-bit key; unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2hq7XdD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=kuba@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linuxfoundation.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=gregkh@linuxfoundation.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrZjp0wt3z3bX3
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 04:42:38 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrbMg53R8z3bs2
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 05:11:59 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1284743518;
-	Fri, 18 Dec 2026 17:42:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF571F000D9;
-	Fri, 18 Dec 2026 17:42:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615756;
-	bh=yWO/pOjq68dlPyPLCkSb1QGbEuLglCYuM0tKPz/jhLc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bMYgzpdhLiQtUCWIvdrC45KLsi5oAXsLyu25WliG97q/AaFWYOYuJzUezS/G54E+n
-	 cmcJuEWTTBqPZ4rTTak1JVTg0nYzUK4Xzpo9DG+VulhI9xI3EdC+nD9AhcGMksuyVj
-	 wqmOARxmU08Zdk0KnxFf+BYmnlDKcY2qPAybAFQI1jPfy9ox2zkJoNos2qBbpZieNo
-	 M0afh97pwdk04mgzdV6vrA01NFCAqyzwYf1oF3hZ9cwZiFA5sMNeOJbuR96EN+zeR9
-	 a3CZGn5Cv7agiuWg4/gaqOGT5H6uxoD4AlAgC8ggT8tigOzz1fMr72A42Tl2BoPclx
-	 nDGh12B0EqL1w==
-Date: Fri, 18 Dec 2026 09:42:34 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: geoff@infradead.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
- ritesh.list@gmail.com, sshegde@linux.ibm.com, mokuno@sm.sony.co.jp,
- dcbw@redhat.com, jeff@garzik.org, linville@tuxdriver.com,
- netdev@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH net] net: ps3: Unregister Ethernet when wireless probe
- fails
-Message-ID: <20261218094234.71b53e64@kernel.org>
-In-Reply-To: <20261204164508.2083305-1-fuwh1120@163.com>
-References: <20261204164508.2083305-1-fuwh1120@163.com>
+	by tor.source.kernel.org (Postfix) with ESMTP id A87F960CCC;
+	Fri, 18 Dec 2026 18:11:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD1CE1F000DA;
+	Fri, 18 Dec 2026 18:11:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797617516;
+	bh=7PfE5paxkdnNhfLouVcAy8TJFgKx3vxRdR8OgsxzBMQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k2hq7XdDdB1uhk0gFxoKaZ3lgr1ZsX4JjBr9LrqHMcBrSaBVGZ9phrPGFAZ/ytq2W
+	 csF5lSXbjcfy9AT9Dl+anwjyooXpY5EZnJLI36Ul23wByHghszDD+hNI5Z987TBnWX
+	 lAyIcdRPepH9CvXjpoICP2XRi8lpjXWfrtFwMQMk=
+Date: Fri, 18 Dec 2026 19:11:48 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Serhii Pylypchuk <sergiydjan@gmail.com>
+Cc: Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: fsl_qe_udc: use GFP_ATOMIC in ch9getstatus()
+Message-ID: <2026121843-confirm-despair-7e0e@gregkh>
+References: <CAM6ZSYzoZGp2M7hPH2qJoiQAg5QZueRKzAjw8f-qGu61yR95TA@mail.gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -71,20 +62,43 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAM6ZSYzoZGp2M7hPH2qJoiQAg5QZueRKzAjw8f-qGu61yR95TA@mail.gmail.com>
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat,  5 Dec 2026 00:45:08 +0800 Wanhui Fu wrote:
->  	if (result) {
->  		dev_dbg(&dev->core, "%s: WL init failed\n", __func__);
-> +		unregister_netdev(netdev);
->  		goto fail_setup_netdev;
+On Fri, Dec 18, 2026 at 06:24:43PM +0100, Serhii Pylypchuk wrote:
+> ch9getstatus() allocates a USB request with GFP_KERNEL, which
+> qe_alloc_request() passes directly to kzalloc_obj().
+> 
+> However, ch9getstatus() runs in hard IRQ context with udc->lock held via
+> spin_lock_irqsave():
+> 
+>   qe_udc_irq()                     [registered via request_irq()]
+>     spin_lock_irqsave(&udc->lock, flags)
+>     -> rx_irq()
+>       -> qe_ep0_rx()
+>         -> ep0_setup_handle()
+>           -> setup_received_handle()
+>             -> ch9getstatus()
+>               -> qe_alloc_request(&ep->ep, GFP_KERNEL)
+> 
+> Allocating with GFP_KERNEL in hard IRQ context while holding a spinlock
+> can sleep and trigger a "sleeping function called from invalid context"
+> bug under memory pressure. The other IRQ-path allocations in this driver
+> already use GFP_ATOMIC.
+> 
+> Use GFP_ATOMIC instead of GFP_KERNEL.
+> 
+> Signed-off-by: Serhii Pylypchuk sergiydjan@gmail.com
+> ---
+> Found via static analysis on mainline 93204efc9; not tested on hardware.
 
-Please add to the goto ladder not in place.
+
+There is no patch here :(
 
