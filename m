@@ -2,96 +2,72 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 980AC606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 06:33:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36260606A687
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 06:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=cu4c/Mvs
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lG4FOsj5
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrHsT2KzJz3bYx;
-	Fri, 18 Dec 2026 17:33:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132b"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797575597;
-	cv=none; b=HF7ZtVRg2qaFskXe4oUg0SaKq/Gytp58SFSHxUkbzm2XzGWYQMKSYFN+Zp4Ig5r6zoXsh2xtE+KtQ6H1cDRva0ueL3ORpbbWJEr0bYX8mh9PczRtlA++xFsiTmvB00a9LreznGsLkmIsyYoGjMPyiokVH5L3BUjPn9ro91IcCUz/GaMw6ZHgIoMuYIP7KWJAsMdiuNIsc9VlUB7qc/hczzEu7uaua06QBYPwxRjAqBrXYRhFGVvSSWuBkLciOFb9/+eRpStdv3zXBcu3U5WCJYi0+mDV02BgQQDLjnPbam6HNfsL656uVwuqSfMpg0JjFgTGn0e1yHZ9sblNbRXTVQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrHz94VF3z3brm;
+	Fri, 18 Dec 2026 17:38:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797575893;
+	cv=none; b=JgDfRfPh8qpPQVhQUO7sF5CGu0Sdng5CxYlBmiqkhmZdDHhvazTO7fwmeq+KnKGKzbRLxC68k4yAVIpeZzTN4nT1oUhN5AFZvm6ZFtkcnDAV8HoqHxHlb4jiRpKmK7BzFaDz/lnM/cfH0+K3wYl+5NcPgZyJr0z2VMmYh+hwsgSadwHzAqnqaOok3FeIcLvGwOFTFw5IPwzq0vDj/0sgR1Q/ouRJJ2s8DduGaxXX2a/0grX/v2uRjZMoN6vAp1h00XmqGLTZ/5y852eyjDUbaKbiRcPF2LfxiiZg87fbVunr+2IncB7YvW4nISoCKis+xEHu8rqe0VJpbHUb8cwJ0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797575597; c=relaxed/relaxed;
-	bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=iBGcZMfi/zlVW5cr8rHbmXfZzFKXqP5EeKlTLgr4JQavUSrIXI3J9W/dSlUDraU4FXIxYE3652iTq46emMWwiKggncPwoFAJ2wJNbsfQvev/V/fljV2o2IGdXrpn12EWCGaaqzLk3uHNq+gpLy4ijPFEy/MmWPXkRFTbttw3r+v8FWacFJy4kBJG2G3Ia7OQ6PwAkA7v38DBNuDHnLssmDCx3vHiShO8G/3FY9gG0vBUi6IHsi3fMkPuknUGUrn5ILR4uZJtI2wnRCh3neqs18MLyS4ZiAYnKW6AOnb5lvN1o61Q8bGyECsFQAdEhouYWWDb0eAO1hoHMvEudky+aA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=cu4c/Mvs; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::132b; helo=mail-dy1-x132b.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+	t=1797575893; c=relaxed/relaxed;
+	bh=QC8I1kSD4hJfVs7akoMuPL0Ikheq4tK1WrneHWRU7dY=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=XblquYE0aucdONJTeALNIrtMp3xWP51Z1kuTzTe10W0LyRBD+2ivyGBVe9tF9szRr7wC1OYGLNeMR4NZyxHo47Q6HVbp8+g3Sdpo3cC8KJKbkwAK0OQh0dOdytCrz4QmBJIOKm0eJuaH/2zZSmWa2FCru+0HiPM4GKH4c6wvMlsEXWx7x67MKOAgyKHCwQ9ySD2Tt9o2T+dyGdHQHdv71g11KN66X0D0er29ONXIO9hcpH/DsnjDpD+Xsh7etZ8e4Oc6JM9EDhprYqNwSHoFQScYMPrSzciVVYwtYJ20OAmDR6g6Qyv0+oy4PoY19ijO2FltdVosrYXdDjZhkZ5Q/w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lG4FOsj5; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=cu4c/Mvs;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lG4FOsj5;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::132b; helo=mail-dy1-x132b.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x132b.google.com (mail-dy1-x132b.google.com [IPv6:2607:f8b0:4864:20::132b])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrHsR3NmCz2ySp
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 17:33:14 +1100 (AEDT)
-Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2653090eec.0
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 22:33:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797575593; x=1798180393; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-        b=cu4c/MvszAAz3s5oFXzvEV6yY5VUOIosvfWPxs9+WDhOlzVzAxPvI3jFykQ5ZhtYAQ
-         Jp62S5QfFJZAGMyl9NIRXzOIHFVvl2/yyXy5vuc2qoU4hFRZtCM4WwQRt7bFZZUsrxwa
-         H+LwxV5n/VkuiiFHknCmZvZ4emKohUW2X0I131cLZTq1OxcsOfoLDw12KhJKKarRPC6X
-         T/Eli/zIHu01tVuc5ggJhiHPTCh3nM5xUPAqgwv5gbm+yr/zSIk0HrwiZQ21UoMY5hbu
-         SFeGT3sgfiUtXck9k3oVp2vBnxZmgsuYfQhW3cKX+rnBQzd+QMlLieXKzgPETvcq/ub9
-         cZDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797575593; x=1798180393;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-        b=I2s0qCttApEiloaCkZZC4HzVu6MsGX8VgMC7zdyvIJjZ2BKY6AaLuWmXT+P6KAMprK
-         chwsHdxJXAJaSiA33NQAN3EjBiM6QqNNG6ca4n8J3d9H/UpMzxeKTz7vfylMV0qn4ilQ
-         454cgoJwHgIXhQEvabazOfluxgqFrRSADj+hl/7tPKCUqEdy6dp6RkoQ83LiI52qxJ5E
-         ZQWBb0Bv63qT5OGEhb6MGV8E966S/0KjjAmJhehw2vqjChXzUWkASN49jJUYBtG8sgiQ
-         FGMTrW9VpU06A7zAwifgx/Egn47TmH+iMwS7x5R/j2U9Obo4FB86DcyfGfyA+CYJ+CUK
-         Mjvw==
-X-Gm-Message-State: AB4q+uH12fOvZyxsbxrr3E9OwKjZFLwlGb4DB2ztgjfAPD71vhv7itEF
-	TbQvFNQfr1E6N+CpMzo41qGZioCQjs6ptAmWmgYJ2QeQ4HhQBQDQnUwz3BNk933W+PA5Mnk1uCN
-	lIkc5q1PDJg==
-X-Gm-Gg: AZFdTZcxI4mceVmRvizvPli3zf5PuA/zuYekz1KTCKR0cnBn/3Mb7ARfPjrbU574V7j
-	Nk688USQEiB8+XIaYPHmBCxEyg9OjT8xC3ByybW+NF3iXmPYxHHB76cA9Y29hyIy793SBUWJ2dO
-	/bpADp5+XBSOLGqzyU+RQ5l4T2DfoyWe9sNnHjwtluwMUca/CZrOPHs7Wfp50YNgbRlfm/oHUGb
-	GjGG/ixoAPwnXQnoGqqPsTiwBsI5xS2vVDwse4hE0/MtLWvPbSgJFtc3YGnbdh/Sg+0tueYynnx
-	cE5YoPUPawkj00vwm/6xJAQFCDR40MkEg40RgkHtoX947YdkgydU46lXZ4WypOk86QZj5GKW8FW
-	NhE4J8BrVkK0p1z75Dgk3lmf2qRYVh+z2r65wRcXeLg6FMCZ2UlbANXa3LuIVO7NLL/N87Ts1Vb
-	D+ZdUff7x/v43amnIt9EKMZlWxZmEG6paWkBL7P7xiOYpATezmMo4WmEdMZ5oLsZrJM1DvVBjqS
-	c0FmhHh+ZpYnmhhYOybH0OXsYyFhEVYzsQ4H3u/1eaYZ7T2BF5ipbFzYrerT5bxppfzScWb32nb
-	yUkWktAF/KPB1RJid5eDfh8itgbAZEnhbyezyNEk7+4e237v+Ejm0EGSnYthjx0R7yXpTb4tQ/s
-	p7ernUvYVLZ740KGdzAm8FXfqpKj1S/0cIUsZ8lkOALzLLJzxN0TmeH66dmhWhNKpBP8jH2/RFq
-	ltAM9zsaYwWi8Ty5pU
-X-Received: by 2002:a05:7300:8c14:b0:386:548e:e533 with SMTP id 5a478bee46e88-38a7266bfcemr5555851eec.18.1797575592702;
-        Thu, 17 Dec 2026 22:33:12 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-e193-61f7-97ff-4985.sta.dodo.net.au. [2403:4800:34cf:9200:e193:61f7:97ff:4985])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a30a7csm24857304eec.17.2026.12.17.22.33.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 22:33:12 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
-	stable@vger.kernel.org
-Subject: [PATCH] powerpc/swsusp: Load restore_pblist through the right register
-Date: Fri, 18 Dec 2026 17:33:01 +1100
-Message-ID: <20261218063301.42146-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrHz85GqCz3brH
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 17:38:12 +1100 (AEDT)
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40IqK2791176;
+	Fri, 18 Dec 2026 06:38:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=QC8I1k
+	SD4hJfVs7akoMuPL0Ikheq4tK1WrneHWRU7dY=; b=lG4FOsj5GSJ8/7LUt9dUWZ
+	IeIYKifHCcJWv/q2ZkrPWI+GWE5XqMfO16yOJ3rrs6G2AnAAh/DSK+cbMD/u60k+
+	Wweh0iSHurIIuipSdT1tTlJY6Aydj5nauzdTLXKIHxukVN2nElZKBPq13/uU8AYW
+	Un2s51mSLkrYylwM6E3dakcfx5W+RucFi+BhJrapL/vub18/y4G0kaYOzZjnCTrw
+	1DUtDK7X8O7IxQbUvrbcSKbakC0pbjmsdcGzA8InDN5zw4cgmlR3xsZhYNTTWl3v
+	sqrimNiPXBWMt2jajCYbbhRxjINFQhzbmMsFrfakzkYdphH0H1iEVHUO+cIiy8sA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemygjb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 06:38:02 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nVTk3951224;
+	Fri, 18 Dec 2026 06:38:02 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmdg63yde-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 06:38:01 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI6bvSH39387432
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 06:37:57 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8B2332004E;
+	Fri, 18 Dec 2026 06:37:57 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6C60320040;
+	Fri, 18 Dec 2026 06:37:44 +0000 (GMT)
+Received: from [9.124.209.187] (unknown [9.124.209.187])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 06:37:44 +0000 (GMT)
+Message-ID: <eacc7d19-e3cd-4596-99de-1ff8d628491c@linux.ibm.com>
+Date: Fri, 18 Dec 2026 12:07:43 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -105,78 +81,165 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] pseries/hotplug: Improve CPU lookup during DLPAR
+ operations
+To: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>, Nysal Jan <nysal@linux.ibm.com>,
+        Samir Mulani <samir@linux.ibm.com>, linux-kernel@vger.kernel.org
+References: <20261218054322.698886-2-srikar@linux.ibm.com>
+Content-Language: en-US
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <20261218054322.698886-2-srikar@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfX00sz/cOwok6L
+ 846bH4LwybS0TtQc2YjJsJADxospnWPWLYMMo2Qt/MGqDL73dWqX0B9VOhL8wv0BgY5CxMU5afp
+ Oc3xYIP1UMe6mdl3K7bLMLQ5w6jynCg=
+X-Proofpoint-GUID: hOKMCROCtN2Ijut96tqezmrE3MFenOEi
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b24d4cb cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=w5RGuL5ujWUV93xDrRAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: GnopxVCpci8vZURp6VlbpZWmWJHxvAd2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfX962EX1VajQF9
+ 2PMKLRkkSgYvomLkYeAQlg9nTWNMUdwgNUr+ThUP3l9zvoDjM6Va99ryyXZYGIYd+c6IPtTuap+
+ SCuerBKmqtYlBxwKmJkv8OZJcYrvMjrhxOKoMcQ65+FNfhyEtDub2E8Wvrs55VBIEYAQ46Mn6JH
+ yBG0bkiZ2945toMHkxyQLan7CvcNYj+J0hoFTo9JwLslehxbanAbrs/LFHXmVxsf8AD31VPYsbE
+ +TMT4rmAi3r2n3paLja5iHdTxaHE1Vd9vQpsn+5tGJwJMllZNsfHw/oBTzfjBPJGJqMgJUocoJL
+ +4iiK8MtvmmZ/FKa3kwGVlrg2gZU2wwMAXJmgzb84Ippv2qlKzZhY5bfPRrSRy/KNtaK+8O519N
+ D5AOIZz5d5e7POu4yducurpd4WwwAEGZLUtBCYql/73Psa69PIhb8qmb/semT6GL/CWgeDuwAro
+ WuS/IPoYVXRmnIoKI9w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180025
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-swsusp_arch_resume() loads the address of restore_pblist into r11 and
-then reads the list head through r12:
 
-	LOAD_REG_ADDR(r11, restore_pblist)
-	ld	r12,0(r12)
 
-r12 is not set at that point. It holds whatever its last user left in
-it, and what happens next depends on the build.
+On 12/18/26 11:13 AM, Srikar Dronamraju wrote:
+> In pseries DLPAR CPU add and remove paths, finds the logical CPU
+> corresponding to each interrupt server by walking cpu_present_mask.
+> Currently, the lookup starts from the beginning of the mask for every
+> thread.
+> 
+> Avoid repeatedly searching from the beginning of cpu_present_mask.
+> Remember the previously matched CPU and use it as the starting point
+> for the next lookup. Use for_each_cpu_wrap() so that the entire
+> cpu_present_mask is still searched if necessary.
+> 
 
-In a little-endian kernel with a distribution configuration it held the
-address of fw_suspend(), the last function called through a pointer
-before swsusp_arch_resume(). The start of that function's code is taken
-for the list head and the copy loop faults on it:
+I had seen this code path recently, as i said in this series,
+https://lore.kernel.org/all/20261214104354.200832-1-sshegde@linux.ibm.com/
 
-  BUG: Unable to handle kernel data access at 0x3842f4d03c4c0119
-  NIP [c000000000153870] copyloop+0x0/0x10
-  LR [c00000000033d690] resume_target_kernel+0x190/0x230
 
-0x3c4c0119 and 0x3842f4d0 are the addis/addi pair at fw_suspend()'s
-global entry point.
+3. powerpc method of finding present CPUs for DLPAR Add/Remove is inefficient.
+    It has cost of O(num_present_cpus * nr_smt_threads), instead it could
+    be O(num_present_cpus + nr_smt_threads) by finding the first cpu.
+    After finding the first cpu, it is always going to range of
+    [first_cpu, first_cpu+nr_smt_threads-1]
 
-In a big-endian ELFv2 kernel built from pseries_defconfig it was zero,
-and the load itself faults:
 
-  BUG: Kernel NULL pointer dereference on read at 0x00000000
-  NIP [c000000000144540] swsusp_arch_resume+0x10/0x20
-  LR [c00000000033d568] hibernation_restore+0x1b8/0x280
+1. Introduce a new wrapper to get the first_cpu.
+2. Use the [first_cpu, first_cpu+nr_smt_threads-1] for the loop.
 
-In the same kernel built for ELFv1 it pointed at a zero word. The list
-was taken to be empty and nothing was copied back at all.
+I think this will simplify the code as well as provide the optimization.
+what do you think?
 
-Before the commit below both lines used r12. Read through r11.
-
-Tested in a QEMU pseries guest (TCG, POWER9, radix, XICS) on
-powerpc/next, v7.4-rc4 based, in those three builds: hibernate, power
-off, boot and resume. With this patch the copy loop runs to completion
-in all three. Resume as a whole still does not work on that
-configuration: it then stops at a tlbie that a radix guest may not
-execute, which is a separate, older problem.
-
-Fixes: dab3b8f4fd09 ("powerpc/64: asm use consistent global variable declaration and access")
-Cc: stable@vger.kernel.org # v6.1+
-Signed-off-by: Trung Lê <8@tle.id.au>
----
- arch/powerpc/kernel/swsusp_asm64.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/powerpc/kernel/swsusp_asm64.S b/arch/powerpc/kernel/swsusp_asm64.S
-index f645652c2654..d977cc44a6ce 100644
---- a/arch/powerpc/kernel/swsusp_asm64.S
-+++ b/arch/powerpc/kernel/swsusp_asm64.S
-@@ -140,7 +140,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
- 	sync
- 
- 	LOAD_REG_ADDR(r11, restore_pblist)
--	ld	r12,0(r12)
-+	ld	r12,0(r11)
- 
- 	cmpdi	r12,0
- 	beq-	nothing_to_copy
-
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
--- 
-2.56.1
+> This reduces repeated traversal of cpu_present_mask while preserving
+> the existing lookup semantics.
+> 
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+> ---
+>   arch/powerpc/platforms/pseries/hotplug-cpu.c | 13 ++++++++++---
+>   1 file changed, 10 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> index 640f52b799ab..c9a35c10f4ab 100644
+> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> @@ -300,6 +300,7 @@ static void pseries_remove_processor(struct device_node *np)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -310,9 +311,11 @@ static void pseries_remove_processor(struct device_node *np)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+> +
+> +			start_cpu = cpu + 1;
+>   			BUG_ON(cpu_online(cpu));
+>   			set_cpu_present(cpu, false);
+>   			set_hard_smp_processor_id(cpu, -1);
+> @@ -334,6 +337,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -344,10 +348,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+>   
+> +			start_cpu = cpu + 1;
+>   			if (!cpu_online(cpu))
+>   				break;
+>   
+> @@ -390,6 +395,7 @@ static int dlpar_online_cpu(struct device_node *dn)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -400,10 +406,11 @@ static int dlpar_online_cpu(struct device_node *dn)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+>   
+> +			start_cpu = cpu + 1;
+>   			if (!topology_is_primary_thread(cpu)) {
+>   				if (cpu_smt_control != CPU_SMT_ENABLED)
+>   					break;
+> 
+> base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 
 
