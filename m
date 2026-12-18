@@ -2,83 +2,58 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C27606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 21:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 295BD606A32E
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 21:43:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c/BdoDAt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrg9q6BdXz2yYs;
-	Sat, 19 Dec 2026 08:03:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797627823;
-	cv=none; b=VRRpSfkHrghUkjqoEva8NYVjNYfL/jnuvcVhCWpQ670Jo21R25dzOrhI+gue2wxbz2h1bqG5YgL0+yhNY9GnZta5UYNZ+Kn6iPcfN2fGhSAFs06e8A8g5zYjdPrmi4+IFeX/CRidBRs9qvdqa0oOxD7uLfVhuHukPHCIv67EF/srqci+3+plGqwMax9OqNaCyhxDkfQePkS+ttl+ZmyGzza6h1w8CajqEsn/vsUSnTyR6JYimfapQt6KQUHKQuota+X1skTRjBxSQBU9DKKQdrhmSLk5M3EqTe6+quVynVg/I3+shR2s259LbtqCJr1UFYVtcZE+DMZ6fjEQPoLWbw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrh3z5d90z3bX3;
+	Sat, 19 Dec 2026 08:43:43 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797630223;
+	cv=none; b=kC2GR6SFo2VTTIeXTSlZ5YcGv+8suSsj+LOhLUmCHNYoGEXY5gCZqv1sBxepnafGqUFVNMv6qgHGvPF5fL6GQExVkdylsAI4IvBp8+HM3yIQ96flGgNQyL4Hukys5rlyvOpxeji/3nW7kVPJWZL4K4G2WpGYJOQ0nUoE/cKWBiT5rJGka3AZWeppI+WKAXPtLUlUedRjCv/CgPiluICtfpN6DTUEUPwC4O5W5QkTe4eT7LcGQqUyL3d8y8/tGGk1Uw7fs/M97jBpuQEGVbqI6GpiZTOJwSgTmXeyMhx8qkO5c1Exy8ZVGLzJFJB3bSMero2gf8qRmSltvjn2RrAg9w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797627823; c=relaxed/relaxed;
-	bh=XFEm+gupkv4UE9C0DsqPMwzp9wQj0wdErxNX+e4KoDg=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=kJkCkjWPDNxu9zpN8d3wKgsriEjmkRv2+hkFVto4oJ3xbndkWWeWszQFmhSW3iM6NaNgZb4gIh1DrLhidN0VX08rrFFfBFQzIk4IykCtY7TIRtl4mvMxAR4GtEUWU3FzA/O+wmIv1ggufrU3IZo0RmZi7TjsUr0Ns7sf2npnRPjLdBcHpFhhKgrkCAUHClFGRiVPNHLwPau11/zXEQ9JsmW4MeqauUGlt64RtSkvVRjQjk+xrmeTKgMlNDL4jBcWd/Cm8v8ocm+l+gECq+LNIEWlSrN/eTSnkeQ6LD4U1gWtPX+sT1uzSj8+E+XjNLyrCgg/NB4EvOI0f5jtvIFS/g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c/BdoDAt; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=pavrampu@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1797630223; c=relaxed/relaxed;
+	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
+	h=Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To; b=VWIzHZ0OmfsLJ929lQb6PmOFtR12FHb875EKOErhUQ4pAdDrMibhFuCdhiyzediHN4xfTwNL64TxX2riZEhJXstG21KyO6l07RKAtcRuZnTisW1AoP86JAzaDCZUeBzlEFBsHIEjQNP/g4BYBc0Q+hqZSe09oDxD2wqhGYpU5YBx/CGllNNTQ7fuguyj31h0mRnL1/VihZy43kb7dDwxQQmyUZaYjvyhqgO4jWmIT4kx0uRWVCeEFTIsu1sCwdzyNHnkwqlyNU3LNuVew5smEWl6f2hOsilq0oupMUT2tlYYT5yWPFMEBvqBJzvdqvAlYOts/ebj80yLojlEr1B1sA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=helgaas@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c/BdoDAt;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=pavrampu@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=helgaas@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrg9q1XtWz2yMn
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 08:03:42 +1100 (AEDT)
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJUFIO533467;
-	Fri, 18 Dec 2026 21:03:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=XFEm+g
-	upkv4UE9C0DsqPMwzp9wQj0wdErxNX+e4KoDg=; b=c/BdoDAtziNnZMkW0obCKk
-	QwsfE8QqGv8jFp8FzuxSiVfjvNDpLThjwZ5ZbFj3R6Or8TVzpk9ivRya0uHc0McT
-	tBo4tr++2TFylHwM5rtfKqKmnDeq4cL0CPbxsSJyT9pGytbfqu2krq2NeygDQiXA
-	NsQD13tPhb7zMDx/fiAmGNMeAOFZC7UIQnLtTXfA9SmKiRJKXDXJ9IG+hD+w/a/4
-	lLx/pOKY4/jyKyfNu/JnZQY4WlSP1Fmqd1VF0LnOsUDCdSLo93e9OEwk6NndM/+T
-	fxi/tXyjXURDCQmrZMzsuePqakFO5S5S3NVlES/hvPOGc5dYGL+1k4O6u0D8rdig
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen2rku-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 21:03:26 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJYP0B3407997;
-	Fri, 18 Dec 2026 21:03:25 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqxpyq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 21:03:25 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIL3NhE27329078
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 21:03:23 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BEA0C58063;
-	Fri, 18 Dec 2026 21:03:23 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4BFD658052;
-	Fri, 18 Dec 2026 21:03:19 +0000 (GMT)
-Received: from li-49acbccc-2994-11b2-a85c-d51b89e344f1.ibm.com.com (unknown [9.69.72.205])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 21:03:19 +0000 (GMT)
-From: Pavithra <pavrampu@linux.ibm.com>
-To: ritesh.list@gmail.com
-Cc: akpm@linux-foundation.org, aneesh.kumar@linux.ibm.com, chleroy@kernel.org,
-        donettom@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        maddy@linux.ibm.com, mpe@ellerman.id.au, muchun.song@linux.dev,
-        npiggin@gmail.com, sshegde@linux.ibm.com, stable@vger.kernel.org,
-        Pavithra Prakash <pavrampu@linux.ibm.com>
-Subject: Re: [PATCH v2] powerpc/mm/radix: map only the requested vmemmap range with base pages
-Date: Sat, 19 Dec 2026 02:33:16 +0530
-Message-ID: <20261218210316.427320-1-pavrampu@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
-References: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrh3y3zmfz2yCQ
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 08:43:42 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2662A60112;
+	Fri, 18 Dec 2026 21:43:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261D1F000D9;
+	Fri, 18 Dec 2026 21:43:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797630218;
+	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=V0v6qJZ2EB0fECiMkTH2eFA0Hk9gayewEfe2t/6zwjecIVec3wQmXlz6ENTjpdlE1
+	 s8QYOnWfCziUEpYilIvxutS88SMaYSaqIAZzL45mPu0AGTzkZ/8OUY0HK1ZuNKfro9
+	 00M59jovcM4WnlS388no5Mj1zXfUxhEHoXFCcnR2SRYTnnUrHUlsyWqf53fc8PZpCV
+	 bn3jCAHvrBd7ATqF1vLMIcFF6Zu7bL074pHYPoIFebqqOlLBGsEOP0ytwM7HRglUp4
+	 Sn2xAejlEbgtAweHZLe2oaMwIQ3hot13VmLy4T0j/5+6QbUfABGZiPWXKcZB7C4sfl
+	 /Lbi6vP95m+wA==
+Date: Fri, 18 Dec 2026 15:43:37 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Oliver O'Halloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] PCI/AER: Expose AER configuration registers
+ through sysfs
+Message-ID: <20261218214337.GA3072684@bhelgaas>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -92,48 +67,113 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA4MyBTYWx0ZWRfX/QJGu7/tkB5u
- Tm3eXGFigqM2oITBQy4q2m6Q3IgjpgOGgfeNcMHrP+IJv0ON1nAH3HiRZQ5OwA+p95Np8Ek7ZKF
- Jc3h89MDZlSR0Ka07TLaD6jZqsFqEd0=
-X-Proofpoint-GUID: 2iq-p8LJSbLxhcPeCxfAQhqlxFF1eRlf
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b259f9e cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=Uv9NjG45AAAA:20 a=VnNF1IyMAAAA:8
- a=sZKUenNezKV_LF7aaa4A:9 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-ORIG-GUID: SEnt3ol_PgJ4PVMhz6X8PXuQaVAWYd3f
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA4MyBTYWx0ZWRfXyymZM12M2AR6
- OUn3hxN4eA7CyLjucyXXnuGBR5qmpYZEJFssnBr/ZfcwRrZ3cUaCissp/AWOIR2c6S493+HTfAA
- K8mJrT6CTErVg71a1GnEXrHAg9lrAm929y06AapUerrsTuJUl7wdv1I/VwMCJ9Iuxhv511hSGbJ
- 5CRNduevL5qMgLRjO1BSq7FOkavSB6rfEdQIvV9dnX9cdhxcciDOjSYfw0AAJ1zjhV+vr6Tv+GV
- QePwfk/dsqDRT8716J+sjXo3ygzY4CXNeKyh7ynOcDSEANOUxtTmgap8KIUfWsttTJeRLs5ie92
- dGOUY2edTW3ynVhpa+XQ7HvTkvxdrhIyff1ljBz6CYFFeXpPwUwpkxUTr2yakTbtyUDg/cMuelj
- otYyQEqdDsKH26f3p8jSLHe2kDuvpAJM0oXMXavMuE0MX1DP/IjbymowqKl2YoxIU8pHSP1CM2P
- EPTp2WU1OCN7W1qfzcg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180083
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218204840.2828292-2-rathodpriyank@google.com>
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tested on Power10, 
-WARNING is not observed after applying the patch.
-Also ran ndctl regression test suite via avocado [ https://github.com/avocado-framework-tests/avocado-misc-tests/blob/master/memory/ndctl.py ]
+On Fri, Dec 18, 2026 at 08:48:39PM +0000, Priyank Rathod wrote:
+> Expose per-device AER configuration attributes under
+> /sys/bus/pci/devices/<dev>/aer/ for AER-capable PCIe devices:
+> 
+> - uncorrectable_mask, uncorrectable_severity, and correctable_mask
+>   (base-16 hex, preserving existing RsvdP bits, rejecting new RsvdP
+>   bits, and forcing Undefined bit 0 to 1b in Uncorrectable Error Mask
+>   per PCIe r7.0 Table 7-149)
+> - ecrc_gen_enable and ecrc_check_enable (non-VF, gated on capability
+>   bits)
+> - root_error_command bits [2:0] (Root Ports and RCECs only, requiring
+>   an active AER port driver binding, deferring writes while IRQ is
+>   disabled, reading PCI_ERR_ROOT_STATUS first and W1C-clearing only
+>   currently set stale latches for newly enabled classes per PCIe r7.0
+>   sec 6.2.4.1.2 & sec 7.8.4.10 Table 7-156 when enabling a class whose
+>   shared status bits are not already live so already-enabled classes,
+>   still-disabled sibling classes, and SFW bits [10:9] are preserved and
+>   aer_inject XOR emulation cannot toggle unset bits, preserving bits
+>   [31:3] including r7.0 RC ECS SFW bits, filtering aer_irq() status
+>   consumption and W1C acknowledgment against the enabled classes in
+>   [2:0] without disturbing disabled classes or SFW bits [10:9],
+>   invalidating stale (UNCOR_RCV == 0) or half-enabled wrong-class
+>   (FIRST_FATAL mismatch) ERR_SRC IDs and setting MULTI_UNCOR_RCV when
+>   both classes or lingering latches are active, filtering
+>   PCI_ERR_UNCOR_SEVER in is_error_source() /
+>   aer_get_device_error_info() while preserving masked bits in
+>   info->status when only one uncorrectable class is enabled or when
+>   draining a lingering single-class latch with UNCOR_RCV == 0, and
+>   preserving disabled error-class and SFW status bits in
+>   pci_aer_raw_clear_status(), aer_enable_rootport(),
+>   aer_disable_rootport(), aer_root_reset(), and pcie_do_recovery())
+> 
+> Restrict access to CAP_SYS_ADMIN (0600, or 0400 read-only when AER is
+> disabled, non-native, or on VFs), enforce kernel lockdown, and bail out
+> early on disconnected devices before runtime PM.  Use
+> pci_config_pm_runtime_get() for read-only sysfs attributes so D3hot
+> devices are not woken on reads, and a shared aer_pm_runtime_get_active()
+> helper for sysfs writes and pci_aer_mask_cor_error() so D3hot/D3cold
+> devices are resumed to D0 and pinned active when runtime PM is enabled,
+> writes still succeed during the enumeration window between
+> pci_device_add() (sysfs published, KOBJ_ADD emitted) and
+> pci_bus_add_device() (pm_runtime_enable()) where pci_pm_init() has
+> already powered the device to D0 and marked it RPM_ACTIVE while
+> last_status == RPM_INVALID (via RPM_TRANSPARENT fallback), and
+> runtime-suspended disabled devices or D3cold devices are rejected with
+> -EACCES after settling any in-flight transition via pm_runtime_barrier().
+> 
+> Split serialization into two regular spinlock_t locks (avoiding
+> raw_spinlock_t across PCI config ops that may take non-raw spinlocks on
+> CONFIG_PCI_LOCKLESS_CONFIG architectures): aer_info->lock (acquired with
+> spin_lock_irqsave() because pci_restore_state() ->
+> pci_restore_aer_state() can be invoked from timer softirqs) for AER
+> config RMWs and saved capability state updates (including
+> pci_save_aer_state(), pci_restore_aer_state(),
+> pci_store_saved_state(), pci_load_saved_state(),
+> pci_aer_unmask_internal_errors(), and pci_mask_replay_timer_timeout()
+> via pci_aer_mask_cor_error()), and cacheline-aligned aer_info->irq_lock
+> grouped with root_err_cmd, fast_cmd, aer_irq_bound, and aer_irq_enabled
+> for Root Port / RCEC aer_irq() status consumption,
+> pci_aer_raw_clear_status() Root Error Status clears,
+> __pci_restore_aer_state() Root Error Command restores,
+> root_error_command updates, and AER IRQ enable/disable/bind transitions.
+> Keep fast_cmd as a superset of hardware-enabled classes across enable,
+> restore, and update transitions, flush posted ECAM writes to
+> PCI_ERR_ROOT_COMMAND with a config readback and mb() before narrowing
+> fast_cmd, and re-read PCI_ERR_ROOT_STATUS under irq_lock in __aer_irq()
+> so aer_irq() returns IRQ_NONE locklessly without config reads when
+> disabled, skips irq_lock even when disabled-class status bits remain
+> latched, and never acknowledges stale pre-clear status.  In
+> aer_root_reset() and aer_enable_rootport(), clear enabled Root Error
+> Status bits and re-enable Root Error Command under a single
+> pci_cfg_access_lock, aer_info->lock, and aer_info->irq_lock critical
+> section (and atomically disable interrupts and clear enabled Root Error
+> Status in aer_disable_rootport()) so concurrent root_error_command
+> updates cannot leave stale latches for newly enabled classes.  Disable
+> firmware- or kexec-enabled Root Error Command bits via aer_disable_irq()
+> before devm_request_threaded_irq() in aer_probe() so pending
+> level-triggered INTx lines cannot storm before aer_enable_rootport(),
+> keep root_err_cmd and IRQ binding/enabled state authoritative for
+> PCI_ERR_ROOT_COMMAND[2:0] on native AER restores, and guard
+> __aer_enable_irq() against re-enabling interrupts after aer_remove().
+> 
+> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+> ---
+>  .../ABI/testing/sysfs-bus-pci-devices-aer     |   95 +
+>  drivers/pci/pci.c                             |   12 +-
+>  drivers/pci/pci.h                             |   33 +-
+>  drivers/pci/pcie/aer.c                        | 1572 ++++++++++++++++-
 
-No issues observed. Thanks for the patch.
+This is a very large patch for something that merely claims to "Expose
+AER configuration registers through sysfs".  Break it up into
+digestible pieces if you can.  And you can slow down the cadence,
+especially with the merge window coming up.  Once a week or so is
+plenty for now.  Gemini/claude/etc does a really decent job of
+distilling concise commit logs.
 
-Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+>  drivers/pci/pcie/err.c                        |   56 +-
+>  drivers/pci/quirks.c                          |    5 +-
+>  6 files changed, 1663 insertions(+), 110 deletions(-)
 
