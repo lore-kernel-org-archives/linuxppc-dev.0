@@ -2,66 +2,90 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D2A606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 03:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD8D606A32C
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 04:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TfxDRQ2z
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=H2oBjts1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrDNp3V9Cz30VQ;
-	Fri, 18 Dec 2026 14:56:42 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::246"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797566202;
-	cv=none; b=oocE0R4P3a3Qtp5Ro8C9ZcYxKflXwdhCkLwdeDDrhGCsQjfLwzcRSU/2KnuAv48pQPlXvoZKoSQZzo6opFHIZZ+Jo3ciFb719ohpNQtuo9GgyiVepjDIGFUPwMif+yyHR6z8xqcV6F/q38hgk6sQvs6ErkVhcba2LNk1tkaKaU5BCoYAKNyYzPmP3JtelwWpRpR88tBTolkaLFLHEvpCPtfeP2ldGM6ngJ9xkRUT0Texw0YK67zAVnTp0nlX+8t3ubDB4hG9FYvL02mkjjMydF5S2eQ2oe5WLa1sD6pDvDuNiXL1XvnRBFdkWx3I2JUgoNkzI1RhZ7LoiO55djpP/Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrFRq1pq0z3bW7;
+	Fri, 18 Dec 2026 15:44:23 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797569063;
+	cv=none; b=oLYmvBT7Ra/CjVVmZ0DrDcQcj14SFDqai/fWErJ81HCE3iTm6AZe+Vo/16C/wn6KRNAY6nxi1vX3ysgUiMyN2UpYJcXpmnRRuQB/2uQN4JMuYoELgH9kLEKMgeI5eeIgzBPOF0ufjXDbWTXI5+NVCumYFCw13KcE/7QkFsrKR4I0qNuXdz10K+WkkMuqTu7IN38+MttCe3F09LaYiDVXEM4u3Jd9kcIgvKMasbkbiYHh3f2dY/9QUbkg9o9iQBxbZkcrT97C7hGiHuVM1yj6uZTpUTTnM3LtONm1s/1W67UOZtbfdcmuD4epQ9IGzrh7ek3xsT6piuVdP0VruoY07Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797566202; c=relaxed/relaxed;
-	bh=Z39HyumUou4ukGX5U6xkxROBpnzxYmse7T83jJBwjo0=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=FjSlQ43Wwd2lye0VEPk2swjOoYmZbKo+k4Acn27GcQZGimL3pA4bXscNPFR7kL/kyDGzavzQzJzu5ZPmfSpNdC7/eaaZiba61RtM6chPkgNQ833MxHt0L5pk3O73NtNWOgQJyO+cLT422IedXVG9ccboyUsOoDGacmXYbv/emMkxdw+Oj9AFP2xHwApc6Hvtgbq7sELf+9fjsIMyYwwT2Zr/unx4m6YZoi++TF5VeyVw31HL5xtiH2VffEy13M4lhmVa5N8KCKYrjEbiozEaZh2+2213a5m6oppOvXNk4kc59eca+ubqxb18HpT21pgC8TSiwoZr13f6oRwxsQhXaQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TfxDRQ2z; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::246; helo=mail-oi1-x246.google.com; envelope-from=39q4kaw0kdec0j2qxmy0r7jwtpxxpun.lxvurw36yyl-mn4ur121.x8ujk1.x0p@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1797569063; c=relaxed/relaxed;
+	bh=Q8rB7UdLtshrDURzoVIiab1hnjAltXQ5W6U3E6a08/s=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=Zc3O3dlPcepJOhjNrrUGl5xXxRW5GUQ090lXiDHyj7jX53i8HhpwqKDyudv8K2o9qKGY+LuWfEIntb/Im7wgURL6owa/i1MCLJHihQrDREbfvUyGPU6DtIvdkv8QF70kZr5y2um+kFR2MA4qAKCQYTe9/miQr8zhA6ZPxDEH++bljS3dOsdqBoexUcFYUj4YoAO01FPJxD+0a/fE8nYi0tweTRwddcJd03H5ffeF0QpwIwcE9QaH+/rLE4wQKG+rBm9e0sWiD3FM2KyCAcNtUMpE+/LVXZ1edd1YSsuF2coHQ2RCB1a8EDi4NRol7hCYvvh0ujq7LtqWLvsAxPJ93A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=H2oBjts1; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TfxDRQ2z;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=H2oBjts1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::246; helo=mail-oi1-x246.google.com; envelope-from=39q4kaw0kdec0j2qxmy0r7jwtpxxpun.lxvurw36yyl-mn4ur121.x8ujk1.x0p@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-oi1-x246.google.com (mail-oi1-x246.google.com [IPv6:2607:f8b0:4864:20::246])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrDNn58nfz30DY
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 14:56:41 +1100 (AEDT)
-Received: by mail-oi1-x246.google.com with SMTP id 5614622812f47-4b597558c4cso2361304b6e.1
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 19:56:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797566199; x=1798170999; darn=lists.ozlabs.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z39HyumUou4ukGX5U6xkxROBpnzxYmse7T83jJBwjo0=;
-        b=TfxDRQ2ze3ji5WcxbNQz0hrU8FBF4g3avvfc2vIeMS/uBbYunLLHgvLgavhhfj4Sir
-         N7RpdXyEIbC7Km5zgnUdxZXXkOtz/l6Zk2NG1ZUsnrWmSyBniBnz9cY83ARDMzOJOioE
-         VZYYAg5qdtIacmkSTB4BWxnE8jBBC2izm12Q7ygnarbPErNphxlUVQMC7/Pc3TVoL/Y9
-         +bzWQl2W8+rKdGCFmRniaoqqDPgJMUa7V/MhdyXVeLMVDzWwlTZRnKOKtvd4ABtI57VJ
-         Giu61IVYvbqO5cPzvbZQD9vIqMPHwnpcrmrLdl0admmYACyuMk8xM1YLg9FGPbYR+hFY
-         mjFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797566199; x=1798170999;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z39HyumUou4ukGX5U6xkxROBpnzxYmse7T83jJBwjo0=;
-        b=FtFRNyjtd1H3NOsxe7EJwOpClFqanDJajaqmrBepQbwnxmcGGZzjOgeDw3uuF2yUsR
-         f2ccPReVzyVKzi3xHEAvCa5r7bzK77FPnZT7zW0LK9k0CT2oiLBd0fYQc3/hRTtfK73Q
-         mK4sNe01kh3AVSxoQs9pNpC0PhJGWVmQr5qRmFcmdkpq2ulMHoVqFdR9Je66odpYpAQF
-         1ZDaGKpLJQwNOt++Lxr/8+fsXOurHbb9JNKiWT/2JDwSVfmdh/L2cWya+7gKztSuSGWe
-         68SxNVKSmtbPKwhREM8oGpnwznKBdFP2qnrdqrD9tW7m+gJn3bhOwnoXysPept9fHbOZ
-         me6A==
-X-Forwarded-Encrypted: i=1; AL+hErGMRMDydRn1FbPt1AdvEhxkRP7jx78dJn3Tx6b8RT/4evGCPy+miS/DQpYbrWiNuBcJJ+AwALuo42tec4o=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uH0P20mxXmth6Afkcj5rXNKPi4PaPJhzKi62FNUhM3uvJwh8hA6
-	mWnC+yGFKpSwNVYvSdyIVAkwwajdR1zcWjntWYm71JA+JoWpO3bGtWAvaxTr6+EZYuajJ8kosVJ
-	lI/G0OBFJ4uTX96QcTRmdq52psor00K1iPg==
-X-Received: from ilbek16-n1.prod.google.com ([2002:a05:6e02:4f10:10b0:54e:9371:e0d7])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:f07:b0:573:399d:d487 with SMTP id 5614622812f47-583c0cbb995mr799922b6e.65.1797566198899;
- Thu, 17 Dec 2026 19:56:38 -0800 (PST)
-Date: Fri, 18 Dec 2026 03:56:38 +0000
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrFRp1BrVz2ySc
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 15:44:21 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40HMg3178767;
+	Fri, 18 Dec 2026 04:43:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=Q8rB7UdLtshrDURzoVIiab1hnjAltXQ5W6U3E6a08
+	/s=; b=H2oBjts1Ndo8JG9nNJYSqgNMe79Mx+ZsatvERo1hydLwAB5nCanamS/wV
+	pvunitIDycA9ukimdMToDT6PVtJm0NX6RoJy9eVCUPS6wezrxfrmKlJUrc5rLZkZ
+	OXyc8decKWnFHrp+4d4oUqu8pImhET+tWy/VM4QWs14g1kkPlgluEL2LGSVwPG7x
+	5yr+vZgOEnv8liti3M45tIF6bp2NCm8OdErxHoXPMdhKgzOyj9f/eDHs3DSRmgVp
+	ACqBFT9nTFjDhgGWgXotVePvZ72yvBTklmLotxlualZjxJcJ4msXN/yGeaNZqXoo
+	NAqxwJZtoAfHyl5HcIkXGCBITr5xQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg5hn0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 04:43:51 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nfxS1366904;
+	Fri, 18 Dec 2026 04:43:51 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmw5x852m-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 04:43:51 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI4hnLC21496480
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 04:43:49 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 134D458059;
+	Fri, 18 Dec 2026 04:43:49 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F420E58058;
+	Fri, 18 Dec 2026 04:43:35 +0000 (GMT)
+Received: from sapthagiri.in.ibm.com (unknown [9.111.0.180])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 04:43:35 +0000 (GMT)
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+        Pasha Tatashin <pasha.tatashin@soleen.com>,
+        Pratyush Yadav <pratyush@kernel.org>,
+        Dave Young <ruirui.yang@linux.dev>,
+        Hari Bathini <hbathini@linux.ibm.com>,
+        Sourabh Jain <sourabhjain@linux.ibm.com>
+Cc: Anushree Mathur <anushree.mathur@linux.ibm.com>,
+        Shivang Upadhyay <shivangu@linux.ibm.com>,
+        Jinjie Ruan <ruanjinjie@huawei.com>,
+        Srikar Dronamraju <srikar@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        kexec@lists.infradead.org
+Subject: [PATCH v4 0/5] powerpc/kexec: Preserve /cpus node ordering on kexec and CPU hotplug
+Date: Fri, 18 Dec 2026 10:12:02 +0530
+Message-ID: <20261218044203.685330-7-srikar@linux.ibm.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -74,152 +98,166 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218035638.3506594-1-rathodpriyank@google.com>
-Subject: [PATCH] PCI/DPC: Fix DPC Control read-modify-write on enable and disable
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Keith Busch <kbusch@kernel.org>, 
-	"Oliver O'Halloran" <oohall@gmail.com>, linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: _9xK9mCEN4ovypc-vMEcL2toTIpz-ICl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNyBTYWx0ZWRfX0FT6tNhy0k91
+ ujyWG9abuzPhazbV0b5XfB5+RwsTc881Zhv7GLK77LHN0Obuzt2Q016eVsJ1qPYDzlZNtWY9O7m
+ kM7/0vKXAmBIw+hd9PmEOYRaDfZ4OKg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNyBTYWx0ZWRfX9vZ2MbBWFBdq
+ iPjJ1ezrXBIZeAm2L/wIMtynspmICFd2G4G3gxzbOSGJJ1ahrzXaURb98EfGjG3BD2wh63kdI5T
+ IfqMm8H0cmq7EbaKBSwEG10dEGDyo03ezGz9QBpHpk+Df9176gBa7KuGkmGnq7AAH9QEf3p8UFr
+ CbTJaUgUWzNDyLm8EThgWWoshh7p3XL1wVQALgKClWm9h71f6opzxwVGJCvBe7AZwYpVo5NmHrc
+ OB3XI5LExF7TAbEAYbc9Vz1bjrLMUGCWJAcptGJfRSe4fnNs34CYcWYFxhvZ6xsd6kW05sczhn4
+ 8dPX4NpldQLdKeAlLMHSEsnF0nLhmvbbosyVhG08pnMb6O9V9LZDoBFRSZ4fG3pF/VtuGXC0Eeb
+ baKoifz/tnrey9fiwr1t4/pGbJVGgP0zv8QbOS9oXJHgc98aAdqNi4RR5xLYYjEuWoU59DXWYsl
+ ZmoFM2dmeF/a/hipWJw==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b24ba08 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=WKvwF5RHa5WKWevANA8A:9
+X-Proofpoint-GUID: yQkwkWzIPemnvs2HHJIVqT_BqQLbfXnZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180017
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dpc_enable() and dpc_disable() do a read-modify-write of the DPC Control
-register (PCIe r7.0 sec 7.9.14.3):
+On 64-bit PowerPC platforms (both pseries and PowerNV), building and
+updating the kexec/kdump Flattened Device Tree (FDT) currently ends up
+reversing the order of CPU subnodes under /cpus. During kexec_file_load
+(kexec -s), update_cpus_node() deletes every CPU subnode under /cpus and
+re-adds them sequentially from the live device tree. Because
+fdt_add_subnode() inserts each new subnode at the head of the parent's
+child list, rebuilding /cpus this way reverses the order of all CPU nodes
+in the FDT. Furthermore, DLPAR CPU add/remove operations prepend newly
+attached CPU nodes to the head of the live /cpus child list.
 
-- If the read fails and returns ~0, the write-back sets DPC Software
-  Trigger and the enable bits of optional features that software must
-  not Set unless they are supported.  In dpc_enable() it also enables
-  DPC, so a write that reaches the port triggers DPC immediately.
+On both PowerVM (pseries) and OPAL (PowerNV), firmware populates /cpus
+subnodes in ascending hardware CPU ID order at boot, and
+smp_setup_cpu_maps() assigns logical CPU numbers by walking /cpus in
+device-tree order. When the kexec or kdump kernel subsequently boots from
+a reversed or reordered FDT, logical CPU numbering and NUMA node
+mappings end up inverted or shifted.
 
-- DPC Trigger Enable is a 2-bit field in which 01b and 10b both enable
-  DPC, but dpc_disable() only clears bit 0.  The kernel only ever writes
-  01b, so this matters only if something else, e.g. setpci or firmware,
-  changed the field after probe, but in that case DPC stays enabled
-  after suspend or driver removal.
+For example, on a 12-core (96-CPU) system across 3 NUMA nodes:
 
-Abort without writing DPC Status or DPC Control if DPC Control reads ~0,
-warn and return -EIO from dpc_enable() so dpc_probe() fails cleanly
-instead of logging DPC as enabled, retaining the threaded IRQ, and
-registering a DPC save buffer, and clear the whole Trigger Enable field
-on disable.  Have dpc_resume() continue returning 0 so
-pcie_port_device_resume() still resumes sibling port services.
+At initial boot (and with this series):
+  # lscpu | grep NUMA
+  NUMA node(s):                            3
+  NUMA node0 CPU(s):                       0-55
+  NUMA node2 CPU(s):                       56-63
+  NUMA node3 CPU(s):                       64-95
 
-Fixes: 26e515713342 ("PCI: Add Downstream Port Containment driver")
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
-Notes:
-This patch sits on top of "PCI/DPC: Don't inherit firmware ERR_COR
-signaling settings" (https://lore.kernel.org/linux-pci/20261217021529.2588799-2-rathodpriyank@google.com/).
+With kexec -s before this series:
+  # lscpu | grep NUMA
+  NUMA node(s):                            3
+  NUMA node0 CPU(s):                       40-95
+  NUMA node2 CPU(s):                       32-39
+  NUMA node3 CPU(s):                       0-31
 
-I verified this exact commit in QEMU q35 (pcie-root-port with native port
-services, CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y) using an
-out-of-tree pci_ops proxy and kprobes test module emulating a PCIe DPC
-Extended Capability and injecting 0xffff reads on DPC Control:
-- dpc_disable() with DPC Control Trigger Enable = 10b (0x000a): clears
-  full PCI_EXP_DPC_CTL_EN_MASK (0x000a -> 0x0000), instead of leaving 10b
-  (0x0002).
-- dpc_disable() with DPC Control reading 0xffff: aborts with 0 DPC
-  Control writes, instead of writing back 0xfff6.
-- dpc_probe() with DPC Control reading 0xffff: logs the warning, issues 0
-  DPC Status/Control writes, fails probe with -EIO, unwinds the pcie-dpc
-  IRQ, and skips DPC save-buffer registration, instead of writing 0xfe6d
-  and succeeding probe.
-- Normal bind/unbind (0x0192 -> 0x0009 -> 0x0000) works unchanged; during
-  suspend/resume (pm_test=devices), dpc_resume() with DPC Control reading
-  0xffff logs the warning with 0 DPC Status/Control writes and returns 0
-  so sibling port services (including pcie_bwctrl after dpc) still
-  resume.
+Additionally, update_crash_fdt() in crash.c was previously triggered from
+arch_crash_handle_hotplug_event() on KEXEC_CRASH_HP_ADD_CPU /
+KEXEC_CRASH_HP_REMOVE_CPU notifications. Those generic notifications
+fire on logical CPU online/offline transitions, which do not alter the
+/cpus entries in the device tree. FDT /cpus nodes only change when CPU
+cores are added to or removed from the partition via DLPAR
+(pseries_add_processor() and pseries_remove_processor()).
 
- drivers/pci/pcie/dpc.c | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+This series fixes both issues by:
+1. Adding a generic crash_update_hotplug() helper and ppc_crash_update_fdt()
+   hook in crash_core under crash_hotplug_lock() and kexec_trylock().
+2. Implementing incremental per-CPU FDT node addition/removal helpers
+   (add_cpu_node_fdt() / remove_cpu_node_fdt()) and
+   ppc_crash_update_fdt() in arch/powerpc/kexec/core_64.c.
+3. Invoking crash_update_hotplug() from pseries_add_processor() and
+   pseries_remove_processor() on DLPAR CPU core add/remove events.
+4. Removing the obsolete update_crash_fdt() path from crash.c and making
+   logical CPU online/offline events a no-op for the crash FDT.
+5. Updating update_cpus_node() (used during kexec_file_load FDT setup on
+   both pseries and PowerNV) to sort the live /cpus CPU nodes by base
+   hardware CPU ID in descending order before inserting them via
+   add_cpu_node_fdt(), ensuring fdt_add_subnode() places them in
+   ascending order matching initial boot.
 
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index 3d936615d007..ef2302c1304f 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -447,12 +447,18 @@ void pci_dpc_init(struct pci_dev *pdev)
- 	}
- }
- 
--static void dpc_enable(struct pcie_device *dev)
-+static int dpc_enable(struct pcie_device *dev)
- {
- 	struct pci_dev *pdev = dev->port;
- 	int dpc = pdev->dpc_cap;
- 	u16 ctl;
- 
-+	pci_read_config_word(pdev, dpc + PCI_EXP_DPC_CTL, &ctl);
-+	if (PCI_POSSIBLE_ERROR(ctl)) {
-+		pci_warn(pdev, "cannot read DPC Control, DPC not enabled\n");
-+		return -EIO;
-+	}
-+
- 	/*
- 	 * Clear DPC Interrupt Status so we don't get an interrupt for an
- 	 * old event when setting DPC Interrupt Enable.
-@@ -460,7 +466,6 @@ static void dpc_enable(struct pcie_device *dev)
- 	pci_write_config_word(pdev, dpc + PCI_EXP_DPC_STATUS,
- 			      PCI_EXP_DPC_STATUS_INTERRUPT);
- 
--	pci_read_config_word(pdev, dpc + PCI_EXP_DPC_CTL, &ctl);
- 	/*
- 	 * DPC events are signaled with DPC interrupts.  Disable ERR_COR
- 	 * signaling of DPC and DL_Active events, which firmware may have
-@@ -470,6 +475,8 @@ static void dpc_enable(struct pcie_device *dev)
- 		 PCI_EXP_DPC_CTL_DL_ACTIVE | PCI_EXP_DPC_CTL_SIG_SFW);
- 	ctl |= PCI_EXP_DPC_CTL_EN_FATAL | PCI_EXP_DPC_CTL_INT_EN;
- 	pci_write_config_word(pdev, dpc + PCI_EXP_DPC_CTL, ctl);
-+
-+	return 0;
- }
- 
- static void dpc_disable(struct pcie_device *dev)
-@@ -480,7 +487,9 @@ static void dpc_disable(struct pcie_device *dev)
- 
- 	/* Disable DPC triggering and DPC interrupts */
- 	pci_read_config_word(pdev, dpc + PCI_EXP_DPC_CTL, &ctl);
--	ctl &= ~(PCI_EXP_DPC_CTL_EN_FATAL | PCI_EXP_DPC_CTL_INT_EN);
-+	if (PCI_POSSIBLE_ERROR(ctl))
-+		return;
-+	ctl &= ~(PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_INT_EN);
- 	pci_write_config_word(pdev, dpc + PCI_EXP_DPC_CTL, ctl);
- }
- 
-@@ -501,9 +510,11 @@ static int dpc_probe(struct pcie_device *dev)
- 		return status;
- 	}
- 
--	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
--	dpc_enable(dev);
-+	status = dpc_enable(dev);
-+	if (status)
-+		return status;
- 
-+	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
- 	pci_info(pdev, "enabled with IRQ %d\n", dev->irq);
- 	pci_info(pdev, "error containment capabilities: Int Msg #%d, RPExt%c PoisonedTLP%c SwTrigger%c RP PIO Log %d, DL_ActiveErr%c\n",
- 		 cap & PCI_EXP_DPC_IRQ, FLAG(cap, PCI_EXP_DPC_CAP_RP_EXT),
-@@ -523,6 +534,10 @@ static int dpc_suspend(struct pcie_device *dev)
- 
- static int dpc_resume(struct pcie_device *dev)
- {
-+	/*
-+	 * Ignore dpc_enable() errors so pcie_port_device_resume() still
-+	 * resumes sibling port services.
-+	 */
- 	dpc_enable(dev);
- 	return 0;
- }
+Changes since v3:
+v3: https://lore.kernel.org/all/20261214042153.1520534-7-srikar@linux.ibm.com
+- Documented caller preconditions and locking expectations on
+  ppc_crash_update_fdt() in arch/powerpc/kexec/core_64.c.
+- Guarded update_cpus_node() with CONFIG_KEXEC_FILE instead of
+  CONFIG_KEXEC_FILE || CONFIG_CRASH_DUMP, and placed add_node_props()
+  under CONFIG_KEXEC_FILE || CONFIG_CRASH_HOTPLUG.
+- Rebased to powerpc/next to handle a recent merge.
 
-base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
-prerequisite-patch-id: 78c41b59f470abdcc787831a851a7b4671dbe2c9
+Changes since v2:
+v2: https://lore.kernel.org/all/20261209092837.707973-7-srikar@linux.ibm.com
+- Replaced the FDT-specific crash_update_fdt() / arch_crash_update_fdt()
+  hook with a generic callback runner crash_update_hotplug() in
+  kernel/crash_core.c and ppc_crash_update_fdt() in arch/powerpc,
+  releasing crash_hotplug_lock() between bounded kexec_trylock()
+  retries to avoid lock-order inversions with CPU hotplug.
+- Dropped the duplicate linux/crash_core.h include in
+  arch/powerpc/platforms/pseries/hotplug-cpu.c to fix CONFIG_KEXEC_CORE=n
+  builds.
+
+Changes since v1:
+v1: https://lore.kernel.org/all/20261208062522.536576-7-srikar@linux.ibm.com
+- Retried kexec_trylock() in crash_update_fdt() while !kexec_in_progress
+  so concurrent kexec_load, kexec_file_load, or memory size queries do
+  not drop FDT updates, simplified the hotplug check to
+  !image->hotplug_support, and added kernel-doc comments on
+  crash_update_fdt() and arch_crash_update_fdt().
+- Added a static inline crash_update_fdt() stub to the !CONFIG_KEXEC_CORE
+  section of include/linux/kexec.h and placed the declaration/stub
+  outside #ifdef CONFIG_CRASH_DUMP in include/linux/crash_core.h.
+- Validated FDT segment bounds (sizeof(struct fdt_header) and
+  fdt_totalsize()) in get_fdt_index(), checked specifically for
+  -FDT_ERR_NOTFOUND in add_cpu_node_fdt() and remove_cpu_node_fdt(),
+  and wrapped the in-place FDT update in arch_crash_update_fdt() with
+  xchg(&kexec_crash_image, NULL) / xchg(&kexec_crash_image, image) to
+  protect lockless panic-path readers.
+- Included <linux/kexec.h> before <linux/crash_core.h> (alongside
+  <asm/kexec.h>) in hotplug-cpu.c, and moved crash_update_fdt(&arg)
+  before cpu_maps_update_done() in pseries_remove_processor().
+- Dropped the unused <linux/libfdt.h> include and added an inline
+  comment explaining why CPU hotplug actions are skipped in
+  arch_crash_handle_hotplug_event().
+- Minimized unrelated line rewraps and declaration diffs in
+  update_cpus_node(), and documented reusing add_cpu_node_fdt().
+
+Srikar Dronamraju (5):
+  crash: Add crash_update_hotplug() helper for arch specific image
+    updates
+  powerpc/kexec: Implement ppc_crash_update_fdt() with per-CPU FDT
+    helpers
+  powerpc/pseries: Update crash FDT on DLPAR CPU add/remove
+  powerpc/crash: Remove obsolete update_crash_fdt()
+  powerpc/kexec: Avoid reversing /cpus nodes in update_cpus_node()
+
+ arch/powerpc/include/asm/kexec.h             |  15 +-
+ arch/powerpc/kexec/core_64.c                 | 252 +++++++++++++++++--
+ arch/powerpc/kexec/crash.c                   |  75 +-----
+ arch/powerpc/platforms/pseries/hotplug-cpu.c |   9 +
+ include/linux/crash_core.h                   |   6 +
+ include/linux/kexec.h                        |   1 +
+ kernel/crash_core.c                          |  48 ++++
+ 7 files changed, 315 insertions(+), 91 deletions(-)
+
+
+base-commit: 315f9a1cfc2b526fd48209ca7d1bea4cdc8e2398
+-- 
+2.52.0
+
 
