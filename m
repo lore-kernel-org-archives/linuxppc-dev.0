@@ -1,59 +1,103 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 295BD606A32E
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 21:43:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AF3606A32E
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 23:57:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SRmWFrot
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrh3z5d90z3bX3;
-	Sat, 19 Dec 2026 08:43:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797630223;
-	cv=none; b=kC2GR6SFo2VTTIeXTSlZ5YcGv+8suSsj+LOhLUmCHNYoGEXY5gCZqv1sBxepnafGqUFVNMv6qgHGvPF5fL6GQExVkdylsAI4IvBp8+HM3yIQ96flGgNQyL4Hukys5rlyvOpxeji/3nW7kVPJWZL4K4G2WpGYJOQ0nUoE/cKWBiT5rJGka3AZWeppI+WKAXPtLUlUedRjCv/CgPiluICtfpN6DTUEUPwC4O5W5QkTe4eT7LcGQqUyL3d8y8/tGGk1Uw7fs/M97jBpuQEGVbqI6GpiZTOJwSgTmXeyMhx8qkO5c1Exy8ZVGLzJFJB3bSMero2gf8qRmSltvjn2RrAg9w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrl1w32rvz3bQm;
+	Sat, 19 Dec 2026 10:57:08 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797638228;
+	cv=none; b=TxnAiH/Lg92vQNZIBHsXlihK2xZkFGlNKuI1mIgGDnxKfVB+C3NiNHE3Kt7G4pajasl+8UH6nnvJU+VeTO5tMAOb0159ptuflXgdV3klxUN1SgbtgXJz36HaMq3kBBaVc7pzvNYDwInCugog/oPrMy5xGJ5aOXlVmVGGuOhD4hGPZbTDpkgHZH9e7JfIvMrs2NW97KnQtv8rcLNtMpRaoAXrx8fdiE+EUGX5k2DaEUZtR25ARwaL8LkLEy42uhpX4T+FakZXO3Pi/SSpzLIC0GVG1C8Qu6xHhbvk6Urx4xyvoR3Oijp2pOLHncGboemQwrcJhNotuoxDf4EiU8kQFA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797630223; c=relaxed/relaxed;
-	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
-	h=Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To; b=VWIzHZ0OmfsLJ929lQb6PmOFtR12FHb875EKOErhUQ4pAdDrMibhFuCdhiyzediHN4xfTwNL64TxX2riZEhJXstG21KyO6l07RKAtcRuZnTisW1AoP86JAzaDCZUeBzlEFBsHIEjQNP/g4BYBc0Q+hqZSe09oDxD2wqhGYpU5YBx/CGllNNTQ7fuguyj31h0mRnL1/VihZy43kb7dDwxQQmyUZaYjvyhqgO4jWmIT4kx0uRWVCeEFTIsu1sCwdzyNHnkwqlyNU3LNuVew5smEWl6f2hOsilq0oupMUT2tlYYT5yWPFMEBvqBJzvdqvAlYOts/ebj80yLojlEr1B1sA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=helgaas@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1797638228; c=relaxed/relaxed;
+	bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=f9A6N1GF91T8BQ7d7zZkUX8uMm0OPyQ0Kzq7oR7JsrHe8vLCqwrmbqR160jRtT9Eivx5hdKMoUHRS9mEgXNC87kDGh2+Rah4Z9H9IEMM75Vd2S+7SJtIc/bC2Y8kRPUB+xRlc3kz3QtK89iWmBFqszKD6gSKNVucPQGO37ov9PYs48oNdSJlV9KBUMBolPp/7ee+LWhHERhs56rwcc/5w5bPEntii4izRXQHxPUH3APgeXp2e46NGrRHcdIseOPZohYg1RtP28diRL7o+P2gMzqcHBOjNRmjKGHscBSpVBWvutOVRrGZcFUy0zsjRyqnL4Crehyy8qXJXKvWTBur4w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SRmWFrot; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::62a; helo=mail-pl1-x62a.google.com; envelope-from=vipinsh@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SRmWFrot;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=helgaas@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::62a; helo=mail-pl1-x62a.google.com; envelope-from=vipinsh@google.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x62a.google.com (mail-pl1-x62a.google.com [IPv6:2607:f8b0:4864:20::62a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrh3y3zmfz2yCQ
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 08:43:42 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2662A60112;
-	Fri, 18 Dec 2026 21:43:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261D1F000D9;
-	Fri, 18 Dec 2026 21:43:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797630218;
-	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=V0v6qJZ2EB0fECiMkTH2eFA0Hk9gayewEfe2t/6zwjecIVec3wQmXlz6ENTjpdlE1
-	 s8QYOnWfCziUEpYilIvxutS88SMaYSaqIAZzL45mPu0AGTzkZ/8OUY0HK1ZuNKfro9
-	 00M59jovcM4WnlS388no5Mj1zXfUxhEHoXFCcnR2SRYTnnUrHUlsyWqf53fc8PZpCV
-	 bn3jCAHvrBd7ATqF1vLMIcFF6Zu7bL074pHYPoIFebqqOlLBGsEOP0ytwM7HRglUp4
-	 Sn2xAejlEbgtAweHZLe2oaMwIQ3hot13VmLy4T0j/5+6QbUfABGZiPWXKcZB7C4sfl
-	 /Lbi6vP95m+wA==
-Date: Fri, 18 Dec 2026 15:43:37 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Oliver O'Halloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] PCI/AER: Expose AER configuration registers
- through sysfs
-Message-ID: <20261218214337.GA3072684@bhelgaas>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrl1v0q58z3bNw
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 10:57:06 +1100 (AEDT)
+Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so18955ad.1
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 15:57:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797638224; x=1798243024; darn=lists.ozlabs.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+        b=SRmWFrot4tLwCQscmDIFzh44LC30oJjQ60u5w22GRBQIcPeP6HtUDjUth+S64mkR9L
+         RBWCOHNB8zZ2yL3d0OjpdL54Mj25uBQ9peqU35DDiu64i4xLpwtvIugZ6E45gwo2yiHx
+         PZaqMYVndO+KShBQM1ypXmdHWuPSkWlSc02XLW+6+/FREw1KJK/IX3ippr/CLUoIXYTo
+         F641HMgQLTYNVtmYhidE7EFh+O/DybpT7LSYzsbsF33ljR2TqtHjmPCJnpyCBsVn4Fkr
+         +EJp1GDjkpca2XyJjc/dYUB4J/oolclg39lL0mP47l3m4sCa4gOYJR5d8aoSzzFzD2SR
+         V2zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797638224; x=1798243024;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+        b=PPoB/yhNc1LlrURzCmdPeztfn7eRkT1uRSVKEq0lifCNyoGQpX7rWmthYK61E5CxTC
+         yy11vFipLrOeewqY+xG6U7GOFLWmD9bt8F/ENlQJdhqFCUunawQ7azfaK/W2unceyYJN
+         Cy1j4cRcc+ZFCgVz8eqdeknXtu8QOdnr/KAwjs1UwX3OIuAO3zeRpsu/ZKJRpYfqYMkZ
+         VNCc6WBtwX/GFWZLEg84f3Af6ER1MsWZ2KIIaYqUZQN/by3Ml8x4fq9e/njenMIlkSHK
+         t5W0C5Wu8A1R31mBMofTKHnYN1HHp5K99E+DaodpOKpGgSrjHpCi5hRylA+WvI3WFvFF
+         RP6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFs4nuqvDLa8tOT9wfmvPzcxekharnuJ7q5wP+BBZpfuonEj+3Cm05nfrGnVE5uH7QWHdI01uzRKA8lhjU=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHusrYvt/50u3chqqMufW/o+w8FFUIS2tRSohqRNFtrmX1R/YHH
+	MgysB26Rpj8JN4vTbrgxwm0krS+JNewKfzUrTzPUg89V5mOXtBz9TlJzY5gM7Y0qyw==
+X-Gm-Gg: AZFdTZfQ4nM/fMhIoB2vKzj4TDCExobFE5ZonuATHNq/LY2oPKV8yf8xHUgaEeJOrqT
+	HUsZR9BXXlYAByOmVSIlSYKj5Z0v0Lczx4KwTTyyGipJ5N+lEoNyvPVYLhPfuDpm6grfhZUTZ8Y
+	QhHKwI52BDw5n0KjopJTgxWgqMDDJh1xcGOkDjOrdh8cExRYj6FP/9a0sGVtRH7J8jZEe1WvIHV
+	ZdDdbKrSkS2ONsE8yU65ZjYkb/L9VhF1NFqb1XPhUabrOXeVw8vsBKhjkQ5EtcHLgn584Ch8hd8
+	WT8kictMBxwoyJGykasdyWYPw0O0MEln9dxz024mALlGR38mEsoyMDxUwAK40aWb50vS8hZ+oLz
+	OBOCu2rYOEi9zsptMsuhsVXHklA6DxSod1uIF5r0Snp8+sVN55G0dhdozOd/KH1CscrQNFhBmat
+	4vC3qURdyQAV5tMUskBmnhcahWOKJrZe4r2S9andV9AoCqTVyzo6fpLk7SKaurnkotNIxq+YNlY
+	yOUvM6Rh0NBulkBrN1wP+RTzDtKzMwfl89rzzYk3+kDCt+/mC1SCMNbkRBXSg3vRzd70SR+15Vm
+	tG18OUYQAnhY/AIwWcd/ZgcdfGpfqmrbkMLX8OQxx3BUVd44GfOwF17zkc1od9lngyFup4KiASf
+	Ps8EEZ6OX/aZpGvHgZcKZPpFBZPV8aabf
+X-Received: by 2002:a17:903:1a2c:b0:2dd:8958:f8d5 with SMTP id d9443c01a7336-2f581c84eadmr1105065ad.6.1797638223152;
+        Fri, 18 Dec 2026 15:57:03 -0800 (PST)
+Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm321506a91.6.2026.12.18.15.57.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 15:57:02 -0800 (PST)
+Date: Fri, 18 Dec 2026 15:56:57 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
+	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: Re: [PATCH v3 02/20] PCI: Add accessors for the saved configuration
+ space header
+Message-ID: <20261218235326.GA2113214.vipinsh@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+ <20261215215406.985352-3-dmatlack@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -69,111 +113,112 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218204840.2828292-2-rathodpriyank@google.com>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+In-Reply-To: <20261215215406.985352-3-dmatlack@google.com>
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 08:48:39PM +0000, Priyank Rathod wrote:
-> Expose per-device AER configuration attributes under
-> /sys/bus/pci/devices/<dev>/aer/ for AER-capable PCIe devices:
+On Tue, Dec 15, 2026 at 09:53:48PM +0000, David Matlack wrote:
+> Add pci_saved_config_get_dword() and pci_saved_config_set_dword() to read
+> and change the configuration space header that pci_save_state() saved,
+> and use pci_saved_config_set_dword() in pci_std_update_resource() instead
+> of writing pci_dev.saved_config_space[] directly.
 > 
-> - uncorrectable_mask, uncorrectable_severity, and correctable_mask
->   (base-16 hex, preserving existing RsvdP bits, rejecting new RsvdP
->   bits, and forcing Undefined bit 0 to 1b in Uncorrectable Error Mask
->   per PCIe r7.0 Table 7-149)
-> - ecrc_gen_enable and ecrc_check_enable (non-VF, gated on capability
->   bits)
-> - root_error_command bits [2:0] (Root Ports and RCECs only, requiring
->   an active AER port driver binding, deferring writes while IRQ is
->   disabled, reading PCI_ERR_ROOT_STATUS first and W1C-clearing only
->   currently set stale latches for newly enabled classes per PCIe r7.0
->   sec 6.2.4.1.2 & sec 7.8.4.10 Table 7-156 when enabling a class whose
->   shared status bits are not already live so already-enabled classes,
->   still-disabled sibling classes, and SFW bits [10:9] are preserved and
->   aer_inject XOR emulation cannot toggle unset bits, preserving bits
->   [31:3] including r7.0 RC ECS SFW bits, filtering aer_irq() status
->   consumption and W1C acknowledgment against the enabled classes in
->   [2:0] without disturbing disabled classes or SFW bits [10:9],
->   invalidating stale (UNCOR_RCV == 0) or half-enabled wrong-class
->   (FIRST_FATAL mismatch) ERR_SRC IDs and setting MULTI_UNCOR_RCV when
->   both classes or lingering latches are active, filtering
->   PCI_ERR_UNCOR_SEVER in is_error_source() /
->   aer_get_device_error_info() while preserving masked bits in
->   info->status when only one uncorrectable class is enabled or when
->   draining a lingering single-class latch with UNCOR_RCV == 0, and
->   preserving disabled error-class and SFW status bits in
->   pci_aer_raw_clear_status(), aer_enable_rootport(),
->   aer_disable_rootport(), aer_root_reset(), and pcie_do_recovery())
+> The PCI core is about to change how it stores a device's saved
+> configuration space, so code outside the PCI core must stop accessing
+> saved_config_space[] directly. Export pci_saved_config_get_dword() for
+> amdgpu, which writes the saved header back by hand after a reset.
+> pci_saved_config_set_dword() is only needed inside the PCI core.
 > 
-> Restrict access to CAP_SYS_ADMIN (0600, or 0400 read-only when AER is
-> disabled, non-native, or on VFs), enforce kernel lockdown, and bail out
-> early on disconnected devices before runtime PM.  Use
-> pci_config_pm_runtime_get() for read-only sysfs attributes so D3hot
-> devices are not woken on reads, and a shared aer_pm_runtime_get_active()
-> helper for sysfs writes and pci_aer_mask_cor_error() so D3hot/D3cold
-> devices are resumed to D0 and pinned active when runtime PM is enabled,
-> writes still succeed during the enumeration window between
-> pci_device_add() (sysfs published, KOBJ_ADD emitted) and
-> pci_bus_add_device() (pm_runtime_enable()) where pci_pm_init() has
-> already powered the device to D0 and marked it RPM_ACTIVE while
-> last_status == RPM_INVALID (via RPM_TRANSPARENT fallback), and
-> runtime-suspended disabled devices or D3cold devices are rejected with
-> -EACCES after settling any in-flight transition via pm_runtime_barrier().
+> For now, both accept only DWORD-aligned offsets within the header and
+> are backed by saved_config_space[].
 > 
-> Split serialization into two regular spinlock_t locks (avoiding
-> raw_spinlock_t across PCI config ops that may take non-raw spinlocks on
-> CONFIG_PCI_LOCKLESS_CONFIG architectures): aer_info->lock (acquired with
-> spin_lock_irqsave() because pci_restore_state() ->
-> pci_restore_aer_state() can be invoked from timer softirqs) for AER
-> config RMWs and saved capability state updates (including
-> pci_save_aer_state(), pci_restore_aer_state(),
-> pci_store_saved_state(), pci_load_saved_state(),
-> pci_aer_unmask_internal_errors(), and pci_mask_replay_timer_timeout()
-> via pci_aer_mask_cor_error()), and cacheline-aligned aer_info->irq_lock
-> grouped with root_err_cmd, fast_cmd, aer_irq_bound, and aer_irq_enabled
-> for Root Port / RCEC aer_irq() status consumption,
-> pci_aer_raw_clear_status() Root Error Status clears,
-> __pci_restore_aer_state() Root Error Command restores,
-> root_error_command updates, and AER IRQ enable/disable/bind transitions.
-> Keep fast_cmd as a superset of hardware-enabled classes across enable,
-> restore, and update transitions, flush posted ECAM writes to
-> PCI_ERR_ROOT_COMMAND with a config readback and mb() before narrowing
-> fast_cmd, and re-read PCI_ERR_ROOT_STATUS under irq_lock in __aer_irq()
-> so aer_irq() returns IRQ_NONE locklessly without config reads when
-> disabled, skips irq_lock even when disabled-class status bits remain
-> latched, and never acknowledges stale pre-clear status.  In
-> aer_root_reset() and aer_enable_rootport(), clear enabled Root Error
-> Status bits and re-enable Root Error Command under a single
-> pci_cfg_access_lock, aer_info->lock, and aer_info->irq_lock critical
-> section (and atomically disable interrupts and clear enabled Root Error
-> Status in aer_disable_rootport()) so concurrent root_error_command
-> updates cannot leave stale latches for newly enabled classes.  Disable
-> firmware- or kexec-enabled Root Error Command bits via aer_disable_irq()
-> before devm_request_threaded_irq() in aer_probe() so pending
-> level-triggered INTx lines cannot storm before aer_enable_rootport(),
-> keep root_err_cmd and IRQ binding/enabled state authoritative for
-> PCI_ERR_ROOT_COMMAND[2:0] on native AER restores, and guard
-> __aer_enable_irq() against re-enabling interrupts after aer_remove().
+> No functional change intended.
 > 
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+> Signed-off-by: David Matlack <dmatlack@google.com>
 > ---
->  .../ABI/testing/sysfs-bus-pci-devices-aer     |   95 +
->  drivers/pci/pci.c                             |   12 +-
->  drivers/pci/pci.h                             |   33 +-
->  drivers/pci/pcie/aer.c                        | 1572 ++++++++++++++++-
+>  drivers/pci/Makefile       |  3 +-
+>  drivers/pci/pci.h          |  2 ++
+>  drivers/pci/saved-config.c | 56 ++++++++++++++++++++++++++++++++++++++
+>  drivers/pci/setup-res.c    |  4 +--
+>  include/linux/pci.h        |  1 +
+>  5 files changed, 63 insertions(+), 3 deletions(-)
+>  create mode 100644 drivers/pci/saved-config.c
+> 
+> diff --git a/drivers/pci/Makefile b/drivers/pci/Makefile
+> index e8d003cb6757..55a32db2566f 100644
+> --- a/drivers/pci/Makefile
+> +++ b/drivers/pci/Makefile
+> @@ -5,7 +5,8 @@
+>  obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
+>  				   remove.o pci.o pci-driver.o search.o \
+>  				   rebar.o rom.o setup-res.o irq.o vpd.o \
+> -				   setup-bus.o vc.o mmap.o devres.o
+> +				   setup-bus.o vc.o mmap.o devres.o \
+> +				   saved-config.o
+>  
+>  obj-$(CONFIG_PCI)		+= msi/
+>  obj-$(CONFIG_PCI)		+= pcie/
+> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+> index 8fc4b18738bf..f703a00a3e41 100644
+> --- a/drivers/pci/pci.h
+> +++ b/drivers/pci/pci.h
+> @@ -267,6 +267,8 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
+>  struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
+>  						   u16 cap);
+>  
+> +void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
+> +
+>  #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
+>  #define PCI_PM_D3HOT_WAIT       10	/* msec */
+>  #define PCI_PM_D3COLD_WAIT      100	/* msec */
+> diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+> new file mode 100644
+> index 000000000000..8c0addc496c4
+> --- /dev/null
+> +++ b/drivers/pci/saved-config.c
+> @@ -0,0 +1,56 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Saved configuration space.
+> + *
+> + * pci_save_state() saves a device's configuration space header, and
+> + * pci_restore_state() writes it back. Code that needs to read or change the
+> + * saved values in between uses the accessors below, so that it does not
+> + * depend on how the PCI core stores them.
+> + */
+> +
+> +#include <linux/pci.h>
+> +
+> +#include "pci.h"
+> +
+> +static bool pci_saved_config_valid_off(unsigned int off)
+> +{
+> +	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
+> +			     !IS_ALIGNED(off, sizeof(u32)));
+> +}
+> +
 
-This is a very large patch for something that merely claims to "Expose
-AER configuration registers through sysfs".  Break it up into
-digestible pieces if you can.  And you can slow down the cadence,
-especially with the merge window coming up.  Once a week or so is
-plenty for now.  Gemini/claude/etc does a really decent job of
-distilling concise commit logs.
+Nit: the triple negation 
 
->  drivers/pci/pcie/err.c                        |   56 +-
->  drivers/pci/quirks.c                          |    5 +-
->  6 files changed, 1663 insertions(+), 110 deletions(-)
+ if (!pci_saved_config_valid_off()) -> !WARN_ON_ONCE(...|| !IS_ALIGNED(...)))
+
+is a bit hard to read. Also, hiding WARN_ON_ONCE() inside the helper
+shares a single once-latch between get and set.
+
+Making pci_saved_config_valid_off() a positive check 
+
+  (off < PCI_STD_HEADER_SIZEOF && IS_ALIGNED(off, sizeof(u32)))
+
+and calling WARN_ON_ONCE(!pci_saved_config_valid_off(off)) at the two
+call sites would be easier to follow.
+
+Also +1 on Sashiko's note to include <linux/export.h> for
+EXPORT_SYMBOL_GPL().
+
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
 
