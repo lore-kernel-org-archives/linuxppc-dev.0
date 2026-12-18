@@ -1,105 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D22606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:15:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DE4606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:18:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EVQ8MWFp
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrXn22PJYz2yqx;
-	Sat, 19 Dec 2026 03:15:18 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=103.168.172.144
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797610518;
-	cv=none; b=Z+eoJcjv2PwqT6lFG1QuYyxWBiQC7b1lmir4zIewzEErztqqXGp+Du7nYLa9qRokRbqTqWV7wQV7G1Gu25W5q0PHePWLU3HiaVM1VxIkdk2y69PTyJxeTJQWKhLjNFamaZPnLQ3qvDfCpAuxBbVTcL+T9vIgQfCGSeCRVu64g+upVVnejodJAJzV92z0ZrrGQSoKJ5ATukWL3a2DiHSxwkNzF92KMBIRzG6bPSwOvdY6VZaJBGH6qfxKPcg9NqIYyt1rDdY+DCnVt8J264uEcqxNZK8nQBgH8YAYWuqcIflrwd2+E/YDyBgo4qU1vZHCj6aq/EQGn4P/c/gMX6+V5Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrXsB1ShSz2yqx;
+	Sat, 19 Dec 2026 03:18:54 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::445"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797610734;
+	cv=none; b=YdeKObCOJCIflJfpKLxCQOHXeNSf1yUVwM7Del4CC/flg78RktOy7qZAPlNyAT/Y4XHoVVkSljRItqPJxF9pBEwYfCSlER+Hb03hG0/L4meURyyZCABbg5AjSNJxsP+3KtWkvsA1jm5JnfzrfPQ+ueksaiWipIYAN0RFQOB1pJJGFyXt5H3IvUya36i8xVfHcCOmKdS4nOiDswRX03frGMeljLUfwDcnKEf/kwKa4qxJekV9pLUw4Ci2e7FVk9JS3G9bet70aVrWyHNNYxKJyK6gFULPKm5x4zv9u1skoxLh6T/JdtV30e5PGKZJUZ8KhOOdHpvZGfc59dSm8pkuVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797610518; c=relaxed/relaxed;
-	bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=;
-	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type; b=GivX1k2e0aSE7Jj8cVW0Kcz48rpIIThFPdvpNnMs6wWrKyf8PSooG94xBvw/wj7WGKyhm+uTJMFiEpZGAyTbI+DB0v0oiuM9Fusq9CRQWT7aYot52qyeeSHpjvDT1KcHcPzlXRErpklaDni533GvL22chLKHLgvPz6MUs9pVchECKgm7VY1dFy6tZqhLpL+sOIGKw4XA6gTwvGY+LMrOAFZ37bfYp8l73kx2jeIqQIubIaRGqgV4+gcR3bGa9TJWYROn5r0g/HPQXnAM05Jv1A/TG0pjpBWoqtN8OFAGsUfDaaO7JajAszNBCzpFgTV5+9lEtDesAkenzyyJIJAgHw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de; dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+; dkim-atps=neutral; spf=pass (client-ip=103.168.172.144; helo=fout-a1-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org) smtp.mailfrom=arndb.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+	t=1797610734; c=relaxed/relaxed;
+	bh=beApOHNyZHR2OVlUq9kf8sjLSrhYlSv2/APEsMYHiZY=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=Ss4ienkbeSq+V6LVZXbfidxja3D1Ak5r2h7kRpWcJJjSPq7N2MoK7uvr/YRODQ59KY96TYAJllzjlP3BEou0UL2SiaahBAqlJ3FCGGtpVXvk9D91Oc6nAHQPfKZcY7thaOWfGFtjnwCePCN5xH39wsHcKUlqheXdLB1p91UVk5xJKGecst37iOy2kyyWnyfIGJAbsR8MYbRVLnqjaH51Nz+n1kmAWaAWYfSTeU7PjM5D5tE4VRbDIZZbjUedOtlW2+rNLskR8C2nYVsI6f2HE9oqivCSu81opzQcAUTxEweBRPMZkP7p9PIUWno76uYA8U5p4tutx17qcFqof/880A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EVQ8MWFp; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::445; helo=mail-pf1-x445.google.com; envelope-from=36fwlaw0kdjci1k8f4gi9p1eb7ff7c5.3fdc9elogg3-45mc9jkj.fqc12j.fi7@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz;
-	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EVQ8MWFp;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arndb.de (client-ip=103.168.172.144; helo=fout-a1-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org)
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::445; helo=mail-pf1-x445.google.com; envelope-from=36fwlaw0kdjci1k8f4gi9p1eb7ff7c5.3fdc9elogg3-45mc9jkj.fqc12j.fi7@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x445.google.com (mail-pf1-x445.google.com [IPv6:2607:f8b0:4864:20::445])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrXmz0bD4z2yb9
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 03:15:13 +1100 (AEDT)
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 16614EC0258
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 11:15:10 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:15:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797610505;
-	 x=1797696905; bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=; b=
-	GZLUNVbzn5U15Mgu/BGWIj313EOqmR86JCbEgzt4VgwnpR7h92EZx236Wddb3ofk
-	gRxSZvJOcMi4UU23X8fSaMz84kwFL3XIAwl9TUtPsIha64EUfpM6TPJjQZZWvcp5
-	uQEDSzhimVkuzVVv+v3XQrFzGVS0fXlPGLpVAg7DvgXlXeYKTcDS56+15Gkg6wlc
-	vzfmACKOr2uiMetN8BTegYcHWeiStrTjVrRtuPUg0hWJKfsO37cO8snsYDW/sQ40
-	tXnMgAcN8ZD/C2ZffSU2uO3Cq42Hr0b/S7l4jMQP8AkVc+HTP9hSE9mWBZ6Pq4cQ
-	MyygWSqz9ABA37+HHft3mQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797610505; x=
-	1797696905; bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=; b=T
-	eNktOv+P6fNEa29r8mRpgxYrDzkn+bmlwkNPzxMr8cl0kv8GfdsrrzDRmjjuYNRj
-	y0UMzQrqM/zQQmPSOZZy8okakbyhgblUH2pqP5cxClW1FnKZmFYSII5kWRfdCT6h
-	OYCpYxCTiVerWzynUd1dqfBMauMab/8gu6iiKqabJJJpDnB+JFStyTmzjdz3jFY8
-	99eeHo2go+4VkRScq9MNmfNyIyiTLc7JvKUZ0HGFQxNURq7yCSZiej9gobs2AYyz
-	yj1KKEzeFfOCSWMX9HtofhN0xVUryYNnpBLXfYYIdK/F34dPD+Jv8qZJ2UtLNYDS
-	aj4QRwWwPo1K9vKDV8ryQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797610505; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
-	s=fm3:rsa-sha256:Zn+RbpnRenjh2GezTPWMt+DnP8JJHGx4QMNYeNjqdLgfw1Q
-	AOzQ9YYDlR0HW0mt7ayX/dC8Bz3YWpv1Bmv/IEGDwGRmBjB+FrZ6cRjF4ka4StRm
-	qfUbertyGrUNoewLhsGSUfNJcDT+luENN+qn3mg++RWFllclmssRM/dybHjqxIdo
-	DJHXemL0xqmwBgY4620LfT2mA8Pai3jsfussnBEkEw+pBrMNUbBgHN7is1DzXuSi
-	zwr6V1hVGEjM3zmkwPf0uSFOGKew7PRKYgvZh3tofAcukrzs44XEqRpZUx+Un/AT
-	mkiOVCE9sR28J847B/nCwUo1jT3FcoS8UNH9V+w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kBc3QIM3ykmTkzKmOH9DzSMlIGbe7YKFv3cU+4I6+3I=:S59Q78XzF+JgD6op+xdjeNxCKFfkyF506gfWonNxq60=;
-X-ME-Sender: <xms:A1wla42uAli3vuPRT3PgppBYtY0_lWf_XMo5m1gLqDmS-2s-0vepiw>
-    <xme:A1wla97Tge28B7hxTojQsjrBP9dSQsn98qPCC8os20mOyUZE7gGvWdUfZ_HN40I-W
-    AlJIMhTgKA7urIoDq-eY0q2AB8GyLWFzQ_Tn0Pa3UJ4WGFz1SZhplC0>
-X-ME-Proxy-Cause: dmFkZTEiCeilTM0J26Zoo3z53Zsq7nDGUGI8org2FHFRUGxfrRi7YjjFpb1Rq40LT8WerC
-    wSj/YJ45Ddz315pTgoQqbBlvXKbmi+1ZAbWOIdnxOjEdqPdFmkyAjOK9JyYsuVgajqXTen
-    PlkZBKZPsDISBjeeappLwNh8xZH9hUleYHtuvf0P/MhsxgQfksmRHxsvjIYsqdm0SZ8o15
-    Uv6lHyy97yooKD5vT7KbG89UT6MDSLFuEV+6FMBONJTGOVbq1T4LZMIiY0MaYxGmgG156m
-    +vBkpFj25W6WrQUIkGtyaOm6bJoTMuJGAi325XhT7ATdY8jIZki3ul4/fXFoRmtFXe4SMG
-    KB7v0OvGXCWZekxmpgBIUGFn74+mlYwJ+aRkD3XE8FqYwCMgUsVP9QZJrE8kKpd0zTOQyn
-    vUYBmiRu5oZtfIcVnJwhp4FRVOQyOUrkO+WGNYKSnFf3pOCxNpnB0VFdg7TS4o4DP7X2EF
-    gD9lba9unJLkGURhzuXaloBlR7s/cQIYfSsQmm3K7ZBZAHugtoi0Jq/XrY/EfGNYwEkv6A
-    ivj95BdreKbJU0ZZDkM0lbtm59rbWRmzbTAGPpwHbgtwuIRptbQuLT0R5XMFNzaUN0qvQk
-    jp+fw9512L9FBakIr7hvEwAa4pzlGziGP5zCgxtOUzRa8vD+/mvZwiKHMW5Q
-X-ME-Proxy: <xmx:Blwla_hZR-FKMc5iBS61FkzKzr1F2iGfCbhoyK-7aeIhaWwa8i9O0A>
-    <xmx:Blwla2460nzlHxPDQFp4meb0EcblJ7ARK5nf8H3w08mJoVgNuPtbvg>
-    <xmx:Blwla5QA0Bj4mg2SeCL_OrGtm97rq_6AOwrC_L5ocCR3CB42p_n4ng>
-    <xmx:Blwla990hCHAgMk07jFal0IobmOQw1Lc0XQ7GIbcvB6lA_a2OkDJ1A>
-    <xmx:CVwla6OXvsehH87NjPr43usySZAt66HL8c8oPKBZD9pEx2UFhWJ2o-Zv>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 634BF32A00A0; Fri, 18 Dec 2026 11:14:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrXs83Vfkz2yb9
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 03:18:51 +1100 (AEDT)
+Received: by mail-pf1-x445.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso1578733b3a.3
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 08:18:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797610729; x=1798215529; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=beApOHNyZHR2OVlUq9kf8sjLSrhYlSv2/APEsMYHiZY=;
+        b=EVQ8MWFpuMrXgiaWhzhX4+Pck/O6bq9u3VCj5gsXnYJLzp6j0TWqQg9yMTpXXObO5z
+         jm3WRVW0KVru1u7BK2PhJVUFy/qafE4U3m6G0sbJLdWUVn5JK8I4QAc1wTE8Eq67gDj0
+         buEoApgGPJfkPUAw3Gkye0J6AVrm5AgZZLeMtNTyxEsnvnMNyJR5BoblrVcnjU3wS1Ns
+         bw4/BJZjUVzM+rPbrHVGXZVaqUsjBPXNSa152pnUevImvg9Wgo3Z23IudTyTJ+2VU7ns
+         xUgtPrzDV2WeMkkfAxy71q/ciQ653rJ7bfRc1vOiqXQY8YSCX5RX3X4MN86qtMUn4GLb
+         vKKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797610729; x=1798215529;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=beApOHNyZHR2OVlUq9kf8sjLSrhYlSv2/APEsMYHiZY=;
+        b=1yZD5jQDnySDbj2iBZ3l1lyM+gSK/QrvpDaH0hQhb3XRbBvgw3MvLghqzY/8M4ELfy
+         7dRv4GdH0MvjUjZI+qakoko5cMVZRT8Pt1VTVxlFNiAlsfxHR88P7i//IOK+3eGjtqJ0
+         bYg9BMYSzMO+eM7247wxR/NeqR3Wej4ImD7AbqzeY7Yh7qvm7GSp94+3bIQ8zl/Y2SLY
+         H6pDbZ45h2S+xe3IRw7TiwbkUdUpnB12QtHlwY4ThL2YkVwTllQgmr0/Cp2vWAArdLdL
+         LdteR4EV81BKFz/HqNxCAo9LiyHhaVzFM+SaiX7ik7HHTIW/02pKEi4vBrFMLYbM+Sn6
+         2GFQ==
+X-Forwarded-Encrypted: i=1; AL+hErGC5JhdJq8Yu5btQVfEREXzvn3YEIrkPyok/l47VNJPEJcXICESzqLaf/vQGH4jGEOjtn3DJoTqe6w0Etk=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEwN/PkE3R8is73A2wIxMcLK+qMePqEAaj1wzznlJ7UTuTd+eM8
+	KhzZCggfC6vshR58/WiSJimkwDKIVfWtOidLDkUgc8Uc1ju/ko2pohvk3D+hgsD7dwnM2aOrPXu
+	Iwzm9UT0HzwDdsN4GxapjEKTUCd1fro/gdw==
+X-Received: from pfbfd5.prod.google.com ([2002:a05:6a00:2e85:b0:8b5:d577:733d])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:a28:b0:8e1:fed0:8418 with SMTP id d2e1a72fcca58-8f20dbe524fmr4743163b3a.6.1797610728731;
+ Fri, 18 Dec 2026 08:18:48 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:18:48 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -112,142 +74,505 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-ThreadId: AYZaIUTNiTkk
-Date: Fri, 18 Dec 2026 17:14:39 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "David Laight" <david.laight.linux@gmail.com>
-Cc: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- linux-mips@vger.kernel.org, "Max Filippov" <jcmvbkbc@gmail.com>,
- linux-kernel@vger.kernel.org, sparclinux@vger.kernel.org,
- "Chris Zankel" <chris@zankel.net>,
- "Geert Uytterhoeven" <geert@linux-m68k.org>, linuxppc-dev@lists.ozlabs.org,
- linux-parisc@vger.kernel.org, "TAKANO Mitsuhiro" <takano32@gmail.com>,
- =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
- "Andreas Schwab" <schwab@linux-m68k.org>
-Message-Id: <615d8080-4dd9-4daa-83ef-2a50ccb87506@app.fastmail.com>
-In-Reply-To: <20261218153656.382f5af9@pumpkin>
-References: <20261217203946.4540-1-deller@kernel.org>
- <20261217203946.4540-2-deller@kernel.org> <20261218132811.70a09a6a@pumpkin>
- <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
- <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
- <20261218153656.382f5af9@pumpkin>
-Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218161848.1123809-1-rathodpriyank@google.com>
+Subject: [PATCH] PCI/DPC: Handle containment triggered before port enumeration
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: "Oliver O'Halloran" <oohall@gmail.com>, linux-kernel@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026, at 16:36, David Laight wrote:
-> On Fri, 18 Dec 2026 16:03:50 +0100 "Arnd Bergmann" <arnd@arndb.de> wrote:
->> On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
->> Please just leave x32 out of the change, to make it easier to remove
->> that later along with the other __kernel_ulong_t references, and
->> that means you don't have to pretend that these fields can ever
->> be accessed together on 32-bit architectures.
->
-> Doesn't that also mean that the __kernel_long are always just long?
-> (which does let you use %lu)
+While DPC Trigger Status is Set, a Downstream Port holds its LTSSM in
+the Disabled state (PCIe r7.0 sec 7.9.14.4).  DPC interrupts are only
+generated when DPC is triggered while DPC Interrupt Enable is Set, and
+dpc_enable() clears DPC Interrupt Status.  If a port is already in DPC
+when Linux enumerates it, e.g. because firmware triggered DPC before
+handing control to the OS or because a previous failed dpc_reset_link()
+left the port in DPC before the port was removed and its parent bus
+rescanned, nothing ever logs or clears DPC Trigger Status, leaving the
+Link below the port disabled until reboot.
 
-Correct.
+Handle pre-existing containment synchronously during device capability
+initialization, before scanning behind the bridge or binding port
+services:
 
->> On new compilers, we could use the
->> builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
->> userspace toolchains.
->
-> Would that be wrong for x32?
-> Isn't long still 32bits.
+- In pci_dpc_init(), when the OS owns DPC on a Root Port or Switch
+  Downstream Port (host->native_dpc && !pcie_ports_disabled), disable
+  DPC triggering and interrupts until dpc_probe() binds so containment
+  cannot trigger without a handler installed.  If DPC Trigger Status is
+  Set, log the containment event (or handle Surprise Down on hot-plug
+  ports), wait until Data Link Layer Link Active and DPC RP Busy read
+  0b (leaving the port in DPC on timeout per PCIe r7.0 sec 6.2.11),
+  clear stale AER/Device Status and DPC Trigger Status, and wait for the
+  Link to retrain and satisfy reset timing (PCIe r7.0 sec 6.6.1 and
+  7.9.14.4) unless the Link is disabled or slot power is off.
+- For Surprise Down on a hot-plug port, avoid both stalling ~2 s in
+  pcie_wait_for_link() + pcie_failed_link_retrain() on empty slots and
+  missing present/reinserted cards (or racing pciehp_probe() ->
+  pcie_init() slot power-off) when returning immediately: check out-of-band
+  PCI_EXP_SLTSTA_PDS immediately when PCI_EXP_SLTCTL_IBPD_DISABLE is Set,
+  or wait 20 ms for the LTSSM to leave Disabled (where in-band presence
+  reads 1b regardless of occupancy, PCIe r7.0 Table 4-61) into Detect and
+  run a bounded 100 ms poll for PDS, Link Training, or DLLLA before
+  calling pcie_wait_for_link().
+- In pcie_failed_link_retrain(), bail out when pci_dpc_pending() is
+  true so pci_device_add() does not attempt doomed link retraining or
+  clear LBMS while DPC still holds the Link disabled before
+  pci_dpc_init() runs (if training genuinely fails after DPC clears,
+  pcie_wait_for_link() invokes pcie_failed_link_retrain()).
+- In pci_aer_init(), defer clearing AER and Device Status when
+  pci_dpc_pending() indicates that pci_dpc_init() will handle a
+  pre-existing containment event, so AER error details and Surprise Down
+  status are preserved for logging and surprise-removal detection and
+  cleared afterward (including on wait timeout).
+- Guard dpc_process_rp_pio_error() against a NULL pdev->subordinate
+  (since pci_dpc_init() runs before the subordinate bus is allocated),
+  and check both config read errors and PCI_POSSIBLE_ERROR() across
+  dpc_wait_rp_inactive() and the new pre-existing containment helpers.
 
-Once x32 is gone from the uapi headers, it won't matter any more.
+Releasing pre-existing containment during pci_dpc_init() rather than
+asynchronously in dpc_probe() avoids waking a threaded IRQ handler under
+forced IRQ threading, avoids racing with port runtime autosuspend or
+pciehp enumeration, allows both hot-plug (including power-controlled)
+and non-hot-plug ports to enumerate their downstream devices during the
+subsequent bridge scan, and avoids re-running pcie_do_recovery() on
+pcieport rebind after subordinate devices have already received
+pci_channel_io_perm_failure.
 
->> >>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
->> >>> + *   sh-be, and arc-be use the low/high layout
->> >>> + * - x32 uses the same binary layout as 64-bit x86_64
->> >>>    *
->> >>>    * Pad space is left for:
->> >>>    * - 2 miscellaneous 32-bit values  
->> >> 
->> >> That pad is 64-bit values for 64-bit kernels
->> >> (and you might be changing it for n32 (which matters) and x32 (which
->> >> probably doesn't)  
->> >
->> > Right. I should change this in a v6...  
->> 
->> In practice we can only use two 32-bit values for any portable
->> extensions. In theory we could use a 'long' or a pointer.
->
-> What to glibc and musl have for the pad?
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Notes:
+I verified this patch on both bare-metal hardware and QEMU q35:
 
-unsigned long int __unused1; __unused2;
+1. Bare-metal x86_64 server with an isolated PCIe Root Port (supporting
+   RP Extensions, Software Trigger, AER, and Data Link Layer Link Active
+   Reporting) connected to a PCIe SATA AHCI endpoint:
+   - Pre-existing DPC containment: after unbinding and removing the
+     endpoint and unbinding the AER and DPC port service drivers, I
+     latched DPC containment via DPC Software Trigger (DPC Trigger
+     Status=1, DLLLA=0), armed DPC Trigger and Interrupt Enable, removed
+     the Root Port via sysfs, and triggered a PCI bus rescan. Without
+     this patch, the Root Port remains stuck in containment with the
+     link down, disables its memory bridge window as unused, and fails
+     to enumerate the downstream endpoint even after dpc_probe() binds.
+     With this patch, pci_dpc_init() logs the pre-existing containment
+     event, clears DPC Trigger Status, retrains the link (DLLLA=1),
+     reassigns the memory bridge window, and allows the downstream
+     endpoint to enumerate and bind ahci cleanly (0 warnings or MCEs).
+   - Pre-armed DPC Control without trigger: verified via
+     /sys/bus/pci_express/drivers_autoprobe=0 that pci_dpc_init() clears
+     pre-armed DPC Trigger and Interrupt Enable bits before dpc_probe()
+     binds.
 
-> The kernel shouldn't do a RMW that goes beyond the end of the user
-> structure - if you are really unlucky it might break something. 
+2. QEMU q35 (exact commit, CONFIG_PROVE_LOCKING=y,
+   CONFIG_DEBUG_ATOMIC_SLEEP=y) with an occupied Root Port (e1000e) and
+   an empty hot-plug Root Port using a pci_ops proxy emulating DPC with
+   RP Extensions and RP PIO Log Size 4:
+   - Pre-existing AER DLP and RP PIO + RP Busy drain: pci_aer_init()
+     defers clearing AER/Device Status; pci_dpc_init() logs the
+     preserved error safely with NULL pdev->subordinate, waits for
+     DLLLA=0 and RP Busy=0, clears AER/Device Status and DPC Trigger
+     Status, retrains the link, and enumerates e1000e cleanly.
+   - Pre-existing Surprise Down on an empty hot-plug slot (PDS=0, SURPDN
+     Set): clears SURPDN and DPC Trigger Status and exits via
+     dpc_wait_for_presence() (~129 ms) without stalling in
+     pcie_wait_for_link(true).
+   - RP Busy and DLLLA timeouts (~1000 ms): leaves DPC Trigger Status
+     Set per PCIe r7.0 sec 6.2.11 while still clearing deferred AER and
+     Device Status registers.
+   - Non-contained port with stale DPC Interrupt Status and pre-armed
+     DPC Control: clears both before dpc_probe() binds, with 0 warnings
+     or lockdep splats.
 
-That is obviously true for all userspace access from the kernel.
+Note on overlap: the two defensive guards in dpc_wait_rp_inactive() and
+dpc_process_rp_pio_error() overlap with my separate standalone patches
+("PCI/DPC: Avoid NULL pointer dereference if Root Port has no subordinate
+bus" and "PCI/DPC: Don't act on all-ones register reads when handling DPC
+events"); I am happy to rebase this patch on top of them if preferred.
 
-In this case, musl does put 64-bit copies of the time_t members
-at the end:
+ drivers/pci/pci.h      |   2 +
+ drivers/pci/pcie/aer.c |  13 ++-
+ drivers/pci/pcie/dpc.c | 253 ++++++++++++++++++++++++++++++++++++-----
+ drivers/pci/quirks.c   |   3 +-
+ 4 files changed, 241 insertions(+), 30 deletions(-)
 
-struct msqid_ds {
-        struct ipc_perm msg_perm;
-#if _MIPSEL || __MIPSEL || __MIPSEL__
-        unsigned long __msg_stime_lo;
-        unsigned long __msg_stime_hi;
-        unsigned long __msg_rtime_lo;
-        unsigned long __msg_rtime_hi;
-        unsigned long __msg_ctime_lo;
-        unsigned long __msg_ctime_hi;
-#else
-        unsigned long __msg_stime_hi;
-        unsigned long __msg_stime_lo;
-        unsigned long __msg_rtime_hi;
-        unsigned long __msg_rtime_lo;
-        unsigned long __msg_ctime_hi;
-        unsigned long __msg_ctime_lo;
-#endif
-        unsigned long msg_cbytes;
-        msgqnum_t msg_qnum;
-        msglen_t msg_qbytes;
-        pid_t msg_lspid;
-        pid_t msg_lrpid;
-        unsigned long __unused[2];
-        time_t msg_stime;
-        time_t msg_rtime;
-        time_t msg_ctime;
-};
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 063fd30c93f4..0d287b9807ff 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -964,6 +964,7 @@ struct rcec_ea {
+ void pci_save_dpc_state(struct pci_dev *dev);
+ void pci_restore_dpc_state(struct pci_dev *dev);
+ void pci_dpc_init(struct pci_dev *pdev);
++bool pci_dpc_pending(struct pci_dev *pdev);
+ void dpc_process_error(struct pci_dev *pdev);
+ pci_ers_result_t dpc_reset_link(struct pci_dev *pdev);
+ bool pci_dpc_recovered(struct pci_dev *pdev);
+@@ -972,6 +973,7 @@ unsigned int dpc_tlp_log_len(struct pci_dev *dev);
+ static inline void pci_save_dpc_state(struct pci_dev *dev) { }
+ static inline void pci_restore_dpc_state(struct pci_dev *dev) { }
+ static inline void pci_dpc_init(struct pci_dev *pdev) { }
++static inline bool pci_dpc_pending(struct pci_dev *pdev) { return false; }
+ static inline bool pci_dpc_recovered(struct pci_dev *pdev) { return false; }
+ #endif
+ 
+diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+index 1973b6eba6b3..3c61ef80b111 100644
+--- a/drivers/pci/pcie/aer.c
++++ b/drivers/pci/pcie/aer.c
+@@ -401,6 +401,7 @@ void pci_restore_aer_state(struct pci_dev *dev)
+ 
+ void pci_aer_init(struct pci_dev *dev)
+ {
++	bool clear_status;
+ 	int n;
+ 
+ 	if (!pci_is_pcie(dev))
+@@ -415,6 +416,13 @@ void pci_aer_init(struct pci_dev *dev)
+ 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
+ 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
+ 
++	/*
++	 * If OS-owned DPC is already triggered on this port, preserve AER
++	 * and Device Status registers so pci_dpc_init() can inspect and
++	 * clear them when releasing containment.
++	 */
++	clear_status = pcie_aer_is_native(dev) && !pci_dpc_pending(dev);
++
+ 	dev->aer_cap = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ERR);
+ 	if (!dev->aer_cap)
+ 		goto enable;
+@@ -438,9 +446,10 @@ void pci_aer_init(struct pci_dev *dev)
+ 					       dev->aer_cap + PCI_ERR_COR_MASK,
+ 					       PCI_ERR_COR_ADV_NFAT, 0);
+ 
+-	pci_aer_clear_status(dev);
++	if (clear_status)
++		pci_aer_clear_status(dev);
+ enable:
+-	if (pcie_aer_is_native(dev))
++	if (clear_status)
+ 		pcie_clear_device_status(dev);
+ 
+ 	if (pci_aer_available())
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index e030811a43c7..0e9af13ea82d 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -123,11 +123,14 @@ static int dpc_wait_rp_inactive(struct pci_dev *pdev)
+ 	u16 cap = pdev->dpc_cap, status;
+ 
+ 	pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status);
+-	while (status & PCI_EXP_DPC_RP_BUSY &&
+-					!time_after(jiffies, timeout)) {
++	while (!PCI_POSSIBLE_ERROR(status) &&
++	       (status & PCI_EXP_DPC_RP_BUSY) &&
++	       !time_after(jiffies, timeout)) {
+ 		msleep(10);
+ 		pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status);
+ 	}
++	if (PCI_POSSIBLE_ERROR(status))
++		return -ENODEV;
+ 	if (status & PCI_EXP_DPC_RP_BUSY) {
+ 		pci_warn(pdev, "root port still busy\n");
+ 		return -EBUSY;
+@@ -210,7 +213,7 @@ static void dpc_process_rp_pio_error(struct pci_dev *pdev)
+ 	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
+ 			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
+ 			  dpc_tlp_log_len(pdev),
+-			  pdev->subordinate->flit_mode,
++			  pdev->subordinate && pdev->subordinate->flit_mode,
+ 			  &tlp_log);
+ 	pcie_print_tlp_log(pdev, &tlp_log, KERN_ERR, dev_fmt(""));
+ 
+@@ -409,44 +412,240 @@ static irqreturn_t dpc_irq(int irq, void *context)
+ 	return IRQ_HANDLED;
+ }
+ 
+-void pci_dpc_init(struct pci_dev *pdev)
++static bool pci_dpc_is_native(struct pci_dev *pdev)
+ {
+-	u16 cap;
++	struct pci_host_bridge *host = pci_find_host_bridge(pdev->bus);
++	int type = pci_pcie_type(pdev);
+ 
+-	pdev->dpc_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
+-	if (!pdev->dpc_cap)
++	return (type == PCI_EXP_TYPE_ROOT_PORT ||
++		type == PCI_EXP_TYPE_DOWNSTREAM) &&
++	       host->native_dpc && !pcie_ports_disabled;
++}
++
++/**
++ * pci_dpc_pending - whether native DPC will handle a pre-existing trigger
++ * @pdev: PCI device
++ *
++ * Return: true if @pdev is a Downstream Port with OS-owned DPC whose DPC
++ * Trigger Status is Set.  Used during enumeration so pcie_failed_link_retrain()
++ * skips doomed retraining while DPC holds the Link disabled and pci_aer_init()
++ * preserves AER and Device Status registers until pci_dpc_init() logs and
++ * clears the containment event.
++ */
++bool pci_dpc_pending(struct pci_dev *pdev)
++{
++	u16 dpc, status;
++
++	if (!pci_dpc_is_native(pdev))
++		return false;
++
++	dpc = pdev->dpc_cap ?: pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
++	if (!dpc)
++		return false;
++
++	if (pci_read_config_word(pdev, dpc + PCI_EXP_DPC_STATUS, &status) ||
++	    PCI_POSSIBLE_ERROR(status))
++		return false;
++
++	return status & PCI_EXP_DPC_STATUS_TRIGGER;
++}
++
++static bool dpc_wait_for_presence(struct pci_dev *pdev)
++{
++	unsigned long timeout;
++	u16 sltctl, sltsta, lnksta;
++
++	if (pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &sltctl) ||
++	    PCI_POSSIBLE_ERROR(sltctl))
++		return false;
++
++	/*
++	 * When In-Band PD Disable is Set, Presence Detect State reflects
++	 * out-of-band PRSNT# immediately (PCIe r7.0 sec 7.5.3.11).
++	 */
++	if (sltctl & PCI_EXP_SLTCTL_IBPD_DISABLE) {
++		if (pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &sltsta) ||
++		    PCI_POSSIBLE_ERROR(sltsta) ||
++		    pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta) ||
++		    PCI_POSSIBLE_ERROR(lnksta))
++			return false;
++
++		return (sltsta & PCI_EXP_SLTSTA_PDS) ||
++		       (lnksta & (PCI_EXP_LNKSTA_DLLLA | PCI_EXP_LNKSTA_LT));
++	}
++
++	/*
++	 * While DPC holds the LTSSM in Disabled, in-band presence detect
++	 * reads 1b regardless of slot occupancy, then drops to 0b in Detect
++	 * until Receiver Detection moves an occupied slot into Polling
++	 * (PCIe r7.0 Table 4-61).  Give the Port time to enter Detect so an
++	 * empty slot clears PDS, then poll long enough for Detect.Quiet
++	 * (12 ms +50%) and Detect.Active (up to 12 ms +50%) to detect a
++	 * present or reinserted device (PCIe r7.0 sec 4.2.7.1, 6.6.1).
++	 */
++	msleep(20);
++	timeout = jiffies + msecs_to_jiffies(100);
++
++	for (;;) {
++		if (pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &sltsta) ||
++		    PCI_POSSIBLE_ERROR(sltsta) ||
++		    pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta) ||
++		    PCI_POSSIBLE_ERROR(lnksta))
++			return false;
++
++		if ((sltsta & PCI_EXP_SLTSTA_PDS) ||
++		    (lnksta & (PCI_EXP_LNKSTA_DLLLA | PCI_EXP_LNKSTA_LT)))
++			return true;
++
++		if (time_after(jiffies, timeout))
++			return false;
++
++		msleep(20);
++	}
++}
++
++static void dpc_clear_pre_existing_containment(struct pci_dev *pdev)
++{
++	u16 cap = pdev->dpc_cap, status, ctl, lnkctl, sltctl;
++	bool surpdn;
++	u32 sltcap;
++
++	if (!pci_dpc_is_native(pdev))
+ 		return;
+ 
+-	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
+-	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
++	/*
++	 * Disable DPC triggering and interrupts until dpc_probe() binds so
++	 * containment cannot trigger while no DPC handler is installed.
++	 */
++	if (pci_read_config_word(pdev, cap + PCI_EXP_DPC_CTL, &ctl) ||
++	    PCI_POSSIBLE_ERROR(ctl))
++		return;
++	if (ctl & (PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_INT_EN)) {
++		ctl &= ~(PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_INT_EN);
++		pci_write_config_word(pdev, cap + PCI_EXP_DPC_CTL, ctl);
++	}
++
++	if (pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status) ||
++	    PCI_POSSIBLE_ERROR(status))
++		return;
++
++	if (!(status & PCI_EXP_DPC_STATUS_TRIGGER)) {
++		if (status & PCI_EXP_DPC_STATUS_INTERRUPT)
++			pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
++					      PCI_EXP_DPC_STATUS_INTERRUPT);
++		return;
++	}
++
++	pci_info(pdev, "port already in DPC, status:%#06x\n", status);
++
++	surpdn = dpc_is_surprise_removal(pdev);
++	if (!surpdn)
++		dpc_process_error(pdev);
++
++	if (status & PCI_EXP_DPC_STATUS_INTERRUPT)
++		pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
++				      PCI_EXP_DPC_STATUS_INTERRUPT);
++
++	/*
++	 * PCIe r7.0 sec 6.2.11 requires leaving the port in DPC until
++	 * Data Link Layer Link Active and DPC RP Busy read 0b.
++	 */
++	if (!pcie_wait_for_link(pdev, false)) {
++		pci_err(pdev, "Data Link Layer Link Active not cleared in 1000 msec\n");
++		goto err_clear_aer;
++	}
++
++	if (pdev->dpc_rp_extensions && dpc_wait_rp_inactive(pdev))
++		goto err_clear_aer;
++
++	if (surpdn) {
++		pci_aer_raw_clear_status(pdev);
++		pci_clear_surpdn_errors(pdev);
++		if (pcie_aer_is_native(pdev))
++			pcie_clear_device_status(pdev);
++	} else if (pcie_aer_is_native(pdev)) {
++		pci_aer_clear_status(pdev);
++		pcie_clear_device_status(pdev);
++	}
++
++	pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
++			      PCI_EXP_DPC_STATUS_TRIGGER);
++
++	/*
++	 * Wait for the Link to retrain and honor PCIe r7.0 sec 6.6.1 and
++	 * 7.9.14.4 reset timing before scanning the downstream bus, unless
++	 * the Link is disabled, slot power is off, or a hot-plug Surprise
++	 * Down left the slot empty.
++	 */
++	if (pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl) ||
++	    PCI_POSSIBLE_ERROR(lnkctl) || (lnkctl & PCI_EXP_LNKCTL_LD))
++		return;
++
++	if (pcie_capability_read_dword(pdev, PCI_EXP_SLTCAP, &sltcap) ||
++	    PCI_POSSIBLE_ERROR(sltcap))
++		return;
++
++	if (sltcap & PCI_EXP_SLTCAP_PCP) {
++		if (pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &sltctl) ||
++		    PCI_POSSIBLE_ERROR(sltctl) ||
++		    (sltctl & PCI_EXP_SLTCTL_PCC))
++			return;
++	}
++
++	if (surpdn && !dpc_wait_for_presence(pdev))
++		return;
++
++	pcie_wait_for_link(pdev, true);
++	return;
++
++err_clear_aer:
++	if (pcie_aer_is_native(pdev)) {
++		pci_aer_clear_status(pdev);
++		pcie_clear_device_status(pdev);
++	}
++}
++
++static void dpc_init_rp_extensions(struct pci_dev *pdev)
++{
++	u16 cap, flags;
++
++	if (pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap) ||
++	    PCI_POSSIBLE_ERROR(cap) || !(cap & PCI_EXP_DPC_CAP_RP_EXT))
+ 		return;
+ 
+ 	pdev->dpc_rp_extensions = true;
+ 
+ 	/* Quirks may set dpc_rp_log_size if device or firmware is buggy */
+-	if (!pdev->dpc_rp_log_size) {
+-		u16 flags;
+-		int ret;
++	if (pdev->dpc_rp_log_size)
++		return;
+ 
+-		ret = pcie_capability_read_word(pdev, PCI_EXP_FLAGS, &flags);
+-		if (ret)
+-			return;
++	if (pcie_capability_read_word(pdev, PCI_EXP_FLAGS, &flags) ||
++	    PCI_POSSIBLE_ERROR(flags))
++		return;
+ 
+-		pdev->dpc_rp_log_size =
+-				FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE, cap);
+-		if (FIELD_GET(PCI_EXP_FLAGS_FLIT, flags))
+-			pdev->dpc_rp_log_size += FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE4,
+-							   cap) << 4;
+-
+-		if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
+-		    pdev->dpc_rp_log_size > PCIE_STD_MAX_TLP_HEADERLOG + 1) {
+-			pci_err(pdev, "RP PIO log size %u is invalid\n",
+-				pdev->dpc_rp_log_size);
+-			pdev->dpc_rp_log_size = 0;
+-		}
++	pdev->dpc_rp_log_size = FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE, cap);
++	if (FIELD_GET(PCI_EXP_FLAGS_FLIT, flags))
++		pdev->dpc_rp_log_size += FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE4,
++						   cap) << 4;
++
++	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
++	    pdev->dpc_rp_log_size > PCIE_STD_MAX_TLP_HEADERLOG + 1) {
++		pci_err(pdev, "RP PIO log size %u is invalid\n",
++			pdev->dpc_rp_log_size);
++		pdev->dpc_rp_log_size = 0;
+ 	}
+ }
+ 
++void pci_dpc_init(struct pci_dev *pdev)
++{
++	pdev->dpc_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
++	if (!pdev->dpc_cap)
++		return;
++
++	dpc_init_rp_extensions(pdev);
++	dpc_clear_pre_existing_containment(pdev);
++}
++
+ static void dpc_enable(struct pcie_device *dev)
+ {
+ 	struct pci_dev *pdev = dev->port;
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index d48c86b0ea34..da3ec2eab569 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -100,7 +100,8 @@ int pcie_failed_link_retrain(struct pci_dev *dev)
+ 	int ret = -ENOTTY;
+ 
+ 	if (!pci_is_pcie(dev) || !pcie_downstream_port(dev) ||
+-	    !pcie_cap_has_lnkctl2(dev) || !dev->link_active_reporting)
++	    !pcie_cap_has_lnkctl2(dev) || !dev->link_active_reporting ||
++	    pci_dpc_pending(dev))
+ 		return ret;
+ 
+ 	speed_cap = pcie_get_speed_cap(dev);
 
->> >>> @@ -25,25 +29,34 @@
->> >>>   
->> >>>   struct msqid64_ds {
->> >>>   	struct ipc64_perm msg_perm;
->> >>> -#if __BITS_PER_LONG == 64
->> >>> -	long		 msg_stime;	/* last msgsnd time */
->> >>> -	long		 msg_rtime;	/* last msgrcv time */
->> >>> -	long		 msg_ctime;	/* last change time */
->> >>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
->> >>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
->> >>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
->> >>> +	__kernel_long_t msg_ctime;	/* last change time */  
->> >> 
->> >> Any idea why those are signed?  
->> >
->> > No idea. Seems historic.  
->> 
->> The reason is that time_t is signed.
->
-> I guess it doesn't matter unless you set the system clock to 1960.
-> Splitting signed values in two is a recipe for bugs.
-> Especially since the static checkers (and clang?) don't like you
-> using shifts (in either direction) on signed values.
-
-This is mostly about code that relies on the type being compatible
-in some way, e.g. you may get a warning for incorrect signedness if
-you take a pointer of the member and build userspace with -Wextra.
-
-      Arnd
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
 
