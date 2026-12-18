@@ -2,104 +2,180 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAD6606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2896606A686
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 15:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AmFUon7g
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrWCH5w2xz30V6;
-	Sat, 19 Dec 2026 02:04:27 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=103.168.172.146
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797606267;
-	cv=none; b=VfexM9oRwq5OlxqyQ146PeL5Z/OKHjC9DJotSLAxqhvaVkcfDm885bsAjLDGdztB8gc69p1URzyYXQ1FH6iRhckQN0ZUwVNh0rL0ry3xQwhonQuFTc8U6aBlCBFxDvTN6wPv6fWG1ul63K/UblP3OnsDEDAgXoxRuUsQWSy7buawdkCecGPmtRqsnK+pU3++5u0aHMdofKL0VKqgPGE5UKfVwj94xVO5liBZ7vAb2MVYw31qf5O8e4yngdwAvP7WEM8aDWQ9SiZHVyIoOkRtgE6L4E6USAO06O5wcSkiC8FvAVBGzLqfZmOQVeb5UB20beWReqhxqXkgSLdXPYtILg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrWm32vmWz3bsR;
+	Sat, 19 Dec 2026 02:29:23 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797607763;
+	cv=none; b=KEsW0P5ifkbKLQxtBMY8j+ZstbhX9RLPlnN3ro0XmxRbi4Vu+PnfcFaLId+1c2Agv0eXKreXGYdkCRoBeVICkYyZFAdJVlfbtmf0zj7jFk8vnqVaO46aFkB0UnCceJexXJsivPrb0VQor+Mez8iJ2RGTETAehBx/Jreg/jI8/aM2dI+ilZZ+BikfqfPZLf6rjZ+8zlpiXGS7cZJGv1ZdV7s+AyySXop0iy6IPKmXpDbFX73TIt8xdgzOrSI9XAmjeqBhhpq2oBA5x0p+PzRs4TEd8Lcod/tIjE3QnFskc0oAYzOTf2Kn4D9SD8m0SIux21xKG4eydtSLN+uDdw0FuA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797606267; c=relaxed/relaxed;
-	bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=;
-	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type; b=dsXZ73k9vaVYwM2RUeJwMhA41UDJ9/NDHyXhXUftZD7BDAuHySKw8mXfzmudb5xAmcnf+5j0+/u1EQ3R0kb7yNdEztcnce3TuPUILXQdxCTGM653GBwSTuvxA+srbIqReF/6FWRBUE0HKpMPJBSSmCTfNNFjwLohB+NjIYkFQ+djyAssQgNqPpmMyXO0IVDxGRerZqEx4qGh3CZ2e6dPGSCt7LL0bxW+j1uhOtI8Z7NMvtjaZfUlI9kVbzy30pDtlT8vfJvWkvN0rRpzY0ArwMxjEyzqL597dMLEChcIaE3Mwl87SMTDAX8FxPFQEAhfKsycrBjgdu6DDK9rh4/gJA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de; dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn; dkim-atps=neutral; spf=pass (client-ip=103.168.172.146; helo=fout-a3-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org) smtp.mailfrom=arndb.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+	t=1797607763; c=relaxed/relaxed;
+	bh=gUeXQwHplkNiia5NPszzwrfxwRK3n1XDYT5sJpVe+9o=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=Db02vqP211kQIpx8CkmwVDfppDIfG2y553KAL9t/VE9KBCtAr5r7MBldvQsB8ap+k42RPCirep9PeIhG4NhjmcNGO/PzbU+jMbzzYirqAGG8Yf7dg+K8oZwje/LZJX0fLeEyr1LhVe954QuVWrnGzjS7zoPpgixVP3b53+aXZ3a0U5ZI/GDbvuhuPExLrzHFtsEaTC4Kj+dTKXAM5dhMPZE385ekwgr7mX+Q/uJbC5lEblM7rlWeJ0lpMKxZzsJDzHPMMnbvyjAzbGvBQvanay2NHlo+XAZXnkiRhX2+95pGWtwEYAW1Ha9ULMQ6+6rBdO9qHrJleDC3LXhaiia16Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com; dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AmFUon7g; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com; envelope-from=ukleinek@baylibre.com; receiver=lists.ozlabs.org) smtp.mailfrom=baylibre.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm;
-	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn;
+	dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AmFUon7g;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arndb.de (client-ip=103.168.172.146; helo=fout-a3-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org)
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=baylibre.com (client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com; envelope-from=ukleinek@baylibre.com; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com [IPv6:2a00:1450:4864:20::42c])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrWCF24Vwz30NF
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 02:04:23 +1100 (AEDT)
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 54B69EC01E5
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 10:04:20 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:04:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797606255;
-	 x=1797692655; bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=; b=
-	p14bbBqmvcRwlbO1w+7ngdKh0r9s0QbmGGEnwxPjhTeXcNExM+pkTga7rmMxWwn6
-	AImywfk2MWhG5AwUcqb7w//gaFTZLDxFTCiEVeZDR/gm6v08S4IaA4fZ7COabEPD
-	DiVrfypS6hzgLd8oURh279Ys8jv1hiKlMtcFlLAa0myp730ZqpJ5wVdItPL4JmdB
-	XxVDckcSfs2fipVegM0XEHK1Fx7WhsTK83SI0MNjQ7K4CFWIN7uiQlH2BgvBQO1q
-	KX6jRg+7MUbgDsIB8hjnDaKajGubJTlY63wUZVNc/2y5deNTQpIPNdQ+5JB9tYC0
-	W5PgGSvNX7ojEt/KNnfH+w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606255; x=
-	1797692655; bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=; b=v
-	c0lUcmnZc3frwAFfnLvVjnHy7tM/jShuQVl1O7NGL23nAogKbtNMoxV5R+bXZbQH
-	/3Hqv9+Vb5Vxqm0FkcezIJKk5pHfdobohK5zXSSlywIbTmKikrkN7lsiSt1P2Ugp
-	FyTEpoTcmqZkJMDvpXPKhSUXtX+meedjfJlKNUOgJNAvNo3lzsTJzr5a6MFgcVdg
-	K3iEIH3AwuazUCTFANzVJhQ3Fdd5V0wJ+1B3xb+rFC7FvcNYIgHKOckN/9MPGp0E
-	k+auddSfhNJHK4sQJvcxztMB2YfWPvk8QvOcj6Y7P/FC1s2wDCPQ0op7e4C0L7KI
-	MEr0Pq4FSwEvr+jB204tg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797606255; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
-	s=fm3:rsa-sha256:bp2D7RsrgH3ZTmntdOZ2OCZ2d2uTpdwcvw6yUMNqA3dETtr
-	XGQj/kvgm7KWej0P9zjSxap5uyR2Ie8k3sY2nTG8Fn1vt4EDQ3RXR5xNDzw09uBh
-	UHvWM13oJYtHrspiYL4tSohEAyrVs1MABB4owxsn4u3hZfAO7CEtcSEn3LiaQvvd
-	XLIVnkDDiUTRhwrzGM0yGcLVI70M004LO3XpQu1QO30BhdLuIUnL8PZ2b+Y/ygTj
-	MM5ryuZSNAim0yOp1C11RsEiHe6v62ONGjtExU4qyNZfuntlUGJ4lAzPv5FjFty8
-	ZJyGm5BKpREUhZrD9NfZWis6Xeztz3Wv/JERZcw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:PhjbxtgzDfscByoih8HJr5gxT44+pHNrQQ5LJnSB1uE=:HnAOA78WTR7KvbCMQSj6FTusEU6jSEJxNeKFMZ5Xw/4=;
-X-ME-Sender: <xms:aksla_ay0WNulQelTSHVKnqqwFK39HNwbZ4Ui7VQ5NMQRJt2eCZAfw>
-    <xme:aksla5MKaREI0d2A4wXooON3QoOgWIoYQQoaBfztQsfB3Kt-wtNZWxUQAvBdfiMIu
-    zluUJ8ajSXz7AfOhmyeRv01SShA9irdVCPjwJmHkAM6b0Er6UvUMQ>
-X-ME-Proxy-Cause: dmFkZTFe6+6aMgqEOs1jv6Lhk8aH8HoAGNypgejONzS974I1keG82ZDeJNj1FaHZFkq6Ed
-    Lsi7UM7lPiQaZYk/XlgwpQL+qUQnnYijJ1DvL8uAXxRN5TaUqTnvVLg1KNFP+E7BOzH/wz
-    WAB+3xfnW3Jfic64a7DkvUxgLaockOpsvdJ8LGJaUleCHv9PSb+F2hWQvfyOTo8PprCqdh
-    ymiN/CACc4OBflOQhiHsxJ1gSx4ntEw7VsLo2gvgH7DzeE4D1kNaLemXIlGTyiQ/p73DCs
-    VEDefwL3RAQsBwtqLehcq58r8wOAj4XGvughlmPduBN/DxTuaFnIhYkDnlWYaedAd222OO
-    X6CNmfbhxnqzfB0P9KNXPQ4Ar/6Y6ry+Onz8+dC3g1/dWJOx4SeeOyilXz1xuzgwpDHVgk
-    qMvdkz1Zfz4v2d4dhkfwT6rNyw7f2zf5ZFF8u7ZU/U/LSDn3katZ+656tkf6uoawTUvLZ8
-    jxtqHoPfONQfS81at2X2yBwiHjMgQserIiDxnUqN4YO+2q0Jyu6m0uGF3UOv4GucAnP7Pl
-    B92iQL3nbPQ9InBoIUEXqfBwGwnBpxQ6R8R4PCoHsQZZDj5aSZRHHYHMFBOFJtIv8FmJaL
-    YfR9gVt3T6qhxrXgNdLmF9Tn+xDsV2Z0qEkcAiM11uqpGVj/g3cJauxET+ew
-X-ME-Proxy: <xmx:bUsla5Gs0iZm7fEMXPTboEJKrJA12tyTnTFb9zxhbn5FjTsgwvGMrg>
-    <xmx:bUsla83974ElCID9UGhGs-ZDbOl_L1SN91G0m0_odRAu72_gPUjdlA>
-    <xmx:bUslax9aLSY4uGxE4uHiVJS_edixsY3ri9LMMPIGBI4taVu9O70jCA>
-    <xmx:bUsla_GEQci1Bxrmi7zGpNJL2Oe_JZ473EYL8PvR9OYNV0_Qxp5XIg>
-    <xmx:b0slaxiMS7ixnr1zmKDRSF1C2FEAPQA9voxNrJgijtR1ieNInYLpvUwz>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 8386B32A009C; Fri, 18 Dec 2026 10:04:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrWly1Lqdz2xqv
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 02:29:15 +1100 (AEDT)
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4ee4098b973so121618f8f.2
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 07:29:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797607753; x=1798212553; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gUeXQwHplkNiia5NPszzwrfxwRK3n1XDYT5sJpVe+9o=;
+        b=AmFUon7guBqwQwCJZvV4hnPxGnjyc+a3/gLMIWEHM4ng4YivYbpLSfbb9ISlKHtOpc
+         AHN7Fvt0dgHPhPv3NhfJuISr9LgIy0Sz/Pawz6/ITURlXEThJ6ObSN30V0O2CbOaZ37f
+         +0CmpAFBix2hinhKlyQYZaFSqLI7L9y2FSjdJgNLQa+IKr5G3hQ0VdH8qH/hpT87cnIk
+         oPbcoeFWP7ek9+JbmfdK2INuriPFPxXbQlk7cE/msFqV5TjzuTbCER7QXrQ4kKVIL8Ds
+         vrqFl0HJH/h8boLkGOi3TRLJyvNQciXfW4lyilZJrUvHEKLtgRQC6qgzyST4hCWlTYrB
+         AkNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797607753; x=1798212553;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gUeXQwHplkNiia5NPszzwrfxwRK3n1XDYT5sJpVe+9o=;
+        b=weEL4NcPYYmEL6fm4xDU0+E6JxJCdWofIdhyoefvO2NjtiIDDFZiDcrnnFD5R+zE0r
+         uSMpaRwthMdi2hY8XzXDoy6YngYKAPb3WPKyEUqPUtRPgai3pDBnDaCb1bEPMHdI0Ntt
+         /VNKoHxNjECFIZ7VM7lbEtlF5znRTIUT1uEygeUHjNO2K0oh0lqNG/4jqatDiA+FiLMI
+         f4FmNHaEvcfPi10IB0pdXc03or0E3ivdGAHWHn7HDjbd3aWHlz0Y18F4UYZ3qp4j4PHm
+         TVMhVdieKZfvC2fPWazxDqwlo0ykbKUIbooEzlIIUblTPPNsnt9sb0ybrFRziDzJDtH8
+         uvaA==
+X-Forwarded-Encrypted: i=1; AL+hErH9fhdFTePHSX53bf4alb1s9T+2S4UMmEX1k+kr4ahNPgghG+1MzPagltFAKbgr0LCizpnkyg8v999fkUU=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGqne/gTjuLpmeOOVYXo95Z1vT95yw93sHrlRJ93PiSqT0xUl5m
+	aMXBJxbuV6oWyEwfQ3MORS+N+AsgWla3kUVzGxyOA7OoqbQ1AoMF/JIOgW29X4+8KC4=
+X-Gm-Gg: AZFdTZcUzK9WGKDcDMFiTyeJ4PO9UHaMYi018HPqsLaRjmIAXjAEGaoCINlKh2Ue577
+	aFcj4I5tYYD3MF62cykF74eu8LRSpcRycBlO88bcQOHzM/RdU7d5PS7+nvox7RNcYoKa/4O/FuG
+	ZizRZrx8lqGucOxZydLFn4xnS62Pc+Dj0NYtHAclA+Ii2oj/SVqDNryD5aq0sMZkoImqk5g8b9Q
+	vfktspxsHP3CjLrEzb3KKMwnASQ1BYtAIZ865rY6b+J0lbk2EFa+uxZk1tcM6YYfQh61FBE6o0U
+	zNTs6ZkpalYOCJOnuAa5RRp212izF3aGfpcu3/91W0M6fZ2uOt5EWZ6GIkFLS3pkQ2I4wAEuhw2
+	sSaciCtIULiPthZkoPktODeluH/2PiO2ARfAls59GkLnkWbSielTy6oGM3IVHtHV4dEcu2PLGJ9
+	VyOSFQse0wLPtqxUDnDBhfpIrsJTxlOpyPz3GTS7/DEV+Zsm3YqDWcV+zVfixn2kO6wrzUYKDqi
+	QujFCHf6IF234/3UB8pI5d8mwBdcuBWaKPcPAwmGxBP5SPrt90/O2G0xLuTUaFC5cY/O6Nn+aZF
+	hfqOKBobuTL/yOZL1yApnpdMXtMSRakD4+VHTDdxkr/7Z0hAXcQnJ6Swoo+nWifOpDBvQVUY0F2
+	cPb7b8U0yb5izJpGhfr50Gwa98/mcZzvncqvKCg==
+X-Received: by 2002:a05:6000:2301:b0:4ec:d913:46be with SMTP id ffacd0b85a97d-4ecd9134864mr7464436f8f.53.1797607752467;
+        Fri, 18 Dec 2026 07:29:12 -0800 (PST)
+Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm19351641f8f.0.2026.12.18.07.29.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:29:11 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Charles Hsu <hsu.yungteng@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-hwmon@vger.kernel.org,
+	=?utf-8?q?Carsten_Spie=C3=9F?= <mail@carsten-spiess.de>,
+	Zev Weiss <zev@bewilderbeest.net>,
+	Robert Marko <robert.marko@sartura.hr>,
+	Leo Yang <leo.yang.sy0@gmail.com>,
+	Cedric Encarnacion <cedricjustine.encarnacion@analog.com>,
+	Noah Wang <noahwang.wang@outlook.com>,
+	Wensheng Wang <wenswang@yeah.net>,
+	Cosmo Chou <chou.cosmo@gmail.com>,
+	Vincent Jardin <vjardin@free.fr>,
+	Duke Du <dukedu83@gmail.com>,
+	Luka Perkov <luka.perkov@sartura.hr>,
+	Igor Reznichenko <igor@reznichenko.net>,
+	Debjit Ghosh <debjit.ghosh@hpe.com>,
+	Georgi Vlaev <gvlaev@juniper.net>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Colin Huang <u8813345@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Yuxi Wang <Yuxi.Wang@monolithicpower.com>,
+	Benedikt Niedermayr <benedikt.niedermayr@siemens.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	Delphine CC Chiu <Delphine_CC_Chiu@Wiwynn.com>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	Sanman Pradhan <psanman@juniper.net>,
+	linux-gpio@vger.kernel.org,
+	Henrik Rydberg <rydberg@bitmath.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org,
+	James Seo <james@equiv.tech>,
+	Ethan Jimmy <duhxu0@gmail.com>,
+	Jean Delvare <jdelvare@suse.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Aleksa Savic <savicaleksa83@gmail.com>,
+	Jack Doan <me@jackdoan.com>,
+	George Joseph <george.joseph@fairview5.com>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Eugene Shalygin <eugene.shalygin@gmail.com>,
+	Luca Tettamanti <kronos.it@gmail.com>,
+	Ed Brindley <kernel@maidavale.org>,
+	Denis Pauk <pauk.denis@gmail.com>,
+	Javier Carrasco <javier.carrasco.cruz@gmail.com>,
+	Marius Zachmann <mail@mariuszachmann.de>,
+	Wilken Gottwalt <wilken.gottwalt@posteo.net>,
+	=?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+	Juerg Haefliger <juergh@proton.me>,
+	Marius Cristea <marius.cristea@microchip.com>,
+	Kevin Jia <kjia@nexthop.ai>,
+	Cryolitia PukNgae <cryolitia@uniontech.com>,
+	Tim Harvey <tharvey@gateworks.com>,
+	Jean-Marie Verdun <verdun@hpe.com>,
+	Nick Hawkins <nick.hawkins@hpe.com>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	Andre Werner <andre.werner@systec-electronic.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Guillaume Ligneul <guillaume.ligneul@gmail.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Jonas Malaco <jonas@protocubo.io>,
+	Ninad Palsule <ninad@linux.ibm.com>,
+	Vasileios Amoiridis <vasileios.amoiridis@cern.ch>,
+	Saravanan Sekar <sravanhome@gmail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	=?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Michael Walle <mwalle@kernel.org>,
+	Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Changhuang Liang <changhuang.liang@starfivetech.com>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	linux-input@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linuxppc-dev@lists.ozlabs.org,
+	patches@opensource.cirrus.com,
+	asahi@lists.linux.dev,
+	openbmc@lists.ozlabs.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH 00/20] hwmon: Various improvements around *_device_id arrays
+Date: Fri, 18 Dec 2026 16:27:56 +0100
+Message-ID: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -113,115 +189,316 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AYZaIUTNiTkk
-Date: Fri, 18 Dec 2026 16:03:50 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Helge Deller" <deller@gmx.de>,
- "David Laight" <david.laight.linux@gmail.com>,
- "Helge Deller" <deller@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, linux-mips@vger.kernel.org
-Cc: "Max Filippov" <jcmvbkbc@gmail.com>, linux-kernel@vger.kernel.org,
- sparclinux@vger.kernel.org, "Chris Zankel" <chris@zankel.net>,
- "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org,
- "TAKANO Mitsuhiro" <takano32@gmail.com>,
- =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
- "Andreas Schwab" <schwab@linux-m68k.org>
-Message-Id: <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
-In-Reply-To: <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
-References: <20261217203946.4540-1-deller@kernel.org>
- <20261217203946.4540-2-deller@kernel.org> <20261218132811.70a09a6a@pumpkin>
- <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
-Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14786; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=eK86pSPH31NO1WE3YVoH7M1iU55FCT4hA/hVNjk6rdM=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrJVD+CYBkhDmzTt9bhV/AJHKkmfuaWnELABScf VJHW3urvJGJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayVQ/gAKCRCPgPtYfRL+ TkMNCACoHKo9cqGE7UUi70fj4jAIyEQ9Dcv9i6Vhdms6AYZWMA1qeM7zcSPHNr8cl9bFlR0IOXE jizeWbfLGv48J0/0aap7wu82pFs4S/rZ+KotTAnn8KbOcNCJDO63uC3r452MQLIphkUWKFXGt5M ItAAXWMKBDbtZ74XazYZxgYgrz5LS3TyiWAXD1C/tmeBgW8BExzQCSv/gHa+xuJeDevO1zSILBV XMXn5hWb2sX89RDXEHCTyXvo72GqZF8/c6KKkOLacvHIZ+Ioh9Rbp2VnccrxPD6jO/8C/F0l47e zyRvi1Ue0Go7dTgDHTeOaLLGxmRbQs2OULw8r6b5YuJu/ux7
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
-> On 12/18/26 14:28, David Laight wrote:
->> On Thu, 17 Dec 2026 21:39:40 +0100
->> Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
->> for the msg_time fields.
->
-> It might be "clearer", but that would be very wrong.
-> __kernel_ulong_t resolves sometimes to "long long" (u64) even on a 32-bit
-> platform. x32 and MIPS n32 seem to be such platforms.
+Hello,
 
-It's only x32, and that is probably going away in the next merge window.
-MIPS n32 has the normal 32-bit __kernel_{u,}long_t.
+I want to make .driver_data for various *_device_id structs an anonymous
+union. See
+https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre.com/
+for a more verbose description of the quest. The overall goal is to
+improve on type-safety and handle platforms with
+sizeof(void*) > sizeof(long)[1].
 
-Please just leave x32 out of the change, to make it easier to remove
-that later along with the other __kernel_ulong_t references, and
-that means you don't have to pretend that these fields can ever
-be accessed together on 32-bit architectures.
+To be able to do that, all the structs must use designated
+initializers---this is only a small downside because designated
+initializers are generally better readable for humans.
 
-Note that things are more complicated for shmbuf.h which only has 48-bit
-timestamps on mips32 and sembuf.h, which has 64-bit timestamps but
-has the upper bits out of sequence there.
+This series converts the drivers below drivers/hwmon to these designated
+with a few changes left and right of that.
 
->> And/or test sizeof(__kernel_ulong_t) == 8 instead of __BITS_PER_LONG == 64.
->
-> Not 100% sure. I kept the __BITS_PER_LONG because it was there before.
+Apart from the first 5 patches the modifications don't introduce changes
+to the compiled drivers, which I verified for x86_64 and arm64.
 
-You cannot use sizeof() checks in preprocessor conditionals, so __BITS_PER_LONG
-is the correct thing to check for. On new compilers, we could use the
-builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
-userspace toolchains.
+The last patch is only about unifying how the various *_device_id are
+written. If you consider that churn, just drop it. It's not important
+for my quest.
 
->>> + * Note that
->>> + * - powerpc uses the high/low layout for both big-endian and little-endian
->>> + *   userland
->>> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
->>> + *   __BITS_PER_LONG == 32
+Best regards
+Uwe
 
-It looks like this was the case until 2019, but I broke the uapi header
-with commit caf5e32d4ea7 ("y2038: ipc: remove __kernel_time_t reference
-from headers"), failing to realize that __mips64 was defined on n32.
+[1] This is about CHERI[2]. These machines are not yet supported by Linux
+    but this is being worked on. This series is nice because it has
+    benefit for mainline and paves the way for CHERI at the same time.
+[2] https://lwn.net/Articles/1037974/
 
-I checked glibc and musl, both of which have their own definition for
-msqid64_ds that matches the compat_msqid64_ds layout that is actually
-being used for n32, so neither kernel nor userspace actually used the
-broken definition.
+Uwe Kleine-König (20):
+  hwmon: Enable device-tree autoloading for various drivers
+  hwmon: Drop __maybe_unused for various *_device_id
+  hwmon: (pmbus/max20751) Unconditionally reference of_device_id array
+  hwmon: (isl28022) Reference of device table in driver struct
+  hwmon: (axi-fan-control) Simplify device matching
+  hwmon: (pmbus/e50sn12051) Drop unused assignment of i2c_device_id
+    driver data
+  hwmon: (pmbus/mp2985) Drop unused assignment of i2c_device_id driver
+    data
+  hwmon: (pmbus/mp5926) Drop unused assignment of i2c_device_id driver
+    data
+  hwmon: (pmbus/mp29502) Drop unused assignment of i2c_device_id driver
+    data
+  hwmon: (adt7310) Drop unused assignment of spi_device_id driver data
+  hwmon: (ltc2947) Drop unused assignment of spi_device_id driver data
+  hwmon: (max31722) Drop unused assignment of spi_device_id driver data
+  hwmon: (simatic-ipc-ec-sensors) Use designated initializer for
+    acpi_device_id array
+  hwmon: Use designated initializers for i2c_device_id arrays
+  hwmon: Use designated initializer for dmi_system_id arrays
+  hwmon: (raspberrypi-pmic) Use designated initializer for
+    platform_device_id array
+  hwmon: (scmi-hwmon) Use designated initializer for scmi_device_id
+    array
+  hwmon: Use designated initializers for spi_device_id arrays
+  hwmon: (hp-wmi-sensors) Use designated initializer for wmi_device_id
+    array
+  hwmon: Unify style of various *_device_id arrays
 
->>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
->>> + *   sh-be, and arc-be use the low/high layout
->>> + * - x32 uses the same binary layout as 64-bit x86_64
->>>    *
->>>    * Pad space is left for:
->>>    * - 2 miscellaneous 32-bit values
->> 
->> That pad is 64-bit values for 64-bit kernels
->> (and you might be changing it for n32 (which matters) and x32 (which
->> probably doesn't)
->
-> Right. I should change this in a v6...
+ drivers/hwmon/acer-aspire14-ec.c        |   2 +-
+ drivers/hwmon/acpi_power_meter.c        |   7 +-
+ drivers/hwmon/ad7314.c                  |  13 +-
+ drivers/hwmon/ad7414.c                  |   6 +-
+ drivers/hwmon/ad7418.c                  |  26 +-
+ drivers/hwmon/adc128d818.c              |   6 +-
+ drivers/hwmon/adcxx.c                   |  19 +-
+ drivers/hwmon/adm1025.c                 |   9 +-
+ drivers/hwmon/adm1031.c                 |   9 +-
+ drivers/hwmon/adm1177.c                 |   2 +-
+ drivers/hwmon/adm9240.c                 |  13 +-
+ drivers/hwmon/ads7828.c                 |  17 +-
+ drivers/hwmon/adt7310.c                 |   6 +-
+ drivers/hwmon/adt7462.c                 |   2 +-
+ drivers/hwmon/adt7475.c                 |  27 +-
+ drivers/hwmon/aht10.c                   |  29 +-
+ drivers/hwmon/amc6821.c                 |   5 +-
+ drivers/hwmon/applesmc.c                |  78 +++--
+ drivers/hwmon/aquacomputer_d5next.c     |   1 -
+ drivers/hwmon/as370-hwmon.c             |   2 +-
+ drivers/hwmon/asc7621.c                 |  10 +-
+ drivers/hwmon/aspeed-g6-pwm-tach.c      |   2 +-
+ drivers/hwmon/aspeed-pwm-tacho.c        |   6 +-
+ drivers/hwmon/asus-ec-sensors.c         |   5 +-
+ drivers/hwmon/asus_atk0110.c            |   4 +-
+ drivers/hwmon/asus_rog_ryujin.c         |  27 +-
+ drivers/hwmon/asus_wmi_sensors.c        |   2 +-
+ drivers/hwmon/axi-fan-control.c         |  22 +-
+ drivers/hwmon/chipcap2.c                |   2 +-
+ drivers/hwmon/corsair-cpro.c            |   2 +-
+ drivers/hwmon/corsair-psu.c             |   2 +-
+ drivers/hwmon/dell-smm-hwmon.c          |   1 -
+ drivers/hwmon/dme1737.c                 |   9 +-
+ drivers/hwmon/ds1621.c                  |  21 +-
+ drivers/hwmon/eic7700-pvt.c             |   2 +-
+ drivers/hwmon/emc1403.c                 |  66 ++++-
+ drivers/hwmon/emc1812.c                 |  31 +-
+ drivers/hwmon/emc2305.c                 |   4 +-
+ drivers/hwmon/fs1603.c                  |  54 ++--
+ drivers/hwmon/fschmd.c                  |  29 +-
+ drivers/hwmon/g762.c                    |   2 +-
+ drivers/hwmon/gigabyte_waterforce.c     |   1 -
+ drivers/hwmon/gpd-fan.c                 |  11 +-
+ drivers/hwmon/gpio-fan.c                |   4 +-
+ drivers/hwmon/gsc-hwmon.c               |   4 +-
+ drivers/hwmon/gxp-fan-ctrl.c            |   4 +-
+ drivers/hwmon/hih6130.c                 |   6 +-
+ drivers/hwmon/honor-fmi.c               |   2 +-
+ drivers/hwmon/hp-wmi-sensors.c          |   4 +-
+ drivers/hwmon/hs3001.c                  |   5 +-
+ drivers/hwmon/i5500_temp.c              |   1 -
+ drivers/hwmon/ibmpowernv.c              |   4 +-
+ drivers/hwmon/iio_hwmon.c               |   2 +-
+ drivers/hwmon/ina209.c                  |   6 +-
+ drivers/hwmon/ina238.c                  |  41 ++-
+ drivers/hwmon/ina2xx.c                  |  65 +++--
+ drivers/hwmon/ina3221.c                 |   2 +-
+ drivers/hwmon/ionic-hwmon.c             |   4 +-
+ drivers/hwmon/isl28022.c                |   5 +-
+ drivers/hwmon/jc42.c                    |   2 +-
+ drivers/hwmon/kbatt.c                   |   2 +-
+ drivers/hwmon/kfan.c                    |   2 +-
+ drivers/hwmon/lan966x-hwmon.c           |   2 +-
+ drivers/hwmon/lan969x-fan.c             |   2 +-
+ drivers/hwmon/lenovo-ec-sensors.c       |   2 +-
+ drivers/hwmon/lm63.c                    |  31 +-
+ drivers/hwmon/lm70.c                    |  29 +-
+ drivers/hwmon/lm73.c                    |   3 +-
+ drivers/hwmon/lm75.c                    | 201 ++++++++-----
+ drivers/hwmon/lm78.c                    |   9 +-
+ drivers/hwmon/lm83.c                    |   9 +-
+ drivers/hwmon/lm85.c                    |  79 +++--
+ drivers/hwmon/lm87.c                    |   2 +-
+ drivers/hwmon/lm90.c                    | 257 +++++++++++-----
+ drivers/hwmon/lm92.c                    |   9 +-
+ drivers/hwmon/lm95234.c                 |   9 +-
+ drivers/hwmon/lm95245.c                 |   6 +-
+ drivers/hwmon/lochnagar-hwmon.c         |   2 +-
+ drivers/hwmon/ltc2945.c                 |   5 +-
+ drivers/hwmon/ltc2947-core.c            |   2 +-
+ drivers/hwmon/ltc2947-spi.c             |   4 +-
+ drivers/hwmon/ltc4151.c                 |   6 +-
+ drivers/hwmon/ltc4222.c                 |   1 -
+ drivers/hwmon/ltc4260.c                 |   1 -
+ drivers/hwmon/ltc4261.c                 |   1 -
+ drivers/hwmon/ltc4282.c                 |   2 +-
+ drivers/hwmon/ltc4283.c                 |   2 +-
+ drivers/hwmon/ltq-cputemp.c             |   2 +-
+ drivers/hwmon/macsmc-hwmon.c            |   2 +-
+ drivers/hwmon/max1111.c                 |  19 +-
+ drivers/hwmon/max16065.c                |  26 +-
+ drivers/hwmon/max1619.c                 |   5 +-
+ drivers/hwmon/max1668.c                 |  13 +-
+ drivers/hwmon/max31722.c                |   6 +-
+ drivers/hwmon/max31730.c                |   6 +-
+ drivers/hwmon/max31760.c                |   2 +-
+ drivers/hwmon/max31827.c                |  19 +-
+ drivers/hwmon/max6621.c                 |   4 +-
+ drivers/hwmon/max6639.c                 |   5 +-
+ drivers/hwmon/max6650.c                 |  19 +-
+ drivers/hwmon/max6697.c                 |  67 +++--
+ drivers/hwmon/mc13783-adc.c             |   5 +-
+ drivers/hwmon/mc34vr500.c               |  10 +-
+ drivers/hwmon/mcp3021.c                 |  18 +-
+ drivers/hwmon/mcp9982.c                 |  41 ++-
+ drivers/hwmon/nct6775-i2c.c             | 112 +++++--
+ drivers/hwmon/nct7363.c                 |   4 +-
+ drivers/hwmon/npcm750-pwm-fan.c         |  11 +-
+ drivers/hwmon/nsa320-hwmon.c            |   4 +-
+ drivers/hwmon/ntc_thermistor.c          |  84 +++---
+ drivers/hwmon/nzxt-kraken2.c            |   1 -
+ drivers/hwmon/nzxt-kraken3.c            |   1 -
+ drivers/hwmon/nzxt-smart2.c             |   5 +-
+ drivers/hwmon/occ/p8_i2c.c              |   2 +-
+ drivers/hwmon/occ/p9_sbe.c              |   2 +-
+ drivers/hwmon/pmbus/acbel-fsg032.c      |   2 +-
+ drivers/hwmon/pmbus/adm1275.c           |  73 +++--
+ drivers/hwmon/pmbus/adp1050.c           |  38 ++-
+ drivers/hwmon/pmbus/aps-379.c           |   6 +-
+ drivers/hwmon/pmbus/bel-pfe.c           |  10 +-
+ drivers/hwmon/pmbus/bpa-rs600.c         |  15 +-
+ drivers/hwmon/pmbus/crps.c              |   2 +-
+ drivers/hwmon/pmbus/d1u74t.c            |   6 +-
+ drivers/hwmon/pmbus/delta-ahe50dc-fan.c |   4 +-
+ drivers/hwmon/pmbus/dps920ab.c          |   9 +-
+ drivers/hwmon/pmbus/e50sn12051.c        |   7 +-
+ drivers/hwmon/pmbus/fs1412.c            |  18 +-
+ drivers/hwmon/pmbus/fsp-3y.c            |   9 +-
+ drivers/hwmon/pmbus/hac300s.c           |   2 +-
+ drivers/hwmon/pmbus/ibm-cffps.c         |  21 +-
+ drivers/hwmon/pmbus/ina233.c            |   6 +-
+ drivers/hwmon/pmbus/inspur-ipsps.c      |   2 +-
+ drivers/hwmon/pmbus/ir35221.c           |   1 -
+ drivers/hwmon/pmbus/ir36021.c           |   6 +-
+ drivers/hwmon/pmbus/ir38064.c           |   7 +-
+ drivers/hwmon/pmbus/irps5401.c          |   1 -
+ drivers/hwmon/pmbus/isl68137.c          | 373 ++++++++++++++++++------
+ drivers/hwmon/pmbus/lm25066.c           |  48 ++-
+ drivers/hwmon/pmbus/lt3074.c            |   6 +-
+ drivers/hwmon/pmbus/lt7182s.c           |   7 +-
+ drivers/hwmon/pmbus/ltc2978.c           | 133 ++++++---
+ drivers/hwmon/pmbus/ltc4286.c           |   8 +-
+ drivers/hwmon/pmbus/lx1308.c            |   3 +-
+ drivers/hwmon/pmbus/max16064.c          |   1 -
+ drivers/hwmon/pmbus/max16601.c          |  17 +-
+ drivers/hwmon/pmbus/max20730.c          |  37 ++-
+ drivers/hwmon/pmbus/max20751.c          |  27 +-
+ drivers/hwmon/pmbus/max20826.c          |  42 ++-
+ drivers/hwmon/pmbus/max20830.c          |   2 +-
+ drivers/hwmon/pmbus/max20860a.c         |   6 +-
+ drivers/hwmon/pmbus/max31785.c          |   3 +-
+ drivers/hwmon/pmbus/max34440.c          |  49 +++-
+ drivers/hwmon/pmbus/max8688.c           |   1 -
+ drivers/hwmon/pmbus/mp2856.c            |  23 +-
+ drivers/hwmon/pmbus/mp2888.c            |   9 +-
+ drivers/hwmon/pmbus/mp2891.c            |   6 +-
+ drivers/hwmon/pmbus/mp2925.c            |   8 +-
+ drivers/hwmon/pmbus/mp29502.c           |   8 +-
+ drivers/hwmon/pmbus/mp2975.c            |  28 +-
+ drivers/hwmon/pmbus/mp2985.c            |  10 +-
+ drivers/hwmon/pmbus/mp2993.c            |   6 +-
+ drivers/hwmon/pmbus/mp5023.c            |   9 +-
+ drivers/hwmon/pmbus/mp5920.c            |   1 -
+ drivers/hwmon/pmbus/mp5926.c            |   4 +-
+ drivers/hwmon/pmbus/mp5990.c            |  20 +-
+ drivers/hwmon/pmbus/mp9941.c            |   6 +-
+ drivers/hwmon/pmbus/mp9945.c            |  10 +-
+ drivers/hwmon/pmbus/mpq7932.c           |  11 +-
+ drivers/hwmon/pmbus/mpq82d00.c          |  10 +-
+ drivers/hwmon/pmbus/mpq8646.c           |   8 +-
+ drivers/hwmon/pmbus/mpq8785.c           |  40 ++-
+ drivers/hwmon/pmbus/pim4328.c           |  33 ++-
+ drivers/hwmon/pmbus/pli1209bc.c         |   3 +-
+ drivers/hwmon/pmbus/pm6764tr.c          |   9 +-
+ drivers/hwmon/pmbus/pmbus.c             | 134 ++++++---
+ drivers/hwmon/pmbus/pxe1610.c           |   1 -
+ drivers/hwmon/pmbus/q54sj108a2.c        |  29 +-
+ drivers/hwmon/pmbus/sq24860.c           |   6 +-
+ drivers/hwmon/pmbus/stef48h28.c         |   9 +-
+ drivers/hwmon/pmbus/tda38640.c          |   8 +-
+ drivers/hwmon/pmbus/tda38740.c          |  12 +-
+ drivers/hwmon/pmbus/tps25990.c          |  22 +-
+ drivers/hwmon/pmbus/tps40422.c          |   1 -
+ drivers/hwmon/pmbus/tps53679.c          |  93 ++++--
+ drivers/hwmon/pmbus/tps546d24.c         |   8 +-
+ drivers/hwmon/pmbus/ucd9000.c           |  49 ++--
+ drivers/hwmon/pmbus/ucd9200.c           |  55 ++--
+ drivers/hwmon/pmbus/vt7505.c            |  26 +-
+ drivers/hwmon/pmbus/xdp710.c            |   2 +-
+ drivers/hwmon/pmbus/xdp720.c            |  20 +-
+ drivers/hwmon/pmbus/xdpe12284.c         |  13 +-
+ drivers/hwmon/pmbus/xdpe152c4.c         |  11 +-
+ drivers/hwmon/pmbus/xdpe1a2g7b.c        |   7 +-
+ drivers/hwmon/pmbus/zl6100.c            |  89 ++++--
+ drivers/hwmon/powerz.c                  |   1 -
+ drivers/hwmon/powr1220.c                |  10 +-
+ drivers/hwmon/prom21-xhci.c             |   2 +-
+ drivers/hwmon/pt5161l.c                 |  10 +-
+ drivers/hwmon/pwm-fan.c                 |   4 +-
+ drivers/hwmon/raspberrypi-pmic-hwmon.c  |   2 +-
+ drivers/hwmon/scmi-hwmon.c              |   7 +-
+ drivers/hwmon/scpi-hwmon.c              |  11 +-
+ drivers/hwmon/sg2042-mcu.c              |   2 +-
+ drivers/hwmon/sht15.c                   |   2 +-
+ drivers/hwmon/sht3x.c                   |  23 +-
+ drivers/hwmon/sht4x.c                   |  18 +-
+ drivers/hwmon/shtc1.c                   |  13 +-
+ drivers/hwmon/simatic-ipc-ec-sensors.c  |   7 +-
+ drivers/hwmon/sis5595.c                 |   1 -
+ drivers/hwmon/sl28cpld-hwmon.c          |   2 +-
+ drivers/hwmon/sparx5-temp.c             |   2 +-
+ drivers/hwmon/spd5118.c                 |   2 +-
+ drivers/hwmon/starfive-pwm-fan.c        |   2 +-
+ drivers/hwmon/stts751.c                 |   9 +-
+ drivers/hwmon/surface_fan.c             |   2 +-
+ drivers/hwmon/surface_temp.c            |   2 +-
+ drivers/hwmon/tc654.c                   |   1 -
+ drivers/hwmon/thmc50.c                  |   9 +-
+ drivers/hwmon/tmp102.c                  |   2 +-
+ drivers/hwmon/tmp103.c                  |   6 +-
+ drivers/hwmon/tmp108.c                  |  28 +-
+ drivers/hwmon/tmp401.c                  |  37 ++-
+ drivers/hwmon/tmp421.c                  |  37 ++-
+ drivers/hwmon/tmp464.c                  |  19 +-
+ drivers/hwmon/tmp513.c                  |  18 +-
+ drivers/hwmon/tps23861.c                |   8 +-
+ drivers/hwmon/tsc1641.c                 |   6 +-
+ drivers/hwmon/ultra45_env.c             |   2 +-
+ drivers/hwmon/vt8231.c                  |   1 -
+ drivers/hwmon/w83773g.c                 |   9 +-
+ drivers/hwmon/w83781d.c                 |  19 +-
+ drivers/hwmon/w83795.c                  |   9 +-
+ drivers/hwmon/xgene-hwmon.c             |   4 +-
+ 233 files changed, 2790 insertions(+), 1354 deletions(-)
 
-In practice we can only use two 32-bit values for any portable
-extensions. In theory we could use a 'long' or a pointer.
 
->>> @@ -25,25 +29,34 @@
->>>   
->>>   struct msqid64_ds {
->>>   	struct ipc64_perm msg_perm;
->>> -#if __BITS_PER_LONG == 64
->>> -	long		 msg_stime;	/* last msgsnd time */
->>> -	long		 msg_rtime;	/* last msgrcv time */
->>> -	long		 msg_ctime;	/* last change time */
->>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
->>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
->>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
->>> +	__kernel_long_t msg_ctime;	/* last change time */
->> 
->> Any idea why those are signed?
->
-> No idea. Seems historic.
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+-- 
+2.53.0
 
-The reason is that time_t is signed.
-
-    Arnd
 
