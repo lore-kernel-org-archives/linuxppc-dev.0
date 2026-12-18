@@ -1,96 +1,103 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DE9606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 10:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762D7606A331
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 11:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OUBURqDt
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CSWcyRqb
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrPjV22t8z3bjb;
-	Fri, 18 Dec 2026 21:56:46 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797591406;
-	cv=none; b=RPASPdsj7xfkMozXQv7klFccwjEuXr9bOwgke8MzqaTfueff9S1yrj3cb4Z3M5sEGrT/PgyD+yOBvOn8QlcUwKh/rrFdkGcbNYTA//Cj0pThhddzI9Q7onk1c6r51XHk80frslgIwzYOmSvgXrK3MlQNWyjsV1NjuRsD/15gkfIziFJ4WCXqmf87jwyMZmRcuTwM7mXnTLgRLLVnXAWNDq/MjO9FEW4hk8bsHuPP11dCM7yH0/pmiU+NIp7XcrXFTkwmbdnxf1X1W/DPx9s3e1Vp8ccDFQ+Z76+OyrF9T1KEG99sKpMNT8l2Te3It8/j+LZCOi/Q7VytQHxNxsMb4w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrQPc6H9gz3bqZ;
+	Fri, 18 Dec 2026 22:28:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::634"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797553301;
+	cv=none; b=MsBjzVP0+aKqaRi5AYqEjzz+OJDTaCRVwhbCERUCPivRWo7W9qXhYeGRiK0n0wCgYjzz80XlIljupWqJPX73+U6VvPUfdP1+6wZmJI+R4jebWc7BOrGMl3gS7VDUVJKIk1cnTNUfAs+r1T2MJpah/8KgkTTobd0MX4/V9RIoM52SHVnzP7K36TfLNdcGDj3i7wTkWD41hhm5WFGNH3HDt9nHDqhKuVGE0BPV8fJdOXT0dbnc0bU9I9RLJ6Yq0ShSEDxd3q4N3MM2vbzDPu86uFSjF/D3axrM2Rpfx6Mqk0d9JtIQveS4EDMT4LTkab9xjkCRZXMCwbihlyVWG2Q2AA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797591406; c=relaxed/relaxed;
-	bh=TFUUboHLSyVY2xeKIE/b4D3yEfKp3IR4CZTVMM67wCk=;
+	t=1797553301; c=relaxed/relaxed;
+	bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=aB9VzXiN8cltp1RgsTyRrweXW2NlFrwh16/7FMsy4TlUexW25/UtVy40zehQoMYcI4s5Y+3B5Td9iWyNAachm7z35qkwvLN14NkQtA50LzDk0uSIIyKHB0IDlnY0MGTCG1cRu9SbQzBe3YXm9jyW10gmH/vgH1Uv3wv89S0G1BFwepoK0GvZYPvHle2JkQptlR0Vphe3ShcHDEkFSUrnIVaJqgOLPBTUEDhWiZl3sWz4Bf1Mo660YatqW1ZP1tSN4RlLkvPEqoSwDg8VvERWN+dmJLPNCUa37fd0m2PmdzUs/TP714fcTlOE41HzVRf97wVscX/XNvOitsVsHCHV5Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com; dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OUBURqDt; dkim-atps=neutral; spf=pass (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=yeoreum.yun@arm.com; receiver=lists.ozlabs.org) smtp.mailfrom=arm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arm.com
+	 Content-Type:Content-Disposition:In-Reply-To; b=aTg+si9KV4Ag8nfg3zu8o5Va+STI8YBoizn55OPqoRz41G0V5XmHXRZkESHvkExYlbwVoKxWwpfiqdhflVJgByRjJwROJCKJTkoPGFaqAzN4CQnwaHSEJxHWNtX51guOBxEKQKVSErZ0ePYpIDIdJGjFY/DNAFNIuEuNiExmc4kF/8oh5SuQUfgs8U/JxJIAYPM8nnKCh9QyHnRWo7uZGe8yNTfSbv/XAkxDOBiFygqev5Y4xjTqMLMkaNFvlfOfL7T1LwCUS3cAZupaYEAcRwfy/9LFETuDiGbrJYRUlqLDyqJDqpco+Aw3yCLLJyf6Xeik8ZbH70qfi06u6HL+Xg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CSWcyRqb; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::634; helo=mail-pl1-x634.google.com; envelope-from=vipinsh@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OUBURqDt;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CSWcyRqb;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arm.com (client-ip=217.140.110.172; helo=foss.arm.com; envelope-from=yeoreum.yun@arm.com; receiver=lists.ozlabs.org)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrPjT34Mrz3bcf
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 21:56:45 +1100 (AEDT)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 682371AC1;
-	Fri, 18 Dec 2026 02:56:11 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7F0983F86F;
-	Fri, 18 Dec 2026 02:56:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797591374; bh=uQ6XGx0VCZsN5EVsjrgRcePz7VjdXeVa41V57q/+VY4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OUBURqDtYfQSGnjQwHvGju52leZHYVcpa+nV1DICNjoZxIIQJuSEfj3MdunhZjhzn
-	 XTm/gsWlAOWTHZwdxEoqodkjQl1OmqufO9FRZiiisgaDuhCAUc6o5gIiIU+fUA4vps
-	 pwXjzxEbyLJ2NPfoh+lytDESHzs3yQVnFrihPpyQ=
-Date: Fri, 18 Dec 2026 10:56:02 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>,
-	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Roman Kisel <romank@linux.microsoft.com>,
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
-	Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, Chris Mason <mason@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 11/28] mm/gup: don't treat truncated folios as
- non-secretmem in GUP-fast
-Message-ID: <ayURQvZbirqoPWr-@e129823.arm.com>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::634; helo=mail-pl1-x634.google.com; envelope-from=vipinsh@google.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x634.google.com (mail-pl1-x634.google.com [IPv6:2607:f8b0:4864:20::634])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jr7ch1Hfwz2yfN
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 11:21:39 +1100 (AEDT)
+Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f146d5607aso36235ad.0
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 16:21:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797553297; x=1798158097; darn=lists.ozlabs.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
+        b=CSWcyRqbxZXrx1x83RmAcXuKLgDE+yj0ZaoFOi64+cnqVk4DhDMIL095i9xAC/i3nB
+         ODB90A/r/9g4kOrkk9SaEI4xt7UFVsCoysyKy8NjudDj9snt4HkUUG+Sycs8OiMSzBzP
+         a1vv7rtAoYM6e7dNmiZXo9tMTX4TenH7FYroWk6Lp48NnLDQDlelspPu6t4Xl2tlvE6W
+         jqTCrvjSbrEH65OXE2ehAeyFew4yCBfWTpHIQc7BB82g1WfaV3VGaBUtbmoE0egbhAS0
+         F5rKwORTg6Ggj2tjfOCh1gPrSO7JmXkXe9JzNe9H3ufno7AiXRh38PkQgFfdVbCj2QC/
+         ZCJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797553297; x=1798158097;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
+        b=LaPyK3QPtHC9BFJQ+bS8RZVhSpisKV5o0mqJ3p4ZZtGFqaDM30Kba7c3X542/UVrKw
+         YHCiz/8GG9dB198X0/eDoLtQ60X+ySoj4NxfWML4J/W4ucgoRCCmdHVcAoVSK4B7g7ye
+         IOxUI+j0Fu1Gy8KOqoeQfsBfozMZk9OXASSVadlY3SWFuKSAeEk8dKgv+lb7HJ1K7lhV
+         aPBRNnF8KYP7CGmPw85+FJ+OcFhoPquseI92HCDkM5GnkenUphBZhoJRd9u8FNs02pQ9
+         VRu332RnqFNRSo1vtsaoZu/VP7wkknZsATq8HQRkZPslfEjkb8KAb2eUg3RGNz0atEDl
+         rL4A==
+X-Forwarded-Encrypted: i=1; AL+hErHt/7c2dskvaJJmg+1G1RYJ5JVPfpwrNhsvybAMCkDNh6gZzqA+w/rkWr2xw0Z7oMJ6smGSdcclFQ77JAQ=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHV+enpfljihGC4HPh/OjDtRsOVA2dd+hHJESwQGFphoXHJl3eC
+	U3BwI3w0wQjlu81d0QAvybxq77JQKoSFhA04NC4O0B+BJ8AgOyhvGtZl77vw2dWkBQ==
+X-Gm-Gg: AZFdTZcL5xCpv3P+ljL9KZyhBBGr6sih535X59fuozmBJdZ8FVgq8lGW5y+hyoUpOUy
+	iPYHn/yG6ZOhiP5AoH6fIq9o5haHWGTGcZaO3HzqFyd+bRnOFPqv7xB8glu9WrW/N5LCcwwE/bt
+	CeNCXLwXfKWGBGZirG0g/GUAeVdD9Cq9MuZR7SLZXmZmDbGf7ZLOOpbRdrkmQMR7s61tUA6EaMf
+	rwnLCMpxNi4vemcZTiIu31AvJ280sldIqUhFZujjy7ija2vid50DKqUi3/XUhUBOI38j1dOlOXR
+	J9ba4EA3PCMFwfQQL1XdeMidYSAtMoW8/r7q+x6nxJY6TlBeq2uOXo8uPcIOg6BU36gJPV0L1AC
+	BUuLKr9eFAKW0HakOnRzq/ZibmJ8LpYU/PDrloe9Xe0I4D5hUkPYYfieUycn+qiBwbTMgNVprn/
+	cVJ4e4Qpbk3VEh9w/oiY4esK9EcJy1KDtDM1qTzKpw6nTiSU0ODkliCzP442fTOuVTZIUBaaYvA
+	IS/n3kcehiP9sW4LeB4s7jdgIZZjSosCqXxl8aQZbsMNNcwug3oQKBXvetEsnu4eCjlFeKEybqZ
+	m8tt2pPxLQpbV59IkpnRI498ohXJxuE3u2pTEUgmaYAkGFIAgGb+iZ/zMp6X0EzWxrzkc15rj03
+	DWNsYpBxnG338
+X-Received: by 2002:a17:903:38c5:b0:2f1:b890:506e with SMTP id d9443c01a7336-2f56cffab20mr249065ad.21.1797553296242;
+        Thu, 17 Dec 2026 16:21:36 -0800 (PST)
+Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893b2baasm853756a91.1.2026.12.17.16.21.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 16:21:35 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:21:30 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
+	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: Re: [PATCH v3 01/20] scsi: stex: Don't use
+ pci_dev.saved_config_space as a scratch buffer
+Message-ID: <20261218001952.GA3725165.vipinsh@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+ <20261215215406.985352-2-dmatlack@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -106,81 +113,69 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+In-Reply-To: <20261215215406.985352-2-dmatlack@google.com>
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-LGTM.
-
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-
-On Wed, Dec 16, 2026 at 09:03:11PM +0100, David Hildenbrand (Arm) wrote:
-> GUP-fast must not grab secretmem folios, as they do not have a direct map.
-> Since commit c494788faffe ("mm/gup: fix GUP-fast fallback for
-> NULL-mapping order-0 folios"), gup_fast_folio_allowed() treats a small
-> folio without a mapping as not being secretmem, assuming that secretmem
-> folios always have a mapping.
+On Tue, Dec 15, 2026 at 09:53:47PM +0000, David Matlack wrote:
+> Save the configuration space header in a local buffer around the
+> secondary bus reset in stex_hard_reset(), instead of in
+> pci_dev.saved_config_space.
 > 
-> However, truncation clears folio->mapping while GUP-fast might already
-> hold a folio reference, and secretmem only restores the direct map
-> afterwards, in ->free_folio(). Consequently, GUP-fast can return a
-> secretmem page that is not in the direct map, and the kernel can oops
-> when accessing it. This only triggers if IPIs during TLB flush do not sync
-> with GUP-fast.
+> saved_config_space holds the header that the PCI core saved with
+> pci_save_state() and restores with pci_restore_state().
+> stex_hard_reset() only needs somewhere to keep the header while the bus
+> is reset, but borrowing saved_config_space overwrites the PCI core's
+> saved copy and ties the driver to a field that the PCI core is about to
+> replace.
 > 
-> Let's fix it by detecting concurrent unmapping+truncation by looking at
-> the folio mapcount: if the folio is now unmapped, we must reject GUP-fast
-> and fall back to the slow path.
+> The device sees the same configuration accesses as before.
 > 
-> This has low urgency, as the race window is tiny. Still CC stable, as
-> unprivileged users can trigger it and it is easy to backport.
-> 
-> Fixes: c494788faffe ("mm/gup: fix GUP-fast fallback for NULL-mapping order-0 folios")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: David Matlack <dmatlack@google.com>
 > ---
->  mm/gup.c | 15 +++++++++------
->  1 file changed, 9 insertions(+), 6 deletions(-)
+>  drivers/scsi/stex.c | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
 > 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index 86a9447d3ca91..b3a914ff041f0 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -2922,13 +2922,16 @@ static bool gup_fast_folio_allowed(struct folio *folio, unsigned int flags)
->  	 * determine whether the folio is file-backed, so a long-term writable
->  	 * pin must fall back to the slow path.
->  	 *
-> -	 * Otherwise, a NULL mapping proves this is not a secretmem folio
-> -	 * (secretmem folios always have a valid mapping to the secretmem
-> -	 * inode's address_space), so in that case, we can continue with the
-> -	 * fast path.
-> +	 * Otherwise, a folio that is still mapped cannot be a secretmem folio,
-> +	 * as truncation unmaps folios before clearing their mapping.
->  	 */
-> -	if (!mapping)
-> -		return !reject_file_backed;
-> +	if (!mapping) {
-> +		if (reject_file_backed)
-> +			return false;
-> +		/* Pairs with the fully-ordered atomic in __folio_remove_rmap(). */
-> +		smp_rmb();
-> +		return folio_mapped(folio);
-> +	}
+> diff --git a/drivers/scsi/stex.c b/drivers/scsi/stex.c
+> index d4899816f7dc..7f14eeab6d18 100644
+> --- a/drivers/scsi/stex.c
+> +++ b/drivers/scsi/stex.c
+> @@ -1306,14 +1306,14 @@ static int stex_abort(struct scsi_cmnd *cmd)
 >  
->  	/* Anonymous folios pose no problem. */
->  	mapping_flags = (unsigned long)mapping & FOLIO_MAPPING_FLAGS;
-> 
-> -- 
-> 2.56.1
-> 
-> 
+>  static void stex_hard_reset(struct st_hba *hba)
+>  {
+> +	u32 config[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
+>  	struct pci_bus *bus;
+>  	int i;
+>  	u16 pci_cmd;
+>  	u8 pci_bctl;
+>  
+> -	for (i = 0; i < 16; i++)
+> -		pci_read_config_dword(hba->pdev, i * 4,
+> -			&hba->pdev->saved_config_space[i]);
+> +	for (i = 0; i < ARRAY_SIZE(config); i++)
+> +		pci_read_config_dword(hba->pdev, i * 4, &config[i]);
+>  
+>  	/* Reset secondary bus. Our controller(MU/ATU) is the only device on
+>  	   secondary bus. Consult Intel 80331/3 developer's manual for detail */
+> @@ -1338,9 +1338,8 @@ static void stex_hard_reset(struct st_hba *hba)
+>  	}
+>  
+>  	ssleep(5);
+> -	for (i = 0; i < 16; i++)
+> -		pci_write_config_dword(hba->pdev, i * 4,
+> -			hba->pdev->saved_config_space[i]);
+> +	for (i = 0; i < ARRAY_SIZE(config); i++)
+> +		pci_write_config_dword(hba->pdev, i * 4, config[i]);
+>  }
+>  
+>  static int stex_yos_reset(struct st_hba *hba)
 
--- 
-Sincerely,
-Yeoreum Yun
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
+
 
