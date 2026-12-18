@@ -2,80 +2,104 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9C8606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 14:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAD6606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WkjZgK36
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrVv93dVXz3c03;
-	Sat, 19 Dec 2026 01:50:29 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c201::6" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797605429;
-	cv=pass; b=Zh160sRic+nxmu2R3p6/066DpxYVTYHayl0vk7KIXSK7thktCVdZdMiHhyuKJ30Qcv6lYnmPThFl6Bp8OMm4MT9PEuvQ97+MSv0lbHrAMJTZlgJM38oLJQ5ninVWZ3E/w7NL1jSQ89H2amllj6GJNGZ+y1lVA3f1OOXxTcGBp8gSBbCfbm2KfCpOu+yPRVGW/9Ayf/9ZU309J3GN7vsYCAAsEHPb2pcQZ3V2/cLfCs7+fN3/WIAIBo/zgGNOqGLXBblGavaWDRgrAleBzThCo9eH/QJIizKEaq6AI33IN+RF2S3Tz90ucQachPW17/MdeI6JB6jri5IOnfXAy31H4A==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797605429; c=relaxed/relaxed;
-	bh=OJySb7XtOlf6h9vfH9kDRAlARIH620d47PPG856/hVI=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:Content-Type:
-	 Content-Disposition:In-Reply-To:MIME-Version; b=W/Z9o3NsgJ4QjWmP3Lxlz/oXD6Lofzyys74mzX2kI1Bu9/N2YL9KBkq4JwEnKIElZSqZFm3XH9MHRrV4NP0VmPDD638cgZE3iYBAtiEfrW6DqQ+2jIuc9pVB5XLKeNBJisjJuTaXKAagz/kyFnjQOR8HfxqLPSYDn1nf22+6zhnKQRBlaIjDvHi+J5CIFOuMRbzKue+E9j5ld37HyYw9ZaMo2nY2dyMAxKzhJOz/IdAXunjf115gPoezVXkZkPDuROGuSw/WatcvH4QZ9uhGPnr8viUGS7roHXghohOCNSypT3kedxg/hoQNvxIde+DivZo2UamGyF5qK3DS0FZCHA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=nxp.com; dkim=pass (2048-bit key; unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WkjZgK36; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c201::6; helo=am0pr02cu008.outbound.protection.outlook.com; envelope-from=ioana.ciornei@nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=nxp.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrWCH5w2xz30V6;
+	Sat, 19 Dec 2026 02:04:27 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=103.168.172.146
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797606267;
+	cv=none; b=VfexM9oRwq5OlxqyQ146PeL5Z/OKHjC9DJotSLAxqhvaVkcfDm885bsAjLDGdztB8gc69p1URzyYXQ1FH6iRhckQN0ZUwVNh0rL0ry3xQwhonQuFTc8U6aBlCBFxDvTN6wPv6fWG1ul63K/UblP3OnsDEDAgXoxRuUsQWSy7buawdkCecGPmtRqsnK+pU3++5u0aHMdofKL0VKqgPGE5UKfVwj94xVO5liBZ7vAb2MVYw31qf5O8e4yngdwAvP7WEM8aDWQ9SiZHVyIoOkRtgE6L4E6USAO06O5wcSkiC8FvAVBGzLqfZmOQVeb5UB20beWReqhxqXkgSLdXPYtILg==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797606267; c=relaxed/relaxed;
+	bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=;
+	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type; b=dsXZ73k9vaVYwM2RUeJwMhA41UDJ9/NDHyXhXUftZD7BDAuHySKw8mXfzmudb5xAmcnf+5j0+/u1EQ3R0kb7yNdEztcnce3TuPUILXQdxCTGM653GBwSTuvxA+srbIqReF/6FWRBUE0HKpMPJBSSmCTfNNFjwLohB+NjIYkFQ+djyAssQgNqPpmMyXO0IVDxGRerZqEx4qGh3CZ2e6dPGSCt7LL0bxW+j1uhOtI8Z7NMvtjaZfUlI9kVbzy30pDtlT8vfJvWkvN0rRpzY0ArwMxjEyzqL597dMLEChcIaE3Mwl87SMTDAX8FxPFQEAhfKsycrBjgdu6DDK9rh4/gJA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de; dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn; dkim-atps=neutral; spf=pass (client-ip=103.168.172.146; helo=fout-a3-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org) smtp.mailfrom=arndb.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WkjZgK36;
+	dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm;
+	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=nxp.com (client-ip=2a01:111:f403:c201::6; helo=am0pr02cu008.outbound.protection.outlook.com; envelope-from=ioana.ciornei@nxp.com; receiver=lists.ozlabs.org)
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazlp170130006.outbound.protection.outlook.com [IPv6:2a01:111:f403:c201::6])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arndb.de (client-ip=103.168.172.146; helo=fout-a3-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org)
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrVv76h4Lz3byt
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 01:50:27 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ywiYLO42dfBzjKHfHhhuieZasrA8/lJY9ih7K/s5HnkjAZ/KVxFD0mr9sKGbkgmacY1xjPxBMGpT8UOEpkluoe4WDDxaFLr74VtKsZ8WaQl9E29WudpHkQTVqer6iiMchNmdPUNkPmfKi3eMsXy2tKEGz3P/aQTvAam0WJZtmjFdWxkYj6nxjiEuB7nb4Avuhyj2qfqD2O2L7p45VQUZMxXHz+BSkapjwy6sij5GDSwDgWf0IfblalFTYTcgiKJvC8oZ611sfsk5V4KBzo/T+RIrF/HpAFuwGmz4dvnedunimg1td4oUjJfLOHRz1yOhw62ELKk06xXSQUmmSjX/aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OJySb7XtOlf6h9vfH9kDRAlARIH620d47PPG856/hVI=;
- b=YEP/U8jYgMW+Zn4DDg/CYbr9yYo7XtGEOvczIEXBQS7fnQufz9fMj4fAU7qiwedwIhUC5CByt70Ev0qJsptVTbbezUoxn/ihNw+dq+QUjN1P9k/IvYzu1zuD67WfmEX79wAw2bBxrLdMaOtHKh4Dr408+sOZ3Z3ePC135y2jr+k4f+SwS2nmb8CCYO6AGBRrwLuV7vuG8sizPMoCmVjD44sma2sEg5jS8twkbTmSLZFxjdwgdRDEQtP3adMjgcbJ+BTcKSwxTLgD9ZZebLdFZIcPIdRHCS08QeqDIuC/J9I+TQl+lIct3dH8FPTbeyG7ZLMMpZFn+cSvCdKIPGERHA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OJySb7XtOlf6h9vfH9kDRAlARIH620d47PPG856/hVI=;
- b=WkjZgK36eDh8XLM3019YnE7ICjv14SiPBXkO/shCDBV0YI0oKa4FTnZFp4EhckQ4tFCUyiFtz1MwouvGvlNIbdFkPvePgNvwHyY7zE1epb6i4KNpEyH/DlW2GRDHpekXVdyqyqeJYs9BK8IR1ZjvfuZdjuAFetbHiwjdpz9Hj8E6a1jDFig8CvRLJuINRg3EvhxW0Vkjp2VSBtVnUZ4kJVZX65XcW679UKHlCdyj0zLmrQPHGuBbZPBBDRjL2PEbDoymYdWsGLgDXV4G+UvKjaH6IQjh/ifzD5wbX3RAS92JfwltcOHOOp6NLZ4tC5N3m+wdLciTJlH7Eu2AZt7b7A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17) by OSKPR04MB11365.eurprd04.prod.outlook.com with HTTP
- via P2P; Fri, 18 Dec 2026 14:50:10 +0000
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8]) by MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 14:50:10 +0000
-Date: Fri, 18 Dec 2026 16:50:05 +0200
-From: Ioana Ciornei <ioana.ciornei@nxp.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Lee Jones <lee@kernel.org>, Minghuan Lian <minghuan.Lian@nxp.com>, 
-	Mingkai Hu <mingkai.hu@nxp.com>, Roy Zang <roy.zang@nxp.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Krzysztof =?utf-8?B?V2lsY3p5xIbChHNraQ==?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
-	Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	imx@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 07/12] PCI: layerscape: Read populated phandle argument
- instead of uninitialised stack slot
-Message-ID: <bfmuns2vxe3k4iyv7lpvjz2grw3qhouxt2c5eh3wyakz5udeia@zvf4lji4qvmi>
-References: <20261211162734.32596-1-lee@kernel.org>
- <20261211162734.32596-8-lee@kernel.org>
- <axw5eu4o-nfuhqfp@SMW015318>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axw5eu4o-nfuhqfp@SMW015318>
-X-ClientProxiedBy: FR2P281CA0106.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:9c::18) To MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrWCF24Vwz30NF
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 02:04:23 +1100 (AEDT)
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 54B69EC01E5
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 10:04:20 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:04:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797606255;
+	 x=1797692655; bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=; b=
+	p14bbBqmvcRwlbO1w+7ngdKh0r9s0QbmGGEnwxPjhTeXcNExM+pkTga7rmMxWwn6
+	AImywfk2MWhG5AwUcqb7w//gaFTZLDxFTCiEVeZDR/gm6v08S4IaA4fZ7COabEPD
+	DiVrfypS6hzgLd8oURh279Ys8jv1hiKlMtcFlLAa0myp730ZqpJ5wVdItPL4JmdB
+	XxVDckcSfs2fipVegM0XEHK1Fx7WhsTK83SI0MNjQ7K4CFWIN7uiQlH2BgvBQO1q
+	KX6jRg+7MUbgDsIB8hjnDaKajGubJTlY63wUZVNc/2y5deNTQpIPNdQ+5JB9tYC0
+	W5PgGSvNX7ojEt/KNnfH+w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606255; x=
+	1797692655; bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=; b=v
+	c0lUcmnZc3frwAFfnLvVjnHy7tM/jShuQVl1O7NGL23nAogKbtNMoxV5R+bXZbQH
+	/3Hqv9+Vb5Vxqm0FkcezIJKk5pHfdobohK5zXSSlywIbTmKikrkN7lsiSt1P2Ugp
+	FyTEpoTcmqZkJMDvpXPKhSUXtX+meedjfJlKNUOgJNAvNo3lzsTJzr5a6MFgcVdg
+	K3iEIH3AwuazUCTFANzVJhQ3Fdd5V0wJ+1B3xb+rFC7FvcNYIgHKOckN/9MPGp0E
+	k+auddSfhNJHK4sQJvcxztMB2YfWPvk8QvOcj6Y7P/FC1s2wDCPQ0op7e4C0L7KI
+	MEr0Pq4FSwEvr+jB204tg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797606255; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
+	s=fm3:rsa-sha256:bp2D7RsrgH3ZTmntdOZ2OCZ2d2uTpdwcvw6yUMNqA3dETtr
+	XGQj/kvgm7KWej0P9zjSxap5uyR2Ie8k3sY2nTG8Fn1vt4EDQ3RXR5xNDzw09uBh
+	UHvWM13oJYtHrspiYL4tSohEAyrVs1MABB4owxsn4u3hZfAO7CEtcSEn3LiaQvvd
+	XLIVnkDDiUTRhwrzGM0yGcLVI70M004LO3XpQu1QO30BhdLuIUnL8PZ2b+Y/ygTj
+	MM5ryuZSNAim0yOp1C11RsEiHe6v62ONGjtExU4qyNZfuntlUGJ4lAzPv5FjFty8
+	ZJyGm5BKpREUhZrD9NfZWis6Xeztz3Wv/JERZcw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:PhjbxtgzDfscByoih8HJr5gxT44+pHNrQQ5LJnSB1uE=:HnAOA78WTR7KvbCMQSj6FTusEU6jSEJxNeKFMZ5Xw/4=;
+X-ME-Sender: <xms:aksla_ay0WNulQelTSHVKnqqwFK39HNwbZ4Ui7VQ5NMQRJt2eCZAfw>
+    <xme:aksla5MKaREI0d2A4wXooON3QoOgWIoYQQoaBfztQsfB3Kt-wtNZWxUQAvBdfiMIu
+    zluUJ8ajSXz7AfOhmyeRv01SShA9irdVCPjwJmHkAM6b0Er6UvUMQ>
+X-ME-Proxy-Cause: dmFkZTFe6+6aMgqEOs1jv6Lhk8aH8HoAGNypgejONzS974I1keG82ZDeJNj1FaHZFkq6Ed
+    Lsi7UM7lPiQaZYk/XlgwpQL+qUQnnYijJ1DvL8uAXxRN5TaUqTnvVLg1KNFP+E7BOzH/wz
+    WAB+3xfnW3Jfic64a7DkvUxgLaockOpsvdJ8LGJaUleCHv9PSb+F2hWQvfyOTo8PprCqdh
+    ymiN/CACc4OBflOQhiHsxJ1gSx4ntEw7VsLo2gvgH7DzeE4D1kNaLemXIlGTyiQ/p73DCs
+    VEDefwL3RAQsBwtqLehcq58r8wOAj4XGvughlmPduBN/DxTuaFnIhYkDnlWYaedAd222OO
+    X6CNmfbhxnqzfB0P9KNXPQ4Ar/6Y6ry+Onz8+dC3g1/dWJOx4SeeOyilXz1xuzgwpDHVgk
+    qMvdkz1Zfz4v2d4dhkfwT6rNyw7f2zf5ZFF8u7ZU/U/LSDn3katZ+656tkf6uoawTUvLZ8
+    jxtqHoPfONQfS81at2X2yBwiHjMgQserIiDxnUqN4YO+2q0Jyu6m0uGF3UOv4GucAnP7Pl
+    B92iQL3nbPQ9InBoIUEXqfBwGwnBpxQ6R8R4PCoHsQZZDj5aSZRHHYHMFBOFJtIv8FmJaL
+    YfR9gVt3T6qhxrXgNdLmF9Tn+xDsV2Z0qEkcAiM11uqpGVj/g3cJauxET+ew
+X-ME-Proxy: <xmx:bUsla5Gs0iZm7fEMXPTboEJKrJA12tyTnTFb9zxhbn5FjTsgwvGMrg>
+    <xmx:bUsla83974ElCID9UGhGs-ZDbOl_L1SN91G0m0_odRAu72_gPUjdlA>
+    <xmx:bUslax9aLSY4uGxE4uHiVJS_edixsY3ri9LMMPIGBI4taVu9O70jCA>
+    <xmx:bUsla_GEQci1Bxrmi7zGpNJL2Oe_JZ473EYL8PvR9OYNV0_Qxp5XIg>
+    <xmx:b0slaxiMS7ixnr1zmKDRSF1C2FEAPQA9voxNrJgijtR1ieNInYLpvUwz>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8386B32A009C; Fri, 18 Dec 2026 10:04:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -89,100 +113,115 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB019273:EE_|OSKPR04MB11365:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b9eae040-0651-4c5d-adfc-5310d4ec7abd
-request-id: eb6249bd-21f0-4935-2ef8-08df5d1636e8
-X-MS-Office365-Filtering-Correlation-Id: eb6249bd-21f0-4935-2ef8-08df5d1636e8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|366016|19092799006|18002099003|22082099003|10067099003|261026121527099003|261009223027099003|261021121427099003|261102123227099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	iuqdqYBGJ48+760pNVidd9AJgT5Tg0dxv7xIdCIv5OaW6BdAWQxMFtdstMTtIU3DhqiDfwOiFXUSI3bgSWaCOGgrAeotcbE6uYf4U6yjRwq66L7hnb+GSncnYC4jKCSbinQVULsNiBSoN8R6G4Tb2V5lYHE0n8ufLFbCKvkdrOwjxzBlMrGCESEzLpX0hAvzLHWuyCEVsnmJKwmgu/b3I6ghTvHnAEesBWOixVu8ucQJa4d/5xkRJ5rO7eXJ2UF7gj6rfBcsg4yExrMCZ7gGT9gzFUpSN28joxVKeqFLDz5/rh/x3FuiJmR1eqc8UpNqm5TFpPv7BP88RpAvPtRnuWBN6xKkjF3lU5UzjTguOrAP9T5SxIxBtquLbmcCipyabINjfJjAsGs8Jg0pbMMTB1Zzo7VLq8JXLDdg+z1/FbgjXyQv1Sq2kJkXM53owzIYNYF8vbw7hpsVEw6Y93Hl9YNSiWzrj4DA0nV5OJXoLcoeb8ObWLKQdsVDQh04NDIDadAybgidaH8l9TJ0k9RaQVisUamd51Vz1azobDY97q74B/5Lxm8TRIRYMxOWd/2/O4O+J78JrPQX80i/KXRB3kQ13GBhuvUON4sXMLo3X4sfrd4oD0/eoND9j51dLX6w1y4uCGK00zsyRXE3ExokBThtwYTdtheQyehK/q04F5U=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261026121527099003)(261009223027099003)(261021121427099003)(261102123227099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rRt2MiiiXGamyMW33zp7vD50YRtlnfsJKT1BbhubZCtqzFHGi+LdzDLTGW74?=
- =?us-ascii?Q?kXIBJ+o+/DBJLDMool0OVcl0HR0hLrMLOelKoFYf+2UIt2114l1rh37qyXTv?=
- =?us-ascii?Q?tH9pAioibBsLYBx/N40TJLnnbZsoPFyJgyCMJAWd5ldnhpOksgcPVTRM7OK2?=
- =?us-ascii?Q?KGhULszqhMPCnhCu4EFqW3/g1fKBKWTRZMtqqP5Ml0JI3gJWcnEc9MjfIKrr?=
- =?us-ascii?Q?AKjUENXqjx5p+sNqTo2dhYdoTJfXZKQmWWvprwtky72B9JO3DAJOgMJwhF5u?=
- =?us-ascii?Q?IFO3MzB2kYfkJjObKMSzejpE6Gyr8s8AwKqd54WtMEm5l/W2Wt+a7ACEFkYr?=
- =?us-ascii?Q?Z3FNaMxa8zpxNUtidhqsNoh709kd4XDqlEnH9cNSmrY80qLZkKOpwyqvkhCc?=
- =?us-ascii?Q?3FF02HxovRc107l94eEx+fzOEXtOwCRbckrd1VfKL3yUt16POnQUpkDbQaXb?=
- =?us-ascii?Q?5qp8pj06xuYzIw4DxP7IHbcz2vNg96JlNKy1Ux3unqATt7hhH7g2CBZKbuza?=
- =?us-ascii?Q?fd6vItU5Lsah0U5Z5Z/9uZHoOCEv8FE8GpnqFYm/2cHMvmhlI8AVRWXuieRW?=
- =?us-ascii?Q?QThis+98xZCdxugGJp4Sk2dE9Zs0Y/RQE2GL6PtyuEdMA7LySSe5fwgpX6KJ?=
- =?us-ascii?Q?ZLLXGmHdnajJRpru1OLj2WiLlVc4VTeug6urrHXFavyHDpgyfocDYmCp//IF?=
- =?us-ascii?Q?UvzDSWcNd+StyAiqMgq1gMfbckFG2DWo/v2WAzhGn2FREShmS1pVuiCmGCzc?=
- =?us-ascii?Q?hkipenFGURx5K13aJZgP3p9hrBRqctTgP98P9akD0LXD/i54DoMaDZuqDdNI?=
- =?us-ascii?Q?75Vtn6gyiH78DbVMOGr+McppWcTdNP1jx57OKkynMD8NtjN6pandHGi37URc?=
- =?us-ascii?Q?DUKMcQN17eDkPtEFU5z0vQIltGpV34Fv5p2rIOMVm2hNkDyGirT/h6PUS4Yr?=
- =?us-ascii?Q?O18cSwS5TOk/2qSmKr71I/IfkXWykDHs63rIGm2rs+GU5s0Sb/6ns4or3Gel?=
- =?us-ascii?Q?/VwmffUjIJNLj5m+R65JhCe0QaBGUHxzyjc5q/eK9bfiZxZ4HzmeUK0dLMdN?=
- =?us-ascii?Q?sdT0/47WcrAOa4ljDbFKlWO+h/4X6z328821rPADawMu+V1zC5o+rQFL3m4R?=
- =?us-ascii?Q?CUTFfoYXvp9EqkL9PEqbvMgMiBKpwBfbu4KrkV3530h1Ox3zpMN5Ny6Ymav/?=
- =?us-ascii?Q?w5W8dXCEV5dMNYhOrqaho1xkc/w6KK2do8dg1CyrK0kLgbOFe5Z/pL3HUvTG?=
- =?us-ascii?Q?1VSnfxdWGU6Jd5ILtr4wEWNQHJNVVW3qYCje/AeYb6UnrtjjrTWoHguILv/z?=
- =?us-ascii?Q?EZJ1ywfLHARmOL6PbfiN2cyITNKT3GZAm6752Elj5HE9W1x0sFmxjA2mcEeD?=
- =?us-ascii?Q?sjkh/ZTdQ0dbhjVhBDvTEqgMJT7w8SbzYinU45sp3wHk5MXvlWtnNPAlS9Ug?=
- =?us-ascii?Q?feaq1AaJSOEm4myvhZd5m0iLNkur13J9bMAKkR4SpuF7VdRBmHAj3QPyrCjQ?=
- =?us-ascii?Q?a/TtgItIS4koZIgktZvtBgO1fKiUyk8wGZl5wONmeK/4OZuN7IAs38J1ZWQq?=
- =?us-ascii?Q?1zDFXlJPDBkh5f8DGu11x6LEqpIr9eK/ENXPc+j17B5Mx520odRf5xGQWwI1?=
- =?us-ascii?Q?vO//R3XnSUuYDhr+bzZEzcEEOb9j5s/2WNo2FMimIIK7xaT3FIxWi8SsS464?=
- =?us-ascii?Q?ZjhEXW4ynPpBw5pGlF+OLkxhwWlIi3TwMJYnVl8pC0JM2HEmmlKcpyOzgUD1?=
- =?us-ascii?Q?aCmpektEtg=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb6249bd-21f0-4935-2ef8-08df5d1636e8
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB019273.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:50:10.2486
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WQJdJt+xXhMbPKnvXvDftcuuk/aiMpmwKVZnRFG2cBx1tON2261GYaEgTdhOfS5f3PDMFlvf7OMJIkvkeEopYA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR04MB11365
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-ThreadId: AYZaIUTNiTkk
+Date: Fri, 18 Dec 2026 16:03:50 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Helge Deller" <deller@gmx.de>,
+ "David Laight" <david.laight.linux@gmail.com>,
+ "Helge Deller" <deller@kernel.org>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, linux-mips@vger.kernel.org
+Cc: "Max Filippov" <jcmvbkbc@gmail.com>, linux-kernel@vger.kernel.org,
+ sparclinux@vger.kernel.org, "Chris Zankel" <chris@zankel.net>,
+ "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org,
+ "TAKANO Mitsuhiro" <takano32@gmail.com>,
+ =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+ "Andreas Schwab" <schwab@linux-m68k.org>
+Message-Id: <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
+In-Reply-To: <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
+References: <20261217203946.4540-1-deller@kernel.org>
+ <20261217203946.4540-2-deller@kernel.org> <20261218132811.70a09a6a@pumpkin>
+ <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
+Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:57:14AM -0600, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 04:26:16PM +0000, Lee Jones wrote:
-> > ls_pcie_probe() passes arg_count == 1 to
-> > syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-> > and then assigns pcie->index from the uninitialised stack element
-> > index[1].
-> >
-> > Replace u32 index[2] with a single u32 index and assign pcie->index
-> > from it.
-> 
-> Add Ioana, who do
-> 
-> commit 4c8c0ffd41d16cf08ccb0d3626beb54adfe5450a
-> Author: Ioana Ciornei <ioana.ciornei@nxp.com>
-> Date:   Thu Mar 27 17:19:49 2025 +0200
-> 
->     PCI: layerscape: Fix arg_count to syscon_regmap_lookup_by_phandle_args()
-> 
-> 
-> Ioana:
-> 	Do we lock use random value can work?
-> 
+On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
+> On 12/18/26 14:28, David Laight wrote:
+>> On Thu, 17 Dec 2026 21:39:40 +0100
+>> Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
+>> for the msg_time fields.
+>
+> It might be "clearer", but that would be very wrong.
+> __kernel_ulong_t resolves sometimes to "long long" (u64) even on a 32-bit
+> platform. x32 and MIPS n32 seem to be such platforms.
 
-Frank, the patch that you are referring to only partially fixed the
-issue, it seems. The problem as I was seeing it was that on LS1043A the
-driver didn't even probe successfully. Unfortunately, I didn't see the
-index issue that this patch is fixing since I didn't run any suspend
-scenarios (the only place it's being used).
+It's only x32, and that is probably going away in the next merge window.
+MIPS n32 has the normal 32-bit __kernel_{u,}long_t.
 
-And I don't think that there is a way in which a random stack value
-could work.
+Please just leave x32 out of the change, to make it easier to remove
+that later along with the other __kernel_ulong_t references, and
+that means you don't have to pretend that these fields can ever
+be accessed together on 32-bit architectures.
 
-Ioana
+Note that things are more complicated for shmbuf.h which only has 48-bit
+timestamps on mips32 and sembuf.h, which has 64-bit timestamps but
+has the upper bits out of sequence there.
+
+>> And/or test sizeof(__kernel_ulong_t) == 8 instead of __BITS_PER_LONG == 64.
+>
+> Not 100% sure. I kept the __BITS_PER_LONG because it was there before.
+
+You cannot use sizeof() checks in preprocessor conditionals, so __BITS_PER_LONG
+is the correct thing to check for. On new compilers, we could use the
+builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
+userspace toolchains.
+
+>>> + * Note that
+>>> + * - powerpc uses the high/low layout for both big-endian and little-endian
+>>> + *   userland
+>>> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
+>>> + *   __BITS_PER_LONG == 32
+
+It looks like this was the case until 2019, but I broke the uapi header
+with commit caf5e32d4ea7 ("y2038: ipc: remove __kernel_time_t reference
+from headers"), failing to realize that __mips64 was defined on n32.
+
+I checked glibc and musl, both of which have their own definition for
+msqid64_ds that matches the compat_msqid64_ds layout that is actually
+being used for n32, so neither kernel nor userspace actually used the
+broken definition.
+
+>>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
+>>> + *   sh-be, and arc-be use the low/high layout
+>>> + * - x32 uses the same binary layout as 64-bit x86_64
+>>>    *
+>>>    * Pad space is left for:
+>>>    * - 2 miscellaneous 32-bit values
+>> 
+>> That pad is 64-bit values for 64-bit kernels
+>> (and you might be changing it for n32 (which matters) and x32 (which
+>> probably doesn't)
+>
+> Right. I should change this in a v6...
+
+In practice we can only use two 32-bit values for any portable
+extensions. In theory we could use a 'long' or a pointer.
+
+>>> @@ -25,25 +29,34 @@
+>>>   
+>>>   struct msqid64_ds {
+>>>   	struct ipc64_perm msg_perm;
+>>> -#if __BITS_PER_LONG == 64
+>>> -	long		 msg_stime;	/* last msgsnd time */
+>>> -	long		 msg_rtime;	/* last msgrcv time */
+>>> -	long		 msg_ctime;	/* last change time */
+>>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
+>>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
+>>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
+>>> +	__kernel_long_t msg_ctime;	/* last change time */
+>> 
+>> Any idea why those are signed?
+>
+> No idea. Seems historic.
+
+The reason is that time_t is signed.
+
+    Arnd
 
