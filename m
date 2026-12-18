@@ -1,92 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB7D606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 19:55:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1294D606A684
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 20:48:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=omZc2d4d
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NtZvV2OG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrdfk3fjkz3bsR;
-	Sat, 19 Dec 2026 06:55:10 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::633" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797615427;
-	cv=pass; b=M+7TYTmh4EPQk2cygoKHQloPK4m5hQrKPvsYJSixMEimUPb7XCdh1/KN+VZLmuLCNCor+EsjymOO9u3X+Rz7wJc7lWSQoodlxZv+CzHHUC+xM/5HCJGqtq0TsbHkmzoTQNC4mnq+gJ5HcNFrGnWR/X6KWeiPhxCroKawrfgPeQ+Ye9BHmfQ8W12I9XENIhH+YOgKDy7kZLayHFXgFgLvWx5K/i+bubpThxynYfAnIA7LiLr9QCD73GPhf/IitDBG5/pjSE1clJqQmSgoqe4rajbgyVpgbO1P0JarQqVmXN9fDndcJdIz3oZzmNy3sEMpgB35tJSvh3YXvlQmScgSEQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797615427; c=relaxed/relaxed;
-	bh=xFwkJDiOSAz1gVENAhTr1ZFgD7zV9X6Kkab3LIjZ+1A=;
-	h=MIME-Version:From:Date:Message-ID:Subject:To:Cc:Content-Type; b=aFGq9nEqfe3XFClLiyF7xWa3NPfC50fv/MElPWwMCI1NWbP4DFHBTJErJdO3wPaax3B34bjlYnaDL2kS0ypQpJfvEOob6885RJtnZ8seu3wXzz/lrQVc1K+MKKtpMvZNGyY6wvsOo93QbJgzC6cDyKTjM0W76Z/as+3zUqFuT71zM8NnxRY0shcfqCXYlhX4AdJm4dUdiDcIfjK/GbEJFmlVDEoBarAFQDCr1qLSdielaGdEa5bUtFXCNk7XHwfXue4JHrrzBEoa1w7w/a4ksO8JXACjosaaiOAjRN450YO7y4NmFo7W72gf34d995sSzffwBQSQkWZjV/fa48VmkQ==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=omZc2d4d; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::633; helo=mail-ej1-x633.google.com; envelope-from=sergiydjan@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrfrZ2Y9zz3bxf;
+	Sat, 19 Dec 2026 07:48:46 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::645"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797626926;
+	cv=none; b=cEyGn94XheaRUzTPX3v6+BqobQXSVPhXr/ce/RgqP30sWQEQqnoT5TFUaxNpXt1wY8+V1uZSio6VZEbPN2UH2CqvQ4l5cCYStsUZe4xa96MUq7871ER41ogop87mvv+kQWkOrLUO64LWv92q1CLxE/6fERiYmrG941km/IUXriRXVNRFyQTnEKSxNV+BxbgKr8a1RKPeesKasIxHGwRXFfKfF7U5ndeedbV1Urmust79E3vTbWXJ3yWuJg94/8lybbbfNlV9tiZAL2yaiMCvdJMyWKtWl2Z/Qg7ZBKjtGXm9l6F4beyUsAoMsDNCPqSRKX99cQbItdhaOuZSxygHKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797626926; c=relaxed/relaxed;
+	bh=W7xyZaNILBaK9qpHIKyK/XSqPwfwTKmQ5dDYFiwJJ04=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=IaRKi5j+G9RUpbrAbmFpq7Mu9/7mj6HVw/sf49LXDTWctGdQ9YvuJ5PhrgRkoVmklMEebPWRE5RFiG+Ie7Gnsk2cmjJ+GFV9Ys5kC7MFfrszblYHc/vz2DPM0JhcSiw62t7UbJ6ULX6HaIBZ4ifdMi3Zx1alhNWllMiEzyt8oWir7K40QdfNUx+uZrBoE7HpnQS0PZlnyu8GRFUlo4mwN8tw7TMclMxfXxfiPE8I2ln+XH6MbWIYXLRY4HwAIy+Fi+dJg8UOASjMGKfNjD15e9C8j4DXUmwjSyuznAwgMCAloKzixZpA/Bc01GcRuBXRJUhzli5RG2UOUlsfo6VNiQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NtZvV2OG; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::645; helo=mail-pl1-x645.google.com; envelope-from=3kzwlaw0kdfgh0j7e3fh8o0da6ee6b4.2ecb8dknff2-34lb8iji.epb01i.eh6@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=omZc2d4d;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NtZvV2OG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::633; helo=mail-ej1-x633.google.com; envelope-from=sergiydjan@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x633.google.com (mail-ej1-x633.google.com [IPv6:2a00:1450:4864:20::633])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::645; helo=mail-pl1-x645.google.com; envelope-from=3kzwlaw0kdfgh0j7e3fh8o0da6ee6b4.2ecb8dknff2-34lb8iji.epb01i.eh6@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x645.google.com (mail-pl1-x645.google.com [IPv6:2607:f8b0:4864:20::645])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrZbQ5CjDz3bX3
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 04:37:06 +1100 (AEDT)
-Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c4d28f75d62so331249466b.0
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 09:37:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797615423; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aLOCr3rvxMlCmpN2CiXT1Zyhu0ptwItzgxOmg6AV7LP7U1X4/3iicSnIDoGb0xQTMy
-         b43+StPQFzu9o/sp0hbb9BkBomQ2Coev5Sug/A9FpVFQjtwC4MUemg4aQ071WLkdcQw1
-         5YQpaVie7Bm44hi4eC10/MAAuVsrIPOQk53NIR/s+NAr3tjpsyuXlHeHvILgRQ6KHqoC
-         6Mscm4kD8yauGV1N1XV4mPWuE9RCRpXTzStvHWNQqjq1VzGXak0VSIIGPFji5GsxESwh
-         v1Z5tfkrOfr+vcMAa2HIX+lx7QqLL7P5L+mvnKELHsBSiVu0eVx24bf69ZWwFcRhZEsj
-         YUdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=xFwkJDiOSAz1gVENAhTr1ZFgD7zV9X6Kkab3LIjZ+1A=;
-        fh=rHviBDMPauft6R+HpuIE64XtcBLALhyfaauM1sXp3R8=;
-        b=gx3YALsV4/Fvy7u46267WHbq9yB9ahO4/NOF31yQT/8DntsHQ9eMwYML+CwdFQlxOa
-         LOwvzj9XXKu9l9Q/oqwBuJZEVzlZ1k0W3xytzSKK/3zXO6Y4cVP0i4pPCG39foUwYwCx
-         9pz/PqHeJHjVR2oF9FN05hMzzqCNtF+kgj0A8t9CKx1fiEcHIsAMUk91sHjZihB76JOz
-         ziLyOKUlYZFs5tE8S/lMd1u7Yr7rRc2ZnFJGYfvYPnMJgpRhuOQURRwN/qPMeOg0iRhN
-         QGjoSVlzXRo7hmv2hcRaPp0ROv0GOS244LtK6XjPZHEzj2f9X+bH0/CfZoW1uDMn/RN+
-         /Hjg==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrfrX2lSdz3bsR
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 07:48:43 +1100 (AEDT)
+Received: by mail-pl1-x645.google.com with SMTP id d9443c01a7336-2f0a5868265so23167895ad.1
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 12:48:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797615423; x=1798220223; darn=lists.ozlabs.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+        d=google.com; s=20260707; t=1797626922; x=1798231722; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xFwkJDiOSAz1gVENAhTr1ZFgD7zV9X6Kkab3LIjZ+1A=;
-        b=omZc2d4dTT/f7twE36yfvU+lN62KF4shpolqvGA0YPu5DDANCTFewMDPQ4gzlAkSZ/
-         j6LWz0+wnzlV5fPqGFMGPSGm9k2J32/822gIKwidSVF/wFx4/2vW6ihg1xfZsWKggqFr
-         jfTZk+Arnm5hbLeOzs4Qt3ADXFi2APH5dRkY9tYrxworlSatODlj6JxgnPX1w8onyLrs
-         rAh9ZTxm4loUTch/Ue5IPtrjKX9FjGR9Lzh0rl/zrFIUo+/DFRJBOKUJAsbpKOEvIUF2
-         dgkCOfaub6t78zpeQJ7OHJPePxA5v0eUBEkUtGXjy0kWd7bxLe6y+7oNfGDSSuzelzcE
-         mqgQ==
+        bh=W7xyZaNILBaK9qpHIKyK/XSqPwfwTKmQ5dDYFiwJJ04=;
+        b=NtZvV2OGdc8AxZjB4iZ5ndSBLXtckFucmc3cGuVEalffKm5x/IMy1HfEghijYySyin
+         yRWRjVh+scqoqweC6wNA7hoU/0vUK4KbhrWlMg76hHLvrPRN0iIuqn4FIQ27lQ54mtk6
+         M2sbKDS+V4LUNxtWQ6WfzZxf51zasLVidmgskW2w+/0V2IyGbQhz5y358vUo2UPpMmwM
+         2PEVVo/3qHmtFQU2RXW7sQw/jPx2FoWyzz/Mwrner/VBEMcGwnAcjH1pl3HbxLa6D1U0
+         WRpSuOgU1hufwPnAOLznRu4DnLiHOucUpXJjCXAnae9zi5K+Q34g2ppcdrJ9kQojCBV4
+         jbZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797615423; x=1798220223;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xFwkJDiOSAz1gVENAhTr1ZFgD7zV9X6Kkab3LIjZ+1A=;
-        b=zDII1KuzIGHABGZPNMH1V5NIHWcGH11R9EBYjwQvf2/najZzRlACLN75MhYTeArkG7
-         REOUZyXo5ZX5qS7bxPGYUIChiiMvq3+nLe9Ie8wfXgJrEnHKlLj3qjAzqnlFnt1+QRhM
-         zEHq+BRBeS/rrthvrCD7H7KppsRWuyRD+uYxeIqTJf08RJZTWk0rzW1eaVruAAXl7GTm
-         zPM4WGymxusUWZ8tqjPaBDPr0vDqcghqPU3F2J3AfYPy2hfFvRK4Y+49aKLDUqOvHeza
-         LODay6wXiAcXP9vYcdeRbF/0Imb22BZV1jbu+7lqD4CXLta247EXvAiJGGvNTrrIoGc2
-         Fi1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFzLjQtz7/xMAlB6cpz2y7JSnzidEccdkPcE865BqP5r3o4OsI/WgRQLpG/7w+cZ5eV7kcJcORVL2vm/cY=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHgb5rPS8DrRJjrF+G9f7R1as1Men9NPnwhK2hhljhjaFqSLRlC
-	SWuAy0m3SZYzenpUTPq/jxMFO9EL7kFHcWI25Es3XavrXjlLGR1Vil5+FE3N5wG21J+2JC3KpQm
-	tCVZ87XJ2nB2KRpwVDjY/m9PMrguokDU=
-X-Gm-Gg: AZFdTZdQLSUXpocz/j/IJj5JpBzL1VrGxGWiaE9YRfAi2fvdPdG4cVwZ8rZeltaVQ5j
-	Lh9IkqLwKzKwSR077qrGjjfh1G0DHKrwdq6zNo20mFewOzpKP8TLg9ddtgjgAzMbOHCH7n2jhTt
-	MFcsgjwCy1fRWcuNzLCh6/ibt06d6u0xxLmkxhreOELmvJwW0syh5fvku8TnuFsgLundDWTFgWo
-	WOQjwYZUzQ/2/77v7LoDUe+pAMKh7oYe050I33f4L6z/iYehSQ8CCuDPrKh7jmrrXGpXUWL7r2K
-	a6naxmNXg6VRVgIgZNxsYkhPktk968rHlFtiBuV4Nxnl1YJVDPXhsTUkrvMDyADx+dJti0EAL4a
-	c2CxFdKD1Toi5rfTz8NOm18m7cwcuDRNhBGtZmnhc8WoCSt7AfiXeJMKWptP5rV+dxtSIfPYrpt
-	GnfMqpPeChTTpn
-X-Received: by 2002:a17:907:3d8c:b0:c53:6d61:66a4 with SMTP id
- a640c23a62f3a-c56a36fe8e1mr519261266b.39.1797615423209; Fri, 18 Dec 2026
- 09:37:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797626922; x=1798231722;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W7xyZaNILBaK9qpHIKyK/XSqPwfwTKmQ5dDYFiwJJ04=;
+        b=bXK1uvrl5wK7LhVVhaGkNq2I5MaD5mIvv4YviMx5RgwAu8RXxko+asq/AMXYlmAd9F
+         0Ixlllfq9wGbny8IpuDeJra80z5EgZrHlIB1dAXA7PlJksLVDupIg78eOf3qxR8TUUvT
+         x8wdUYVRh+2xhfRs6cfbfEyO0ujSr3CpB6rZf13Y3IQwBM6ESRF0x4T03eEEqmIwOUJp
+         E3iJ5SCbag07UhuKGlOxFlEKK5kFCaNWNrAJCN34qW2Ag3OGlT0rBDe1B1BsaRZeeYlh
+         sGcosDNtdMSS8gtYvfuy4U+9BIRlylCXJgO+ddckdi2MCToPT4STA1e832/Pi5gHKugB
+         s95Q==
+X-Forwarded-Encrypted: i=1; AL+hErE4qBd63iGKuBud3Bdf08KUt5Du9BVXjeMKU2heqFAvBWhKXleAkAIHicDccYy1clMjkcbfMWhk1tT678A=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFx05c2xG2ieqbPZxzwDHgrUn7+0OgF/6hnbcjpRIa/K3wio/I3
+	NTBuuax76e456bCcXuQWHKAPgOUG1yH5nCemH/BHpwADIsyqr/Zz5xCjBe4d6KijvLF0JQDqZP/
+	AaEIo0ULhq+4/aSpFiuMtv2rORVgVoVuYkw==
+X-Received: from plkb8.prod.google.com ([2002:a17:903:fa8:b0:2f5:1b1:9b20])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:c412:b0:2ed:4b23:c417 with SMTP id d9443c01a7336-2f56b538429mr29772995ad.11.1797626921476;
+ Fri, 18 Dec 2026 12:48:41 -0800 (PST)
+Date: Fri, 18 Dec 2026 20:48:38 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -99,75 +74,103 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-From: Serhii Pylypchuk <sergiydjan@gmail.com>
-Date: Fri, 18 Dec 2026 18:36:50 +0100
-X-Gm-Features: Aa3M54oiZ2mGlMvV_qprES_4wwnxCjwBPmwHdBHmHueMEmv-a6nyMyFCrl5W0sg
-Message-ID: <CAM6ZSYz21AxDSO5_vFDi=JFoaXTdwsWwPnPT+R=G9dbvJD=CWQ@mail.gmail.com>
-Subject: [BUG] misc: ibmvmc: copy_from_user() called under spin_lock_irqsave()
- in ibmvmc_write()
-To: Brad Warrum <bwarrum@linux.ibm.com>, Ritu Agarwal <rituagar@linux.ibm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann <arnd@arndb.de>, 
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261218204840.2828292-1-rathodpriyank@google.com>
+Subject: [PATCH v2 0/2] PCI/AER: Expose AER configuration registers through
+ sysfs and add KUnit tests
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, "Oliver O'Halloran" <oohall@gmail.com>, 
 	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sorry if it is a duplicate, the first email was filtered out :-(
+Expose per-device PCIe AER configuration registers under
+/sys/bus/pci/devices/<dev>/aer/ (uncorrectable_mask,
+uncorrectable_severity, correctable_mask, ecrc_gen_enable,
+ecrc_check_enable, and root_error_command) along with a KUnit suite.
 
-Hi,
+Modifying AER masks, severity, ECRC enables, or Root Error Command
+directly from userspace via setpci races with aer_irq(),
+pci_restore_aer_state(), and quirks such as pci_aer_mask_cor_error(),
+loses settings across FLR or link resets because saved AER state is not
+updated, bypasses kernel lockdown and RsvdP validation, and cannot safely
+handle stale Root Error Status latches when enabling Root Error Command
+classes.
 
-While auditing drivers/misc/ibmvmc.c on mainline (commit 93204efc9), I
-noticed that ibmvmc_write() acquires spin_lock_irqsave(&hmc->lock, flags)
-at line 1062 and holds it until out: at line 1142, while calling
-copy_from_user() and mark_inode_dirty() inside the critical section:
+- Patch 1 adds the CAP_SYS_ADMIN sysfs interface (0600 when native AER is
+  active, 0400 read-only on VFs, pci=noaer, or non-native hosts) with
+  Documentation/ABI/testing/sysfs-bus-pci-devices-aer, RsvdP and Table
+  7-149 bit 0 enforcement, lockdown checks, PM-runtime safe reads/writes,
+  saved-state persistence across resets, and class-filtered aer_irq() /
+  Root Error Status handling.
+- Patch 2 adds the pci_aer_sysfs KUnit suite covering visibility, masks,
+  severity, ECRC, root_error_command lifecycle, aer_irq() filtering,
+  negative paths, and PM-runtime enforcement.
 
-  drivers/misc/ibmvmc.c:1062:
-      spin_lock_irqsave(&hmc->lock, flags);
-      ...
-  drivers/misc/ibmvmc.c:1112-1128:
-      while (c > 0) {
-          bytes = min_t(size_t, c, vmc_buffer->size);
+Changes in v2:
+- Patch 1: Add aer_pm_runtime_get_active() shared by
+  aer_config_rmw_dword() and pci_aer_mask_cor_error().  Keep
+  pm_runtime_resume_and_get() as the fast path; when it returns -EACCES
+  with runtime PM disabled (such as the enumeration window between
+  pci_device_add() publishing sysfs / emitting KOBJ_ADD and
+  pci_bus_add_device() calling pm_runtime_enable(), where pci_pm_init()
+  already powered the device to D0 and marked it RPM_ACTIVE with
+  last_status == RPM_INVALID), retry with
+  pm_runtime_get_active(..., RPM_TRANSPARENT), call pm_runtime_barrier()
+  and pm_runtime_resume() to settle in-flight or concurrent enable
+  transitions, and reject devices that remain RPM_SUSPENDED (or
+  PCI_D3cold under pci_cfg_access_lock()) with -EACCES.
+- Patch 2: Extend KUnit runtime-PM tests to cover pre-enable RPM_ACTIVE
+  in D0 succeeding for both sysfs writes and pci_aer_mask_cor_error()
+  with balanced usage_count, while pre-enable RPM_SUSPENDED, disabled
+  RPM_SUSPENDED (D0/D3hot/D3cold), and disabled RPM_ACTIVE in PCI_D3cold
+  all reject writes with -EACCES and zero config writes.
 
-          bytes -= copy_from_user(buf, p, bytes);
-          if (!bytes) {
-              ret = -EFAULT;
-              goto out;
-          }
-          c -= bytes;
-          p += bytes;
-      }
-      if (p == buffer)
-          goto out;
+Testing:
+- KUnit (pci_aer_sysfs, x86_64, CONFIG_PROVE_LOCKING=y,
+  CONFIG_PROVE_RAW_LOCK_NESTING=y): 5/5 passed, 0 failed, 0 skipped, 0
+  lockdep/WARN splats.
+- Live QEMU q35 (x86_64, CONFIG_PCIEAER=y, CONFIG_PCIEAER_INJECT=y,
+  CONFIG_HOTPLUG_PCI_PCIE=y, CONFIG_PROVE_LOCKING=y,
+  CONFIG_PROVE_RAW_LOCK_NESTING=y):
+  - Verified the real pre-pm_runtime_enable() enumeration window
+    (pci_scan_single_device() / pci_device_add() before
+    pci_bus_add_device(), disable_depth=1, RPM_ACTIVE,
+    last_status=RPM_INVALID, D0): v1 failed sysfs uncorrectable_mask
+    writes with -EACCES; v2 succeeds with balanced usage_count.
+  - Verified disabled runtime PM with RPM_SUSPENDED (D0 and D3hot) and
+    RPM_ACTIVE in PCI_D3cold all reject writes with -EACCES, while
+    runtime-autosuspended reads stay suspended and writes wake cleanly
+    (0 WARN/BUG/lockdep splats).
+  - Baseline v1 matrix (615/615 checks across native AER, pci=noaer, and
+    pcie_ports=compat boots, FLR saved-state persistence, RsvdP/DAC/
+    CAP_SYS_ADMIN enforcement, and hot-remove with held fds).
 
-      inode = file_inode(file);
-      inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
-      mark_inode_dirty(inode);
-      ...
-  drivers/misc/ibmvmc.c:1142:
-      spin_unlock_irqrestore(&hmc->lock, flags);
+Priyank Rathod (2):
+  PCI/AER: Expose AER configuration registers through sysfs
+  PCI/AER: Add KUnit tests for AER configuration sysfs
 
-Two issues in this path:
+ .../ABI/testing/sysfs-bus-pci-devices-aer     |   95 +
+ drivers/pci/pci.c                             |   12 +-
+ drivers/pci/pci.h                             |   33 +-
+ drivers/pci/pcie/Kconfig                      |   12 +
+ drivers/pci/pcie/Makefile                     |    1 +
+ drivers/pci/pcie/aer.c                        | 1698 ++++++++++++++-
+ drivers/pci/pcie/aer_sysfs_test.c             | 1899 +++++++++++++++++
+ drivers/pci/pcie/err.c                        |   67 +-
+ drivers/pci/pcie/portdrv.h                    |   18 +
+ drivers/pci/quirks.c                          |    5 +-
+ 10 files changed, 3730 insertions(+), 110 deletions(-)
+ create mode 100644 drivers/pci/pcie/aer_sysfs_test.c
 
-1. copy_from_user() may fault and sleep, which is invalid while holding
-   hmc->lock with interrupts disabled ("BUG: sleeping function called
-   from invalid context" / deadlock). mark_inode_dirty() is also called
-   under the same spinlock.
-2. Inside the while (c > 0) loop, `buf` is never incremented by `bytes`.
-   If copy_from_user() makes partial progress or copies multiple chunks,
-   the next iteration overwrites `buf` starting at offset 0.
 
-Suggested direction: copy user data into a kernel buffer before taking
-hmc->lock (or drop/reacquire hmc->lock around copy_from_user() while
-keeping vmc_buffer reserved), move mark_inode_dirty() outside the lock,
-and advance `buf += bytes` in the loop.
-
-(Found via a local static analysis tool; not tested on hardware.)
-
-Best regards,
-Serhii Pylypchuk
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
 
