@@ -1,56 +1,75 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289D4606A684
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D446E606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsPIzHX0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuRJ83ZU
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrbR46kqfz3bsY;
-	Sat, 19 Dec 2026 05:14:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797617696;
-	cv=none; b=UWsmeMKRvJUw99n2NWIFVYOpw8misL+43JfeFNWNiUV8oearwaLcronWCMAs2PsqdG/I1GBByGVfR4kyTWlJ3vi7cumnksHWWlKsLGwiKEo8jTIAheVu31OUcpKz+oMj88GbkPcjxkheYGP/YpD53xBUF/+2rYtXRB7vSE4AiL4GwWDWnJcWj2UN9n4LaV+6YUL+hKf87v44A9VNLXBQPAzgGUbCz27IzD0vCLoum+MNnRSt9QrQKwc9KRPSFZmfgV7qhUhH8OdOayRkzAxX66Fa2Pmgjyh4TK7WfiU3oZdOyBd8f86DFSQ+XPwrUk4e1djjuhunVc+jj/Lj5L1zSw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrbZp1kTZz3btt;
+	Sat, 19 Dec 2026 05:21:38 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797618098;
+	cv=none; b=U8S6LIvTNKztAtK4ObJd1/Y7RZj5YKxvP8thdNQrMRfdT+UVmqBm0i85A1NG1qPQzvPQLgqjOTzq+7YSNxKrqnezvOvvSkirkhBNa3aYJcAYAuSRLcHAZiu/LopZ1mWhh9nlMhR+ajdqCLG59jf3FlauO7dsSKvTtPq1uQJXMNmLyfxcR7tweUsav2vcAdJBj0ZVR88+MwfruA/u1iAeQWon6oehmuwtQufWDOfPKCnT4gZXJ4gYKIUh/Sj2cVZHuU7GJG54nmaREj/C8fqUvhXuETXtMKj74w8nZbOnmYDrAPXpvN0LwN6rq1cJ11VT1HIu1PW+uBfCTFsp7kCejQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797617696; c=relaxed/relaxed;
-	bh=sqnor/r/XpRsTHgHPWtlop0igk3JiIOZNYpr+gA4B/c=;
-	h=Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition; b=d/CyzQOCDJ41fcZ9p4tgbK0aBejpb+iesvYY66GzdH5PFEFxBKUkBQIPv2G6ivFShikS6LLsnxpCZjyIrWz74M5lNQ8Ui/ilq1ZwdLzJ2OHMI/NM0tbLwsEGWBFxGj0iPY+gKsR8UFMypSPT5QSAKb75F4ulIMjooWWIDS6+20VSIdKCUUHaOKYQp8sU9ePobNk4tpVycNBe0Nah6rbTmbJhdXYJlWIQDIHtBC2UQ5/krrPOidqj8jHzy7JN216bH+BgKvUv5cmx65neKmxbKBm9yg/OjjNqRPAUl03Rt98UZs48EALF48thpmhePAPmNKPXWlp7U+vnAXTAM+nagA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsPIzHX0; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=kees@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797618098; c=relaxed/relaxed;
+	bh=TokZF+MLpoYE1KGqptIQjXbJcFoChb3wQkniSn+3S2E=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=LCH3KB+g/oiK4c8X7qgjlXxsqIDmSwaX4rLLc2uZfiEyms8O8U3Nep4znOcuxmnNDcF8O3E5YEhUAPcnLyNQSM5u0Og8bAZkfjIXkCjgaWW8nnoWEnZ9mQG/2cwDBaiF1hecBrlVmy730I7O0FcOlSRlYxufWhsgv6RW2r/dU2tTpPf7H5ch8bMgxMJEjIYsbCXBIdpZFiTqogWH1xB003JNkpjy/sd2s1V9aqj5Bl80pF6leOEIwCG4BjGgZ2lWrpg+j6lmWqZMyx0uExuzdMYPq3MmbBbn3dD82G8Noqh4WsTa9TA1F6ORzPdLomBwTz0jE0/TakDQwzBVnWgYTA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuRJ83ZU; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=kees@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsPIzHX0;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuRJ83ZU;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=kees@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=kees@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrbR41nH9z3bsR
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 05:14:56 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrbZn3hPKz3bsY
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 05:21:37 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 36A6F62CB5;
-	Fri, 18 Dec 2026 18:14:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D511F000DB;
-	Fri, 18 Dec 2026 18:14:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BA623414DA;
+	Fri, 18 Dec 2026 18:21:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 988431F000D9;
+	Fri, 18 Dec 2026 18:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617693;
-	bh=sqnor/r/XpRsTHgHPWtlop0igk3JiIOZNYpr+gA4B/c=;
-	h=Date:From:To:Cc:Subject;
-	b=nsPIzHX0SC2J3Q4CFlRRae709YPhLoeyTMbakW8sdBMjFAamE4HtklhFZMGL8p0kK
-	 VixtPiwqm8JraNRh/lmssYcaXfHtDG0nfuyd8MMcZJDJRbV4sklaBpohgKAhrxYIwP
-	 O+tkyQuLGxGYYzN2F++stfzluScZkIa0+MgLY0hpNAToKDpd6gtDKcSJkzdlmYFt5Q
-	 uMgMnsFuDiXVIYgVZksD5A+Y+y4fCYYd/trSTgrGNHvPdtwQHLduAa28nmAZ8pFcCx
-	 6vYYAnUnF7KesPJT0y6VbeSwObkEw28cXtoTxz3fPVKOZs6IArmwaEsYB9n5PcyL+3
-	 xOFWQBs7twj3A==
-Date: Fri, 18 Dec 2026 10:14:53 -0800
+	s=k20260515; t=1797618095;
+	bh=TokZF+MLpoYE1KGqptIQjXbJcFoChb3wQkniSn+3S2E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GuRJ83ZUZ7Pkj6x360e3UL7ti1jz+qoAbgb+71tRNIIewpC4SIt3xjFS5KF2+M4Wt
+	 XrueNMn+0qwDMRIFrlL1FLSz7fgDa5ZRzefvoTY++XXKVqYJh3J9te3Z2VthodYrDN
+	 MnA0p8MflRhsDVpC5WCqjdRr0xoTxf76IQxcRrwMBCommpRS09zUjiim6tCwCMeg7B
+	 1ednZG/9cNkLEUUhLY/ZalbqipkmClLGdvdLj0wskpPnQB6s14jeUVWHvarHChhnGH
+	 upNOfMAJ1EXODkMpLTavYgW3t0d25bbJKJaSbA/797ST1Pdjhyj5wKwt3M6Cau0Nqh
+	 lq6OJt7QzpoCA==
+Date: Fri, 18 Dec 2026 10:21:35 -0800
 From: Kees Cook <kees@kernel.org>
-To: Erhard Furtner <erhard_f@mailbox.org>
-Cc: Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org,
-	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] kunit/fortify: Fix the known sizes test on big-endian
-Message-ID: <20261217103148.2607681-1-kees@kernel.org>
+To: Renzo Davoli <renzo@cs.unibo.it>
+Cc: Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org,
+	Davide Berardi <berardi.dav@gmail.com>,
+	Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, Thomas Gleixner <tglx@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, "Dmitry V . Levin" <ldv@strace.io>,
+	Alexey Gladkov <legion@kernel.org>,
+	Eugene Syromyatnikov <evgsyr@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, strace-devel@lists.strace.io
+Subject: Re: [PATCH v11 1/3] seccomp: let the tracer skip a syscall
+ independently of its number
+Message-ID: <1797489672.fe6a4231dfaf66cc@kernel.org>
+References: <20261114181923.370930-1-renzo@cs.unibo.it>
+ <20261114181923.370930-2-renzo@cs.unibo.it>
+ <avyGylgRmpAHan9r@redhat.com>
+ <aw7OeaUqwQr_Mfnu@cs.unibo.it>
+ <axeprbAd7mIzOToG@cs.unibo.it>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -66,64 +85,38 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+In-Reply-To: <axeprbAd7mIzOToG@cs.unibo.it>
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fortify_test_known_sizes() always fails on big-endian with GCC 10 and
-later, because __compiletime_strlen(stack) is SIZE_MAX instead of 5.
-There, GCC finds a byte of an initialized array at compile time only if
-fewer than 64 bytes follow it, so __builtin_constant_p() is false for
-the first byte of this 80-byte array. Fortify still checks strings in
-such arrays at run time.
+On Tue, Dec 08, 2026 at 07:54:37AM +0100, Renzo Davoli wrote:
+> resending the ping with you in To:, the previous one only had you in Cc.
+> [...]
+> > gentle ping on this one. Oleg has reviewed it, and the only open point is
+> > the new ptrace_skip member in struct seccomp.
 
-Reduce the array to 64 bytes, the largest size that works.
+Sorry for the slow reply, and thanks for the ping!
 
-Tested under QEMU on 32-bit PowerPC with GCC 14.2 and on s390 with
-GCC 13.3: the test fails without this change, and passes with it.
+The flag looks right to me. The tracee clears it right before the stop
+and reads it right after, so a stale value can't leak into the next stop.
+And since all it can do is skip the syscall, there's nothing that the
+filters would have to see again.
 
-Diagnosed and fixed with an LLM's help.
+My one request is about its size. As a new last member, it makes struct
+seccomp 8 bytes bigger on 64-bit, in every task_struct. "mode" only holds
+0 to 3, and only C code looks at it, so could it become a u8, with
+ptrace_skip right behind it? Then the struct keeps its size.
 
-Reported-by: Erhard Furtner <erhard_f@mailbox.org>
-Closes: https://lore.kernel.org/all/f45fd960-335c-4761-9590-ff8eccb62e9a@mailbox.org/
-Fixes: 416cf1f4d91bf ("kunit/fortify: Expand testing of __compiletime_strlen()")
-Signed-off-by: Kees Cook <kees@kernel.org>
----
-For whoever wants to look at GCC's side, this is enough:
+Also, while you do have a ptrace selftest (thank you!) can you add a
+small check to the seccomp_bpf.c selftest too? I like to have everything
+in the seccomp logic get represented in there too. :)
 
-  void g(int, unsigned long);
-  void f(void)
-  {
-	char s[65] = "Test!";
-	g(__builtin_constant_p(s[0]), __builtin_strlen(s));
-  }
+-Kees
 
-At -O2, the first argument is 0 on big-endian, and 1 on little-endian or
-with s[64]. vn_reference_lookup_3() only encodes 64 bytes of the string.
-
- lib/tests/fortify_kunit.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/lib/tests/fortify_kunit.c b/lib/tests/fortify_kunit.c
-index 413cdbf3dc0da..c9a9a08f79844 100644
---- a/lib/tests/fortify_kunit.c
-+++ b/lib/tests/fortify_kunit.c
-@@ -84,7 +84,11 @@ void fortify_add_kunit_error(int write)
- 
- static void fortify_test_known_sizes(struct kunit *test)
- {
--	char stack[80] = "Test!";
-+	/*
-+	 * On big-endian, GCC 10 and later can't find the string's length
-+	 * at compile time if the array is larger than 64 bytes.
-+	 */
-+	char stack[64] = "Test!";
- 
- 	KUNIT_EXPECT_FALSE(test, __is_constexpr(__builtin_strlen(stack)));
- 	KUNIT_EXPECT_EQ(test, __compiletime_strlen(stack), 5);
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+Kees Cook
 
