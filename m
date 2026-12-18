@@ -2,68 +2,68 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495D9606A31D
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 03:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A7E606A31D
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 18 Dec 2026 03:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PCOE3DBz
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D4+eMblS
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrDJ70Tkrz2ykX;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrDJ75F4Mz3bm4;
 	Fri, 18 Dec 2026 14:52:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::447"
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::446"
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797565959;
-	cv=none; b=GCgXVVbrR8xyR1GCzyGjqYrBp3BZae3R3DWpFEizF9bYbwOmQf1kApdgmhFiYryLGdKT0KDVl2fBlEUw5vZnol7pTstPCK+N32qjOv1rtvw0iYGX7vqJYp2hU8fBgceHs/tQW4Od2F8NjAV8lbzu/DuTNOItcNkaMIH8DTfDdzJwjErsPbY6FgKMNQCN1u+0F76wSa5V26nDvgEzXN+uZ/2BTuKmdBt10Ksgt2T/YaE6ust5BBW5JUFdrX49G+bGEikYEzBkcw5PvH0janP/4trWxEY2GFi+tZVNztg0dJy4Ac6p7OKXfiiEEBgZ9VUOPXE8KoHK34J2O0SI8RDOSg==
+	cv=none; b=l8mylM3aULhV0pbwDZOy61p6MI4k7ppd3jOjR3ufvferC3wneJStRtqyMZ9Q+WKNiaN9/mgF3qLGEIHLcn0vjI0S7ZZbsdHPKUFnzvYEuKAFp10zmsKy9hJDPpn5e5eJfxH5dnqOiNcAzMS2Ld3hPhMNnqByOnd0it3TEIjZaDC6f0jijE8ZEOAp2AUOeOJ0r7uGMcXtBVbLo/KJ+Pg32rd/ZQxmyuys5u1+bndcs9xHA2L1WPqfA64qzssOySH2Ybf0Be1scqMDo9ZcuHMT8mhyknRMySB4mpTRySDMIsd3R9FCQ/f9IDoFwPHx19G2ixKPMZ9YqRjJItru+BAaRw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797565959; c=relaxed/relaxed;
-	bh=sX0DqWXO6WH+9DfdOQhly9NCb9OrNiT1XdZSybY7pqI=;
+	bh=ri52C0Vo2rq1X/0xbOlkXf0HBlRtAA4ElDK+pQrJvik=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=fw9gznlzOrQHyAihc49TYaagN2cOsijsEKBs2ObdO2glu5D8REm5OPatkrMrDQmOax5h3p0Y5dxDVieIpWN+lphpEE+Mu2Eo4xArGWX1lRqG3Op9ezhbv2CFsk/gpBjKCR82J/GTMx2vbch4fxZgu/JjfZM6vIrk+cRNHSc9NoXcbphzX6jCBp2pKkksZ2AAtqr5y9lVRO21P4n/JX8rgYCvaP/4xidO8Y6t9iGsgNM7dierDdRV+Cf42RFnRcsLgqKbLIJEhyse1J6O9We1XR6lJL0BTFyutpbuBfwMoty9q0RT7/gvqCgdhv3UVwAh5ZEwHiltD9/Uf77iph7cMQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PCOE3DBz; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::447; helo=mail-pf1-x447.google.com; envelope-from=3ak4kaw0kde88ray5u68zfr41x55x2v.t532z4be66t-uvc2z9a9.5g2rs9.58x@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	 To:Cc:Content-Type; b=E1FAotJvVDiYCQ/AwgYXOopauxe9/riTyXKToqL48dSdpXS1HBausM0wQQI8HKsNIjyH4aQtbkTDcUcwELdMfWjdVaczT8/3eazrWKRSAeiPueqqfAHoGKSPSF9OWDEbuPIKEGxiyy5lzsK5Eblq4vK6k3hEj2qvV2gYDA5XSzaBx0trzRtRkvKTsAoFcX3O04FUZ/cZa9D/3qM0OJWPClFVYC3Q8tdR7BQ4orGH8+M4XX+G6wvJ0ICC2DhZyzu/Hs6RJjgVmxyeJfssFhHlHSyZlHt9RjYEKJiEPCXi08BdIDJfxi9BmEavzeAasq2bAw7qfnRHqTjjNLGU34k5SQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D4+eMblS; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::446; helo=mail-pf1-x446.google.com; envelope-from=3ak4kaw0kde88ray5u68zfr41x55x2v.t532z4be66t-uvc2z9a9.5g2rs9.58x@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PCOE3DBz;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D4+eMblS;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::447; helo=mail-pf1-x447.google.com; envelope-from=3ak4kaw0kde88ray5u68zfr41x55x2v.t532z4be66t-uvc2z9a9.5g2rs9.58x@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x447.google.com (mail-pf1-x447.google.com [IPv6:2607:f8b0:4864:20::447])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::446; helo=mail-pf1-x446.google.com; envelope-from=3ak4kaw0kde88ray5u68zfr41x55x2v.t532z4be66t-uvc2z9a9.5g2rs9.58x@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x446.google.com (mail-pf1-x446.google.com [IPv6:2607:f8b0:4864:20::446])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrDJ26RRpz30DY
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 14:52:34 +1100 (AEDT)
-Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-8e0d2faaa4fso1073166b3a.2
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 19:52:34 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrDJ36wnMz3bVh
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 14:52:35 +1100 (AEDT)
+Received: by mail-pf1-x446.google.com with SMTP id d2e1a72fcca58-8b930598cf0so1974154b3a.1
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 17 Dec 2026 19:52:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797565952; x=1798170752; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1797565953; x=1798170753; darn=lists.ozlabs.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sX0DqWXO6WH+9DfdOQhly9NCb9OrNiT1XdZSybY7pqI=;
-        b=PCOE3DBzbENlPPiI9Lz7V3TIiaTv+saXomZWfZeKARd9uQTedWBGvDfIPqbeBB1Ys7
-         uxht7fBwmGQgdZ9nV8nUl+kqVOoX6x66jGjEKEn9AWWXbLFO6zRe4wdNxZt6fXxZR7Zc
-         h16tZy4ikPbCsL//9ZeWD6TozICskjp1RjH1ILj2AtvpPCUZih3fUAtsnWeBtx7sct2r
-         IvdGfMBWLXRY3NJ0fR8wnhDIbWqODifjBeM0+N07pigFaRzmiBzZj+GLfY5ugV8FkNeK
-         TA+0UirX0I7nnmYkKXjlFhbFFG46JBjERp5cMw6TzHljFG8+WqjB0Wjsy/b4aNjm0F1i
-         XFmA==
+        bh=ri52C0Vo2rq1X/0xbOlkXf0HBlRtAA4ElDK+pQrJvik=;
+        b=D4+eMblSR6c0SZS77RI3Dqnmgq9sbThBhuUfroWlwNSHFXvwBArt2n0EtjDAs3/z/l
+         B8ak26im4piAUTN3Xvew4pCJ6oqXYN2yTgRSFNAQ9bm568pZcPTl+oi48GireM7V5RMf
+         JyL+oJtXzgWxgaUrYWw+wjqBMyb1gMJMxkkhjG+unAgKBy9YEMVDv+R7jokroGRFIPNV
+         WSafE1zaBQ3aifbEZzxe0dFcI3mr3hhk6Nvmyn8W0o3RqU8w1KRpKxcVtNhrKy0J4xYQ
+         smqgtcpGyNt4WOoBW7/hRB8v1qyrCORnnXKGh4dmkqgXSUv/blgwRxMP7PrpOmQjOxaC
+         yJ6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797565952; x=1798170752;
+        d=1e100.net; s=20260707; t=1797565953; x=1798170753;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sX0DqWXO6WH+9DfdOQhly9NCb9OrNiT1XdZSybY7pqI=;
-        b=wyxoAu9s1CD5OcmUGEqeyvoDL06gJ//18nWuo00jUmL5A8y+O1tLKlRTsMpexBwYIa
-         l1LUudyqbJl7Mu5+F87HOF9HmPYFR4o4G/I5c5ew/u7Itn4TBjWm/JEOZ2NJ7nOtlx8E
-         3bYDe0KQOZkT8qGtV4pPnR+gbEiea+j2hBPBTrCQY/HikO7dvNKQfjNPD/ReyPZjV7Fy
-         qZWoLMAFtAa/N1HZCAxurJUq2bA/q7onUf/Rhcdy1NTZ2k9Y0ewmMJgfnVm/07K5IrIy
-         LlDFfW6KOdQImM1EUNZp3ChueUtfKDTj2RgcdVZ4go4KhLiEEWeSpP8tbhg+wV0yFXrH
-         H6wg==
-X-Forwarded-Encrypted: i=1; AL+hErGxkn4dVeEuS3ZCBimLCL2l0rWDsBkAvO1WnjKQeXBcee08HkD/d2eX/GWIJO8uXJ9uWr1MmJKRuxmK9ys=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEEZGyvpfX5JG7DW9olnveX6n+znXGiYb/6Qlk7Yr6JmOh+w75e
-	IBbdc0dQDuAb3Z7JpJiRQnPEVYVtjjD7aA7VX1YxLzrgiMfQdBytZdNz3kzK648f18+nq5OJ7w1
-	9jLjamD4uKgeDRAWyhayxuPfJkCeF3ObAYw==
-X-Received: from pfbfn5.prod.google.com ([2002:a05:6a00:2fc5:b0:8e0:9043:9702])
+        bh=ri52C0Vo2rq1X/0xbOlkXf0HBlRtAA4ElDK+pQrJvik=;
+        b=kQhmCLcKCVFZt06t5ft0Y1DzcEp0H2RPnq1hq9yU0e7ts8zQVBd2v9Oxc9LRMCkuvV
+         9CqGy93kYAzWHqkvTkxt3rGESwvYogtqo9j3AmLXPmUDjTKvx9NoGw+hDKkRpWv1Ylxr
+         F/u4lWXJS9/KJiGXkc2Lq0WSGOAQvkHKxZw4g4YhVWxLe2+aY7OPaY1wwZiJ8WF+n9OL
+         uyq5tc+bet2VA3eDN5TO5wBHioNBTdmGUWgisHbNkKMLWGDcDWU3ASoWT4h+IKGg6gfP
+         4yNokqIE31LYzGAq2S07KGM5WYsrWywvu6B2B8eiy/hgNciSa34a04Dfv5Zun2VxVVCd
+         G4FA==
+X-Forwarded-Encrypted: i=1; AL+hErH+dyxP7/y+tiOjP1bmCeaW9reAFJLoFaKIx+3oBuZMq3e3QrG27ihCEzCdzPRhklrqiYBeBbLoxhgJLQ4=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHM67PnnmTxGKanPHwZ6HHeQwUWK4XoTB5cCsUAY1xSnayN03pc
+	xX+TVrRHCUU2PCwT4/8W3QZLdhk+ZZrjiL5pDUrOS6q48ukq4acV/luvtdH1pyo0Llpq5mMKmk4
+	IOQhHnN3W3n+O2gdZKltLkYBqQVuBDnZnhQ==
+X-Received: from pfnr24.prod.google.com ([2002:aa7:8458:0:b0:8f2:3746:3012])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:b91:b0:8e3:5b2:6d68 with SMTP id d2e1a72fcca58-8f21022f2f6mr3294650b3a.13.1797565952049;
+ 2002:aa7:88c2:0:b0:899:67fe:3c52 with SMTP id d2e1a72fcca58-8f210f22ff3mr3141798b3a.15.1797565952830;
  Thu, 17 Dec 2026 19:52:32 -0800 (PST)
-Date: Fri, 18 Dec 2026 03:52:29 +0000
+Date: Fri, 18 Dec 2026 03:52:30 +0000
 In-Reply-To: <20261218035230.3496134-1-rathodpriyank@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -80,8 +80,8 @@ X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261218035230.3496134-1-rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218035230.3496134-2-rathodpriyank@google.com>
-Subject: [PATCH 1/2] PCI/AER: Expose AER configuration registers through sysfs
+Message-ID: <20261218035230.3496134-3-rathodpriyank@google.com>
+Subject: [PATCH 2/2] PCI/AER: Add KUnit tests for AER configuration sysfs
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>
 Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, 
@@ -96,2240 +96,2136 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose per-device AER configuration attributes under
-/sys/bus/pci/devices/<dev>/aer/ for AER-capable PCIe devices:
+Add a built-in KUnit test suite (CONFIG_PCIE_AER_SYSFS_KUNIT_TEST)
+exercising the PCIe AER configuration sysfs attributes against a mock
+PCI config-space fixture with a CONFIG_PCI_LOCKLESS_CONFIG-aware lock
+in pci_ops (non-raw spinlock_t on lockless architectures to exercise
+CONFIG_PROVE_RAW_LOCK_NESTING, raw_spinlock_t on architectures where
+drivers/pci/access.c holds raw pci_lock) and RW1CS/XOR Root Error
+Status, Uncorrectable Error Status, and PCIe Device Status emulation:
 
-- uncorrectable_mask, uncorrectable_severity, and correctable_mask
-  (base-16 hex, preserving existing RsvdP bits, rejecting new RsvdP
-  bits, and forcing Undefined bit 0 to 1b in Uncorrectable Error Mask
-  per PCIe r7.0 Table 7-149)
-- ecrc_gen_enable and ecrc_check_enable (non-VF, gated on capability
-  bits)
-- root_error_command bits [2:0] (Root Ports and RCECs only, requiring
-  an active AER port driver binding, deferring writes while IRQ is
-  disabled, reading PCI_ERR_ROOT_STATUS first and W1C-clearing only
-  currently set stale latches for newly enabled classes per PCIe r7.0
-  sec 6.2.4.1.2 & sec 7.8.4.10 Table 7-156 when enabling a class whose
-  shared status bits are not already live so already-enabled classes,
-  still-disabled sibling classes, and SFW bits [10:9] are preserved and
-  aer_inject XOR emulation cannot toggle unset bits, preserving bits
-  [31:3] including r7.0 RC ECS SFW bits, filtering aer_irq() status
-  consumption and W1C acknowledgment against the enabled classes in
-  [2:0] without disturbing disabled classes or SFW bits [10:9],
-  invalidating stale (UNCOR_RCV == 0) or half-enabled wrong-class
-  (FIRST_FATAL mismatch) ERR_SRC IDs and setting MULTI_UNCOR_RCV when
-  both classes or lingering latches are active, filtering
-  PCI_ERR_UNCOR_SEVER in is_error_source() /
-  aer_get_device_error_info() while preserving masked bits in
-  info->status when only one uncorrectable class is enabled or when
-  draining a lingering single-class latch with UNCOR_RCV == 0, and
-  preserving disabled error-class and SFW status bits in
-  pci_aer_raw_clear_status(), aer_enable_rootport(),
-  aer_disable_rootport(), aer_root_reset(), and pcie_do_recovery())
-
-Restrict access to CAP_SYS_ADMIN (0600, or 0400 read-only when AER is
-disabled, non-native, or on VFs), enforce kernel lockdown, and bail out
-early on disconnected devices before runtime PM.  Use
-pci_config_pm_runtime_get() for read-only sysfs attributes so D3hot
-devices are not woken on reads, pm_runtime_resume_and_get() for sysfs
-writes so D3hot/D3cold devices are resumed to D0 and pinned active
-(rejecting runtime-suspended or RPM_BLOCKED disabled devices with
--EACCES via core PM-runtime checks), and
-pm_runtime_get_active(..., RPM_TRANSPARENT) in pci_aer_mask_cor_error()
-so early PCI fixup quirks still run while runtime PM is disabled.
-
-Split serialization into two regular spinlock_t locks (avoiding
-raw_spinlock_t across PCI config ops that may take non-raw spinlocks on
-CONFIG_PCI_LOCKLESS_CONFIG architectures): aer_info->lock (acquired with
-spin_lock_irqsave() because pci_restore_state() ->
-pci_restore_aer_state() can be invoked from timer softirqs) for AER
-config RMWs and saved capability state updates (including
-pci_save_aer_state(), pci_restore_aer_state(),
-pci_store_saved_state(), pci_load_saved_state(),
-pci_aer_unmask_internal_errors(), and pci_mask_replay_timer_timeout()
-via pci_aer_mask_cor_error()), and cacheline-aligned aer_info->irq_lock
-grouped with root_err_cmd, fast_cmd, aer_irq_bound, and aer_irq_enabled
-for Root Port / RCEC aer_irq() status consumption,
-pci_aer_raw_clear_status() Root Error Status clears,
-__pci_restore_aer_state() Root Error Command restores,
-root_error_command updates, and AER IRQ enable/disable/bind transitions.
-Keep fast_cmd as a superset of hardware-enabled classes across enable,
-restore, and update transitions, flush posted ECAM writes to
-PCI_ERR_ROOT_COMMAND with a config readback and mb() before narrowing
-fast_cmd, and re-read PCI_ERR_ROOT_STATUS under irq_lock in __aer_irq()
-so aer_irq() returns IRQ_NONE locklessly without config reads when
-disabled, skips irq_lock even when disabled-class status bits remain
-latched, and never acknowledges stale pre-clear status.  In
-aer_root_reset() and aer_enable_rootport(), clear enabled Root Error
-Status bits and re-enable Root Error Command under a single
-pci_cfg_access_lock, aer_info->lock, and aer_info->irq_lock critical
-section (and atomically disable interrupts and clear enabled Root Error
-Status in aer_disable_rootport()) so concurrent root_error_command
-updates cannot leave stale latches for newly enabled classes.  Disable
-firmware- or kexec-enabled Root Error Command bits via aer_disable_irq()
-before devm_request_threaded_irq() in aer_probe() so pending
-level-triggered INTx lines cannot storm before aer_enable_rootport(),
-keep root_err_cmd and IRQ binding/enabled state authoritative for
-PCI_ERR_ROOT_COMMAND[2:0] on native AER restores, and guard
-__aer_enable_irq() against re-enabling interrupts after aer_remove().
+- Attribute visibility across native Root Ports, non-native hosts,
+  Endpoints with/without ECRC capabilities, SR-IOV VFs, and devices
+  without an AER extended capability.
+- Base-16 parsing (including leading-zero hex strings), RsvdP
+  preservation and rejection, Table 7-149 bit 0 enforcement in
+  uncorrectable_mask, pci_aer_mask_cor_error() quirk serialization and
+  persistence, and saved-state round-trips (managed via KUnit cleanup
+  actions so snapshots are never leaked on early assertion aborts).
+- ECRC Generation/Check enable toggles and root_error_command lifecycle
+  (pre-bind rejection, deferred updates while IRQ is disabled, failed
+  enable-IRQ all-ones handling, stale Root Error Status W1C clearing on
+  0->1 transitions including preserving still-disabled sibling
+  uncorrectable classes on 0x0->0x2/0x4 and 0x1->0x3 transitions,
+  aer_inject-style XOR emulation verifying read-before-clear skips
+  unset bits, leaving half-enabled transitions untouched, SFW bit
+  preservation, and unbind handling).
+- aer_irq() status filtering, lockless fast-path read counts (0 reads
+  when disabled or root_error_command == 0, 1 read on ignored disabled
+  latches or SFW-only status, 3 reads on steady-state interrupts:
+  lockless ROOT_STATUS pre-read, locked ROOT_STATUS re-read, and
+  ROOT_ERR_SRC), and W1C acknowledgment against root_error_command
+  across 0x0/0x1/0x2/0x4/0x6/0x7, lingering sibling latches on 0x2->0x6
+  transitions (including concurrent fresh NONFATAL with
+  MULTI_UNCOR_RCV=0), uncor_id_invalid handling, PCI_ERR_UNCOR_SEVER
+  filtering (preserving masked bits in info->status and leaving default
+  0x7 interrupts unfiltered), SFW bits [10:9] preservation, surprise
+  unplug all-ones reads (heap-allocating struct pcie_device in
+  pci_aer_test_irq() to avoid large stack frames), atomic
+  aer_clear_and_enable_irq() and aer_disable_and_clear_irq() (including
+  deferred root_error_command updates, XOR RW1CS safety, and all-ones
+  reads), filtered pci_aer_raw_clear_status(), and disabled error-class
+  / SFW preservation in pcie_do_recovery() across Root Ports,
+  downstream Endpoints, RCECs, and RCiEPs.
+- Negative paths (invalid strings, out-of-range bits, surprise unplug
+  0xFFFFFFFF reads, firmware-first and VF read-only enforcement,
+  unsupported capabilities), core PM-runtime enforcement (pre-enable
+  RPM_INVALID and system-suspend RPM_BLOCKED rejecting sysfs writes
+  with -EACCES while RPM_TRANSPARENT pci_aer_mask_cor_error() succeeds,
+  post-enable pm_runtime_disable() while active succeeding, disabled
+  RPM_SUSPENDED rejecting with -EACCES, read-only D3hot sysfs access
+  with runtime PM enabled in RPM_SUSPENDED verifying no wakeup occurs,
+  and early -ENODEV on disconnected suspended devices without waking
+  RPM_SUSPENDED).
 
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- .../ABI/testing/sysfs-bus-pci-devices-aer     |   95 +
- drivers/pci/pci.c                             |   12 +-
- drivers/pci/pci.h                             |   33 +-
- drivers/pci/pcie/aer.c                        | 1526 ++++++++++++++++-
- drivers/pci/pcie/err.c                        |   56 +-
- drivers/pci/quirks.c                          |    5 +-
- 6 files changed, 1617 insertions(+), 110 deletions(-)
+ drivers/pci/pcie/Kconfig          |   12 +
+ drivers/pci/pcie/Makefile         |    1 +
+ drivers/pci/pcie/aer.c            |  126 ++
+ drivers/pci/pcie/aer_sysfs_test.c | 1841 +++++++++++++++++++++++++++++
+ drivers/pci/pcie/err.c            |   11 +
+ drivers/pci/pcie/portdrv.h        |   18 +
+ 6 files changed, 2009 insertions(+)
+ create mode 100644 drivers/pci/pcie/aer_sysfs_test.c
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-pci-devices-aer b/Documentation/ABI/testing/sysfs-bus-pci-devices-aer
-index 1d7d91a564c1..943a390013a1 100644
---- a/Documentation/ABI/testing/sysfs-bus-pci-devices-aer
-+++ b/Documentation/ABI/testing/sysfs-bus-pci-devices-aer
-@@ -178,3 +178,98 @@ Description:	Ratelimit burst for non-fatal uncorrectable error logs.
- 
- 		Writing 0, or any negative value, suppresses all logs
- 		unless the interval attribute is also 0.
+diff --git a/drivers/pci/pcie/Kconfig b/drivers/pci/pcie/Kconfig
+index 4d097c53f140..fec0e3782df3 100644
+--- a/drivers/pci/pcie/Kconfig
++++ b/drivers/pci/pcie/Kconfig
+@@ -140,3 +140,15 @@ config PCIE_PTM
+ config PCIE_EDR
+ 	def_bool y
+ 	depends on PCIE_DPC && ACPI
 +
-+PCIe AER configuration registers
-+--------------------------------
++config PCIE_AER_SYSFS_KUNIT_TEST
++	bool "KUnit tests for PCIe AER configuration sysfs" if !KUNIT_ALL_TESTS
++	depends on PCIEAER && PCI_MSI && SYSFS && KUNIT=y
++	default KUNIT_ALL_TESTS
++	help
++	  This builds KUnit tests for the PCIe AER configuration sysfs
++	  attributes.  Tests cover visibility gating, RsvdP preservation,
++	  Undefined bit 0 handling, AER IRQ enable/disable lifecycle, and
++	  saved AER capability state synchronization.
 +
-+These attributes show up under AER-capable PCIe devices (with ECRC attributes
-+further gated on non-VF ECRC capability bits and root_error_command restricted
-+to Root Ports and Root Complex Event Collectors). They expose per-device AER
-+configuration registers for CAP_SYS_ADMIN users.
-+
-+What:		/sys/bus/pci/devices/<dev>/aer/uncorrectable_mask
-+Date:		December 2026
-+KernelVersion:	7.5.0
-+Contact:	linux-pci@vger.kernel.org
-+Description:	Read or write the AER Uncorrectable Error Mask register
-+		(offset 08h, PCIe r7.0 sec 7.8.4.3) in base-16 hexadecimal
-+		format (with or without a 0x prefix, e.g. 0x04400000).
-+		Exposed only for AER-capable PCIe devices with CAP_SYS_ADMIN
-+		permissions (0600, or read-only 0400 when AER is disabled via
-+		pci=noaer/pci=nomsi, firmware retains AER ownership, or on
-+		SR-IOV Virtual Functions).  Writes respect kernel lockdown,
-+		preserve existing RsvdP bits [3:1] and [11:6] (rejecting
-+		attempts to set new RsvdP bits with -EINVAL), force bit 0
-+		(Undefined) to 1b per PCIe r7.0 Table 7-149, and update the
-+		saved AER capability state across resets and resumes.
-+
-+		When changing uncorrectable error policy, update
-+		uncorrectable_severity before unmasking bits here (and mask
-+		bits before escalating severity to Fatal) to avoid a transient
-+		Fatal+Unmasked window triggering DPC.
-+
-+What:		/sys/bus/pci/devices/<dev>/aer/uncorrectable_severity
-+Date:		December 2026
-+KernelVersion:	7.5.0
-+Contact:	linux-pci@vger.kernel.org
-+Description:	Read or write the AER Uncorrectable Error Severity register
-+		(offset 0Ch, PCIe r7.0 sec 7.8.4.4) in base-16 hexadecimal
-+		format (0 = Non-Fatal, 1 = Fatal).  Same CAP_SYS_ADMIN
-+		visibility (0600, or 0400 read-only), lockdown, RsvdP
-+		preservation (bits [3:1], [11:6] and Undefined bit 0 preserved
-+		as read), and saved-state persistence as uncorrectable_mask.
-+
-+What:		/sys/bus/pci/devices/<dev>/aer/correctable_mask
-+Date:		December 2026
-+KernelVersion:	7.5.0
-+Contact:	linux-pci@vger.kernel.org
-+Description:	Read or write the AER Correctable Error Mask register
-+		(offset 14h, PCIe r7.0 sec 7.8.4.6) in base-16 hexadecimal
-+		format.  Same CAP_SYS_ADMIN visibility (0600, or 0400
-+		read-only), lockdown, RsvdP preservation (bits outside
-+		[0, 6..8, 12..15] preserved, setting new RsvdP bits returns
-+		-EINVAL), and saved-state persistence as uncorrectable_mask.
-+
-+What:		/sys/bus/pci/devices/<dev>/aer/ecrc_gen_enable
-+Date:		December 2026
-+KernelVersion:	7.5.0
-+Contact:	linux-pci@vger.kernel.org
-+Description:	Read or write ECRC Generation Enable (AER Capabilities and
-+		Control register offset 18h bit 6, PCIe r7.0 sec 7.8.4.7)
-+		as a boolean (0 or 1).  Exposed only on non-VF AER-capable
-+		devices where ECRC Generation Capable (bit 5) is set (0600,
-+		or 0400 read-only when AER is non-native or disabled).  Per-
-+		device writes override boot-time pcie_ecrc policy and persist
-+		in saved AER capability state.
-+
-+What:		/sys/bus/pci/devices/<dev>/aer/ecrc_check_enable
-+Date:		December 2026
-+KernelVersion:	7.5.0
-+Contact:	linux-pci@vger.kernel.org
-+Description:	Read or write ECRC Check Enable (AER Capabilities and
-+		Control register offset 18h bit 8, PCIe r7.0 sec 7.8.4.7)
-+		as a boolean (0 or 1).  Exposed only on non-VF AER-capable
-+		devices where ECRC Check Capable (bit 7) is set (0600, or
-+		0400 read-only when AER is non-native or disabled).  Per-
-+		device writes override boot-time pcie_ecrc policy and persist
-+		in saved AER capability state.
-+
-+What:		/sys/bus/pci/devices/<dev>/aer/root_error_command
-+Date:		December 2026
-+KernelVersion:	7.5.0
-+Contact:	linux-pci@vger.kernel.org
-+Description:	Read or write the OS interrupt enable bits [2:0]
-+		(Correctable, Non-Fatal, and Fatal Error Reporting Enable)
-+		of the Root Error Command register (offset 2Ch, PCIe r7.0
-+		sec 7.8.4.9) in base-16 hexadecimal format (0x0..0x7).
-+		Exposed only on Root Ports and Root Complex Event Collectors
-+		(0600, or 0400 read-only when AER is non-native or disabled).
-+		Writes require the AER port service driver to be bound (returns
-+		-ENODEV otherwise), preserve bits [31:3] (including PCIe r7.0
-+		RC ECS SFW handling bits), W1C-clear stale Root Error Status
-+		latches (offset 30h, PCIe r7.0 sec 7.8.4.10) for newly enabled
-+		classes before enabling them (when neither uncorrectable class
-+		was previously enabled, so live sibling interrupts are never
-+		disturbed), filter AER interrupt handling against the enabled
-+		classes in [2:0], and reject values outside 0x0..0x7 with
-+		-EINVAL.
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 0960ae1a7e47..b672032e3492 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -1924,7 +1924,12 @@ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev)
- 	cap = state->cap;
- 	hlist_for_each_entry(tmp, &dev->saved_cap_space, next) {
- 		size_t len = sizeof(struct pci_cap_saved_data) + tmp->cap.size;
--		memcpy(cap, &tmp->cap, len);
-+
-+		if (tmp->cap.cap_extended &&
-+		    tmp->cap.cap_nr == PCI_EXT_CAP_ID_ERR)
-+			pci_aer_store_saved_state(dev, cap, &tmp->cap);
-+		else
-+			memcpy(cap, &tmp->cap, len);
- 		cap = (struct pci_cap_saved_data *)((u8 *)cap + len);
- 	}
- 	/* Empty cap_save terminates list */
-@@ -1959,7 +1964,10 @@ int pci_load_saved_state(struct pci_dev *dev,
- 		if (!tmp || tmp->cap.size != cap->size)
- 			return -EINVAL;
- 
--		memcpy(tmp->cap.data, cap->data, tmp->cap.size);
-+		if (cap->cap_extended && cap->cap_nr == PCI_EXT_CAP_ID_ERR)
-+			pci_aer_load_saved_state(dev, &tmp->cap, cap);
-+		else
-+			memcpy(tmp->cap.data, cap->data, tmp->cap.size);
- 		cap = (struct pci_cap_saved_data *)((u8 *)cap +
- 		       sizeof(struct pci_cap_saved_data) + cap->size);
- 	}
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 063fd30c93f4..cbbfe5efd4b9 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -8,6 +8,7 @@
- #include <linux/bitfield.h>
- #include <linux/pci.h>
- #include <linux/pci-p2pdma.h>
-+#include <linux/string.h>
- #include <trace/events/pci.h>
- 
- struct pcie_tlp_log;
-@@ -894,6 +895,7 @@ static inline bool pci_dev_binding_disallowed(struct pci_dev *dev)
-  * @id: Value from register PCI_ERR_ROOT_ERR_SRC
-  * @severity: AER severity, 0-UNCOR Non-fatal, 1-UNCOR fatal, 2-COR
-  * @root_ratelimit_print: Flag to log or not log the root's error. 0=NotLog/1=Log
-+ * @filter_uncor_severity: Filter uncorrectable status bits by PCI_ERR_UNCOR_SEVER
-  * @id_valid: Whether @id is a valid value.  Some Root Ports report an invalid
-  *	Error Source ID, necessitating a search for the error-signaling device
-  *	in the hierarchy below the Root Port.
-@@ -919,7 +921,8 @@ struct aer_err_info {
- 
- 	unsigned int severity:2;
- 	unsigned int root_ratelimit_print:1;
--	unsigned int __pad1:3;
-+	unsigned int filter_uncor_severity:1;
-+	unsigned int __pad1:2;
- 	unsigned int id_valid:1;
- 	unsigned int multi_error_valid:1;
- 
-@@ -1434,19 +1437,47 @@ void pci_aer_exit(struct pci_dev *dev);
- extern const struct attribute_group aer_stats_attr_group;
- extern const struct attribute_group aer_attr_group;
- void pci_aer_clear_fatal_status(struct pci_dev *dev);
-+u32 pci_aer_root_err_cmd(struct pci_dev *dev);
- int pci_aer_clear_status(struct pci_dev *dev);
- int pci_aer_raw_clear_status(struct pci_dev *dev);
- void pci_save_aer_state(struct pci_dev *dev);
- void pci_restore_aer_state(struct pci_dev *dev);
-+void pci_aer_store_saved_state(struct pci_dev *dev,
-+			       struct pci_cap_saved_data *dst,
-+			       const struct pci_cap_saved_data *src);
-+void pci_aer_load_saved_state(struct pci_dev *dev,
-+			      struct pci_cap_saved_data *dst,
-+			      const struct pci_cap_saved_data *src);
-+void pci_aer_mask_cor_error(struct pci_dev *dev, u32 bits);
- #else
- static inline void pci_no_aer(void) { }
- static inline void pci_aer_init(struct pci_dev *d) { }
- static inline void pci_aer_exit(struct pci_dev *d) { }
- static inline void pci_aer_clear_fatal_status(struct pci_dev *dev) { }
-+static inline u32 pci_aer_root_err_cmd(struct pci_dev *dev)
-+{
-+	return PCI_ERR_ROOT_CMD_COR_EN | PCI_ERR_ROOT_CMD_NONFATAL_EN |
-+	       PCI_ERR_ROOT_CMD_FATAL_EN;
-+}
- static inline int pci_aer_clear_status(struct pci_dev *dev) { return -EINVAL; }
- static inline int pci_aer_raw_clear_status(struct pci_dev *dev) { return -EINVAL; }
- static inline void pci_save_aer_state(struct pci_dev *dev) { }
- static inline void pci_restore_aer_state(struct pci_dev *dev) { }
-+static inline void pci_aer_store_saved_state(struct pci_dev *dev,
-+					     struct pci_cap_saved_data *dst,
-+					     const struct pci_cap_saved_data *src)
-+{
-+	memcpy(dst, src, sizeof(*src) + src->size);
-+}
-+
-+static inline void pci_aer_load_saved_state(struct pci_dev *dev,
-+					    struct pci_cap_saved_data *dst,
-+					    const struct pci_cap_saved_data *src)
-+{
-+	memcpy(dst->data, src->data, dst->size);
-+}
-+
-+static inline void pci_aer_mask_cor_error(struct pci_dev *dev, u32 bits) { }
- #endif
- 
- #ifdef CONFIG_ACPI
++	  If unsure, say N.
+diff --git a/drivers/pci/pcie/Makefile b/drivers/pci/pcie/Makefile
+index b0b43a18c304..fd1179d16190 100644
+--- a/drivers/pci/pcie/Makefile
++++ b/drivers/pci/pcie/Makefile
+@@ -14,3 +14,4 @@ obj-$(CONFIG_PCIE_PME)		+= pme.o
+ obj-$(CONFIG_PCIE_DPC)		+= dpc.o
+ obj-$(CONFIG_PCIE_PTM)		+= ptm.o
+ obj-$(CONFIG_PCIE_EDR)		+= edr.o
++obj-$(CONFIG_PCIE_AER_SYSFS_KUNIT_TEST) += aer_sysfs_test.o
 diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 1973b6eba6b3..0f3909968634 100644
+index 0f3909968634..143d3e810616 100644
 --- a/drivers/pci/pcie/aer.c
 +++ b/drivers/pci/pcie/aer.c
-@@ -16,20 +16,27 @@
- #define dev_fmt pr_fmt
- 
- #include <linux/bitops.h>
-+#include <linux/build_bug.h>
-+#include <linux/cache.h>
-+#include <linux/capability.h>
- #include <linux/cper.h>
- #include <linux/dev_printk.h>
- #include <linux/pci.h>
- #include <linux/pci-acpi.h>
- #include <linux/sched.h>
-+#include <linux/security.h>
- #include <linux/kernel.h>
- #include <linux/errno.h>
- #include <linux/pm.h>
-+#include <linux/pm_runtime.h>
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/delay.h>
- #include <linux/kfifo.h>
-+#include <linux/lockdep.h>
- #include <linux/ratelimit.h>
- #include <linux/slab.h>
-+#include <linux/spinlock.h>
- #include <linux/vmcore_info.h>
- #include <acpi/apei.h>
- #include <acpi/ghes.h>
-@@ -49,6 +56,8 @@
- struct aer_err_source {
- 	u32 status;			/* PCI_ERR_ROOT_STATUS */
- 	u32 id;				/* PCI_ERR_ROOT_ERR_SRC */
-+	bool uncor_id_invalid;
-+	bool filter_uncor_severity;
- };
- 
- struct aer_rpc {
-@@ -94,6 +103,97 @@ struct aer_info {
- 	/* Ratelimits for errors */
- 	struct ratelimit_state correctable_ratelimit;
- 	struct ratelimit_state nonfatal_ratelimit;
-+
-+	/* Cached ECRC capability flags from PCI_ERR_CAP */
-+	bool ecrc_gen_cap;
-+	bool ecrc_chk_cap;
-+
-+	/* Cached AER saved capability buffer (initialized before device_add) */
-+	struct pci_cap_saved_state *aer_save_state;
-+
-+	/*
-+	 * Protects AER config RMWs and saved capability state.  Acquired with
-+	 * spin_lock_irqsave() because pci_restore_state() ->
-+	 * pci_restore_aer_state() can be invoked from timer softirqs, while
-+	 * kept separate from irq_lock so shared INTx aer_irq() handlers do not
-+	 * contend on multi-register AER config accesses.
-+	 * Lock order: pci_cfg_access_lock -> lock -> irq_lock -> pci_ops /
-+	 * pci_lock.
-+	 */
-+	spinlock_t lock;	/* Protects AER config RMWs and saved state */
-+
-+	/*
-+	 * Regular spinlock_t (not raw_spinlock_t) because pci_ops on
-+	 * CONFIG_PCI_LOCKLESS_CONFIG architectures may take non-raw spinlocks,
-+	 * and aer_irq() is force-threaded on PREEMPT_RT (no IRQF_NO_THREAD).
-+	 * Placed on its own cacheline together with the IRQ-hot fields below
-+	 * to avoid false sharing with lock and ratelimit state.
-+	 */
-+	spinlock_t irq_lock ____cacheline_aligned_in_smp; /* aer_irq() lock */
-+
-+	/* Desired PCI_ERR_ROOT_COMMAND interrupt enable bits [2:0] and binding */
-+	u32 root_err_cmd;
-+	u32 fast_cmd;		/* Lockless aer_irq() enabled-class superset */
-+	bool aer_irq_bound;
-+	bool aer_irq_enabled;
-+};
-+
-+/*
-+ * PCIe r7.0, sec 7.8.4.3 (Table 7-149) and sec 7.8.4.4 (Table 7-150):
-+ * Defined Uncorrectable Error bits are [4..5, 12..31].  Bit 0 is Undefined
-+ * (system software must write 1b in Uncorrectable Error Mask and preserve
-+ * or ignore on read).  Bits [3:1] and [11:6] are RsvdP.
-+ */
-+#define AER_UNCOR_VALID_MASK		(PCI_ERR_UNC_DLP |		\
-+					 PCI_ERR_UNC_SURPDN |		\
-+					 PCI_ERR_UNC_POISON_TLP |	\
-+					 PCI_ERR_UNC_FCP |		\
-+					 PCI_ERR_UNC_COMP_TIME |	\
-+					 PCI_ERR_UNC_COMP_ABORT |	\
-+					 PCI_ERR_UNC_UNX_COMP |		\
-+					 PCI_ERR_UNC_RX_OVER |		\
-+					 PCI_ERR_UNC_MALF_TLP |		\
-+					 PCI_ERR_UNC_ECRC |		\
-+					 PCI_ERR_UNC_UNSUP |		\
-+					 PCI_ERR_UNC_ACSV |		\
-+					 PCI_ERR_UNC_INTN |		\
-+					 PCI_ERR_UNC_MCBTLP |		\
-+					 PCI_ERR_UNC_ATOMEG |		\
-+					 PCI_ERR_UNC_TLPPRE |		\
-+					 PCI_ERR_UNC_POISON_BLK |	\
-+					 PCI_ERR_UNC_DMWR_BLK |		\
-+					 PCI_ERR_UNC_IDE_CHECK |	\
-+					 PCI_ERR_UNC_MISR_IDE |		\
-+					 PCI_ERR_UNC_PCRC_CHECK |	\
-+					 PCI_ERR_UNC_XLAT_BLK)
-+#define AER_UNCOR_RSVDP_MASK		(~(AER_UNCOR_VALID_MASK |	\
-+					   PCI_ERR_UNC_UND))
-+
-+/*
-+ * PCIe r7.0, sec 7.8.4.6 (Table 7-152):
-+ * Defined Correctable Error bits are [0, 6..8, 12..15].  All other bits
-+ * are RsvdP.
-+ */
-+#define AER_COR_VALID_MASK		(PCI_ERR_COR_RCVR |		\
-+					 PCI_ERR_COR_BAD_TLP |		\
-+					 PCI_ERR_COR_BAD_DLLP |		\
-+					 PCI_ERR_COR_REP_ROLL |		\
-+					 PCI_ERR_COR_REP_TIMER |	\
-+					 PCI_ERR_COR_ADV_NFAT |		\
-+					 PCI_ERR_COR_INTERNAL |		\
-+					 PCI_ERR_COR_LOG_OVER)
-+#define AER_COR_RSVDP_MASK		(~AER_COR_VALID_MASK)
-+
-+static_assert(AER_UNCOR_VALID_MASK == 0xfffff030U);
-+static_assert(AER_UNCOR_RSVDP_MASK == 0x00000fceU);
-+static_assert(AER_COR_VALID_MASK == 0x0000f1c1U);
-+
-+enum pci_aer_save_idx {
-+	AER_SAVE_UNCOR_MASK = 0,
-+	AER_SAVE_UNCOR_SEVER = 1,
-+	AER_SAVE_COR_MASK = 2,
-+	AER_SAVE_CAP = 3,
-+	AER_SAVE_ROOT_COMMAND = 4,
- };
- 
- #define AER_ANFE			(PCI_ERR_UNC_UNX_COMP |		\
-@@ -140,6 +240,15 @@ struct aer_info {
- 					PCI_ERR_ROOT_COR_RCV |		\
- 					PCI_ERR_ROOT_MULTI_COR_RCV |	\
- 					PCI_ERR_ROOT_MULTI_UNCOR_RCV)
-+#define AER_ROOT_COR_STATUS_MASK	(PCI_ERR_ROOT_COR_RCV |		\
-+					 PCI_ERR_ROOT_MULTI_COR_RCV)
-+#define AER_ROOT_UNCOR_STATUS_MASK	(PCI_ERR_ROOT_UNCOR_RCV |	\
-+					 PCI_ERR_ROOT_MULTI_UNCOR_RCV |	\
-+					 PCI_ERR_ROOT_FIRST_FATAL |	\
-+					 PCI_ERR_ROOT_NONFATAL_RCV |	\
-+					 PCI_ERR_ROOT_FATAL_RCV)
-+#define AER_ROOT_ERR_STATUS_MASK	(AER_ROOT_COR_STATUS_MASK |	\
-+					 AER_ROOT_UNCOR_STATUS_MASK)
- 
- static const u8 severity2devsta[] = {
- 	[AER_NONFATAL]    = PCI_EXP_DEVSTA_NFED,
-@@ -313,6 +422,166 @@ void pci_aer_clear_fatal_status(struct pci_dev *dev)
- 		pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, status);
+@@ -3078,6 +3078,132 @@ static void aer_disable_and_clear_irq(struct pci_dev *pdev)
+ 	pci_cfg_access_unlock(pdev);
  }
  
-+u32 pci_aer_root_err_cmd(struct pci_dev *dev)
++#if IS_ENABLED(CONFIG_PCIE_AER_SYSFS_KUNIT_TEST)
++void pci_aer_test_set_irq_bound(struct pci_dev *pdev, bool bound)
 +{
-+	struct pci_dev *root;
 +	unsigned long flags;
-+	u32 cmd;
 +
-+	if (pci_is_pcie(dev) && pci_pcie_type(dev) == PCI_EXP_TYPE_RC_EC)
-+		root = dev;
-+	else if (pci_is_pcie(dev) && pci_pcie_type(dev) == PCI_EXP_TYPE_RC_END)
-+		root = dev->rcec;
-+	else
-+		root = pcie_find_root_port(dev);
-+
-+	if (!root || !root->aer_info)
-+		return ROOT_PORT_INTR_ON_MESG_MASK;
-+
-+	spin_lock_irqsave(&root->aer_info->irq_lock, flags);
-+	cmd = root->aer_info->root_err_cmd & ROOT_PORT_INTR_ON_MESG_MASK;
-+	spin_unlock_irqrestore(&root->aer_info->irq_lock, flags);
-+
-+	return cmd;
-+}
-+
-+static bool aer_root_status_matches_cmd(u32 cmd, u32 raw_status)
-+{
-+	if ((cmd & PCI_ERR_ROOT_CMD_COR_EN) &&
-+	    (raw_status & AER_ROOT_COR_STATUS_MASK))
-+		return true;
-+
-+	if ((cmd & PCI_ERR_ROOT_CMD_NONFATAL_EN) &&
-+	    (raw_status & PCI_ERR_ROOT_NONFATAL_RCV))
-+		return true;
-+
-+	if ((cmd & PCI_ERR_ROOT_CMD_FATAL_EN) &&
-+	    (raw_status & PCI_ERR_ROOT_FATAL_RCV))
-+		return true;
-+
-+	if ((cmd & PCI_ERR_ROOT_CMD_NONFATAL_EN) &&
-+	    (cmd & PCI_ERR_ROOT_CMD_FATAL_EN) &&
-+	    (raw_status & (PCI_ERR_ROOT_UNCOR_RCV |
-+			   PCI_ERR_ROOT_MULTI_UNCOR_RCV)))
-+		return true;
-+
-+	return false;
-+}
-+
-+/*
-+ * Filter PCI_ERR_ROOT_STATUS against the enabled OS interrupt classes in
-+ * PCI_ERR_ROOT_COMMAND[2:0] (PCIe r7.0, sec 6.2.4.1.2 & sec 7.8.4.10
-+ * Table 7-156).  Returns the status bits to queue for aer_isr_one_error()
-+ * (0 if no enabled class has a pending error), and stores the RW1CS bits
-+ * to acknowledge in *@clear_status without disturbing disabled classes or
-+ * SFW bits [10:9].
-+ *
-+ * Also sets *@uncor_id_invalid when ERR_SRC[31:16] does not belong to an
-+ * enabled uncorrectable class (lingering UNCOR_RCV == 0 drain or half-enabled
-+ * class whose FIRST_FATAL bit disagrees with the enabled class), and sets
-+ * *@filter_uncor_severity when only one of Non-Fatal/Fatal is enabled or when
-+ * draining a lingering single-class latch (UNCOR_RCV == 0) so source discovery
-+ * and error info reading filter against PCI_ERR_UNCOR_SEVER without affecting
-+ * default both-enabled interrupts.
-+ */
-+static u32 aer_filter_root_status(u32 cmd, u32 raw_status, u32 *clear_status,
-+				  bool *uncor_id_invalid,
-+				  bool *filter_uncor_severity)
-+{
-+	bool nf_en = !!(cmd & PCI_ERR_ROOT_CMD_NONFATAL_EN);
-+	bool fatal_en = !!(cmd & PCI_ERR_ROOT_CMD_FATAL_EN);
-+	bool nf_active = nf_en && (raw_status & PCI_ERR_ROOT_NONFATAL_RCV);
-+	bool fatal_active = fatal_en && (raw_status & PCI_ERR_ROOT_FATAL_RCV);
-+	bool uncor_legacy = nf_en && fatal_en &&
-+			    (raw_status & (PCI_ERR_ROOT_UNCOR_RCV |
-+					   PCI_ERR_ROOT_MULTI_UNCOR_RCV));
-+	u32 queued = 0;
-+	u32 clear = 0;
-+
-+	*uncor_id_invalid = false;
-+	*filter_uncor_severity = false;
-+
-+	if ((cmd & PCI_ERR_ROOT_CMD_COR_EN) &&
-+	    (raw_status & AER_ROOT_COR_STATUS_MASK)) {
-+		u32 cor = raw_status & AER_ROOT_COR_STATUS_MASK;
-+
-+		clear |= cor;
-+		queued |= cor;
-+	}
-+
-+	if (nf_active || fatal_active || uncor_legacy) {
-+		u32 shared = raw_status & (PCI_ERR_ROOT_UNCOR_RCV |
-+					   PCI_ERR_ROOT_MULTI_UNCOR_RCV |
-+					   PCI_ERR_ROOT_FIRST_FATAL);
-+		bool id_invalid =
-+			!(raw_status & PCI_ERR_ROOT_UNCOR_RCV) ||
-+			((nf_en != fatal_en) &&
-+			 ((nf_active && !fatal_active &&
-+			   (raw_status & PCI_ERR_ROOT_FIRST_FATAL)) ||
-+			  (!nf_active && fatal_active &&
-+			   !(raw_status & PCI_ERR_ROOT_FIRST_FATAL))));
-+
-+		clear |= shared;
-+		if (nf_active || uncor_legacy)
-+			clear |= raw_status & PCI_ERR_ROOT_NONFATAL_RCV;
-+		if (fatal_active || uncor_legacy)
-+			clear |= raw_status & PCI_ERR_ROOT_FATAL_RCV;
-+
-+		queued |= PCI_ERR_ROOT_UNCOR_RCV;
-+		if ((raw_status & PCI_ERR_ROOT_MULTI_UNCOR_RCV) ||
-+		    id_invalid || (nf_active && fatal_active))
-+			queued |= PCI_ERR_ROOT_MULTI_UNCOR_RCV;
-+		if (nf_active)
-+			queued |= PCI_ERR_ROOT_NONFATAL_RCV;
-+		if (fatal_active)
-+			queued |= PCI_ERR_ROOT_FATAL_RCV |
-+				  (raw_status & PCI_ERR_ROOT_FIRST_FATAL);
-+
-+		*uncor_id_invalid = id_invalid;
-+		*filter_uncor_severity =
-+			(nf_en != fatal_en) ||
-+			(!(raw_status & PCI_ERR_ROOT_UNCOR_RCV) &&
-+			 (nf_active != fatal_active));
-+	}
-+
-+	*clear_status = clear;
-+	return queued;
-+}
-+
-+static int aer_clear_root_status_for_cmd(struct pci_dev *dev, u32 cmd)
-+{
-+	int aer = dev->aer_cap;
-+	u32 status, clear_status;
-+	bool id_invalid, filter_sev;
-+	int ret;
-+
-+	cmd &= ROOT_PORT_INTR_ON_MESG_MASK;
-+	if (!aer || !cmd)
-+		return 0;
-+
-+	/*
-+	 * Read PCI_ERR_ROOT_STATUS first and only W1C currently set bits
-+	 * belonging to enabled classes: this preserves disabled error-class
-+	 * latches and PCIe r7.0 RC ECS SFW bits [10:9], avoids writing
-+	 * 0xffffffff on disconnect, and avoids toggling unset bits under
-+	 * aer_inject's XOR RW1CS emulation.
-+	 */
-+	ret = pci_read_config_dword(dev, aer + PCI_ERR_ROOT_STATUS, &status);
-+	if (ret)
-+		return pcibios_err_to_errno(ret);
-+	if (PCI_POSSIBLE_ERROR(status))
-+		return -ENODEV;
-+
-+	aer_filter_root_status(cmd, status, &clear_status, &id_invalid,
-+			       &filter_sev);
-+	if (!clear_status)
-+		return 0;
-+
-+	ret = pci_write_config_dword(dev, aer + PCI_ERR_ROOT_STATUS,
-+				     clear_status);
-+	return ret ? pcibios_err_to_errno(ret) : 0;
-+}
-+
- /**
-  * pci_aer_raw_clear_status - Clear AER error registers.
-  * @dev: the PCI device
-@@ -334,15 +603,28 @@ int pci_aer_raw_clear_status(struct pci_dev *dev)
- 	port_type = pci_pcie_type(dev);
- 	if (port_type == PCI_EXP_TYPE_ROOT_PORT ||
- 	    port_type == PCI_EXP_TYPE_RC_EC) {
--		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_STATUS, &status);
--		pci_write_config_dword(dev, aer + PCI_ERR_ROOT_STATUS, status);
-+		struct aer_info *info = dev->aer_info;
-+
-+		if (info) {
-+			unsigned long flags;
-+
-+			spin_lock_irqsave(&info->irq_lock, flags);
-+			aer_clear_root_status_for_cmd(dev, info->root_err_cmd);
-+			spin_unlock_irqrestore(&info->irq_lock, flags);
-+		} else {
-+			u32 cmd = ROOT_PORT_INTR_ON_MESG_MASK;
-+
-+			aer_clear_root_status_for_cmd(dev, cmd);
-+		}
- 	}
- 
--	pci_read_config_dword(dev, aer + PCI_ERR_COR_STATUS, &status);
--	pci_write_config_dword(dev, aer + PCI_ERR_COR_STATUS, status);
-+	if (!pci_read_config_dword(dev, aer + PCI_ERR_COR_STATUS, &status) &&
-+	    !PCI_POSSIBLE_ERROR(status) && status)
-+		pci_write_config_dword(dev, aer + PCI_ERR_COR_STATUS, status);
- 
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, &status);
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, status);
-+	if (!pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, &status) &&
-+	    !PCI_POSSIBLE_ERROR(status) && status)
-+		pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, status);
- 
- 	return 0;
- }
-@@ -355,52 +637,198 @@ int pci_aer_clear_status(struct pci_dev *dev)
- 	return pci_aer_raw_clear_status(dev);
- }
- 
--void pci_save_aer_state(struct pci_dev *dev)
-+static struct pci_cap_saved_state *pci_aer_get_save_state(struct pci_dev *dev)
-+{
-+	if (dev->aer_info && dev->aer_info->aer_save_state)
-+		return dev->aer_info->aer_save_state;
-+
-+	return pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
-+}
-+
-+static void __pci_save_aer_state(struct pci_dev *dev,
-+				 struct pci_cap_saved_state *save_state, int n)
- {
- 	int aer = dev->aer_cap;
-+	u32 *cap = &save_state->cap.data[0];
-+
-+	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK,
-+			      &cap[AER_SAVE_UNCOR_MASK]);
-+	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER,
-+			      &cap[AER_SAVE_UNCOR_SEVER]);
-+	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK,
-+			      &cap[AER_SAVE_COR_MASK]);
-+	pci_read_config_dword(dev, aer + PCI_ERR_CAP, &cap[AER_SAVE_CAP]);
-+	if (n == 5)
-+		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND,
-+				      &cap[AER_SAVE_ROOT_COMMAND]);
-+}
-+
-+void pci_save_aer_state(struct pci_dev *dev)
-+{
- 	struct pci_cap_saved_state *save_state;
--	u32 *cap;
-+	int n = pcie_cap_has_rtctl(dev) ? 5 : 4;
- 
--	if (!aer)
-+	if (!dev->aer_cap)
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
--	if (!save_state)
-+	save_state = pci_aer_get_save_state(dev);
-+	if (!save_state || save_state->cap.size < n * sizeof(u32))
- 		return;
- 
--	cap = &save_state->cap.data[0];
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_CAP, cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, cap++);
-+	if (dev->aer_info) {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&dev->aer_info->lock, flags);
-+		__pci_save_aer_state(dev, save_state, n);
-+		spin_unlock_irqrestore(&dev->aer_info->lock, flags);
-+	} else {
-+		__pci_save_aer_state(dev, save_state, n);
-+	}
- }
- 
--void pci_restore_aer_state(struct pci_dev *dev)
-+static void __pci_restore_aer_state(struct pci_dev *dev,
-+				    struct pci_cap_saved_state *save_state,
-+				    int n)
- {
- 	int aer = dev->aer_cap;
-+	u32 *cap = &save_state->cap.data[0];
-+
-+	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK,
-+			       cap[AER_SAVE_UNCOR_MASK]);
-+	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER,
-+			       cap[AER_SAVE_UNCOR_SEVER]);
-+	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK,
-+			       cap[AER_SAVE_COR_MASK]);
-+	pci_write_config_dword(dev, aer + PCI_ERR_CAP, cap[AER_SAVE_CAP]);
-+	if (n == 5) {
-+		u32 cmd = cap[AER_SAVE_ROOT_COMMAND];
-+
-+		/*
-+		 * Keep root_err_cmd and AER driver IRQ state authoritative for
-+		 * OS interrupt enable bits [2:0] on native AER devices so
-+		 * restoring a stale or loaded snapshot cannot re-enable HW
-+		 * interrupts after aer_remove() or aer_disable_irq() or desync
-+		 * from root_err_cmd, while preserving [31:3] (e.g. SFW bits).
-+		 */
-+		if (dev->aer_info) {
-+			u32 prev_fast, readback, hw_cmd = 0;
-+			bool native = pci_aer_available() &&
-+				      pcie_aer_is_native(dev);
-+
-+			lockdep_assert_held(&dev->aer_info->lock);
-+			spin_lock(&dev->aer_info->irq_lock);
-+			if (native) {
-+				prev_fast = dev->aer_info->fast_cmd;
-+				cmd &= ~ROOT_PORT_INTR_ON_MESG_MASK;
-+				if (dev->aer_info->aer_irq_bound &&
-+				    dev->aer_info->aer_irq_enabled) {
-+					hw_cmd = dev->aer_info->root_err_cmd &
-+						 ROOT_PORT_INTR_ON_MESG_MASK;
-+					cmd |= hw_cmd;
-+				}
-+				cap[AER_SAVE_ROOT_COMMAND] = cmd;
-+				WRITE_ONCE(dev->aer_info->fast_cmd,
-+					   prev_fast | hw_cmd);
-+				/* Publish fast_cmd before writing HW cmd. */
-+				wmb();
-+			}
-+			pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND,
-+					       cmd);
-+			if (native) {
-+				/*
-+				 * Flush posted ECAM write before narrowing
-+				 * fast_cmd.
-+				 */
-+				pci_read_config_dword(dev,
-+						      aer + PCI_ERR_ROOT_COMMAND,
-+						      &readback);
-+				/* Order ECAM readback before fast_cmd store. */
-+				mb();
-+				WRITE_ONCE(dev->aer_info->fast_cmd, hw_cmd);
-+			}
-+			spin_unlock(&dev->aer_info->irq_lock);
-+		} else {
-+			pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND,
-+					       cmd);
-+		}
-+	}
-+}
-+
-+void pci_restore_aer_state(struct pci_dev *dev)
-+{
- 	struct pci_cap_saved_state *save_state;
--	u32 *cap;
-+	int n = pcie_cap_has_rtctl(dev) ? 5 : 4;
- 
--	if (!aer)
-+	if (!dev->aer_cap)
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
--	if (!save_state)
-+	save_state = pci_aer_get_save_state(dev);
-+	if (!save_state || save_state->cap.size < n * sizeof(u32))
- 		return;
- 
--	cap = &save_state->cap.data[0];
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_CAP, *cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, *cap++);
-+	if (dev->aer_info) {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&dev->aer_info->lock, flags);
-+		__pci_restore_aer_state(dev, save_state, n);
-+		spin_unlock_irqrestore(&dev->aer_info->lock, flags);
-+	} else {
-+		__pci_restore_aer_state(dev, save_state, n);
-+	}
-+}
-+
-+void pci_aer_store_saved_state(struct pci_dev *dev,
-+			       struct pci_cap_saved_data *dst,
-+			       const struct pci_cap_saved_data *src)
-+{
-+	size_t len = sizeof(*src) + src->size;
-+
-+	if (dev->aer_info) {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&dev->aer_info->lock, flags);
-+		memcpy(dst, src, len);
-+		spin_unlock_irqrestore(&dev->aer_info->lock, flags);
-+	} else {
-+		memcpy(dst, src, len);
-+	}
-+}
-+
-+void pci_aer_load_saved_state(struct pci_dev *dev,
-+			      struct pci_cap_saved_data *dst,
-+			      const struct pci_cap_saved_data *src)
-+{
-+	if (dev->aer_info) {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&dev->aer_info->lock, flags);
-+		memcpy(dst->data, src->data, dst->size);
-+		spin_unlock_irqrestore(&dev->aer_info->lock, flags);
-+	} else {
-+		memcpy(dst->data, src->data, dst->size);
-+	}
-+}
-+
-+static void pci_aer_update_saved_reg_locked(struct pci_dev *dev,
-+					    enum pci_aer_save_idx idx, u32 val)
-+{
-+	struct pci_cap_saved_state *save_state;
-+
-+	lockdep_assert_held(&dev->aer_info->lock);
-+
-+	if (idx == AER_SAVE_ROOT_COMMAND && !pcie_cap_has_rtctl(dev))
++	if (!pdev->aer_info)
 +		return;
 +
-+	save_state = dev->aer_info->aer_save_state;
-+	if (!save_state || save_state->cap.size < (idx + 1) * sizeof(u32))
-+		return;
-+
-+	save_state->cap.data[idx] = val;
- }
- 
- void pci_aer_init(struct pci_dev *dev)
- {
-+	u32 capctl;
- 	int n;
- 
- 	if (!pci_is_pcie(dev))
-@@ -410,15 +838,24 @@ void pci_aer_init(struct pci_dev *dev)
- 	if (!dev->aer_info)
- 		return;
- 
-+	spin_lock_init(&dev->aer_info->lock);
-+	spin_lock_init(&dev->aer_info->irq_lock);
- 	ratelimit_state_init(&dev->aer_info->correctable_ratelimit,
- 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
- 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
- 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
-+	dev->aer_info->root_err_cmd = ROOT_PORT_INTR_ON_MESG_MASK;
- 
- 	dev->aer_cap = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ERR);
- 	if (!dev->aer_cap)
- 		goto enable;
- 
-+	if (!pci_read_config_dword(dev, dev->aer_cap + PCI_ERR_CAP, &capctl) &&
-+	    !PCI_POSSIBLE_ERROR(capctl)) {
-+		dev->aer_info->ecrc_gen_cap = !!(capctl & PCI_ERR_CAP_ECRC_GENC);
-+		dev->aer_info->ecrc_chk_cap = !!(capctl & PCI_ERR_CAP_ECRC_CHKC);
-+	}
-+
- 	/*
- 	 * We save/restore PCI_ERR_UNCOR_MASK, PCI_ERR_UNCOR_SEVER,
- 	 * PCI_ERR_COR_MASK, and PCI_ERR_CAP.  Root and Root Complex Event
-@@ -427,6 +864,8 @@ void pci_aer_init(struct pci_dev *dev)
- 	 */
- 	n = pcie_cap_has_rtctl(dev) ? 5 : 4;
- 	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_ERR, sizeof(u32) * n);
-+	dev->aer_info->aer_save_state =
-+		pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
- 
- 	/*
- 	 * Advisory Non-Fatal Errors are masked by default (PCIe r7.0, sec
-@@ -781,11 +1220,521 @@ const struct attribute_group aer_stats_attr_group = {
- aer_ratelimit_attrs(correctable)
- aer_ratelimit_attrs(nonfatal)
- 
-+static int aer_config_read_dword(struct pci_dev *pdev, int reg, u32 *val)
-+{
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!pdev->aer_cap || !pdev->aer_info)
-+		return -ENODEV;
-+
-+	if (pci_dev_is_disconnected(pdev))
-+		return -ENODEV;
-+
-+	pci_config_pm_runtime_get(pdev);
 +	pci_cfg_access_lock(pdev);
-+
-+	if (pci_dev_is_disconnected(pdev)) {
-+		ret = -ENODEV;
-+		goto unlock;
-+	}
-+
-+	ret = pci_read_config_dword(pdev, pdev->aer_cap + reg, val);
-+	if (ret)
-+		ret = pcibios_err_to_errno(ret);
-+	else if (PCI_POSSIBLE_ERROR(*val))
-+		ret = -ENODEV;
-+
-+unlock:
++	spin_lock_irqsave(&pdev->aer_info->irq_lock, flags);
++	pdev->aer_info->aer_irq_bound = bound;
++	spin_unlock_irqrestore(&pdev->aer_info->irq_lock, flags);
 +	pci_cfg_access_unlock(pdev);
-+	pci_config_pm_runtime_put(pdev);
-+
-+	return ret;
 +}
 +
-+/*
-+ * PCIe r7.0, sec 6.2.4.1.2 & sec 7.8.4.10 (Table 7-156): Root Error Status
-+ * latches RW1CS bits even while the corresponding Root Error Command enable
-+ * bit is 0.  W1C-clear stale latches for newly enabled classes before enabling
-+ * them so edge-triggered MSI/MSI-X interrupts are not silenced and ERR_SRC is
-+ * not left stale, without disturbing any already-enabled class, still-disabled
-+ * class, or SFW bits [10:9].
-+ *
-+ * Non-Fatal and Fatal errors share UNCOR_RCV, MULTI_UNCOR_RCV, and
-+ * FIRST_FATAL, so only clear uncorrectable latches when neither uncorrectable
-+ * class was previously enabled; if one sibling is already enabled, writing
-+ * shared uncorrectable status bits would race with hardware latching a live
-+ * sibling error and cause aer_irq() to drop the interrupt.  In that
-+ * half-enabled case, enabling the sibling transitions (enable & status) from
-+ * false to true per PCIe r7.0 sec 6.2.4.1.2 so aer_irq() drains any pending
-+ * latch atomically.
-+ */
-+static int aer_clear_stale_root_status_locked(struct pci_dev *pdev,
-+					      u32 old_cmd, u32 new_cmd)
-+{
-+	u32 uncor_mask = PCI_ERR_ROOT_CMD_NONFATAL_EN |
-+			 PCI_ERR_ROOT_CMD_FATAL_EN;
-+	u32 newly_enabled = (new_cmd & ~old_cmd) & ROOT_PORT_INTR_ON_MESG_MASK;
-+	u32 clear_cmd = 0;
-+
-+	lockdep_assert_held(&pdev->aer_info->irq_lock);
-+
-+	if (newly_enabled & PCI_ERR_ROOT_CMD_COR_EN)
-+		clear_cmd |= PCI_ERR_ROOT_CMD_COR_EN;
-+
-+	if ((newly_enabled & uncor_mask) && !(old_cmd & uncor_mask))
-+		clear_cmd |= newly_enabled & uncor_mask;
-+
-+	return aer_clear_root_status_for_cmd(pdev, clear_cmd);
-+}
-+
-+static int aer_config_rmw_reg_locked(struct pci_dev *pdev, int reg,
-+				     enum pci_aer_save_idx save_idx,
-+				     u32 user_val, u32 rsvdp_mask,
-+				     u32 clear, u32 set, bool update_root_cmd)
-+{
-+	u32 val, readback, old_cmd = 0;
-+	int ret;
-+
-+	lockdep_assert_held(&pdev->aer_info->lock);
-+
-+	ret = pci_read_config_dword(pdev, pdev->aer_cap + reg, &val);
-+	if (ret)
-+		return pcibios_err_to_errno(ret);
-+	if (PCI_POSSIBLE_ERROR(val))
-+		return -ENODEV;
-+
-+	/*
-+	 * Reject any attempt to set an RsvdP bit that is not already set in
-+	 * hardware, while allowing callers to either pass 0 for RsvdP bits or
-+	 * echo back the hardware RsvdP value during read-modify-write.
-+	 */
-+	if ((user_val & rsvdp_mask) & ~(val & rsvdp_mask))
-+		return -EINVAL;
-+
-+	if (update_root_cmd) {
-+		ret = aer_clear_stale_root_status_locked(pdev, val, set);
-+		if (ret)
-+			return ret;
-+
-+		old_cmd = pdev->aer_info->root_err_cmd &
-+			  ROOT_PORT_INTR_ON_MESG_MASK;
-+		WRITE_ONCE(pdev->aer_info->fast_cmd,
-+			   old_cmd | (set & ROOT_PORT_INTR_ON_MESG_MASK));
-+		/* Publish fast_cmd superset before enabling HW interrupts. */
-+		wmb();
-+	}
-+
-+	val = (val & ~clear) | set;
-+	ret = pci_write_config_dword(pdev, pdev->aer_cap + reg, val);
-+	if (ret) {
-+		ret = pcibios_err_to_errno(ret);
-+		goto err_restore_fast_cmd;
-+	}
-+
-+	/*
-+	 * Flush posted ECAM write and verify the device did not disconnect
-+	 * mid-update; commit the actual hardware value (capturing hardwired-0
-+	 * optional bits) to saved AER state.
-+	 */
-+	ret = pci_read_config_dword(pdev, pdev->aer_cap + reg, &readback);
-+	if (ret) {
-+		ret = pcibios_err_to_errno(ret);
-+		goto err_restore_fast_cmd;
-+	}
-+	if (PCI_POSSIBLE_ERROR(readback)) {
-+		ret = -ENODEV;
-+		goto err_restore_fast_cmd;
-+	}
-+
-+	pci_aer_update_saved_reg_locked(pdev, save_idx, readback);
-+	if (update_root_cmd) {
-+		u32 committed = readback & ROOT_PORT_INTR_ON_MESG_MASK;
-+
-+		pdev->aer_info->root_err_cmd = committed;
-+		/* Order ECAM readback before narrowing fast_cmd. */
-+		mb();
-+		WRITE_ONCE(pdev->aer_info->fast_cmd, committed);
-+	}
-+
-+	return 0;
-+
-+err_restore_fast_cmd:
-+	if (update_root_cmd) {
-+		/* Order ECAM access before restoring fast_cmd. */
-+		mb();
-+		WRITE_ONCE(pdev->aer_info->fast_cmd, old_cmd);
-+	}
-+	return ret;
-+}
-+
-+static int aer_root_cmd_rmw_locked(struct pci_dev *pdev, u32 clear, u32 set)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&pdev->aer_info->lock);
-+
-+	spin_lock(&pdev->aer_info->irq_lock);
-+	if (!pdev->aer_info->aer_irq_bound) {
-+		ret = -ENODEV;
-+		goto unlock;
-+	}
-+	if (!pdev->aer_info->aer_irq_enabled) {
-+		pdev->aer_info->root_err_cmd =
-+			set & ROOT_PORT_INTR_ON_MESG_MASK;
-+		ret = 0;
-+		goto unlock;
-+	}
-+
-+	ret = aer_config_rmw_reg_locked(pdev, PCI_ERR_ROOT_COMMAND,
-+					AER_SAVE_ROOT_COMMAND,
-+					0, 0, clear, set, true);
-+unlock:
-+	spin_unlock(&pdev->aer_info->irq_lock);
-+	return ret;
-+}
-+
-+static int aer_config_rmw_dword(struct pci_dev *pdev, int reg,
-+				enum pci_aer_save_idx save_idx,
-+				u32 user_val, u32 rsvdp_mask,
-+				u32 clear, u32 set, bool update_root_cmd)
-+{
-+	unsigned long flags;
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	ret = security_locked_down(LOCKDOWN_PCI_ACCESS);
-+	if (ret)
-+		return ret;
-+
-+	if (!pdev->aer_cap || !pdev->aer_info)
-+		return -ENODEV;
-+
-+	if (!pci_aer_available() || !pcie_aer_is_native(pdev) ||
-+	    pdev->is_virtfn)
-+		return -EACCES;
-+
-+	if (pci_dev_is_disconnected(pdev))
-+		return -ENODEV;
-+
-+	ret = pm_runtime_resume_and_get(&pdev->dev);
-+	if (ret)
-+		return ret;
-+	pci_cfg_access_lock(pdev);
-+
-+	if (pci_dev_is_disconnected(pdev)) {
-+		ret = -ENODEV;
-+		goto unlock_cfg;
-+	}
-+
-+	spin_lock_irqsave(&pdev->aer_info->lock, flags);
-+	if (update_root_cmd)
-+		ret = aer_root_cmd_rmw_locked(pdev, clear, set);
-+	else
-+		ret = aer_config_rmw_reg_locked(pdev, reg, save_idx,
-+						user_val, rsvdp_mask,
-+						clear, set, false);
-+	spin_unlock_irqrestore(&pdev->aer_info->lock, flags);
-+
-+unlock_cfg:
-+	pci_cfg_access_unlock(pdev);
-+	pm_runtime_put(&pdev->dev);
-+
-+	return ret;
-+}
-+
-+static ssize_t uncorrectable_mask_show(struct device *dev,
-+				       struct device_attribute *attr,
-+				       char *buf)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	ret = aer_config_read_dword(pdev, PCI_ERR_UNCOR_MASK, &val);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "0x%08x\n", val);
-+}
-+
-+static ssize_t uncorrectable_mask_store(struct device *dev,
-+					struct device_attribute *attr,
-+					const char *buf, size_t count)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	ret = kstrtou32(buf, 16, &val);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * PCIe r7.0, sec 7.8.4.3 (Table 7-149): Bit 0 (Undefined) must
-+	 * always be written as 1b while preserving RsvdP bits.
-+	 */
-+	ret = aer_config_rmw_dword(pdev, PCI_ERR_UNCOR_MASK,
-+				   AER_SAVE_UNCOR_MASK,
-+				   val, AER_UNCOR_RSVDP_MASK,
-+				   AER_UNCOR_VALID_MASK | PCI_ERR_UNC_UND,
-+				   (val & AER_UNCOR_VALID_MASK) |
-+				   PCI_ERR_UNC_UND, false);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+static DEVICE_ATTR_ADMIN_RW(uncorrectable_mask);
-+
-+static ssize_t uncorrectable_severity_show(struct device *dev,
-+					   struct device_attribute *attr,
-+					   char *buf)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	ret = aer_config_read_dword(pdev, PCI_ERR_UNCOR_SEVER, &val);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "0x%08x\n", val);
-+}
-+
-+static ssize_t uncorrectable_severity_store(struct device *dev,
-+					    struct device_attribute *attr,
-+					    const char *buf, size_t count)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	ret = kstrtou32(buf, 16, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret = aer_config_rmw_dword(pdev, PCI_ERR_UNCOR_SEVER,
-+				   AER_SAVE_UNCOR_SEVER,
-+				   val, AER_UNCOR_RSVDP_MASK,
-+				   AER_UNCOR_VALID_MASK,
-+				   val & AER_UNCOR_VALID_MASK, false);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+static DEVICE_ATTR_ADMIN_RW(uncorrectable_severity);
-+
-+static ssize_t correctable_mask_show(struct device *dev,
-+				     struct device_attribute *attr,
-+				     char *buf)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	ret = aer_config_read_dword(pdev, PCI_ERR_COR_MASK, &val);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "0x%08x\n", val);
-+}
-+
-+static ssize_t correctable_mask_store(struct device *dev,
-+				      struct device_attribute *attr,
-+				      const char *buf, size_t count)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	ret = kstrtou32(buf, 16, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret = aer_config_rmw_dword(pdev, PCI_ERR_COR_MASK,
-+				   AER_SAVE_COR_MASK,
-+				   val, AER_COR_RSVDP_MASK,
-+				   AER_COR_VALID_MASK,
-+				   val & AER_COR_VALID_MASK, false);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+static DEVICE_ATTR_ADMIN_RW(correctable_mask);
-+
-+static ssize_t ecrc_gen_enable_show(struct device *dev,
-+				    struct device_attribute *attr,
-+				    char *buf)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	ret = aer_config_read_dword(pdev, PCI_ERR_CAP, &val);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "%u\n", !!(val & PCI_ERR_CAP_ECRC_GENE));
-+}
-+
-+static ssize_t ecrc_gen_enable_store(struct device *dev,
-+				     struct device_attribute *attr,
-+				     const char *buf, size_t count)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	bool enable;
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	ret = kstrtobool(buf, &enable);
-+	if (ret)
-+		return ret;
-+
-+	if (!pdev->aer_cap || !pdev->aer_info)
-+		return -ENODEV;
-+
-+	if (!pdev->aer_info->ecrc_gen_cap)
-+		return -EOPNOTSUPP;
-+
-+	ret = aer_config_rmw_dword(pdev, PCI_ERR_CAP, AER_SAVE_CAP,
-+				   0, 0, PCI_ERR_CAP_ECRC_GENE,
-+				   enable ? PCI_ERR_CAP_ECRC_GENE : 0, false);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+static DEVICE_ATTR_ADMIN_RW(ecrc_gen_enable);
-+
-+static ssize_t ecrc_check_enable_show(struct device *dev,
-+				      struct device_attribute *attr,
-+				      char *buf)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	ret = aer_config_read_dword(pdev, PCI_ERR_CAP, &val);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "%u\n", !!(val & PCI_ERR_CAP_ECRC_CHKE));
-+}
-+
-+static ssize_t ecrc_check_enable_store(struct device *dev,
-+				       struct device_attribute *attr,
-+				       const char *buf, size_t count)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	bool enable;
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	ret = kstrtobool(buf, &enable);
-+	if (ret)
-+		return ret;
-+
-+	if (!pdev->aer_cap || !pdev->aer_info)
-+		return -ENODEV;
-+
-+	if (!pdev->aer_info->ecrc_chk_cap)
-+		return -EOPNOTSUPP;
-+
-+	ret = aer_config_rmw_dword(pdev, PCI_ERR_CAP, AER_SAVE_CAP,
-+				   0, 0, PCI_ERR_CAP_ECRC_CHKE,
-+				   enable ? PCI_ERR_CAP_ECRC_CHKE : 0, false);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+static DEVICE_ATTR_ADMIN_RW(ecrc_check_enable);
-+
-+static ssize_t root_error_command_show(struct device *dev,
-+				       struct device_attribute *attr,
-+				       char *buf)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	if (!pcie_cap_has_rtctl(pdev))
-+		return -EOPNOTSUPP;
-+
-+	ret = aer_config_read_dword(pdev, PCI_ERR_ROOT_COMMAND, &val);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "0x%x\n", val & ROOT_PORT_INTR_ON_MESG_MASK);
-+}
-+
-+static ssize_t root_error_command_store(struct device *dev,
-+					struct device_attribute *attr,
-+					const char *buf, size_t count)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	u32 val;
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!pcie_cap_has_rtctl(pdev))
-+		return -EOPNOTSUPP;
-+
-+	ret = kstrtou32(buf, 16, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (val & ~ROOT_PORT_INTR_ON_MESG_MASK)
-+		return -EINVAL;
-+
-+	/*
-+	 * Preserve bits [31:3] including PCIe r7.0 RC ECS SFW handling bits
-+	 * [5:3] and SFW Handling Source ID [31:16] (sec 7.8.4.9, Table 7-155).
-+	 */
-+	ret = aer_config_rmw_dword(pdev, PCI_ERR_ROOT_COMMAND,
-+				   AER_SAVE_ROOT_COMMAND,
-+				   0, 0, ROOT_PORT_INTR_ON_MESG_MASK,
-+				   val, true);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+static DEVICE_ATTR_ADMIN_RW(root_error_command);
-+
- static struct attribute *aer_attrs[] = {
- 	&dev_attr_correctable_ratelimit_interval_ms.attr,
- 	&dev_attr_correctable_ratelimit_burst.attr,
- 	&dev_attr_nonfatal_ratelimit_interval_ms.attr,
- 	&dev_attr_nonfatal_ratelimit_burst.attr,
-+	&dev_attr_uncorrectable_mask.attr,
-+	&dev_attr_uncorrectable_severity.attr,
-+	&dev_attr_correctable_mask.attr,
-+	&dev_attr_ecrc_gen_enable.attr,
-+	&dev_attr_ecrc_check_enable.attr,
-+	&dev_attr_root_error_command.attr,
- 	NULL
- };
- 
-@@ -796,7 +1745,43 @@ static bool aer_group_visible(struct kobject *kobj)
- 	return !!pdev->aer_info;
- }
- 
--DEFINE_SIMPLE_SYSFS_GROUP_VISIBLE(aer);
-+static umode_t aer_attr_visible(struct kobject *kobj,
-+				struct attribute *a, int n)
-+{
-+	struct pci_dev *pdev = to_pci_dev(kobj_to_dev(kobj));
-+
-+	if (a == &dev_attr_correctable_ratelimit_interval_ms.attr ||
-+	    a == &dev_attr_correctable_ratelimit_burst.attr ||
-+	    a == &dev_attr_nonfatal_ratelimit_interval_ms.attr ||
-+	    a == &dev_attr_nonfatal_ratelimit_burst.attr)
-+		return a->mode;
-+
-+	if (!pdev->aer_cap || !pdev->aer_info)
-+		return 0;
-+
-+	/*
-+	 * PCIe r7.0, sec 7.8.4.7 (Table 7-153): ECRC Generation Enable and
-+	 * ECRC Check Enable are VF RsvdP (governed by the associated PF).
-+	 */
-+	if (a == &dev_attr_ecrc_gen_enable.attr &&
-+	    (!pdev->aer_info->ecrc_gen_cap || pdev->is_virtfn))
-+		return 0;
-+
-+	if (a == &dev_attr_ecrc_check_enable.attr &&
-+	    (!pdev->aer_info->ecrc_chk_cap || pdev->is_virtfn))
-+		return 0;
-+
-+	if (a == &dev_attr_root_error_command.attr && !pcie_cap_has_rtctl(pdev))
-+		return 0;
-+
-+	if (!pci_aer_available() || !pcie_aer_is_native(pdev) ||
-+	    pdev->is_virtfn)
-+		return a->mode & 0400;
-+
-+	return a->mode;
-+}
-+
-+DEFINE_SYSFS_GROUP_VISIBLE(aer);
- 
- const struct attribute_group aer_attr_group = {
- 	.name = "aer",
-@@ -1174,6 +2159,24 @@ static bool source_id_valid(struct pci_dev *root, u16 id)
- 	       PCI_BUS_NUM(id) <= root->subordinate->busn_res.end;
- }
- 
-+static u32 aer_filter_uncor_severity(struct pci_dev *dev,
-+				     const struct aer_err_info *info,
-+				     u32 unmasked)
-+{
-+	u32 sever;
-+
-+	if (!info->filter_uncor_severity || !unmasked)
-+		return unmasked;
-+
-+	if (pci_read_config_dword(dev, dev->aer_cap + PCI_ERR_UNCOR_SEVER,
-+				  &sever) ||
-+	    PCI_POSSIBLE_ERROR(sever))
-+		return 0;
-+
-+	return info->severity == AER_FATAL ? (unmasked & sever) :
-+					     (unmasked & ~sever);
-+}
-+
- /**
-  * is_error_source - check whether the device is source of reported error
-  * @dev: pointer to pci_dev to be checked
-@@ -1220,12 +2223,18 @@ static bool is_error_source(struct pci_dev *dev, struct aer_err_info *e_info)
- 	if (e_info->severity == AER_CORRECTABLE) {
- 		pci_read_config_dword(dev, aer + PCI_ERR_COR_STATUS, &status);
- 		pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, &mask);
-+		if (PCI_POSSIBLE_ERROR(status) || PCI_POSSIBLE_ERROR(mask))
-+			return false;
-+		if (status & ~mask)
-+			return true;
- 	} else {
- 		pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, &status);
- 		pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, &mask);
-+		if (PCI_POSSIBLE_ERROR(status) || PCI_POSSIBLE_ERROR(mask))
-+			return false;
-+		if (aer_filter_uncor_severity(dev, e_info, status & ~mask))
-+			return true;
- 	}
--	if (status & ~mask)
--		return true;
- 
- 	return false;
- }
-@@ -1286,6 +2295,40 @@ static bool find_source_device(struct pci_dev *parent,
- 	return true;
- }
- 
-+static void __pci_aer_unmask_internal_errors(struct pci_dev *dev)
-+{
-+	int aer = dev->aer_cap;
-+	u32 mask, readback;
-+
-+	if (dev->aer_info)
-+		lockdep_assert_held(&dev->aer_info->lock);
-+
-+	if (!pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, &mask) &&
-+	    !PCI_POSSIBLE_ERROR(mask)) {
-+		mask = (mask & ~PCI_ERR_UNC_INTN) | PCI_ERR_UNC_UND;
-+		if (!pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK,
-+					    mask) &&
-+		    !pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK,
-+					   &readback) &&
-+		    !PCI_POSSIBLE_ERROR(readback) && dev->aer_info)
-+			pci_aer_update_saved_reg_locked(dev,
-+							AER_SAVE_UNCOR_MASK,
-+							readback);
-+	}
-+
-+	if (!pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, &mask) &&
-+	    !PCI_POSSIBLE_ERROR(mask)) {
-+		mask &= ~PCI_ERR_COR_INTERNAL;
-+		if (!pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK,
-+					    mask) &&
-+		    !pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK,
-+					   &readback) &&
-+		    !PCI_POSSIBLE_ERROR(readback) && dev->aer_info)
-+			pci_aer_update_saved_reg_locked(dev, AER_SAVE_COR_MASK,
-+							readback);
-+	}
-+}
-+
- /**
-  * pci_aer_unmask_internal_errors - unmask internal errors
-  * @dev: pointer to the pci_dev data structure
-@@ -1297,17 +2340,78 @@ static bool find_source_device(struct pci_dev *parent,
-  * checked in advance, e.g. with dev->aer_cap && pcie_aer_is_native(dev).
-  */
- void pci_aer_unmask_internal_errors(struct pci_dev *dev)
-+{
-+	pci_cfg_access_lock(dev);
-+	if (pci_dev_is_disconnected(dev))
-+		goto unlock;
-+
-+	if (dev->aer_info) {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&dev->aer_info->lock, flags);
-+		__pci_aer_unmask_internal_errors(dev);
-+		spin_unlock_irqrestore(&dev->aer_info->lock, flags);
-+	} else {
-+		__pci_aer_unmask_internal_errors(dev);
-+	}
-+
-+unlock:
-+	pci_cfg_access_unlock(dev);
-+}
-+
-+static void __pci_aer_mask_cor_error(struct pci_dev *dev, u32 bits)
- {
- 	int aer = dev->aer_cap;
--	u32 mask;
-+	u32 mask, readback;
-+
-+	if (dev->aer_info)
-+		lockdep_assert_held(&dev->aer_info->lock);
-+
-+	if (pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, &mask) ||
-+	    PCI_POSSIBLE_ERROR(mask))
-+		return;
-+
-+	mask |= bits;
-+	if (!pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, mask) &&
-+	    !pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, &readback) &&
-+	    !PCI_POSSIBLE_ERROR(readback) && dev->aer_info)
-+		pci_aer_update_saved_reg_locked(dev, AER_SAVE_COR_MASK,
-+						readback);
-+}
-+
-+/**
-+ * pci_aer_mask_cor_error - mask correctable AER error bits
-+ * @dev: pointer to the pci_dev data structure
-+ * @bits: PCI_ERR_COR_* mask bits to set in PCI_ERR_COR_MASK
-+ *
-+ * Set @bits in @dev's AER Correctable Error Mask register while serializing
-+ * with AER sysfs writers and updating the saved AER capability state so the
-+ * masked bits persist across reset and suspend/resume.
-+ */
-+void pci_aer_mask_cor_error(struct pci_dev *dev, u32 bits)
-+{
-+	if (!dev->aer_cap || pci_dev_is_disconnected(dev))
-+		return;
-+
-+	if (pm_runtime_get_active(&dev->dev, RPM_TRANSPARENT))
-+		return;
-+	pci_cfg_access_lock(dev);
-+	if (pci_dev_is_disconnected(dev))
-+		goto unlock;
-+
-+	if (dev->aer_info) {
-+		unsigned long flags;
- 
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, &mask);
--	mask &= ~PCI_ERR_UNC_INTN;
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, mask);
-+		spin_lock_irqsave(&dev->aer_info->lock, flags);
-+		__pci_aer_mask_cor_error(dev, bits);
-+		spin_unlock_irqrestore(&dev->aer_info->lock, flags);
-+	} else {
-+		__pci_aer_mask_cor_error(dev, bits);
-+	}
- 
--	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, &mask);
--	mask &= ~PCI_ERR_COR_INTERNAL;
--	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, mask);
-+unlock:
-+	pci_cfg_access_unlock(dev);
-+	pm_runtime_put(&dev->dev);
- }
- 
- /*
-@@ -1573,16 +2677,25 @@ int aer_get_device_error_info(struct aer_err_info *info, int i)
- 		   type == PCI_EXP_TYPE_RC_EC ||
- 		   type == PCI_EXP_TYPE_DOWNSTREAM ||
- 		   info->severity == AER_NONFATAL) {
-+		u32 unmasked;
- 
- 		/* Link is still healthy for IO reads */
- 		pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS,
- 			&info->status);
- 		pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK,
- 			&info->mask);
--		if (!(info->status & ~info->mask))
-+		if (PCI_POSSIBLE_ERROR(info->status) ||
-+		    PCI_POSSIBLE_ERROR(info->mask))
-+			return 0;
-+		unmasked = aer_filter_uncor_severity(dev, info,
-+						     info->status &
-+						     ~info->mask);
-+		if (!unmasked)
- 			return 0;
-+		if (info->filter_uncor_severity)
-+			info->status = (info->status & info->mask) | unmasked;
- 
--		aer_get_uncor_info(dev, info, info->status & ~info->mask);
-+		aer_get_uncor_info(dev, info, unmasked);
- 	}
- 
- 	return 1;
-@@ -1615,7 +2728,8 @@ static void aer_isr_one_error_type(struct pci_dev *root,
- {
- 	bool found;
- 
--	info->id_valid = source_id_valid(root, info->id);
-+	if (info->id_valid)
-+		info->id_valid = source_id_valid(root, info->id);
- 
- 	found = find_source_device(root, info);
- 
-@@ -1661,6 +2775,7 @@ static void aer_isr_one_error(struct pci_dev *root,
- 			.id = ERR_COR_ID(e_src->id),
- 			.severity = AER_CORRECTABLE,
- 			.level = KERN_WARNING,
-+			.id_valid = 1,
- 			.multi_error_valid = multi ? 1 : 0,
- 		};
- 
-@@ -1674,7 +2789,9 @@ static void aer_isr_one_error(struct pci_dev *root,
- 			.id = ERR_UNCOR_ID(e_src->id),
- 			.severity = fatal ? AER_FATAL : AER_NONFATAL,
- 			.level = KERN_ERR,
-+			.id_valid = !e_src->uncor_id_invalid,
- 			.multi_error_valid = multi ? 1 : 0,
-+			.filter_uncor_severity = e_src->filter_uncor_severity,
- 		};
- 
- 		aer_isr_one_error_type(root, &e_info);
-@@ -1702,6 +2819,52 @@ static irqreturn_t aer_isr(int irq, void *context)
- 	return IRQ_HANDLED;
- }
- 
-+static irqreturn_t __aer_irq(struct aer_rpc *rpc, u32 raw_status,
-+			     bool have_status)
-+{
-+	struct pci_dev *rp = rpc->rpd;
-+	int aer = rp->aer_cap;
-+	struct aer_err_source e_src = {};
-+	u32 cmd, clear_status;
-+
-+	if (rp->aer_info) {
-+		lockdep_assert_held(&rp->aer_info->irq_lock);
-+		if (!rp->aer_info->aer_irq_enabled)
-+			return IRQ_NONE;
-+		cmd = rp->aer_info->root_err_cmd & ROOT_PORT_INTR_ON_MESG_MASK;
-+	} else {
-+		if (pci_read_config_dword(rp, aer + PCI_ERR_ROOT_COMMAND,
-+					  &cmd) ||
-+		    PCI_POSSIBLE_ERROR(cmd))
-+			return IRQ_NONE;
-+		cmd &= ROOT_PORT_INTR_ON_MESG_MASK;
-+	}
-+
-+	if (!cmd)
-+		return IRQ_NONE;
-+
-+	if (!have_status) {
-+		if (pci_read_config_dword(rp, aer + PCI_ERR_ROOT_STATUS,
-+					  &raw_status) ||
-+		    PCI_POSSIBLE_ERROR(raw_status))
-+			return IRQ_NONE;
-+	}
-+
-+	e_src.status = aer_filter_root_status(cmd, raw_status, &clear_status,
-+					      &e_src.uncor_id_invalid,
-+					      &e_src.filter_uncor_severity);
-+	if (!e_src.status)
-+		return IRQ_NONE;
-+
-+	pci_read_config_dword(rp, aer + PCI_ERR_ROOT_ERR_SRC, &e_src.id);
-+	pci_write_config_dword(rp, aer + PCI_ERR_ROOT_STATUS, clear_status);
-+
-+	if (!kfifo_put(&rpc->aer_fifo, e_src))
-+		return IRQ_HANDLED;
-+
-+	return IRQ_WAKE_THREAD;
-+}
-+
- /**
-  * aer_irq - Root Port's ISR
-  * @irq: IRQ assigned to Root Port
-@@ -1714,42 +2877,205 @@ static irqreturn_t aer_irq(int irq, void *context)
- 	struct pcie_device *pdev = (struct pcie_device *)context;
- 	struct aer_rpc *rpc = get_service_data(pdev);
- 	struct pci_dev *rp = rpc->rpd;
--	int aer = rp->aer_cap;
--	struct aer_err_source e_src = {};
-+	struct aer_info *info = rp->aer_info;
-+	u32 status, fast_cmd;
-+	unsigned long flags;
-+	irqreturn_t ret;
-+
-+	if (!info) {
-+		if (pci_read_config_dword(rp, rp->aer_cap + PCI_ERR_ROOT_STATUS,
-+					  &status) ||
-+		    PCI_POSSIBLE_ERROR(status) ||
-+		    !(status & AER_ROOT_ERR_STATUS_MASK))
-+			return IRQ_NONE;
-+
-+		return __aer_irq(rpc, status, true);
-+	}
- 
--	pci_read_config_dword(rp, aer + PCI_ERR_ROOT_STATUS, &e_src.status);
--	if (!(e_src.status & AER_ERR_STATUS_MASK))
-+	/*
-+	 * Fast-path shared INTx interrupts without taking irq_lock or dirtying
-+	 * rp->aer_info: fast_cmd is kept as a superset of HW-enabled classes
-+	 * across enable/restore/update transitions, and __aer_irq() re-reads
-+	 * PCI_ERR_ROOT_STATUS under irq_lock before acknowledging status bits.
-+	 */
-+	fast_cmd = READ_ONCE(info->fast_cmd);
-+	if (!fast_cmd)
- 		return IRQ_NONE;
- 
--	pci_read_config_dword(rp, aer + PCI_ERR_ROOT_ERR_SRC, &e_src.id);
--	pci_write_config_dword(rp, aer + PCI_ERR_ROOT_STATUS, e_src.status);
-+	if (pci_read_config_dword(rp, rp->aer_cap + PCI_ERR_ROOT_STATUS,
-+				  &status) ||
-+	    PCI_POSSIBLE_ERROR(status) ||
-+	    !aer_root_status_matches_cmd(fast_cmd, status))
-+		return IRQ_NONE;
- 
--	if (!kfifo_put(&rpc->aer_fifo, e_src))
--		return IRQ_HANDLED;
-+	spin_lock_irqsave(&info->irq_lock, flags);
-+	ret = __aer_irq(rpc, 0, false);
-+	spin_unlock_irqrestore(&info->irq_lock, flags);
- 
--	return IRQ_WAKE_THREAD;
-+	return ret;
- }
- 
--static void aer_enable_irq(struct pci_dev *pdev)
-+static void __aer_enable_irq(struct pci_dev *pdev)
- {
- 	int aer = pdev->aer_cap;
--	u32 reg32;
-+	u32 reg32, readback, prev_fast = 0, mask = ROOT_PORT_INTR_ON_MESG_MASK;
-+
-+	if (pdev->aer_info) {
-+		lockdep_assert_held(&pdev->aer_info->lock);
-+		lockdep_assert_held(&pdev->aer_info->irq_lock);
-+		if (!pdev->aer_info->aer_irq_bound)
-+			return;
-+		mask = pdev->aer_info->root_err_cmd &
-+		       ROOT_PORT_INTR_ON_MESG_MASK;
-+		prev_fast = pdev->aer_info->fast_cmd;
-+	}
- 
- 	/* Enable Root Port's interrupt in response to error messages */
--	pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, &reg32);
--	reg32 |= ROOT_PORT_INTR_ON_MESG_MASK;
--	pci_write_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, reg32);
-+	if (pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, &reg32) ||
-+	    PCI_POSSIBLE_ERROR(reg32))
-+		return;
-+
-+	if (pdev->aer_info) {
-+		WRITE_ONCE(pdev->aer_info->fast_cmd, prev_fast | mask);
-+		/* Publish fast_cmd before enabling HW interrupts. */
-+		wmb();
-+	}
-+
-+	reg32 = (reg32 & ~ROOT_PORT_INTR_ON_MESG_MASK) | mask;
-+	if (pci_write_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, reg32) ||
-+	    pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND,
-+				  &readback) ||
-+	    PCI_POSSIBLE_ERROR(readback)) {
-+		if (pdev->aer_info) {
-+			/* Order ECAM access before restoring fast_cmd. */
-+			mb();
-+			WRITE_ONCE(pdev->aer_info->fast_cmd, prev_fast);
-+		}
-+		return;
-+	}
-+
-+	if (pdev->aer_info) {
-+		pci_aer_update_saved_reg_locked(pdev, AER_SAVE_ROOT_COMMAND,
-+						readback);
-+		pdev->aer_info->aer_irq_enabled = true;
-+		/* Order ECAM readback before narrowing fast_cmd. */
-+		mb();
-+		WRITE_ONCE(pdev->aer_info->fast_cmd, mask);
-+	}
- }
- 
--static void aer_disable_irq(struct pci_dev *pdev)
-+static void __aer_disable_irq(struct pci_dev *pdev)
- {
- 	int aer = pdev->aer_cap;
--	u32 reg32;
-+	u32 reg32, readback;
-+
-+	if (pdev->aer_info) {
-+		lockdep_assert_held(&pdev->aer_info->lock);
-+		lockdep_assert_held(&pdev->aer_info->irq_lock);
-+		pdev->aer_info->aer_irq_enabled = false;
-+	}
-+
-+	if (pci_dev_is_disconnected(pdev))
-+		goto out;
- 
- 	/* Disable Root Port's interrupt in response to error messages */
--	pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, &reg32);
-+	if (pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, &reg32) ||
-+	    PCI_POSSIBLE_ERROR(reg32))
-+		goto out;
-+
- 	reg32 &= ~ROOT_PORT_INTR_ON_MESG_MASK;
--	pci_write_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, reg32);
-+	if (!pci_write_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND, reg32) &&
-+	    !pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_COMMAND,
-+				   &readback) &&
-+	    !PCI_POSSIBLE_ERROR(readback) && pdev->aer_info)
-+		pci_aer_update_saved_reg_locked(pdev, AER_SAVE_ROOT_COMMAND,
-+						readback);
-+
-+out:
-+	if (pdev->aer_info) {
-+		/* Order ECAM readback before clearing fast_cmd. */
-+		mb();
-+		WRITE_ONCE(pdev->aer_info->fast_cmd, 0);
-+	}
-+}
-+
-+static void aer_disable_irq(struct pci_dev *pdev)
++void pci_aer_test_enable_irq(struct pci_dev *pdev)
 +{
 +	unsigned long flags;
 +
 +	pci_cfg_access_lock(pdev);
++	if (pci_dev_is_disconnected(pdev))
++		goto unlock;
++
 +	if (pdev->aer_info) {
 +		spin_lock_irqsave(&pdev->aer_info->lock, flags);
 +		spin_lock(&pdev->aer_info->irq_lock);
-+		__aer_disable_irq(pdev);
++		__aer_enable_irq(pdev);
 +		spin_unlock(&pdev->aer_info->irq_lock);
 +		spin_unlock_irqrestore(&pdev->aer_info->lock, flags);
 +	} else {
-+		__aer_disable_irq(pdev);
-+	}
-+	pci_cfg_access_unlock(pdev);
-+}
-+
-+static void __aer_clear_enabled_root_status(struct pci_dev *root)
-+{
-+	u32 cmd = ROOT_PORT_INTR_ON_MESG_MASK;
-+
-+	if (root->aer_info) {
-+		lockdep_assert_held(&root->aer_info->lock);
-+		lockdep_assert_held(&root->aer_info->irq_lock);
-+		if (!root->aer_info->aer_irq_bound)
-+			return;
-+		cmd = root->aer_info->root_err_cmd;
-+	}
-+
-+	aer_clear_root_status_for_cmd(root, cmd);
-+}
-+
-+static void aer_clear_and_enable_irq(struct pci_dev *root)
-+{
-+	unsigned long flags;
-+
-+	pci_cfg_access_lock(root);
-+	if (pci_dev_is_disconnected(root))
-+		goto unlock;
-+
-+	if (root->aer_info) {
-+		spin_lock_irqsave(&root->aer_info->lock, flags);
-+		spin_lock(&root->aer_info->irq_lock);
-+		__aer_clear_enabled_root_status(root);
-+		__aer_enable_irq(root);
-+		spin_unlock(&root->aer_info->irq_lock);
-+		spin_unlock_irqrestore(&root->aer_info->lock, flags);
-+	} else {
-+		__aer_clear_enabled_root_status(root);
-+		__aer_enable_irq(root);
++		__aer_enable_irq(pdev);
 +	}
 +
 +unlock:
-+	pci_cfg_access_unlock(root);
++	pci_cfg_access_unlock(pdev);
 +}
 +
-+static void aer_disable_and_clear_irq(struct pci_dev *pdev)
++void pci_aer_test_disable_irq(struct pci_dev *pdev)
 +{
-+	struct aer_info *info = pdev->aer_info;
-+	u32 cmd = ROOT_PORT_INTR_ON_MESG_MASK;
-+	unsigned long flags;
++	aer_disable_irq(pdev);
++}
 +
-+	pci_cfg_access_lock(pdev);
-+	if (info) {
-+		spin_lock_irqsave(&info->lock, flags);
-+		spin_lock(&info->irq_lock);
-+		__aer_disable_irq(pdev);
-+		if (!pci_dev_is_disconnected(pdev))
-+			aer_clear_root_status_for_cmd(pdev, info->root_err_cmd);
-+		spin_unlock(&info->irq_lock);
-+		spin_unlock_irqrestore(&info->lock, flags);
-+	} else {
-+		__aer_disable_irq(pdev);
-+		if (!pci_dev_is_disconnected(pdev))
-+			aer_clear_root_status_for_cmd(pdev, cmd);
++void pci_aer_test_disable_and_clear_irq(struct pci_dev *pdev)
++{
++	aer_disable_and_clear_irq(pdev);
++}
++
++irqreturn_t pci_aer_test_irq(struct pci_dev *pdev, u32 *queued_status,
++			     u32 *queued_id, bool *uncor_id_invalid,
++			     bool *filter_uncor_severity)
++{
++	struct pcie_device *pcie_dev;
++	struct aer_rpc *rpc;
++	struct aer_err_source e_src = {};
++	irqreturn_t ret;
++
++	*queued_status = 0;
++	*queued_id = 0;
++	if (uncor_id_invalid)
++		*uncor_id_invalid = false;
++	if (filter_uncor_severity)
++		*filter_uncor_severity = false;
++
++	pcie_dev = kzalloc_obj(*pcie_dev);
++	if (!pcie_dev)
++		return IRQ_NONE;
++
++	rpc = kzalloc_obj(*rpc);
++	if (!rpc) {
++		kfree(pcie_dev);
++		return IRQ_NONE;
 +	}
-+	pci_cfg_access_unlock(pdev);
- }
- 
- static int clear_status_iter(struct pci_dev *dev, void *data)
-@@ -1780,19 +3106,21 @@ static void aer_enable_rootport(struct aer_rpc *rpc)
- 	u32 reg32;
- 
- 	/* Clear PCIe Capability's Device Status */
--	pcie_capability_read_word(pdev, PCI_EXP_DEVSTA, &reg16);
--	pcie_capability_write_word(pdev, PCI_EXP_DEVSTA, reg16);
-+	if (!pcie_capability_read_word(pdev, PCI_EXP_DEVSTA, &reg16) &&
-+	    !PCI_POSSIBLE_ERROR(reg16) && reg16)
-+		pcie_capability_write_word(pdev, PCI_EXP_DEVSTA, reg16);
- 
- 	/* Disable system error generation in response to error messages */
- 	pcie_capability_clear_word(pdev, PCI_EXP_RTCTL,
- 				   SYSTEM_ERROR_INTR_ON_MESG_MASK);
- 
--	/* Clear error status of this Root Port or RCEC */
--	pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_STATUS, &reg32);
--	pci_write_config_dword(pdev, aer + PCI_ERR_ROOT_STATUS, reg32);
--
--	/* Clear error status of agents reporting to this Root Port or RCEC */
--	if (reg32 & AER_ERR_STATUS_MASK) {
-+	/*
-+	 * Clear error status of agents reporting to this Root Port or RCEC
-+	 * if an enabled error class has a pending Root Error Status latch.
-+	 */
-+	if (!pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_STATUS, &reg32) &&
-+	    !PCI_POSSIBLE_ERROR(reg32) &&
-+	    aer_root_status_matches_cmd(pci_aer_root_err_cmd(pdev), reg32)) {
- 		if (pci_pcie_type(pdev) == PCI_EXP_TYPE_RC_EC)
- 			pcie_walk_rcec(pdev, clear_status_iter, NULL);
- 		else if (pdev->subordinate)
-@@ -1800,12 +3128,14 @@ static void aer_enable_rootport(struct aer_rpc *rpc)
- 				     NULL);
- 	}
- 
--	pci_read_config_dword(pdev, aer + PCI_ERR_COR_STATUS, &reg32);
--	pci_write_config_dword(pdev, aer + PCI_ERR_COR_STATUS, reg32);
--	pci_read_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, &reg32);
--	pci_write_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, reg32);
-+	if (!pci_read_config_dword(pdev, aer + PCI_ERR_COR_STATUS, &reg32) &&
-+	    !PCI_POSSIBLE_ERROR(reg32) && reg32)
-+		pci_write_config_dword(pdev, aer + PCI_ERR_COR_STATUS, reg32);
-+	if (!pci_read_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, &reg32) &&
-+	    !PCI_POSSIBLE_ERROR(reg32) && reg32)
-+		pci_write_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, reg32);
- 
--	aer_enable_irq(pdev);
++
++	rpc->rpd = pdev;
++	INIT_KFIFO(rpc->aer_fifo);
++	set_service_data(pcie_dev, rpc);
++
++	ret = aer_irq(0, pcie_dev);
++	if (kfifo_get(&rpc->aer_fifo, &e_src)) {
++		*queued_status = e_src.status;
++		*queued_id = e_src.id;
++		if (uncor_id_invalid)
++			*uncor_id_invalid = e_src.uncor_id_invalid;
++		if (filter_uncor_severity)
++			*filter_uncor_severity = e_src.filter_uncor_severity;
++	}
++
++	kfree(rpc);
++	kfree(pcie_dev);
++	return ret;
++}
++
++bool pci_aer_test_match_device(struct pci_dev *dev, u16 err_src_id,
++			       int severity, bool id_valid,
++			       bool multi_error, bool filter_severity,
++			       u32 *out_status)
++{
++	struct aer_err_info e_info = {
++		.id = err_src_id,
++		.severity = severity,
++		.id_valid = id_valid,
++		.multi_error_valid = multi_error,
++		.filter_uncor_severity = filter_severity,
++	};
++
++	if (out_status)
++		*out_status = 0;
++
++	if (!is_error_source(dev, &e_info))
++		return false;
++
++	e_info.dev[0] = dev;
++	e_info.error_dev_num = 1;
++	if (!aer_get_device_error_info(&e_info, 0))
++		return false;
++
++	if (out_status)
++		*out_status = e_info.status;
++	return true;
++}
++
++void pci_aer_test_clear_and_enable_irq(struct pci_dev *pdev)
++{
 +	aer_clear_and_enable_irq(pdev);
- }
- 
- /**
-@@ -1816,15 +3146,7 @@ static void aer_enable_rootport(struct aer_rpc *rpc)
-  */
- static void aer_disable_rootport(struct aer_rpc *rpc)
++}
++#endif
+ static int clear_status_iter(struct pci_dev *dev, void *data)
  {
--	struct pci_dev *pdev = rpc->rpd;
--	int aer = pdev->aer_cap;
--	u32 reg32;
--
--	aer_disable_irq(pdev);
--
--	/* Clear Root's error status reg */
--	pci_read_config_dword(pdev, aer + PCI_ERR_ROOT_STATUS, &reg32);
--	pci_write_config_dword(pdev, aer + PCI_ERR_ROOT_STATUS, reg32);
-+	aer_disable_and_clear_irq(rpc->rpd);
- }
- 
- /**
-@@ -1836,7 +3158,16 @@ static void aer_disable_rootport(struct aer_rpc *rpc)
- static void aer_remove(struct pcie_device *dev)
- {
- 	struct aer_rpc *rpc = get_service_data(dev);
--
-+	struct pci_dev *port = rpc->rpd;
-+	unsigned long flags;
+ 	u16 devctl;
+diff --git a/drivers/pci/pcie/aer_sysfs_test.c b/drivers/pci/pcie/aer_sysfs_test.c
+new file mode 100644
+index 000000000000..22f6cb21658b
+--- /dev/null
++++ b/drivers/pci/pcie/aer_sysfs_test.c
+@@ -0,0 +1,1841 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for PCIe AER configuration sysfs attributes.
++ */
 +
-+	if (port->aer_info) {
-+		pci_cfg_access_lock(port);
-+		spin_lock_irqsave(&port->aer_info->irq_lock, flags);
-+		port->aer_info->aer_irq_bound = false;
-+		spin_unlock_irqrestore(&port->aer_info->irq_lock, flags);
-+		pci_cfg_access_unlock(port);
-+	}
- 	aer_disable_rootport(rpc);
- }
- 
-@@ -1849,6 +3180,7 @@ static void aer_remove(struct pcie_device *dev)
- static int aer_probe(struct pcie_device *dev)
- {
- 	int status;
-+	unsigned long flags;
- 	struct aer_rpc *rpc;
- 	struct device *device = &dev->device;
- 	struct pci_dev *port = dev->port;
-@@ -1871,6 +3203,14 @@ static int aer_probe(struct pcie_device *dev)
- 	INIT_KFIFO(rpc->aer_fifo);
- 	set_service_data(dev, rpc);
- 
-+	/*
-+	 * Disable any firmware- or kexec-enabled AER Root Port interrupts
-+	 * before requesting the IRQ: aer_irq() returns IRQ_NONE while
-+	 * aer_irq_enabled is false, so an enabled pending level-triggered
-+	 * INTx would otherwise storm until aer_enable_rootport() runs.
-+	 */
-+	aer_disable_irq(port);
++#include <kunit/test.h>
 +
- 	status = devm_request_threaded_irq(device, dev->irq, aer_irq, aer_isr,
- 					   IRQF_SHARED, "aerdrv", dev);
- 	if (status) {
-@@ -1878,6 +3218,14 @@ static int aer_probe(struct pcie_device *dev)
- 		return status;
- 	}
- 
-+	if (port->aer_info) {
-+		pci_cfg_access_lock(port);
-+		spin_lock_irqsave(&port->aer_info->irq_lock, flags);
-+		port->aer_info->aer_irq_bound = true;
-+		spin_unlock_irqrestore(&port->aer_info->irq_lock, flags);
-+		pci_cfg_access_unlock(port);
-+	}
++#include <linux/bits.h>
++#include <linux/container_of.h>
++#include <linux/device.h>
++#include <linux/gfp.h>
++#include <linux/irqreturn.h>
++#include <linux/list.h>
++#include <linux/module.h>
++#include <linux/pci.h>
++#include <linux/pci_regs.h>
++#include <linux/pm_runtime.h>
++#include <linux/security.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
 +
- 	cxl_rch_enable_rcec(port);
- 	aer_enable_rootport(rpc);
- 	pci_info(port, "enabled with IRQ %d\n", dev->irq);
-@@ -1912,7 +3260,6 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
- 	struct pci_dev *root;
- 	int aer;
- 	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
--	u32 reg32;
- 	int rc;
- 
- 	/*
-@@ -1947,13 +3294,8 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
- 			pci_is_root_bus(dev->bus) ? "Root" : "Downstream", rc);
- 	}
- 
--	if (host->native_aer && aer) {
--		/* Clear Root Error Status */
--		pci_read_config_dword(root, aer + PCI_ERR_ROOT_STATUS, &reg32);
--		pci_write_config_dword(root, aer + PCI_ERR_ROOT_STATUS, reg32);
--
--		aer_enable_irq(root);
--	}
-+	if (host->native_aer && aer)
-+		aer_clear_and_enable_irq(root);
- 
- 	return rc ? PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_RECOVERED;
- }
-diff --git a/drivers/pci/pcie/err.c b/drivers/pci/pcie/err.c
-index a450146fb285..68a297637fed 100644
---- a/drivers/pci/pcie/err.c
-+++ b/drivers/pci/pcie/err.c
-@@ -211,6 +211,47 @@ static void pci_walk_bridge(struct pci_dev *bridge,
- 		cb(bridge, userdata);
- }
- 
-+static void pcie_clear_recovery_status(struct pci_dev *dev,
-+				       pci_channel_state_t state,
-+				       bool clear_fatal_aer)
++#include "../pci.h"
++#include "portdrv.h"
++
++#define TEST_EXP_CAP		0x40
++#define TEST_AER_CAP		0x100
++#define TEST_CFG_SIZE		4096
++
++struct mock_pci_cfg {
++#ifdef CONFIG_PCI_LOCKLESS_CONFIG
++	spinlock_t lock;	/* Exercises non-raw pci_ops lock nesting */
++#else
++	raw_spinlock_t lock;	/* Called under raw pci_lock */
++#endif
++	u8 regs[TEST_CFG_SIZE];
++	bool all_ones;
++	bool rw1cs_xor;
++	unsigned int read_count;
++	unsigned int write_count;
++};
++
++#ifdef CONFIG_PCI_LOCKLESS_CONFIG
++#define mock_pci_lock_init(cfg)			spin_lock_init(&(cfg)->lock)
++#define mock_pci_lock_irqsave(cfg, flags)	spin_lock_irqsave(&(cfg)->lock, flags)
++#define mock_pci_unlock_irqrestore(cfg, flags)	spin_unlock_irqrestore(&(cfg)->lock, flags)
++#else
++#define mock_pci_lock_init(cfg)			raw_spin_lock_init(&(cfg)->lock)
++#define mock_pci_lock_irqsave(cfg, flags)	raw_spin_lock_irqsave(&(cfg)->lock, flags)
++#define mock_pci_unlock_irqrestore(cfg, flags)	raw_spin_unlock_irqrestore(&(cfg)->lock, flags)
++#endif
++
++static u32 mock_cfg_get_u32(const struct mock_pci_cfg *cfg, int where)
 +{
-+	u32 cmd = pci_aer_root_err_cmd(dev);
-+	bool clear_nf = (state == pci_channel_io_normal) ||
-+			(cmd & PCI_ERR_ROOT_CMD_NONFATAL_EN);
-+	bool clear_fatal = (state == pci_channel_io_frozen) ||
-+			   (cmd & PCI_ERR_ROOT_CMD_FATAL_EN);
-+	u16 devsta = 0;
++	return (u32)cfg->regs[where] |
++	       ((u32)cfg->regs[where + 1] << 8) |
++	       ((u32)cfg->regs[where + 2] << 16) |
++	       ((u32)cfg->regs[where + 3] << 24);
++}
 +
-+	if (clear_nf && clear_fatal) {
-+		devsta = PCI_EXP_DEVSTA_UNC_MASK;
-+	} else {
-+		if (clear_nf)
-+			devsta |= PCI_EXP_DEVSTA_NFED;
-+		if (clear_fatal)
-+			devsta |= PCI_EXP_DEVSTA_FED;
-+		if (dev->aer_cap) {
-+			u32 sev;
++static void mock_cfg_set_u32(struct mock_pci_cfg *cfg, int where, u32 val)
++{
++	cfg->regs[where] = val & 0xff;
++	cfg->regs[where + 1] = (val >> 8) & 0xff;
++	cfg->regs[where + 2] = (val >> 16) & 0xff;
++	cfg->regs[where + 3] = (val >> 24) & 0xff;
++}
 +
-+			if (!pci_read_config_dword(dev,
-+						   dev->aer_cap +
-+						   PCI_ERR_UNCOR_SEVER, &sev) &&
-+			    !PCI_POSSIBLE_ERROR(sev) &&
-+			    ((sev & PCI_ERR_UNC_UNSUP) ? clear_fatal : clear_nf))
-+				devsta |= PCI_EXP_DEVSTA_URD;
-+		} else if (clear_nf) {
-+			devsta |= PCI_EXP_DEVSTA_URD;
++static u16 mock_cfg_get_u16(const struct mock_pci_cfg *cfg, int where)
++{
++	return (u16)cfg->regs[where] | ((u16)cfg->regs[where + 1] << 8);
++}
++
++static void mock_cfg_set_u16(struct mock_pci_cfg *cfg, int where, u16 val)
++{
++	cfg->regs[where] = val & 0xff;
++	cfg->regs[where + 1] = (val >> 8) & 0xff;
++}
++
++static int mock_pci_read(struct pci_bus *bus, unsigned int devfn,
++			 int where, int size, u32 *val)
++{
++	struct mock_pci_cfg *cfg = bus->sysdata;
++	unsigned long flags;
++	u32 v = 0;
++	int i;
++
++	if (where < 0 || where + size > TEST_CFG_SIZE)
++		return PCIBIOS_BAD_REGISTER_NUMBER;
++
++	mock_pci_lock_irqsave(cfg, flags);
++	cfg->read_count++;
++	if (cfg->all_ones) {
++		if (size == 1)
++			*val = 0xff;
++		else if (size == 2)
++			*val = 0xffff;
++		else
++			*val = 0xffffffff;
++		mock_pci_unlock_irqrestore(cfg, flags);
++		return PCIBIOS_SUCCESSFUL;
++	}
++
++	for (i = 0; i < size; i++)
++		v |= (u32)cfg->regs[where + i] << (i * 8);
++
++	*val = v;
++	mock_pci_unlock_irqrestore(cfg, flags);
++	return PCIBIOS_SUCCESSFUL;
++}
++
++static int mock_pci_write(struct pci_bus *bus, unsigned int devfn,
++			  int where, int size, u32 val)
++{
++	struct mock_pci_cfg *cfg = bus->sysdata;
++	unsigned long flags;
++	int i;
++
++	if (where < 0 || where + size > TEST_CFG_SIZE)
++		return PCIBIOS_BAD_REGISTER_NUMBER;
++
++	mock_pci_lock_irqsave(cfg, flags);
++	cfg->write_count++;
++
++	/* Emulate RW1CS bits [6:0] and [10:9] of PCI_ERR_ROOT_STATUS */
++	if (where == TEST_AER_CAP + PCI_ERR_ROOT_STATUS && size == 4) {
++		u32 cur = mock_cfg_get_u32(cfg, where);
++
++		if (cfg->rw1cs_xor)
++			cur ^= val & 0x0000067fU;
++		else
++			cur &= ~(val & 0x0000067fU);
++		mock_cfg_set_u32(cfg, where, cur);
++		mock_pci_unlock_irqrestore(cfg, flags);
++		return PCIBIOS_SUCCESSFUL;
++	}
++
++	/* Emulate RW1CS bits of PCI_ERR_UNCOR_STATUS */
++	if (where == TEST_AER_CAP + PCI_ERR_UNCOR_STATUS && size == 4) {
++		u32 cur = mock_cfg_get_u32(cfg, where);
++
++		cur &= ~val;
++		mock_cfg_set_u32(cfg, where, cur);
++		mock_pci_unlock_irqrestore(cfg, flags);
++		return PCIBIOS_SUCCESSFUL;
++	}
++
++	/* Emulate RW1C error bits [3:0] of PCI_EXP_DEVSTA */
++	if (where == TEST_EXP_CAP + PCI_EXP_DEVSTA && size == 2) {
++		u16 cur = mock_cfg_get_u16(cfg, where);
++		u16 rw1c = PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_NFED |
++			   PCI_EXP_DEVSTA_FED | PCI_EXP_DEVSTA_URD;
++
++		cur &= ~(val & rw1c);
++		mock_cfg_set_u16(cfg, where, cur);
++		mock_pci_unlock_irqrestore(cfg, flags);
++		return PCIBIOS_SUCCESSFUL;
++	}
++
++	for (i = 0; i < size; i++)
++		cfg->regs[where + i] = (val >> (i * 8)) & 0xff;
++
++	mock_pci_unlock_irqrestore(cfg, flags);
++	return PCIBIOS_SUCCESSFUL;
++}
++
++static struct pci_ops mock_pci_ops = {
++	.read	= mock_pci_read,
++	.write	= mock_pci_write,
++};
++
++struct mock_pci_fixture {
++	struct pci_host_bridge *host;
++	struct pci_bus *bus;
++	struct pci_dev *pdev;
++	struct mock_pci_cfg *cfg;
++	bool pm_enabled;
++};
++
++static void destroy_mock_dev_action(void *data)
++{
++	struct mock_pci_fixture *f = data;
++	struct pci_cap_saved_state *tmp;
++	struct hlist_node *n;
++
++	if (f->pm_enabled)
++		pm_runtime_disable(&f->pdev->dev);
++	pci_aer_exit(f->pdev);
++	hlist_for_each_entry_safe(tmp, n, &f->pdev->saved_cap_space, next) {
++		hlist_del(&tmp->next);
++		kfree(tmp);
++	}
++}
++
++static struct mock_pci_fixture *create_mock_dev_raw(struct kunit *test,
++						    int pcie_type,
++						    unsigned int devfn,
++						    bool has_aer,
++						    bool native_aer,
++						    bool is_vf,
++						    bool enable_pm)
++{
++	struct mock_pci_fixture *f;
++	u16 pcie_flags;
++
++	f = kunit_kzalloc(test, sizeof(*f), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, f);
++
++	f->host = kunit_kzalloc(test, sizeof(*f->host), GFP_KERNEL);
++	f->bus = kunit_kzalloc(test, sizeof(*f->bus), GFP_KERNEL);
++	f->pdev = kunit_kzalloc(test, sizeof(*f->pdev), GFP_KERNEL);
++	f->cfg = kunit_kzalloc(test, sizeof(*f->cfg), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, f->host);
++	KUNIT_ASSERT_NOT_NULL(test, f->bus);
++	KUNIT_ASSERT_NOT_NULL(test, f->pdev);
++	KUNIT_ASSERT_NOT_NULL(test, f->cfg);
++
++	mock_pci_lock_init(f->cfg);
++	device_initialize(&f->host->dev);
++	device_initialize(&f->bus->dev);
++	device_initialize(&f->pdev->dev);
++	pm_runtime_set_active(&f->pdev->dev);
++	if (enable_pm) {
++		pm_runtime_enable(&f->pdev->dev);
++		f->pm_enabled = true;
++	}
++
++	f->host->native_aer = native_aer;
++	f->host->bus = f->bus;
++	f->bus->bridge = &f->host->dev;
++	f->bus->ops = &mock_pci_ops;
++	f->bus->sysdata = f->cfg;
++
++	f->pdev->bus = f->bus;
++	f->pdev->devfn = devfn;
++	f->pdev->cfg_size = TEST_CFG_SIZE;
++	f->pdev->pcie_cap = TEST_EXP_CAP;
++	f->pdev->is_virtfn = is_vf;
++	f->pdev->current_state = PCI_D0;
++	f->pdev->error_state = pci_channel_io_normal;
++	INIT_HLIST_HEAD(&f->pdev->saved_cap_space);
++
++	KUNIT_ASSERT_EQ(test,
++			kunit_add_action_or_reset(test, destroy_mock_dev_action,
++						  f),
++			0);
++
++	pcie_flags = (pcie_type << 4) | 2; /* PCIe Cap v2 */
++	f->pdev->pcie_flags_reg = pcie_flags;
++
++	/* Standard PCIe Capability at TEST_EXP_CAP */
++	f->cfg->regs[PCI_CAPABILITY_LIST] = TEST_EXP_CAP;
++	mock_cfg_set_u16(f->cfg, PCI_STATUS, PCI_STATUS_CAP_LIST);
++	f->cfg->regs[TEST_EXP_CAP] = PCI_CAP_ID_EXP;
++	mock_cfg_set_u16(f->cfg, TEST_EXP_CAP + PCI_EXP_FLAGS, pcie_flags);
++
++	if (has_aer) {
++		mock_cfg_set_u32(f->cfg, TEST_AER_CAP,
++				 PCI_EXT_CAP_ID_ERR | (3U << 16));
++		/* Spec defaults: UIEM (bit 22) & PTBM (bit 26) masked */
++		mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK,
++				 PCI_ERR_UNC_INTN | PCI_ERR_UNC_POISON_BLK);
++		mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER,
++				 PCI_ERR_UNC_DLP | PCI_ERR_UNC_SURPDN |
++				 PCI_ERR_UNC_MALF_TLP | PCI_ERR_UNC_INTN);
++		mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_COR_MASK,
++				 PCI_ERR_COR_ADV_NFAT | PCI_ERR_COR_INTERNAL |
++				 PCI_ERR_COR_LOG_OVER);
++		mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP,
++				 PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_CHKC);
++		mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND,
++				 0x0);
++	}
++
++	return f;
++}
++
++static struct mock_pci_fixture *create_mock_dev(struct kunit *test,
++						int pcie_type,
++						unsigned int devfn,
++						bool has_aer,
++						bool native_aer,
++						bool is_vf)
++{
++	return create_mock_dev_raw(test, pcie_type, devfn, has_aer, native_aer,
++				   is_vf, true);
++}
++
++static void free_sysfs_buf_action(void *buf)
++{
++	free_page((unsigned long)buf);
++}
++
++static char *alloc_sysfs_buf(struct kunit *test)
++{
++	char *buf = (char *)get_zeroed_page(GFP_KERNEL);
++
++	KUNIT_ASSERT_NOT_NULL(test, buf);
++	KUNIT_ASSERT_EQ(test,
++			kunit_add_action_or_reset(test, free_sysfs_buf_action,
++						  buf),
++			0);
++	return buf;
++}
++
++struct saved_state_slot {
++	struct pci_saved_state *state;
++};
++
++static void free_saved_state_slot_action(void *data)
++{
++	struct saved_state_slot *slot = data;
++
++	kfree(slot->state);
++}
++
++static struct saved_state_slot *store_saved_state_managed(struct kunit *test,
++							  struct pci_dev *pdev)
++{
++	struct saved_state_slot *slot;
++
++	slot = kunit_kzalloc(test, sizeof(*slot), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, slot);
++
++	slot->state = pci_store_saved_state(pdev);
++	KUNIT_ASSERT_NOT_NULL(test, slot->state);
++	KUNIT_ASSERT_EQ(test,
++			kunit_add_action_or_reset(test,
++						  free_saved_state_slot_action,
++						  slot),
++			0);
++	return slot;
++}
++
++static struct device_attribute *find_group_attr(const struct attribute_group *g,
++						const char *name, int *idx_out)
++{
++	struct attribute *a;
++	int i;
++
++	for (i = 0; (a = g->attrs[i]) != NULL; i++) {
++		if (!strcmp(a->name, name)) {
++			if (idx_out)
++				*idx_out = i;
++			return container_of(a, struct device_attribute, attr);
 +		}
 +	}
 +
-+	if (devsta)
-+		pcie_capability_write_word(dev, PCI_EXP_DEVSTA, devsta);
-+
-+	if (clear_nf)
-+		pci_aer_clear_nonfatal_status(dev);
-+	if (clear_fatal_aer && clear_fatal)
-+		pci_aer_clear_fatal_status(dev);
++	return NULL;
 +}
++
++static umode_t check_group_attr_visible(const struct attribute_group *g,
++					struct pci_dev *pdev,
++					const char *name)
++{
++	struct device_attribute *da;
++	umode_t first;
++	int idx = 0;
++
++	first = g->is_visible(&pdev->dev.kobj, g->attrs[0], 0);
++	if (first == SYSFS_GROUP_INVISIBLE)
++		return 0;
++
++	da = find_group_attr(g, name, &idx);
++	if (!da)
++		return 0;
++
++	return g->is_visible(&pdev->dev.kobj, &da->attr, idx);
++}
++
++static void aer_sysfs_skip_if_locked_down(struct kunit *test)
++{
++	if (security_locked_down(LOCKDOWN_PCI_ACCESS))
++		kunit_skip(test, "PCI config writes blocked by kernel lockdown");
++}
++
++static void aer_sysfs_expect_show(struct kunit *test, struct pci_dev *pdev,
++				  struct device_attribute *da, char *buf,
++				  const char *expected)
++{
++	ssize_t ret;
++
++	buf[0] = '\0';
++	ret = da->show(&pdev->dev, da, buf);
++	KUNIT_ASSERT_GT(test, ret, 0);
++	KUNIT_EXPECT_STREQ(test, buf, expected);
++}
++
++static void aer_sysfs_visibility_test(struct kunit *test)
++{
++	struct mock_pci_fixture *f;
++
++	/* 1. Native AER-capable Root Port with ECRC Gen + Check Cap */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			    true, true, false);
++	pci_aer_init(f->pdev);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "uncorrectable_mask"),
++			0600);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "uncorrectable_severity"),
++			0600);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "correctable_mask"),
++			0600);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "ecrc_gen_enable"),
++			0600);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "ecrc_check_enable"),
++			0600);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "root_error_command"),
++			0600);
++
++	/* 2. Native Endpoint without ECRC Gen Cap: hides root_error_command & ecrc_gen */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ENDPOINT, PCI_DEVFN(0, 0),
++			    true, true, false);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP,
++			 PCI_ERR_CAP_ECRC_CHKC);
++	pci_aer_init(f->pdev);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "ecrc_gen_enable"),
++			0);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "ecrc_check_enable"),
++			0600);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "root_error_command"),
++			0);
++
++	/* 3. Native RCEC exposes root_error_command */
++	f = create_mock_dev(test, PCI_EXP_TYPE_RC_EC, PCI_DEVFN(0, 0),
++			    true, true, false);
++	pci_aer_init(f->pdev);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "root_error_command"),
++			0600);
++
++	/* 4. Firmware-First RP exposes AER config attrs read-only (0400) */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			    true, false, false);
++	pci_aer_init(f->pdev);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "uncorrectable_mask"),
++			0400);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "root_error_command"),
++			0400);
++
++	/* 5. SR-IOV VF exposes masks RO (0400) and hides VF RsvdP ECRC attrs */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ENDPOINT, PCI_DEVFN(0, 1),
++			    true, true, true);
++	pci_aer_init(f->pdev);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "uncorrectable_mask"),
++			0400);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "ecrc_gen_enable"),
++			0);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "ecrc_check_enable"),
++			0);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "root_error_command"),
++			0);
++
++	/* 6. Baseline-only PCIe EP (aer_cap == 0, aer_info != NULL): all config hidden */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ENDPOINT, PCI_DEVFN(0, 0),
++			    false, true, false);
++	pci_aer_init(f->pdev);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "correctable_ratelimit_burst"),
++			0644);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "uncorrectable_mask"),
++			0);
++	KUNIT_EXPECT_EQ(test, check_group_attr_visible(&aer_attr_group, f->pdev,
++						       "correctable_mask"),
++			0);
++}
++
++static void aer_sysfs_masks_and_severity_test(struct kunit *test)
++{
++	struct mock_pci_fixture *f;
++	struct device_attribute *da_um, *da_us, *da_cm;
++	struct saved_state_slot *saved;
++	char *buf = alloc_sysfs_buf(test);
++	ssize_t ret;
++
++	aer_sysfs_skip_if_locked_down(test);
++
++	f = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			    true, true, false);
++	/* Pre-seed an RsvdP bit (bit 6 = 0x40) in UNCOR_MASK & UNCOR_SEVER */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK,
++			 PCI_ERR_UNC_INTN | 0x00000040);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER,
++			 PCI_ERR_UNC_DLP | 0x00000041);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_COR_MASK,
++			 PCI_ERR_COR_ADV_NFAT | 0x00010000);
++	pci_aer_init(f->pdev);
++	pci_save_aer_state(f->pdev);
++
++	da_um = find_group_attr(&aer_attr_group, "uncorrectable_mask", NULL);
++	da_us = find_group_attr(&aer_attr_group, "uncorrectable_severity", NULL);
++	da_cm = find_group_attr(&aer_attr_group, "correctable_mask", NULL);
++	KUNIT_ASSERT_NOT_NULL(test, da_um);
++	KUNIT_ASSERT_NOT_NULL(test, da_us);
++	KUNIT_ASSERT_NOT_NULL(test, da_cm);
++
++	/*
++	 * Bare leading-zero hex "00100000\n" MUST parse as base-16 0x00100000
++	 * (NOT octal 0x00008000).  Bit 0 forced to 1b (Table 7-149) and
++	 * pre-existing RsvdP bit 6 (0x40) preserved.
++	 */
++	ret = da_um->store(&f->pdev->dev, da_um, "00100000\n", 9);
++	KUNIT_EXPECT_EQ(test, ret, 9);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_MASK),
++			PCI_ERR_UNC_UNSUP | 0x00000040 | PCI_ERR_UNC_UND);
++
++	/* Identity RMW (echoing read-back value with HW RsvdP bit 6) succeeds */
++	buf[0] = '\0';
++	ret = da_um->show(&f->pdev->dev, da_um, buf);
++	KUNIT_ASSERT_GT(test, ret, 0);
++	KUNIT_EXPECT_STREQ(test, buf, "0x00100041\n");
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, buf, ret), ret);
++
++	/* Setting a NEW RsvdP bit (bit 7 = 0x80) not set in HW -> -EINVAL */
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "0x00100080\n", 11),
++			-EINVAL);
++
++	/* Write uncorrectable_severity with r7.0 IDE Check bit (bit 28) */
++	ret = da_us->store(&f->pdev->dev, da_us, "0x10462030\n", 11);
++	KUNIT_EXPECT_EQ(test, ret, 11);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_SEVER),
++			0x10462030U | 0x00000041U);
++
++	/* Write correctable_mask -> preserves pre-existing RsvdP bit 16 */
++	ret = da_cm->store(&f->pdev->dev, da_cm, "0x0000e000\n", 11);
++	KUNIT_EXPECT_EQ(test, ret, 11);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_COR_MASK),
++			0x0000e000U | 0x00010000U);
++
++	/* Setting a new RsvdP bit (bit 17) in correctable_mask -> -EINVAL */
++	KUNIT_EXPECT_EQ(test, da_cm->store(&f->pdev->dev, da_cm, "0x0002e000\n", 11),
++			-EINVAL);
++
++	/* Verify pci_aer_mask_cor_error() quirk helper updates HW + saved state */
++	pci_aer_mask_cor_error(f->pdev, PCI_ERR_COR_REP_TIMER);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_COR_MASK),
++			0x0000e000U | 0x00010000U | PCI_ERR_COR_REP_TIMER);
++
++	/* Simulate hardware reset wiping registers; pci_restore_aer_state must restore */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK, 0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER, 0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_COR_MASK, 0);
++	pci_restore_aer_state(f->pdev);
++
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_MASK),
++			PCI_ERR_UNC_UNSUP | 0x00000040 | PCI_ERR_UNC_UND);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_SEVER),
++			0x10462030U | 0x00000041U);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_COR_MASK),
++			0x0000e000U | 0x00010000U | PCI_ERR_COR_REP_TIMER);
++
++	/* Verify locked pci_store/load_saved_state() AER snapshot round-trip */
++	f->pdev->state_saved = true;
++	saved = store_saved_state_managed(test, f->pdev);
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "0x0\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_MASK),
++			0x00000040 | PCI_ERR_UNC_UND);
++	KUNIT_ASSERT_EQ(test,
++			pci_load_and_free_saved_state(f->pdev, &saved->state),
++			0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK, 0);
++	pci_restore_aer_state(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_MASK),
++			PCI_ERR_UNC_UNSUP | 0x00000040 | PCI_ERR_UNC_UND);
++}
++
++static void aer_sysfs_ecrc_and_root_cmd_test(struct kunit *test)
++{
++	struct mock_pci_fixture *f, *ff;
++	struct device_attribute *da_gen, *da_chk, *da_rc;
++	struct saved_state_slot *saved_prebind, *saved_enabled;
++	unsigned int writes_before;
++	char *buf = alloc_sysfs_buf(test);
++	const u32 all_root_sts = PCI_ERR_ROOT_COR_RCV |
++				 PCI_ERR_ROOT_MULTI_COR_RCV |
++				 PCI_ERR_ROOT_UNCOR_RCV |
++				 PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++				 PCI_ERR_ROOT_FIRST_FATAL |
++				 PCI_ERR_ROOT_NONFATAL_RCV |
++				 PCI_ERR_ROOT_FATAL_RCV |
++				 BIT(9) | BIT(10);
++
++	aer_sysfs_skip_if_locked_down(test);
++
++	f = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			    true, true, false);
++	/* Pre-seed Multiple Header Recording Enable (bit 10) in PCI_ERR_CAP */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP,
++			 PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_CHKC |
++			 BIT(10));
++	/* Pre-seed r7.0 RC ECS SFW bits [5:3] + SFW Source ID [31:16] in ROOT_COMMAND */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND,
++			 0x12340038U);
++	pci_aer_init(f->pdev);
++	/*
++	 * Isolate from boot-time pcie_ecrc policy (e.g. pci=ecrc=on) which
++	 * pci_aer_init() applies via pcie_set_ecrc_checking().
++	 */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP,
++			 PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_CHKC |
++			 BIT(10));
++	pci_save_aer_state(f->pdev);
++
++	da_gen = find_group_attr(&aer_attr_group, "ecrc_gen_enable", NULL);
++	da_chk = find_group_attr(&aer_attr_group, "ecrc_check_enable", NULL);
++	da_rc = find_group_attr(&aer_attr_group, "root_error_command", NULL);
++	KUNIT_ASSERT_NOT_NULL(test, da_gen);
++	KUNIT_ASSERT_NOT_NULL(test, da_chk);
++	KUNIT_ASSERT_NOT_NULL(test, da_rc);
++
++	aer_sysfs_expect_show(test, f->pdev, da_gen, buf, "0\n");
++	aer_sysfs_expect_show(test, f->pdev, da_chk, buf, "0\n");
++
++	/* Toggle ECRC Gen & Check on, then off, preserving bit 10 (MHRE) */
++	KUNIT_EXPECT_EQ(test, da_gen->store(&f->pdev->dev, da_gen, "1\n", 2), 2);
++	KUNIT_EXPECT_EQ(test, da_chk->store(&f->pdev->dev, da_chk, "1\n", 2), 2);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP),
++			PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_GENE |
++			PCI_ERR_CAP_ECRC_CHKC | PCI_ERR_CAP_ECRC_CHKE |
++			BIT(10));
++
++	aer_sysfs_expect_show(test, f->pdev, da_gen, buf, "1\n");
++	aer_sysfs_expect_show(test, f->pdev, da_chk, buf, "1\n");
++
++	KUNIT_EXPECT_EQ(test, da_gen->store(&f->pdev->dev, da_gen, "0\n", 2), 2);
++	KUNIT_EXPECT_EQ(test, da_chk->store(&f->pdev->dev, da_chk, "0\n", 2), 2);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP),
++			PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_CHKC |
++			BIT(10));
++	aer_sysfs_expect_show(test, f->pdev, da_gen, buf, "0\n");
++	aer_sysfs_expect_show(test, f->pdev, da_chk, buf, "0\n");
++
++	/* Restore saved state after disabling ECRC keeps GENE/CHKE cleared */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP,
++			 PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_GENE |
++			 PCI_ERR_CAP_ECRC_CHKC | PCI_ERR_CAP_ECRC_CHKE);
++	pci_restore_aer_state(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP),
++			PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_CHKC |
++			BIT(10));
++
++	/* Re-enable ECRC to verify enabled state restore below */
++	KUNIT_EXPECT_EQ(test, da_gen->store(&f->pdev->dev, da_gen, "1\n", 2), 2);
++	KUNIT_EXPECT_EQ(test, da_chk->store(&f->pdev->dev, da_chk, "1\n", 2), 2);
++
++	/* Snapshot pre-bind saved state (ROOT_COMMAND[2:0] == 0, [31:3] set) */
++	f->pdev->state_saved = true;
++	saved_prebind = store_saved_state_managed(test, f->pdev);
++
++	/* Writing root_error_command BEFORE AER service is bound -> -ENODEV */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x5\n", 4),
++			-ENODEV);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x12340038U);
++
++	/* Bind AER service + enable IRQ -> writes succeed and preserve [31:3] */
++	pci_aer_test_set_irq_bound(f->pdev, true);
++	pci_aer_test_enable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x5\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x1234003dU);
++	aer_sysfs_expect_show(test, f->pdev, da_rc, buf, "0x5\n");
++
++	/*
++	 * Re-enabling classes in root_error_command W1C-clears stale
++	 * PCI_ERR_ROOT_STATUS latches for newly enabled classes while
++	 * preserving already-enabled classes and SFW bits [10:9].
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	/* 0x0 -> 0x1 (COR_EN): clears COR_RCV | MULTI_COR_RCV only */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x1\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			all_root_sts & ~(PCI_ERR_ROOT_COR_RCV |
++					 PCI_ERR_ROOT_MULTI_COR_RCV));
++
++	/*
++	 * Under aer_inject-style XOR RW1CS emulation, enabling classes when
++	 * PCI_ERR_ROOT_STATUS is 0 must not write PCI_ERR_ROOT_STATUS at all,
++	 * and enabling with a subset of bits set must only W1C those set bits
++	 * without toggling unset bits to 1.
++	 */
++	f->cfg->rw1cs_xor = true;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS, 0);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			0U);
++
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_COR_RCV);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x1\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			0U);
++	f->cfg->rw1cs_xor = false;
++
++	/*
++	 * 0x1 -> 0x3 (NONFATAL_EN from both-uncor-off): clears NONFATAL +
++	 * shared uncor bits while preserving COR, still-disabled FATAL_RCV,
++	 * and SFW bits [10:9].
++	 */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x3\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV | BIT(9) | BIT(10));
++
++	/*
++	 * 0x0 -> 0x2 (NONFATAL_EN only): preserves COR, FATAL_RCV, and SFW;
++	 * when only FATAL is latched (NONFATAL_RCV == 0), performs 0 status
++	 * writes and leaves UNCOR_RCV | FATAL_RCV | FIRST_FATAL intact.
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x2\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV | BIT(9) | BIT(10));
++
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_FATAL_RCV |
++			 PCI_ERR_ROOT_FIRST_FATAL);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x2\n", 4), 4);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_FATAL_RCV |
++			PCI_ERR_ROOT_FIRST_FATAL);
++
++	/*
++	 * 0x0 -> 0x4 (FATAL_EN only): preserves COR, NONFATAL_RCV, and SFW;
++	 * when only NONFATAL is latched (FATAL_RCV == 0), performs 0 status
++	 * writes and leaves UNCOR_RCV | NONFATAL_RCV intact.
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_NONFATAL_RCV);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_NONFATAL_RCV);
++
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x3\n", 4), 4);
++
++	/*
++	 * 0x3 -> 0x7 (FATAL_EN while NONFATAL_EN active): never W1C shared
++	 * uncorrectable status bits (avoids racing with live sibling aer_irq),
++	 * regardless of whether NONFATAL_RCV is 0 or 1.  Only ROOT_COMMAND is
++	 * written.
++	 */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts & ~PCI_ERR_ROOT_NONFATAL_RCV);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			all_root_sts & ~PCI_ERR_ROOT_NONFATAL_RCV);
++
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x3\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			all_root_sts);
++
++	/*
++	 * 0x5 -> 0x7 (NONFATAL_EN while FATAL_EN active): never W1C shared
++	 * uncorrectable status bits; only ROOT_COMMAND is written.
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x5\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts & ~PCI_ERR_ROOT_FATAL_RCV);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			all_root_sts & ~PCI_ERR_ROOT_FATAL_RCV);
++
++	/*
++	 * 0x4 -> 0x7 (COR_EN + NONFATAL_EN while FATAL_EN active): W1C-clears
++	 * COR_RCV | MULTI_COR_RCV only while preserving all uncor & SFW bits.
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			all_root_sts & ~(PCI_ERR_ROOT_COR_RCV |
++					 PCI_ERR_ROOT_MULTI_COR_RCV));
++
++	/*
++	 * While IRQ is temporarily disabled (mid-reset/suspend), store defers
++	 * the HW write until aer_enable_irq() re-arms the Root Port.
++	 */
++	pci_aer_test_disable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x12340038U);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x3\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x12340038U);
++
++	/* Failed aer_enable_irq() on all-ones must not latch IRQ enabled */
++	f->cfg->all_ones = true;
++	pci_aer_test_enable_irq(f->pdev);
++	f->cfg->all_ones = false;
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x6\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x12340038U);
++
++	pci_aer_test_enable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x1234003eU);
++
++	/* Restore saved state after simulated reset preserves ECRC & root_cmd */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP, 0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND, 0);
++	pci_restore_aer_state(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP),
++			PCI_ERR_CAP_ECRC_GENC | PCI_ERR_CAP_ECRC_GENE |
++			PCI_ERR_CAP_ECRC_CHKC | PCI_ERR_CAP_ECRC_CHKE |
++			BIT(10));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x1234003eU);
++
++	/* Snapshot enabled state (ROOT_COMMAND == 0x1234003eU) */
++	saved_enabled = store_saved_state_managed(test, f->pdev);
++
++	/*
++	 * Loading a pre-bind snapshot (ROOT_COMMAND[2:0] == 0) while IRQ is
++	 * bound & enabled preserves active root_err_cmd (0x6) and [31:3].
++	 */
++	KUNIT_ASSERT_EQ(test,
++			pci_load_and_free_saved_state(f->pdev,
++						      &saved_prebind->state),
++			0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND, 0);
++	pci_restore_aer_state(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x1234003eU);
++
++	/*
++	 * Restoring an enabled snapshot while IRQ is disabled keeps [2:0] == 0
++	 * while still restoring [31:3].
++	 */
++	pci_aer_test_disable_irq(f->pdev);
++	KUNIT_ASSERT_EQ(test,
++			pci_load_saved_state(f->pdev, saved_enabled->state), 0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND, 0);
++	pci_restore_aer_state(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x12340038U);
++
++	/*
++	 * Unbinding AER service prevents both aer_enable_irq() and restoring
++	 * an enabled snapshot from re-enabling HW interrupts, and rejects
++	 * subsequent root_error_command stores.
++	 */
++	pci_aer_test_set_irq_bound(f->pdev, false);
++	pci_aer_test_enable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x12340038U);
++	KUNIT_ASSERT_EQ(test,
++			pci_load_and_free_saved_state(f->pdev,
++						      &saved_enabled->state),
++			0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND, 0);
++	pci_restore_aer_state(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x12340038U);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4),
++			-ENODEV);
++
++	/* Firmware-First Root Port restores PCI_ERR_ROOT_COMMAND verbatim */
++	ff = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			     true, false, false);
++	mock_cfg_set_u32(ff->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND,
++			 0x1234003fU);
++	pci_aer_init(ff->pdev);
++	pci_save_aer_state(ff->pdev);
++	mock_cfg_set_u32(ff->cfg, TEST_AER_CAP + PCI_ERR_ROOT_COMMAND, 0);
++	pci_restore_aer_state(ff->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(ff->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND),
++			0x1234003fU);
++}
++
++static void aer_sysfs_negative_paths_test(struct kunit *test)
++{
++	struct mock_pci_fixture *f;
++	struct device_attribute *da_um, *da_gen, *da_rc;
++	char *buf = alloc_sysfs_buf(test);
++	unsigned int writes_before;
++
++	aer_sysfs_skip_if_locked_down(test);
++
++	da_um = find_group_attr(&aer_attr_group, "uncorrectable_mask", NULL);
++	da_gen = find_group_attr(&aer_attr_group, "ecrc_gen_enable", NULL);
++	da_rc = find_group_attr(&aer_attr_group, "root_error_command", NULL);
++	KUNIT_ASSERT_NOT_NULL(test, da_um);
++	KUNIT_ASSERT_NOT_NULL(test, da_gen);
++	KUNIT_ASSERT_NOT_NULL(test, da_rc);
++
++	/* 1. RsvdP / out-of-range / malformed strings -> -EINVAL */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			    true, true, false);
++	pci_aer_init(f->pdev);
++	pci_aer_test_set_irq_bound(f->pdev, true);
++	pci_aer_test_enable_irq(f->pdev);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "0x00000002\n", 11),
++			-EINVAL);
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "0x00000800\n", 11),
++			-EINVAL);
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "notanumber\n", 11),
++			-EINVAL);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x8\n", 4),
++			-EINVAL);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x100\n", 6),
++			-EINVAL);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 2. Surprise unplug (0xFFFFFFFF all-ones) -> -ENODEV, 0 writes */
++	f->cfg->all_ones = true;
++	KUNIT_EXPECT_EQ(test, da_um->show(&f->pdev->dev, da_um, buf), -ENODEV);
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "0x0\n", 4),
++			-ENODEV);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 3. Firmware-First host -> -EACCES on store, 0 writes */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			    true, false, false);
++	pci_aer_init(f->pdev);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "0x0\n", 4),
++			-EACCES);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 4. SR-IOV VF -> -EACCES on store, 0 writes */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ENDPOINT, PCI_DEVFN(0, 1),
++			    true, true, true);
++	pci_aer_init(f->pdev);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, da_um->store(&f->pdev->dev, da_um, "0x0\n", 4),
++			-EACCES);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 5. Endpoint without ECRC Gen Cap -> -EOPNOTSUPP */
++	f = create_mock_dev(test, PCI_EXP_TYPE_ENDPOINT, PCI_DEVFN(0, 0),
++			    true, true, false);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_CAP, 0);
++	pci_aer_init(f->pdev);
++	KUNIT_EXPECT_EQ(test, da_gen->store(&f->pdev->dev, da_gen, "1\n", 2),
++			-EOPNOTSUPP);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4),
++			-EOPNOTSUPP);
++
++	/*
++	 * 6. Runtime PM state enforcement via core PM-runtime helpers:
++	 *    - Pre-pm_runtime_enable() (last_status == RPM_INVALID) and
++	 *      system-suspend RPM_BLOCKED reject sysfs writes with -EACCES,
++	 *      while pci_aer_mask_cor_error() (RPM_TRANSPARENT) still runs
++	 *      early PCI fixup quirks.
++	 *    - Post-enable pm_runtime_disable() while RPM_ACTIVE succeeds
++	 *      (rpm_resume() checks runtime_status && last_status == RPM_ACTIVE).
++	 *    - Disabled runtime PM while RPM_SUSPENDED rejects with -EACCES.
++	 */
++	if (IS_ENABLED(CONFIG_PM)) {
++		struct mock_pci_fixture *pre_pm;
++
++		pre_pm = create_mock_dev_raw(test, PCI_EXP_TYPE_ENDPOINT,
++					     PCI_DEVFN(0, 2), true, true,
++					     false, false);
++		pci_aer_init(pre_pm->pdev);
++		writes_before = pre_pm->cfg->write_count;
++		KUNIT_EXPECT_EQ(test,
++				da_um->store(&pre_pm->pdev->dev, da_um,
++					     "0x0\n", 4),
++				-EACCES);
++		KUNIT_EXPECT_EQ(test, pre_pm->cfg->write_count, writes_before);
++
++		/* RPM_BLOCKED (system suspend) while RPM_ACTIVE -> -EACCES */
++		KUNIT_EXPECT_TRUE(test,
++				  pm_runtime_block_if_disabled(&pre_pm->pdev->dev));
++		KUNIT_EXPECT_EQ(test,
++				da_um->store(&pre_pm->pdev->dev, da_um,
++					     "0x0\n", 4),
++				-EACCES);
++		KUNIT_EXPECT_EQ(test, pre_pm->cfg->write_count, writes_before);
++		pm_runtime_unblock(&pre_pm->pdev->dev);
++
++		/* Early fixup quirk (RPM_TRANSPARENT) still succeeds pre-PM */
++		pci_aer_mask_cor_error(pre_pm->pdev, PCI_ERR_COR_REP_TIMER);
++		KUNIT_EXPECT_EQ(test, pre_pm->cfg->write_count,
++				writes_before + 1);
++		KUNIT_EXPECT_NE(test,
++				mock_cfg_get_u32(pre_pm->cfg,
++						 TEST_AER_CAP + PCI_ERR_COR_MASK) &
++				PCI_ERR_COR_REP_TIMER,
++				0U);
++
++		/* Post-enable pm_runtime_disable() while active in D0 */
++		pm_runtime_disable(&f->pdev->dev);
++		writes_before = f->cfg->write_count;
++		KUNIT_EXPECT_EQ(test,
++				da_um->store(&f->pdev->dev, da_um, "0x0\n", 4),
++				4);
++		KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++
++		/* Disabled runtime PM while RPM_SUSPENDED -> -EACCES, 0 writes */
++		pm_runtime_set_suspended(&f->pdev->dev);
++		writes_before = f->cfg->write_count;
++		KUNIT_EXPECT_EQ(test,
++				da_um->store(&f->pdev->dev, da_um, "0x0\n", 4),
++				-EACCES);
++		f->pdev->current_state = PCI_D3hot;
++		KUNIT_EXPECT_EQ(test,
++				da_um->store(&f->pdev->dev, da_um, "0x0\n", 4),
++				-EACCES);
++		/*
++		 * Enable runtime PM while RPM_SUSPENDED so any unintended
++		 * wakeup during D3hot read-only sysfs access or disconnected
++		 * access would actually transition out of RPM_SUSPENDED.
++		 */
++		pm_runtime_enable(&f->pdev->dev);
++		KUNIT_EXPECT_GT(test, da_um->show(&f->pdev->dev, da_um, buf), 0);
++		KUNIT_EXPECT_TRUE(test, pm_runtime_status_suspended(&f->pdev->dev));
++		/* Disconnected while suspended -> -ENODEV before runtime PM */
++		f->pdev->error_state = pci_channel_io_perm_failure;
++		KUNIT_EXPECT_EQ(test,
++				da_um->store(&f->pdev->dev, da_um, "0x0\n", 4),
++				-ENODEV);
++		KUNIT_EXPECT_EQ(test,
++				da_um->show(&f->pdev->dev, da_um, buf),
++				-ENODEV);
++		KUNIT_EXPECT_TRUE(test, pm_runtime_status_suspended(&f->pdev->dev));
++		KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++		f->pdev->error_state = pci_channel_io_normal;
++		f->pdev->current_state = PCI_D0;
++		pm_runtime_disable(&f->pdev->dev);
++		pm_runtime_set_active(&f->pdev->dev);
++		pm_runtime_enable(&f->pdev->dev);
++	}
++}
++
++static void aer_sysfs_irq_filtering_test(struct kunit *test)
++{
++	struct mock_pci_fixture *f, *ep;
++	struct device_attribute *da_rc;
++	const u32 all_root_sts = PCI_ERR_ROOT_COR_RCV |
++				 PCI_ERR_ROOT_MULTI_COR_RCV |
++				 PCI_ERR_ROOT_UNCOR_RCV |
++				 PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++				 PCI_ERR_ROOT_FIRST_FATAL |
++				 PCI_ERR_ROOT_NONFATAL_RCV |
++				 PCI_ERR_ROOT_FATAL_RCV |
++				 BIT(9) | BIT(10);
++	const u32 err_src_id = 0x02000100U;
++	unsigned int reads_before, writes_before;
++	u32 queued_sts, queued_id, match_sts;
++	bool id_invalid, filter_sev;
++
++	aer_sysfs_skip_if_locked_down(test);
++
++	da_rc = find_group_attr(&aer_attr_group, "root_error_command", NULL);
++	KUNIT_ASSERT_NOT_NULL(test, da_rc);
++
++	f = create_mock_dev(test, PCI_EXP_TYPE_ROOT_PORT, PCI_DEVFN(0, 0),
++			    true, true, false);
++	pci_aer_init(f->pdev);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_ERR_SRC,
++			 err_src_id);
++
++	/* 1. IRQ disabled -> IRQ_NONE, 0 reads, status untouched */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	reads_before = f->cfg->read_count;
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_NONE);
++	KUNIT_EXPECT_EQ(test, queued_sts, 0U);
++	KUNIT_EXPECT_EQ(test, f->cfg->read_count, reads_before);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			all_root_sts);
++
++	/* Bind & enable IRQ */
++	pci_aer_test_set_irq_bound(f->pdev, true);
++	pci_aer_test_enable_irq(f->pdev);
++
++	/* 2. root_error_command = 0x0 -> IRQ_NONE, 0 reads even on shared IRQ */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x0\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	reads_before = f->cfg->read_count;
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_NONE);
++	KUNIT_EXPECT_EQ(test, queued_sts, 0U);
++	KUNIT_EXPECT_EQ(test, f->cfg->read_count, reads_before);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 3. root_error_command = 0x1 (COR only): lockless 1-read ignore */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x1\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_FATAL_RCV |
++			 PCI_ERR_ROOT_FIRST_FATAL | BIT(9));
++	reads_before = f->cfg->read_count;
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_NONE);
++	KUNIT_EXPECT_EQ(test, queued_sts, 0U);
++	KUNIT_EXPECT_EQ(test, f->cfg->read_count, reads_before + 1);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 0x1 with COR + FATAL + SFW: consume & W1C COR only */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV);
++	KUNIT_EXPECT_EQ(test, queued_id, err_src_id);
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_FALSE(test, filter_sev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			all_root_sts & ~(PCI_ERR_ROOT_COR_RCV |
++					 PCI_ERR_ROOT_MULTI_COR_RCV));
++
++	/* 4. root_error_command = 0x2 (NONFATAL only): ignore FATAL-only */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x2\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_FATAL_RCV |
++			 PCI_ERR_ROOT_FIRST_FATAL);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_NONE);
++	KUNIT_EXPECT_EQ(test, queued_sts, 0U);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 0x2 with clean NONFATAL only: ERR_SRC is valid, severity filtered */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_NONFATAL_RCV);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_NONFATAL_RCV);
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_TRUE(test, filter_sev);
++
++	/*
++	 * 0x2 with both NONFATAL and FATAL latched (FIRST_FATAL=1): queue
++	 * NONFATAL only, invalidate ERR_SRC (belongs to disabled Fatal),
++	 * enable severity filtering, and preserve FATAL_RCV + COR + SFW bits.
++	 */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV);
++	KUNIT_EXPECT_TRUE(test, id_invalid);
++	KUNIT_EXPECT_TRUE(test, filter_sev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV | BIT(9) | BIT(10));
++
++	/*
++	 * Enabling FATAL (0x2 -> 0x6) drains lingering FATAL_RCV even though
++	 * UNCOR_RCV was already cleared: marks uncor_id_invalid, sets
++	 * MULTI_UNCOR_RCV so source scanning walks the hierarchy cleanly, and
++	 * keeps severity filtering active because only Fatal is being drained.
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x6\n", 4), 4);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_TRUE(test, id_invalid);
++	KUNIT_EXPECT_TRUE(test, filter_sev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			BIT(9) | BIT(10));
++
++	/*
++	 * 0x2 -> 0x6 with lingering FATAL_RCV=1 plus a fresh NONFATAL arriving
++	 * (UNCOR_RCV=1, NONFATAL_RCV=1, MULTI_UNCOR_RCV=0, FIRST_FATAL=0):
++	 * nf_active && fatal_active must force MULTI_UNCOR_RCV so Fatal source
++	 * is never dropped behind the fresh Non-Fatal source ID.
++	 */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_NONFATAL_RCV |
++			 PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV | PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_FALSE(test, filter_sev);
++
++	/* 5. root_error_command = 0x4 (FATAL only): ignore NONFATAL-only */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_NONFATAL_RCV);
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_NONE);
++	KUNIT_EXPECT_EQ(test, queued_sts, 0U);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/* 0x4 with FIRST_FATAL=0 (ERR_SRC belongs to disabled Non-Fatal) */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++			 PCI_ERR_ROOT_NONFATAL_RCV | PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_TRUE(test, id_invalid);
++	KUNIT_EXPECT_TRUE(test, filter_sev);
++
++	/* 0x4 with FIRST_FATAL=1: ERR_SRC is valid, NONFATAL_RCV preserved */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_MULTI_UNCOR_RCV |
++			PCI_ERR_ROOT_FIRST_FATAL | PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_TRUE(test, filter_sev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++
++	/* 6. root_error_command = 0x7: SFW-only ignored, single status read */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 BIT(9) | BIT(10));
++	reads_before = f->cfg->read_count;
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_NONE);
++	KUNIT_EXPECT_EQ(test, f->cfg->read_count, reads_before + 1);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++
++	/*
++	 * Default 0x7 normal single-class uncorrectable interrupts must NOT
++	 * enable filter_uncor_severity (preserving default/aer_inject behavior)
++	 * and re-read PCI_ERR_ROOT_STATUS under irq_lock (3 reads total:
++	 * lockless ROOT_STATUS pre-read + locked ROOT_STATUS re-read +
++	 * ROOT_ERR_SRC).
++	 */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_NONFATAL_RCV);
++	reads_before = f->cfg->read_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, f->cfg->read_count, reads_before + 3);
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_FALSE(test, filter_sev);
++
++	/*
++	 * Default 0x7 with UNCOR_RCV | FATAL_RCV and FIRST_FATAL=0 must keep
++	 * ERR_SRC valid (no forced MULTI_UNCOR_RCV fallback) and unfiltered.
++	 */
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, queued_sts,
++			PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_FATAL_RCV);
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_FALSE(test, filter_sev);
++
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_UNCOR_RCV | PCI_ERR_ROOT_FATAL_RCV |
++			 PCI_ERR_ROOT_FIRST_FATAL);
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_FALSE(test, filter_sev);
++
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	reads_before = f->cfg->read_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_WAKE_THREAD);
++	KUNIT_EXPECT_EQ(test, f->cfg->read_count, reads_before + 3);
++	KUNIT_EXPECT_EQ(test, queued_sts, all_root_sts & ~(BIT(9) | BIT(10)));
++	KUNIT_EXPECT_FALSE(test, id_invalid);
++	KUNIT_EXPECT_FALSE(test, filter_sev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			BIT(9) | BIT(10));
++
++	/* 7. Surprise unplug (all-ones) -> IRQ_NONE, 0 writes */
++	f->cfg->all_ones = true;
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test,
++			pci_aer_test_irq(f->pdev, &queued_sts, &queued_id,
++					 &id_invalid, &filter_sev),
++			IRQ_NONE);
++	KUNIT_EXPECT_EQ(test, queued_sts, 0U);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++	f->cfg->all_ones = false;
++
++	/*
++	 * 8. Source discovery & severity filtering (is_error_source() and
++	 *    aer_get_device_error_info()):
++	 *    - Stale ERR_SRC ID with id_valid=false must not match a clean EP.
++	 *    - Half-enabled filter_severity=true skips disabled-severity bits
++	 *      and masks info->status to the enabled severity only.
++	 */
++	ep = create_mock_dev(test, PCI_EXP_TYPE_ENDPOINT, PCI_DEVFN(1, 0),
++			     true, true, false);
++	pci_aer_init(ep->pdev);
++	mock_cfg_set_u16(ep->cfg, TEST_EXP_CAP + PCI_EXP_DEVCTL,
++			 PCI_EXP_AER_FLAGS);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK, 0);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER,
++			 PCI_ERR_UNC_DLP);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS, 0);
++
++	/* Clean EP matching stale ERR_SRC ID with id_valid=false -> ignored */
++	KUNIT_EXPECT_FALSE(test,
++			   pci_aer_test_match_device(ep->pdev,
++						     pci_dev_id(ep->pdev),
++						     AER_FATAL, false, true,
++						     false, &match_sts));
++
++	/* EP with disabled Fatal only under AER_NONFATAL + filter -> ignored */
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP);
++	KUNIT_EXPECT_FALSE(test,
++			   pci_aer_test_match_device(ep->pdev, 0, AER_NONFATAL,
++						     false, true, true,
++						     &match_sts));
++
++	/* EP with disabled Non-Fatal only under AER_FATAL + filter -> ignored */
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_UNSUP);
++	KUNIT_EXPECT_FALSE(test,
++			   pci_aer_test_match_device(ep->pdev, 0, AER_FATAL,
++						     false, true, true,
++						     &match_sts));
++
++	/*
++	 * EP with DLP (Fatal), UNSUP (Non-Fatal), and masked MALF_TLP:
++	 * filter keeps UNSUP plus the masked bit in info->status for logging
++	 * while excluding disabled-severity DLP.
++	 */
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK,
++			 PCI_ERR_UNC_MALF_TLP);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP |
++			 PCI_ERR_UNC_MALF_TLP);
++	KUNIT_EXPECT_TRUE(test,
++			  pci_aer_test_match_device(ep->pdev, 0, AER_NONFATAL,
++						    false, true, true,
++						    &match_sts));
++	KUNIT_EXPECT_EQ(test, match_sts,
++			PCI_ERR_UNC_UNSUP | PCI_ERR_UNC_MALF_TLP);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK, 0);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++
++	/* Without severity filtering (both classes enabled): all bits kept */
++	KUNIT_EXPECT_TRUE(test,
++			  pci_aer_test_match_device(ep->pdev, 0, AER_NONFATAL,
++						    false, true, false,
++						    &match_sts));
++	KUNIT_EXPECT_EQ(test, match_sts, PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++
++	/* Root Port with both DLP (Fatal) & UNSUP (Non-Fatal) under AER_FATAL */
++	mock_cfg_set_u16(f->cfg, TEST_EXP_CAP + PCI_EXP_DEVCTL,
++			 PCI_EXP_AER_FLAGS);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_MASK, 0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER,
++			 PCI_ERR_UNC_DLP);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++	KUNIT_EXPECT_TRUE(test,
++			  pci_aer_test_match_device(f->pdev, 0, AER_FATAL,
++						    false, true, true,
++						    &match_sts));
++	KUNIT_EXPECT_EQ(test, match_sts, PCI_ERR_UNC_DLP);
++
++	/*
++	 * 9. Recovery status clearing (aer_root_reset() and
++	 *    pcie_do_recovery()): atomically clear enabled Root Error Status
++	 *    bits and re-enable Root Error Command while preserving disabled
++	 *    error-class latches and SFW bits [10:9].
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	pci_aer_test_disable_irq(f->pdev);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	pci_aer_test_clear_and_enable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND) &
++			0x7U,
++			0x4U);
++
++	/*
++	 * Deferred root_error_command update (0x4 -> 0x5) while IRQ is
++	 * disabled: atomic clear-and-enable clears BOTH COR and FATAL latches
++	 * before arming 0x5 in PCI_ERR_ROOT_COMMAND.
++	 */
++	pci_aer_test_disable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x5\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	pci_aer_test_clear_and_enable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND) &
++			0x7U,
++			0x5U);
++
++	/* XOR RW1CS mode with only disabled/SFW bits set: 0 ROOT_STATUS writes */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	pci_aer_test_disable_irq(f->pdev);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			 PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++	f->cfg->rw1cs_xor = true;
++	writes_before = f->cfg->write_count;
++	pci_aer_test_clear_and_enable_irq(f->pdev);
++	/* Only PCI_ERR_ROOT_COMMAND is written */
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++	f->cfg->rw1cs_xor = false;
++
++	/* Non-Fatal-only (0x2) preserves COR, FATAL_RCV, and SFW [10:9] */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x2\n", 4), 4);
++	pci_aer_test_disable_irq(f->pdev);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	pci_aer_test_clear_and_enable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV | BIT(9) | BIT(10));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND) &
++			0x7U,
++			0x2U);
++
++	/* Default 0x7 clears [6:0] while still preserving SFW bits [10:9] */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	pci_aer_test_disable_irq(f->pdev);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	pci_aer_test_clear_and_enable_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			BIT(9) | BIT(10));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND) &
++			0x7U,
++			0x7U);
++
++	/*
++	 * pci_aer_raw_clear_status() filters PCI_ERR_ROOT_STATUS against
++	 * root_err_cmd (preserving disabled error classes & SFW [10:9]), skips
++	 * writes when no enabled status bits are set (XOR RW1CS safe), and
++	 * skips writes on all-ones surprise unplug reads.
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x2\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_COR_STATUS, 0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS, 0);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	KUNIT_EXPECT_EQ(test, pci_aer_raw_clear_status(f->pdev), 0);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV | BIT(9) | BIT(10));
++
++	f->cfg->rw1cs_xor = true;
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, pci_aer_raw_clear_status(f->pdev), 0);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_FATAL_RCV | BIT(9) | BIT(10));
++	f->cfg->rw1cs_xor = false;
++
++	f->cfg->all_ones = true;
++	writes_before = f->cfg->write_count;
++	KUNIT_EXPECT_EQ(test, pci_aer_raw_clear_status(f->pdev), 0);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++	f->cfg->all_ones = false;
++
++	/*
++	 * aer_disable_rootport() (via aer_disable_and_clear_irq()) atomically
++	 * disables Root Error Command [2:0] and filters PCI_ERR_ROOT_STATUS
++	 * against root_err_cmd, preserving disabled error classes & SFW [10:9]
++	 * and skipping writes in XOR RW1CS or surprise-unplug all-ones modes.
++	 */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	mock_cfg_set_u32(f->cfg, TEST_AER_CAP + PCI_ERR_ROOT_STATUS,
++			 all_root_sts);
++	pci_aer_test_disable_and_clear_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_COMMAND) &
++			0x7U,
++			0U);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++
++	f->cfg->rw1cs_xor = true;
++	writes_before = f->cfg->write_count;
++	pci_aer_test_disable_and_clear_irq(f->pdev);
++	/* Only PCI_ERR_ROOT_COMMAND is written */
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before + 1);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(f->cfg,
++					 TEST_AER_CAP + PCI_ERR_ROOT_STATUS),
++			PCI_ERR_ROOT_COR_RCV | PCI_ERR_ROOT_MULTI_COR_RCV |
++			PCI_ERR_ROOT_NONFATAL_RCV | BIT(9) | BIT(10));
++	f->cfg->rw1cs_xor = false;
++
++	f->cfg->all_ones = true;
++	writes_before = f->cfg->write_count;
++	pci_aer_test_disable_and_clear_irq(f->pdev);
++	KUNIT_EXPECT_EQ(test, f->cfg->write_count, writes_before);
++	f->cfg->all_ones = false;
++
++	pci_aer_test_clear_and_enable_irq(f->pdev);
++
++	/* Attach ep below f->pdev so pci_aer_root_err_cmd(ep) finds RP */
++	ep->bus->parent = f->bus;
++	ep->bus->self = f->pdev;
++
++	/* Fatal-only (0x4): Fatal recovery preserves NFED, Non-Fatal URD, UNSUP */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x4\n", 4), 4);
++	KUNIT_EXPECT_EQ(test, pci_aer_root_err_cmd(f->pdev), 0x4U);
++	KUNIT_EXPECT_EQ(test, pci_aer_root_err_cmd(ep->pdev), 0x4U);
++	mock_cfg_set_u16(ep->cfg, TEST_EXP_CAP + PCI_EXP_DEVSTA,
++			 PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_NFED |
++			 PCI_EXP_DEVSTA_FED | PCI_EXP_DEVSTA_URD);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER,
++			 PCI_ERR_UNC_DLP);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++	pci_aer_test_clear_recovery_status(ep->pdev, true, true);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u16(ep->cfg,
++					 TEST_EXP_CAP + PCI_EXP_DEVSTA),
++			(u16)(PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_NFED |
++			      PCI_EXP_DEVSTA_URD));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(ep->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_STATUS),
++			PCI_ERR_UNC_UNSUP);
++
++	/* Fatal-only (0x4) with UR configured as Fatal: clears FED | URD */
++	mock_cfg_set_u16(ep->cfg, TEST_EXP_CAP + PCI_EXP_DEVSTA,
++			 PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_NFED |
++			 PCI_EXP_DEVSTA_FED | PCI_EXP_DEVSTA_URD);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++	pci_aer_test_clear_recovery_status(ep->pdev, true, true);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u16(ep->cfg,
++					 TEST_EXP_CAP + PCI_EXP_DEVSTA),
++			(u16)(PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_NFED));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(ep->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_STATUS),
++			0U);
++
++	/* Non-Fatal-only (0x2): NF failed recovery preserves FED and Fatal DLP */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x2\n", 4), 4);
++	mock_cfg_set_u16(ep->cfg, TEST_EXP_CAP + PCI_EXP_DEVSTA,
++			 PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_NFED |
++			 PCI_EXP_DEVSTA_FED | PCI_EXP_DEVSTA_URD);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_SEVER,
++			 PCI_ERR_UNC_DLP);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++	pci_aer_test_clear_recovery_status(ep->pdev, false, true);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u16(ep->cfg,
++					 TEST_EXP_CAP + PCI_EXP_DEVSTA),
++			(u16)(PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_FED));
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(ep->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_STATUS),
++			PCI_ERR_UNC_DLP);
++
++	/* Default 0x7 clears NFED | FED | URD and both AER severities */
++	KUNIT_EXPECT_EQ(test, da_rc->store(&f->pdev->dev, da_rc, "0x7\n", 4), 4);
++	mock_cfg_set_u16(ep->cfg, TEST_EXP_CAP + PCI_EXP_DEVSTA,
++			 PCI_EXP_DEVSTA_CED | PCI_EXP_DEVSTA_NFED |
++			 PCI_EXP_DEVSTA_FED | PCI_EXP_DEVSTA_URD);
++	mock_cfg_set_u32(ep->cfg, TEST_AER_CAP + PCI_ERR_UNCOR_STATUS,
++			 PCI_ERR_UNC_DLP | PCI_ERR_UNC_UNSUP);
++	pci_aer_test_clear_recovery_status(ep->pdev, true, true);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u16(ep->cfg,
++					 TEST_EXP_CAP + PCI_EXP_DEVSTA),
++			(u16)PCI_EXP_DEVSTA_CED);
++	KUNIT_EXPECT_EQ(test,
++			mock_cfg_get_u32(ep->cfg,
++					 TEST_AER_CAP + PCI_ERR_UNCOR_STATUS),
++			0U);
++	ep->bus->self = NULL;
++	ep->bus->parent = NULL;
++
++	/* Verify pci_aer_root_err_cmd() on RCEC and associated RCiEP */
++	{
++		struct mock_pci_fixture *rcec, *rciep;
++
++		rcec = create_mock_dev(test, PCI_EXP_TYPE_RC_EC,
++				       PCI_DEVFN(2, 0), true, true, false);
++		rciep = create_mock_dev(test, PCI_EXP_TYPE_RC_END,
++					PCI_DEVFN(2, 1), true, true, false);
++		pci_aer_init(rcec->pdev);
++		pci_aer_init(rciep->pdev);
++		rciep->pdev->rcec = rcec->pdev;
++		pci_aer_test_set_irq_bound(rcec->pdev, true);
++		pci_aer_test_enable_irq(rcec->pdev);
++		KUNIT_EXPECT_EQ(test,
++				da_rc->store(&rcec->pdev->dev, da_rc,
++					     "0x2\n", 4),
++				4);
++		KUNIT_EXPECT_EQ(test, pci_aer_root_err_cmd(rcec->pdev), 0x2U);
++		KUNIT_EXPECT_EQ(test, pci_aer_root_err_cmd(rciep->pdev), 0x2U);
++		rciep->pdev->rcec = NULL;
++	}
++}
++
++static struct kunit_case aer_sysfs_test_cases[] = {
++	KUNIT_CASE(aer_sysfs_visibility_test),
++	KUNIT_CASE(aer_sysfs_masks_and_severity_test),
++	KUNIT_CASE(aer_sysfs_ecrc_and_root_cmd_test),
++	KUNIT_CASE(aer_sysfs_negative_paths_test),
++	KUNIT_CASE(aer_sysfs_irq_filtering_test),
++	{}
++};
++
++static int aer_sysfs_test_init(struct kunit *test)
++{
++	if (!pci_aer_available())
++		kunit_skip(test, "PCIe AER is unavailable");
++
++	return 0;
++}
++
++static struct kunit_suite aer_sysfs_test_suite = {
++	.name = "pci_aer_sysfs",
++	.init = aer_sysfs_test_init,
++	.test_cases = aer_sysfs_test_cases,
++};
++
++kunit_test_suite(aer_sysfs_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for PCIe AER configuration sysfs");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/pci/pcie/err.c b/drivers/pci/pcie/err.c
+index 68a297637fed..7dcc519ff01c 100644
+--- a/drivers/pci/pcie/err.c
++++ b/drivers/pci/pcie/err.c
+@@ -252,6 +252,17 @@ static void pcie_clear_recovery_status(struct pci_dev *dev,
+ 		pci_aer_clear_fatal_status(dev);
+ }
+ 
++#if IS_ENABLED(CONFIG_PCIE_AER_SYSFS_KUNIT_TEST)
++void pci_aer_test_clear_recovery_status(struct pci_dev *dev, bool frozen,
++					bool clear_fatal_aer)
++{
++	pcie_clear_recovery_status(dev,
++				   frozen ? pci_channel_io_frozen :
++					    pci_channel_io_normal,
++				   clear_fatal_aer);
++}
++#endif
 +
  pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
  		pci_channel_state_t state,
  		pci_ers_result_t (*reset_subordinates)(struct pci_dev *pdev))
-@@ -277,11 +318,8 @@ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
- 	 * it is responsible for clearing this status.  In that case, the
- 	 * signaling device may not even be visible to the OS.
- 	 */
--	if (host->native_aer) {
--		pcie_capability_write_word(dev, PCI_EXP_DEVSTA,
--					   PCI_EXP_DEVSTA_UNC_MASK);
--		pci_aer_clear_nonfatal_status(dev);
--	}
-+	if (host->native_aer)
-+		pcie_clear_recovery_status(dev, state, false);
+diff --git a/drivers/pci/pcie/portdrv.h b/drivers/pci/pcie/portdrv.h
+index e1b6a8af6f71..35c7fd23d8d9 100644
+--- a/drivers/pci/pcie/portdrv.h
++++ b/drivers/pci/pcie/portdrv.h
+@@ -10,6 +10,7 @@
+ #define _PORTDRV_H_
  
- 	pci_walk_bridge(bridge, pci_pm_runtime_put, NULL);
+ #include <linux/compiler.h>
++#include <linux/irqreturn.h>
  
-@@ -289,12 +327,8 @@ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
- 	return status;
- 
- failed:
--	if (host->native_aer) {
--		pcie_capability_write_word(dev, PCI_EXP_DEVSTA,
--					   PCI_EXP_DEVSTA_UNC_MASK);
--		pci_aer_clear_nonfatal_status(dev);
--		pci_aer_clear_fatal_status(dev);
--	}
-+	if (host->native_aer)
-+		pcie_clear_recovery_status(dev, state, true);
- 
- 	pci_walk_bridge(bridge, pci_pm_runtime_put, NULL);
- 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index d48c86b0ea34..43e86e92b807 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -6573,7 +6573,6 @@ DECLARE_PCI_FIXUP_FINAL(0x5555, 0x0004, pci_fixup_d3cold_delay_1sec);
- static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
- {
- 	struct pci_dev *parent = pci_upstream_bridge(pdev);
--	u32 val;
- 
- 	if (!parent || !parent->aer_cap)
- 		return;
-@@ -6581,9 +6580,7 @@ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
- 	pci_info(parent, "mask Replay Timer Timeout Correctable Errors due to %s hardware defect",
- 		 pci_name(pdev));
- 
--	pci_read_config_dword(parent, parent->aer_cap + PCI_ERR_COR_MASK, &val);
--	val |= PCI_ERR_COR_REP_TIMER;
--	pci_write_config_dword(parent, parent->aer_cap + PCI_ERR_COR_MASK, val);
-+	pci_aer_mask_cor_error(parent, PCI_ERR_COR_REP_TIMER);
- }
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9750, pci_mask_replay_timer_timeout);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9755, pci_mask_replay_timer_timeout);
+ /* Service Type */
+ #define PCIE_PORT_SERVICE_PME_SHIFT	0	/* Power Management Event */
+@@ -133,4 +134,21 @@ static inline bool is_aer_internal_error(struct aer_err_info *info) { return fal
+ static inline void cxl_rch_handle_error(struct pci_dev *dev, struct aer_err_info *info) { }
+ static inline void cxl_rch_enable_rcec(struct pci_dev *rcec) { }
+ #endif /* CONFIG_CXL_RAS */
++
++#if IS_ENABLED(CONFIG_PCIE_AER_SYSFS_KUNIT_TEST)
++void pci_aer_test_set_irq_bound(struct pci_dev *pdev, bool bound);
++void pci_aer_test_enable_irq(struct pci_dev *pdev);
++void pci_aer_test_disable_irq(struct pci_dev *pdev);
++void pci_aer_test_disable_and_clear_irq(struct pci_dev *pdev);
++irqreturn_t pci_aer_test_irq(struct pci_dev *pdev, u32 *queued_status,
++			     u32 *queued_id, bool *uncor_id_invalid,
++			     bool *filter_uncor_severity);
++bool pci_aer_test_match_device(struct pci_dev *dev, u16 err_src_id,
++			       int severity, bool id_valid,
++			       bool multi_error, bool filter_severity,
++			       u32 *out_status);
++void pci_aer_test_clear_and_enable_irq(struct pci_dev *pdev);
++void pci_aer_test_clear_recovery_status(struct pci_dev *dev, bool frozen,
++					bool clear_fatal_aer);
++#endif
+ #endif /* _PORTDRV_H_ */
 
