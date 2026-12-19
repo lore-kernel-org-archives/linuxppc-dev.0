@@ -1,103 +1,95 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1D0606A32E
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 19 Dec 2026 00:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4097606A32D
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 19 Dec 2026 01:58:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lrz9pPIr
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=U2ENgArB
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrlF55Y4mz3bWn;
-	Sat, 19 Dec 2026 11:06:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::630"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797638809;
-	cv=none; b=MpIMNA+pQB+kcAvj3WwTugY79qa9PJVh7Ed6+jECnkTcx7lELABvPZW4N8L2C7RGGAVjyFROzMYlNkVxX5pncUTZQ7jPq+YwZAFLREj7hJnmpun6wxe3P9Xh6xaB7m7P1apX3EgP+WYeWEYpIuAonS6Vk8uOARJ6o1/UGsIS6mgAngsyLTG/PVg02YMijpvz8CZDV6hGDbJPsBKg+3EUXdJ4wj/J+gKwbkk7Crfx3aOKHfYJQ+wSQg5/bA5gKRQvUUBNNj541oIeAUkWUO51yVWD5FlwNVTSwNZJHFTzKy0bSbN7GQ3m7kjLFM8/GAi9z1WTyH5TJxHythbuMSOeuA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrnk51dw6z3bZf;
+	Sat, 19 Dec 2026 12:58:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1229"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797645517;
+	cv=none; b=FrA8Q7+OcXBVcWiAPUBE7iQD7nNxk8XlBJlBU0w7B7vY2RsdMrmaC7I65ZcXVXAEqNfVJcNLmvCe/IlZZIxG4Irq7QLQIyLt0f3y0cGa35hF8Z/htdItHm4fUClPDKlv/j8uMpQwjlNTZkXbhhOmrpCnSGnf8wmr0yFeKsaQ/bR2y8YbW/PXwULjAWDaIHUFTbxafKtXfsF6r7gozAdalt9bTSACMlWnGC51nAc33+V35FIS2At2NqNuiPPxs0vF4K3BwMyKHcVQmHBsvZzQasDai/YqTSJ3km6vFUIx+H0VW7fXI/O4si1qFVo0Z4Z0PhvqijAgciupXkhKqBUU9g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797638809; c=relaxed/relaxed;
-	bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=EMGJVhOcs0+NVbkTJqQFrqI1ekiuQfWfHiRXCogzC+2hAxzHGY+KfmjFiC8wpGUZJV5CIl/llqAj+NDZW8cR3OoyTvaPdXBXNtiirzU9QGcLJIpjVWUVzDba0jcQWNAaESYVTsJTDx1czu253viCsCIo901YDMrChxKBq1iwtawEr6SB9wvGXlvqvdujV7bw5zigNLQ2YBJWNHQ1dVfZLS+3gjLFZCc0CGHjE+S7f37DEhXKZ+kOhYMpcC1xkVh2t4v4nJwBWPlzbW+/2duM01mRy0tQH34C8Q7E083NnmTKw0XIzwnsEu7GFXEAyPsBjYPW6t7SXxlhjikcVHzTRQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lrz9pPIr; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=vipinsh@google.com; receiver=lists.ozlabs.org) smtp.mailfrom=google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1797645517; c=relaxed/relaxed;
+	bh=Zv0t/rEUSfRPBSjVKrEvKhV8gbsnd9TKee+/qYfNMWU=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=UJ2c3yrrYb75+SfeD4W7F1ISp4PV13aptMXc7H7pgSvXC4yLiLcdd8ajK180h6+GlfRkofvQ0OsAUbNJAXyKW74ZDNR/pU56tWKWZGnbop+hsMkDFOvRXd9z4r/Ke1xgD09xiABQ7bD5HD3kH1JdxhmyE/lNZZ6M2EgmoTIaoQSCnDe9WZwU9Zu0Yjn6GwBc4BOS0dhw1/jOavujRtW7LFjEdgC+H4DnkdYfXqxyZzsZ63a1g3ZTbGJm7Gs3wHi2jaYUsZrgCcHr2FHfOdVVqZKKh6TMCP9i6ePCidg7zEJcyAdaD6fpCBu3muX426yIYmUe6L6ehqy2GHKHXUsFuQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=U2ENgArB; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lrz9pPIr;
+	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=U2ENgArB;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=google.com (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=vipinsh@google.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com [IPv6:2607:f8b0:4864:20::630])
+Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
+Received: from mail-dl1-x1229.google.com (mail-dl1-x1229.google.com [IPv6:2607:f8b0:4864:20::1229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrlF50cPvz3bWX
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 11:06:48 +1100 (AEDT)
-Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f048bc09d7so30145ad.0
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 16:06:48 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrnk356mvz3bX3
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 12:58:34 +1100 (AEDT)
+Received: by mail-dl1-x1229.google.com with SMTP id a92af1059eb24-1b7839816d1so3652992c88.1
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 17:58:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797638806; x=1798243606; darn=lists.ozlabs.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-        b=Lrz9pPIrgZ7XO2kTOjmM7n5i8ObBvK/6rOxdrEVmA7j4Feoz18K5FD+Kn+dEicAy/r
-         /6zvukjqn/oz/5bidrIykt9YpUKeuq3J2ZeOPX0olR7n6+Dd1gN9/OQNGx20yDYkuCi+
-         udNv9s+Vt/XznaWZK2IGLFIGeHt7LNeE2JmOboL65migKZ2Wmjh8RYgHbm4pWaBfkFZM
-         kW6nG2hEw56eAqilPiRH2tsnG68AKwLfsCfwSfLrHX6hiUAT2hU9bPNtCiLGtwZLEqQi
-         RzrWPLD6WnaZsEXkxtlc/TE5HnRcymfrGF+W9a1klGKvdeof4wwQafzPle4+7DPpLawp
-         GipA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797638806; x=1798243606;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=tle.id.au; s=google; t=1797645511; x=1798250311; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-        b=XWuCC1PRDZLxfjYy5KjDUMxoxoPR2McaAcxXoTXuxuOGmTxeh1YuGcS925JjAB5yfq
-         D6wXQ20jQBmdKNwNwTmUpE48/HrY3aZ6hl0czFHRrFEurvPUQEeTNb1Ntl9Qd+RDs4TW
-         olyEx4iQot7ecOjwjccDMZ4TY38T/uB2uVe2sk4cUGLFSQvcZKaShjadgNetWr6drGnO
-         XgoBlC9QVAHRD8MAw4/rQMdHlV2QP6c6PXcI9bl61ykeinAZaKESj04ePbdk3umtnI8C
-         fkOXMXuFB/GI89Gj2IJjVrLm3/pf+QUBE65qXpLWpxe8BKD8BaNZlETyTO1CE05EfBou
-         mttQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYW9nxcLWeZnrDlcwXPKcfORcD3Vs6Bx0hjZhEgEBnA/TceVlQZBYQLpOCGa/20SYDLSpfVN8uv8r8cfw=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uF2pNzeFASxldIkrBgj6UkSXDEgUllqyTZdjNn9PsVzz88Gt3cc
-	lso+VkxOYJW4HSDDEKl1BrFx9DRL14b3tWwbsqZiHUTtjRbV7dcqn+EzhXv8JIYFwA==
-X-Gm-Gg: AZFdTZe6inG1zfq7b6fn539RR4SAEZE6Mg2bhtF3JDgzg6asW6qMMewzSKaTe2wExnI
-	aBqlWmsd2UCwD2mq4X+43vKwlpK/+Zoydu5ZKFjHoyZTf2Ou1blQyTCWCGajFG5wQJxXRDU0+Iq
-	nbUUfecFo077fMfepoMVDdNp3LmD/+DT2nB3r+S0WrK3DnYwhipOR3HJcMymiB0XDP8RvElYRsA
-	1Mz4XAmxiQId1Xe4liIzk6chX8bkEiEtVg5YJhFvtUI02hc02ZyUsDWZCfvXFfxR4HaGPsDnXpD
-	dtZx5WFqdG0HR4UQtXOa8LKLrCuuTzpYIbwRmqthf3q/5eSxK2bUjDDUoAljXbt2+udXCgVh6Q/
-	D7W1D2Tv0rOyFYTP48y4YcPjCeB97YGMXdXafInevRLJ6K035Vvr0vGw9mlnnO1mOQf7Aak8MoU
-	quF/HedsTkwewMG2JrIqDjXT4sK8QQ6EPyjp/d1ti+LAa7R6XWLzg6u1LLYgtOc5EHYcPMkEyhN
-	ehQhz09orySu95JVJWBsp430L27Fa3uSbWCHqMc2nlbXAJmjpmuM62mgryW4+Bl6SBc//5e9dn0
-	0r2qkZQaoq55hi9Moo6RhDbKY8zgq97bH2MP9uDSHoIWaSw/m2pE8n2RXsrPU5uZrNDl9jNdt/M
-	5wln5qEfhERI2
-X-Received: by 2002:a17:902:ef09:b0:2f1:b88d:c4a7 with SMTP id d9443c01a7336-2f5858606a3mr943815ad.33.1797638805966;
-        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm337062a91.7.2026.12.18.16.06.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:06:42 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
-	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
-	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
-	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
- restore config space
-Message-ID: <20261219000622.GA2160699.vipinsh@google.com>
-References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-4-dmatlack@google.com>
+        bh=Zv0t/rEUSfRPBSjVKrEvKhV8gbsnd9TKee+/qYfNMWU=;
+        b=U2ENgArBUIyaG5LV/B5QhUBcup7Tv1zItaZhtoqzBdvoDa1gEaJNVEE+Qv4wcxFBNm
+         ZUy75RqMz/SydHBB0s5fenl5+7rPrx5KLazcccH9/gFzArhYf9Q+Wfn8xITTmJuMAE8W
+         mapEoSz4WkYMn40Y7DGyokbZ/GGIZfJXDVU+qDyGoZBrVOnL4IyXJlwSAKPMPR6f8XMf
+         YkI7iSV/j+Li+Kqi95Zt21H7qGhksIjzk3EBq2mn2fPW0WOAmEs/vkthI9V4Jjblgo9U
+         GNcQk5EFtCRfOEWsjoarISGUb3uTufQbNAhs9CUb1T5o+G4FyZDEHgLFoNCSGkJuytKg
+         9jrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797645511; x=1798250311;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Zv0t/rEUSfRPBSjVKrEvKhV8gbsnd9TKee+/qYfNMWU=;
+        b=1N+5rZ9pUmKzr6qNkMGMWDF0pTOCSs72CUTHov13NkKOULxMISo/Wc4g2Nmr34SPJS
+         jHSs6jZSKbvVQaxo2ucEhH0DlmezmjLtDmN/dCoNu1v9QKrR9/MvGU44uLQVVHUeTQmr
+         kf0lHKDtR/jDHivuyFgjPD0foUNh1PT3hh29Zn/FZqA500B9Nw1pn6Bh1QE899392kMs
+         VfAlHn5Q1OG+kYOQ0G1r/e19DcCEAf0jUdGS23aKyqI+uEeJNTRur0b/LFy0ACribV/l
+         CaEZvxqMHULGQIHX/scDRbc0flBUQopt4FWKDqalT3pkam7BZ55VNS84zb6QR7cBWQBB
+         8kqQ==
+X-Gm-Message-State: AB4q+uHT+/Gb59kkYpxhDwCMopJVdpt7E3eHDRYoEhY7xf+zkWCI+XYM
+	DKCHYZ3JJW4rp5zXpI7J6X3b6Mn8XgddGvdFiL4Kq1hLQroXT91Za2VqAjB3Uvy15hX0OeqG92T
+	Jv+R8KOi/SQ==
+X-Gm-Gg: AZFdTZdpPDUyqDuSuq9duAhLt0mjPd21vZCQRfgdLuZ4oNVgRWczJ4IzTAsWauyGej/
+	nH5P+woY2GRRXJeZYBm1llklT2lQ847bwdChNInrl1uRAADYzSeyxLiQvggo4WVe8ELxFw7ZYgw
+	jrcLxzN9aVNIIkZSINnCOL7UG6AAoWsIUoALeDkDKXbiqAn/DOj4tOCQ+ztZPwKXP+6RBaZkfLa
+	bWR816wulq8bBLpmuA2kJi9BLIhznTn8Fu10c2GM0tSzSoEiRmvrVTykI/KAqpfP6ThrGxakEfu
+	sMRjfZsImdFcDx9htg/mpPkC2DSN6wbx7PizUEzejX5zI0lje2AEiCuFGDhUPLqUrVBVvmf3NnJ
+	+7Ld0XKy6t/kyJkIizOW3OfvAVe2m6CTsK23af9cGizT7uofmVhlyweE64BkQks4eHo9pd/2lVK
+	emV4tOZK7jUW0mz2rYJkk+p6ODT3iBUV+lVpQtl/EEQFEL5ik3xxMgduWsAO3uXW47Dz9Li4msi
+	OxJPEiBKblBc6OgMUHIzeOu+8cSwxjyGoeNHtNsVckwwKUrEziJy1MYawBweVbIL0Wbta/uATuI
+	+rMlZuC4i77JdTB0C3fA1AMfJZlh8UXHRLHT83v+lq131ZkOHj9iLm9xvhrNNCT3PzY6dNQazrp
+	4IY7HQ2dKKLCihsgVlBZhVaVw2WwP2YU9oKd1lu1wWDDmd5L+EvqWE4MchiW7P1UtWPDgC/m+6s
+	YEC6fxl2C8sAdolt8=
+X-Received: by 2002:a05:7301:1e8f:b0:387:4867:8052 with SMTP id 5a478bee46e88-38a99ce1df1mr637543eec.0.1797645511460;
+        Fri, 18 Dec 2026 17:58:31 -0800 (PST)
+Received: from MacBookPro.lan (2403-4800-34cf-9200-6d56-c0c9-4f18-45ac.sta.dodo.net.au. [2403:4800:34cf:9200:6d56:c0c9:4f18:45ac])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338004sm1356566eec.15.2026.12.18.17.58.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 17:58:31 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: linuxppc-dev@lists.ozlabs.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Laurent Dufour <ldufour@linux.ibm.com>,
+	Nathan Lynch <nathanl@linux.ibm.com>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: [PATCH] powerpc/pseries: Unregister the DTL before the VPA on CPU offline
+Date: Sat, 19 Dec 2026 12:58:21 +1100
+Message-ID: <20261219015821.56939-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -111,28 +103,65 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-4-dmatlack@google.com>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 21:53:49 +0000, David Matlack wrote:
-> Read the configuration space header saved by the PCI core with
-> pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
-> instead of reading pci_dev.saved_config_space[] directly.
->
-> The PCI core is changing how it stores a device's saved configuration
-> space, and saved_config_space[] is going away.
->
-> No functional change intended.
->
-> Signed-off-by: David Matlack <dmatlack@google.com>
+pseries_cpu_offline_self() unregisters the SLB shadow buffer and the
+VPA of the CPU, but not its dispatch trace log. A hypervisor refuses
+H_VPA_DEREG_VPA while a DTL is registered: KVM and QEMU return
+H_RESOURCE, and commit b1301797f303 ("powerpc/pseries: Fix kexec on
+recent firmware versions") met the same on PowerVM. The return value
+is not looked at, so on a CPU that has a DTL both stay registered, and
+commit f6aa37c51ec0 ("powerpc/pseries: unregister VPA when hot
+unplugging a CPU") has no effect there.
 
-Reviewed-by: Vipin Sharma <vipinsh@google.com>
+Printing the return value in a QEMU guest built with
+VIRT_CPU_ACCOUNTING_NATIVE=y, which registers a DTL for every CPU at
+boot, under KVM HV on a POWER9, as its three secondary CPUs are taken
+offline (here by hibernation, before it takes the snapshot):
+
+  cpu 1 dtl_enable_mask 2, H_VPA_DEREG_VPA returned -16
+  cpu 2 dtl_enable_mask 2, H_VPA_DEREG_VPA returned -16
+  cpu 3 dtl_enable_mask 2, H_VPA_DEREG_VPA returned -16
+
+Unregister the DTL first, as pseries_kexec_cpu_down() does. With that
+all three return 0, and the CPUs come back online as before:
+vpa_init() registers the VPA and the DTL again.
+
+A DTL that was registered through debugfs (dtl.c) on a kernel without
+VIRT_CPU_ACCOUNTING_NATIVE used to survive the CPU going offline and
+coming back, for the same reason the VPA did. It is now unregistered
+with the rest, and has to be opened again.
+
+Fixes: f6aa37c51ec0 ("powerpc/pseries: unregister VPA when hot unplugging a CPU")
+Signed-off-by: Trung Lê <8@tle.id.au>
+---
+ arch/powerpc/platforms/pseries/hotplug-cpu.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+index c4f7348aa035..e5d534b027a2 100644
+--- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
++++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+@@ -70,6 +70,9 @@ static void pseries_cpu_offline_self(void)
+ 	else
+ 		xics_teardown_cpu();
+ 
++	/* The VPA cannot be unregistered while a DTL is registered */
++	if (get_lppaca()->dtl_enable_mask)
++		unregister_dtl(hwcpu);
+ 	unregister_slb_shadow(hwcpu);
+ 	unregister_vpa(hwcpu);
+ 	rtas_stop_self();
+
+base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+-- 
+2.56.1
+
 
