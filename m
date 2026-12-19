@@ -1,95 +1,84 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4097606A32D
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 19 Dec 2026 01:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51342606A333
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 19 Dec 2026 02:39:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=U2ENgArB
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U2bi7uvH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrnk51dw6z3bZf;
-	Sat, 19 Dec 2026 12:58:37 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1229"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797645517;
-	cv=none; b=FrA8Q7+OcXBVcWiAPUBE7iQD7nNxk8XlBJlBU0w7B7vY2RsdMrmaC7I65ZcXVXAEqNfVJcNLmvCe/IlZZIxG4Irq7QLQIyLt0f3y0cGa35hF8Z/htdItHm4fUClPDKlv/j8uMpQwjlNTZkXbhhOmrpCnSGnf8wmr0yFeKsaQ/bR2y8YbW/PXwULjAWDaIHUFTbxafKtXfsF6r7gozAdalt9bTSACMlWnGC51nAc33+V35FIS2At2NqNuiPPxs0vF4K3BwMyKHcVQmHBsvZzQasDai/YqTSJ3km6vFUIx+H0VW7fXI/O4si1qFVo0Z4Z0PhvqijAgciupXkhKqBUU9g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrpdR4LSLz30WS;
+	Sat, 19 Dec 2026 13:39:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797647979;
+	cv=none; b=Uj8HB/UskghLEneC5vnkRVg8feG/eLmxHgN1oUr46yYNHebEJ/rinvuask9sYzu7Vyu/qIjJ4vqJ6kbdXgQzyBguSU613th59JqV6fKT2GFYtCgG8Ao34fdYI5VBSrxM6ywjxtiQU+g6FksfK0Cn92qQakyuG03o5GQmlziZc5JWiEG1XkFiNPwZc/MJ7eiqYYAfo6XJQeIQUE9wysDOqwG7R/Gu6jBL/F3EWiGS2XOi98t+UNGxqSwlbQeeJ/ZfYuEbyz4oNxba4Y2b6OWfoHcT7xkPZQLfRyv7jQgozxvrvAmgwQ1O25sIYoRGpL/W4CCxwpZ6Lg51fM6EibvGqQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797645517; c=relaxed/relaxed;
-	bh=Zv0t/rEUSfRPBSjVKrEvKhV8gbsnd9TKee+/qYfNMWU=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=UJ2c3yrrYb75+SfeD4W7F1ISp4PV13aptMXc7H7pgSvXC4yLiLcdd8ajK180h6+GlfRkofvQ0OsAUbNJAXyKW74ZDNR/pU56tWKWZGnbop+hsMkDFOvRXd9z4r/Ke1xgD09xiABQ7bD5HD3kH1JdxhmyE/lNZZ6M2EgmoTIaoQSCnDe9WZwU9Zu0Yjn6GwBc4BOS0dhw1/jOavujRtW7LFjEdgC+H4DnkdYfXqxyZzsZ63a1g3ZTbGJm7Gs3wHi2jaYUsZrgCcHr2FHfOdVVqZKKh6TMCP9i6ePCidg7zEJcyAdaD6fpCBu3muX426yIYmUe6L6ehqy2GHKHXUsFuQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=U2ENgArB; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+	t=1797647979; c=relaxed/relaxed;
+	bh=ukuUG3gBcbY3aftvXcn8SGcZm/63wW0/T3oqMtoBuHM=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=biVP7IeclpSDnjtinLNjWYuLG9NT4rDfqyz1yeZPtnwjUeIGKRQGTffkVAB6ZUxR182KXgX+sqyeON2pSRDKn74Ejpp4lvG6Pqnx+L+h6cMD4/KNPLfvocn8uaH75HKKtEZ3pIhW1IqhwEJ7SaSQfOxGkGLxkBSdCTug6lEqM0AL98RG4+5i4UybxNAybhRBliwDFxm/nMTHeQdMlRYBn3f7BhzILLLxCit+5aPZGitbMI06BsCUEE3ZWQPqltVsol4p2VJoFK4Hv9l3iqzD56VhTwVQkXV+97TWq2KUveWlJrTVjlt2vz86HogK1hVFryN+R+vKTqEIX4lySZ4aSQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U2bi7uvH; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=U2ENgArB;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U2bi7uvH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1229.google.com (mail-dl1-x1229.google.com [IPv6:2607:f8b0:4864:20::1229])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrnk356mvz3bX3
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 12:58:34 +1100 (AEDT)
-Received: by mail-dl1-x1229.google.com with SMTP id a92af1059eb24-1b7839816d1so3652992c88.1
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 18 Dec 2026 17:58:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797645511; x=1798250311; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zv0t/rEUSfRPBSjVKrEvKhV8gbsnd9TKee+/qYfNMWU=;
-        b=U2ENgArBUIyaG5LV/B5QhUBcup7Tv1zItaZhtoqzBdvoDa1gEaJNVEE+Qv4wcxFBNm
-         ZUy75RqMz/SydHBB0s5fenl5+7rPrx5KLazcccH9/gFzArhYf9Q+Wfn8xITTmJuMAE8W
-         mapEoSz4WkYMn40Y7DGyokbZ/GGIZfJXDVU+qDyGoZBrVOnL4IyXJlwSAKPMPR6f8XMf
-         YkI7iSV/j+Li+Kqi95Zt21H7qGhksIjzk3EBq2mn2fPW0WOAmEs/vkthI9V4Jjblgo9U
-         GNcQk5EFtCRfOEWsjoarISGUb3uTufQbNAhs9CUb1T5o+G4FyZDEHgLFoNCSGkJuytKg
-         9jrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797645511; x=1798250311;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Zv0t/rEUSfRPBSjVKrEvKhV8gbsnd9TKee+/qYfNMWU=;
-        b=1N+5rZ9pUmKzr6qNkMGMWDF0pTOCSs72CUTHov13NkKOULxMISo/Wc4g2Nmr34SPJS
-         jHSs6jZSKbvVQaxo2ucEhH0DlmezmjLtDmN/dCoNu1v9QKrR9/MvGU44uLQVVHUeTQmr
-         kf0lHKDtR/jDHivuyFgjPD0foUNh1PT3hh29Zn/FZqA500B9Nw1pn6Bh1QE899392kMs
-         VfAlHn5Q1OG+kYOQ0G1r/e19DcCEAf0jUdGS23aKyqI+uEeJNTRur0b/LFy0ACribV/l
-         CaEZvxqMHULGQIHX/scDRbc0flBUQopt4FWKDqalT3pkam7BZ55VNS84zb6QR7cBWQBB
-         8kqQ==
-X-Gm-Message-State: AB4q+uHT+/Gb59kkYpxhDwCMopJVdpt7E3eHDRYoEhY7xf+zkWCI+XYM
-	DKCHYZ3JJW4rp5zXpI7J6X3b6Mn8XgddGvdFiL4Kq1hLQroXT91Za2VqAjB3Uvy15hX0OeqG92T
-	Jv+R8KOi/SQ==
-X-Gm-Gg: AZFdTZdpPDUyqDuSuq9duAhLt0mjPd21vZCQRfgdLuZ4oNVgRWczJ4IzTAsWauyGej/
-	nH5P+woY2GRRXJeZYBm1llklT2lQ847bwdChNInrl1uRAADYzSeyxLiQvggo4WVe8ELxFw7ZYgw
-	jrcLxzN9aVNIIkZSINnCOL7UG6AAoWsIUoALeDkDKXbiqAn/DOj4tOCQ+ztZPwKXP+6RBaZkfLa
-	bWR816wulq8bBLpmuA2kJi9BLIhznTn8Fu10c2GM0tSzSoEiRmvrVTykI/KAqpfP6ThrGxakEfu
-	sMRjfZsImdFcDx9htg/mpPkC2DSN6wbx7PizUEzejX5zI0lje2AEiCuFGDhUPLqUrVBVvmf3NnJ
-	+7Ld0XKy6t/kyJkIizOW3OfvAVe2m6CTsK23af9cGizT7uofmVhlyweE64BkQks4eHo9pd/2lVK
-	emV4tOZK7jUW0mz2rYJkk+p6ODT3iBUV+lVpQtl/EEQFEL5ik3xxMgduWsAO3uXW47Dz9Li4msi
-	OxJPEiBKblBc6OgMUHIzeOu+8cSwxjyGoeNHtNsVckwwKUrEziJy1MYawBweVbIL0Wbta/uATuI
-	+rMlZuC4i77JdTB0C3fA1AMfJZlh8UXHRLHT83v+lq131ZkOHj9iLm9xvhrNNCT3PzY6dNQazrp
-	4IY7HQ2dKKLCihsgVlBZhVaVw2WwP2YU9oKd1lu1wWDDmd5L+EvqWE4MchiW7P1UtWPDgC/m+6s
-	YEC6fxl2C8sAdolt8=
-X-Received: by 2002:a05:7301:1e8f:b0:387:4867:8052 with SMTP id 5a478bee46e88-38a99ce1df1mr637543eec.0.1797645511460;
-        Fri, 18 Dec 2026 17:58:31 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-6d56-c0c9-4f18-45ac.sta.dodo.net.au. [2403:4800:34cf:9200:6d56:c0c9:4f18:45ac])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338004sm1356566eec.15.2026.12.18.17.58.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 17:58:31 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Laurent Dufour <ldufour@linux.ibm.com>,
-	Nathan Lynch <nathanl@linux.ibm.com>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH] powerpc/pseries: Unregister the DTL before the VPA on CPU offline
-Date: Sat, 19 Dec 2026 12:58:21 +1100
-Message-ID: <20261219015821.56939-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrpdQ3chPz30Vm
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 19 Dec 2026 13:39:37 +1100 (AEDT)
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINUKx82792934;
+	Sat, 19 Dec 2026 02:39:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=ukuUG3gBcbY3aftvXcn8SGcZm/63wW0/T3oqMtoBu
+	HM=; b=U2bi7uvHlRz77AvbBMbtGjklx1tEpkUw7FGZEk5Qd58Pf+9UDa829rxsz
+	5LuYBLK4Nj74DANwktP5JGGV/kkMFzLcn5j4eriYS64/iTRq+v1lPVurkQPXPiu9
+	oeKX/aU/O83dnKrLqBxwuiAZnnlgTCeOZQaI2iDH1fq8pQpHtU5RfDUdS4dRf2hP
+	EKw5AYaN2rncpTQaxuBvmlrAIZ5nWDl1o6GwEt+vpr1UP1Gng5wQhLPnK/J0DZKN
+	kfc7D+BZVwTBVlA9Tw1m6LInXjaxMFsolO94zayEhhHtPTY1Xj4pQs+FvQKsiK+Z
+	+dznJDr3oMAoC3O1PvbzCrnbRaCJQ==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6uct39-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 19 Dec 2026 02:39:27 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINYM8a1069925;
+	Sat, 19 Dec 2026 02:39:26 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmdg67jna-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sat, 19 Dec 2026 02:39:26 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BJ2dPOu65601798
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sat, 19 Dec 2026 02:39:25 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 02D9B58056;
+	Sat, 19 Dec 2026 02:39:25 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D35B15803F;
+	Sat, 19 Dec 2026 02:39:19 +0000 (GMT)
+Received: from sapthagiri.in.ibm.com (unknown [9.87.134.175])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sat, 19 Dec 2026 02:39:19 +0000 (GMT)
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Srikar Dronamraju <srikar@linux.ibm.com>,
+        Nysal Jan <nysal@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR operations
+Date: Sat, 19 Dec 2026 08:09:10 +0530
+Message-ID: <20261219023909.859278-2-srikar@linux.ibm.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -103,65 +92,183 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOSBTYWx0ZWRfX0f8it59YnwMY
+ nlyvwEuyD7EPOC4mhRwUb4x0UBGLcIIj+WuAqcykz7GSrXmlnoeyEFCbxbBbH/BEnQ3YeF2ptB4
+ clc6avzrJWZGyRVHuHtVKxYuh+tG8OwkVt8LYZnrmo4OcXfZ76EuAI6Q7198ZpIaHsS9dKyzOAN
+ K6W4LohSOwo7LUXuFnW2ucj0/8wW7e20Wbtw2Y1lNHmqG9nYuFaO4Q9MO77BxpD2zS58KFz/69w
+ Gk2rqaveQgZgYZwToNzHtX5xBZu1JpMmvsU4lcGbn3fxZOE/djxQgqOc7P2bAF7D6gpV8/26YpA
+ M1hAD3QN8S8BJpyCDkIMlRFcczfNtIxzWNG0FLDHGqUY8TMbZ8H+IPIvZAnWuZKAigIgnoHSlxd
+ wjOKXCnPf1LfXgLX25NxjVIE7kPTvIXgIfQdg1WILH5PE5usw+mHLgMAu40zyK0WhgzbgV1jfSA
+ YNDr42xOvGow6zpVqow==
+X-Proofpoint-ORIG-GUID: fyCSZ8R503jHGxxDB-rRfhAE8gv20-0D
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b25ee60 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=pbWkTwT_rW4pqxI2ma4A:9
+X-Proofpoint-GUID: f6aIsru5Mny_GLnsYjyfCXnVgnG6MBJS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOSBTYWx0ZWRfX0HRI2eW0H+pC
+ QR4dKLHNtu8zi1JZ1LsE6utdGxE6hOHX870/aIjq+oD4hgzJOYvSejx6XoPdf3irLjoD+mH/QGs
+ kHOVrq3vRR/fZAIsLtOkqXekG2N3yeQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190009
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pseries_cpu_offline_self() unregisters the SLB shadow buffer and the
-VPA of the CPU, but not its dispatch trace log. A hypervisor refuses
-H_VPA_DEREG_VPA while a DTL is registered: KVM and QEMU return
-H_RESOURCE, and commit b1301797f303 ("powerpc/pseries: Fix kexec on
-recent firmware versions") met the same on PowerVM. The return value
-is not looked at, so on a CPU that has a DTL both stay registered, and
-commit f6aa37c51ec0 ("powerpc/pseries: unregister VPA when hot
-unplugging a CPU") has no effect there.
+In pseries DLPAR CPU add and remove paths, finds the logical CPU
+corresponding to each interrupt server by walking cpu_present_mask.
+Currently, the lookup starts from the beginning of the mask for every
+thread.
 
-Printing the return value in a QEMU guest built with
-VIRT_CPU_ACCOUNTING_NATIVE=y, which registers a DTL for every CPU at
-boot, under KVM HV on a POWER9, as its three secondary CPUs are taken
-offline (here by hibernation, before it takes the snapshot):
+Avoid repeatedly searching from the beginning of cpu_present_mask.
+Remember the previously matched CPU and use it as the starting point
+for the next lookup. Use for_each_cpu_wrap() so that the entire
+cpu_present_mask is still searched if necessary.
 
-  cpu 1 dtl_enable_mask 2, H_VPA_DEREG_VPA returned -16
-  cpu 2 dtl_enable_mask 2, H_VPA_DEREG_VPA returned -16
-  cpu 3 dtl_enable_mask 2, H_VPA_DEREG_VPA returned -16
+This reduces repeated traversal of cpu_present_mask while preserving
+the existing lookup semantics.
 
-Unregister the DTL first, as pseries_kexec_cpu_down() does. With that
-all three return 0, and the CPUs come back online as before:
-vpa_init() registers the VPA and the DTL again.
+Also add few changes to maintain consistency like pr_warn instead of
+printk, check for nr_cpu_ids instead of num_possible_cpus(), return
+-EINVAL, if property not available.
 
-A DTL that was registered through debugfs (dtl.c) on a kernel without
-VIRT_CPU_ACCOUNTING_NATIVE used to survive the CPU going offline and
-coming back, for the same reason the VPA did. It is now unregistered
-with the rest, and has to be opened again.
-
-Fixes: f6aa37c51ec0 ("powerpc/pseries: unregister VPA when hot unplugging a CPU")
-Signed-off-by: Trung Lê <8@tle.id.au>
+Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 ---
- arch/powerpc/platforms/pseries/hotplug-cpu.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes since v1:
+v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
+- pseries_add_processor() now returns -EINVAL if property is not
+  available or or not enough length. (Shrikanth)
+- Use pr_warn instead of printk for consistency (Shrikanth)
+- Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
+
+ arch/powerpc/platforms/pseries/hotplug-cpu.c | 25 +++++++++++++-------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
 diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-index c4f7348aa035..e5d534b027a2 100644
+index 640f52b799ab..7dd44acf9a26 100644
 --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
 +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-@@ -70,6 +70,9 @@ static void pseries_cpu_offline_self(void)
- 	else
- 		xics_teardown_cpu();
+@@ -220,9 +220,11 @@ static int pseries_add_processor(struct device_node *np)
  
-+	/* The VPA cannot be unregistered while a DTL is registered */
-+	if (get_lppaca()->dtl_enable_mask)
-+		unregister_dtl(hwcpu);
- 	unregister_slb_shadow(hwcpu);
- 	unregister_vpa(hwcpu);
- 	rtas_stop_self();
+ 	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+-		return 0;
++		return -EINVAL;
+ 
+ 	nthreads = len / sizeof(u32);
++	if (!nthreads)
++		return -EINVAL;
+ 
+ 	if (!alloc_cpumask_var(&cpu_mask, GFP_KERNEL))
+ 		return -ENOMEM;
+@@ -300,6 +302,7 @@ static void pseries_remove_processor(struct device_node *np)
+ 	int len, nthreads, i;
+ 	const __be32 *intserv;
+ 	u32 thread;
++	int start_cpu = 0;
+ 
+ 	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -310,9 +313,11 @@ static void pseries_remove_processor(struct device_node *np)
+ 	cpu_maps_update_begin();
+ 	for (i = 0; i < nthreads; i++) {
+ 		thread = be32_to_cpu(intserv[i]);
+-		for_each_present_cpu(cpu) {
++		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+ 			if (get_hard_smp_processor_id(cpu) != thread)
+ 				continue;
++
++			start_cpu = cpu + 1;
+ 			BUG_ON(cpu_online(cpu));
+ 			set_cpu_present(cpu, false);
+ 			set_hard_smp_processor_id(cpu, -1);
+@@ -321,7 +326,7 @@ static void pseries_remove_processor(struct device_node *np)
+ 			break;
+ 		}
+ 		if (cpu >= nr_cpu_ids)
+-			printk(KERN_WARNING "Could not find cpu to remove "
++			pr_warn("Could not find cpu to remove "
+ 			       "with physical id 0x%x\n", thread);
+ 	}
+ 	cpu_maps_update_done();
+@@ -334,6 +339,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
+ 	int len, nthreads, i;
+ 	const __be32 *intserv;
+ 	u32 thread;
++	int start_cpu = 0;
+ 
+ 	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -344,10 +350,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
+ 	cpu_maps_update_begin();
+ 	for (i = 0; i < nthreads; i++) {
+ 		thread = be32_to_cpu(intserv[i]);
+-		for_each_present_cpu(cpu) {
++		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+ 			if (get_hard_smp_processor_id(cpu) != thread)
+ 				continue;
+ 
++			start_cpu = cpu + 1;
+ 			if (!cpu_online(cpu))
+ 				break;
+ 
+@@ -371,7 +378,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
+ 			cpu_maps_update_begin();
+ 			break;
+ 		}
+-		if (cpu == num_possible_cpus()) {
++		if (cpu >= nr_cpu_ids) {
+ 			pr_warn("Could not find cpu to offline with physical id 0x%x\n",
+ 				thread);
+ 		}
+@@ -390,6 +397,7 @@ static int dlpar_online_cpu(struct device_node *dn)
+ 	int len, nthreads, i;
+ 	const __be32 *intserv;
+ 	u32 thread;
++	int start_cpu = 0;
+ 
+ 	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -400,10 +408,11 @@ static int dlpar_online_cpu(struct device_node *dn)
+ 	cpu_maps_update_begin();
+ 	for (i = 0; i < nthreads; i++) {
+ 		thread = be32_to_cpu(intserv[i]);
+-		for_each_present_cpu(cpu) {
++		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+ 			if (get_hard_smp_processor_id(cpu) != thread)
+ 				continue;
+ 
++			start_cpu = cpu + 1;
+ 			if (!topology_is_primary_thread(cpu)) {
+ 				if (cpu_smt_control != CPU_SMT_ENABLED)
+ 					break;
+@@ -421,8 +430,8 @@ static int dlpar_online_cpu(struct device_node *dn)
+ 
+ 			break;
+ 		}
+-		if (cpu == num_possible_cpus())
+-			printk(KERN_WARNING "Could not find cpu to online "
++		if (cpu >= nr_cpu_ids)
++			pr_warn("Could not find cpu to online "
+ 			       "with physical id 0x%x\n", thread);
+ 	}
+ 	cpu_maps_update_done();
 
 base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 -- 
-2.56.1
+2.52.0
 
 
