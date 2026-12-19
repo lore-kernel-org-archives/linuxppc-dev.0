@@ -1,46 +1,46 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEE9606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 19 Dec 2026 14:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45699606A689
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 19 Dec 2026 14:26:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kj5wF/ho
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YGPmt0nE
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4js5yP60Dyz30DK;
-	Sun, 20 Dec 2026 01:10:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::ae"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797689421;
-	cv=none; b=YLmhr36X7webQagdDQ7XFlTCmCJcwPYwRBaU1xsOU1ZHZzLyjmCtcmDsBnUSVt8Il3ASeh0lgaI7aGAtEr9w3J9AqqkgA1xTcSXGM28gKU9vImvgaSP9IcvvyZd6rc0kssrGXFn8PGFpQUCaMy/ZMA9LEJjaeS0tThyjIBTnsGdMJkL/RuUBJ2ncBBbe4C6wHZDn5YfqIQTJjH/scDaAs18rezX1iVvYpb0RrNViRzMzgUnWcN42gFVihNXX2grYG3VkCbLNz7EQNROXRIhCbuOVlaTNyx43kBu7FJm1CEwHj+pzdR37kQRNV+5SBxpDH47wQfuFVFcYNVb2yg5MWQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4js6KP46zbz30DK;
+	Sun, 20 Dec 2026 01:26:49 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::ca"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797690409;
+	cv=none; b=ekzpeIWQqBXHSch2vhgebzzjIRapnh8qLeL+eakN92haXlVJnDy0XyduAyNj2TnCCO4YQwqipDYch4Y+4ECnMQsOWQp+sjL+Za7zbS0Jx+vG0ImcrvP1P7j8RkfF7lB4+62s7ciKFJHzwwR9efz0cAIm+V7AZ2bN6XP48iFM7UtiWGCEB7diojeEwfUgWolIV52S6Kqt+BvbqcXNHA2E4iEjFtPFiBdB7Vzwxyz6O2Nm6oX1iWVgmnVTnmj2DBxrpZXgVbX7I+RCsZlQvlFvW4HXWDyPYlH5BDt+X9LXqavawMjYraeOWp54B7nLJst82eypWIP/z8uJjAFp4uKi6w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797689421; c=relaxed/relaxed;
-	bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
+	t=1797690409; c=relaxed/relaxed;
+	bh=Vb7xdp7gwY9Zx7qdBxQFOD5AyeM89d5ChHoyI3hHcug=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=LZP0rJPF595DVD8Uok1Eyike9O3OrXcvyfmSNFgUEcpmephKsvmDUJjNAlOR1xxJPnt1Qh4VnN2PXPGFqRhnwQG9MM33nLARhbB6yqb9QOryHiLXcqJW98a/OcfAe8j+Kw4RZ5h+lkdMi6A5avqD6IICC8eWEBiP9XTtydVZhCOmD3DS4y2ZctEZj7dwi9HGxVcLJfJijGKkbSPuE7Vb2TlpT7AVNORsyz+aBaTjGHPEUqGaEmAPFx6fuVy9yr92Fy4zWPAkXSCnss5ISLuwjGZ5D2JVkLfmUxqyZeiq38es++8N2mREX9FR6XQnSKg2IId1xV0BIazYEwEHNU6Zmw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kj5wF/ho; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::ae; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+	 MIME-Version:Content-Type; b=K1979f/PZA1dJruZvDQbrVEvSzVRBZ+8GZg/hPZE54SaMSCv4N1RYscOmZm+bHXXAMinVe6xnhKzMTf+zq6lzS6KLh+SabnqEB5+dgPxJlWSFAVh4BD8jseOm84bHUC3EfM4zULCUlfJRrqS/MN1cKg3bQj/XAyYH4xkihPnGBRn7kTERSc0eRKWh1PhoitVUZGwX+KixiC7rUwAyxi874pnluipB4hssOoRZV2NdKWxZTxA7Pl6ONav5D/mfYYcwuIBzkpRWrjy7zUhrRf3JEckoxJkEqEm85dQ9ICYpDi7mqVwwqVSeF+mJSrgf36bhKmDPeRgE75hwAtkjkpj0g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YGPmt0nE; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::ca; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kj5wF/ho;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YGPmt0nE;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::ae; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org)
-Received: from mta0.migadu.com (out-174.mta0.migadu.com [IPv6:2001:41d0:1004:224b::ae])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::ca; helo=mta0.migadu.com; envelope-from=lance.yang@linux.dev; receiver=lists.ozlabs.org)
+Received: from mta0.migadu.com (out-202.mta0.migadu.com [IPv6:2001:41d0:1004:224b::ca])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4js5yJ2fPVz30C0
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 01:10:08 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4js6KL1ztRz30C0
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 01:26:44 +1100 (AEDT)
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
+DKIM-Signature: a=rsa-sha256; bh=Vb7xdp7gwY9Zx7qdBxQFOD5AyeM89d5ChHoyI3hHcug=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797689389; v=1; x=1798294189;
- b=Kj5wF/ho5NoQHApBVCxhEQjNqHCiiBzLTiSKaKBoarpIjSwsdlvkgyvrP4ZukIIYcdYaTssO
- uQzEFwpoRDWP+1rcJD7qhSmvzTsjK4pxHdZKPEBIpLNxENpA53uNQKNi+ZmFzCGca4CgIXhYQJp
- 6qQ/Uyp9JFJr1s2HWFSBsxY8=
+ t=1797690384; v=1; x=1798295184;
+ b=YGPmt0nElQexdQaw91tMRbi+QKCbumQPItPtFTceapfBBPzwrv8xqJa0bmvzrd/HutmzOlTf
+ ru79MfvI0VQuvPXferJ6mNAsD48xACyqH6YvZEEM9GmCnx9JfbDEpj+tYMc6t7YEo/jydV7iQ9M
+ z8aIoMbsSnhDuM5hHr7iuqO4=
 X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 34682c003040b4c2;
-	Sat, 19 Dec 2026 14:09:49 +0000
-X-Mizu-Trace-ID: 34682c003040b4c2
+Received: by smtp.migadu.com with ESMTPS id f207ec7ecb364f19;
+	Sat, 19 Dec 2026 14:26:24 +0000
+X-Mizu-Trace-ID: f207ec7ecb364f19
 X-Migadu-Flow: FLOW_OUT
 From: Lance Yang <lance.yang@linux.dev>
 To: david@kernel.org
@@ -104,13 +104,13 @@ Cc: ziy@nvidia.com,
 	richard.weiyang@gmail.com,
 	linux-fsdevel@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/28] mm/migrate_device: account KSM zero pages that get replaced
-Date: Sat, 19 Dec 2026 22:09:43 +0800
-Message-ID: <20261219140943.44402-1-lance.yang@linux.dev>
+	mason@kernel.org
+Subject: Re: [PATCH 06/28] mm/zone_device: clear stale page flags on reuse
+Date: Sat, 19 Dec 2026 22:26:17 +0800
+Message-ID: <20261219142618.46426-1-lance.yang@linux.dev>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -134,27 +134,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, Dec 16, 2026 at 09:03:05PM +0100, David Hildenbrand (Arm) wrote:
->migrate_vma_insert_page() can replace a PTE that maps the shared
->zeropage. If KSM placed that zeropage, we don't decrement the KSM zero
->page counters.
+On Wed, Dec 16, 2026 at 09:03:06PM +0100, David Hildenbrand (Arm) wrote:
+>From: Chris Mason <mason@kernel.org>
 >
->Let's fix it by calling ksm_might_unmap_zero_page(), like other code
->unmapping / replacing such PTEs does.
+>The page allocator clears the page flags when freeing a page.
+>For ZONE_DEVICE folios, however, zone_device_page_init() only clears the
+>lowest flag bits when a driver reuses a page.
 >
->It's a shame that migrate_device code duplicates core-mm code in broken
->ways ...
+>Consequently, some flags can survive. Even though ZONE_DEVICE folios
+>don't participate in LRU, we can still inherit some flags, for example,
+>during migration.
 >
->This has very low urgency, as only statistics are affected. No need to
->CC stable.
+>For example, migration only ever sets PG_swapbacked on the destination
+>folio. So if a device folio that was previously an ordinary anonymous folio
+>(PG_swapbacked) is reused for a MAP_DROPPABLE folio, the folio becomes
+>swapbacked when migrating it back, and reclaim swaps it out instead
+>of dropping it.
 >
->Fixes: e2942062e01d ("ksm: count all zero pages placed by KSM")
->Reported-by: Sashiko <sashiko-bot@kernel.org>
+>While setting some of these flags on ZONE_DEVICE folios is nonsensical
+>and should be cleaned up, let's fix it by just clearing the same flags as
+>the page allocator when reusing a page. Note that we have to keep
+>PG_reserved set.
+>
+>Reproduced with test_hmm by migrating an anonymous page to device
+>memory and unmapping it, followed by migrating a MAP_DROPPABLE page to
+>device memory and back: according to /proc/kpageflags, the MAP_DROPPABLE
+>page is swapbacked afterwards.
+>
+>This has low urgency, as it only affects device memory. No need to CC
+>stable.
+>
+>Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+>Signed-off-by: Chris Mason <mason@kernel.org>
+>[ david: simplify description ]
 >Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 >---
-
-KSM only maps zeropages at PTE level, so we don't need anything similar
-in migrate_vma_insert_huge_pmd_page() ;)
 
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
