@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2BF606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FB2606A68B
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vp5FxisK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNcb3dj5z3bgw;
-	Sun, 20 Dec 2026 12:10:55 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729055;
-	cv=none; b=RQra9D8Zqh7qtVezSFiaQCoZcBQ+yzn73/1eArQD6trfSlTKTKVKEksgRrd6VuIllQQIgPBcikG01s3Kxm8mCFyFALhAA/gXhOuQFL1dEQ/yLOrw3IQVa8F+MdFPrNMM1Zrz1D7JWZMLpFe4X9XxxYNFQMPVDGSVs5RUwYLMEw6DackYajyBGQALFB7z5avKRM2kIIL+T6sMgJFaMxjsMHFK1uQXGhaiVOBLQrmpFxOTkTFhbf/iTyrwT9EIbdg71UzZ6Vsz8BOWe1nDQhkxUuK4HnwdXX0tz69KJi5ivOuxy4eInbqGHTkzOZc7eH4CNNgezATVsRZ9C7TAYEv+Qg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNcf57ZPz3bs2;
+	Sun, 20 Dec 2026 12:10:58 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729058;
+	cv=none; b=YDmkiaH5D9/RKACJqb3C1FQ76nkf+G+PL7mkJI0fwDYCukXxQnhl6gUXI7dARZq+4/Wq1rp3yPtXmvRIXhvFg2fPwgmy9rqHSagI0LggjWQA1MQ9yV8SadMZeccLt14OXlF8hQA97Y3OuYLa/AaKXqorNieDr5d/Poe1sv9W/UJZk4gwxmmVeTe9/1E6OkrcMcJs2/61t7yLWa/8nrYmDNPYOYzJDqlQ1elGWkJ495n4mnR4MbfG8JRs3ZRHVqwfOpuH54y3cTplLH6Zz7+NqzgDY9YrF4PFwH/+uXB/q8Ne168xLnceF3YeB55phddBhIp7CyU50pzumn1jEiSMCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797729055; c=relaxed/relaxed;
-	bh=kKVe1c+gtBsJ582AeHo5KgIl5lR94wR6u9LTRxrXLkw=;
+	t=1797729058; c=relaxed/relaxed;
+	bh=1RClBAnAq4HEzHId8d59WKcXeYw6OVmq09OuhNi4UtY=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=U+X92Zqf0lVsIyWO1F/z2b9tkp9sXzgqdyhvQgIxKyMauKouAQSJPtyKIkA+K96u5ORQd2r/fMj+r3GZ9LYSczEF35rMrOei8f5Qc2xKaziXIxCHrpjL7UB12GbO9y/2ZPoqcQfy0QzS/vdfNtwVGCDWxD4qDSJhdU8YIU314PTMNan49n6xZOi1iR55K0BdykCVysw78MFfzXgbW0IGc2Beff84KBe0W65gkW4q7CJgrvuCQF8kzhOITdIvJCvXljerIiFgPmNO6w/Zaq7IjjyymudvtnlF5/nVPjtXbMt7f6VR245zBovEqSkk1EuO5977D4Xvc0IZp9QGtZHgGw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vp5FxisK; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=HrM+kSFraArRTWKNdry07HH2/yI/SPctYDgwR8diOW1TudMm0+Wu/hmQ0RzfUIYaZLBctnlCdMuuN546hwqRtDC5QS20GOaWMVs+VstGlaW7fSsvGHKurKuZM1AATve2dK0IVwcS/jB/Wrv0vEnydrYvMBYcNIS0UUkjQkiNxUw1/1PoCFB6U17F+k92Of2mSAH/ffxB5c26fZkuOZa0xq3pizgDiXyV9OTWf/pSg80q8zR4oOUX+H9hNIJeScU+3e6LaKzac1A4ZKv1cepbSswZctqZ39G1NmK+cdGxPsVs0uWU93pksnJTg4ieCGPf5SaxcmcE5nd6wy+kx6Eh/Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vp5FxisK;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNcZ44rlz3bRp
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:10:54 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNcd6zlgz3bRp
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:10:57 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id C7A616053D;
-	Sun, 20 Dec 2026 01:10:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E51231F000D9;
-	Sun, 20 Dec 2026 01:10:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 5B13740507;
+	Sun, 20 Dec 2026 01:10:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A71B61F000E7;
+	Sun, 20 Dec 2026 01:10:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729051;
-	bh=kKVe1c+gtBsJ582AeHo5KgIl5lR94wR6u9LTRxrXLkw=;
+	s=k20260515; t=1797729055;
+	bh=1RClBAnAq4HEzHId8d59WKcXeYw6OVmq09OuhNi4UtY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vp5FxisKl4DVzOe1jmOj8u+cKX96P6HeN/TN11XInZzMnyTW3009/EJpgeS5ObOT2
-	 X5Rssg8iD68uTHN9JozSqeDGvXFFwmVvWbU6aoCmIh6hWLDBJ1X9+zJnQQbHIAy934
-	 YaOmFpuEuyWjkh9LxGcMlrxRl2OtOz7MFjKSFD45fikaN6v7UmD2gqUk2a8Nk3zfhh
-	 ysCuvE2uNcRdOSi/UsmNEs/w9olDs8WkLeG3KKBLC2VBe0XTEnBDdbDU9p/NkbLDRN
-	 8bbjainQR1iXyVMphl7nC+qSHevrO3memzEKLh2bbN9rEdMZGOFirMDLJpqvvJQka8
-	 7/Tz2EJR9DseQ==
+	b=FxWYpPRnXdP83PnSU0QbnEKPt6Re53stLW2U+n7OW+YorqYkPec/MDeiFljLIlQRc
+	 RCrEkOz228W+l9gIfSc9Fuu6q3cFObo2TCkR0hENQoNO8OU40B5pz8E9xwPc2ZWFvS
+	 hp2Th9r0OisRSGGrRPBMeyI5Z0jxhHIzBj1V47vYw+qJEjsNTwF+1Six7ZUE9crXlG
+	 Wu+RJ2/Aw5LwQP6gUuESbWwFTcKqYgrG7cJcENNDGC1ddd8rzF1uiYMi9xJYC9/54F
+	 nHyfa12fiM+EB7cp4pPmAYhB3lEeS+aQLewhdNCwpCfZh2fY602YqZmmBjyFiwxCgE
+	 2pRGEYok8c0Gg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -75,10 +75,11 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Roberto Sassu <roberto.sassu@huawei.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>
-Subject: [PATCH 01/25] tpm: vtpm_proxy: Allow the emulator to retry reads and writes
-Date: Sun, 20 Dec 2026 03:10:12 +0200
-Message-ID: <20261220011037.1461168-2-jarkko@kernel.org>
+	Stefan Berger <stefanb@linux.vnet.ibm.com>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+Date: Sun, 20 Dec 2026 03:10:13 +0200
+Message-ID: <20261220011037.1461168-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -103,75 +104,66 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vtpm_proxy_fops_read() erases the TPM command even if copy_to_user()
-fails. vtpm_proxy_fops_write() clears STATE_WAIT_RESPONSE_FLAG before
-copy_from_user(), so a second write fails with -EIO.
+From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Erase the command only after copying it to the emulator. Clear
-STATE_WAIT_RESPONSE_FLAG only after copying the response from it.
+vtpm_proxy_fops_read() waits for a TPM command even when the emulator
+sets O_NONBLOCK. If two readers wake up for the same command, the
+second can return zero bytes because the first already cleared req_len.
+
+Check req_len under buf_lock. If no command is available, return
+-EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
+acquiring buf_lock.
 
 Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ drivers/char/tpm/tpm_vtpm_proxy.c | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index b81fd2a537df..d5f6fb50e2be 100644
+index d5f6fb50e2be..4b21106b2fd4 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -74,7 +74,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- {
- 	struct proxy_dev *proxy_dev = filp->private_data;
+@@ -76,21 +76,29 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
  	size_t len;
--	int sig, rc;
-+	int sig;
+ 	int sig;
  
- 	sig = wait_event_interruptible(proxy_dev->wq,
- 		proxy_dev->req_len != 0 ||
-@@ -98,18 +98,17 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 		return -EIO;
- 	}
+-	sig = wait_event_interruptible(proxy_dev->wq,
+-		proxy_dev->req_len != 0 ||
+-		!(proxy_dev->state & STATE_OPENED_FLAG));
+-	if (sig)
+-		return -EINTR;
++	for (;;) {
++		mutex_lock(&proxy_dev->buf_lock);
  
--	rc = copy_to_user(buf, proxy_dev->buffer, len);
-+	if (copy_to_user(buf, proxy_dev->buffer, len)) {
-+		mutex_unlock(&proxy_dev->buf_lock);
-+		return -EFAULT;
-+	}
+-	mutex_lock(&proxy_dev->buf_lock);
++		if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
++			mutex_unlock(&proxy_dev->buf_lock);
++			return -EPIPE;
++		}
 +
- 	memset(proxy_dev->buffer, 0, len);
- 	proxy_dev->req_len = 0;
--
--	if (!rc)
--		proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
-+	proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
++		len = proxy_dev->req_len;
++		if (len)
++			break;
  
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
--	if (rc)
--		return -EFAULT;
--
- 	return len;
- }
- 
-@@ -142,15 +141,13 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 		return -EIO;
- 	}
- 
--	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
--
--	proxy_dev->req_len = 0;
--
- 	if (copy_from_user(proxy_dev->buffer, buf, count)) {
+-	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
  		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EFAULT;
+-		return -EPIPE;
++		if (filp->f_flags & O_NONBLOCK)
++			return -EAGAIN;
++
++		sig = wait_event_interruptible(proxy_dev->wq,
++					       READ_ONCE(proxy_dev->req_len) != 0 ||
++					       !(READ_ONCE(proxy_dev->state) & STATE_OPENED_FLAG));
++		if (sig)
++			return -EINTR;
  	}
  
-+	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
-+	proxy_dev->req_len = 0;
- 	proxy_dev->resp_len = count;
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
+-	len = proxy_dev->req_len;
+-
+ 	if (count < len || len > sizeof(proxy_dev->buffer)) {
+ 		mutex_unlock(&proxy_dev->buf_lock);
+ 		pr_debug("Invalid size in recv: count=%zd, req_len=%zd\n",
 -- 
 2.47.3
 
