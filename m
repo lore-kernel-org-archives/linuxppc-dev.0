@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF0D606A684
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:11:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CF5606A682
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhkwzM7V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWX0F4zR
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNcn3dDqz30fh;
-	Sun, 20 Dec 2026 12:11:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729065;
-	cv=none; b=VVmrtg6SC5RNs/bXPgMwnUsLAE/FuHHVO+73sdNqNKEmIEUj//D+/L3wRpNXdgPUMsrEw3x9yR8c8B+FpT0VEEdQdy+G6R4skXAzuUSISwvS/GTEjprnGZU+MQWCUmYGa7Vx9uVpNYVxOdicbyXjYA45JxyBVba19g5phbz0GGbGNHL11CZQ1cv4EvXRTYAwNM1F6FtocGNlqCbEaRPX5SuPw5W3XOINP/Cu2ofOVM0WhSIypI+YEirUH9yCdIPpRzk5U5nnS7GWllj0nrLrBC8K7LPe+C9Du83SKBVMaIy1s95WVHRorM9IC2ac19bVtqBB5/V1QAsGcKcNTAOWTA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNcs50Kmz30hp;
+	Sun, 20 Dec 2026 12:11:09 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729069;
+	cv=none; b=hzL4Y6WZCG1zDlhL9IZZeev3nc8762PyOA4QMPiXeLDcBB49arFaLFER0rvk8Gb5eXJCRuzPdVpnVuqkmKiDMPd/z3dvaDPkZvknnoUzJWXQBleT5CW2Y8qHonPLGNaEf7UcjS4xdV8q4Ae5t1RFiexWKm1HBCf1oQtt6U/0xcoyfEHvWnGNgQpCbMpXEAZ9W+sQmBjokEj5zifw+9MhWWlrNuV+EG17RRTC3fKb1cNc3A+4wFqV88bJGWwo7NUWfErLJFcVz6UglPAneC/v3Wfhe57/x92iCrFctGjH5i+47DxeSDeRadbynrcfM0eEBS+o6lN50AdTC4nWQpTehw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797729065; c=relaxed/relaxed;
-	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
+	t=1797729069; c=relaxed/relaxed;
+	bh=TFR6THJI+nWplQ5UFsV4jgFjPta6pdwxETqYBO81po0=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=apv9ecjFct5ehPTl5u1CJP1XMP5tgaBrP02WP/Sx/lLIjU8G3sQtl+V6rK73TOIxnEq9ydb41uNB7RT2DLXzPryyrotDMmoO4Hh9SiygJtn5EnN+ZHX6b8dBBgCPezIgADbE8a0YZuVO/P/b2grKy84RXDsqKQv0lihtTYoIxkG8wqdCQ2ntdhIF0t0sisb6tbtv5VNCJaApMGuCfnlYEHHRx24cgfdMMUaQnRK6fYeUQYxJs2bDOuFkM3trTwD5wez3Bv96a9dd6eXflfPSQzP7XODmSlX6i8kxmjvTqTpF/wdtn9h0zkM0x22jDtt8GwHUsfZIwsPPsD9B+BPUCg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhkwzM7V; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=eNFDgfMDMQIiZS1fCvLmpvAOGRQzRj1CLXT3LbbCDW3QTvkJexULHoOXGML9jRQMlr1zXf01vN1EXp1bIqS7Luj6NokFLFbclPTMMqk8MHXotgjdnFsfCpMFDiZBWjCpQD/gjQ70vUN4OtAsMhBcbTXAUaDm69u7ltkG/TjIaZSfhFGeZO52zRouODlXVG37B+UIqJwxraZQ+2tjmra/Sc0gvcaCDUGersUQUUbKiqE4yC+7lC6i/bMfa+u8tWVV1SIpMCGScEb7hCINbAWafH27fa5GtrtYPj0s+cU0dttj/9TTaZegnf+2mMD6igem/RLkxeXOtf6jqb7cFbwnPw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWX0F4zR; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhkwzM7V;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWX0F4zR;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNcm5tCfz30WX
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:11:04 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNcr5q8vz30WX
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:11:08 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id D47A943B64;
-	Sun, 20 Dec 2026 01:11:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2B2F61F000E4;
-	Sun, 20 Dec 2026 01:11:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id C6752609DC;
+	Sun, 20 Dec 2026 01:11:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F22271F000DC;
+	Sun, 20 Dec 2026 01:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729062;
-	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
+	s=k20260515; t=1797729066;
+	bh=TFR6THJI+nWplQ5UFsV4jgFjPta6pdwxETqYBO81po0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UhkwzM7VvxRAgWWjDRPTfPKHDDkcjBJYWjyH9g9LZfILjNGdTm4L6ABkJ/UStbu5t
-	 ovo6VBuxBwKx9gUoEH/KGPIQJbn0kDK29zYbFn9Zq3HYDErtTYH0BDjs0/fhWtqd2Y
-	 +/6oS1SetWaMDVX4TvT7MB1k69MrS1VyxMx9BUPfVVsoOVfh4G84CGVIoOlmG92Zbv
-	 2mf7loNGOr7/pFhPzOPc1aWYFBEyAkn/0hiAIQ3A2Lp/ZoSFNBMeqRXXtaK8u6Wvym
-	 WCm+wjpfRCxQhvoepbGBtqtqzs/4udsN8lVk7M04gZFVy32iug5JUhYYtPq1nE3Fun
-	 /bYUNkCbic+Ww==
+	b=HWX0F4zR/D6tFIlaS1J3VqsZ2DzvI6WG613/QagWceoyWuheMfvFvQAhHzdlHjLss
+	 nP5oYoHTS2ge4SWhnX234sgjKdGAaLlierFQ5tOzVBONFljotNR+LMhgtJOSHOToHD
+	 I6tXrYyeP1huDaRoEbwMAJep4yzvanYFZmswabdzzur+U65TNJvrE47jFvjUPkhtls
+	 6jee1PnMImaT+MWKvwDmoKo6nUhoizWHNpOpVaPrEzeOY8uONBAKaJ1jUzS7tNSxqu
+	 z0pLfXpEEvKSwM061xiKjWYsMwHB+P8qKgy6j8YUEFGogTmbF0DIGidQghdmfcj8VB
+	 JvHYnr+iK5T9g==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 04/25] tpm: ibmvtpm: Release resources when probe fails
-Date: Sun, 20 Dec 2026 03:10:15 +0200
-Message-ID: <20261220011037.1461168-5-jarkko@kernel.org>
+Subject: [PATCH 05/25] tpm: Validate the primary before returning its handle
+Date: Sun, 20 Dec 2026 03:10:16 +0200
+Message-ID: <20261220011037.1461168-6-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -106,142 +106,243 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm_ibmvtpm_probe() returns a tpm_chip_register() error without
-releasing the IRQ, CRQ or DMA buffers. The other failures after
-request_irq() also leave the IRQ registered.
+A malformed TPM2_CreatePrimary reply can leave a transient key loaded
+and expose a partially parsed result to the caller.
 
-Route those failures through free_irq() before releasing the CRQ and
-DMA buffers. Return the original probe error.
+Check the parameter and coordinate lengths and compare the returned
+Name with the hash of the public area. Publish the handle and point only
+on success. Flush the handle on failure.
 
-Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+Fixes: d2add27cf2b8 ("tpm: Add NULL primary creation")
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_ibmvtpm.c | 51 +++++++++++++++++++++-------------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+ drivers/char/tpm/tpm2-sessions.c | 113 +++++++++++++++++--------------
+ 1 file changed, 61 insertions(+), 52 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 98e0fea94b59..e0e08e1b9509 100644
---- a/drivers/char/tpm/tpm_ibmvtpm.c
-+++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -618,7 +618,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	ibmvtpm = kzalloc_obj(struct ibmvtpm_dev);
- 	if (!ibmvtpm) {
- 		dev_err(dev, "kzalloc for ibmvtpm failed\n");
--		goto cleanup;
-+		goto out_free_state;
- 	}
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 9608e545602c..0ac7386e7d42 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -1110,17 +1110,20 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ {
+ 	struct tpm_header *head = (struct tpm_header *)buf->data;
+ 	off_t offset_r = TPM_HEADER_SIZE, offset_t;
+-	u16 len = TPM_HEADER_SIZE;
+ 	u32 total_len = be32_to_cpu(head->length);
++	u8 resp_name[TPM2_NULL_NAME_SIZE];
+ 	u32 val, param_len, keyhandle;
++	const u8 *ec_x, *ec_y;
++	u16 len;
  
- 	ibmvtpm->dev = dev;
-@@ -628,7 +628,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	crq_q->crq_addr = (struct ibmvtpm_crq *)get_zeroed_page(GFP_KERNEL);
- 	if (!crq_q->crq_addr) {
- 		dev_err(dev, "Unable to allocate memory for crq_addr\n");
--		goto cleanup;
-+		goto out_free_state;
- 	}
- 
- 	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
-@@ -639,7 +639,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	if (dma_mapping_error(dev, ibmvtpm->crq_dma_handle)) {
- 		dev_err(dev, "dma mapping failed\n");
--		goto cleanup;
-+		goto out_free_crq_page;
- 	}
- 
- 	rc = plpar_hcall_norets(H_REG_CRQ, vio_dev->unit_address,
-@@ -649,20 +649,20 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	if (rc) {
- 		dev_err(dev, "Unable to register CRQ rc=%d\n", rc);
--		goto reg_crq_cleanup;
-+		goto out_unmap_crq;
- 	}
- 
- 	rc = request_irq(vio_dev->irq, ibmvtpm_interrupt, 0,
- 			 tpm_ibmvtpm_driver_name, ibmvtpm);
- 	if (rc) {
- 		dev_err(dev, "Error %d register irq 0x%x\n", rc, vio_dev->irq);
--		goto init_irq_cleanup;
-+		goto out_free_crq;
- 	}
- 
- 	rc = vio_enable_interrupts(vio_dev);
- 	if (rc) {
- 		dev_err(dev, "Error %d enabling interrupts\n", rc);
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 	}
- 
- 	init_waitqueue_head(&ibmvtpm->wq);
-@@ -675,42 +675,53 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	rc = ibmvtpm_crq_send_init(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	rc = ibmvtpm_crq_get_version(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
- 				ibmvtpm->rtce_buf != NULL,
- 				HZ)) {
- 		rc = -ENODEV;
- 		dev_err(dev, "CRQ response timed out\n");
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 	}
- 
++	if (tpm_buf_length(buf) < TPM_HEADER_SIZE + 4)
++		return -EIO;
+ 	keyhandle = tpm_buf_read_u32(buf, &offset_r);
+-	if (handle)
+-		*handle = keyhandle;
+-	else
+-		tpm2_flush_context(chip, keyhandle);
 -
- 	if (!strcmp(id->compat, "IBM,vtpm20"))
- 		chip->flags |= TPM_CHIP_FLAG_TPM2;
++	if (total_len < TPM_HEADER_SIZE + 8 || total_len > tpm_buf_length(buf))
++		goto err_inval;
+ 	param_len = tpm_buf_read_u32(buf, &offset_r);
++	if (param_len > total_len - TPM_HEADER_SIZE - 8)
++		goto err_inval;
+ 	/*
+ 	 * param_len doesn't include the header, but all the other
+ 	 * lengths and offsets do, so add it to parm len to make
+@@ -1128,140 +1131,146 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	 */
+ 	param_len += TPM_HEADER_SIZE;
  
--	return tpm_chip_register(chip);
--init_irq_cleanup:
-+	rc = tpm_chip_register(chip);
-+	if (!rc)
-+		return 0;
-+
-+out_free_irq:
-+	free_irq(vio_dev->irq, ibmvtpm);
-+out_free_crq:
- 	do {
- 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
- 	} while (rc1 == H_BUSY || H_IS_LONG_BUSY(rc1));
--reg_crq_cleanup:
-+
-+	/* The IRQ handler may have allocated the RTCE buffer. */
-+	if (ibmvtpm->rtce_buf) {
-+		dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-+				 ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-+		kfree(ibmvtpm->rtce_buf);
-+	}
-+out_unmap_crq:
- 	dma_unmap_single(dev, ibmvtpm->crq_dma_handle, CRQ_RES_BUF_SIZE,
- 			 DMA_BIDIRECTIONAL);
--cleanup:
--	if (ibmvtpm) {
--		if (crq_q->crq_addr)
--			free_page((unsigned long)crq_q->crq_addr);
--		kfree(ibmvtpm);
+-	if (param_len + 8 > total_len)
+-		return -EINVAL;
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_t = offset_r;
+-	if (offset_r + len > tpm_buf_length(buf))
+-		return -EINVAL;
+-	if (name) {
+-		/*
+-		 * now we have the public area, compute the name of
+-		 * the object
+-		 */
+-		put_unaligned_be16(TPM_ALG_SHA256, name);
+-		sha256(&buf->data[offset_r], len, name + 2);
 -	}
-+out_free_crq_page:
-+	free_page((unsigned long)crq_q->crq_addr);
-+out_free_state:
-+	dev_set_drvdata(dev, NULL);
-+	dev_set_drvdata(&chip->dev, NULL);
-+	kfree(ibmvtpm);
++	offset_r += len;
++	if (offset_r > param_len || offset_r > tpm_buf_length(buf))
++		goto err_inval;
++
++	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
++	sha256(&buf->data[offset_t], len, resp_name + 2);
  
- 	return rc;
+ 	/* validate the public key */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 
+ 	/* key type (must be what we asked for) */
+ 	if (val != TPM_ALG_ECC)
+-		return -EINVAL;
++		goto err_inval;
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 
+ 	/* name algorithm */
+ 	if (val != TPM_ALG_SHA256)
+-		return -EINVAL;
++		goto err_inval;
+ 	val = tpm_buf_read_u32(buf, &offset_t);
+ 
+ 	/* object properties */
+ 	if (val != TPM2_OA_NULL_KEY)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* auth policy (empty) */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != 0)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric key parameters */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_AES)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric key length */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != AES_KEY_BITS)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric encryption scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_CFB)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* signing scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_NULL)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* ECC Curve */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM2_ECC_NIST_P256)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* KDF Scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_NULL)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* extract public key (x and y points) */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+-	if (val != EC_PT_SZ)
+-		return -EINVAL;
+-	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
++	if (val != EC_PT_SZ || offset_t + val > offset_r)
++		goto err_inval;
++	ec_x = &buf->data[offset_t];
+ 	offset_t += val;
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+-	if (val != EC_PT_SZ)
+-		return -EINVAL;
+-	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
++	if (val != EC_PT_SZ || offset_t + val > offset_r)
++		goto err_inval;
++	ec_y = &buf->data[offset_t];
+ 	offset_t += val;
+ 
+-	/* original length of the whole TPM2B */
+-	offset_r += len;
+-
+ 	/* should have exactly consumed the TPM2B public structure */
+ 	if (offset_t != offset_r)
+-		return -EINVAL;
+-	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* creation data (skip) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* creation digest (must be sha256) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (len != SHA256_DIGEST_SIZE || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* TPMT_TK_CREATION follows */
+ 	/* tag, must be TPM_ST_CREATION (0x8021) */
+ 	val = tpm_buf_read_u16(buf, &offset_r);
+ 	if (val != TPM2_ST_CREATION || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* hierarchy */
+ 	val = tpm_buf_read_u32(buf, &offset_r);
+ 	if (val != hierarchy || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* the ticket digest HMAC (might not be sha256) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/*
+ 	 * finally we have the name, which is a sha256 digest plus a 2
+ 	 * byte algorithm type
+ 	 */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+-	if (offset_r + len != param_len + 8)
+-		return -EINVAL;
+-	if (len != SHA256_DIGEST_SIZE + 2)
+-		return -EINVAL;
++	if (offset_r + len != param_len + 8 || len != sizeof(resp_name))
++		goto err_inval;
+ 
+-	if (memcmp(chip->null_key_name, &buf->data[offset_r],
+-		   SHA256_DIGEST_SIZE + 2) != 0) {
++	if (memcmp(resp_name, &buf->data[offset_r], sizeof(resp_name)) != 0) {
++		dev_err(&chip->dev, "primary key name comparison failed\n");
++		goto err_inval;
++	}
++
++	if (name == chip->null_key_name) {
++		memcpy(chip->null_ec_key_x, ec_x, EC_PT_SZ);
++		memcpy(chip->null_ec_key_y, ec_y, EC_PT_SZ);
++	} else if (memcmp(chip->null_key_name, resp_name, sizeof(resp_name)) != 0) {
+ 		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
+-		return -EINVAL;
++		goto err_inval;
+ 	}
+ 
++	if (name)
++		memcpy(name, resp_name, sizeof(resp_name));
++
++	if (handle)
++		*handle = keyhandle;
++	else
++		tpm2_flush_context(chip, keyhandle);
++
+ 	return 0;
++
++err_inval:
++	tpm2_flush_context(chip, keyhandle);
++	return -EINVAL;
  }
+ 
+ /**
 -- 
 2.47.3
 
