@@ -2,84 +2,62 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43E3606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 13:55:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E5F606A325
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 15:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS8F6tmw
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsjZd15wSz2xlw;
-	Mon, 21 Dec 2026 00:55:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797774921;
-	cv=none; b=KRgTYmUHTwBWaGtlTiuZibPXFujBenAGvajf74ZSMRDOYRn48amYgaogSD0ja/y8mBUAfte/aP3i6gd2GMPcB2C83DPszjd+HSEAncIxs2kT0uukj7fIBLg5h1iDY3sECJIB402dwpYvXofsivFe8i08GG1fAnpJ6qeklFpse+9BuuMLt2AThzcmE3Yd9iAVcEqAoqU73HcrFo5IDFoC74IBMSYz/p59MN09v+o37xh3ALL7yb1b3vzhlUoKBSPvIzoy8p6DEb1+zl5CySAcudhFyTBbW1qh2vPta8emOPRmFHWlkOA3NJowdlKzvaR3BVmgbOH9p7IqIo3MY6adpA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jslgR3c6Yz30Vv;
+	Mon, 21 Dec 2026 02:29:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797780579;
+	cv=none; b=IuPF0QZNU9g+ejn5sKlafe5x4gbBbvZJ/JvnDD1GpgLh2grm0SmZQ65KRDT0i+gW4n/Geq4EfGhBv8QKUDJl+gdmszXaR74lSaRCox0B7+dQW1/+gW5+S7cjuZGNT2EoisyEcP54GUyQ3cE7Hj6IBy9rBSj7pNCVQWbwRKb9bZ+NdHQJ8dZC2J5AaTl2+cNzCrWHHr+NPQGSpcZ4A7OcLJR00kiEBRPnKDOXoyvYGdAnpUTO2srsbNnzaQyFAVXUUxDotJW1NcBvY/tCh6YpGwsWr3CHfea1/qHjz0XivDbAP0424nyR6iOOK9TFv9OoiPLf2A/sIPAzshozaBKIAg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797774921; c=relaxed/relaxed;
-	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=m2uIdBED//XeUVE2lOUmKpYhZYov/Rx3aNFA1b4d/T8tD+fjxMT4BKQtVIVA7eaV8xUwotDmP/sSPO80en4KwSINqzSnfNiBcvnAZ+7eclB5CgOTTr7rIE6+C1tZRc23fJIsHc5AoqmzsEruZCz66jxT3Nf5PyiBcvBAEY/Cak+Iy4jfaskD6Cb8eXhlxT1acXMrwmdCN7RwgobDI01JKG47vZNLDkeievUKU/CigF9B5L0poTaLshM8XJoXkS7li4ZI2enPerNsD9cZgSyUJP/RIrypNCXnCPMRLVv9tofxb94WXH3wMjjqKoCq5cnS6iXcYIxTN+MwenD4hXEDRw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797780579; c=relaxed/relaxed;
+	bh=ko7lga++Wv6i9spY3WvFUh8bzc9en8SUmH5drZ5SFug=;
+	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=JR44vu5Bf/+0phK0Kd38IABUKCNl9gmu8TWHPzUOBx8eXyt6KMgUyPpTHqjcEvS63itmdKhQcFkp8Mz9SJWDz67szb8zjaj4QvBISDE/DPTU2pVd0YbLo7yAQbXDCJYBiJR32TFnBehIPseXPaQBJWVjIjXahRRYBTi8tJzDZQD2wJBRE+Yx5TIUitHWNMH/HKVOM3PVSj8OigGDq8DFRQ1UTlnFr8UQFrxLEUlcm7UNtznj0ZOa8a+3eT2i/D6AW/RIfMEtiWFoECzg1BiO0NjVFwq/AWmXl5BtE6AUsRmchVeNu2zGXWGKsIREO0MarYee+wzJNZCPaoHCfVR9Pg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS8F6tmw; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=kuba@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IS8F6tmw;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=kuba@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsjZb5yBkz2xQD
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 00:55:19 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jslgQ6VWGz2ySY
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 02:29:38 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id DB3FD60F34;
-	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A98A1F000D9;
-	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 12FB16148D;
+	Sun, 20 Dec 2026 15:29:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386D41F000D9;
+	Sun, 20 Dec 2026 15:29:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797774916;
-	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FiUEb3rgMbEdeLthKKCx7QvucWfjBlTA5xaKzwhPL1eK1fdsD8d0Vl6PFQJdYXzkM
-	 IoOkd9iU+kGmk6Fvmx2+a/nnlZRr5OP3RBibg5z5uccGg/doIZGaHkfJHoDxUpHVgI
-	 Lb9NPhixyTPCntxoGxXXi4V7AK4RnUJgGk+Seo9sMAmIQYbSJEQwZ0MWBXf4mMhX+f
-	 22pJaVPAkVIh4hWNKcfdffMiNs7qSoPA8ivGoMwHtOrB8R7gBG38nuf45Xbk3VfzBo
-	 bcU6Z0qR1T4W0bdtaPhAERmLkfsSpUDDm6bgdByQAu0IDubW7nhN4NkknmsLPUPqSm
-	 u5wDf3JBEEpTw==
-Date: Sun, 20 Dec 2026 15:55:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-Message-ID: <ayfeQLbAzidyTY5q@kernel.org>
-References: <20261220023749.2382873-1-jarkko@kernel.org>
- <20261220023749.2382873-3-jarkko@kernel.org>
- <ayezc_NFWte7eKo7@kernel.org>
- <aye0UlSQioaDdTaC@kernel.org>
+	s=k20260515; t=1797780575;
+	bh=ko7lga++Wv6i9spY3WvFUh8bzc9en8SUmH5drZ5SFug=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=IS8F6tmwQMZV82fZdhpbC7clYwMiFx9cn5bV9xJkDvmCImYiWj21pwpq96ZTBhgC7
+	 S+e/+07QUm1qvPEljkuGBz4worjFM23iNtrMTN7KZZMVp22ctO4fU6DbYzUAuE+ONd
+	 +vRyIGf5WxfDSsc1vnfgxcsM5UWMNwtDU/Xyik00F5h9IrMfQushpAUrSvpWUmPAxQ
+	 C3uw6fCe4S0Ec4lK2dh82U3gWeG+ti0tzWNTGGK9JPUma875VIFE+GfPxtOH3gPgZM
+	 Zzykihh0eup7P23mP4dtVrOvYNPxR3En9n3Od+hf+1WkrVDZWKSKRbbfDeynCJ+6+0
+	 LY14EFHtwd/GQ==
+Date: Sun, 20 Dec 2026 07:29:34 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: wei.fang@oss.nxp.com
+Cc: xiaoning.wang@nxp.com, claudiu.manoil@nxp.com, vladimir.oltean@nxp.com,
+ andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, pabeni@redhat.com, chleroy@kernel.org,
+ richardcochran@gmail.com, andrew+netdev@lunn.ch, wei.fang@nxp.com,
+ imx@lists.linux.dev, netdev@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v5 net-next 00/14] net: enetc: refactor NTMP table
+ handling and add generic helpers
+Message-ID: <20261220072934.40f97469@kernel.org>
+In-Reply-To: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
+References: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -93,64 +71,21 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aye0UlSQioaDdTaC@kernel.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 12:56:22PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 20, 2026 at 12:52:39PM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
-> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > vtpm_proxy_fops_read() waits for a TPM command even when the emulator
-> > > sets O_NONBLOCK. If two readers wake up for the same command, the
-> > > second can return zero bytes because the first already cleared req_len.
-> > > 
-> > > Check req_len under buf_lock. If no command is available, return
-> > > -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
-> > > acquiring buf_lock.
-> > > 
-> > > The wait condition and the status callback run without buf_lock. Use
-> > > atomic bit operations for the flags and pair the lockless reads of the
-> > > request and response lengths with WRITE_ONCE().
-> > > 
-> > > Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
-> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > I'll drop the two tpm_vtpm_proxy patches from this series, and
-> > make a dedicated series for it.
-> > 
-> > I have more improvements for it and it is not interesting for
-> > the integrity features.
-> > 
-> > It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
-> > where I've seen it being used.  However, it lacks the main
-> > feature for this use case, which would be boot time deployment,
-> > which it existentially must have.
-> > 
-> > With FPGA given extra slow init and constant triggering have
-> > devastating effect too. It's like if on ASIC we get the init
-> > to 50 ms then on FPGA it will be 1000 ms.
-> 
-> This thought came up after I got "ASIC versions" init from
-> 1000 ms down to 50 ms, which is already much more acceptable.
-> It was quite horrible to work on a RISC-V SoC on FPGA with
-> the current driver few years ago.
+On Fri, 18 Dec 2026 11:08:27 +0800 wei.fang@oss.nxp.com wrote:
+> This series refactors the NTMP infrastructure to improve maintainability
+> and future-proof the driver.
 
-So to put other words: I know it can be useful when you need it
-so let's fix it:
-
-1. Performance and availability stuff that I'm working on now.
-2. Boot-time static executable payload.  We'll see when.
-
-Second is a sudoku of options but it can't be as tricky as SGX
-at least. I try a bunch of approaches at one point. 
-
-Br, Jarkko
+Didn't get to reading this in time for 7.5, please repost after the
+merge window, sorry.
+-- 
+pw-bot: defer
 
