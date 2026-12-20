@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95180606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:12:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD757606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gthqruA1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leQGevJP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNdf5W47z3cZ2;
-	Sun, 20 Dec 2026 12:11:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729110;
-	cv=none; b=oAvYWaWwLPntgx9o1pNaEvVNX15PwIEtBiBbW/OTZnJGm/cWFMiuYjnEAP31Ax7+JtcyoUkf5iLTdO+P3LTpgYnxrfnX+o4xLXJo1pWVYSlUhLjVtDOrNdFJXzimCUi3r+vimd/R+9lxDBKRD3kNMHKx+HMh/QDTLuEmXTy4vsr2pMmba9mhrNQup7+VPG2FG5vtcSYMiKf/KdD6snhvmRLIZXjBjvWrB50z0ReVaAa8WRUBjJGUBiS2cYqBAapP7LEdxHV4JqYcqygx0ydBNnTTlFqg7clpfhJAJwN3/8ch2poM58rE1RxHsjgZLCuh5Bt7/56rv/7AoYx2nE17ag==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNdl09pHz3cdB;
+	Sun, 20 Dec 2026 12:11:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729115;
+	cv=none; b=ilaJULCNn5lazGS/rAs2XXKaTGnGN4j9SOL5T83CS9aQcE8zGikQhGtkiXT+Sr2sbwKrZrhJW2LQZMzWMHhX2W2PRAE4ljfyguaGEY2phZjAevLN+kFEAIucc3xZsvfiCLFvmct9hmUB9ff9S5lHjtNC3uCtwcwnvtGa2NXOcHK3yJSNviH0naksyPyOuFn6ONsgwcR3j46ljpsI0GKejh1kNvVlSoedeaTBfLhr2BMHeXyOcenQFcepvNRdxPTMEdNKjwcQvHZfTxD116JVCTrtGP5ieDoY+n2wkDOujX7AwNExMDBiFMGa0RMzzlaonXpoQQaRb9lZq4vER3op5Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797729110; c=relaxed/relaxed;
-	bh=y9nlBJEdJfBCI0tL42HZZtMZCEgJhNQFcYlnrS76mgk=;
+	t=1797729115; c=relaxed/relaxed;
+	bh=pxWFZSPijX+IxU+iXYyzhmAZC8yrI6pIBQbuYLiDZgM=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=enj1HH9dqYz1h2zoWgP3j9cZn6xrV0z4FrHSLbfKHlT0B9fmFrFVm/zHok8S/UIzje/+H722f184DzQdFbLLXXpBzrJiZjueg84BQgNB4ygy6hKj+Ij98Ihzt2NUvxSrzOLHxmmXur+OPgskV1TIPlNtAjRj7+07Shf/eCVcQ5iRdZFQhJPwoQx+rrYhN5t+ZZNCs5CxqUylQqaWA5mBwf580beB0AhMD7dnTBYUYQz11KCy4VplBmdTdxxJmk4RYoiBjCulm7I1OA93SRdBC78PhBWqDKi1gBqj9qM6nqOpUS6sObW/9TkcWHLtfkOYBhCn1GD3Yp7mBiqdwM9xnQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gthqruA1; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=TdUE/JhTti3w7WvRlk4wPK2SvmxGB+nbPxLOLaX4fppgbRYqguBfgVWOrl9qjciYWGEuRph9m8amJQVrx1J0iEe/8sa2BBUku1aIwVAfTFRgPV2uReGc+sk8x10wBy+SOl+bBB7TwkdpPgnM7m8+UDJMHyQHEFuooZu5YbZ6WUxTQ4TpI7u5hnWtAfdwBs5pwiOr7ZOWbESF92isj4HFrMnc4wBktIfk/W1wI8oZZRNU8PSUiHBW0+1yLbsiMSuo1XMXOs0kUYvo9YJuf8T1H4jW0GHJx8LunDjk+bzlm5g2mhHm0321GvHJhEBkHRz3FYbM2rzlA+6p70wZJN8urQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leQGevJP; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gthqruA1;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leQGevJP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNdd51BDz3cVg
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:11:49 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNdk21LGz3cVg
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:11:54 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 2FB7C40419;
-	Sun, 20 Dec 2026 01:11:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 823C01F000DE;
-	Sun, 20 Dec 2026 01:11:47 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 2EAAE61817;
+	Sun, 20 Dec 2026 01:11:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4B2331F000DB;
+	Sun, 20 Dec 2026 01:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729108;
-	bh=y9nlBJEdJfBCI0tL42HZZtMZCEgJhNQFcYlnrS76mgk=;
+	s=k20260515; t=1797729111;
+	bh=pxWFZSPijX+IxU+iXYyzhmAZC8yrI6pIBQbuYLiDZgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gthqruA1Ly044/I9DtdVE4NnsugG5ainke+pOYbpE3ONFS7Es7cbkzyAaLPvMKqBQ
-	 6Avu8SpR2Nd3FWizl4HHt5zXYOzGEQIom34CXvPrHERDGnddGxrBQUNx9QOH8yb+kn
-	 rQHEK7JMkDOpbInROhBW3mOAde+Oj3ZqbzbIFvGrAVT87jsWlaUIu34AB28OnOVPnn
-	 FcZ1SlP9P8GVakVnB465hRzsqLPeLKY7y4gM5f9V4KGtKjda+8ZAUmljaAzuWSQwBh
-	 mFOdjHIfvMT7SSjVGcbe95CqK3JpGC9fgpZdBi4KfP8/2nQeFHzsyyCRDqpT8uE6sb
-	 ZN9HP7Acrdz/g==
+	b=leQGevJPvOl61mEKwp2/2ZFoCNWqu+PHkMet3ksur+kZfheV2cpTfnth/6VCTa4Za
+	 b3gwS2hUTzQ1wdGWkwCvvwdabIivJP1M3uFtefFY9RRtOLef/ooOpxZIMnPA99P7Lk
+	 k7BCC+P2qzJCdgbkD4CNHnIB0/QvGKemcRqv4kq/rRmtYbmRaECX23WMJ/f54pYomk
+	 OzlQZz4M8P+DcH8+nHTRbkzQhDA88HiPU8QQU5L+UdVnA7hGv8+ekrLGbnRfRHSTv5
+	 +q+9S6IhEZ1GBrr6pUHOZdCuUXhLL13/2+eM9zjmcrmhoweoxGX/5i9UFFqoWshQQJ
+	 gChM4Tr8w+OZw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -76,11 +76,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH 16/25] tpm2-sessions: Drop TPM2_NAME_SIZE
-Date: Sun, 20 Dec 2026 03:10:27 +0200
-Message-ID: <20261220011037.1461168-17-jarkko@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH 17/25] tpm: Use a static parameter body in tpm2_create_primary()
+Date: Sun, 20 Dec 2026 03:10:28 +0200
+Message-ID: <20261220011037.1461168-18-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -107,90 +106,176 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-TPM2_NAME_SIZE conflates the size of the NULL primary's name with the
-maximum size of an object name. Use TPM2_NULL_NAME_SIZE for the former and
-TPM2_MAX_NAME_SIZE for the name buffers in struct tpm2_auth.
+TPM2_CreatePrimary allocates an 8 KiB scratch buffer for 40 bytes of
+constant parameters. Append a packed big-endian structure instead.
+Derive both TPM2B lengths from their contents and check the total size
+at build time.
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm-sysfs.c |  9 ++++-----
- include/linux/tpm.h          |  8 +-------
- include/linux/tpm_command.h  | 14 +++-----------
- 3 files changed, 8 insertions(+), 23 deletions(-)
+ drivers/char/tpm/tpm2-sessions.c | 139 ++++++++++++++-----------------
+ 1 file changed, 62 insertions(+), 77 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
-index e6fbbe573d7b..1606f6d85ea3 100644
---- a/drivers/char/tpm/tpm-sysfs.c
-+++ b/drivers/char/tpm/tpm-sysfs.c
-@@ -305,12 +305,11 @@ static ssize_t null_name_show(struct device *dev, struct device_attribute *attr,
- 			      char *buf)
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index e285ecc01384..0ccf7bb7497c 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -1236,93 +1236,78 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+ 			       u32 *handle, u8 *name)
  {
- 	struct tpm_chip *chip = to_tpm_chip(dev);
--	int size = TPM2_NAME_SIZE;
-+	char *end;
+-	struct tpm_buf *template __free(kfree) = NULL;
++	/*
++	 * User space must be able to recreate and certify the NULL primary.
++	 * Follow TCG TPM v2.0 Provisioning Guidance for the SRK ECC key H
++	 * template (H has zero size unique points).
++	 */
++	static const struct {
++		struct {
++			__be16 size;
++			struct {
++				__be16 user_auth_size;
++				__be16 data_size;
++			} __packed sensitive;
++		} __packed in_sensitive;
++		struct {
++			__be16 size;
++			struct {
++				__be16 object_type;
++				__be16 name_alg;
++				__be32 object_attributes;
++				__be16 auth_policy_size;
++				struct {
++					struct {
++						__be16 algorithm;
++						__be16 key_bits;
++						__be16 mode;
++					} __packed symmetric;
++					__be16 scheme;
++					__be16 curve_id;
++					__be16 kdf;
++				} __packed parameters;
++				struct {
++					__be16 x_size;
++					__be16 y_size;
++				} __packed unique;
++			} __packed public_area;
++		} __packed in_public;
++		__be16 outside_info_size;
++		__be32 creation_pcr_count;
++	} __packed body = {
++		.in_sensitive.size = cpu_to_be16(sizeof(body.in_sensitive.sensitive)),
++		.in_public.size = cpu_to_be16(sizeof(body.in_public.public_area)),
++		.in_public.public_area = {
++			.object_type = cpu_to_be16(TPM_ALG_ECC),
++			.name_alg = cpu_to_be16(TPM_ALG_SHA256),
++			.object_attributes = cpu_to_be32(TPM2_OA_NULL_KEY),
++			.parameters = {
++				.symmetric = {
++					.algorithm = cpu_to_be16(TPM_ALG_AES),
++					.key_bits = cpu_to_be16(AES_KEY_BITS),
++					.mode = cpu_to_be16(TPM_ALG_CFB),
++				},
++				.scheme = cpu_to_be16(TPM_ALG_NULL),
++				.curve_id = cpu_to_be16(TPM2_ECC_NIST_P256),
++				.kdf = cpu_to_be16(TPM_ALG_NULL),
++			},
++		},
++	};
+ 	struct tpm_buf *buf = tpm_chip_buf(chip);
+ 	int rc;
  
--	bin2hex(buf, chip->null_key_name, size);
--	size *= 2;
--	buf[size++] = '\n';
--	return size;
-+	end = bin2hex(buf, chip->null_key_name, sizeof(chip->null_key_name));
-+	*end++ = '\n';
-+	return end - buf;
+-	template = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+-	if (!template)
+-		return -ENOMEM;
++	static_assert(sizeof(body) == 40);
+ 
+ 	tpm_buf_init(buf, TPM2_ST_SESSIONS, TPM2_CC_CREATE_PRIMARY);
+-	tpm_buf_init_sized(template);
+-
+-	/*
+-	 * create the template.  Note: in order for userspace to
+-	 * verify the security of the system, it will have to create
+-	 * and certify this NULL primary, meaning all the template
+-	 * parameters will have to be identical, so conform exactly to
+-	 * the TCG TPM v2.0 Provisioning Guidance for the SRK ECC
+-	 * key H template (H has zero size unique points)
+-	 */
+-
+-	/* key type */
+-	tpm_buf_append_u16(template, TPM_ALG_ECC);
+-
+-	/* name algorithm */
+-	tpm_buf_append_u16(template, TPM_ALG_SHA256);
+-
+-	/* object properties */
+-	tpm_buf_append_u32(template, TPM2_OA_NULL_KEY);
+-
+-	/* sauth policy (empty) */
+-	tpm_buf_append_u16(template, 0);
+-
+-	/* BEGIN parameters: key specific; for ECC*/
+-
+-	/* symmetric algorithm */
+-	tpm_buf_append_u16(template, TPM_ALG_AES);
+-
+-	/* bits for symmetric algorithm */
+-	tpm_buf_append_u16(template, AES_KEY_BITS);
+-
+-	/* algorithm mode (must be CFB) */
+-	tpm_buf_append_u16(template, TPM_ALG_CFB);
+-
+-	/* scheme (NULL means any scheme) */
+-	tpm_buf_append_u16(template, TPM_ALG_NULL);
+-
+-	/* ECC Curve ID */
+-	tpm_buf_append_u16(template, TPM2_ECC_NIST_P256);
+-
+-	/* KDF Scheme */
+-	tpm_buf_append_u16(template, TPM_ALG_NULL);
+-
+-	/* unique: key specific; for ECC it is two zero size points */
+-	tpm_buf_append_u16(template, 0);
+-	tpm_buf_append_u16(template, 0);
+-
+-	/* END parameters */
+-
+-	/* primary handle */
+ 	tpm_buf_append_u32(buf, hierarchy);
+ 	tpm_buf_append_empty_auth(buf, TPM2_RS_PW);
+-
+-	/* sensitive create size is 4 for two empty buffers */
+-	tpm_buf_append_u16(buf, 4);
+-
+-	/* sensitive create auth data (empty) */
+-	tpm_buf_append_u16(buf, 0);
+-
+-	/* sensitive create sensitive data (empty) */
+-	tpm_buf_append_u16(buf, 0);
+-
+-	/* the public template */
+-	tpm_buf_append(buf, template->data, template->length);
+-
+-	/* outside info (empty) */
+-	tpm_buf_append_u16(buf, 0);
+-
+-	/* creation PCR (none) */
+-	tpm_buf_append_u32(buf, 0);
++	tpm_buf_append(buf, &body, sizeof(body));
+ 
+ 	rc = tpm_transmit_cmd(chip, 0, "TPM2_CreatePrimary");
++	if (rc)
++		return rc;
+ 
+-	if (rc == TPM2_RC_SUCCESS)
+-		rc = tpm2_parse_create_primary(chip, buf, handle, hierarchy,
+-					       name);
+-
+-	return rc;
++	return tpm2_parse_create_primary(chip, buf, handle, hierarchy, name);
  }
- static DEVICE_ATTR_RO(null_name);
- #endif
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index fb60d7d6ed96..e309cd52c59b 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -94,12 +94,6 @@ struct tpm_chip_seqops {
- /* Fixed define for the curve we use which is NIST_P256 */
- #define EC_PT_SZ	32
  
--/*
-- * fixed define for the size of a name.  This is actually HASHALG size
-- * plus 2, so 32 for SHA256
-- */
--#define TPM2_NAME_SIZE	34
--
- /*
-  * The maximum size for an object context
-  */
-@@ -167,7 +161,7 @@ struct tpm_chip {
- 	/* saved context for NULL seed */
- 	u8 null_key_context[TPM2_MAX_CONTEXT_SIZE];
- 	 /* name of NULL seed */
--	u8 null_key_name[TPM2_NAME_SIZE];
-+	u8 null_key_name[TPM2_NULL_NAME_SIZE];
- 	u8 null_ec_key_x[EC_PT_SZ];
- 	u8 null_ec_key_y[EC_PT_SZ];
- 	struct tpm2_auth *auth;
-diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-index a40e18b3baf5..19a589b02da5 100644
---- a/include/linux/tpm_command.h
-+++ b/include/linux/tpm_command.h
-@@ -434,17 +434,9 @@ struct tpm2_context {
-  */
- #define TPM2_MAX_DIGEST_SIZE	SHA512_DIGEST_SIZE
- 
--/*
-- * A TPM name digest i.e., TPMT_HA, is a concatenation of TPM_ALG_ID of the
-- * name algorithm and hash of TPMT_PUBLIC.
-- */
--#define TPM2_MAX_NAME_SIZE	(TPM2_MAX_DIGEST_SIZE + 2)
--
--/*
-- * Fixed define for the size of a name.  This is actually HASHALG size
-- * plus 2, so 32 for SHA256
-- */
--#define TPM2_NULL_NAME_SIZE	34
-+/* An object Name contains the algorithm ID followed by the public area digest. */
-+#define TPM2_MAX_NAME_SIZE	(sizeof(u16) + TPM2_MAX_DIGEST_SIZE)
-+#define TPM2_NULL_NAME_SIZE	(sizeof(u16) + SHA256_DIGEST_SIZE)
- 
- /*
-  * The maximum number of PCR banks.
+ static int tpm2_create_null_primary(struct tpm_chip *chip)
 -- 
 2.47.3
 
