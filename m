@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D1A606A32F
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:12:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3CD606A32F
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIpYGGVU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3FL6AB0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNdH64mcz3bZf;
-	Sun, 20 Dec 2026 12:11:31 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNdM5h3qz3bjN;
+	Sun, 20 Dec 2026 12:11:35 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729091;
-	cv=none; b=nu+4tM8T6Yr22nARNMhEyXeEQH59ECjuCWz4qdO3l2wK0cbPWgtzOBDsdBlHtyG/En3J1Y71OPNDfzh9VBpLe/F3/IiQiB4Ausk9IlaUL98d1lxQvUuJEBxW5hcLt6MEzN66K8CjXmq9oklZSl7L6W30gOL3KF1fTuAnbMqmO68jUzXuOa6xkhKzrBI9JISWrBNLxWnG6FZtMQlLo6DMMyPagfi8dkf5+77KiL6xHxzHzdjnqswG6kbatk11yBh78v0MEYg+VHGVPqwKE2hekC8aPBeSvzexi3V0LxXsqO+nvPgzyRbySEvZ44KyZMHE+vONTUkJ5kxhSZo2xGIWWA==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729095;
+	cv=none; b=W1psqraxpUXX8Qp9bKil6rNQKe9VeYRCYxNqzftNDCbGco44GOUGmDA0STS9+16BF1sdW78YBm7sYnMtU571zA5qB8oUibdgBYDzqDtjQpyr1cdFwotHBDx14DsECn9maRUVs7gG2PfN4UOjCn2NSyE3URiny7IFJPBC6Ek/M2S8bMtZv6opICfLkDljWsb8zq/KzeiR58ip9568NJanNQmrEwzlWYL9tcRT3e+CG28rULQYGLh0axS07FqF9LFqx196tr9sFwIs3wylcuSpHg6S0N+NI7a04b1pbqSwUdotkOIG9hDFKrRXzBy11heyjQaLsTSgA0gsBdJwbWRTdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797729091; c=relaxed/relaxed;
-	bh=cz+BlZ1WgQbv5GBB1/JX4ptoMknxv7JdkfNALzgvCeA=;
+	t=1797729095; c=relaxed/relaxed;
+	bh=o5IBTuK52G4aI93sElzLAOJJZVVkg7eDTnayY63PGWg=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=aBPvye+5ZINstf3BhABEoUzV4U17iDGwMnLcfmZP5h6v48OsTa5BdV9JW8vXm/XWVgzg1Y4t8n8/BNL6KqgT/dvvZ4i3T6JBMx1zt9Zm++OAyeSg/I/rQWhxL6Xc6LRxLKKdjHltFlFf7tUap1RO9PW4Lgu/vfClH3kng++xidxxGYLcH/LaZ4oq052KgZp1ZgWLTdSgPhd5pdbbCiQs/bsj/BVh7k3xMdiQIVqN6ZspNmEwhsBNgUt02sm+n1mZeBSc7XwcCeJRH5Qb5575mYzOcGQStED7CHLJ3M7GesGVWGVn+3Hez3QhO7y3JMVSvhq73k51+7I5a+q91gh21w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIpYGGVU; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=nYs2eca0sK35lRRYtidDJCePek6RZmUmpyfvMajOKsMT0+pcq7rkEW1aARQj2d3HSwHaO1n/T1dkTdxy1DjwAYhc9cIiTRuSywWaK+y64JhEQ0M4q2ogJlynFmFnoNjYnJfgFtjSQ0bOR2RKfAygImlXsm8o1nWZ9ydVpnx8Xk2t8TkwRvVEhcs5E0/u0f9JTnEYWK4ty1EtIocOgpgtw8Qg7WKY0wmuhAEZ2rMz+20hcYzLm+1renyx2ek/1FHUvnTAMVJrABrNf+3ukL3Ku4THGNFyjC43ONzb+eNO1v+yXmAK5hvncIAIGFprSNVAdv99+nK5en6XGPrEZirp3w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3FL6AB0; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIpYGGVU;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3FL6AB0;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
 Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNdH0glnz3bgq
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:11:31 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNdL5ZDpz3bgq
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:11:34 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 3478F6118F;
-	Sun, 20 Dec 2026 01:11:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5C2211F000D9;
-	Sun, 20 Dec 2026 01:11:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id CC78D61535;
+	Sun, 20 Dec 2026 01:11:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AAAF1F000DB;
+	Sun, 20 Dec 2026 01:11:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729088;
-	bh=cz+BlZ1WgQbv5GBB1/JX4ptoMknxv7JdkfNALzgvCeA=;
+	s=k20260515; t=1797729092;
+	bh=o5IBTuK52G4aI93sElzLAOJJZVVkg7eDTnayY63PGWg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hIpYGGVUUX+cxeshdX1GOlgKuBC2csPFGIa7ZNbRGGd9hQo6iYR8Pnc850NpoRaGc
-	 7sAocj9WPSU0TXgnDUSTFflVXu4sS01O8j6iPMHtW2l/PWVIpa2LyO5udsn760XnF+
-	 QwAQZGTLEOs11ZAlzHV48Ak3jolEkE+juQ+14zcRc7k2JTS0jRIcDMuGuBIFdDFN5N
-	 Tip1aQTwGvcLYyjuZmEzhU0ngryzBNpLWWTLh/70cPMxviNbYrcUEQx6WzKBfocFmV
-	 FgLDALGjVnNUxTvTWQeZu7UE9WnpU3fO2lCnO/TOUcloWQ9Lvu22B2CzWHNEQykU2d
-	 6pAfG+Uucxn4w==
+	b=m3FL6AB0mAAemgfRnoT5N4mTXUPzX3B+emp5HfP5OCpu7iI2/KpKUBuYSn/4RR5og
+	 KTblB0pzbYc36KUeXwNiczKOL3B6MKhvGKxO031XZyBDhADK/VIQ2AdzijKc0CyG0u
+	 OZpougESoOJBmu+WktCIlFcb7M5sGcX7FQQ1hesl+qnohlpqxpNtJQio3Qg6/NBVdi
+	 3WN5YQIM+Mqq/YBbwgAApbl/VQG6/C7IA1S3C+wZXFVReDZgOjbLjD3pRCOzAeG6Sg
+	 mPWu99yf4S0AvhZB3eCGxSHwia/V9sSVjgVXN9fNU9IelT8V9WUqXqrX286L0Hmr18
+	 WKGqkf5LWFQpA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 11/25] tpm: Reparent /dev/tpmrmX to chip->dev
-Date: Sun, 20 Dec 2026 03:10:22 +0200
-Message-ID: <20261220011037.1461168-12-jarkko@kernel.org>
+Subject: [PATCH 12/25] tpm: Simplify TPM2 space setup and /dev/tpmrmX cleanup
+Date: Sun, 20 Dec 2026 03:10:23 +0200
+Message-ID: <20261220011037.1461168-13-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -106,163 +106,297 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-An open /dev/tpmrmX file retains the device, given the class device
-pinning.
+Both callers of tpm2_init_space() allocate two 16 KiB buffers. Use a
+constant instead of passing the size and storing it in each tpm_space.
+Pair tpm2_space_init() with tpm2_space_free() so that the chip and each
+open file release the buffers in the same way. Flush the sessions before
+freeing the buffers in tpmrm_release().
 
-Pin chip->cdevs to chip->dev directly, and tweak the life-cycle:
-
-1. tpm_chip_register(): call device_register().
-2. tpm_chip_unregister(): call device_unregister().
+Store the device returned by device_create() in chip->rm_dev and call
+device_unregister() instead of device_destroy(). Use tpm_dev_exit() in
+tpm-dev.c for registration failure and unbind.
 
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm-chip.c   | 23 +++++++++++--
- drivers/char/tpm/tpm.h        |  2 --
- drivers/char/tpm/tpm2-space.c | 65 -----------------------------------
- include/linux/tpm.h           |  1 -
- 4 files changed, 20 insertions(+), 71 deletions(-)
+ drivers/char/tpm/tpm-chip.c   | 14 +++++--------
+ drivers/char/tpm/tpm-dev.c    | 11 ++++++++++
+ drivers/char/tpm/tpm.h        |  6 ++++--
+ drivers/char/tpm/tpm2-space.c | 38 +++++++++++++----------------------
+ drivers/char/tpm/tpmrm-dev.c  | 14 +++++++++----
+ include/linux/tpm.h           |  4 ++--
+ include/linux/tpm_command.h   |  3 ---
+ 7 files changed, 46 insertions(+), 44 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
-index b5cc885c10a3..1a8a5d9034c7 100644
+index 1a8a5d9034c7..4fa6b23d14af 100644
 --- a/drivers/char/tpm/tpm-chip.c
 +++ b/drivers/char/tpm/tpm-chip.c
-@@ -375,9 +375,24 @@ static int tpm_add_char_device(struct tpm_chip *chip)
- 	}
+@@ -220,8 +220,7 @@ static void tpm_dev_release(struct device *dev)
+ 	idr_remove(&dev_nums_idr, chip->dev_num);
+ 	mutex_unlock(&idr_lock);
  
- 	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
--		rc = tpm_devs_add(chip);
-+		dev_t devt = MKDEV(MAJOR(tpm_devt), chip->dev_num + TPM_NUM_DEVICES);
-+		struct device *dev;
-+
-+		cdev_init(&chip->cdevs, &tpmrm_fops);
-+		chip->cdevs.owner = THIS_MODULE;
-+		cdev_set_parent(&chip->cdevs, &chip->dev.kobj);
-+
-+		rc = cdev_add(&chip->cdevs, devt, 1);
- 		if (rc)
+-	kfree(chip->work_space.context_buf);
+-	kfree(chip->work_space.session_buf);
++	tpm2_space_free(&chip->work_space);
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ 	kfree_sensitive(chip->auth);
+ #endif
+@@ -312,7 +311,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *pdev,
+ 	cdev_init(&chip->cdev, &tpm_fops);
+ 	chip->cdev.owner = THIS_MODULE;
+ 
+-	rc = tpm2_init_space(&chip->work_space, TPM2_SPACE_BUFFER_SIZE);
++	rc = tpm2_space_init(&chip->work_space);
+ 	if (rc) {
+ 		rc = -ENOMEM;
+ 		goto out;
+@@ -393,6 +392,7 @@ static int tpm_add_char_device(struct tpm_chip *chip)
+ 			cdev_del(&chip->cdevs);
  			goto err_del_cdev;
-+
-+		dev = device_create(&tpmrm_class, chip->dev.parent, devt, NULL,
-+				    "tpmrm%d", chip->dev_num);
-+		if (IS_ERR(dev)) {
-+			rc = PTR_ERR(dev);
-+			cdev_del(&chip->cdevs);
-+			goto err_del_cdev;
-+		}
+ 		}
++		chip->rm_dev = dev;
  	}
  
  	/* Make the chip available. */
-@@ -634,8 +649,10 @@ void tpm_chip_unregister(struct tpm_chip *chip)
+@@ -403,13 +403,13 @@ static int tpm_add_char_device(struct tpm_chip *chip)
+ 	return 0;
+ 
+ err_del_cdev:
+-	cdev_device_del(&chip->cdev, &chip->dev);
++	tpm_dev_exit(chip);
+ 	return rc;
+ }
+ 
+ static void tpm_del_char_device(struct tpm_chip *chip)
+ {
+-	cdev_device_del(&chip->cdev, &chip->dev);
++	tpm_dev_exit(chip);
+ 
+ 	/* Make the chip unavailable. */
+ 	mutex_lock(&idr_lock);
+@@ -649,10 +649,6 @@ void tpm_chip_unregister(struct tpm_chip *chip)
  	if (tpm_is_hwrng_enabled(chip))
  		hwrng_unregister(&chip->hwrng);
  	tpm_bios_log_teardown(chip);
--	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip))
--		tpm_devs_remove(chip);
-+	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
-+		device_destroy(&tpmrm_class, chip->cdevs.dev);
-+		cdev_del(&chip->cdevs);
-+	}
+-	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
+-		device_destroy(&tpmrm_class, chip->cdevs.dev);
+-		cdev_del(&chip->cdevs);
+-	}
  	tpm_del_char_device(chip);
  }
  EXPORT_SYMBOL_GPL(tpm_chip_unregister);
+diff --git a/drivers/char/tpm/tpm-dev.c b/drivers/char/tpm/tpm-dev.c
+index 9c2f0ad826be..e3b6dc75e46b 100644
+--- a/drivers/char/tpm/tpm-dev.c
++++ b/drivers/char/tpm/tpm-dev.c
+@@ -67,3 +67,14 @@ const struct file_operations tpm_fops = {
+ 	.poll = tpm_common_poll,
+ 	.release = tpm_release,
+ };
++
++void tpm_dev_exit(struct tpm_chip *chip)
++{
++	if (chip->rm_dev) {
++		device_unregister(chip->rm_dev);
++		chip->rm_dev = NULL;
++		cdev_del(&chip->cdevs);
++	}
++
++	cdev_device_del(&chip->cdev, &chip->dev);
++}
 diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
-index 6bc996fe42ca..c0361801566c 100644
+index c0361801566c..a58bbcba993d 100644
 --- a/drivers/char/tpm/tpm.h
 +++ b/drivers/char/tpm/tpm.h
-@@ -131,8 +131,6 @@ int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
+@@ -61,6 +61,7 @@ extern struct idr dev_nums_idr;
+ ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz);
+ int tpm_get_timeouts(struct tpm_chip *);
+ int tpm_auto_startup(struct tpm_chip *chip);
++void tpm_dev_exit(struct tpm_chip *chip);
+ 
+ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr);
+ int tpm1_auto_startup(struct tpm_chip *chip);
+@@ -124,8 +125,9 @@ unsigned long tpm2_calc_ordinal_duration(u32 ordinal);
+ int tpm2_probe(struct tpm_chip *chip);
+ int tpm2_get_cc_attrs_tbl(struct tpm_chip *chip);
+ int tpm2_find_cc(struct tpm_chip *chip, u32 cc);
+-int tpm2_init_space(struct tpm_space *space, unsigned int buf_size);
+-void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space);
++int tpm2_space_init(struct tpm_space *space);
++void tpm2_space_free(struct tpm_space *space);
++void tpm2_space_flush(struct tpm_chip *chip, const struct tpm_space *space);
+ void tpm2_flush_space(struct tpm_chip *chip);
+ int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
  		       u8 *cmd, size_t cmdsiz);
- int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space, void *buf,
- 		      size_t *bufsiz);
--int tpm_devs_add(struct tpm_chip *chip);
--void tpm_devs_remove(struct tpm_chip *chip);
- int tpm2_save_context(struct tpm_chip *chip, u32 handle, u8 *buf,
- 		      unsigned int buf_size, unsigned int *offset);
- int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
 diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
-index d52bfc480a8a..61abe8d6011b 100644
+index 61abe8d6011b..9a6120a94248 100644
 --- a/drivers/char/tpm/tpm2-space.c
 +++ b/drivers/char/tpm/tpm2-space.c
-@@ -535,68 +535,3 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
- 	dev_err(&chip->dev, "%s: error %d\n", __func__, rc);
- 	return rc;
+@@ -12,10 +12,13 @@
+  */
+ 
+ #include <linux/gfp.h>
++#include <linux/sizes.h>
+ #include <linux/unaligned.h>
+ #include "tpm.h"
+ 
+-static void tpm2_flush_sessions(struct tpm_chip *chip, struct tpm_space *space)
++#define TPM2_SPACE_BUFFER_SIZE	SZ_16K
++
++void tpm2_space_flush(struct tpm_chip *chip, const struct tpm_space *space)
+ {
+ 	int i;
+ 
+@@ -25,32 +28,22 @@ static void tpm2_flush_sessions(struct tpm_chip *chip, struct tpm_space *space)
+ 	}
  }
+ 
+-int tpm2_init_space(struct tpm_space *space, unsigned int buf_size)
++int tpm2_space_init(struct tpm_space *space)
+ {
+-	space->context_buf = kzalloc(buf_size, GFP_KERNEL);
+-	if (!space->context_buf)
++	u8 *context_buf __free(kfree) = kzalloc(TPM2_SPACE_BUFFER_SIZE, GFP_KERNEL);
++	if (!context_buf)
+ 		return -ENOMEM;
+ 
+-	space->session_buf = kzalloc(buf_size, GFP_KERNEL);
+-	if (space->session_buf == NULL) {
+-		kfree(space->context_buf);
+-		/* Prevent caller getting a dangling pointer. */
+-		space->context_buf = NULL;
++	space->session_buf = kzalloc(TPM2_SPACE_BUFFER_SIZE, GFP_KERNEL);
++	if (!space->session_buf)
+ 		return -ENOMEM;
+-	}
+ 
+-	space->buf_size = buf_size;
++	space->context_buf = no_free_ptr(context_buf);
+ 	return 0;
+ }
+ 
+-void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space)
++void tpm2_space_free(struct tpm_space *space)
+ {
 -
--/*
-- * Put the reference to the main device.
-- */
--static void tpm_devs_release(struct device *dev)
--{
--	struct tpm_chip *chip = container_of(dev, struct tpm_chip, devs);
--
--	/* release the master device reference */
--	put_device(&chip->dev);
--}
--
--/*
-- * Remove the device file for exposed TPM spaces and release the device
-- * reference. This may also release the reference to the master device.
-- */
--void tpm_devs_remove(struct tpm_chip *chip)
--{
--	cdev_device_del(&chip->cdevs, &chip->devs);
--	put_device(&chip->devs);
--}
--
--/*
-- * Add a device file to expose TPM spaces. Also take a reference to the
-- * main device.
-- */
--int tpm_devs_add(struct tpm_chip *chip)
--{
--	int rc;
--
--	device_initialize(&chip->devs);
--	chip->devs.parent = chip->dev.parent;
--	chip->devs.class = &tpmrm_class;
--
--	/*
--	 * Get extra reference on main device to hold on behalf of devs.
--	 * This holds the chip structure while cdevs is in use. The
--	 * corresponding put is in the tpm_devs_release.
--	 */
--	get_device(&chip->dev);
--	chip->devs.release = tpm_devs_release;
--	chip->devs.devt = MKDEV(MAJOR(tpm_devt), chip->dev_num + TPM_NUM_DEVICES);
--	cdev_init(&chip->cdevs, &tpmrm_fops);
--	chip->cdevs.owner = THIS_MODULE;
--
--	rc = dev_set_name(&chip->devs, "tpmrm%d", chip->dev_num);
--	if (rc)
--		goto err_put_devs;
--
--	rc = cdev_device_add(&chip->cdevs, &chip->devs);
--	if (rc) {
--		dev_err(&chip->devs,
--			"unable to cdev_device_add() %s, major %d, minor %d, err=%d\n",
--			dev_name(&chip->devs), MAJOR(chip->devs.devt),
--			MINOR(chip->devs.devt), rc);
--		goto err_put_devs;
+-	if (tpm_try_get_ops(chip) == 0) {
+-		tpm2_flush_sessions(chip, space);
+-		tpm_put_ops(chip);
 -	}
 -
--	return 0;
+ 	kfree(space->context_buf);
+ 	kfree(space->session_buf);
+ }
+@@ -148,14 +141,11 @@ void tpm2_flush_space(struct tpm_chip *chip)
+ 	struct tpm_space *space = &chip->work_space;
+ 	int i;
+ 
+-	if (!space)
+-		return;
 -
--err_put_devs:
--	put_device(&chip->devs);
--
--	return rc;
--}
+ 	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++)
+ 		if (space->context_tbl[i] && ~space->context_tbl[i])
+ 			tpm2_flush_context(chip, space->context_tbl[i]);
+ 
+-	tpm2_flush_sessions(chip, space);
++	tpm2_space_flush(chip, space);
+ }
+ 
+ static int tpm2_load_space(struct tpm_chip *chip, const struct tpm_space *src)
+@@ -464,7 +454,7 @@ static int tpm2_save_space(struct tpm_chip *chip, struct tpm_space *dst)
+ 			continue;
+ 
+ 		rc = tpm2_save_context(chip, space->context_tbl[i],
+-				       space->context_buf, space->buf_size,
++				       space->context_buf, TPM2_SPACE_BUFFER_SIZE,
+ 				       &context_size);
+ 		if (rc == -ENOENT) {
+ 			space->context_tbl[i] = 0;
+@@ -481,7 +471,7 @@ static int tpm2_save_space(struct tpm_chip *chip, struct tpm_space *dst)
+ 			continue;
+ 
+ 		rc = tpm2_save_context(chip, space->session_tbl[i],
+-				       space->session_buf, space->buf_size,
++				       space->session_buf, TPM2_SPACE_BUFFER_SIZE,
+ 				       &session_size);
+ 		if (rc == -ENOENT) {
+ 			/* handle error saving session, just forget it */
+diff --git a/drivers/char/tpm/tpmrm-dev.c b/drivers/char/tpm/tpmrm-dev.c
+index 0c8c1a1b0b3b..89ee37550130 100644
+--- a/drivers/char/tpm/tpmrm-dev.c
++++ b/drivers/char/tpm/tpmrm-dev.c
+@@ -18,13 +18,13 @@ static int tpmrm_open(struct inode *inode, struct file *file)
+ 
+ 	chip = container_of(inode->i_cdev, struct tpm_chip, cdevs);
+ 	priv = kzalloc_obj(*priv);
+-	if (priv == NULL)
++	if (!priv)
+ 		return -ENOMEM;
+ 
+-	rc = tpm2_init_space(&priv->space, TPM2_SPACE_BUFFER_SIZE);
++	rc = tpm2_space_init(&priv->space);
+ 	if (rc) {
+ 		kfree(priv);
+-		return -ENOMEM;
++		return rc;
+ 	}
+ 
+ 	tpm_common_open(file, chip, &priv->priv, &priv->space);
+@@ -36,9 +36,15 @@ static int tpmrm_release(struct inode *inode, struct file *file)
+ {
+ 	struct file_priv *fpriv = file->private_data;
+ 	struct tpmrm_priv *priv = container_of(fpriv, struct tpmrm_priv, priv);
++	struct tpm_chip *chip = fpriv->chip;
+ 
+ 	tpm_common_release(file, fpriv);
+-	tpm2_del_space(fpriv->chip, &priv->space);
++	if (tpm_try_get_ops(chip) == 0) {
++		tpm2_space_flush(chip, &priv->space);
++		tpm_put_ops(chip);
++	}
++
++	tpm2_space_free(&priv->space);
+ 	kfree(priv);
+ 
+ 	return 0;
 diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index be042af1135d..f272ca7b174a 100644
+index f272ca7b174a..f1a3dbf0f347 100644
 --- a/include/linux/tpm.h
 +++ b/include/linux/tpm.h
-@@ -107,7 +107,6 @@ struct tpm_chip_seqops {
+@@ -75,10 +75,9 @@ enum tpm_duration {
  
- struct tpm_chip {
+ struct tpm_space {
+ 	u32 context_tbl[3];
+-	u8 *context_buf;
+ 	u32 session_tbl[3];
++	u8 *context_buf;
+ 	u8 *session_buf;
+-	u32 buf_size;
+ };
+ 
+ struct tpm_bios_log {
+@@ -109,6 +108,7 @@ struct tpm_chip {
  	struct device dev;
--	struct device devs;
  	struct cdev cdev;
  	struct cdev cdevs;
++	struct device *rm_dev;
  
+ 	/* A driver callback under ops cannot be run unless ops_sem is held
+ 	 * (sometimes implicitly, eg for the sysfs code). ops becomes null
+diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+index 900bb30482a2..7a957efc9d6f 100644
+--- a/include/linux/tpm_command.h
++++ b/include/linux/tpm_command.h
+@@ -165,9 +165,6 @@ struct tpm1_get_random_out {
+  * https://trustedcomputinggroup.org/resource/tpm-library-specification/
+  */
+ 
+-/* TPM2 specific constants. */
+-#define TPM2_SPACE_BUFFER_SIZE		16384 /* 16 kB */
+-
+ enum tpm2_timeouts {
+ 	TPM2_TIMEOUT_A		= 750,
+ 	TPM2_TIMEOUT_B		= 4000,
 -- 
 2.47.3
 
