@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FB2606A68B
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4638D606A332
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 20 Dec 2026 01:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVrTzUg+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNcf57ZPz3bs2;
-	Sun, 20 Dec 2026 12:10:58 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729058;
-	cv=none; b=YDmkiaH5D9/RKACJqb3C1FQ76nkf+G+PL7mkJI0fwDYCukXxQnhl6gUXI7dARZq+4/Wq1rp3yPtXmvRIXhvFg2fPwgmy9rqHSagI0LggjWQA1MQ9yV8SadMZeccLt14OXlF8hQA97Y3OuYLa/AaKXqorNieDr5d/Poe1sv9W/UJZk4gwxmmVeTe9/1E6OkrcMcJs2/61t7yLWa/8nrYmDNPYOYzJDqlQ1elGWkJ495n4mnR4MbfG8JRs3ZRHVqwfOpuH54y3cTplLH6Zz7+NqzgDY9YrF4PFwH/+uXB/q8Ne168xLnceF3YeB55phddBhIp7CyU50pzumn1jEiSMCQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsNck3S60z3bRp;
+	Sun, 20 Dec 2026 12:11:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797729062;
+	cv=none; b=bQ4Vli//7EdmGfypDwUq0c2dsFtZEE3pd/DPtWFPUVjCqZBrFecLnFge1fyL5MYiy663umo9QUpakqm5pz2raUxh+TevKo5bYhSdxmL50QpvkUQBBGqVR74cxt7gWymswQ7Tbc9AZs2Vu38BHbK60B3xzfOr83KY04PSoCogr2ZkisAhn37kiQgcsqGj6604eEo5a1Cgbb0gcDtymKSTloiBKu4SnUUW/nTxVLW2LAWX3wz6V59Qj/RFfgLAkaxi+IbOesCwia7ru8Sf2huytkoI5VdMpxk4bQIHN8K3y+Q74c5BNluNczPC+wAd1oX/Df02ezHsFTt3ok5u13mvrA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797729058; c=relaxed/relaxed;
-	bh=1RClBAnAq4HEzHId8d59WKcXeYw6OVmq09OuhNi4UtY=;
+	t=1797729062; c=relaxed/relaxed;
+	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=HrM+kSFraArRTWKNdry07HH2/yI/SPctYDgwR8diOW1TudMm0+Wu/hmQ0RzfUIYaZLBctnlCdMuuN546hwqRtDC5QS20GOaWMVs+VstGlaW7fSsvGHKurKuZM1AATve2dK0IVwcS/jB/Wrv0vEnydrYvMBYcNIS0UUkjQkiNxUw1/1PoCFB6U17F+k92Of2mSAH/ffxB5c26fZkuOZa0xq3pizgDiXyV9OTWf/pSg80q8zR4oOUX+H9hNIJeScU+3e6LaKzac1A4ZKv1cepbSswZctqZ39G1NmK+cdGxPsVs0uWU93pksnJTg4ieCGPf5SaxcmcE5nd6wy+kx6Eh/Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=Lfq3YYo0BfXJz5ioDaSRzpjJJ+H0PLWds8TUQxS+LX2ia5oOIOOrg8/YAifl9oM/ytiSB1GGrblAkz3a81ZUvT8ZZvtyPcjlG5MbyOmxLSxk/ZxGvQ05P9Ox303bjQwb95qVvFMUO8rYRfgS1LxJbbJvOqnQp+BvPxGZ7ak9vmiWvB4AHKz42Na85QR3xCGOeowsQoqyN3n0rcnW/zjFmFNMY/bkk7NB8aXwr21brU9L5BrFMkQSH3v/q3wpLKxkn+Nd7iwSJRT9/Xn0I4c6sS8HqchmrgM6ZloLNlDRK8mKsDs3m9SNO3KNL3zpVEsYeIwK1ujdKcW1AdPltYDFyA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVrTzUg+; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVrTzUg+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNcd6zlgz3bRp
-	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:10:57 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jsNcj4vR7z30WX
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 20 Dec 2026 12:11:01 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 5B13740507;
-	Sun, 20 Dec 2026 01:10:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A71B61F000E7;
-	Sun, 20 Dec 2026 01:10:54 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 435E760CE0;
+	Sun, 20 Dec 2026 01:10:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 693F61F000DC;
+	Sun, 20 Dec 2026 01:10:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729055;
-	bh=1RClBAnAq4HEzHId8d59WKcXeYw6OVmq09OuhNi4UtY=;
+	s=k20260515; t=1797729059;
+	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FxWYpPRnXdP83PnSU0QbnEKPt6Re53stLW2U+n7OW+YorqYkPec/MDeiFljLIlQRc
-	 RCrEkOz228W+l9gIfSc9Fuu6q3cFObo2TCkR0hENQoNO8OU40B5pz8E9xwPc2ZWFvS
-	 hp2Th9r0OisRSGGrRPBMeyI5Z0jxhHIzBj1V47vYw+qJEjsNTwF+1Six7ZUE9crXlG
-	 Wu+RJ2/Aw5LwQP6gUuESbWwFTcKqYgrG7cJcENNDGC1ddd8rzF1uiYMi9xJYC9/54F
-	 nHyfa12fiM+EB7cp4pPmAYhB3lEeS+aQLewhdNCwpCfZh2fY602YqZmmBjyFiwxCgE
-	 2pRGEYok8c0Gg==
+	b=WVrTzUg+d8k1RvT2ZP8Fp//97ZHzlEy9Y2XWZT8DzJXGhR8YCgRkSE6F+JfUHt95P
+	 coZqjpDWPG5lLnuowxLM2PzvGnJ2iznFZfpjqVjzbPnlKdHHcUo+Mx2tJkvEcl9/uI
+	 JyPB7xVn4IdWK6ArPKztB9OQ5Gd82uz/MP7nHbKr1gGBGNkbm0PAT+HLkTkXK/oJ4m
+	 H3R2wlO6133l/r6fZ6/KoO5jn5jkFv0BmKzMVpQmMpT2+4J2ygEGTAg2QgWtdrOxUF
+	 LUHEhdtGVNlxBp1nWXwnTQA82ldau7RI4jRgDj2HblPCCiD2WKH5lzQjl2AsUT5Pi/
+	 jxu9HK7zDfh3w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-Date: Sun, 20 Dec 2026 03:10:13 +0200
-Message-ID: <20261220011037.1461168-3-jarkko@kernel.org>
+Subject: [PATCH 03/25] tpm: Drain callbacks when cdev registration fails
+Date: Sun, 20 Dec 2026 03:10:14 +0200
+Message-ID: <20261220011037.1461168-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -106,64 +106,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-vtpm_proxy_fops_read() waits for a TPM command even when the emulator
-sets O_NONBLOCK. If two readers wake up for the same command, the
-second can return zero bytes because the first already cleared req_len.
+Removing a cdev after failed registration does not close files that
+are already open. TPM callbacks can still run while probe releases
+the transport.
 
-Check req_len under buf_lock. If no command is available, return
--EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
-acquiring buf_lock.
+Drain callbacks and clear chip->ops before returning the error. Call
+tpm_tis_clkrun_enable() directly in the TIS probe unwind so it does not
+depend on chip->ops.
 
-Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+Fixes: d972b0523fa9 ("tpm: fix call order in tpm-chip.c")
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ drivers/char/tpm/tpm-chip.c     | 5 +++++
+ drivers/char/tpm/tpm_tis_core.c | 3 +--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index d5f6fb50e2be..4b21106b2fd4 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -76,21 +76,29 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	size_t len;
- 	int sig;
- 
--	sig = wait_event_interruptible(proxy_dev->wq,
--		proxy_dev->req_len != 0 ||
--		!(proxy_dev->state & STATE_OPENED_FLAG));
--	if (sig)
--		return -EINTR;
-+	for (;;) {
-+		mutex_lock(&proxy_dev->buf_lock);
- 
--	mutex_lock(&proxy_dev->buf_lock);
-+		if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+			mutex_unlock(&proxy_dev->buf_lock);
-+			return -EPIPE;
-+		}
+diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+index 0be5dbfaa72e..b5cc885c10a3 100644
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -593,6 +593,11 @@ int tpm_chip_register(struct tpm_chip *chip)
+ out_hwrng:
+ 	if (tpm_is_hwrng_enabled(chip))
+ 		hwrng_unregister(&chip->hwrng);
 +
-+		len = proxy_dev->req_len;
-+		if (len)
-+			break;
++	/* A file opened before cdev removal can still hold a chip reference. */
++	down_write(&chip->ops_sem);
++	chip->ops = NULL;
++	up_write(&chip->ops_sem);
+ out_ppi:
+ 	tpm_bios_log_teardown(chip);
  
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
-+		if (filp->f_flags & O_NONBLOCK)
-+			return -EAGAIN;
-+
-+		sig = wait_event_interruptible(proxy_dev->wq,
-+					       READ_ONCE(proxy_dev->req_len) != 0 ||
-+					       !(READ_ONCE(proxy_dev->state) & STATE_OPENED_FLAG));
-+		if (sig)
-+			return -EINTR;
- 	}
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index 143ef160820e..1751a0cc283a 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -1334,8 +1334,7 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 	dev_err(dev, "TPM vid 0x%X, did 0x%X init failed with error %d\n",
+ 		vendor_id, device_id, rc);
  
--	len = proxy_dev->req_len;
--
- 	if (count < len || len > sizeof(proxy_dev->buffer)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		pr_debug("Invalid size in recv: count=%zd, req_len=%zd\n",
+-	if (chip->ops->clk_enable != NULL)
+-		chip->ops->clk_enable(chip, false);
++	tpm_tis_clkrun_enable(chip, false);
+ 
+ 	tpm_tis_remove(chip);
+ 
 -- 
 2.47.3
 
