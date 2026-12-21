@@ -2,61 +2,65 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D64611D7E5
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4932E60AA257
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQP81gL3z3c2G;
-	Tue, 22 Dec 2026 04:34:36 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874476;
-	cv=none; b=mJz98kTrT3TcBCWGMIo9m40pmP0CjY8ZLYgIHVZgemispDGbYrTkbkVnOeaHrJdcrSAwA1uS+qlVmv/6J4v2+Fu5fikzj7MEYcv34SwTvZf47XeQAc0qdfYKCTYorwW/PEOaLi9d6BQhRzPZwah15CMseUhAF8ykZenXd+haDQSGFdZvw4ZeYz1OmwS1L2H/oVsZY0UhGsGG5s87cNScFyf590lkycBCOodVsqq1P7Mx7KKGnFlDt1nPpvKEb/dQMleF4TdHlX7k970Orb5fAWjzlQ4yEMSVdJIRElg4UyO+QqiyOdC7ozYYXHFOBXIhAAdF4HI9XAcV/AVAjZ+how==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQPP09VBz3c2G;
+	Tue, 22 Dec 2026 04:34:49 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874488;
+	cv=none; b=l4f1IPjOhJI4CK8hMUlLwQ1aZm2hACNyPVwXCmZtgqvx7Zc9QPVHRCnp14jlPWKCO/gd97jezT0coU1p3HGEqo0N7+DX6F1im0rU24DbGz+FmumX0jwpmaU5WE6VU4R8nJmvX2egNss9WOptGUA1Jh4th186T/4h+uN7WQMl96k+30X4zaTpYT1Yk4GIj0d0jvojfVfLtRiBuXL8TSqYQo76RUXt3vkXq2QitqlPssCGQBvH/J+6vnTtu1seu3yM8uE4qEAnFKOABEU4BzJgDgsLUTC3JycYvCIBnv9a+T0oVqNucAgOZusjh1Te+2QXpR1w2VBqx5WZsAZdZFYz/w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797874476; c=relaxed/relaxed;
-	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
+	t=1797874488; c=relaxed/relaxed;
+	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=APG15Rct0v1p4sgT4NxuPQzYC3qZOCxqVT48PFhPkfs5W3hPm4+8iymopqYOI2rH/zAroJrVI/YET/6qmSrlNGKwLbRCw5b5/Dx3NMD/ZQSZWXISXE9DnbKIHvUgXGc6UlXaXSBzIlhLLUL3hwFag18g5pdoQBzdsFf5kxwVwMVh3TToKPAma5F4vcgsmdhtZn7AajQA4CWUEX5xVTqnVjvL2vPzYcWrMWlnG3iVMLlvszjR9I/wGPx++XGpWvHXaJ+VzZZ5Trk1KG8YjV1iDKG/6DOug72QYwqNmjBlLESZFq2ptHo/rJIDNXK7FFidFmwVTCS0Cf24ZEQ+YfzoxA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=MexAR4k/NzA2SVFI3QZrYzhXwupvi0T/k2eGK11b6WLkbuf8DoeoY4CjU1wulL82fXVoqoPdU27N0+45S9efHtI8muN4d08RFnVJk5CfhdPTTX/M1aZ0cnXFmoQxQ/Ixzv99dxjgzIdJGNiVyqR6jGFgawAOTLWjZFLfGTHrw6q3OP5TDSetWERX5NLtulsEnoVOzuzZsw31rT86vIWhgYgCHf7lg0sdyshs3iEAMVXjEhK0YuSEXA9yPcm8wpmvVb7BXVEXz8t941rFqlWszJ8GTGUH33caP0DTqS/3GNHKx3H0nasl4JVZYnWsUhnE3YKcFJ2nqFT4stYo78rU/g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQP66Z0pz3bjc
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:34:34 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQPN0Mtxz3bjc
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:34:48 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A541143D19;
-	Mon, 21 Dec 2026 17:34:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7928F1F000DA;
-	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7DC68624FA;
+	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76491F000DD;
+	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874472;
-	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
+	s=k20260515; t=1797874485;
+	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YZfUKo3GSPbn/QIG2XUSLHF3QwwJf1mMyetn7F30Z+Aus3HnMTx3MNZl7hlapOmuu
-	 xF8ulqdbSJ8sVECJ7dMu8v8zGeyTSn42rkWJO0Ju1TXBJmRi046InDtXvh08vWsSTa
-	 y7ZQIJsXd/MXguOzFXk9lKlElFoN2i2mvdtKQ9GgwjwzV9A8maOJAixG8I9sXIU0Aq
-	 saFDL9y1afakUJaGMj4q6OPcTgqzRmvLA3rm07K96vPEcVUGBGMAWGTIHrqL8VgAiL
-	 FbsVtChh4MhjhkEb8lUhrPRhRYwdEx4wZ06Er82wb7E4zz2ahGySsBtWMKq1f9YzpE
-	 Ookq5WUxTediw==
+	b=cJJendfFMwx/kH3ZUKEZB5JMftghnqN5fslzce5cknc9UHnGyTzd8B5p7bTY5YB/b
+	 ir1s/+Z8dwJWZnpdRntlbykiOU9ngVMr8I98k0fAHW8DfRD4otEK7Lwhj0+Mi5T60E
+	 XB2ioamq3S6a+Nl3BsYtEE0TykUftSH3NFLwx1dgCudqROatgFfZaPgETkVdEsENoM
+	 JSQjTjEGk6BSGchtEe3r1YqlN/vczfKEhJFkHDNfYS3vL94SUiXzaOuwl5zvh7sX3H
+	 Z4wRTfzF4iYnhYJ6MWNkNKUHzBTDSX9kdjjr6824TtY3/WI7mRNdP/59x+c8bXa4UB
+	 4bYRkfc3CAqRQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Link Mauve <linkmauve@linkmauve.fr>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+Cc: Fabio Estevam <festevam@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mpe@ellerman.id.au,
+	shengjiu.wang@gmail.com,
+	Xiubo.Lee@gmail.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] =?UTF-8?q?powerpc/sstep:=20Don=E2=80=99t?= =?UTF-8?q?=20define=20variables=20we=20won=E2=80=99t=20be=20using?=
-Date: Mon, 21 Dec 2026 12:00:00 -0500
-Message-ID: <20261221171316.1184659-685-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: fsl_utils: Tolerate fractional PLL rate residue
+Date: Mon, 21 Dec 2026 12:00:08 -0500
+Message-ID: <20261221171316.1184659-693-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,10 +77,10 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -85,305 +89,266 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Link Mauve <linkmauve@linkmauve.fr>
+From: Fabio Estevam <festevam@gmail.com>
 
-[ Upstream commit 16736e0587530a2ad074ef716a6a2f1d45f63827 ]
+[ Upstream commit cc3fc99f1bce93c3ae3771ef98cb91a566da857e ]
 
-When compiling with W=1 on 32-bit PowerPC, -Wunused-but-set-variable was
-set, and alongside -Werror caused the build to fail with this error:
-```
-../arch/powerpc/lib/sstep.c: In function 'analyse_instr':
-../arch/powerpc/lib/sstep.c:1350:28: error: variable 'suffix' set but not used [-Werror=unused-but-set-variable]
- 1350 |         unsigned int word, suffix;
-      |                            ^~~~~~
-../arch/powerpc/lib/sstep.c:1346:38: error: variable 'rc' set but not used [-Werror=unused-but-set-variable]
- 1346 |         unsigned int opcode, ra, rb, rc, rd, spr, u;
-      |                                      ^~
-cc1: all warnings being treated as errors
-```
+fsl_asoc_constrain_rates() admits a sample rate only when an audio PLL
+divides it exactly. On i.MX8M Plus, fractional audio PLLs may read a few
+hertz off their nominal rate after clk_set_rate(). For example,
+audio_pll1 can read 393215997 Hz after restoring 393216000 Hz.
 
-Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260730065007.964703-3-linkmauve@linkmauve.fr
+This residue can make the helper exclude a valid sample-rate family,
+causing a 48 kHz stream to fail or be resampled after PLL trimming.
+Accept remainders within 100 Hz of either end of the divisor range.
+The other rate family differs by tens of kilohertz, so the tolerance
+does not make the families overlap.
+
+Observed on a custom i.MX8MP-based board: after 44.1 kHz playback and
+PLL trimming, subsequent 48 kHz playback was silently resampled.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+Link: https://patch.msgid.link/20261019224724.236388-1-festevam@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `16736e058753` to the checked-out v7.3.6 tree.** GCC 15.2
-reproduced both reported errors in `analyse_instr()` with
-`pmac32_defconfig` and `W=1`. The backport cleared both errors, and the
-PPC64 control build also passed. One line of surrounding context differs
-from upstream. I applied and tested the fix without its companion
-cleanup.
+## Analysis: ASoC: fsl_utils: Tolerate fractional PLL rate residue
+(upstream cc3fc99f1bce9)
 
-## Phase 1 — Commit message
+### Phase 1: Commit message forensics
+- **1.1** Subsystem `ASoC: fsl_utils`. The verb is "Tolerate", which
+  here means it corrects an over-strict check. The commit stops the
+  helper from rejecting valid sample-rate families when an audio PLL
+  reads a few Hz off its nominal rate.
+- **1.2** Tags: only the author's SoB (Fabio Estevam), `Link:
+  patch.msgid.link/20261019224724.236388-1-festevam@gmail.com`, and Mark
+  Brown's SoB. There is no Reported-by, Tested-by, Reviewed-by, Fixes:
+  or Cc: stable.
+- **1.3** The bug: `fsl_asoc_constrain_rates()` only admits a rate when
+  a PLL rate divides it exactly. i.MX8MP fractional PLLs can read
+  slightly off after `clk_set_rate()`, for example 393215997 instead of
+  393216000. When that happens the whole 48 kHz family is dropped from
+  the hw constraint. The commit reports this was observed on a custom
+  i.MX8MP board: after 44.1 kHz playback and PLL trimming, 48 kHz
+  playback was silently resampled, and the message says the stream could
+  also fail.
+- **1.4** This is an explicit functional bug fix. It is not a feature.
 
-- **1.1 Record:** `powerpc/sstep` is the subsystem. “Don’t define” is
-  the action. The patch limits two decoder variables to the kernel
-  configuration that reads them.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Link Mauve
-  <linkmauve@linkmauve.fr>`, `Reviewed-by: Christophe Leroy (CS GROUP)
-  <chleroy@kernel.org>`, `Signed-off-by: Madhavan Srinivasan
-  <maddy@linux.ibm.com>`, and the `Link` to the original submission.
-  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
-  stable `Cc` trailers. [Original submission](https://patch.msgid.link/2
-  0260730065007.964703-3-linkmauve@linkmauve.fr)
-- **1.3 Record:** The author supplied GCC diagnostics for both `suffix`
-  and `rc`. On PPC32, `W=1` exposes the unused-but-set warning, and
-  `-Werror` stops compilation. The message names the architecture and
-  flags but gives no affected release range.
-- **1.4 Record:** The cleanup wording describes a build fix. Both
-  diagnostics reproduced at the reported lines in this checkout.
+### Phase 2: Diff analysis
+- **2.1** One file, `sound/soc/fsl/fsl_utils.c`, +22/-3. It adds the
+  `FSL_RATE_CONSTR_TOL_HZ` define and changes only
+  `fsl_asoc_constrain_rates()`. Surgical.
+- **2.2** Before, a rate was accepted only if `do_div(clk_rate[j], rate)
+  == 0`. After, it is accepted if the remainder is ≤100 or ≥rate−100.
+  The rest of the logic is unchanged: zero-rate clocks are skipped, and
+  an empty result still falls back to the original list.
+- **2.3** Logic/correctness fix: exact-match arithmetic was applied to
+  clocks whose readback is quantized.
+- **2.4** The fix is obviously correct. `rate` is at least 8000, so
+  `rate - 100` cannot underflow, and the u32 remainder from `do_div` is
+  handled correctly. I simulated every rate in the SAI, MICFIL and XCVR
+  lists against 393216000/393215997, 361267200/361267197,
+  24.576M/22.5792M and 49.152M/45.1584M. The tolerance accepts exactly
+  the same set as an exact match, and the two families never mix. The
+  worst cross-family remainder for the PLLs is 3200 Hz or more.
+  Regression risk is very low.
 
-## Phase 2 — Diff
+### Phase 3: Git history
+- **3.1** git blame: every line of the loop comes from 820bcaeb1ff57
+  "ASoC: fsl_utils: Add function to constrain rates" (Nov 2024, v6.14
+  cycle). SAI and XCVR started using it through 4edc98598be43 and
+  b622b677d255b; MICFIL was switched to it by daf7a173fc7c4.
+- **3.2** There is no Fixes: tag. Logically the bug dates back to
+  820bcaeb1ff57, which is in this tree.
+- **3.3** The file has had no churn since. The blob in v7.3.6
+  (`7651c64bc8373`) is identical to the upstream parent, so there are no
+  prerequisites. It is a standalone single patch.
+- **3.4** The author, Fabio Estevam, is a long-time i.MX contributor.
+  The patch was applied by Mark Brown, the ASoC maintainer.
+- **3.5** There are no dependencies.
 
-- **2.1 Record:** The patch changes one function, `analyse_instr()`, in
-  one file, with seven lines added and two removed across two hunks.
-  [Decoder source](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1340)
-- **2.2 Record:** The first hunk puts the `rc` and `suffix` declarations
-  and the `ppc_inst_suffix()` assignment under `CONFIG_PPC64`. The
-  second puts the extraction of `rc` from instruction bits 6–10 under
-  the same guard. Both affect normal decoder setup.
-- **2.3 Record:** Every read of `rc` is in 64-bit multiply-add handling.
-  Every read of `suffix` is in 64-bit prefixed-instruction handling. On
-  PPC32, `ppc_inst_suffix()` returns constant zero, and the `rc`
-  assignment is a shift and mask. Removing those evaluations discards no
-  side effect. [Instruction accessor](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/inst.h:64)
-- **2.4 Record:** The guards cover exactly the two unused locals and
-  their assignments. The function signature, opcode cases, and return
-  paths are untouched. I assess regression risk as low.
+### Phase 4: Mailing list
+- **4.1** `b4 dig`: only v1 exists, and the applied version is that v1.
+  The thread has two messages: the patch and Mark's "Applied to
+  for-7.4". It then reached Linus through `asoc-fix-v7.4-merge-window`,
+  a fixes pull. There were no objections and no review comments.
+- **4.2** Recipients were Mark Brown, Shengjiu Wang (fsl ASoC reviewer)
+  and linux-sound.
+- **4.3** There is no external bug report beyond the author's own
+  observation.
+- **4.4** Not part of a series.
+- **4.5** A lei search found no stable-list discussion. 7.3.7, 6.18.66
+  and 6.12.120 do not carry it.
 
-## Phase 3 — Git history
+### Phase 5: Semantic analysis
+- **5.1–5.2** The one modified function, `fsl_asoc_constrain_rates()`,
+  has three callers. All of them call it at probe:
+  - `fsl_sai.c:1608`, with pll8k/pll11k
+  - `fsl_micfil.c:1548`, with pll8k/pll11k/clkext3
+  - `fsl_xcvr.c:1657`, spdif_only parts
+- **5.3** The result feeds `snd_pcm_hw_constraint_list()` at stream
+  startup (`fsl_sai.c:999`, `fsl_micfil.c:714`). Whatever rate list is
+  computed at probe is what userspace can open.
+- **5.4** The bug is reached whenever one of these drivers probes while
+  a PLL reads a non-exact rate. That can happen through a module load or
+  a deferred probe after audio clock activity.
+  - I checked `clk-pll14xx.c` in this tree.
+    `imx_pll14xx_calc_settings()` takes a "kdiv-only" path when the
+    target is within range of the current m/p/s. That path produces
+    quantized rates; for example, m=262, p=2, s=3 gives 393215995.
+  - The full search happens to land on exact readings: 393216000 with
+    m=655, p=5, s=3, and 361267200 with m=497, p=33, s=0.
+  - So whether the bug shows up depends on prior PLL state.
+- **5.5** No other driver repeats this exact-division pattern; the
+  helper is the single shared implementation.
 
-- **3.1 Record:** `930d6288a267` introduced `rc` for multiply-add
-  decoding in the v5.1 development cycle. `650b55b707fd` introduced the
-  unconditional `suffix` assignment in the v5.8 cycle. Blame attributes
-  the current spelling of the `rc` assignment to `777e26f0edf8`, which
-  switched to the instruction accessor. All three commits are ancestors
-  of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. The introducing
-  diffs and release ancestry independently establish the source history.
-  They do not date the first compiler failure.
-- **3.3 Record:** The candidate was patch 2/2. Its immediate parent,
-  `a3b88f816f1b`, converted bit-width guards throughout `sstep.c` and is
-  absent locally. The latest local file changes include `cd54714e938d`
-  for scoped user access and `a26c4dbb3d9c` for VSX helper linkage.
-- **3.4 Record:** Link Mauve has prior PowerPC work in local history,
-  including `73b741adb264`. The local `MAINTAINERS` entry lists
-  Christophe Leroy as a PowerPC reviewer and Madhavan Srinivasan as
-  maintainer. [PowerPC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:15018)
-- **3.5 Record:** The companion patch accounts for one context mismatch.
-  `git apply -C2` applied both fix hunks to an isolated copy of v7.3.6,
-  and both word sizes compiled. The guard conversion is unnecessary for
-  this backport.
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The helper and all three callers are
+  present, so the buggy code exists here.
+- **6.2** The patch passes `git apply --check` cleanly, and the base
+  blob is identical to upstream.
+- **6.3** No other fix for this problem is present.
 
-## Phase 4 — Mailing-list evidence
+### Phase 7: Subsystem
+- **7.1** ASoC driver for NXP i.MX8M/i.MX9 SoC audio. It is a peripheral
+  subsystem, but widely deployed in embedded and industrial boards.
+- **7.2** Active subsystem with steady fixes.
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID and found v1
-  and v2. On v1, Leroy independently observed the `W=1` condition and
-  requested `CONFIG_PPC64` and a shared declaration. V2 incorporated all
-  three points. He reviewed both patches. No NAK or stable nomination
-  appeared in the recovered discussion. [V1
-  review](https://lore.kernel.org/linuxppc-
-  dev/c48b748a-67d9-4fd4-b516-c54d2cf70704@kernel.org/) · [V2
-  review](https://lore.kernel.org/linuxppc-
-  dev/3c39b0e5-8265-4d39-ab39-196ccf560a05@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that Srinivasan, Leroy, Michael
-  Ellerman, Nicholas Piggin, `linuxppc-dev`, and LKML were among the
-  recipients. Leroy supplied the recorded review.
-- **4.3 Record:** The author supplied the compiler output, and Leroy
-  confirmed the warning condition on his build. The number of affected
-  users is unknown.
-- **4.4 Record:** Patch 1/2 changed 51 guard lines in each direction.
-  Patch 2/2 contains the build fix. The isolated build verified that the
-  smaller change suffices here. [Series cover
-  letter](https://lore.kernel.org/linuxppc-
-  dev/20260730065007.964703-1-linkmauve@linkmauve.fr/)
-- **4.5 Record:** The global archive search recovered the submission and
-  review threads. Stable-specific archive requests returned errors, so
-  any separate stable-list discussion remains **unverified** and carries
-  no weight in the decision.
+### Phase 8: Impact and risk
+- **8.1** Affected users: i.MX8MM, 8MN, 8MP and i.MX9x boards using SAI,
+  MICFIL or XCVR.
+- **8.2** Trigger: a PLL reads non-exact at probe time because of
+  earlier rate changes or bootloader PLL settings that steer the kdiv-
+  only path. It is not triggerable by unprivileged users in a security
+  sense.
+- **8.3** Failure mode: a whole sample-rate family is silently removed.
+  `hw:` opens at 48 kHz fail, or the plug layer resamples, which
+  degrades audio. Severity is MEDIUM: a functional audio regression with
+  no crash.
+- **8.4**
+  - Benefit: moderate. Correct rate exposure restores native 48k-family
+    playback and capture.
+  - Risk: very low. The change is 22 lines in one function, the
+    tolerance only widens acceptance by ≤100 Hz, and I verified that
+    rate families cannot overlap.
 
-## Phase 5 — Code semantics
+### Phase 9: Synthesis
+- **For:**
+  - It fixes a real, observed bug that is visible to users.
+  - It is tiny, self-contained and applies cleanly.
+  - It went upstream through a fixes pull from the ASoC maintainer.
+  - The buggy helper has been present since v6.14 and is in this tree.
+  - There is no API or behavior change beyond correct rate admission.
+- **Against:**
+  - It is not a crash, security or corruption issue.
+  - The trigger depends on PLL state at probe time.
+  - There is a single reporter on a custom board.
+- **Stable rules:**
+  1. Correct: PASS, verified by reading the code and by arithmetic
+     simulation.
+  2. Real bug: PASS, observed by the author.
+  3. Important: PASS in its borderline form; audio streams fail or are
+     silently resampled.
+  4. Small: PASS, +22/-3 in one function.
+  5. No new feature or API: PASS.
+  6. Applies: PASS, clean.
+- **Exception category:** this is close to a hardware workaround, since
+  it tolerates fractional-PLL quantization.
 
-- **5.1 Record:** `analyse_instr()` is the only modified function.
-- **5.2 Record:** The direct PowerPC callers are `fix_alignment()`,
-  `wp_get_instr_detail()`, `mce_find_instr_ea_and_phys()`,
-  `can_optimize()`, `kvmppc_emulate_loadstore()`, `emulate_step()`, and
-  the test helper `emulate_compute_instr()`.
-- **5.3 Record:** The relevant helpers are `ppc_inst_val()`,
-  `ppc_inst_primary_opcode()`, and `ppc_inst_suffix()` for decoding, and
-  `mlsd_8lsd_ea()` for a 64-bit consumer of `suffix`. The multiply-add
-  cases read `regs->gpr[rc]`.
-- **5.4 Record:** One verified runtime chain is `alignment_exception()`
-  → `fix_alignment()` → `analyse_instr()`. It can decode a userspace
-  instruction. The reported failure occurs earlier, when Kbuild compiles
-  the unconditional `sstep.o` target. [Alignment
-  handler](/home/sasha/linux-cve/arch/powerpc/kernel/align.c:292) ·
-  [Kbuild target](/home/sasha/linux-cve/arch/powerpc/lib/Makefile:67)
-- **5.5 Record:** The neighboring `suffixopcode`, `prefixtype`, and
-  `prefix_r` declarations already use `CONFIG_PPC64`. The patch follows
-  that local pattern.
+### Verification
+- [Phase 1] Read the commit message and the patch mail in the thread
+  mbox. No below-fold notes; tags as listed above.
+- [Phase 2] Read the diff and the in-tree function at
+  `fsl_utils.c:168-199`. A Python simulation of the rate lists against
+  nominal and off-by-3 Hz PLL rates shows the tolerance never admits the
+  other family.
+- [Phase 3] `git describe HEAD` gives v7.3.6. git blame attributes the
+  loop to 820bcaeb1ff57, and `git describe --contains` places that in
+  the v6.14 cycle. The file blob equals
+  `cc3fc99f1bce9~1:sound/soc/fsl/fsl_utils.c`. Callers were adopted via
+  4edc98598be43, b622b677d255b and daf7a173fc7c4.
+- [Phase 4] `b4 dig -a` shows only v1. `b4 dig -w` shows broonie,
+  shengjiu.wang and linux-sound as recipients. The mbox shows only
+  Mark's "Applied" reply. `git log v7.3..origin/master` shows the commit
+  landed with the asoc-fix-v7.4-merge-window merge. The lei search found
+  no stable discussion and no stable release containing the fix.
+- [Phase 5] git grep found the three callers, all in probe paths, and
+  the constraint use at stream startup. Read `clk-pll14xx.c:110-238`:
+  the kdiv-only path and floor division in `pll14xx_calc_rate()` explain
+  the non-exact readback.
+- [Phase 6] `git apply --check` of the upstream patch on this tree
+  succeeds.
+- UNVERIFIED: I did not trace the exact upstream clock path by which
+  "PLL trimming" happens at runtime on i.MX8MP. The author's scenario
+  may involve board-specific or userspace-driven PLL rate changes. In
+  mainline, as in this tree, the helper only runs at probe, so in-tree
+  exposure needs a probe after the PLL was moved, or a bootloader-
+  dependent kdiv-only setting at boot.
+- UNVERIFIED: whether specific shipping boards hit this at boot.
 
-## Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local declarations are at lines 1346 and 1350, and
-  the unconditional assignments are at lines 1354 and 1472. [Local
-  decoder](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1346)
-- **6.2 Record:** Plain `git apply --check` failed on the second hunk
-  because the following context says `#ifdef __powerpc64__` locally and
-  `#ifdef CONFIG_PPC64` upstream. `git apply -C2 --check` succeeded. I
-  inspected the applied diff and verified that it retained the local
-  guard and made exactly the intended edits.
-- **6.3 Record:** File history and a warning-specific commit search
-  found no equivalent fix. The unmodified checkout reproduced both
-  errors.
-
-## Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL by architecture scope.** The affected
-  code is the PowerPC instruction decoder. Its object is built
-  unconditionally within the PowerPC library.
-- **7.2 Record:** The local PowerPC history is active. Its most recent
-  20 entries include interrupt, ftrace, BPF, and KASAN fixes. The unused
-  assignments have separate, older origins verified by blame.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is builders of 32-bit PowerPC
-  kernels with extra warnings and fatal warning handling.
-- **8.2 Record:** On `pmac32_defconfig`, `W=1` alone reproduced the
-  failure. That configuration enables `CONFIG_PPC_WERROR`, which adds
-  architecture-local `-Werror` even with global `CONFIG_WERROR`
-  disabled. No runtime action or timing condition is involved. [PowerPC
-  warning policy](/home/sasha/linux-cve/arch/powerpc/Kbuild:2) · [W=1
-  handling](/home/sasha/linux-cve/scripts/Makefile.warn:111)
-- **8.3 Record:** **MEDIUM severity overall.** The compiler cannot
-  produce a required object under the affected settings, blocking that
-  kernel build. The demonstrated impact is build availability.
-- **8.4 Record:** The benefit is high for affected builders and the
-  regression risk is low. Both patched object builds passed. PPC64
-  disassembly and relocations matched the baseline exactly. PPC32
-  disassembly differed even in a same-flags comparison, so the PPC32
-  correctness assessment rests on the verified dead assignments and
-  successful compilation. Runtime behavior was not tested.
-
-## Phase 9 — Decision
-
-- **9.1 Record:** The evidence for backporting is the independently
-  confirmed build condition, exact local reproduction, narrow source
-  change, subsystem review, and successful patched builds. The limiting
-  factors are the strict-warning trigger and the minor context
-  adjustment. Wider deployment impact and separate stable-list
-  discussion are unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | All consumers are 64-bit-only.
-  Both patched object builds passed. |
-  | Real bug affecting users | PASS | GCC reproduced both reported
-  errors on local PPC32. |
-  | Important issue | PASS | A required object fails to build. The
-  stable rules explicitly include build errors. |
-  | Small and contained | PASS | One function, one file, +7/−2. |
-  | No new feature or API | PASS | Only local declarations and
-  assignments change. |
-  | Applicable to the local tree | PASS | Tested with a context-only
-  adjustment and no companion commit. |
-
-- **9.3 Record:** The applicable exception is a **build fix**.
-- **9.4 Record:** Backport the two guard hunks to v7.3.6. The broader
-  guard conversion adds no required functionality for this fix.
-
-## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the project-memory location, checkout identity, Makefile
-version, and upstream commit message. The matching project had no memory
-directory. The initial sandbox launch failed because `/tmp` had
-exhausted its inodes. Subsequent checkout checks succeeded. |
-| 2 | Read the upstream diff and `--numstat`, mapped each variable use
-to its preprocessor guard, and inspected both accessor implementations.
-Confirmed two hunks and no PPC32 consumer. |
-| 3 | Ran bounded blame, inspected the introducing diffs, checked
-release and `HEAD` ancestry with `merge-base --is-ancestor`, and
-searched file, author, and function history by path. Confirmed both
-origins and the companion commit’s absence. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the recovered reviews,
-and searched by subject, author, and diagnostic. Direct web fetches
-failed, but `b4` recovered both revisions. The separate stable archive
-search remained inconclusive. |
-| 5 | Used source searches and manual call tracing because semcode was
-unavailable. Verified the seven direct PowerPC callers, representative
-runtime chain, helper behavior, sibling guards, and unconditional object
-selection. |
-| 6 | Matched the isolated source checksum to `HEAD`, checked default
-and reduced-context application, and inspected the resulting diff.
-Initial isolated builds lacked host-tool and preparation inputs.
-Supplying them from the same release allowed the tests to reach
-`sstep.c`. |
-| 7 | Read `MAINTAINERS` and the latest 20 path-limited PowerPC history
-entries to verify roles and subsystem activity. |
-| 8 | Cross-built `arch/powerpc/lib/sstep.o` with GCC 15.2 using
-`pmac32_defconfig` and `ppc64_defconfig`. Strict results before/after
-were **fail/pass on PPC32** and **pass/pass on PPC64**. Checked
-architecture warning flags, repeated the PPC32 control with only this
-diagnostic demoted, and compared `objdump -dr` output. |
-| 9 | Checked the local stable rules against the observed results.
-Removed the disposable build files and verified the checkout’s `sstep.c`
-still matched `HEAD`. Full kernel links and boots were outside the
-object-build test. |
+Conclusion: a small, clearly correct fix for a real audio bug in code
+this tree carries. It applies cleanly, and the regression risk is
+negligible.
 
 **YES**
 
- arch/powerpc/lib/sstep.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ sound/soc/fsl/fsl_utils.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/arch/powerpc/lib/sstep.c b/arch/powerpc/lib/sstep.c
-index f0d6aa657c1ac..971a00d6a07f6 100644
---- a/arch/powerpc/lib/sstep.c
-+++ b/arch/powerpc/lib/sstep.c
-@@ -1342,16 +1342,19 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
+diff --git a/sound/soc/fsl/fsl_utils.c b/sound/soc/fsl/fsl_utils.c
+index 7651c64bc8373..74c6ebc0e3d9f 100644
+--- a/sound/soc/fsl/fsl_utils.c
++++ b/sound/soc/fsl/fsl_utils.c
+@@ -153,6 +153,9 @@ void fsl_asoc_reparent_pll_clocks(struct device *dev, struct clk *clk,
+ }
+ EXPORT_SYMBOL(fsl_asoc_reparent_pll_clocks);
+ 
++/* Fractional audio PLLs may sit a few Hz off nominal */
++#define FSL_RATE_CONSTR_TOL_HZ	100
++
+ /**
+  * fsl_asoc_constrain_rates - constrain rates according to clocks
+  *
+@@ -172,6 +175,7 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
  {
- #ifdef CONFIG_PPC64
- 	unsigned int suffixopcode, prefixtype, prefix_r;
-+	unsigned int rc, suffix;
- #endif
--	unsigned int opcode, ra, rb, rc, rd, spr, u;
-+	unsigned int opcode, ra, rb, rd, spr, u;
- 	unsigned long int imm;
- 	unsigned long int val, val2;
- 	unsigned int mb, me, sh;
--	unsigned int word, suffix;
-+	unsigned int word;
- 	long ival;
+ 	int i, j, k = 0;
+ 	u64 clk_rate[3];
++	u32 rate, rem;
  
- 	word = ppc_inst_val(instr);
-+#ifdef CONFIG_PPC64
- 	suffix = ppc_inst_suffix(instr);
-+#endif
- 
- 	op->type = COMPUTE;
- 
-@@ -1469,7 +1472,9 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
- 	rd = (word >> 21) & 0x1f;
- 	ra = (word >> 16) & 0x1f;
- 	rb = (word >> 11) & 0x1f;
-+#ifdef CONFIG_PPC64
- 	rc = (word >> 6) & 0x1f;
-+#endif
- 
- 	switch (opcode) {
- #ifdef __powerpc64__
+ 	*target_constr = *original_constr;
+ 	if (pll8k_clk || pll11k_clk || ext_clk) {
+@@ -181,10 +185,25 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
+ 			clk_rate[0] = clk_get_rate(pll8k_clk);
+ 			clk_rate[1] = clk_get_rate(pll11k_clk);
+ 			clk_rate[2] = clk_get_rate(ext_clk);
++			rate = original_constr->list[i];
+ 			for (j = 0; j < 3; j++) {
+-				if (clk_rate[j] != 0 &&
+-				    do_div(clk_rate[j], original_constr->list[i]) == 0) {
+-					target_rates[k++] = original_constr->list[i];
++				if (clk_rate[j] == 0)
++					continue;
++				rem = do_div(clk_rate[j], rate);
++				/*
++				 * The audio PLLs are fractional and cannot
++				 * always reproduce their nominal rate: after
++				 * any clk_set_rate() they may sit a few Hz
++				 * off (observed on i.MX8M Plus: audio_pll1
++				 * reads 393215997 after restoring 393216000),
++				 * which must not disqualify the entire rate
++				 * family. Accept near-integer ratios; the
++				 * other family misses by tens of kHz, so a
++				 * small tolerance cannot mix families.
++				 */
++				if (rem <= FSL_RATE_CONSTR_TOL_HZ ||
++				    rem >= rate - FSL_RATE_CONSTR_TOL_HZ) {
++					target_rates[k++] = rate;
+ 					target_constr->count++;
+ 					break;
+ 				}
 -- 
 2.53.0
 
