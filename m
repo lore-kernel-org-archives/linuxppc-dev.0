@@ -2,76 +2,76 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021B6606A333
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 19:52:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87325606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 19:53:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8Bdi3L0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gKCjVl9+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtTSQ2fTBz3bjc;
-	Tue, 22 Dec 2026 06:52:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::102d"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797882758;
-	cv=none; b=TVcn0/kem6cOmkDSOicwryYkUJjLxOxmie5JxGyW0evqtbcA0qSPTfcFZDHrUe1+TA2PhwIzdwwuUAzKS3cQLh5KQnBiXN5vem+3WVuN8AXPT6HrMKRKh1X5vtrh55GFX9F8gyB/rtbUu/A/updXqTBTnAX020xCU7B/zQdDC8ITErtDwlnPd5/+dzyx6OIiF6OYG9ux96LlZnznyc48cwi6h85MSKkVppxzmw1c5rLC1Gv/mS1nuJ1C+o33XAg1VIkm956Od8NxmI/pyFRUDbnylry0Wd0szV1Q2BL07p+uE9uPuIZ2LST7VA5Fdotr7gRMJl6Ii19KLvRaPs2wNw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtTST5sPfz3cKX;
+	Tue, 22 Dec 2026 06:52:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::102f"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797882761;
+	cv=none; b=jX6Al6MoFn3t5YK3R1FgUrlmuNXsOj9DjLwhseOYa4igFSNsS2u+Jgj3njGV3tGuAWXNrUVoNF63SjvNsmFJK+VIMsy62IIJ6Xnc6H0fK0GrDhIj8gN8qDI8THyS97bd/5J5kXocNGAfNGaiqsCUxLhhN/9JFlEImq6i5Uik10A2Qto4I2PDCC5RHaJdX9fEehlTsNBp05hmjXyAhodVUoSuima6rBlEkF9r5RaDFNkLUCfQtiDANU4VowjBIlr5RgrpLvJ6JW4R/xLqsogPRep4qIvB1gW0m6B9zLyuQR7d/CeFV1iWC3VZPrKvo+nbEJtLBna5EypDUZRu6bXfUQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797882758; c=relaxed/relaxed;
-	bh=6/5nkKa7zJUziNBYFhh41oT+JhfVKej23YefoSPKBRA=;
+	t=1797882761; c=relaxed/relaxed;
+	bh=AWGnhN2aJcq5EU1BWNDIynxlyBNCiFyfQa/m9LulSok=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=WYS3063Xe2HOTLyPrbMj7UFPwWgqwoG2yZ8yi9fF2Wbose5msHj9LAPbzU+Lq+ekqk7qe1WNT7NOLGmJCJ7sRY9tgElw3aO1mHG0oeMcLZNXaORryfb8gZkEvpLRi5CCDW7gAuU6W+hXtJtWJPdqhgxoFgtw0WfMhdMRRzuDjqmjd2yr+0Ga5nO/Rp70dcyaejxmewum65lnqizmQijvbYSTTxxXctKZlpGKOv4Txo5N3JyDAKCkUsQ1w7T/v4UZ9JbELdm5VY/ae0iMwrFbmivakw6IF6RRbWaaCKwPCKFkQiJSTLNJnY1M5vzOCMTW5lDRI7xmULXsZKDlduN3IQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8Bdi3L0; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::102d; helo=mail-pj1-x102d.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=g2GS9+uNk7iqz5XwTfMTqQKIaBAZlAJHutas1tzeOBUKm2V9NU0m5TSR0LoHRKFdEg15XmysOio7fEuHxnVbsapqtdWzWuCLmJHcNN+6ppxYznSKbFbjmo8Ww+/2U5SGnU3S7jHRSOZIsSAm+IxKa2M0SFWq4pEZR87R381HFQy4yPWgiZQfWZc8vGOYBYxAIhIQ3/GqQhqt4hLIYrb9ijuuidS6c2GTADCI/SWn+Dn4/Mb4FxTBdcoMRuXj9Y1JWCiB4eTYk9vHMFhKghVLR95zak5NhhFEx25gPSANFhzPVVsa6SgD3rcIywoQQ1Ye2UFOA5+KsZ7S8y7pJpCi4A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gKCjVl9+; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::102f; helo=mail-pj1-x102f.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8Bdi3L0;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gKCjVl9+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::102d; helo=mail-pj1-x102d.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x102d.google.com (mail-pj1-x102d.google.com [IPv6:2607:f8b0:4864:20::102d])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::102f; helo=mail-pj1-x102f.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x102f.google.com (mail-pj1-x102f.google.com [IPv6:2607:f8b0:4864:20::102f])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtTSP4jFqz3bbx
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 06:52:37 +1100 (AEDT)
-Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso15820a91.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 11:52:37 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtTST1jGLz3bbx
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 06:52:41 +1100 (AEDT)
+Received: by mail-pj1-x102f.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so15704a91.0
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 11:52:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797882755; x=1798487555; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797882759; x=1798487559; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6/5nkKa7zJUziNBYFhh41oT+JhfVKej23YefoSPKBRA=;
-        b=Y8Bdi3L0MTIrdRLP8HG0yrwQK6/RXKhoR8Vfw9xGh8kUBKnWvvmNbuNkwPifUQK+Ag
-         PuWFxFmS5MD1mTMAJ1Kzm2jTqKDMSDwWJUI3ExIwt4mXkjP0Is9LKLEefLAqxGyn1KNs
-         OjNAzESr2PzH0dk9JZzNgYqK3wpzgTuh2QsXVy/eQ78zwsGBekd3rd0Nnl+evVTaILZT
-         rKw39xAvPETcH8Eu7/5i/HYp/oxZXizUDZIDqls0/Xg0+schZqilsUWpi1N+kQ5i/jtP
-         ayGJIq+orXYb1iUrx/f6rJNeLqiMYRxWR2B7pWXdXMPLnjg4BT95qHauHxOe92GrxZak
-         98LA==
+        bh=AWGnhN2aJcq5EU1BWNDIynxlyBNCiFyfQa/m9LulSok=;
+        b=gKCjVl9+SZkmTyaomdNLynZmRJYe1HP/kXJkD/Ye0Kiphk8GGUoKcSc5T3ktedhQ4W
+         B9wEJ0AHqq+tcqm2prSQ37jv3aNJxbUdFEGYUVG9MiPCmnreyDF2GR4x75mhWSGl+oHp
+         7+r4+y5NrU0iW8D8Fw86xd3un6/eKxBOZZTxUwP4XR/9C3HwohZfyAi/fCSkk6mM5K3R
+         KCI9dTLZyHaF2osV5Ey4VuUusmolvHHXAzG8N1r7eM1N69SjQ1rzZ9rlhJihqVI8OMPo
+         7VOxGCpxDLprfZ9TrA5AoirlkCzaD8ew6Y3vEMdGGwNjh6ik2Gf963wzpglFzOvB013q
+         TdKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882755; x=1798487555;
+        d=1e100.net; s=20260707; t=1797882759; x=1798487559;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6/5nkKa7zJUziNBYFhh41oT+JhfVKej23YefoSPKBRA=;
-        b=utvQLL87thhcAIpvhLmM1wH2A6t9H2BmIk33zNco1o6uS2S3tbtvHHiLjTy0HOga82
-         lWBYSKhltcBC39oMFVyRgK6/KPj1twHMQtoLQrnPKKZ7byvAm7IGMzJq/242A5XoOYSA
-         UIQQyIlwNDW5EIqFpaDuwP9qXfRQHWTTFQbzMdVWZlPRIAAd+MOgDuA4/+MKrGA8tZTO
-         dOQvipJBZA4o6h6DY+KFItOP5CZ8cRy5vUHIXYoRANXf75LcaoqDF3nZPejx3OMZeRIP
-         mWEsujx3+1yrN4JgYrW9VWKwMh/CqkTFxnuVL3Wlc+aVD3zhW+n7JzvLPMlbvqsJdQmc
-         Gqaw==
-X-Gm-Message-State: AB4q+uHAXEN7eGM9QNS0BztSq04yNj9lHN8/jOfyid99kTxriUEKdb8t
-	P4jzf8eG/L5LxkAnGMnAY/V7EatJZANkDXpUT8D/wsdrFBnPyfn82dkpB7f3HQ==
-X-Gm-Gg: AZFdTZdAGfwYw1vBGUe7PG4KTVuXuHlYegx3EKvGeu2V1MsvR4hQkRfHrl2y8He2HH+
-	hexQVyvHnGccD0CgeIe6Itetc7JIaA0Hy4nQBaDt/D5JUYpMaE03Sto57SqrqOpqBAWgA8aYsiV
-	gyDfaM/3i/qY4eGd4vJFOwVs3OA9GO2b6afaJEXSBGXZJsvpD0tVHYP/qL0WsH3hKM9FJDEnCql
-	jFGYMeSN/rnOTnfZlHSsw8q+laV96Jg6sK/FJO++31QpMUpbOi0Sa/HX6NDTMNPpZcmq+Xce5wC
-	BVYY/YQ5mOxVV1wbMTq57xm8QzK3h+BnfyJegwV6ITNKC+aQNMVCTWMGucdwdc50FXtWJBBojpg
-	qTFRrUQXPk61eTygjbTX5tB4tt8mdgH2xnHIKV2Tn1jdaECk4icxcNNZ4wqMzJfpSCUEWqHU6k7
-	5XZA2oFobhIrP/acOrZEc+vowDOYkTEttH3DXR4GrP4UB5z/Kg53Sy4XR/zq9NDXvh36ZrtPDvE
-	lAYXhOO4AaKWiWzAJLiSyENjCGhyKPvOSo8qMB6MWABVNIyybiv+BMCS1bxF0RkTQgEOrv6FOAR
-	mCTynBvn7GFhl5RGfL3kvChwXy2gnd196aX/JLE0AyGtkJEcr9RntG4=
-X-Received: by 2002:a17:90a:c56:b0:3bb:7487:6387 with SMTP id 98e67ed59e1d1-3bb748763bdmr3139791a91.4.1797882755146;
-        Mon, 21 Dec 2026 11:52:35 -0800 (PST)
+        bh=AWGnhN2aJcq5EU1BWNDIynxlyBNCiFyfQa/m9LulSok=;
+        b=Wj23tD7k/8UmNtR073nvlz0R0FOq7n8ZpgIam7EdNI1XWiBYbqTRtlxogE90/vEe7G
+         FV7ujYfhR5Ix3yvbfxmy4o5ypzJiuek8DPwH8BjI6TeY/57Fg0mrVTsE56Q4w60FWK0x
+         dppMtlcEpmwFhNpmUloS0ptPZxIyEFLBXmVNnqBxL6cVCM+AbpRZuetpfbdXn5o1yxxo
+         r5yOlaJzUS9asG4RkhPYAfGl3lfHBMLWjZLLpl9WU3gM9AHITdW4VXgdNlTCziNl4JQT
+         3C6i0JqC/FKPqXhmXdozxGXH54l1MpQvFgRHAVGVLEe13ClaedFIdTTuQkPsSLWZaBOW
+         sbyg==
+X-Gm-Message-State: AB4q+uF3PNCp05dBDjgLil/Ytw88qJLT3mu+67H62NOlSaaZ/TuOvX6A
+	Dqw4LZJyijmrAYr36oaKFXFYoXokWvuubIv2y0/oAK04DzOLSsk7bWoMQgH12Q==
+X-Gm-Gg: AZFdTZcKV33IvVHrQEDpYu/MRCiGfTSV1ADG33byd0/J2pYFv9YusShV3YxH83XBDSB
+	dM4u7MOxttP6CSUatBIgPanfDFzwdz+i5InVrhFnjG/4dMmcbBD7yR8k7qUGqdwNdHrVTU+suxc
+	sjw9wWFPA6Cm/3tQ7SUpF03n7ZJmDzwFdZmulIy+rJ5Pi4By5TzSmOsNnzLlpjAri7oMuMOC5Nb
+	hrUVoqZMBrzK/brQYa6clwzfKpr77Qmmn5zzPHMKX3d1fDGKCdtlDXCGFCHXUZWO8IoDGkPHVLF
+	9AtAL7/AJHMrcCbRXqqHIrLNUt5zPC3QlEXZ5/lBQvlijKZimpqk3EhwZlY4DyMFgZs5gHwhLws
+	k7HjUZ8Yno/pfE09hJUxuOwe8r0SVrXI0JPAi/csLbVX9sP9lzaIMId2ZzZ+Sv4cyjNP/XdLkEL
+	XHkPt085MmgfSRUPkwjP4S7NEIrWP0hJlgUlFvtk1HYghZ5PseRgD7y0aOf02kV+tmo/abdWoCP
+	TmMPy8gIxhEBTuvtdoRn6JW28CwYx0Cg/JQ5c51F66jrqQhRHy2TxLb6X0XFBC96Qke/3PJzR2r
+	3ykNqHzKAh/zU0xmcKaM0PbNQiS+jtlQ0vQQxqkc2CxJNOrqwiJsPYr6
+X-Received: by 2002:a17:90b:2d90:b0:3bb:8a5a:f7dd with SMTP id 98e67ed59e1d1-3bb8a5af8ccmr2942473a91.64.1797882758901;
+        Mon, 21 Dec 2026 11:52:38 -0800 (PST)
 Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm5318741a91.4.2026.12.21.11.52.31
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm5318741a91.4.2026.12.21.11.52.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:52:34 -0800 (PST)
+        Mon, 21 Dec 2026 11:52:38 -0800 (PST)
 From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Marco Elver <elver@google.com>,
@@ -82,9 +82,9 @@ Cc: Marco Elver <elver@google.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linux-kernel@vger.kernel.org,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC 04/10] powernv/memtrace: Annotate memtrace_mutex for Clang context analysis
-Date: Tue, 22 Dec 2026 01:21:14 +0530
-Message-Id: <d125ea8609e6f56d343c8b2b6a7bc6ead4eae5d0.1797881986.git.ritesh.list@gmail.com>
+Subject: [RFC 05/10] pseries/papr-hvpipe: Check for NULL return from get_pseries_errorlog()
+Date: Tue, 22 Dec 2026 01:21:15 +0530
+Message-Id: <3e74c595f12d19b2ec805a3d50966e97d344de3c.1797881986.git.ritesh.list@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <cover.1797881986.git.ritesh.list@gmail.com>
 References: <cover.1797881986.git.ritesh.list@gmail.com>
@@ -110,84 +110,38 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add Clang context analysis annotations for memtrace_mutex. It protects
-memtrace_size, memtrace_array and memtrace_array_nr. Mark them with
-__guarded_by() and the helpers which need the mutex held with
-__must_hold().
+hvpipe_event_interrupt() gets the event log with the check-exception
+RTAS call and then looks for the hvpipe event section in it:
 
-memtrace_enable_get() reads memtrace_size without the mutex. That is
-fine as the value is only reported to the user. Mark that read with
-data_race(READ_ONCE()).
+	pseries_log = get_pseries_errorlog(elog,
+				PSERIES_ELOG_SECT_ID_HVPIPE_EVENT);
+	hvpipe_event = (struct hvpipe_event_buf *)pseries_log->data;
 
-No functional change.
+get_pseries_errorlog() can return NULL here which is then
+dereferenced in the next line. Fix it by checking for NULL and
+returning from the handler in that case.
 
+Fixes: b48b6cc8c655 ("powerpc/pseries: Enable HVPIPE event message interrupt")
 Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 ---
- arch/powerpc/platforms/powernv/memtrace.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ arch/powerpc/platforms/pseries/papr-hvpipe.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/powerpc/platforms/powernv/memtrace.c b/arch/powerpc/platforms/powernv/memtrace.c
-index c77ff3c6369c..db2e433bbabe 100644
---- a/arch/powerpc/platforms/powernv/memtrace.c
-+++ b/arch/powerpc/platforms/powernv/memtrace.c
-@@ -12,6 +12,7 @@
- #include <linux/memblock.h>
- #include <linux/init.h>
- #include <linux/moduleparam.h>
-+#include <linux/mutex.h>
- #include <linux/fs.h>
- #include <linux/debugfs.h>
- #include <linux/slab.h>
-@@ -31,11 +32,11 @@ struct memtrace_entry {
- 	char name[16];
- };
+diff --git a/arch/powerpc/platforms/pseries/papr-hvpipe.c b/arch/powerpc/platforms/pseries/papr-hvpipe.c
+index 0c40bdde45e2..08bc6ef655fc 100644
+--- a/arch/powerpc/platforms/pseries/papr-hvpipe.c
++++ b/arch/powerpc/platforms/pseries/papr-hvpipe.c
+@@ -616,6 +616,10 @@ static irqreturn_t hvpipe_event_interrupt(int irq, void *dev_id)
  
-+/* Serialises writes to "enable" and protects the state below */
- static DEFINE_MUTEX(memtrace_mutex);
--static u64 memtrace_size;
--
--static struct memtrace_entry *memtrace_array;
--static unsigned int memtrace_array_nr;
-+static u64 memtrace_size __guarded_by(&memtrace_mutex);
-+static struct memtrace_entry *memtrace_array __guarded_by(&memtrace_mutex);
-+static unsigned int memtrace_array_nr __guarded_by(&memtrace_mutex);
+ 	pseries_log = get_pseries_errorlog(elog,
+ 				PSERIES_ELOG_SECT_ID_HVPIPE_EVENT);
++	if (unlikely(!pseries_log)) {
++		pr_warn_ratelimited("No hvpipe event section in the event log\n");
++		return IRQ_HANDLED;
++	}
+ 	hvpipe_event = (struct hvpipe_event_buf *)pseries_log->data;
  
- /* Open trace files (> 0), or -1 while "enable" is reconfiguring */
- static atomic_t memtrace_users;
-@@ -147,6 +148,7 @@ static u64 memtrace_alloc_node(u32 nid, u64 size)
- }
- 
- static int memtrace_init_regions_runtime(u64 size)
-+	__must_hold(&memtrace_mutex)
- {
- 	u32 nid;
- 	u64 m;
-@@ -189,6 +191,7 @@ static int memtrace_init_regions_runtime(u64 size)
- static struct dentry *memtrace_debugfs_dir;
- 
- static int memtrace_init_debugfs(void)
-+	__must_hold(&memtrace_mutex)
- {
- 	int ret = 0;
- 	int i;
-@@ -242,6 +245,7 @@ static int memtrace_free(int nid, u64 start, u64 size)
-  * them back to the kernel.
-  */
- static int memtrace_free_regions(void)
-+	__must_hold(&memtrace_mutex)
- {
- 	int i, ret = 0;
- 	struct memtrace_entry *ent;
-@@ -335,7 +339,8 @@ static int memtrace_enable_set(void *data, u64 val)
- 
- static int memtrace_enable_get(void *data, u64 *val)
- {
--	*val = memtrace_size;
-+	/* Lockless on purpose, the value is only reported to the user */
-+	*val = data_race(READ_ONCE(memtrace_size));
- 	return 0;
- }
- 
+ 	/*
 -- 
 2.39.5
 
