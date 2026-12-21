@@ -2,64 +2,71 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568B7606A68F
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C44660A382A
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql67WQPJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtPwh2LwSz3bcy;
-	Tue, 22 Dec 2026 04:13:24 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873204;
-	cv=none; b=E2mSzG1au5GlXbfVGk1wqSwNj4XTTAtPIN4hcZC0mzfKGsqPKQYaXXver5Qob44GlSTQsxhf7wNAU+d01BFrhE62KohSC/CRGs5DY1OLFQ8jZSw7P0o2s4oiid2e3dlIe/Yyb2rVz6g3n0xihUWJIxEIOL9jfaMWUF6y21cdfAjVjULkcmqr82noomweEuApjwlywQNEFiS8NGJK3XBSEuY3pDYJUZHTlxwvwXGRgOBHwf8IMO9qbEQiutkcfP+UmL+1D2/rga/pf8DahetA3TkZxtDl4CrpxQ5fQ/dtAcfJUajbVElVB6dgaDIqIZ1Gida5mq5UQvPgxnBnxdY0sQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtPyL28x9z3bcy;
+	Tue, 22 Dec 2026 04:14:50 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873290;
+	cv=none; b=aTRPsnCCB1neRhWfmhinthJZ4PZ8oMZ3YE6T9GkBp/yqjrdzuOmCVuy0JOPE3WD/ndRs1arNRBByi9P1sY9mXIyZY8oYSx68uZ+VW3QsAxLFuPAxlQ1ZwM7PPgis6FRkUAj2AyVzDzrIlfQCxJrdzYctNc3SF9X1us4aohdIvkgKCZCC/F++M3Q5CMorAVs4dab/SMA2Jw7uSQ3Pwly3bp+Z2RLEUZNVQIXCwsavX2jP8/kN8aZMJt6mBiRd2Xzb/Qdj99IWdBwF5XeQa5cY8GiUkvYqDTt4Zv/6jVTN5WvaSMY2zTQLVfnX1tOH7onNVYiWA88/kPTlAx+ty6nrZQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797873204; c=relaxed/relaxed;
-	bh=XeOyuzRcINyEUARTefjGTwpH25+QcNusslSaopdUChM=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=CTRNb3rMMka9F0gRKdJsYRTCZUIaFbBPlRQcDexBgx12z8mJt41/W9S7yCD8YR5DqChzhwnH/h5pSBp0zXAWAMN0lqqqGj1FEJLpkTTSCmwAhAwqzLc9c6sH4emCU327tUpKUkaddiEhdkF4WUmJKInowX5FyqVfe0OjG/ghqRWslX9XzU9A6SGWw3luqq/CzRpVo2Osy4nsW0jJtXpoNgC0BWYsjivNVkV2k1xUsTWczoS5BOG9RGrMJ/z9tdkCaD2tuV+5Dl5q4vTZfcsoRhqE1lqQtF8ZCWtTkgsaIevDywkgfHoGt51JnKctgG0P/MqSqTF46ZEy3VgxB2F1jQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql67WQPJ; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797873290; c=relaxed/relaxed;
+	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=ech/8GswC0K3MFJDO+L01Ri7MjRqUcOOzscnJ0Q6eC7+mwmLgyrQlXrzlDhoTMaGihS+oSPkbLnas3SKJQ1SpNc/kgaXLZFc7eT2F3+1am7kPkKqZMfGUYaszTztrkSzs9ZImFl/xmnt85gGcWmzGBhpsKdo22FklTeAfgKsLSVP5taz9SvO8rGTB5WpFnEcALbiuCwPQds2TBMrTQ+2INRGKV5O12zJVl//HwvrV3irU5KDLPqw1/kz8blf6AIxjjR+nZpbZG8Evgvg2r0O1HjHNxLA5qAFZ+hABrqBwUGC27DGGwhUHma0yaZDug+Ucso3YOF5CSR6ex8fTZbJMA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql67WQPJ;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtPwf42j9z3bbx
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:13:22 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtPyJ6ts3z3bbx
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:14:48 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 952BB6219A;
-	Mon, 21 Dec 2026 17:13:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1021E1F000D9;
-	Mon, 21 Dec 2026 17:13:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 90A0E40129;
+	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
+	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873199;
-	bh=XeOyuzRcINyEUARTefjGTwpH25+QcNusslSaopdUChM=;
-	h=From:To:Cc:Subject:Date;
-	b=Ql67WQPJuVwGdXWftXVD3MX8wwdRplN8B7tiBW6Hnd3sZwqyyvwsDJYjfqIYcxlwt
-	 4ZG/eRY9R2LozP+OA/mksqPb/LGUvl8ysA9T9UZbIUzE+FHyFzx+mO6hz/is8YEL+/
-	 2Ondw1XiWNWcEJvCT8x/stRPQEEROJqTvFkHS8/PIIpyJgG+SbVr0KALaFz02AbVqX
-	 NTWeRGfrjQubFDTg8prHYHZTwd0Iay0g05Oxxdvyli+6Th+vs3xhDWQ+/OiiyqwtLc
-	 CFKoaM3/+c/MJCGOizq6JJK4I6e9WZq+YV+EApYZyMtPyc12dhBH7xfGAaURVMdd06
-	 9OA+sHbZz/8cg==
+	s=k20260515; t=1797873286;
+	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
+	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
+	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
+	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
+	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
+	 RIXCiDIarLUyw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	qiang.zhao@nxp.com,
-	leoyang.li@nxp.com,
+	Xiubo.Lee@gmail.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	shawnguo@kernel.org,
+	alsa-devel@alsa-project.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] soc: fsl: qe: drop GPIOD_FLAGS_BIT_NONEXCLUSIVE
-Date: Mon, 21 Dec 2026 11:48:36 -0500
-Message-ID: <20261221171316.1184659-1-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in hw_free
+Date: Mon, 21 Dec 2026 11:49:23 -0500
+Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -85,410 +92,353 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 31d42d67c6eb66efc058069f426d69abb48ec0dd ]
+[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
 
-The GPIOD_FLAGS_BIT_NONEXCLUSIVE flag for gpiod_get() is deprecated. For
-actually shared GPIOs, it should be replaced by using the functionality
-provided by gpio-shared-proxy. The Freescale QUICC Engine GPIO driver
-uses it as a workaround to access the GPIO descriptor already requested
-by the caller of qe_pin_request() in order to access the private GPIO
-chip data.
+imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
+and returns, while the DAI hw_free() synchronously gates the audio
+clock. The two can then run concurrently, and this concurrent access to
+the shared audio clock path can cause a stop failure or even hang the
+system.
 
-As the existing comment itself states, the user already requested this
-GPIO and the only user in tree is the FHCI USB driver which does in fact
-request it, we can safely modify the function to take the *exclusive*
-GPIO descriptor as argument and stop using the deprecated flag.
+Flush the workqueue in a new component hw_free(), which runs before the
+DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
+CLOSE stays the last message.
 
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com
-Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `31d42d67c6eb` to the checked-out v7.3.6 tree, retaining the
-existing null-chip check.** FHCI acquires three GPIO lines that it later
-drives during USB port reset. On this tree, QE’s second, nonexclusive
-lookup returns the same descriptors without acquiring another reference.
-QE then calls `gpiod_put()`, releasing FHCI’s reservations while the
-driver still uses them. Managed cleanup later puts each descriptor
-again. Passing the descriptors directly fixes that ownership error.
-[FHCI probe](/home/sasha/linux-cve/drivers/usb/host/fhci-hcd.c:624) ·
-[QE lookup and release](/home/sasha/linux-
-cve/drivers/soc/fsl/qe/gpio.c:224) · [gpiolib busy
-path](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:4863)
+**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
+adjustment: add the component `.hw_free` flush and retain the existing
+flush in `.close`.** The first flush orders an already-queued TERMINATE
+before the DAI releases the audio master clock. The second covers work
+queued between hardware free and close. Both the upstream patch and this
+11-line adjustment compiled for arm64. Hardware behavior was not tested.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `soc: fsl: qe`. Action `drop`. The stated
-intent is to remove `GPIOD_FLAGS_BIT_NONEXCLUSIVE` from QE pin lookup. |
-| 1.2 Tags | `Signed-off-by: Bartosz Golaszewski
-<bartosz.golaszewski@oss.qualcomm.com>` · `Acked-by: Greg Kroah-Hartman
-<gregkh@linuxfoundation.org>` · `Signed-off-by: Christophe Leroy (CS
-GROUP) <chleroy@kernel.org>` · [`Link:` original
-submission](https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-
-nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com). These are all four
-trailers. |
-| 1.3 Body | The author explains that FHCI already owns the GPIO and QE
-only needs the controller and pin offset. The message gives no affected
-version, runtime symptom, crash trace, or reproduction. |
-| 1.4 Hidden fix | The diff removes a `gpiod_put()` for which the busy-
-line lookup acquired no reference. That is a concrete lifetime fix
-independent of the flag’s deprecation. |
+| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
+finish pending RPMsg stop work before releasing the stream’s clock. |
+| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
+<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
+<broonie@kernel.org>` · `Link:` [original
+submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
+concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
+There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
+Cc. |
+| 1.3 | The author describes an asynchronous TERMINATE overlapping
+synchronous clock gating. The reported possible symptoms are a failed
+stream stop and a system hang. The message gives no affected version,
+board, trace, reproduction, or failure frequency. |
+| 1.4 | This is an explicit synchronization fix. “Flush” changes which
+operation must finish before another can start. |
 
-### Phase 2 — Diff analysis
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/soc/fsl/qe/gpio.c` **+7/−22**,
-`drivers/usb/host/fhci-hcd.c` **+1/−1**, `include/soc/fsl/qe/qe.h`
-**+4/−2**. Total **+12/−25**. One exported helper, its sole in-tree
-caller, and its declaration and stub change together. |
-| 2.2 Hunks | In QE, `qe_pin_request()` takes a descriptor instead of an
-index, removes the second get/put pair, and derives the same chip-
-relative offset from the borrowed descriptor. In FHCI, the probe passes
-`fhci->gpiods[j]`. The header forward-declares `struct gpio_desc` and
-updates both signatures. The disabled-config stub still returns
-`-ENOSYS`. |
-| 2.3 Mechanism | An already-requested line makes
-`gpiod_request_commit()` return `-EBUSY`. `gpiod_request()` takes a
-GPIO-device reference only on success. The nonexclusive fallback returns
-the descriptor anyway. QE’s put clears the requested bit and drops the
-GPIO-device reference. FHCI’s registered devres action subsequently
-calls `gpiod_put()` again on teardown. [Request and free
-paths](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:2595) · [Managed
-release](/home/sasha/linux-cve/drivers/gpio/gpiolib-devres.c:22) |
-| 2.4 Quality and risk | Borrowing is correct for all three pins. One
-detail merits a backport adjustment. The original guard tests `gc`. The
-candidate tests `gdev`, then passes `gc` unchecked to
-`gpiochip_get_data()`, which dereferences it. Gpiolib can clear
-`gdev->chip` during provider removal. Retaining the `!gc` check
-preserves the existing `-ENODEV` path. Concurrent provider removal
-during FHCI probe was not established. [Chip
-accessor](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:337) ·
-[Dereference](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:1123) ·
-[Provider removal](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:1432) |
-
-### Phase 3 — Git history
+## Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `66310b5a0fc1` introduced the nonexclusive lookup and
-immediate put. It first appeared in the v6.2 development cycle and is an
-ancestor of this HEAD. Blame attributes FHCI’s prior managed acquisition
-to `a4efdb8a423b`. |
-| 3.2 Introducing change | The candidate has no `Fixes:` trailer.
-Inspection of the blame-identified commit showed that it worked around
-an earlier exclusive second request that failed because FHCI had already
-reserved the pins. |
-| 3.3 File history | Recent local changes include QE GPIO interrupt
-support and `get_direction()`. Neither changes descriptor ownership. The
-upstream parent also has `5af2ccc8ec74`, a sparse-warning fix affecting
-saved registers. The candidate applies without it. |
-| 3.4 Author | `MAINTAINERS` lists Bartosz Golaszewski as a GPIO
-maintainer. His earlier QE changes include `52ccf19527fd` and
-`12702f0c3834`, both GPIO callback conversions. |
-| 3.5 Prerequisites | The descriptor array and both GPIO accessors are
-present locally. The change is standalone. No shared-proxy driver or
-prerequisite cherry-pick is needed. |
+| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
+adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
+updates the `imx_rpmsg_soc_component` callback table. |
+| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
+`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
+flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
+callback. The affected path is PCM teardown. |
+| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
+returns. The worker sends the command and waits for a reply or an error.
+In the local tree, the DAI can call `clk_disable_unprepare()` before
+that worker finishes. ASoC invokes component hardware free before DAI
+hardware free, so the new flush closes this window for queued TERMINATE
+work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
+cve/sound/soc/fsl/fsl_rpmsg.c:86) |
+| 2.4 | The new callback is small and uses a sleepable teardown path.
+Removing the close-time flush weakens a separate ordering guarantee. A
+flush covers work queued by the time it starts. The low-power audio
+timer can enqueue a notification later. Retaining the close flush
+preserves the existing wait for work already queued when close begins.
+[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
+[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:200) · [Existing close path](/home/sasha/linux-
+cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
 
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`-a` found one revision, v1. In the four-message thread, Christophe
-Leroy requested Greg Kroah-Hartman’s acknowledgment for the USB change,
-and Greg supplied it. The thread contains no objection, revision
-request, or stable nomination. [Original
-thread](https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-
-nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the QE, USB, and GPIO
-maintainers were addressed, along with linuxppc-dev, linux-arm-kernel,
-linux-kernel, linux-usb, and linux-gpio. Greg supplied the explicit
-acknowledgment. [Review exchange](https://lists.openwall.net/linux-
-kernel/2026/09/08/1398) |
-| 4.3 Bug report | The linked thread is the patch submission. It
-contains no field report, sanitizer finding, hardware test result, or
-count of affected users. |
-| 4.4 Series | The submission was one patch. The archived acknowledgment
-identifies it as `[1/1]`. [Archived
-discussion](https://patchew.org/linux/20260908-usb-fhci-drop-gpio-
-nonexclusive-v1-1-8e405dc67874%40oss.qualcomm.com/) |
-| 4.5 Stable history | Targeted searches did not establish a separate
-stable discussion. Direct stable-archive queries returned errors, so the
-existence of discussion elsewhere remains **unverified**. |
-
-### Phase 5 — Code semantics
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The changed implementations are `qe_pin_request()` and
-`of_fhci_probe()`, plus the config-disabled inline stub for
-`qe_pin_request()`. |
-| 5.2 Callers | A tree-wide C/header symbol search found exactly one
-call to `qe_pin_request()`, in `of_fhci_probe()`. The platform driver
-registers that function as its probe callback. [Driver
-registration](/home/sasha/linux-cve/drivers/usb/host/fhci-hcd.c:779) |
-| 5.3 Callees | FHCI requests the descriptors with
-`devm_gpiod_get_index()`. QE allocates a `qe_pin`, obtains chip-private
-data, computes the offset, and verifies the controller’s firmware
-compatibility. `qe_pin_free()` frees only that wrapper. [QE
-helper](/home/sasha/linux-cve/drivers/soc/fsl/qe/gpio.c:205) · [Wrapper
-cleanup](/home/sasha/linux-cve/drivers/soc/fsl/qe/gpio.c:269) |
-| 5.4 Reachability | Platform probe reaches the faulty put before host
-registration. Later, the USB root-hub port-reset path drives those same
-three descriptors. The enum order and the MPC836x RDK device tree both
-identify them as USBOE, USBTP, and USBTN. [Pin
-ordering](/home/sasha/linux-cve/drivers/usb/host/fhci.h:223) · [Port
-reset](/home/sasha/linux-cve/drivers/usb/host/fhci-hub.c:127) · [Board
-wiring](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc836x_rdk.dts:231)
+| 3.1 | Blame attributes both the queued TERMINATE and the close-time
+flush to `3c00eceb2a539`, which introduced the PCM driver.
+`b73d9e6225e86` introduced the DAI clock release. Both first appear in
+the **v5.13** release cycle and are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
+ancestry independently establish the origin of both sides of the race. |
+| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
+skipped during open rollback. It leaves TERMINATE ordering untouched.
+Compared with the candidate’s parent, the local driver differs only by
+six lines of explanatory comment in `.open`. |
+| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
+history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
+`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
+maintainer and authored both original driver commits. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
+| 3.5 | The callback slot, ordered workqueue, flush API, and required
+ASoC callback ordering all exist locally. No prerequisite change was
+identified. |
+
+## Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
+**v1**, submitted October 19, 2026. The five-message thread contains two
+human reviews, an automated review, and Mark Brown’s application notice.
+The automated review raised the timer issue and a separate concern about
+stop transitions that bypass `.hw_free`. No human NAK or stable
+nomination appeared in the thread. [Submission and
+thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
+concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
+review](https://lore.kernel.org/linux-sound/sashiko-
+outbox-176736@kernel.org/) |
+| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
+Liam Girdwood, and Mark Brown received the patch, along with the sound,
+PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
+each supplied a `Reviewed-by` reply. |
+| 4.3 | The `Link:` leads to the patch submission. The thread and
+archive searches yielded no separate incident report, hardware test
+result, or affected-user count. |
+| 4.4 | The submission is a standalone **1/1** patch. The nearby
+rollback fix is separate. No companion patch was identified in the
+series or the author search. |
+| 4.5 | The stable archive returned “No results found” for both the
+patch subject and the TERMINATE/clock query. This establishes the result
+of those searches only. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
+the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
+component registration. |
+| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
+during hardware cleanup, including eligible rollback paths.
+`snd_soc_component_close()` dispatches the close callback. Both are
+reached through ASoC’s PCM operations. [Hardware-free
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
+| 5.3 | The new callback drains the device’s ordered queue, which serves
+playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
+Command sends wait for a response with a timeout. The flush therefore
+guarantees completion of the host worker, including its error path. A
+timeout leaves successful remote termination unconfirmed.
+[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
+[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:53) |
+| 5.4 | An ordinary PCM release can reach the race.
+`snd_pcm_release_substream()` drops the stream, runs hardware free for a
+configured stream, then calls close. A running stream’s STOP reaches
+`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
+free without receiving STOP. Low-power playback can arm its timer while
+prepared, so a later timer enqueue is a concrete reason to preserve the
+close barrier. [PCM release](/home/sasha/linux-
+cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
+cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
+free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
+scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
+| 5.5 | The generic DMAengine PCM code provides a comparable
+`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
+component has no such callback. Reconfiguration can invoke
+`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
+scope of the second review concern. That path is separate from the DAI
+hardware-free race under decision. [PCM
+reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
+[DMAengine synchronization](/home/sasha/linux-
+cve/sound/core/pcm_dmaengine.c:333) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+This checkout has the queued TERMINATE, the close-only flush, and the
+DAI MCLK release. |
+| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
+Two hunks needed six-line offsets due to the comment difference. The
+exact patch and the version retaining the close flush both compiled for
+arm64 with the RPMsg audio drivers enabled. |
+| 6.3 | Local source and path-limited history show no equivalent
+ordering fix. The rollback correction in this tree does not drain the
+queue before clock release. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, by the requested classification. This is the
+NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
+machine despite the driver-specific exposure. |
+| 7.2 | The subsystem is actively maintained. The latest 20 local
+`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
+clock fixes. The specific teardown ordering dates to the original
+drivers. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is platform- and configuration-specific. It concerns
+playback or capture using the i.MX RPMsg PCM component and an MCLK
+managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
+cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
+handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
+| 8.2 | The trigger is normal stream teardown while TERMINATE remains
+outstanding. A process with permission to use the PCM device can reach
+it through ordinary audio operations. Failure depends on timing. Its
+frequency is unknown. |
+| 8.3 | **CRITICAL potential severity.** The author reports that the
+overlap can hang the system or cause stop failure. The host-side
+ordering defect is verified in source. No board-level hang was
+independently verified. |
+| 8.4 | **High benefit on affected hardware, low implementation risk
+with the close flush retained.** Hardware free can now wait for work
+from either stream, including a command timeout. The adjustment
+preserves the old close barrier at a cost of 11 added lines and no
+deletions. It does not establish that the timer itself is quiescent. |
+
+## Phase 9 — Stable decision
+
+**9.1 Record:** The strongest evidence for backporting is the verified
+ordering defect on ordinary stream teardown, the author’s stated hang
+consequence, two human reviews, clean application, and successful arm64
+compilation. The strongest evidence against a verbatim pick is the
+removal of a close-time wait that still has a reachable producer of new
+work. Hardware failure frequency, firmware behavior on timeout, and
+hardware validation remain unresolved.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **FAIL for the full upstream claim**
+| The TERMINATE ordering is verified and both forms compile. A timer can
+enqueue after the early flush, so the claim that CLOSE always stays last
+is too strong. No runtime test was documented or performed here. |
+| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
+the host to release MCLK while the stop worker is outstanding. |
+| 3. Important issue | **PASS** | Failed audio stop and a possible
+system hang are the stated consequences of that ordering. |
+| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
+or +11/−0 with the existing close flush retained. |
+| 5. No new feature or API | **PASS** | Uses an existing component
+callback and workqueue API. |
+| 6. Applies to this tree | **PASS** | Dry application and arm64 object
+builds succeeded. |
+
+**9.3 Record:** No exception category applies. This qualifies on the
+technical merit of a runtime synchronization fix.
+
+**9.4 Record:** Take the callback addition and its registration. Keep
+the three lines in `.close` that the upstream diff deletes. This fixes
+the verified TERMINATE/MCLK race while preserving the protection v7.3.6
+already gives work queued before close.
+
+## Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject and blob IDs to
+`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
+trailers with `git log` and `git show`. |
+| 2 | Inspected all three hunks and `--numstat`. Read the local queue
+producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
+clock operations, and `__flush_workqueue()` semantics. |
+| 3 | Ran targeted blame on both driver files. Inspected both
+originating commits and checked ancestry against the release boundary
+and `HEAD`. Reviewed path-limited driver history, author history,
+function-name searches, and the diff against the candidate parent. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
+messages. Initial direct web requests failed, and some uncached `b4`
+requests returned HTTP 503. Successful cached-thread retries recovered
+the revisions and recipients. Public-inbox mailbox searches verified the
+broader subject, related-patch, and stable-list results. |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
+writes, timer enqueue, worker execution, and RPMsg reply completion.
+Checked `timer_delete()` semantics and the generic DMAengine comparison.
 |
-| 5.5 Similar patterns | The nearby Freescale SoC and USB host sources
-contain no second use of the flag. Gpiolib’s managed helper explicitly
-avoids registering duplicate release actions for repeated managed
-nonexclusive gets. QE uses an unmanaged second get, so that safeguard
-does not cover it. [Managed acquisition](/home/sasha/linux-
-cve/drivers/gpio/gpiolib-devres.c:94) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Checked-out tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The Makefile agrees. Both the second lookup and its
-matching source-level `gpiod_put()` are present in this checkout. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed for all
-three files. The two QE hunks were offset by five lines. Both changed
-objects cross-compiled for 32-bit PowerPC from a temporary copy of this
-HEAD. The variant retaining the chip guard also compiled. |
-| 6.3 Equivalent fixes | Local source inspection and path-limited
-history found no equivalent ownership fix. The current `gpiod_free()`
-calls `gpio_device_put()` even when the requested bit was already clear,
-which makes the later managed put significant on this tree. [Local free
-implementation](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:2700) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** The affected path is the Freescale
-QUICC Engine GPIO interface used by the FHCI USB host controller.
-`USB_FHCI_HCD` depends on PowerPC, `QE_GPIO`, and `QUICC_ENGINE`. [FHCI
-Kconfig](/home/sasha/linux-cve/drivers/usb/host/Kconfig:611) |
-| 7.2 Activity | The local QE history shows active maintenance,
-including GPIO direction and IRQ support and interrupt-controller fixes.
-Blame independently establishes that the ownership error predates those
-changes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of matching PowerPC boards with FHCI
-enabled. The MPC836x RDK is a concrete in-tree example. The optional
-speed and power GPIOs lie outside the three-pin loop. |
-| 8.2 Trigger | Every FHCI probe that reaches and completes the three QE
-pin requests releases all three reservations prematurely. No timing race
-or userspace action is required. A direct unprivileged probe trigger was
-not established. |
-| 8.3 Severity | **HIGH on affected systems.** FHCI continues using
-lines that gpiolib now considers available to another consumer. On
-unbind or a later probe failure, devres drops a GPIO-device reference
-again for each affected line. The ownership loss and reference imbalance
-follow directly from the code. A resulting crash on hardware is
-unverified. |
-| 8.4 Trade-off | High benefit for the affected driver and low in-tree
-backport risk with the guard retained. The exported helper’s argument
-type changes, so an external caller using the old index signature would
-need an update. The sole in-tree caller is updated in the same patch. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The decisive evidence is the unmatched reference release
-on the normal probe path, followed by continued use and managed cleanup.
-The fix applies cleanly, builds for the target architecture, and has the
-USB maintainer’s acknowledgment. The limitations are the exported
-signature change, the moved null check, and the absence of a verified
-hardware run.
-
-**9.2 Record:** The six stable criteria assess as follows. [Local stable
+| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
+history, and clean patch application. Built the exact candidate’s PCM
+and DAI objects for arm64, then rebuilt the PCM object with the close
+flush retained. Disassembly confirmed the expected flush calls in each
+version. The tracked driver file was unchanged. |
+| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Checked PCM device entry points, stream states, MCLK ownership,
+shared queue use, and response timeout handling. **Unverified:**
+hardware reproduction, frequency, affected-user count, and runtime
+behavior of either build. No sound or RPMsg device was exposed in this
+environment. |
+| 9 | Compared the findings with the checkout’s [stable kernel
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-| Criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS for the ownership fix with
-the chip guard retained.** The get/put accounting was traced and both
-variants were cross-compiled. Hardware behavior was not tested. |
-| 2. Fixes a real user-affecting bug | **PASS.** Probe releases three
-GPIOs the USB controller continues to drive. |
-| 3. Important issue | **PASS.** The checked-out tree loses exclusive
-ownership and drops excess GPIO-device references during cleanup. |
-| 4. Small and contained | **PASS.** 12 additions, 25 deletions, 89 hunk
-lines including context, across the helper, caller, and header. |
-| 5. No new feature or API | **PASS.** It changes an existing in-kernel
-function signature and adds no userspace interface or feature. |
-| 6. Applies locally | **PASS.** Clean apply check and successful
-PowerPC object builds. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-ownership fix.
-
-**9.4 Record:** Backport the descriptor handoff to v7.3.6 and preserve
-the existing `-ENODEV` handling for a null GPIO chip.
-
-### Verification
-
-- **Phase 1.** Located the commit by exact subject and affected path on
-  `origin/master`. `git show` confirmed the body and all four trailers.
-- **Phase 2.** Inspected each diff hunk and `--numstat`. Read the local
-  request, busy-fallback, free, device-reference, chip-accessor, and
-  devres implementations.
-- **Phase 3.** Blamed all three affected files, inspected
-  `66310b5a0fc1`, and checked ancestry against v6.1, v6.2-rc1, v6.2, and
-  HEAD. Reviewed path-limited file, author, function, and later history.
-  Checked maintainer roles in `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
-  recovered messages. Direct web and stable-archive queries failed or
-  returned no independently verifiable stable discussion. The recovered
-  mbox verified the original review.
-- **Phase 5.** Used `git grep` and direct source inspection because
-  semcode was unavailable. Checked the platform callback, GPIO and pin
-  enums, port-reset calls, board wiring, managed cleanup, and nearby
-  uses of the flag.
-- **Phase 6.** Checked the tag, Makefile, HEAD, ancestry, parent diff,
-  and clean patch application. After supplying missing build inputs in
-  the temporary source copy, built `gpio.o` and `fhci-hcd.o` with Clang
-  21 and `CONFIG_USB_FHCI_HCD=y`. `file` confirmed 32-bit big-endian
-  PowerPC objects, and `llvm-nm` confirmed the expected helper
-  references. Rebuilt with the chip guard restored. The checkout’s three
-  tracked files stayed clean.
-- **Phases 7–9.** Checked Kconfig and the last 20 QE subsystem commits.
-  Traced the probe, port-reset, failed-probe, and unbind paths. Compared
-  the verified scope and impact against the local stable rules. Hardware
-  outcomes, installed population, and a separate stable-list discussion
-  remain **unverified** and do not determine the decision.
+rules.rst:9). Independently counted both diff variants and confirmed
+that retaining the close flush changes the backport to +11/−0. |
 
 **YES**
 
- drivers/soc/fsl/qe/gpio.c   | 29 +++++++----------------------
- drivers/usb/host/fhci-hcd.c |  2 +-
- include/soc/fsl/qe/qe.h     |  6 ++++--
- 3 files changed, 12 insertions(+), 25 deletions(-)
+ sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/soc/fsl/qe/gpio.c b/drivers/soc/fsl/qe/gpio.c
-index 5cd59cfbf22fa..5a3a1d5df669b 100644
---- a/drivers/soc/fsl/qe/gpio.c
-+++ b/drivers/soc/fsl/qe/gpio.c
-@@ -196,18 +196,17 @@ struct qe_pin {
- /**
-  * qe_pin_request - Request a QE pin
-  * @dev:	device to get the pin from
-- * @index:	index of the pin in the device tree
-+ * @gpiod:	GPIO descriptor associated with this pin
-  * Context:	non-atomic
-  *
-  * This function return qe_pin so that you could use it with the rest of
-  * the QE Pin Multiplexing API.
-  */
--struct qe_pin *qe_pin_request(struct device *dev, int index)
-+struct qe_pin *qe_pin_request(struct device *dev, struct gpio_desc *gpiod)
- {
-+	struct gpio_device *gdev;
- 	struct qe_pin *qe_pin;
- 	struct gpio_chip *gc;
--	struct gpio_desc *gpiod;
--	int gpio_num;
- 	int err;
- 
- 	qe_pin = kzalloc_obj(*qe_pin);
-@@ -216,34 +215,20 @@ struct qe_pin *qe_pin_request(struct device *dev, int index)
- 		return ERR_PTR(-ENOMEM);
- 	}
- 
--	/*
--	 * Request gpio as nonexclusive as it was likely reserved by the
--	 * caller, and we are not planning on controlling it, we only need
--	 * the descriptor to the to the gpio chip structure.
--	 */
--	gpiod = gpiod_get_index(dev, NULL, index,
--			        GPIOD_ASIS | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
--	err = PTR_ERR_OR_ZERO(gpiod);
--	if (err)
--		goto err0;
--
--	gc = gpiod_to_chip(gpiod);
--	gpio_num = desc_to_gpio(gpiod);
--	/* We no longer need this descriptor */
--	gpiod_put(gpiod);
--
--	if (WARN_ON(!gc)) {
-+	gdev = gpiod_to_gpio_device(gpiod);
-+	if (WARN_ON(!gdev)) {
- 		err = -ENODEV;
- 		goto err0;
- 	}
- 
-+	gc = gpio_device_get_chip(gdev);
- 	qe_pin->controller = gpiochip_get_data(gc);
- 	/*
- 	 * FIXME: this gets the local offset on the gpio_chip so that the driver
- 	 * can manipulate pin control settings through its custom API. The real
- 	 * solution is to create a real pin control driver for this.
- 	 */
--	qe_pin->num = gpio_num - gc->base;
-+	qe_pin->num = desc_to_gpio(gpiod) - gc->base;
- 
- 	if (!fwnode_device_is_compatible(gc->fwnode, "fsl,mpc8323-qe-pario-bank")) {
- 		dev_dbg(dev, "%s: tried to get a non-qe pin\n", __func__);
-diff --git a/drivers/usb/host/fhci-hcd.c b/drivers/usb/host/fhci-hcd.c
-index 71e785f445a30..d572f0c1dffaf 100644
---- a/drivers/usb/host/fhci-hcd.c
-+++ b/drivers/usb/host/fhci-hcd.c
-@@ -643,7 +643,7 @@ static int of_fhci_probe(struct platform_device *ofdev)
- 	}
- 
- 	for (j = 0; j < NUM_PINS; j++) {
--		fhci->pins[j] = qe_pin_request(dev, j);
-+		fhci->pins[j] = qe_pin_request(dev, fhci->gpiods[j]);
- 		if (IS_ERR(fhci->pins[j])) {
- 			ret = PTR_ERR(fhci->pins[j]);
- 			dev_err(dev, "can't get pin %d: %d\n", j, ret);
-diff --git a/include/soc/fsl/qe/qe.h b/include/soc/fsl/qe/qe.h
-index 8f967d15e4797..7f0e4165c3b0c 100644
---- a/include/soc/fsl/qe/qe.h
-+++ b/include/soc/fsl/qe/qe.h
-@@ -24,6 +24,7 @@
- #include <linux/types.h>
- 
- struct device;
-+struct gpio_desc;
- 
- #define QE_NUM_OF_SNUM	256	/* There are 256 serial number in QE */
- #define QE_NUM_OF_BRGS	16
-@@ -193,12 +194,13 @@ static inline int par_io_data_set(u8 port, u8 pin, u8 val) { return -ENOSYS; }
-  */
- struct qe_pin;
- #ifdef CONFIG_QE_GPIO
--extern struct qe_pin *qe_pin_request(struct device *dev, int index);
-+extern struct qe_pin *qe_pin_request(struct device *dev, struct gpio_desc *gpiod);
- extern void qe_pin_free(struct qe_pin *qe_pin);
- extern void qe_pin_set_gpio(struct qe_pin *qe_pin);
- extern void qe_pin_set_dedicated(struct qe_pin *pin);
- #else
--static inline struct qe_pin *qe_pin_request(struct device *dev, int index)
-+static inline struct qe_pin *
-+qe_pin_request(struct device *dev, struct gpio_desc *gpiod)
- {
- 	return ERR_PTR(-ENOSYS);
+diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
+index 30e75fee51757..54bc9e29fd88e 100644
+--- a/sound/soc/fsl/imx-pcm-rpmsg.c
++++ b/sound/soc/fsl/imx-pcm-rpmsg.c
+@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
+ 	return 0;
  }
+ 
++static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
++				 struct snd_pcm_substream *substream)
++{
++	struct rpmsg_info *info = dev_get_drvdata(component->dev);
++
++	flush_workqueue(info->rpmsg_wq);
++
++	return 0;
++}
++
+ static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
+ 					       struct snd_pcm_substream *substream)
+ {
+@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
+ 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
+ 	struct rpmsg_msg *msg;
+ 
+-	/* Flush work in workqueue to make TX_CLOSE is the last message */
+-	flush_workqueue(info->rpmsg_wq);
+-
+ 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+ 		msg = &info->msg[TX_CLOSE];
+ 		msg->s_msg.header.cmd = TX_CLOSE;
+@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
+ 	.open		= imx_rpmsg_pcm_open,
+ 	.close		= imx_rpmsg_pcm_close,
+ 	.hw_params	= imx_rpmsg_pcm_hw_params,
++	.hw_free	= imx_rpmsg_pcm_hw_free,
+ 	.trigger	= imx_rpmsg_pcm_trigger,
+ 	.pointer	= imx_rpmsg_pcm_pointer,
+ 	.ack		= imx_rpmsg_pcm_ack,
 -- 
 2.53.0
 
