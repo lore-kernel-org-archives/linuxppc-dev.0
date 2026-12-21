@@ -2,63 +2,59 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D65607FD73
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4452160B56EC
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at07KYOA
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQRk6zyFz3c2G;
-	Tue, 22 Dec 2026 04:36:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874610;
-	cv=none; b=YU8padt72hEXVWCQQSJP8EKhPkKxaWtKZb/R0ln0N+mNg0nojpc/FXSXMhFidbhQWTVvLryeBHu7ySdLugpr4vng66K2CBVsk4YnCiCbMpG6utHx4+/XP+rzBWF6RxMElN16ASZu6z7LMOwRGGiPG9UeGVTQI8pzi/sphLHTgyyjf9Cx4YchBC2yOyPmEf9dmdhJOg7kAkGtUV7ABsuXKqfqkilaS0m7qQMfhjercuw/SQRCXMkb9qEREkeyyUJthZHBRM+GYYKmINoF3kg39/vhZj4kiBE5ipWbAgWQpul9tsTDMCDn3kaUMj5doM0N38VJysDIRydffTOphmBvHw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQT901VMz3c2W;
+	Tue, 22 Dec 2026 04:38:05 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874684;
+	cv=none; b=jKyxKI6VftS5iPqEdD+W2UjjAI6oURccJaTzBnc/TE8Kb6R5VKT8qPU1OcKWm9lYJpDxEdtT36XCxaGZpv9mGmK0c0cZvoiekzXR5c+2/MuVSBjIvRTzRAtWi0veov+2EGpNUAEkojSl1FE9qNkBrSRX35/Z+Nwf2h33WpIaZUkj+1I6CNnASGlpv7MseSlZjHLegFxjjP+MrBia/gVxzzvabfNSfVVO4jafwPx0Rk9H3LRNm/Oi0Ly3zeb25HAme4DkaPoa4hcS1LbxhpsDnqSCcKO72iSJNJZ0A5MulYsDWX4Il3EEVLeugVOJrfywXHbvcQN8VxvcRTHR6l8OJg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797874610; c=relaxed/relaxed;
-	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
+	t=1797874684; c=relaxed/relaxed;
+	bh=u1huJZsWSfEbjC74lXOttKIm4HCPUhgBbtzSCXwfVlw=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=NEO1AW3vWUWL5fdGt7Kzb1A37ULi+iE5G720eI8PVSemNR5zt173Ur3uczUus78ksjxCpZH7cCKh4r0IlX+wxcKJpPbSaq0o4tfZEeU6OTYi4ZRO3xJM4ceseQHvYBjbCYKNk9LYHW39gpAdO4WJIpQPh7eEQn6oR5ekIBti7nzUzv4B5Gz9ryO/JYb2N6wVtG28l9uWpTEFUFkokQyswD4ouPyZiMsR45T4e6WW+x2erA43euKMgtFayviDwSMziPY3C2x6ge286/a5CtOXzZjmwxdW+nJyVVkCurxeTmnMJRwrhFgupIpZA7DlgMnJvH8m4YB1iU2pLtW9yAEiMg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=JhYW+RkuETNKvj3kM+bM/EF0X8xkWPb4uv7RZpm44sbcQOjarxvD6AuCJZ3B/vbQ3+k/T2r52I08k/nNJXPiCN6ddUIU5U3GM190W3rquNduqP5mzfTIfokSx28zWy4nRW7udLpmwrVgyBKQ0/9J8XfJ3iKgYzgb915QXaS0mOc4yBamj2ZrVSvNhobubnt9bJJCmL57P/+BWSuH8RK3BEgQalzLK1Fq5LbcLDh+1dIHKAqMe6teh/jqrERI7ncjwQlrZcAetYs+G7M2ZS4v3brv1GovSkUKt9I/fUXaIEX0yYXZNXZ4o3FuGPoYda/JiDHB7PpG/Vsc5WWiGne//Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at07KYOA; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at07KYOA;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQRj4LnVz3bjc
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:36:49 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQT740ldz3c2H
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:38:03 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8BD8962555;
-	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACEC1F000D9;
-	Mon, 21 Dec 2026 17:36:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8FAE9625AC;
+	Mon, 21 Dec 2026 17:38:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB391F000DB;
+	Mon, 21 Dec 2026 17:38:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874607;
-	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
+	s=k20260515; t=1797874681;
+	bh=u1huJZsWSfEbjC74lXOttKIm4HCPUhgBbtzSCXwfVlw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WwCAADNC0tW0/Dh89aykrekFIegBZTTxnVmiaQ1Y5s7K+oFWDYSgWOcTzetAc87XO
-	 UME66P9xKpTdVTZihEH4dqu281JgGgBdxLHm0UVVLeJjGNeQAUykNXLz2RWksVR1S5
-	 cVH89aZzB8lT64kFZL+dIrbxL9fdArFwyVnXe13llROZzaYbgwLazYQdtlk+cY2LcQ
-	 jjzpjOSGef1yGcEY+gc0zitr6BfFR6QqaX+bG9mP70WN9Ik9G3jec+r6RvsllJ1Q7I
-	 KrVCtVPCsa+eIPBW5dwUfSx14vLJlGG8NBwX6G+i1OUtbtveLRck1r/W39NNU8Xl4j
-	 oowM+QQWAzu7w==
+	b=at07KYOAcaKPQwEs8d3DJNPBmMfvaVckbKRzbQ/qUqp+4y9uHbabr+4cQvM3eid05
+	 BguaAwZjccHxcR6n7ZPJZS5WJ76rg00ya0ksIlp3RZfyeTMrlE5FeP1oWgZPC0e6BJ
+	 YDDzOaV+9G+zOc9SuCMZxmLGK1KkcYKsW3TclfHhj+OWsRZ3AvPzGFj+mTwsWlLdUV
+	 e+sWiD8+Frnex1hG2mn4onD3cgbOWewsOg5dRaMbsIvaCLcm+UttM3J8lKiiBht0PB
+	 jPCL11AvAdouPJzpWKjozE6PyNgVlT3c/IY+38eimECDKkFiIgg4TR0Xs1K2AHATv1
+	 /Az7g0Zpe3FVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
 	mpe@ellerman.id.au,
-	devicetree@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] powerpc/dts: mpc5121: Move GPIO controller properties to SoC dtsi
-Date: Mon, 21 Dec 2026 12:01:16 -0500
-Message-ID: <20261221171316.1184659-761-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] KVM: PPC: implement .flush_memslot for BookE and Book3S-PR
+Date: Mon, 21 Dec 2026 12:01:58 -0500
+Message-ID: <20261221171316.1184659-803-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -87,324 +83,319 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Paolo Bonzini <pbonzini@redhat.com>
 
-[ Upstream commit dcc3091bde54bbf870b56edb3c91a420c1bcdb29 ]
+[ Upstream commit b076667f98ae16366ac6612cb535e4675d81d9b3 ]
 
-Define gpio@1100 with label gpio_pic as a GPIO controller and
-interrupt controller directly in mpc5121.dtsi so all MPC5121 boards
-inherit the correct controller capabilities.
+kvm_arch_flush_shadow_memslot() is called when memslots are deleted and
+moved, with no MMU notifier invalidation.  This means that the shadow
+pages (HPTEs for PR, TLB entries for e500) retain mappings from host
+pfns to the old slot's gfns.
 
-Remove the redundant local controller property declaration block from
-ac14xx.dts.
+Implement the callback by unmapping the GFNs in the same way that Book3S-HV
+does it.  Note that kvmppc_core_flush_memslot_pr() does not need TLB
+invalidation, because kvmppc_mmu_pte_pflush() calls invalidate_pte()
+on the entries, and that in turn invalidates the entry through either
+the tlbie instruction or mmu_hash_ops.hpte_invalidate().
 
-Assisted-by: Antigravity:gemini-3.5-flash
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-1198bd108502@gmail.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `dcc3091bde54` to the checked-out **Linux
-v7.3.6** tree. Two board DTBs, MPC5121ADS and PDM360NG, omit `#gpio-
-cells`, which their existing GPIO binding requires. A test consumer
-referencing the controller by its existing node path failed the
-compiler’s GPIO check before the patch and passed afterward. AC14xx, the
-board that already supplied the properties, produced a byte-identical
-DTB. This qualifies as a device-tree correction for existing hardware.
-The touchscreen conversion has a separate purpose and is unnecessary for
-this backport.
-
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `powerpc/dts`, MPC5121. The action is **Move**. The
-intent is to describe the GPIO and interrupt provider once in the shared
-SoC include. |
-| 1.2 Tags | `Assisted-by: Antigravity:gemini-3.5-flash` · `Signed-off-
-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>` · `Signed-off-by:
-Madhavan Srinivasan <maddy@linux.ibm.com>` · `Link:` [original submissio
-n](https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-
-1198bd108502@gmail.com). There are no other trailers. |
-| 1.3 Body | The author identifies a board-local declaration of SoC-wide
-capabilities. The message gives no affected version, field report,
-crash, or reproduction procedure. |
-| 1.4 Hidden fix | The word “Move” understates the effect. AC14xx
-already has the complete declaration. The other two boards inherit an
-incomplete node, including the omission of a mandatory property. |
-
-## Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `ac14xx.dts` **+0/−13**. `mpc5121.dtsi` **+5/−1**.
-Total **+5/−14** across two device-tree files. No functions change. |
-| 2.2 Hunks | The AC14xx hunk removes its local `gpio_pic` declaration
-and explanatory comment. The SoC hunk gives the existing `gpio@1100`
-node that label, adds `gpio-controller` and `interrupt-controller`, and
-sets both cell counts to two. The register range and incoming interrupt
-remain identical. |
-| 2.3 Mechanism | DT GPIO lookup needs the provider’s `#gpio-cells` to
-parse a consumer reference. The binding explicitly requires that
-property and specifies a value of two. The IRQ driver also uses a two-
-cell translator. [Local binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/gpio/fsl,qoriq-gpio.yaml:68) |
-| 2.4 Quality | The change is confined to one hardware node. The
-compiled AC14xx blob was identical, and decompilation of the other two
-blobs showed exactly the four intended property additions. This
-establishes low regression risk for the shipped descriptions. |
-
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The incomplete MPC5121ADS node traces to `4df64c3e58d2` in
-v2.6.27. `81c6fdb65300` moved it into the shared include in v3.9.
-`fdeaf0e20e9f` added the complete AC14xx declaration in v3.10. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame, parent-file
-inspection, and release ancestry independently establish the history. |
-| 3.3 Related changes | `73e31235ca78` switched PDM360NG to the shared
-include. The latest local change touching the candidate files,
-`0070b2cbfe73`, renamed a watchdog node. The related upstream
-touchscreen conversion is `4e3187c83022`. |
-| 3.4 Author | `MAINTAINERS` lists Dmitry Torokhov as input maintainer
-and Madhavan Srinivasan as PowerPC maintainer. The path-limited author
-history also shows Torokhov’s earlier PowerPC GPIO conversion
-`1892e87a3e91`. |
-| 3.5 Dependencies | Patch 1 applies independently. Patch 2 uses the
-shared label to describe the touchscreen. Patch 3 removes the legacy
-board setup. Neither later patch is a prerequisite for correcting the
-provider. |
-
-## Phase 4 — Mailing lists
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to v2 1/3
-and found v1 and v2. V2 changed touchscreen polarity and clarified early
-initialization in patch 2. A v1 automated reviewer raised a **pre-
-existing** concern about the touchscreen and GPIO driver claiming IPIC
-IRQ 78. Patch 1 leaves that routing intact. No NAK or stable nomination
-appeared in the retrieved threads. [V2 cover letter](https://lore.kernel
-.org/all/20260719-ads7846-pdm360ng-v2-0-1198bd108502@gmail.com/) · [V1 r
-eview](https://lore.kernel.org/all/20260719053420.59D041F000E9@smtp.kern
-el.org/) |
-| 4.2 Recipients | `b4 dig -w` listed DT recipients Rob Herring,
-Krzysztof Kozlowski, and Conor Dooley, alongside Madhavan Srinivasan,
-Michael Ellerman, Nicholas Piggin, Christophe Leroy, and the DT,
-PowerPC, and kernel lists. Madhavan signed the commit. There is no
-individual `Reviewed-by:` trailer. |
-| 4.3 Bug report | The `Link:` points to the patch submission. The
-retrieved discussions contain no hardware failure report for this
-omission. The author explicitly said the series had not been tried on
-real hardware. |
-| 4.4 Series | The author’s stated goal was to retire legacy ADS7846
-platform data. An earlier discussion confirms that motivation. The
-binding error on two existing DTBs is independently verifiable. [2024
-discussion](https://lore.kernel.org/all/ZoNHLjmSvCN12vU5@google.com/) |
-| 4.5 Stable history | Searches of the stable archive by subject and by
-`mpc5121` plus `gpio_pic` returned no matches. A control query found the
-local release announcement. |
-
-## Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The affected object is
-`/soc@80000000/gpio@1100`. |
-| 5.2 Callers and consumers | Exactly three board sources include
-`mpc5121.dtsi`. AC14xx already references `gpio_pic` for consumers
-including SD card detect, write protect, and GPIO interrupts. The other
-two compiled trees contain no phandle to this provider. |
-| 5.3 Callees | `mpc8xxx_probe()` registers the GPIO chip, obtains the
-parent IRQ, and creates an IRQ domain using `irq_domain_xlate_twocell`.
-OF GPIO lookup calls `of_parse_phandle_with_args_map()` with `"gpio"`,
-which constructs and reads `#gpio-cells`. [GPIO
-driver](/home/sasha/linux-cve/drivers/gpio/gpio-mpc8xxx.c:324) · [OF
-lookup](/home/sasha/linux-cve/drivers/of/base.c:1553) |
-| 5.4 Reachability | On local PDM360NG, board initialization maps the
-GPIO registers and installs a pen-down callback through the SPI
-notifier. The touchscreen node inherits IPIC and specifies IRQ 78. The
-driver uses the callback when present. This candidate does not repair or
-reroute that touchscreen IRQ. [Board setup](/home/sasha/linux-
-cve/arch/powerpc/platforms/512x/pdm360ng.c:51) · [Touchscreen
-node](/home/sasha/linux-cve/arch/powerpc/boot/dts/pdm360ng.dts:177) |
-| 5.5 Similar patterns | AC14xx provides a local example of these exact
-four properties. The Freescale binding also contains a GPIO/interrupt
-provider example with both cell counts set to two. |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` and the Makefile identify
-**v7.3.6**, HEAD `1a0388846138`. The incomplete shared declaration is
-present at [mpc5121.dtsi:149](/home/sasha/linux-
-cve/arch/powerpc/boot/dts/mpc5121.dtsi:149). |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
-both files. Both match the candidate’s parent revision. No adjustments
-are needed. |
-| 6.3 Equivalent fix | Local history and the compiled DTBs confirm the
-omission persists on MPC5121ADS and PDM360NG. AC14xx already has the
-board-specific equivalent. |
-
-## Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral, platform-specific.** The patch affects
-PowerPC MPC5121 board descriptions. It changes no GPIO, IRQ, or input
-driver code. |
-| 7.2 Activity | The broader PowerPC DTS directory has recent platform-
-build and schema-related changes. The affected node itself still carries
-the declaration blamed to the 2013 shared-include commit. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | MPC5121ADS and PDM360NG gain the corrected provider
-description. AC14xx retains its existing compiled description. |
-| 8.2 Trigger | A DT consumer references this node as a GPIO provider.
-Using the **same absolute node path** on both sides of the test isolated
-the missing cell count from the new source label. The compiler rejected
-the reference before the patch and accepted it afterward. No
-unprivileged runtime trigger was established. |
-| 8.3 Severity | **Low for the shipped board configurations.** Two
-descriptions violate the binding, and a consumer reference fails strict
-GPIO validation. No shipped consumer outage, crash, or data loss was
-verified. |
-| 8.4 Trade-off | The benefit is a valid, usable provider declaration on
-two boards. Risk is low given the clean application, identical AC14xx
-output, and tightly bounded changes in the other DTBs. |
-
-## Phase 9 — Synthesis
-
-**9.1 Record:** The strongest evidence for backporting is the
-reproducible binding failure on two existing board descriptions and its
-correction by this patch alone. The evidence against urgency is the
-absence of a verified field failure and the original series’ cleanup
-purpose. Hardware behavior and the number of deployed users affected
-remain unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for the DT correction. All six
-before/after builds succeeded, and the binding and consumer checks
-confirmed the intended effect. |
-| Fixes a real bug affecting users | **PASS** for board-DT authors and
-integrators. A reference to the existing provider encounters a
-reproducible missing-property error. |
-| Important runtime failure | **FAIL**. No serious runtime failure
-attributable to this omission was established. |
-| Small and contained | **PASS**. Two DTS files, +5/−14. |
-| No new feature or API | **PASS**. The patch describes existing
-hardware using its existing binding. |
-| Applies to this checkout | **PASS**. Clean application and successful
-builds. |
-
-**9.3 Record:** The existing-hardware DT exception applies. The binding
-violation is present in this checkout and can be corrected independently
-of the touchscreen conversion.
-
-**9.4 Record:** Backport `dcc3091bde54` on its own to v7.3.6.
+**Backport `b076667f98ae` to the checked-out Linux v7.3.6 tree.** On
+this tree, KVM calls the PowerPC backend to invalidate a memory slot
+before moving or deleting it. Both affected backends leave that callback
+empty, so a guest can retain a translation to the slot’s former backing.
+The patch connects those callbacks to invalidation code already present
+in v7.3.6. It applies without edits, and the patched objects compiled
+for all four configurations checked.
 
 ## Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history. `git show --format=fuller` verified the author, committer,
-  body, and complete trailers.
-- **Phase 2.** `git show --numstat --patch` verified both hunks and
-  counts. Compared them with the local Freescale binding and IRQ
-  translator.
-- **Phase 3.** Ran line-limited blame on both files and on the
-  predecessor board file. Checked release boundaries with `git merge-
-  base --is-ancestor`. Inspected path-limited file and author histories,
-  `MAINTAINERS`, and the companion commits.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read
-  both revision threads and the 2024 exchange. Direct web access failed,
-  including HTTP 403 responses. The b4/liblore backend retrieved the
-  discussions and ran the stable-list searches. The wider bug search
-  yielded no verified field report.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced all three includes, AC14xx consumers, PDM360NG
-  initialization and SPI notification, ADS7846 callback selection, GPIO
-  registration, OF phandle parsing, and IRQ translation.
-- **Phase 6.** Verified HEAD and Makefile version, compared both input
-  files to the candidate parent, and ran `git apply --check`. Compiled
-  all three boards before and after with the in-tree `dtc`. Compared
-  binary blobs, sorted decompilations, and warnings. No new compiler
-  warnings appeared. The full `/tmp` inode table initially prevented
-  sandbox setup and temporary patch creation. The builds completed using
-  workspace scratch space, and the tracked sources remained unchanged.
-- **Phase 7.** Inspected the last 20 path-limited PowerPC DTS commits
-  and the board-specific file history.
-- **Phase 8.** Checked the binding’s required fields and cell widths on
-  all six compiled trees. Only unpatched MPC5121ADS and PDM360NG failed,
-  both on `#gpio-cells`. Compiled the same test consumer with
-  `-Egpios_property` before and after. Exit status changed from 2 to 0.
-  This was a targeted binding test; full `dtbs_check` and physical-board
-  operation remain unverified.
-- **Phase 9.** Compared those results with the checkout’s [stable kernel
+### Phase 1 — Commit message
+
+- **1.1 Record:** The subsystem is `KVM: PPC`, the verb is “implement,”
+  and the stated intent is to invalidate shadow translations when BookE
+  or Book3S-PR loses a memory slot. I matched the subject and supplied
+  diff to upstream commit `b076667f98ae`. [Upstream commit](https://linu
+  x.googlesource.com/virt/kvm/kvm/%2B/b076667f98ae16366ac6612cb535e4675d
+  81d9b3)
+- **1.2 Record:** `git show` found one trailer, `Signed-off-by: Paolo
+  Bonzini <pbonzini@redhat.com>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
+- **1.3 Record:** The author identifies a specific failure. Moving or
+  deleting a slot need not change the host virtual mapping, so KVM
+  cannot rely on an MMU notifier to invalidate existing translations.
+  Book3S-PR can retain hashed page-table entries, and e500 can retain
+  shadow TLB entries. The message gives no affected release, crash
+  trace, reproducer, or field report. [Original submission](https://lkml
+  .iu.edu/hypermail/linux/kernel/2611.2/16931.html)
+- **1.4 Record:** This fixes an existing callback contract. The local
+  header defines `kvm_arch_flush_shadow_memslot()` as the operation that
+  flushes translations pointing to the slot. [KVM callback
+  declaration](/home/sasha/linux-cve/include/linux/kvm_host.h:1264)
+
+### Phase 2 — Diff and correctness
+
+- **2.1 Record:** `git show --numstat --patch` found two hunks in two
+  functions. `book3s_pr.c` gains seven lines and loses one. `booke.c`
+  gains eight. Total scope is **15 insertions and one deletion**,
+  entirely within PowerPC KVM.
+- **2.2 Record:** `kvmppc_core_flush_memslot_pr()` previously returned
+  immediately. It now passes the old slot’s half-open guest frame range
+  `[base_gfn, base_gfn + npages)` to `kvm_unmap_gfn_range_pr()`. BookE’s
+  `kvmppc_core_flush_memslot()` previously had an empty body. It now
+  passes the same range to `kvm_unmap_gfn_range()` and calls
+  `kvm_flush_remote_tlbs()` when requested. Both hunks change the normal
+  slot-update path.
+- **2.3 Record:** The bug is missing translation invalidation. PR’s
+  helper walks the VM’s vCPUs and invalidates matching entries. The
+  local e500 helper returns `true` unconditionally, making the caller’s
+  remote flush essential. [PR range unmap](/home/sasha/linux-
+  cve/arch/powerpc/kvm/book3s_pr.c:435) · [e500 range
+  unmap](/home/sasha/linux-cve/arch/powerpc/kvm/e500_mmu_host.c:683)
+- **2.4 Record:** The range and flush decision match the local helpers.
+  The patch adds no allocation, lock, or public interface. Its main cost
+  is a per-vCPU cache walk on PR or a full shadow TLB flush on e500
+  during slot changes. One inherited limitation is that PR’s lower-level
+  helper represents byte-range endpoints as `unsigned long`, which
+  limits their width on 32-bit hosts. [PR physical-range
+  flush](/home/sasha/linux-cve/arch/powerpc/kvm/book3s_mmu_hpte.c:292)
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** Targeted `git blame`, `git show`, and release-tag
+  ancestry checks distinguish the origin of the callbacks from a later
+  rename. The empty PowerPC per-slot hook appears in `2df72e9bc4c5` in
+  v3.7. Commit `dfe49dbd1fc7`, first in v3.8, implemented the HV
+  behavior and left BookE and PR empty. Commit `3a167beac07c`, first in
+  v3.13, carried the PR no-op into the current operations callback. Both
+  backend stubs are present at local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The provenance
+  above comes from the actual diffs and ancestry checks.
+- **3.3 Record:** I inspected the last 20 local changes to the two files
+  and the adjacent upstream PowerPC changes. The candidate’s parent,
+  `599210e5544d`, removes a redundant configuration guard from BookE’s
+  TLB-request handler. Both local configurations that build `booke.o`
+  already satisfy that guard. The separate `93862ef1afdd` change handles
+  whole-VM flushing. The local move/delete path invokes the per-slot
+  callback independently.
+- **3.4 Record:** `MAINTAINERS` lists Paolo Bonzini as the KVM
+  maintainer. A path-limited author history also confirms earlier e500
+  MMU work, including `55f4db79c4d94` and `03b755b2aa48d`. [KVM
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:14274)
+- **3.5 Record:** Searches for the affected functions, inspection of
+  their declarations and build guards, and the four object builds
+  confirmed that the range type, both unmap helpers, and the remote-
+  flush operation exist locally. No prerequisite cherry-pick was
+  identified.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig -c b076667f98ae` matched the submission by
+  exact patch ID. `b4 dig -a` found one revision, v1, dated November 20,
+  2026. The thread saved with `b4 dig -m` contained only the original
+  submission. It records no objection, requested change, review
+  endorsement, or stable nomination. [Matched thread](https://patch.msgi
+  d.link/20261120133623.479601-1-pbonzini@redhat.com)
+- **4.2 Record:** `b4 dig -w` confirmed that the recipients included KVM
+  reviewer Sean Christopherson, PowerPC KVM maintainer Madhavan
+  Srinivasan, reviewer Nicholas Piggin, and the KVM, Linux kernel, and
+  `linuxppc-dev` lists. The retrieved thread establishes delivery to the
+  review audience. [Submission
+  headers](https://lists.openwall.net/linux-kernel/2026/11/20/1925) ·
+  [PowerPC KVM maintainers](/home/sasha/linux-cve/MAINTAINERS:14338)
+- **4.3 Record:** The commit and retrieved submission contain no bug-
+  report link or reporter. Field incidence, user count, and reporter-
+  assessed severity are **unverified**.
+- **4.4 Record:** The exact-match submission is a standalone `[PATCH]`.
+  Its diff matches the commit, and `b4` found no numbered series or
+  later revision.
+- **4.5 Record:** Searches of accessible indexes found the submission
+  and KVM pull request. Direct stable-list searches returned HTTP 403 on
+  retry, and alternate archive queries also failed. A separate stable
+  nomination or objection is **unverified** and carries no weight in the
+  verdict.
+
+### Phase 5 — Code paths
+
+- **5.1 Record:** The only modified functions are
+  `kvmppc_core_flush_memslot_pr()` and BookE’s
+  `kvmppc_core_flush_memslot()`. Semcode was unavailable, so I used `git
+  grep` and read the definitions and callers.
+- **5.2 Record:** In v7.3.6, `kvm_invalidate_memslot()` calls
+  `kvm_arch_flush_shadow_memslot(kvm, old)`. PowerPC forwards it to
+  `kvmppc_core_flush_memslot()`. BookE implements that symbol directly.
+  Book3S dispatches through `kvm_ops->flush_memslot`, which selects the
+  PR callback for a PR VM. [Generic caller](/home/sasha/linux-
+  cve/virt/kvm/kvm_main.c:1841) · [PowerPC
+  forwarding](/home/sasha/linux-cve/arch/powerpc/kvm/powerpc.c:767) ·
+  [Book3S dispatch](/home/sasha/linux-cve/arch/powerpc/kvm/book3s.c:863)
+- **5.3 Record:** PR’s `kvmppc_mmu_pte_pflush()` calls
+  `invalidate_pte()` for matching entries. The 32-bit implementation
+  clears the hardware entry and issues `tlbie`. The 64-bit
+  implementation calls `mmu_hash_ops.hpte_invalidate()`. This accounts
+  for the absence of a separate PR shootdown. On BookE, the vCPU handles
+  `KVM_REQ_TLB_FLUSH` through `kvmppc_core_flush_tlb()`, which
+  invalidates shadow TLB state and clears its tracking data. [PR
+  32-bit](/home/sasha/linux-
+  cve/arch/powerpc/kvm/book3s_32_mmu_host.c:49) · [PR
+  64-bit](/home/sasha/linux-
+  cve/arch/powerpc/kvm/book3s_64_mmu_host.c:24) · [BookE
+  flush](/home/sasha/linux-cve/arch/powerpc/kvm/e500_mmu_host.c:292)
+- **5.4 Record:** I traced the VM memory-region ioctl through
+  `kvm_vm_ioctl_set_memory_region()`, `kvm_set_memory_region()`, and
+  `kvm_set_memslot()`. The generic code publishes the invalid slot
+  before calling the architecture hook with the old slot. This is
+  reachable during a userspace VM-management operation. [Slot
+  update](/home/sasha/linux-cve/virt/kvm/kvm_main.c:1903) · [VM
+  ioctl](/home/sasha/linux-cve/virt/kvm/kvm_main.c:5228)
+- **5.5 Record:** Book3S-HV already invalidates mappings in its own slot
+  callback. PR dirty logging already uses the same per-vCPU physical-
+  range flush. KVM’s MMU-notifier code also honors a backend’s request
+  for a remote flush. [HV slot flush](/home/sasha/linux-
+  cve/arch/powerpc/kvm/book3s_64_mmu_hv.c:855) · [PR dirty
+  logging](/home/sasha/linux-cve/arch/powerpc/kvm/book3s_pr.c:1875) ·
+  [Generic flush decision](/home/sasha/linux-
+  cve/virt/kvm/kvm_main.c:639)
+
+### Phase 6 — Local applicability and tests
+
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  and `HEAD` is `1a0388846138e`. I verified both no-op bodies in that
+  checkout. [Local PR callback](/home/sasha/linux-
+  cve/arch/powerpc/kvm/book3s_pr.c:1893) · [Local BookE
+  callback](/home/sasha/linux-cve/arch/powerpc/kvm/booke.c:1847)
+- **6.2 Record:** `git apply --check --index` passed for the exact
+  upstream diff. I applied it to temporary copies of the local sources
+  and cross-compiled the affected objects for **Book3S-32 PR, Book3S-64
+  PR, e500v2, and e500mc**. `file` and `llvm-nm` confirmed PowerPC
+  objects and callback symbols. The first e500v2 build stopped because
+  Clang rejected the configuration’s `8540` CPU name. It passed with
+  `CONFIG_TARGET_CPU=8548`. `git diff --check` and `checkpatch.pl` also
+  passed.
+- **6.3 Record:** Path-limited history and current source showed no
+  equivalent local fix. Related commit `bcb63dcde8299` corrected which
+  slot the generic caller passes. Both backend bodies still do nothing
+  with it. An isolated test of the patched callback bodies verified the
+  old slot pointer, range boundaries, and flush call counts for two
+  ranges and both BookE helper return values. Hardware behavior was
+  **not runtime-tested**. The host is x86-64 and has no `/dev/kvm`.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT, platform-specific.** The affected code
+  enforces guest memory mappings for PowerPC KVM. The build rules select
+  these objects for Book3S PR and e500 configurations. [PowerPC KVM
+  build rules](/home/sasha/linux-cve/arch/powerpc/kvm/Makefile:124)
+- **7.2 Record:** `git log -20 -- arch/powerpc/kvm/` showed active local
+  work, including recent MMU locking and memory-lifetime fixes.
+  `MAINTAINERS` describes 64-bit PR as receiving occasional fixes and
+  lists Book3E and 32-bit support as orphaned. [Subsystem
+  status](/home/sasha/linux-cve/MAINTAINERS:14338)
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is VMs using Book3S-PR or
+  BookE/e500 on PowerPC hosts. Book3S-HV has a separate callback.
+- **8.2 Record:** The relevant operation is a move or deletion of a slot
+  with cached guest translations. The ioctl is available to a process
+  with the VM file descriptor and the owning address space. I found no
+  additional capability check on this path. Deployment permissions and
+  the frequency of slot changes are **unverified**. [VM ownership
+  check](/home/sasha/linux-cve/virt/kvm/kvm_main.c:5206) · [Memory-slot
+  API](/home/sasha/linux-cve/Documentation/virt/kvm/api.rst:1367)
+- **8.3 Record:** **HIGH severity.** A cached guest translation can
+  continue to select the old backing after KVM has revoked that guest-
+  physical mapping. That is a concrete memory-isolation and correctness
+  failure. An observed crash, data-corruption incident, or guest escape
+  is **unverified**.
+- **8.4 Record:** **High benefit, low backport risk.** The patch
+  restores invalidation at the point where generic KVM requires it,
+  using existing backend mechanisms. The principal trade-off is the work
+  of flushing cached translations during slot updates. I did not measure
+  its latency.
+
+### Phase 9 — Stable rules and decision
+
+- **9.1 Record:** The evidence for backporting is the reachable local
+  bug, the existing invalidation helpers, the clean apply, and the build
+  and callback tests. The qualifications are the full e500 flush cost,
+  the inherited 32-bit PR range width, and the absence of a PowerPC
+  runtime result. Field incidence and separate stable-list discussion
+  remain unverified.
+- **9.2 Record:** I checked the six requested criteria against the diff,
+  the local code, and the tests above. [Local stable
   rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9) and the requested existing-hardware DT exception. The
-  decision relies on the verified provider defect.
+  rules.rst:7)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing backend semantics
+  match the new calls. Four object builds and isolated callback tests
+  passed. Hardware runtime coverage remains open. |
+  | Fixes a real user-affecting bug | PASS | The VM slot-update path
+  reaches two empty invalidation callbacks. |
+  | Important issue | PASS | Stale translations compromise guest memory-
+  map integrity. |
+  | Small and contained | PASS | Two callback bodies, 15 insertions, one
+  deletion. |
+  | No new feature or API | PASS | Implements the existing per-slot
+  invalidation contract. |
+  | Applies to the local tree | PASS | Exact upstream diff applies to
+  v7.3.6 and the affected objects compile. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  correctness fix under the ordinary stable rules.
+- **9.4 Record:** Backport the upstream diff unchanged to the checked-
+  out v7.3.6 tree.
 
 **YES**
 
- arch/powerpc/boot/dts/ac14xx.dts   | 13 -------------
- arch/powerpc/boot/dts/mpc5121.dtsi |  6 +++++-
- 2 files changed, 5 insertions(+), 14 deletions(-)
+ arch/powerpc/kvm/book3s_pr.c | 8 +++++++-
+ arch/powerpc/kvm/booke.c     | 8 ++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/boot/dts/ac14xx.dts b/arch/powerpc/boot/dts/ac14xx.dts
-index 5d8877e1f4ad9..05fcf08df1ca6 100644
---- a/arch/powerpc/boot/dts/ac14xx.dts
-+++ b/arch/powerpc/boot/dts/ac14xx.dts
-@@ -148,19 +148,6 @@ clock@f00 {
- 			compatible = "fsl,mpc5121rev2-clock", "fsl,mpc5121-clock";
- 		};
+diff --git a/arch/powerpc/kvm/book3s_pr.c b/arch/powerpc/kvm/book3s_pr.c
+index ecfb88bf6464d..babe42a98c8a3 100644
+--- a/arch/powerpc/kvm/book3s_pr.c
++++ b/arch/powerpc/kvm/book3s_pr.c
+@@ -1893,7 +1893,13 @@ static int kvm_vm_ioctl_get_dirty_log_pr(struct kvm *kvm,
+ static void kvmppc_core_flush_memslot_pr(struct kvm *kvm,
+ 					 struct kvm_memory_slot *memslot)
+ {
+-	return;
++	struct kvm_gfn_range range = {
++		.slot = memslot,
++		.start = memslot->base_gfn,
++		.end = memslot->base_gfn + memslot->npages,
++	};
++
++	kvm_unmap_gfn_range_pr(kvm, &range);
+ }
  
--		/*
--		 * GPIO PIC:
--		 * interrupts cell = <pin nr, sense>
--		 * sense == 8: Level, low assertion
--		 * sense == 2: Edge, high-to-low change
--		 */
--		gpio_pic: gpio@1100 {
--			gpio-controller;
--			#gpio-cells = <2>;
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--
- 		sdhc@1500 {
- 			cd-gpios = <&gpio_pic 23 0>;	/* card detect */
- 			wp-gpios = <&gpio_pic 24 0>;	/* write protect */
-diff --git a/arch/powerpc/boot/dts/mpc5121.dtsi b/arch/powerpc/boot/dts/mpc5121.dtsi
-index a278fb7b9e711..9c5dacb94b924 100644
---- a/arch/powerpc/boot/dts/mpc5121.dtsi
-+++ b/arch/powerpc/boot/dts/mpc5121.dtsi
-@@ -146,10 +146,14 @@ pmc@1000 {
- 			interrupts = <83 0x8>;
- 		};
+ static int kvmppc_core_prepare_memory_region_pr(struct kvm *kvm,
+diff --git a/arch/powerpc/kvm/booke.c b/arch/powerpc/kvm/booke.c
+index 13ad4cf5fa71f..4ecdf29e87dd5 100644
+--- a/arch/powerpc/kvm/booke.c
++++ b/arch/powerpc/kvm/booke.c
+@@ -1846,6 +1846,14 @@ void kvmppc_core_commit_memory_region(struct kvm *kvm,
  
--		gpio@1100 {
-+		gpio_pic: gpio@1100 {
- 			compatible = "fsl,mpc5121-gpio";
- 			reg = <0x1100 0x100>;
- 			interrupts = <78 0x8>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
- 		};
+ void kvmppc_core_flush_memslot(struct kvm *kvm, struct kvm_memory_slot *memslot)
+ {
++	struct kvm_gfn_range range = {
++		.slot = memslot,
++		.start = memslot->base_gfn,
++		.end = memslot->base_gfn + memslot->npages,
++	};
++
++	if (kvm_unmap_gfn_range(kvm, &range))
++		kvm_flush_remote_tlbs(kvm);
+ }
  
- 		can@1300 {
+ void kvmppc_set_epcr(struct kvm_vcpu *vcpu, u32 new_epcr)
 -- 
 2.53.0
 
