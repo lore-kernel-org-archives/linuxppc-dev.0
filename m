@@ -2,63 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FEB6073522
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B9556093143
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaOwzuli
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJoDoKc9
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQ2G1zNzz3c2H;
-	Tue, 22 Dec 2026 04:18:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873494;
-	cv=none; b=aMhXwWcPC7V7fSv1RzUMMLNvo8Q9JlGKmbprMCRqSxNrGrA5ARrlnb/XbEEDCW7ZCna5QF2/bMdXsm2f0yh//I+AuaVxVeQ8afSt8+LqugW1HeLwzIJrXoLMAxvRkZHQgVPsipo6W7Khpbyh3kRJS+7dcsgGWf67P679HI/9YO2neRGX9lcVWh+QJJrOJv1630GhX3q30QXfb7GLwBiTxZzT5JNA4WZ5XeiOj5mF0oBneC3eo/H+5XkSSM+wPmANRNFHgZS9P0QQMbapIRfgBBwSb/azl7e5FoHA7NEj4tgbQGPOK3F2OnoPev1vnRd+BgNM+U8DgS7n8rNDJKaLFw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQ3r0jmTz3c2H;
+	Tue, 22 Dec 2026 04:19:36 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873576;
+	cv=none; b=aCZjMLrtTe3zxscOS+rEvBOGwfAP+sqIFYHqo/hK4XBnFYMZEv3jrqgBr7fpAiIiZRC68CXbPkqXNVUyLCNMZ166//otF1O9eGYXqI/3p0KiN2OWBPEnARJranDtu8q5vwwxoQieniNoT4Pm98Wqz+ezIHRStZCSWKV7zk6wQ37yf4bDkPGdY69XXarfXWLcljABn3MJasLsItpjZunb1eqVi8nwP7JJmZbmuUHJu7D2MGPZ6rjV1hwDuTf88xVR47mB5CbLrkjJ4bYM7AGKBZ0ztUseJ2uhumNpgWlNAgAH4aXRhMvh0N2nl75J/h2qxQJlHSmy9wz094L2VvPMkw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797873494; c=relaxed/relaxed;
-	bh=loaae28MOaCMH1lUs5I2nexj0EWlRP9qaIJJudz5uR8=;
+	t=1797873576; c=relaxed/relaxed;
+	bh=wvqy9VKeNlKU7DTinGkbSiOlxw4OR5zn65ms4WracTk=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=FD0UB/Kyp54dk5zHx3vgtwz/TTivD3cogZqGcMnhheH/XTkTT45Cmezkjf7Wp0uKiZjRTDQzvzUL4b5wV916XsSO+YIeg9DbWm2R1eK8PPWPfVKjaYqfeiU9k+YuUBVhKB3RBjlHmS+RMRD0saRsRJG9J20AHOqJZRygUpObwH4AuG3kDsmDvU0vQ8c3ypkdJCQOJigh15lJWIRxLtY8l9MYGY4IQnGybQYtZY62sYc8JLmWQdtT2uWhxnddw1d0+WoeGvgJyvVg8tTv+7kM65ljhqxiEFGY45noRISc7xY3iM1V93+ZY0nGobDDcc6OySLCFdN6JFTydRGueulfEQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaOwzuli; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=BuIkN4Ftgh2CPL8fR8kwn3xBU6vKkJwT2JLr/5mklkL1K+kHFz8K4E3UH/nqxcJuhwsleXFLEQkX07hNzp8QE6l87soUl2H/YuO5kGi1I3bIH4aMi3KIP+CPFveR5nsXN386s12OiL9X2gDj1q51QTyyP+UgccKL7nE90c5udAsxvM5w/Pr5jUmJPG8NYfcRnd71boS+CZycKrl9IknZRMu5M4q9hc3TLUsPRhhdZOkwxnxtyCvG9mAFg/WHaK763NdTFtImvfIevRD4atuaI1CiBYiBpBfxVimxlREZzfYsMrT2AS76xg93wfq0YGziHASsDTLVuRv6oBJm4EIGaw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJoDoKc9; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaOwzuli;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJoDoKc9;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQ2F1c0Vz3c2G
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:18:13 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQ3p6YPfz3c2G
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:19:34 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4352E6224B;
-	Mon, 21 Dec 2026 17:18:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8FD91F000DA;
-	Mon, 21 Dec 2026 17:18:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AF98462274;
+	Mon, 21 Dec 2026 17:19:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 483F81F000DB;
+	Mon, 21 Dec 2026 17:19:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873491;
-	bh=loaae28MOaCMH1lUs5I2nexj0EWlRP9qaIJJudz5uR8=;
+	s=k20260515; t=1797873572;
+	bh=wvqy9VKeNlKU7DTinGkbSiOlxw4OR5zn65ms4WracTk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UaOwzuli/DZ/hJqeaY+DARW4LN1Fv1eIu2idLewfAU+cP8YGwblc2pead0Q6hjK7P
-	 RP7GGftqK/KFKCj/uOiZAfyItDouRP1cOJxLCixZlLu3anGsJuWncDQE0nQ1vT7KPx
-	 idb9lIbGZpmMNCjvhnRmvPzYN/Cu7YYLE9/aDynQmJZwm06avkaFnJLBerOzBjQOWF
-	 8b2RRPrGe5t0ku+q85Pw5cp/c5j1VTxde7qK09SnQ656cg6UT+kgbObAdJU3mm3sow
-	 p7Us8TDdSfgEiOB6Olb/r3uBcUFg9PFYOXKnqh4XON9l6aZWfoI3akPozufvI4NYvF
-	 l3JsVJ6ZYGg2Q==
+	b=gJoDoKc9/LIlOA5yyYuXlT3+d+5wgeBfQ+QR1K0A7+D65lGn+/+ByGcIV6ld8jI07
+	 mVF4YhkdW/VJZ8I9/fwakHFOMzafafj1DAlukNA1HJb4AFZaaEjZM4NPNBeyaRVwJo
+	 MoqX3WFnSz4UoU4bl0CL2bJxPFaQ0FLt8PuekwJVPdUteldGOfq2qWpKCJB88yuKqX
+	 nI/p+O1gAJddB5tVqjVgh2gLmJMMS2ozImOAea5Wu07q0Jna1/r7dr40Q2Bd30bC8E
+	 Vp9gGXAmVzKhgu+tgI6Nl6/ZcDI3WcWDK91ueY3KgtY3LcvUSnd2D+Us/ALq/RXRIi
+	 n2D3SFI6Ww4Ow==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shivang Upadhyay <shivangu@linux.ibm.com>,
-	Anushree Mathur <anushree.mathur@linux.vnet.ibm.com>,
-	Anushree Mathur <anushree.mathur@linux.ibm.com>,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mpe@ellerman.id.au,
+	leoyang.li@nxp.com,
+	zw@zh-kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] powerpc/fadump: collect dump when CPU_STATE_DATA is less than reserved
-Date: Mon, 21 Dec 2026 11:51:13 -0500
-Message-ID: <20261221171316.1184659-158-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: fsldma: fix kernel-doc param names to match function signatures
+Date: Mon, 21 Dec 2026 11:51:56 -0500
+Message-ID: <20261221171316.1184659-201-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -83,312 +83,342 @@ Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT,WEIRD_PORT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shivang Upadhyay <shivangu@linux.ibm.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit b3d75e2bc299a759de2fd11649c7ed275b1b2067 ]
+[ Upstream commit eb18901d481971c4ee938f59b0256ee8f02e0ce7 ]
 
-During Fadump in Qemu VM, when maxcpus value is set to more than current
-cpus, following failure is observed.
+Fix kernel-doc warnings where the documented parameter names
+(@chan) no longer match the actual function signatures (@dchan),
+and add the missing @cookie and @txstate parameters to
+fsl_tx_status.
 
-    [    0.045806] [      T1] rtas fadump: Dump taken by platform is
-        incomplete (0)
-
-This is because the CPU_STATE_DATA is allocated for maxcpus, while the
-data is only filled for current cpus. As per current implementation
-of Fadump, dumped_bytes and source_len for a region have to match,
-Which is failing for qemu's case, Even tough the dumped bytes are
-reported correctly for only the current cpus. After this /proc/vmcore
-generatition also fails.
-
-Allowing dumped_bytes to be lesser than or equal to allocated length, for
-CPU_STATE_DATA Fadump region.
-
-Reported-by: Anushree Mathur <anushree.mathur@linux.vnet.ibm.com>
-Closes: https://lore.kernel.org/all/5e66daf4-3f55-4044-94a5-4f50bb040849@linux.ibm.com/T/#u
-Tested-by: Anushree Mathur <anushree.mathur@linux.ibm.com>
-Reviewed-by: Sourabh Jain <sourabhjain@linux.ibm.com>
-Signed-off-by: Shivang Upadhyay <shivangu@linux.ibm.com>
-[Maddy: Fixed ppc -> powerpc in title]
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260928101646.415278-1-shivangu@linux.ibm.com
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260910202453.47887-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "powerpc/fadump: collect dump when CPU_STATE_DATA
-is less than reserved" (mainline `b3d75e2bc299a`)
+Backport `eb18901d48197` to the checked-out **Linux v7.3.6** tree. Its
+copy of `drivers/dma/fsldma.c` exactly matches the candidate’s preimage.
+The patch removes **10 distinct kernel-doc parameter warnings** and
+changes the strict checker’s exit status from **3 to 0**. It applies
+cleanly, changes only comments, and qualifies under the documentation-
+fix exception.
 
-**Local tree:** v7.3.6. The commit is not in this tree, and it applies
-cleanly.
+### Phase 1 — Commit message
 
-**Recommendation: backport.** In a pseries guest started with `maxcpus`
-greater than the current CPU count, the capture kernel rejects the
-firmware dump, so no vmcore is produced. The fix is a 15-line change
-confined to one validation check, follows PAPR, and was reviewed and
-tested.
+- **1.1 Record:** Subsystem `dmaengine: fsldma`, action `fix`. The
+  stated intent is to make four kernel-doc comments agree with their
+  function signatures.
+- **1.2 Record:** The complete trailers are `Assisted-by: opencode:big-
+  pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
+  by: Frank Li <Frank.Li@nxp.com>`, `Link:
+  https://patch.msgid.link/20260910202453.47887-1-rosenp@gmail.com`, and
+  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+  [Original submission](https://patch.msgid.link/20260910202453.47887-1-
+  rosenp@gmail.com)
+- **1.3 Record:** Four comments document `chan` where the formal
+  parameter is `dchan`. The status callback also omits `cookie` and
+  `txstate`. The reported symptom is kernel-doc warnings. The message
+  gives no affected release, crash trace, or runtime symptom.
+- **1.4 Record:** The fix is explicit. Inspection of every changed line
+  found only kernel-doc parameter entries.
 
-## Phase 1: Commit message
+### Phase 2 — Diff
 
-- **1.1 Subject.** Subsystem `powerpc/fadump` (pseries RTAS). Verb
-  "collect dump when…", which means "stop rejecting valid dumps". It is
-  a bug fix.
-- **1.2 Tags.**
-  - Reported-by and Tested-by: Anushree Mathur (IBM).
-  - Reviewed-by: Sourabh Jain (fadump developer).
-  - Signed-off-by: Madhavan Srinivasan (powerpc maintainer).
-  - Closes: a lore bug report. Link: the v5 posting.
-  - No Fixes: tag and no Cc: stable, which is expected for this review.
-- **1.3 Body.**
-  - With `maxcpus > cpus`, firmware sizes the CPU_STATE_DATA region for
-    `maxcpus` but fills it only for present CPUs.
-  - The kernel requires `bytes_dumped == source_len`, prints "Dump taken
-    by platform is incomplete (0)", and vmcore generation fails.
-- **1.4 Hidden fix?** No. It is an open bug fix for validation that is
-  too strict.
+- **2.1 Record:** One file, `drivers/dma/fsldma.c`, with **6 insertions
+  and 4 deletions** across four comment blocks. No function body or
+  declaration changes. [Driver source](</home/sasha/linux-
+  cve/drivers/dma/fsldma.c:683>)
+- **2.2 Record:** The allocation, free, and issue-pending hunks each
+  replace `@chan` with `@dchan`. The `fsl_tx_status` hunk makes the same
+  replacement and adds `@cookie` and `@txstate`. All four edits affect
+  documentation processing only.
+- **2.3 Record:** Each name mismatch produces two distinct diagnostics:
+  an undocumented `dchan` and an excess `chan`. The two missing status
+  arguments produce one each, accounting for all ten.
+- **2.4 Record:** Every replacement matches the local declaration. The
+  patched file passes `scripts/kernel-doc -none -Werror`. The edits are
+  confined to the reported problem and present negligible runtime
+  regression risk.
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-- **2.1 Scope.** One file, `arch/powerpc/platforms/pseries/rtas-
-  fadump.c` (+15/-3), one function, `rtas_fadump_process()`. A small
-  single-file fix.
-- **2.2 Behaviour change.**
-  - It now decodes `bytes_dumped` and `source_len` once.
-  - For CPU_STATE_DATA it accepts `bytes_dumped <= source_len`.
-  - HPTE and REAL_MODE regions still need an exact match.
-  - `bytes_dumped > source_len` is still rejected, now reported as
-    "corrupted".
-  - It adds a pr_debug line.
-  - The PARAM_AREA check is rewritten to use the decoded locals, with
-    the same meaning.
-- **2.3 Mechanism.** Logic fix: a size check that is too strict rejects
-  a valid, PAPR-conformant partial CPU-state dump.
-- **2.4 Quality.**
-  - The boolean `!(eq || (cpu && le))` is correct.
-  - The equality case behaves exactly as before.
-  - The consumer, `rtas_fadump_build_cpu_notes()`, walks only `num_cpus`
-    entries from the REGSAVE header and checks each CPUSTRT marker, so a
-    shorter region is parsed correctly.
-  - Regression risk is minimal. The code runs only in the capture kernel
-    after a crash.
+- **3.1 Record:** `173acc7ce8538` introduced the driver in **v2.6.25**
+  with channel comments that already named the wrong variable and a
+  status callback that omitted `cookie`. `a1c0331901806` established the
+  current `@chan`/`dchan` spelling in **v2.6.34**. `0793448187643`
+  introduced `fsl_tx_status` and its undocumented `txstate` argument in
+  **v2.6.35**. All three commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. The three contributing
+  changes above were identified from blame and checked against their
+  actual diffs.
+- **3.3 Record:** Recent file history includes allocation-helper
+  conversions `bf4afc53b77ae` and `69050f8d6d075` and DMA-mask
+  correction `00ff4d68a9ae4`. The four mismatches persist at `HEAD`. The
+  mailing-list series history is relevant to provenance, but none of its
+  other patches is required here.
+- **3.4 Record:** Rosen Penev is a recurring DMAengine contributor. The
+  author-filtered history includes `fsl_raid` and `mv_xor` changes
+  around the submission date. Local `MAINTAINERS` lists Zhang Wei for
+  this driver, Vinod Koul as DMAengine maintainer, and Frank Li as
+  DMAengine reviewer. [Driver maintainership](</home/sasha/linux-
+  cve/MAINTAINERS:10379>) · [DMAengine
+  maintainership](</home/sasha/linux-cve/MAINTAINERS:7700>)
+- **3.5 Record:** The candidate references no prerequisite commit. The
+  patch uses only parameter names already present locally, and the
+  unmodified upstream diff passes `git apply --check`.
 
-## Phase 3: Git history
+### Phase 4 — Mailing-list evidence
 
-- **3.1 Blame.** The check and the per-region loop come from
-  `78d5cc15fb7d1` ("add support for multiple boot memory regions", 2024,
-  v6.10-era). The equality requirement goes back to `f35120115b767`
-  (2019). The buggy code is present in this tree.
-- **3.2 Fixes: target.** None given.
-- **3.3 File history.** The newest local change is `b3580dd1c68ce` (RTAS
-  busy-wait timeout). This file is identical to the upstream parent of
-  the fix. It is a standalone patch, not part of a series.
-- **3.4 Author.** Shivang Upadhyay (IBM) is a fadump contributor;
-  another commit of theirs is `6ed8332639853` (kmsg_dump in the fadump
-  panic path), which is unrelated. The patch was merged by the powerpc
-  maintainer.
-- **3.5 Dependencies.** None. `git apply --check` succeeds on v7.3.6.
+- **4.1 Record:** `b4 dig` matched the September 10 standalone
+  `[PATCHv2]` by patch ID. Its revision search also found the June v1,
+  v3, and v4 series. The retrieved v3 and v4 postings contain this fix
+  as patch 15/15. The v1 message identified by `b4` concerns a different
+  change. In June, Frank Li reviewed the documentation fix and asked
+  that it appear first so it could be picked independently. In
+  September, Vinod Koul confirmed the standalone patch’s upstream commit
+  ID. The retrieved patch-specific replies contain no objection or
+  explicit stable nomination. [Frank Li’s
+  review](https://lore.kernel.org/dmaengine/airYBcTxaSuCMIhj@lizhi-
+  Precision-Tower-5810/) · [September
+  submission](https://lists.openwall.net/linux-kernel/2026/09/10/2798) ·
+  [Maintainer reply](https://lists.openwall.net/linux-
+  kernel/2026/09/15/2708)
+- **4.2 Record:** `b4 dig -w` lists Rosen Penev, Zhang Wei, Vinod Koul,
+  Frank Li, and the `dmaengine`, `linuxppc-dev`, and `linux-kernel`
+  lists. Frank Li supplied the review. [Submission
+  headers](https://lists.openwall.net/linux-kernel/2026/09/10/2798)
+- **4.3 Record:** The `Link` identifies the patch submission. It
+  describes the warnings directly. No separate bug report or affected-
+  user count was identified. [Original submission](https://patch.msgid.l
+  ink/20260910202453.47887-1-rosenp@gmail.com)
+- **4.4 Record:** The earlier series included driver lifecycle and
+  resource-management changes. The author explicitly recorded that the
+  September revision split this fix from the series. The exact preimage
+  match and local apply check independently establish that it stands
+  alone. [June series](https://lists.openwall.net/linux-
+  kernel/2026/06/11/177) · [Standalone
+  revision](https://lists.openwall.net/linux-kernel/2026/09/10/2798)
+- **4.5 Record:** No stable-specific rationale surfaced in the
+  accessible results. Direct stable-archive searches returned access or
+  retrieval errors, so the existence of a separate stable-list
+  discussion is **unverified**.
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics
 
-- **4.1 History.**
-  - `b4 dig -a` finds v4 (2026-08-28) and v5 (2026-09-28); the merged
-    commit is v5.
-  - v1 was a QEMU patch padding placeholder CPU entries, posted on qemu-
-    devel. During review, Aditya Gupta pointed out that QEMU follows
-    PAPR and asked whether the fix belongs in the kernel.
-  - v2 moved the fix to the kernel.
-  - On v2, Sourabh Jain wrote: "as per PAPR, firmware only promises to
-    send CPU data of online CPUs, so it is OK to accept bytes dumped
-    less than the source_len for CPU_STATE_DATA." His other comments
-    were style points (checkpatch, a redundant variable).
-  - There were no NAKs.
-- **4.2 Reviewers.** Sourabh Jain reviewed it. linuxppc-dev, the powerpc
-  maintainers (mpe, npiggin, chleroy) and Maddy were on Cc. Maddy
-  applied it (b4-ty on 2026-10-14).
-- **4.3 Bug report.**
-  - Reported against a distro 6.12-based kernel running on QEMU pseries
-    with `-smp 8,maxcpus=64`.
-  - Symptom: "Dump taken by platform is incomplete (0)", followed by a
-    storm of OOPSes and a guest crash.
-  - The reporter retested with the fix and gave Tested-by.
-- **4.4 Series.** Single patch.
-- **4.5 Stable discussion.** Not checked: a direct lore web search
-  returned 403, and a `lei` query I tried found nothing.
+- **5.1 Record:** The four documented functions are
+  `fsl_dma_alloc_chan_resources`, `fsl_dma_free_chan_resources`,
+  `fsl_dma_memcpy_issue_pending`, and `fsl_tx_status`.
+- **5.2 Record:** `fsldma_of_probe` installs all four as DMAengine
+  callbacks. `dma_chan_get` and `dma_chan_put` dispatch allocation and
+  release. Pending work is dispatched through `dma_async_issue_pending`,
+  `dma_issue_pending_all`, and `dma_run_dependencies`. Status is queried
+  through `dmaengine_tx_status` and `dma_async_is_tx_complete`.
+  [Callback registration](</home/sasha/linux-
+  cve/drivers/dma/fsldma.c:1245>) · [DMAengine core](</home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:477>) · [DMAengine
+  wrappers](</home/sasha/linux-cve/include/linux/dmaengine.h:1375>)
+- **5.3 Record:** Allocation calls `dma_pool_create`. Release cleans
+  descriptors and destroys the pool. Issue-pending calls
+  `fsl_chan_xfer_ld_queue` under `desc_lock`. Status passes `dchan`,
+  `cookie`, and `txstate` to `dma_cookie_status` and can clean
+  descriptors before querying again. These bodies confirm the meaning of
+  the documented arguments. [Allocation](</home/sasha/linux-
+  cve/drivers/dma/fsldma.c:690>) · [Release](</home/sasha/linux-
+  cve/drivers/dma/fsldma.c:743>) · [Issue and
+  status](</home/sasha/linux-cve/drivers/dma/fsldma.c:878>)
+- **5.4 Record:** The diagnostic path is Kbuild’s optional extra-warning
+  check, or a direct userspace invocation of kernel-doc, parsing the
+  driver source. It requires neither a syscall into the driver nor
+  Freescale hardware. [Kbuild checker](</home/sasha/linux-
+  cve/scripts/Makefile.build:170>) · [Compile rule](</home/sasha/linux-
+  cve/scripts/Makefile.lib:270>)
+- **5.5 Record:** Nearby `fsldma_free_desc_list` correctly documents its
+  actual `chan` argument. The full-file checker found no parameter
+  warnings after the patch. With `-Wall`, four distinct return-value
+  documentation warnings persist outside the parameter corrections.
+  [Sibling function](</home/sasha/linux-cve/drivers/dma/fsldma.c:715>)
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1–5.3 Call path.**
-  - `rtas_fadump_process()` is called only through
-    `fw_dump.ops->fadump_process`.
-  - That is called from `fadump_process()` in
-    `arch/powerpc/kernel/fadump.c`, early in capture-kernel boot, when
-    `dump_active` is set.
-  - On failure it jumps to `err_out`, which calls
-    `fadump_invalidate_release_mem()`: the elfcorehdr is dropped, the
-    preserved memory is released, and `/proc/vmcore` is never exported.
-- **5.4 Reachability.** Any pseries LPAR or KVM guest using fadump whose
-  firmware dumps fewer CPUs than it reserved space for. With QEMU, that
-  means any guest with `maxcpus > cpus`, which is common with libvirt
-  CPU-hotplug setups. It is not triggered by unprivileged users; it
-  happens after any kernel crash.
-- **5.5 Similar patterns.** The PARAM_AREA case still uses an exact
-  match, which is fine there.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile independently reports `7.3.6`. The
+  incorrect entries are present at lines 684, 741, 876, and 889.
+  [Version](</home/sasha/linux-cve/Makefile:2>) · [First affected
+  comment](</home/sasha/linux-cve/drivers/dma/fsldma.c:684>)
+- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
+  parent both use file blob `22d62d958abd9`. `git apply --check
+  --verbose` accepted the upstream patch. No backport adjustment is
+  needed.
+- **6.3 Record:** A path-limited history search found no equivalent
+  correction. The local preimage and reproduced diagnostics directly
+  confirm the issue persists.
 
-## Phase 6: Local tree
+### Phase 7 — Subsystem context
 
-- **6.1** The buggy check sits at `arch/powerpc/platforms/pseries/rtas-
-  fadump.c:472` and is identical to the upstream pre-image.
-- **6.2** The patch applies cleanly; the file has no divergence from
-  upstream.
-- **6.3** No earlier or alternative fix is present.
+- **7.1 Record:** **PERIPHERAL**, specific to the Freescale Elo
+  DMAengine driver. `CONFIG_FSL_DMA` selects `fsldma.o` and depends on
+  `FSL_SOC`. [Kconfig](</home/sasha/linux-cve/drivers/dma/Kconfig:207>)
+  · [Driver Makefile](</home/sasha/linux-cve/drivers/dma/Makefile:36>)
+- **7.2 Record:** The last 20 local `drivers/dma/` changes show active
+  subsystem maintenance, including `ste_dma40` fixes. The most recent
+  local change to `fsldma.c` itself dates to February 2026. Blame
+  establishes the much greater age of these particular comments.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **7.1** powerpc pseries firmware-assisted dump: platform-specific, but
-  it is the main crash-dump mechanism on IBM Power.
-- **7.2** The subsystem is mature and moderately active.
+- **8.1 Record:** The direct beneficiaries are people reading or
+  validating this driver’s documentation and builders running kernel-doc
+  checks on this file.
+- **8.2 Record:** Parsing the source reproduced the warnings
+  deterministically as an ordinary user. Kbuild invokes this check for
+  in-tree sources with extra warnings enabled and accepts checker flags
+  through `KDOCFLAGS`. [Kbuild rule](</home/sasha/linux-
+  cve/scripts/Makefile.build:170>) · [KDOCFLAGS
+  documentation](</home/sasha/linux-
+  cve/Documentation/kbuild/kbuild.rst:180>)
+- **8.3 Record:** **LOW severity.** The ordinary checker exits
+  successfully while reporting ten distinct parameter warnings. With
+  `-Werror`, the same file fails with exit status 3. The patched file is
+  silent and exits 0 in both modes. No runtime failure is claimed.
+- **8.4 Record:** The benefit is narrow and demonstrated: accurate
+  parameter documentation and a passing strict check. Regression risk is
+  negligible because all ten changed lines are inside comments. That
+  trade-off favors inclusion under the requested documentation
+  exception.
 
-## Phase 8: Impact and risk
+### Phase 9 — Synthesis
 
-- **8.1 Who is affected.** pseries users (KVM guests and possibly
-  PowerVM) with fadump enabled and fewer online CPUs than the firmware
-  reserved for.
-- **8.2 Trigger.** Deterministic: every fadump capture in that
-  configuration.
-- **8.3 Severity.**
-  - The crash dump is lost: no vmcore, so post-mortem analysis of
-    production crashes is impossible.
-  - The reporter also saw a cascade of OOPSes in the capture kernel. I
-    did not establish that they are caused by the failed-processing
-    path, so they do not drive this decision.
-- **8.4 Benefit vs risk.** Medium-high benefit: the crash-dump feature
-  becomes usable again. Very low risk: a few lines, only the capture-
-  kernel path, exact-match behaviour unchanged.
+- **9.1 Record:** Evidence for inclusion is the reproduced strict-check
+  failure, verified correction, subsystem review, exact file match, and
+  lack of dependencies. The limiting factor is low severity for ordinary
+  builds and deployed kernels. A separate stable-list discussion and a
+  full kernel build were not verified. Neither is needed to establish
+  the measured documentation defect.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local rules require user benefit and exclude trivial edits without it.
+  The strict-check result supplies a concrete benefit here. [Local
+  stable rules](</home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8>)
 
-## Phase 9: Synthesis
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Entries match the
+  declarations. The before/after checker test passes. |
+  | Fixes a real bug affecting users | PASS | Ten distinct diagnostics
+  reproduced, including a failing strict check. |
+  | Important operational issue | FAIL | Low-severity documentation
+  defect. No crash, corruption, or runtime malfunction identified. |
+  | Small and contained | PASS | One file, four comments, +6/−4. |
+  | No new feature or API | PASS | Every edited line is a comment. |
+  | Applies to the local tree | PASS | Identical preimage and successful
+  apply check. |
 
-**For backporting:**
-- It is a real, reported, reproducible failure, and the reporter tested
-  the fix.
-- Reviewed by a fadump developer and merged by the powerpc maintainer.
-- PAPR only guarantees data for online CPUs, so the old check was wrong.
-- The fix is small, clean, and self-contained.
-- The bug is in this tree, and the reporter hit it on a distro
-  6.12-based kernel.
+- **9.3 Record:** **Documentation correction.** The user’s stated
+  exception covers incorrect comments. The measured strict-check
+  improvement gives this correction value beyond wording alone.
+- **9.4 Record:** The technical evidence supports backporting the
+  standalone patch to v7.3.6 as written.
 
-**Against backporting:**
-- Platform-specific.
-- The most visible trigger is QEMU's pseries fadump, which is fairly
-  recent.
+### Verification
 
-**Unresolved:**
-- Whether PowerVM ever reports a short CPU_STATE_DATA.
-- What causes the OOPS cascade.
-- Whether stable has discussed this before.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Phase | Actions performed and results |
 |---|---|
-| 1. Obviously correct and tested | PASS (Tested-by, logic checked) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS (lost crash dump, MEDIUM-HIGH) |
-| 4. Small and contained | PASS (+15/-3, one function) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS (clean) |
-
-**Exception category:** Not strictly one. In practice it works like a
-firmware-compatibility workaround.
-
-## Verification
-
-- [Phase 1] Read the full commit message of `b3d75e2bc299a` on
-  `origin/master`; all tags confirmed as listed.
-- [Phase 2] Read the local `rtas_fadump_process()` and
-  `rtas_fadump_build_cpu_notes()`: the notes builder loops over
-  `num_cpus` from the header and checks CPUSTRT for each.
-- [Phase 2] `cpu_state_data_size` comes from the firmware's
-  `ibm,configure-kernel-dump-sizes` (`rtas_fadump_dt_scan`), confirming
-  source_len is set by the firmware.
-- [Phase 3] `git blame`: lines 460–483 come from `78d5cc15fb7d1` (2024),
-  the comment from `f35120115b767` (2019).
-- [Phase 3] `git merge-base --is-ancestor`: the commit is NOT in HEAD.
-  `git describe --contains` places it in mainline after 7.3.
-- [Phase 3] `git diff b3d75e2bc299a~1 HEAD -- rtas-fadump.c/.h`: empty,
-  so the file is identical. `git apply --check`: applies cleanly.
-- [Phase 4] `b4 dig -a`: v4 and v5 found. The v5 mbox has only the patch
-  and the maintainer's b4-ty, with no objections.
-- [Phase 4] Read the v1/v2 QEMU threads and the v2 kernel thread
-  (Aditya's PAPR argument, Sourabh's review); confirmed there were no
-  NAKs.
-- [Phase 4] Read the original bug report: distro 6.12 kernel, QEMU `-smp
-  8,maxcpus=64`, the "incomplete (0)" error, and the OOPS traces.
-- [Phase 5] `arch/powerpc/kernel/fadump.c`: `fadump_process()` jumps to
-  `err_out` and calls `fadump_invalidate_release_mem()`.
-  `elfcorehdr_addr` is never set, so there is no vmcore.
-- [Phase 6] `git describe HEAD` = v7.3.6; the buggy check is at line
-  472.
-- UNVERIFIED: the root cause of the OOPS cascade seen in the report.
-- UNVERIFIED: whether PowerVM firmware triggers the same mismatch.
-- UNVERIFIED: stable-list history (lore web search returned 403; the
-  `lei` query found nothing).
-- UNVERIFIED: no ppc64 build was run locally. The file is identical to
-  upstream, so the upstream build applies.
+| 1 | Checked the repository root, Makefile, `HEAD`, and project-memory
+location. The matching project has no `memory/` directory. Initial
+sandbox commands could not start because `/tmp` had exhausted its
+inodes. Read-only retries succeeded. A path-limited search on `master`
+returned no match and the `linus/master` ref was unavailable. Named
+release and origin refs identified `eb18901d48197`; its message and
+trailers match the supplied candidate. |
+| 2 | Inspected the commit stat, blob diff, all four hunks, and adjacent
+declarations. Confirmed +6/−4 in one file. The candidate passed the diff
+whitespace check. |
+| 3 | Ran bounded line-range blame, inspected the three historical
+changes, and checked ancestry against `HEAD` and adjacent release tags.
+Examined the last 20 file changes, path-limited subject searches, ten
+author-filtered DMAengine commits, and the two maintainer entries. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Checked the submission, June
+review, September reply, and original recipients using b4 and archive
+copies. Some direct web and b4 fetches failed. A b4 library query
+initially lacked configuration and succeeded after initialization.
+Direct stable-list and mirror queries did not yield a verifiable result.
+|
+| 5 | Semcode was unavailable. Used source searches and function-body
+reads to trace callback registration, dispatch, callees, the neighboring
+comment, and Kbuild’s checker invocation. |
+| 6 | Compared the working file, `HEAD` blob, and candidate-parent blob.
+Ran the upstream diff through `git apply --check --verbose`. Confirmed
+the working driver file was unchanged after the tests. |
+| 7 | Read the driver Kconfig and Makefile entries and compared path-
+limited driver and subsystem histories. |
+| 8 | Ran the local checker on the working source and a temporary copy
+of the exact candidate blob. `-none` returned 0 before and after, with
+ten distinct parameter diagnostics before and zero after. `-none
+-Werror` changed from 3 to 0. The checker printed each diagnostic twice.
+With `-Wall`, four distinct return-value warnings persisted. |
+| 9 | Read the checkout’s stable rules and assessed all six requested
+criteria against the diff, checker output, and apply test. No full
+kernel build or hardware test was performed. |
 
 **YES**
 
- arch/powerpc/platforms/pseries/rtas-fadump.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/dma/fsldma.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/arch/powerpc/platforms/pseries/rtas-fadump.c b/arch/powerpc/platforms/pseries/rtas-fadump.c
-index 3bb4ac2ab6cc3..9b9e09f3d9000 100644
---- a/arch/powerpc/platforms/pseries/rtas-fadump.c
-+++ b/arch/powerpc/platforms/pseries/rtas-fadump.c
-@@ -459,6 +459,8 @@ static int __init rtas_fadump_process(struct fw_dump *fadump_conf)
- 	/* Check if the dump data is valid. */
- 	for (int i = 0; i < be16_to_cpu(fdm_active->header.dump_num_sections); i++) {
- 		int type = be16_to_cpu(fdm_active->rgn[i].source_data_type);
-+		uint64_t bytes_dumped = be64_to_cpu(fdm_active->rgn[i].bytes_dumped);
-+		uint64_t source_len = be64_to_cpu(fdm_active->rgn[i].source_len);
- 		int rc = 0;
+diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
+index 22d62d958abd9..6ce0e5668dc2a 100644
+--- a/drivers/dma/fsldma.c
++++ b/drivers/dma/fsldma.c
+@@ -681,7 +681,7 @@ static void fsldma_cleanup_descriptors(struct fsldma_chan *chan)
  
- 		switch (type) {
-@@ -469,10 +471,20 @@ static int __init rtas_fadump_process(struct fw_dump *fadump_conf)
- 				pr_err("Dump taken by platform is not valid (%d)\n", i);
- 				rc = -EINVAL;
- 			}
--			if (fdm_active->rgn[i].bytes_dumped != fdm_active->rgn[i].source_len) {
--				pr_err("Dump taken by platform is incomplete (%d)\n", i);
-+
-+			/*
-+			 * Make sure that dump is collected for entire region.
-+			 * CPU_STATE_DATA region is allowed to dump less than allocated space.
-+			 */
-+			if (!(bytes_dumped == source_len ||
-+			(type == RTAS_FADUMP_CPU_STATE_DATA && bytes_dumped <= source_len))) {
-+				pr_err("Dump taken by platform is %s (%d)\n",
-+					(bytes_dumped < source_len ? "incomplete" : "corrupted"), i);
-+				pr_debug("type -> %d, bytes_dumped -> %llx, source_len -> %llx\n",
-+					 type, bytes_dumped, source_len);
- 				rc = -EINVAL;
- 			}
-+
- 			if (rc) {
- 				pr_warn("Region type: %u src addr: 0x%llx dest addr: 0x%llx\n",
- 					be16_to_cpu(fdm_active->rgn[i].source_data_type),
-@@ -482,7 +494,7 @@ static int __init rtas_fadump_process(struct fw_dump *fadump_conf)
- 			}
- 			break;
- 		case RTAS_FADUMP_PARAM_AREA:
--			if (fdm_active->rgn[i].bytes_dumped != fdm_active->rgn[i].source_len ||
-+			if (bytes_dumped != source_len ||
- 			    fdm_active->rgn[i].error_flags != 0) {
- 				pr_warn("Failed to process additional parameters! Proceeding anyway..\n");
- 				fadump_conf->param_area = 0;
+ /**
+  * fsl_dma_alloc_chan_resources - Allocate resources for DMA channel.
+- * @chan : Freescale DMA channel
++ * @dchan : Freescale DMA channel
+  *
+  * This function will create a dma pool for descriptor allocation.
+  *
+@@ -738,7 +738,7 @@ static void fsldma_free_desc_list_reverse(struct fsldma_chan *chan,
+ 
+ /**
+  * fsl_dma_free_chan_resources - Free all resources of the channel.
+- * @chan : Freescale DMA channel
++ * @dchan : Freescale DMA channel
+  */
+ static void fsl_dma_free_chan_resources(struct dma_chan *dchan)
+ {
+@@ -873,7 +873,7 @@ static int fsl_dma_device_config(struct dma_chan *dchan,
+ 
+ /**
+  * fsl_dma_memcpy_issue_pending - Issue the DMA start command
+- * @chan : Freescale DMA channel
++ * @dchan : Freescale DMA channel
+  */
+ static void fsl_dma_memcpy_issue_pending(struct dma_chan *dchan)
+ {
+@@ -886,7 +886,9 @@ static void fsl_dma_memcpy_issue_pending(struct dma_chan *dchan)
+ 
+ /**
+  * fsl_tx_status - Determine the DMA status
+- * @chan : Freescale DMA channel
++ * @dchan : Freescale DMA channel
++ * @cookie : DMA transaction identifier
++ * @txstate : DMA transaction state
+  */
+ static enum dma_status fsl_tx_status(struct dma_chan *dchan,
+ 					dma_cookie_t cookie,
 -- 
 2.53.0
 
