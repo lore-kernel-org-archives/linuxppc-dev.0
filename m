@@ -2,65 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4932E60AA257
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D65607FD73
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQPP09VBz3c2G;
-	Tue, 22 Dec 2026 04:34:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874488;
-	cv=none; b=l4f1IPjOhJI4CK8hMUlLwQ1aZm2hACNyPVwXCmZtgqvx7Zc9QPVHRCnp14jlPWKCO/gd97jezT0coU1p3HGEqo0N7+DX6F1im0rU24DbGz+FmumX0jwpmaU5WE6VU4R8nJmvX2egNss9WOptGUA1Jh4th186T/4h+uN7WQMl96k+30X4zaTpYT1Yk4GIj0d0jvojfVfLtRiBuXL8TSqYQo76RUXt3vkXq2QitqlPssCGQBvH/J+6vnTtu1seu3yM8uE4qEAnFKOABEU4BzJgDgsLUTC3JycYvCIBnv9a+T0oVqNucAgOZusjh1Te+2QXpR1w2VBqx5WZsAZdZFYz/w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQRk6zyFz3c2G;
+	Tue, 22 Dec 2026 04:36:50 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874610;
+	cv=none; b=YU8padt72hEXVWCQQSJP8EKhPkKxaWtKZb/R0ln0N+mNg0nojpc/FXSXMhFidbhQWTVvLryeBHu7ySdLugpr4vng66K2CBVsk4YnCiCbMpG6utHx4+/XP+rzBWF6RxMElN16ASZu6z7LMOwRGGiPG9UeGVTQI8pzi/sphLHTgyyjf9Cx4YchBC2yOyPmEf9dmdhJOg7kAkGtUV7ABsuXKqfqkilaS0m7qQMfhjercuw/SQRCXMkb9qEREkeyyUJthZHBRM+GYYKmINoF3kg39/vhZj4kiBE5ipWbAgWQpul9tsTDMCDn3kaUMj5doM0N38VJysDIRydffTOphmBvHw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797874488; c=relaxed/relaxed;
-	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
+	t=1797874610; c=relaxed/relaxed;
+	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=MexAR4k/NzA2SVFI3QZrYzhXwupvi0T/k2eGK11b6WLkbuf8DoeoY4CjU1wulL82fXVoqoPdU27N0+45S9efHtI8muN4d08RFnVJk5CfhdPTTX/M1aZ0cnXFmoQxQ/Ixzv99dxjgzIdJGNiVyqR6jGFgawAOTLWjZFLfGTHrw6q3OP5TDSetWERX5NLtulsEnoVOzuzZsw31rT86vIWhgYgCHf7lg0sdyshs3iEAMVXjEhK0YuSEXA9yPcm8wpmvVb7BXVEXz8t941rFqlWszJ8GTGUH33caP0DTqS/3GNHKx3H0nasl4JVZYnWsUhnE3YKcFJ2nqFT4stYo78rU/g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=NEO1AW3vWUWL5fdGt7Kzb1A37ULi+iE5G720eI8PVSemNR5zt173Ur3uczUus78ksjxCpZH7cCKh4r0IlX+wxcKJpPbSaq0o4tfZEeU6OTYi4ZRO3xJM4ceseQHvYBjbCYKNk9LYHW39gpAdO4WJIpQPh7eEQn6oR5ekIBti7nzUzv4B5Gz9ryO/JYb2N6wVtG28l9uWpTEFUFkokQyswD4ouPyZiMsR45T4e6WW+x2erA43euKMgtFayviDwSMziPY3C2x6ge286/a5CtOXzZjmwxdW+nJyVVkCurxeTmnMJRwrhFgupIpZA7DlgMnJvH8m4YB1iU2pLtW9yAEiMg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQPN0Mtxz3bjc
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:34:48 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQRj4LnVz3bjc
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:36:49 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7DC68624FA;
-	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76491F000DD;
-	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8BD8962555;
+	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACEC1F000D9;
+	Mon, 21 Dec 2026 17:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874485;
-	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
+	s=k20260515; t=1797874607;
+	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJJendfFMwx/kH3ZUKEZB5JMftghnqN5fslzce5cknc9UHnGyTzd8B5p7bTY5YB/b
-	 ir1s/+Z8dwJWZnpdRntlbykiOU9ngVMr8I98k0fAHW8DfRD4otEK7Lwhj0+Mi5T60E
-	 XB2ioamq3S6a+Nl3BsYtEE0TykUftSH3NFLwx1dgCudqROatgFfZaPgETkVdEsENoM
-	 JSQjTjEGk6BSGchtEe3r1YqlN/vczfKEhJFkHDNfYS3vL94SUiXzaOuwl5zvh7sX3H
-	 Z4wRTfzF4iYnhYJ6MWNkNKUHzBTDSX9kdjjr6824TtY3/WI7mRNdP/59x+c8bXa4UB
-	 4bYRkfc3CAqRQ==
+	b=WwCAADNC0tW0/Dh89aykrekFIegBZTTxnVmiaQ1Y5s7K+oFWDYSgWOcTzetAc87XO
+	 UME66P9xKpTdVTZihEH4dqu281JgGgBdxLHm0UVVLeJjGNeQAUykNXLz2RWksVR1S5
+	 cVH89aZzB8lT64kFZL+dIrbxL9fdArFwyVnXe13llROZzaYbgwLazYQdtlk+cY2LcQ
+	 jjzpjOSGef1yGcEY+gc0zitr6BfFR6QqaX+bG9mP70WN9Ik9G3jec+r6RvsllJ1Q7I
+	 KrVCtVPCsa+eIPBW5dwUfSx14vLJlGG8NBwX6G+i1OUtbtveLRck1r/W39NNU8Xl4j
+	 oowM+QQWAzu7w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fabio Estevam <festevam@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	shengjiu.wang@gmail.com,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	mpe@ellerman.id.au,
+	devicetree@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: fsl_utils: Tolerate fractional PLL rate residue
-Date: Mon, 21 Dec 2026 12:00:08 -0500
-Message-ID: <20261221171316.1184659-693-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] powerpc/dts: mpc5121: Move GPIO controller properties to SoC dtsi
+Date: Mon, 21 Dec 2026 12:01:16 -0500
+Message-ID: <20261221171316.1184659-761-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -89,266 +87,324 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fabio Estevam <festevam@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit cc3fc99f1bce93c3ae3771ef98cb91a566da857e ]
+[ Upstream commit dcc3091bde54bbf870b56edb3c91a420c1bcdb29 ]
 
-fsl_asoc_constrain_rates() admits a sample rate only when an audio PLL
-divides it exactly. On i.MX8M Plus, fractional audio PLLs may read a few
-hertz off their nominal rate after clk_set_rate(). For example,
-audio_pll1 can read 393215997 Hz after restoring 393216000 Hz.
+Define gpio@1100 with label gpio_pic as a GPIO controller and
+interrupt controller directly in mpc5121.dtsi so all MPC5121 boards
+inherit the correct controller capabilities.
 
-This residue can make the helper exclude a valid sample-rate family,
-causing a 48 kHz stream to fail or be resampled after PLL trimming.
-Accept remainders within 100 Hz of either end of the divisor range.
-The other rate family differs by tens of kilohertz, so the tolerance
-does not make the families overlap.
+Remove the redundant local controller property declaration block from
+ac14xx.dts.
 
-Observed on a custom i.MX8MP-based board: after 44.1 kHz playback and
-PLL trimming, subsequent 48 kHz playback was silently resampled.
-
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
-Link: https://patch.msgid.link/20261019224724.236388-1-festevam@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Assisted-by: Antigravity:gemini-3.5-flash
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-1198bd108502@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ASoC: fsl_utils: Tolerate fractional PLL rate residue
-(upstream cc3fc99f1bce9)
+I recommend backporting `dcc3091bde54` to the checked-out **Linux
+v7.3.6** tree. Two board DTBs, MPC5121ADS and PDM360NG, omit `#gpio-
+cells`, which their existing GPIO binding requires. A test consumer
+referencing the controller by its existing node path failed the
+compiler’s GPIO check before the patch and passed afterward. AC14xx, the
+board that already supplied the properties, produced a byte-identical
+DTB. This qualifies as a device-tree correction for existing hardware.
+The touchscreen conversion has a separate purpose and is unnecessary for
+this backport.
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem `ASoC: fsl_utils`. The verb is "Tolerate", which
-  here means it corrects an over-strict check. The commit stops the
-  helper from rejecting valid sample-rate families when an audio PLL
-  reads a few Hz off its nominal rate.
-- **1.2** Tags: only the author's SoB (Fabio Estevam), `Link:
-  patch.msgid.link/20261019224724.236388-1-festevam@gmail.com`, and Mark
-  Brown's SoB. There is no Reported-by, Tested-by, Reviewed-by, Fixes:
-  or Cc: stable.
-- **1.3** The bug: `fsl_asoc_constrain_rates()` only admits a rate when
-  a PLL rate divides it exactly. i.MX8MP fractional PLLs can read
-  slightly off after `clk_set_rate()`, for example 393215997 instead of
-  393216000. When that happens the whole 48 kHz family is dropped from
-  the hw constraint. The commit reports this was observed on a custom
-  i.MX8MP board: after 44.1 kHz playback and PLL trimming, 48 kHz
-  playback was silently resampled, and the message says the stream could
-  also fail.
-- **1.4** This is an explicit functional bug fix. It is not a feature.
+## Phase 1 — Commit message
 
-### Phase 2: Diff analysis
-- **2.1** One file, `sound/soc/fsl/fsl_utils.c`, +22/-3. It adds the
-  `FSL_RATE_CONSTR_TOL_HZ` define and changes only
-  `fsl_asoc_constrain_rates()`. Surgical.
-- **2.2** Before, a rate was accepted only if `do_div(clk_rate[j], rate)
-  == 0`. After, it is accepted if the remainder is ≤100 or ≥rate−100.
-  The rest of the logic is unchanged: zero-rate clocks are skipped, and
-  an empty result still falls back to the original list.
-- **2.3** Logic/correctness fix: exact-match arithmetic was applied to
-  clocks whose readback is quantized.
-- **2.4** The fix is obviously correct. `rate` is at least 8000, so
-  `rate - 100` cannot underflow, and the u32 remainder from `do_div` is
-  handled correctly. I simulated every rate in the SAI, MICFIL and XCVR
-  lists against 393216000/393215997, 361267200/361267197,
-  24.576M/22.5792M and 49.152M/45.1584M. The tolerance accepts exactly
-  the same set as an exact match, and the two families never mix. The
-  worst cross-family remainder for the PLLs is 3200 Hz or more.
-  Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `powerpc/dts`, MPC5121. The action is **Move**. The
+intent is to describe the GPIO and interrupt provider once in the shared
+SoC include. |
+| 1.2 Tags | `Assisted-by: Antigravity:gemini-3.5-flash` · `Signed-off-
+by: Dmitry Torokhov <dmitry.torokhov@gmail.com>` · `Signed-off-by:
+Madhavan Srinivasan <maddy@linux.ibm.com>` · `Link:` [original submissio
+n](https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-
+1198bd108502@gmail.com). There are no other trailers. |
+| 1.3 Body | The author identifies a board-local declaration of SoC-wide
+capabilities. The message gives no affected version, field report,
+crash, or reproduction procedure. |
+| 1.4 Hidden fix | The word “Move” understates the effect. AC14xx
+already has the complete declaration. The other two boards inherit an
+incomplete node, including the omission of a mandatory property. |
 
-### Phase 3: Git history
-- **3.1** git blame: every line of the loop comes from 820bcaeb1ff57
-  "ASoC: fsl_utils: Add function to constrain rates" (Nov 2024, v6.14
-  cycle). SAI and XCVR started using it through 4edc98598be43 and
-  b622b677d255b; MICFIL was switched to it by daf7a173fc7c4.
-- **3.2** There is no Fixes: tag. Logically the bug dates back to
-  820bcaeb1ff57, which is in this tree.
-- **3.3** The file has had no churn since. The blob in v7.3.6
-  (`7651c64bc8373`) is identical to the upstream parent, so there are no
-  prerequisites. It is a standalone single patch.
-- **3.4** The author, Fabio Estevam, is a long-time i.MX contributor.
-  The patch was applied by Mark Brown, the ASoC maintainer.
-- **3.5** There are no dependencies.
+## Phase 2 — Diff
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig`: only v1 exists, and the applied version is that v1.
-  The thread has two messages: the patch and Mark's "Applied to
-  for-7.4". It then reached Linus through `asoc-fix-v7.4-merge-window`,
-  a fixes pull. There were no objections and no review comments.
-- **4.2** Recipients were Mark Brown, Shengjiu Wang (fsl ASoC reviewer)
-  and linux-sound.
-- **4.3** There is no external bug report beyond the author's own
-  observation.
-- **4.4** Not part of a series.
-- **4.5** A lei search found no stable-list discussion. 7.3.7, 6.18.66
-  and 6.12.120 do not carry it.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `ac14xx.dts` **+0/−13**. `mpc5121.dtsi` **+5/−1**.
+Total **+5/−14** across two device-tree files. No functions change. |
+| 2.2 Hunks | The AC14xx hunk removes its local `gpio_pic` declaration
+and explanatory comment. The SoC hunk gives the existing `gpio@1100`
+node that label, adds `gpio-controller` and `interrupt-controller`, and
+sets both cell counts to two. The register range and incoming interrupt
+remain identical. |
+| 2.3 Mechanism | DT GPIO lookup needs the provider’s `#gpio-cells` to
+parse a consumer reference. The binding explicitly requires that
+property and specifies a value of two. The IRQ driver also uses a two-
+cell translator. [Local binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/gpio/fsl,qoriq-gpio.yaml:68) |
+| 2.4 Quality | The change is confined to one hardware node. The
+compiled AC14xx blob was identical, and decompilation of the other two
+blobs showed exactly the four intended property additions. This
+establishes low regression risk for the shipped descriptions. |
 
-### Phase 5: Semantic analysis
-- **5.1–5.2** The one modified function, `fsl_asoc_constrain_rates()`,
-  has three callers. All of them call it at probe:
-  - `fsl_sai.c:1608`, with pll8k/pll11k
-  - `fsl_micfil.c:1548`, with pll8k/pll11k/clkext3
-  - `fsl_xcvr.c:1657`, spdif_only parts
-- **5.3** The result feeds `snd_pcm_hw_constraint_list()` at stream
-  startup (`fsl_sai.c:999`, `fsl_micfil.c:714`). Whatever rate list is
-  computed at probe is what userspace can open.
-- **5.4** The bug is reached whenever one of these drivers probes while
-  a PLL reads a non-exact rate. That can happen through a module load or
-  a deferred probe after audio clock activity.
-  - I checked `clk-pll14xx.c` in this tree.
-    `imx_pll14xx_calc_settings()` takes a "kdiv-only" path when the
-    target is within range of the current m/p/s. That path produces
-    quantized rates; for example, m=262, p=2, s=3 gives 393215995.
-  - The full search happens to land on exact readings: 393216000 with
-    m=655, p=5, s=3, and 361267200 with m=497, p=33, s=0.
-  - So whether the bug shows up depends on prior PLL state.
-- **5.5** No other driver repeats this exact-division pattern; the
-  helper is the single shared implementation.
+## Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The helper and all three callers are
-  present, so the buggy code exists here.
-- **6.2** The patch passes `git apply --check` cleanly, and the base
-  blob is identical to upstream.
-- **6.3** No other fix for this problem is present.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The incomplete MPC5121ADS node traces to `4df64c3e58d2` in
+v2.6.27. `81c6fdb65300` moved it into the shared include in v3.9.
+`fdeaf0e20e9f` added the complete AC14xx declaration in v3.10. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame, parent-file
+inspection, and release ancestry independently establish the history. |
+| 3.3 Related changes | `73e31235ca78` switched PDM360NG to the shared
+include. The latest local change touching the candidate files,
+`0070b2cbfe73`, renamed a watchdog node. The related upstream
+touchscreen conversion is `4e3187c83022`. |
+| 3.4 Author | `MAINTAINERS` lists Dmitry Torokhov as input maintainer
+and Madhavan Srinivasan as PowerPC maintainer. The path-limited author
+history also shows Torokhov’s earlier PowerPC GPIO conversion
+`1892e87a3e91`. |
+| 3.5 Dependencies | Patch 1 applies independently. Patch 2 uses the
+shared label to describe the touchscreen. Patch 3 removes the legacy
+board setup. Neither later patch is a prerequisite for correcting the
+provider. |
 
-### Phase 7: Subsystem
-- **7.1** ASoC driver for NXP i.MX8M/i.MX9 SoC audio. It is a peripheral
-  subsystem, but widely deployed in embedded and industrial boards.
-- **7.2** Active subsystem with steady fixes.
+## Phase 4 — Mailing lists
 
-### Phase 8: Impact and risk
-- **8.1** Affected users: i.MX8MM, 8MN, 8MP and i.MX9x boards using SAI,
-  MICFIL or XCVR.
-- **8.2** Trigger: a PLL reads non-exact at probe time because of
-  earlier rate changes or bootloader PLL settings that steer the kdiv-
-  only path. It is not triggerable by unprivileged users in a security
-  sense.
-- **8.3** Failure mode: a whole sample-rate family is silently removed.
-  `hw:` opens at 48 kHz fail, or the plug layer resamples, which
-  degrades audio. Severity is MEDIUM: a functional audio regression with
-  no crash.
-- **8.4**
-  - Benefit: moderate. Correct rate exposure restores native 48k-family
-    playback and capture.
-  - Risk: very low. The change is 22 lines in one function, the
-    tolerance only widens acceptance by ≤100 Hz, and I verified that
-    rate families cannot overlap.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID to v2 1/3
+and found v1 and v2. V2 changed touchscreen polarity and clarified early
+initialization in patch 2. A v1 automated reviewer raised a **pre-
+existing** concern about the touchscreen and GPIO driver claiming IPIC
+IRQ 78. Patch 1 leaves that routing intact. No NAK or stable nomination
+appeared in the retrieved threads. [V2 cover letter](https://lore.kernel
+.org/all/20260719-ads7846-pdm360ng-v2-0-1198bd108502@gmail.com/) · [V1 r
+eview](https://lore.kernel.org/all/20260719053420.59D041F000E9@smtp.kern
+el.org/) |
+| 4.2 Recipients | `b4 dig -w` listed DT recipients Rob Herring,
+Krzysztof Kozlowski, and Conor Dooley, alongside Madhavan Srinivasan,
+Michael Ellerman, Nicholas Piggin, Christophe Leroy, and the DT,
+PowerPC, and kernel lists. Madhavan signed the commit. There is no
+individual `Reviewed-by:` trailer. |
+| 4.3 Bug report | The `Link:` points to the patch submission. The
+retrieved discussions contain no hardware failure report for this
+omission. The author explicitly said the series had not been tried on
+real hardware. |
+| 4.4 Series | The author’s stated goal was to retire legacy ADS7846
+platform data. An earlier discussion confirms that motivation. The
+binding error on two existing DTBs is independently verifiable. [2024
+discussion](https://lore.kernel.org/all/ZoNHLjmSvCN12vU5@google.com/) |
+| 4.5 Stable history | Searches of the stable archive by subject and by
+`mpc5121` plus `gpio_pic` returned no matches. A control query found the
+local release announcement. |
 
-### Phase 9: Synthesis
-- **For:**
-  - It fixes a real, observed bug that is visible to users.
-  - It is tiny, self-contained and applies cleanly.
-  - It went upstream through a fixes pull from the ASoC maintainer.
-  - The buggy helper has been present since v6.14 and is in this tree.
-  - There is no API or behavior change beyond correct rate admission.
-- **Against:**
-  - It is not a crash, security or corruption issue.
-  - The trigger depends on PLL state at probe time.
-  - There is a single reporter on a custom board.
-- **Stable rules:**
-  1. Correct: PASS, verified by reading the code and by arithmetic
-     simulation.
-  2. Real bug: PASS, observed by the author.
-  3. Important: PASS in its borderline form; audio streams fail or are
-     silently resampled.
-  4. Small: PASS, +22/-3 in one function.
-  5. No new feature or API: PASS.
-  6. Applies: PASS, clean.
-- **Exception category:** this is close to a hardware workaround, since
-  it tolerates fractional-PLL quantization.
+## Phase 5 — Code semantics
 
-### Verification
-- [Phase 1] Read the commit message and the patch mail in the thread
-  mbox. No below-fold notes; tags as listed above.
-- [Phase 2] Read the diff and the in-tree function at
-  `fsl_utils.c:168-199`. A Python simulation of the rate lists against
-  nominal and off-by-3 Hz PLL rates shows the tolerance never admits the
-  other family.
-- [Phase 3] `git describe HEAD` gives v7.3.6. git blame attributes the
-  loop to 820bcaeb1ff57, and `git describe --contains` places that in
-  the v6.14 cycle. The file blob equals
-  `cc3fc99f1bce9~1:sound/soc/fsl/fsl_utils.c`. Callers were adopted via
-  4edc98598be43, b622b677d255b and daf7a173fc7c4.
-- [Phase 4] `b4 dig -a` shows only v1. `b4 dig -w` shows broonie,
-  shengjiu.wang and linux-sound as recipients. The mbox shows only
-  Mark's "Applied" reply. `git log v7.3..origin/master` shows the commit
-  landed with the asoc-fix-v7.4-merge-window merge. The lei search found
-  no stable discussion and no stable release containing the fix.
-- [Phase 5] git grep found the three callers, all in probe paths, and
-  the constraint use at stream startup. Read `clk-pll14xx.c:110-238`:
-  the kdiv-only path and floor division in `pll14xx_calc_rate()` explain
-  the non-exact readback.
-- [Phase 6] `git apply --check` of the upstream patch on this tree
-  succeeds.
-- UNVERIFIED: I did not trace the exact upstream clock path by which
-  "PLL trimming" happens at runtime on i.MX8MP. The author's scenario
-  may involve board-specific or userspace-driven PLL rate changes. In
-  mainline, as in this tree, the helper only runs at probe, so in-tree
-  exposure needs a probe after the PLL was moved, or a bootloader-
-  dependent kdiv-only setting at boot.
-- UNVERIFIED: whether specific shipping boards hit this at boot.
+| Step | Record: |
+|---|---|
+| 5.1 Modified functions | None. The affected object is
+`/soc@80000000/gpio@1100`. |
+| 5.2 Callers and consumers | Exactly three board sources include
+`mpc5121.dtsi`. AC14xx already references `gpio_pic` for consumers
+including SD card detect, write protect, and GPIO interrupts. The other
+two compiled trees contain no phandle to this provider. |
+| 5.3 Callees | `mpc8xxx_probe()` registers the GPIO chip, obtains the
+parent IRQ, and creates an IRQ domain using `irq_domain_xlate_twocell`.
+OF GPIO lookup calls `of_parse_phandle_with_args_map()` with `"gpio"`,
+which constructs and reads `#gpio-cells`. [GPIO
+driver](/home/sasha/linux-cve/drivers/gpio/gpio-mpc8xxx.c:324) · [OF
+lookup](/home/sasha/linux-cve/drivers/of/base.c:1553) |
+| 5.4 Reachability | On local PDM360NG, board initialization maps the
+GPIO registers and installs a pen-down callback through the SPI
+notifier. The touchscreen node inherits IPIC and specifies IRQ 78. The
+driver uses the callback when present. This candidate does not repair or
+reroute that touchscreen IRQ. [Board setup](/home/sasha/linux-
+cve/arch/powerpc/platforms/512x/pdm360ng.c:51) · [Touchscreen
+node](/home/sasha/linux-cve/arch/powerpc/boot/dts/pdm360ng.dts:177) |
+| 5.5 Similar patterns | AC14xx provides a local example of these exact
+four properties. The Freescale binding also contains a GPIO/interrupt
+provider example with both cell counts set to two. |
 
-Conclusion: a small, clearly correct fix for a real audio bug in code
-this tree carries. It applies cleanly, and the regression risk is
-negligible.
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` and the Makefile identify
+**v7.3.6**, HEAD `1a0388846138`. The incomplete shared declaration is
+present at [mpc5121.dtsi:149](/home/sasha/linux-
+cve/arch/powerpc/boot/dts/mpc5121.dtsi:149). |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
+both files. Both match the candidate’s parent revision. No adjustments
+are needed. |
+| 6.3 Equivalent fix | Local history and the compiled DTBs confirm the
+omission persists on MPC5121ADS and PDM360NG. AC14xx already has the
+board-specific equivalent. |
+
+## Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral, platform-specific.** The patch affects
+PowerPC MPC5121 board descriptions. It changes no GPIO, IRQ, or input
+driver code. |
+| 7.2 Activity | The broader PowerPC DTS directory has recent platform-
+build and schema-related changes. The affected node itself still carries
+the declaration blamed to the 2013 shared-include commit. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | MPC5121ADS and PDM360NG gain the corrected provider
+description. AC14xx retains its existing compiled description. |
+| 8.2 Trigger | A DT consumer references this node as a GPIO provider.
+Using the **same absolute node path** on both sides of the test isolated
+the missing cell count from the new source label. The compiler rejected
+the reference before the patch and accepted it afterward. No
+unprivileged runtime trigger was established. |
+| 8.3 Severity | **Low for the shipped board configurations.** Two
+descriptions violate the binding, and a consumer reference fails strict
+GPIO validation. No shipped consumer outage, crash, or data loss was
+verified. |
+| 8.4 Trade-off | The benefit is a valid, usable provider declaration on
+two boards. Risk is low given the clean application, identical AC14xx
+output, and tightly bounded changes in the other DTBs. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The strongest evidence for backporting is the
+reproducible binding failure on two existing board descriptions and its
+correction by this patch alone. The evidence against urgency is the
+absence of a verified field failure and the original series’ cleanup
+purpose. Hardware behavior and the number of deployed users affected
+remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for the DT correction. All six
+before/after builds succeeded, and the binding and consumer checks
+confirmed the intended effect. |
+| Fixes a real bug affecting users | **PASS** for board-DT authors and
+integrators. A reference to the existing provider encounters a
+reproducible missing-property error. |
+| Important runtime failure | **FAIL**. No serious runtime failure
+attributable to this omission was established. |
+| Small and contained | **PASS**. Two DTS files, +5/−14. |
+| No new feature or API | **PASS**. The patch describes existing
+hardware using its existing binding. |
+| Applies to this checkout | **PASS**. Clean application and successful
+builds. |
+
+**9.3 Record:** The existing-hardware DT exception applies. The binding
+violation is present in this checkout and can be corrected independently
+of the touchscreen conversion.
+
+**9.4 Record:** Backport `dcc3091bde54` on its own to v7.3.6.
+
+## Verification
+
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history. `git show --format=fuller` verified the author, committer,
+  body, and complete trailers.
+- **Phase 2.** `git show --numstat --patch` verified both hunks and
+  counts. Compared them with the local Freescale binding and IRQ
+  translator.
+- **Phase 3.** Ran line-limited blame on both files and on the
+  predecessor board file. Checked release boundaries with `git merge-
+  base --is-ancestor`. Inspected path-limited file and author histories,
+  `MAINTAINERS`, and the companion commits.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read
+  both revision threads and the 2024 exchange. Direct web access failed,
+  including HTTP 403 responses. The b4/liblore backend retrieved the
+  discussions and ran the stable-list searches. The wider bug search
+  yielded no verified field report.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced all three includes, AC14xx consumers, PDM360NG
+  initialization and SPI notification, ADS7846 callback selection, GPIO
+  registration, OF phandle parsing, and IRQ translation.
+- **Phase 6.** Verified HEAD and Makefile version, compared both input
+  files to the candidate parent, and ran `git apply --check`. Compiled
+  all three boards before and after with the in-tree `dtc`. Compared
+  binary blobs, sorted decompilations, and warnings. No new compiler
+  warnings appeared. The full `/tmp` inode table initially prevented
+  sandbox setup and temporary patch creation. The builds completed using
+  workspace scratch space, and the tracked sources remained unchanged.
+- **Phase 7.** Inspected the last 20 path-limited PowerPC DTS commits
+  and the board-specific file history.
+- **Phase 8.** Checked the binding’s required fields and cell widths on
+  all six compiled trees. Only unpatched MPC5121ADS and PDM360NG failed,
+  both on `#gpio-cells`. Compiled the same test consumer with
+  `-Egpios_property` before and after. Exit status changed from 2 to 0.
+  This was a targeted binding test; full `dtbs_check` and physical-board
+  operation remain unverified.
+- **Phase 9.** Compared those results with the checkout’s [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9) and the requested existing-hardware DT exception. The
+  decision relies on the verified provider defect.
 
 **YES**
 
- sound/soc/fsl/fsl_utils.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ arch/powerpc/boot/dts/ac14xx.dts   | 13 -------------
+ arch/powerpc/boot/dts/mpc5121.dtsi |  6 +++++-
+ 2 files changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_utils.c b/sound/soc/fsl/fsl_utils.c
-index 7651c64bc8373..74c6ebc0e3d9f 100644
---- a/sound/soc/fsl/fsl_utils.c
-+++ b/sound/soc/fsl/fsl_utils.c
-@@ -153,6 +153,9 @@ void fsl_asoc_reparent_pll_clocks(struct device *dev, struct clk *clk,
- }
- EXPORT_SYMBOL(fsl_asoc_reparent_pll_clocks);
+diff --git a/arch/powerpc/boot/dts/ac14xx.dts b/arch/powerpc/boot/dts/ac14xx.dts
+index 5d8877e1f4ad9..05fcf08df1ca6 100644
+--- a/arch/powerpc/boot/dts/ac14xx.dts
++++ b/arch/powerpc/boot/dts/ac14xx.dts
+@@ -148,19 +148,6 @@ clock@f00 {
+ 			compatible = "fsl,mpc5121rev2-clock", "fsl,mpc5121-clock";
+ 		};
  
-+/* Fractional audio PLLs may sit a few Hz off nominal */
-+#define FSL_RATE_CONSTR_TOL_HZ	100
-+
- /**
-  * fsl_asoc_constrain_rates - constrain rates according to clocks
-  *
-@@ -172,6 +175,7 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- {
- 	int i, j, k = 0;
- 	u64 clk_rate[3];
-+	u32 rate, rem;
+-		/*
+-		 * GPIO PIC:
+-		 * interrupts cell = <pin nr, sense>
+-		 * sense == 8: Level, low assertion
+-		 * sense == 2: Edge, high-to-low change
+-		 */
+-		gpio_pic: gpio@1100 {
+-			gpio-controller;
+-			#gpio-cells = <2>;
+-			interrupt-controller;
+-			#interrupt-cells = <2>;
+-		};
+-
+ 		sdhc@1500 {
+ 			cd-gpios = <&gpio_pic 23 0>;	/* card detect */
+ 			wp-gpios = <&gpio_pic 24 0>;	/* write protect */
+diff --git a/arch/powerpc/boot/dts/mpc5121.dtsi b/arch/powerpc/boot/dts/mpc5121.dtsi
+index a278fb7b9e711..9c5dacb94b924 100644
+--- a/arch/powerpc/boot/dts/mpc5121.dtsi
++++ b/arch/powerpc/boot/dts/mpc5121.dtsi
+@@ -146,10 +146,14 @@ pmc@1000 {
+ 			interrupts = <83 0x8>;
+ 		};
  
- 	*target_constr = *original_constr;
- 	if (pll8k_clk || pll11k_clk || ext_clk) {
-@@ -181,10 +185,25 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- 			clk_rate[0] = clk_get_rate(pll8k_clk);
- 			clk_rate[1] = clk_get_rate(pll11k_clk);
- 			clk_rate[2] = clk_get_rate(ext_clk);
-+			rate = original_constr->list[i];
- 			for (j = 0; j < 3; j++) {
--				if (clk_rate[j] != 0 &&
--				    do_div(clk_rate[j], original_constr->list[i]) == 0) {
--					target_rates[k++] = original_constr->list[i];
-+				if (clk_rate[j] == 0)
-+					continue;
-+				rem = do_div(clk_rate[j], rate);
-+				/*
-+				 * The audio PLLs are fractional and cannot
-+				 * always reproduce their nominal rate: after
-+				 * any clk_set_rate() they may sit a few Hz
-+				 * off (observed on i.MX8M Plus: audio_pll1
-+				 * reads 393215997 after restoring 393216000),
-+				 * which must not disqualify the entire rate
-+				 * family. Accept near-integer ratios; the
-+				 * other family misses by tens of kHz, so a
-+				 * small tolerance cannot mix families.
-+				 */
-+				if (rem <= FSL_RATE_CONSTR_TOL_HZ ||
-+				    rem >= rate - FSL_RATE_CONSTR_TOL_HZ) {
-+					target_rates[k++] = rate;
- 					target_constr->count++;
- 					break;
- 				}
+-		gpio@1100 {
++		gpio_pic: gpio@1100 {
+ 			compatible = "fsl,mpc5121-gpio";
+ 			reg = <0x1100 0x100>;
+ 			interrupts = <78 0x8>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
+ 		};
+ 
+ 		can@1300 {
 -- 
 2.53.0
 
