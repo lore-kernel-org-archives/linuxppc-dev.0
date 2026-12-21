@@ -1,67 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04905608DFD5
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021C4606F646
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 18:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glDHQr1/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQjv2fBXz3c2W;
-	Tue, 22 Dec 2026 04:49:07 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtRS14xhLz3c2W;
+	Tue, 22 Dec 2026 05:22:09 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797875347;
-	cv=none; b=SuWA+yqP90wt6Goe+470dLyjuDgT3VTxzQ46PuLeGBoly1qAp5KuY0802wEHUkITAcvszm/prJIPfDYSY/udf8VQZEsXi1Zh1C1/Fi77MX2QkYdD4nlgHg4EHjqZPHTOpzhMaj4Z9NtOkM6s6IwUytaTIhxvJGZyiHbkrztG17F4z0GpHuOpmZMZegxqaVfD42eBfeAr2jCeJdGqVRGJXauO6P2cqkpXcOEWjQ/pstSgKfB3RbfaPSYMG+rE3jJdwJPl6ReWcge2WGGquAuzu72WUy5YoRyWiVQYWj9TIdByufg7X6XsotL6dsS/eGximk95u3RVMTsNjWVF6od55w==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797877329;
+	cv=none; b=ElE+wc4TS4oBAuohLYayJIUFOidVdb4h7ppXCEIPCVRIv3aUzgUqIyq0CRUcfrtbGev0SS4omPWesnrH/9jL9B9AL14g2Y+iZ1U7wuOdD4wubAt7CA3B4VJw/t77QDuvyyvOlFz6C5iSgq05+uCUeFanfWuTEBYPlbwZbsySA0ISAuqTIlp6P2d6Nwo6yCGJxW1Qo3Vuk5VzeMCLnbh1OAMTSrR8dbd8QYEeNxK9AplvAK6rl7upPuvj8sTKd7Ct7fQkDEvLs1SuEPU+mtXmyodA3TE2z8MvNc590YVpLelP76mfYOUL/PJ0fzvTW8MYWxL01b/aHfi0Okir5Iy5AQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797875347; c=relaxed/relaxed;
-	bh=fM/kPKTHoyfTppyKjWtmVasW0gF3bOVEYhodIJbYtPM=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=RiKavbEJk6po8rl4SesK8D1V3/rXS0PZ5caiBJgbEloEFSlR8fDX0Too9yESuCpG53nAFdMOy+BshnEFJ1Asq/KNsovY9COGlaA8SncsdaXZS99Xa4zJEVIW0IyWEAiF9C/BtEGVDYzpUDUxhwlHfIWLNX6b0FF01VXdL0Lv7UDWiEgfVDCs1bHyYzVlRo9e3IpAE7qhsk70Cit4iSYOMtPkd2Kj+ZPp4R2BeCv4jPd35GJNarRtD4vKjn6BlQQV3lLFcRZtB5nIlhzb6knm/QN2dqSGIqXRsexOKjYt35DJnOeiGffB23UOT67pIIF+uhQyEWPsI/AstbQOI+kofA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glDHQr1/; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797877329; c=relaxed/relaxed;
+	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=gppBIvN6mzqq7p4zPDWqRKV6u6xKe1qKyS8K5rFYi7Z+Jbt9AWB6BQRp0us6XvxuLjQ05qMJZLT1XVl51UkwsbSQkOJQpUxlw28VfhWLmS56lyRfmaIrcidGcr86YVM9mglx/4Ca5hlLWOnhePVqP++auLHNTb0gWAtSRy25TBeCF41G7CDsgkw1N29MSUukzFHPIMKFoWSL7NECcNufQHbIMdlTSl1NaHSfvVGbaOsH8WU8IqNKc5FjZI8CxMi7BmKCYZaeCysSpZMDmJcI4OD/5dn7jmtc0ci4hn4re6tf7rBG3ivQWoXcHX6RTF0YIPfCZuQVSGZe7CoNQad5xw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glDHQr1/;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czaf0B1D;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=david@kernel.org; receiver=lists.ozlabs.org)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQjt0TTGz3c2H
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:49:05 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtRS02CV8z3c2H
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 05:22:08 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0B034459C2;
-	Mon, 21 Dec 2026 17:49:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C19161F000D9;
-	Mon, 21 Dec 2026 17:49:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 740E643BF9;
+	Mon, 21 Dec 2026 18:22:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC2A1F000D9;
+	Mon, 21 Dec 2026 18:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875342;
-	bh=fM/kPKTHoyfTppyKjWtmVasW0gF3bOVEYhodIJbYtPM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=glDHQr1/jK25iJ4nS64nAdDFcXjLR/1oc6bG5W734AsGUh9ZU+rho7D+awk6IjbO/
-	 zuTSTb4yJ0pu8KYzNna82KvwxJXeeTK6RtPDw93xpraEV7wksWx6etG94kOAXDNC6p
-	 Qw1avfKmMg13p8u25YMv8EeoYCVM01M7nC38Uvljv+0YCzzDa19YIHA/OGdq5yJ39e
-	 SSXTRhhyFCZcRkt1GlgrlivaCtVt453u2MYu8zvj+VTZOPj6DoQJyCc2wi5YIAEzH1
-	 56KrpFUxkPcGswhXYHRZ6mHhjdtfej9ENprM4f7pAh+mabs2Yfo8EVxBz+UfQIUBJn
-	 Le2g61B1FgEEQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	leoyang.li@nxp.com,
-	zw@zh-kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: fsldma: kill tasklet before removing channel
-Date: Mon, 21 Dec 2026 12:08:03 -0500
-Message-ID: <20261221171316.1184659-1168-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	s=k20260515; t=1797877326;
+	bh=nyrCtSCH+Fwm7jzpoa37/V0eqmDHe1hhTuNV2Cv/o9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=czaf0B1DI/9Vb/IywXge8vaoK3UcWrWBksS5wuBKlpSaoAIldAGmj9uo02rdTQkLl
+	 gCzON3RcIQTeIP1fi/xgQaNpXIXl/pmFlREVBuTlWXBKPOGpPGjJvL9Hkmg3Li9x38
+	 uegaBBuNOhBeEvuQwTvepA9cOa2Te3FlVtaXxKYjiHAA66Ql2HJ+u6jmJPlTexq87Z
+	 DvthhYfLg2Y+Xi+b66Izj5dgeIyf/aOgLLzRRT4q5qbmcPLpJHOIua2Q4ynrdsOWZH
+	 hmCEQCjixgKnn5Dt55xUfEtler+TUUqDIdH4LIYIDG9Ee4PnCgddGW4h+TeOUEUlOb
+	 Q/Xdo6iEQ0UiA==
+Message-ID: <4496d7d2-465a-4a50-9851-067be7d6e233@kernel.org>
+Date: Mon, 21 Dec 2026 19:21:52 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -75,312 +59,115 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] mm/gup, x86, riscv: Fix PROT_NONE and userfaultfd-wp
+ handling on huge PUDs
+To: pavee.zheng@gmail.com, Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, "Kiryl Shutsemau (Meta)"
+ <kas@kernel.org>, Guillaume Morin <guillaume@morinfr.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-arch@vger.kernel.org
+References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Rosen Penev <rosenp@gmail.com>
+On 12/21/26 11:43, Pavee Zheng via B4 Relay wrote:
+> This 5-patch series fixes missing PROT_NONE and userfaultfd-wp checks on
+> huge PUD lookup paths in GUP/HMM, fixes x86 and riscv pud_present() to
+> treat PROT_NONE PUD leaves as present per the generic pgtable contract,
+> and adds a boot-time debug_vm_pgtable check for huge PUD protnone
+> helpers.
 
-[ Upstream commit 32ac4723e5526c44e5a1f3b1586578c17647f2ef ]
+Is any of that urgent?
 
-Add tasklet_kill() in fsl_dma_chan_remove() to prevent a race where the
-tasklet is scheduled by the IRQ handler and runs after the channel has been
-freed.
+If not [1]
 
-Assisted-by: opencode:big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260910202846.48941-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+applies and it shall be ignored.
 
-LLM Generated explanations, may be completely bogus:
+[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
-Backport `32ac4723e5526` to the checked-out **Linux v7.3.6** tree. The
-driver frees its IRQ handlers before destroying each DMA channel, but a
-handler can have already queued the channel’s tasklet. That tasklet
-takes a lock inside the channel and reads a channel register. The one-
-line fix waits for it to finish while both the channel and its register
-mapping are still valid. The patch applies unchanged, and I compiled the
-patched driver for PowerPC. Hardware runtime testing remains unverified.
 
-## Verification
-
-### Phase 1 · Commit message
-
-- **1.1 Record:** Subsystem `dmaengine: fsldma`. Action verb `kill`. The
-  stated intent is to drain the channel tasklet before removal.
-- **1.2 Record:** `git show` confirmed all five trailers, in order:
-  `Assisted-by: opencode:big-pickle`, `Signed-off-by: Rosen Penev
-  <rosenp@gmail.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`,
-  `Link:
-  https://patch.msgid.link/20260910202846.48941-1-rosenp@gmail.com`, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The candidate carries
-  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. [Original submission](https://lore.kernel.org/all/20260910202
-  846.48941-1-rosenp@gmail.com/)
-- **1.3 Record:** The body describes an IRQ scheduling a tasklet that
-  can run after the channel is freed. It gives no affected version,
-  observed crash, stack trace, or reproducer. I verified the lifetime
-  error against the local code in Phase 5.
-- **1.4 Record:** This is an explicit use-after-free fix. The subject
-  describes the synchronization operation, and the body identifies the
-  object whose lifetime it protects.
-
-### Phase 2 · Diff and correctness
-
-- **2.1 Record:** `git show --numstat` reported **1 insertion, 0
-  deletions**, entirely in `drivers/dma/fsldma.c`. The only modified
-  function is `fsl_dma_chan_remove()`.
-- **2.2 Record:** The existing helper disposes of the IRQ mapping,
-  unlinks the channel, unmaps its registers, and frees it. The sole hunk
-  inserts `tasklet_kill(&chan->tasklet)` before those operations. It
-  covers normal removal and probe-error cleanup. [Channel removal
-  helper](/home/sasha/linux-cve/drivers/dma/fsldma.c:1206)
-- **2.3 Record:** This is a synchronization bug with a memory-safety
-  consequence. `free_irq()` waits for executing IRQ handlers. A tasklet
-  already queued by a handler has its own execution state.
-  `tasklet_kill()` waits on its scheduled and running states, closing
-  that gap. [IRQ teardown](/home/sasha/linux-
-  cve/kernel/irq/manage.c:2006) · [Tasklet
-  synchronization](/home/sasha/linux-cve/kernel/softirq.c:1045)
-- **2.4 Record:** The placement is correct on both callers. Normal
-  removal releases the controller or channel IRQs first. On partial per-
-  channel IRQ setup failure, the unwind releases previously installed
-  handlers before channel cleanup. Neither caller holds
-  `chan->desc_lock` across the new wait. The additional cost is confined
-  to teardown. [IRQ setup and unwind](/home/sasha/linux-
-  cve/drivers/dma/fsldma.c:1050) · [Removal ordering](/home/sasha/linux-
-  cve/drivers/dma/fsldma.c:1311)
-
-### Phase 3 · Git history
-
-- **3.1 Record:** Line-range blame attributes the current `kfree(chan)`
-  spelling to `a1c0331901806`, a variable rename. Inspecting the older
-  source shows that `77cd62e8082b9` introduced the normal removal helper
-  with an IRQ release and channel free but no tasklet drain. Ancestry
-  checks place that commit in **v2.6.28**, after v2.6.27, and in local
-  `HEAD`. The original driver, `173acc7ce8538`, already scheduled a
-  channel tasklet in v2.6.25.
-- **3.2 Record:** The candidate has no `Fixes` target. A separate
-  September submission named `d3f620b2c4fe`, which is in local `HEAD`. I
-  checked its parent and found both IRQ tasklet scheduling and undrained
-  channel removal already present. That commit reorganized IRQ handling.
-  [Separate submission](https://lore.kernel.org/stable/20260923135301.24
-  48228-1-qwe.aldo@gmail.com/)
-- **3.3 Record:** The path-limited file history and diffs show that
-  `59cd818763e8b` converted tasklet initialization, `cbc0ad004c03a`
-  disposed of the controller IRQ mapping on removal, and `b202d4e82531a`
-  added channel cleanup on probe failure. The immediately preceding
-  upstream file change, `eb18901d48197`, changed kernel-doc comments
-  only.
-- **3.4 Record:** Author-filtered DMA history shows Rosen Penev
-  contributed other DMA fixes, including `493949e28a12a`, an analogous
-  tasklet fix in `mv_xor`. Local `MAINTAINERS` lists Zhang Wei for
-  fsldma, Vinod Koul as DMAengine maintainer, and Frank Li as DMAengine
-  reviewer. [DMAengine entry](/home/sasha/linux-cve/MAINTAINERS:7700) ·
-  [Freescale DMA entry](/home/sasha/linux-cve/MAINTAINERS:10379)
-- **3.5 Record:** File- and function-scoped history, the parent diff,
-  and the local build identified no prerequisite. The tasklet member,
-  its initialization, and the exported `tasklet_kill()` implementation
-  all exist in this tree.
-
-### Phase 4 · Mailing-list evidence
-
-- **4.1 Record:** `b4 dig -c 32ac4723e5526` matched the September 10
-  standalone v2 by patch ID. `b4 dig -a` also found June 5, 9, and 10
-  versions. Frank Li requested clearer wording and line wrapping and
-  supplied `Reviewed-by`. The September thread contains Vinod Koul’s
-  upstream application notice. An automated review raised pre-existing
-  concerns, including hardware DMA shutdown. I found no human objection
-  to the tasklet drain or stable nomination in the matched review
-  thread. [Frank Li’s
-  review](https://lore.kernel.org/all/aii_d2iifIoDetMW@SMW015318/) ·
-  [September thread](https://lore.kernel.org/all/20260910202846.48941-1-
-  rosenp@gmail.com/)
-- **4.2 Record:** `b4 dig -w` listed Zhang Wei, Vinod Koul, Frank Li,
-  and the DMAengine, Linux PowerPC, and Linux kernel lists. Frank Li’s
-  review is independently visible in the June thread.
-- **4.3 Record:** The commit link leads to the patch submission. The
-  retrieved threads contain a source-level diagnosis and an author-
-  reported PowerPC LLVM `allmodconfig` series build. I found no hardware
-  crash report, sanitizer trace, runtime test result, or affected-user
-  count. [Series cover letter](https://lore.kernel.org/all/2026060922192
-  6.35538-1-rosenp@gmail.com/)
-- **4.4 Record:** The fix was patch 1 in the June cleanup series. The
-  September changelog explicitly says the author split it out. Comparing
-  the posted diffs confirmed the same one-line change. An early
-  description discussed managed allocation, but local v7.3.6 explicitly
-  calls `kfree(chan)`. The subsequent allocation conversions are
-  unnecessary here. [June patch](https://lore.kernel.org/all/20260605220
-  134.43295-2-rosenp@gmail.com/) · [Standalone patch](https://lore.kerne
-  l.org/all/20260910202846.48941-1-rosenp@gmail.com/)
-- **4.5 Record:** A scoped stable-archive search found two September 23
-  postings by Aldo Ariel Panzardo proposing the same line and copying
-  stable. They credit Sashiko and supply no runtime trace. The follow-up
-  asks whether more testing is needed. I found no technical objection in
-  those threads. [Stable-list discussion](https://lore.kernel.org/stable
-  /20260923135301.2448228-1-qwe.aldo@gmail.com/)
-
-Direct web access to lore failed, and initial `lei` searches encountered
-a full `/tmp` inode table and a timeout. I recovered the discussions
-with `b4 dig -m`, `b4 mbox`, and the public-inbox search endpoint. A
-separate sanitizer-subject search returned HTTP 404, so the absence of a
-report beyond the retrieved threads is unverified.
-
-### Phase 5 · Code semantics and reachability
-
-- **5.1 Record:** Semcode was unavailable. The hunk and `git grep`
-  identify `fsl_dma_chan_remove()` as the sole changed function.
-- **5.2 Record:** It has exactly two local call sites:
-  `fsldma_of_probe()` after IRQ setup fails, and `fsldma_of_remove()`
-  during platform-device teardown. Both operate on channels whose
-  tasklets were initialized during channel probe.
-  [Initialization](/home/sasha/linux-cve/drivers/dma/fsldma.c:1155) ·
-  [Probe unwind](/home/sasha/linux-cve/drivers/dma/fsldma.c:1301) ·
-  [Normal removal](/home/sasha/linux-cve/drivers/dma/fsldma.c:1323)
-- **5.3 Record:** The helper’s existing callees include
-  `irq_dispose_mapping()`, `list_del()`, `iounmap()`, and `kfree()`. The
-  callback it must outlive, `dma_do_tasklet()`, recovers the enclosing
-  channel, takes `chan->desc_lock`, sets `chan->idle`, and calls
-  `fsldma_cleanup_descriptors()`. That routine calls `get_cdar()` to
-  read the channel’s mapped registers. Both the allocation and the
-  mapping therefore matter. [Tasklet callback](/home/sasha/linux-
-  cve/drivers/dma/fsldma.c:980) · [Register access](/home/sasha/linux-
-  cve/drivers/dma/fsldma.c:75)
-- **5.4 Record:** The per-channel IRQ handler schedules the tasklet
-  directly. The controller IRQ handler dispatches to that same handler.
-  This is the driver’s sole tasklet scheduling site. I also traced
-  administrative device unbind through the driver core to the platform
-  remove callback. No unprivileged trigger was verified. [IRQ
-  scheduling](/home/sasha/linux-cve/drivers/dma/fsldma.c:975) ·
-  [Controller dispatch](/home/sasha/linux-cve/drivers/dma/fsldma.c:1019)
-  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) ·
-  [Platform callback](/home/sasha/linux-
-  cve/drivers/base/platform.c:1518)
-- **5.5 Record:** The local `mv_xor` driver uses the same ordering on
-  its channel-add unwind: `free_irq()`, then `tasklet_kill()`, then
-  resource release. [Sibling DMA driver](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:1163)
-
-### Phase 6 · Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`. The Makefile independently reports `7.3.6`. The
-  checked-out removal helper contains the undrained free, and `git
-  merge-base --is-ancestor` confirmed the historical removal commit is
-  in `HEAD`.
-- **6.2 Record:** `git apply --check --index` passed on the exact
-  upstream diff. Comparing the local file with the candidate’s parent
-  showed only unrelated kernel-doc differences. In an isolated copy of
-  local `HEAD`, I applied the patch and built `drivers/dma/fsldma.o`
-  with LLVM and `corenet64_smp_defconfig`, with `CONFIG_FSL_DMA=y`.
-  `file` confirmed a 64-bit PowerPC object, and `llvm-nm` confirmed its
-  reference to `tasklet_kill`. Earlier build attempts encountered
-  incomplete temporary source snapshots and an unsupported `8540` CPU
-  option on a different configuration. The CoreNet build completed
-  successfully. Final status showed no driver changes or temporary
-  review files left in the checkout.
-- **6.3 Record:** The candidate is not an ancestor of local `HEAD`. More
-  importantly, direct inspection, path-scoped history searches, and both
-  call paths found no equivalent tasklet drain in the local driver.
-
-### Phase 7 · Subsystem context
-
-- **7.1 Record:** **PERIPHERAL**, specific to the Freescale Elo-family
-  DMA controller driver. `CONFIG_FSL_DMA` depends on `FSL_SOC`. Its
-  device table matches `fsl,elo-dma`, `fsl,eloplus-dma`, and
-  `fsl,elo3-dma`. [Kconfig](/home/sasha/linux-
-  cve/drivers/dma/Kconfig:207) · [Device matches](/home/sasha/linux-
-  cve/drivers/dma/fsldma.c:1393)
-- **7.2 Record:** The last 20 local `drivers/dma/` commits show active
-  subsystem maintenance. The fsldma file history shows comparatively
-  little recent churn, and blame traces the affected teardown back to
-  the driver’s early history.
-
-### Phase 8 · Impact and risk
-
-- **8.1 Record:** The affected population is systems running this driver
-  on matching hardware. The CoreNet build verified one configuration
-  that enables it.
-- **8.2 Record:** The failure requires teardown to overlap a queued or
-  running tasklet. Normal removal and partial IRQ-setup unwind provide
-  concrete paths. The sysfs unbind attribute has mode `0200`, and module
-  removal checks `CAP_SYS_MODULE`. Trigger frequency and unprivileged
-  reachability remain unverified. [Driver-core
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Module
-  removal permission check](/home/sasha/linux-
-  cve/kernel/module/main.c:804)
-- **8.3 Record:** **HIGH severity.** The callback can access freed
-  kernel memory and an unmapped register. A kernel fault is a credible
-  consequence of those verified accesses. An actual crash or privilege
-  escalation was not established.
-- **8.4 Record:** **High benefit for affected systems, low backport
-  risk.** The patch closes a channel lifetime error with a wait at two
-  teardown sites. It changes no transfer submission path, IRQ fast path,
-  hardware programming, or public interface.
-
-### Phase 9 · Stable decision
-
-- **9.1 Record:** The verified evidence for backporting is the live bug
-  in v7.3.6, the IRQ shutdown ordering that makes the drain effective,
-  the independent code review, clean application, and successful target
-  build. The limitations are the hardware-specific scope, unknown
-  incidence, and lack of verified runtime testing. The mailing-list
-  concern about halting hardware is a separate teardown question.
-- **9.2 Record:** I checked the local stable rules, upstream ancestry,
-  and `checkpatch.pl`, which reported zero errors and zero warnings.
-  [Local stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | IRQ producers are removed before
-the drain. The patched local driver compiled for PowerPC. Testing
-verified here is build-level. |
-| Fixes a real bug affecting users | PASS | The local driver can free a
-channel while its scheduled callback still references it. |
-| Important issue | PASS | Kernel use-after-free and possible access to
-unmapped registers. |
-| Small and contained | PASS | One added line in one driver teardown
-helper. |
-| No new feature or API | PASS | Uses the existing `tasklet_kill()` API.
-|
-| Applies to this tree | PASS | Exact diff passed the index
-applicability check and compiled unchanged. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  memory-safety fix.
-- **9.4 Record:** The verified teardown ordering and successful local
-  build support taking the single upstream line in v7.3.6.
-
-**YES**
-
- drivers/dma/fsldma.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
-index 6ce0e5668dc2a..5eca8ab235646 100644
---- a/drivers/dma/fsldma.c
-+++ b/drivers/dma/fsldma.c
-@@ -1207,6 +1207,7 @@ static int fsl_dma_chan_probe(struct fsldma_device *fdev,
- 
- static void fsl_dma_chan_remove(struct fsldma_chan *chan)
- {
-+	tasklet_kill(&chan->tasklet);
- 	irq_dispose_mapping(chan->irq);
- 	list_del(&chan->common.device_node);
- 	iounmap(chan->regs);
 -- 
-2.53.0
+Cheers,
 
+David
 
