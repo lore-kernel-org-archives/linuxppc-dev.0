@@ -1,60 +1,64 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4452160B56EC
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04905608DFD5
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at07KYOA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glDHQr1/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQT901VMz3c2W;
-	Tue, 22 Dec 2026 04:38:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874684;
-	cv=none; b=jKyxKI6VftS5iPqEdD+W2UjjAI6oURccJaTzBnc/TE8Kb6R5VKT8qPU1OcKWm9lYJpDxEdtT36XCxaGZpv9mGmK0c0cZvoiekzXR5c+2/MuVSBjIvRTzRAtWi0veov+2EGpNUAEkojSl1FE9qNkBrSRX35/Z+Nwf2h33WpIaZUkj+1I6CNnASGlpv7MseSlZjHLegFxjjP+MrBia/gVxzzvabfNSfVVO4jafwPx0Rk9H3LRNm/Oi0Ly3zeb25HAme4DkaPoa4hcS1LbxhpsDnqSCcKO72iSJNJZ0A5MulYsDWX4Il3EEVLeugVOJrfywXHbvcQN8VxvcRTHR6l8OJg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQjv2fBXz3c2W;
+	Tue, 22 Dec 2026 04:49:07 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797875347;
+	cv=none; b=SuWA+yqP90wt6Goe+470dLyjuDgT3VTxzQ46PuLeGBoly1qAp5KuY0802wEHUkITAcvszm/prJIPfDYSY/udf8VQZEsXi1Zh1C1/Fi77MX2QkYdD4nlgHg4EHjqZPHTOpzhMaj4Z9NtOkM6s6IwUytaTIhxvJGZyiHbkrztG17F4z0GpHuOpmZMZegxqaVfD42eBfeAr2jCeJdGqVRGJXauO6P2cqkpXcOEWjQ/pstSgKfB3RbfaPSYMG+rE3jJdwJPl6ReWcge2WGGquAuzu72WUy5YoRyWiVQYWj9TIdByufg7X6XsotL6dsS/eGximk95u3RVMTsNjWVF6od55w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797874684; c=relaxed/relaxed;
-	bh=u1huJZsWSfEbjC74lXOttKIm4HCPUhgBbtzSCXwfVlw=;
+	t=1797875347; c=relaxed/relaxed;
+	bh=fM/kPKTHoyfTppyKjWtmVasW0gF3bOVEYhodIJbYtPM=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=JhYW+RkuETNKvj3kM+bM/EF0X8xkWPb4uv7RZpm44sbcQOjarxvD6AuCJZ3B/vbQ3+k/T2r52I08k/nNJXPiCN6ddUIU5U3GM190W3rquNduqP5mzfTIfokSx28zWy4nRW7udLpmwrVgyBKQ0/9J8XfJ3iKgYzgb915QXaS0mOc4yBamj2ZrVSvNhobubnt9bJJCmL57P/+BWSuH8RK3BEgQalzLK1Fq5LbcLDh+1dIHKAqMe6teh/jqrERI7ncjwQlrZcAetYs+G7M2ZS4v3brv1GovSkUKt9I/fUXaIEX0yYXZNXZ4o3FuGPoYda/JiDHB7PpG/Vsc5WWiGne//Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at07KYOA; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=RiKavbEJk6po8rl4SesK8D1V3/rXS0PZ5caiBJgbEloEFSlR8fDX0Too9yESuCpG53nAFdMOy+BshnEFJ1Asq/KNsovY9COGlaA8SncsdaXZS99Xa4zJEVIW0IyWEAiF9C/BtEGVDYzpUDUxhwlHfIWLNX6b0FF01VXdL0Lv7UDWiEgfVDCs1bHyYzVlRo9e3IpAE7qhsk70Cit4iSYOMtPkd2Kj+ZPp4R2BeCv4jPd35GJNarRtD4vKjn6BlQQV3lLFcRZtB5nIlhzb6knm/QN2dqSGIqXRsexOKjYt35DJnOeiGffB23UOT67pIIF+uhQyEWPsI/AstbQOI+kofA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glDHQr1/; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at07KYOA;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glDHQr1/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQT740ldz3c2H
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:38:03 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQjt0TTGz3c2H
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:49:05 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8FAE9625AC;
-	Mon, 21 Dec 2026 17:38:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB391F000DB;
-	Mon, 21 Dec 2026 17:38:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0B034459C2;
+	Mon, 21 Dec 2026 17:49:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C19161F000D9;
+	Mon, 21 Dec 2026 17:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874681;
-	bh=u1huJZsWSfEbjC74lXOttKIm4HCPUhgBbtzSCXwfVlw=;
+	s=k20260515; t=1797875342;
+	bh=fM/kPKTHoyfTppyKjWtmVasW0gF3bOVEYhodIJbYtPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=at07KYOAcaKPQwEs8d3DJNPBmMfvaVckbKRzbQ/qUqp+4y9uHbabr+4cQvM3eid05
-	 BguaAwZjccHxcR6n7ZPJZS5WJ76rg00ya0ksIlp3RZfyeTMrlE5FeP1oWgZPC0e6BJ
-	 YDDzOaV+9G+zOc9SuCMZxmLGK1KkcYKsW3TclfHhj+OWsRZ3AvPzGFj+mTwsWlLdUV
-	 e+sWiD8+Frnex1hG2mn4onD3cgbOWewsOg5dRaMbsIvaCLcm+UttM3J8lKiiBht0PB
-	 jPCL11AvAdouPJzpWKjozE6PyNgVlT3c/IY+38eimECDKkFiIgg4TR0Xs1K2AHATv1
-	 /Az7g0Zpe3FVQ==
+	b=glDHQr1/jK25iJ4nS64nAdDFcXjLR/1oc6bG5W734AsGUh9ZU+rho7D+awk6IjbO/
+	 zuTSTb4yJ0pu8KYzNna82KvwxJXeeTK6RtPDw93xpraEV7wksWx6etG94kOAXDNC6p
+	 Qw1avfKmMg13p8u25YMv8EeoYCVM01M7nC38Uvljv+0YCzzDa19YIHA/OGdq5yJ39e
+	 SSXTRhhyFCZcRkt1GlgrlivaCtVt453u2MYu8zvj+VTZOPj6DoQJyCc2wi5YIAEzH1
+	 56KrpFUxkPcGswhXYHRZ6mHhjdtfej9ENprM4f7pAh+mabs2Yfo8EVxBz+UfQIUBJn
+	 Le2g61B1FgEEQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mpe@ellerman.id.au,
+	leoyang.li@nxp.com,
+	zw@zh-kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] KVM: PPC: implement .flush_memslot for BookE and Book3S-PR
-Date: Mon, 21 Dec 2026 12:01:58 -0500
-Message-ID: <20261221171316.1184659-803-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: fsldma: kill tasklet before removing channel
+Date: Mon, 21 Dec 2026 12:08:03 -0500
+Message-ID: <20261221171316.1184659-1168-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -83,319 +87,299 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Paolo Bonzini <pbonzini@redhat.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit b076667f98ae16366ac6612cb535e4675d81d9b3 ]
+[ Upstream commit 32ac4723e5526c44e5a1f3b1586578c17647f2ef ]
 
-kvm_arch_flush_shadow_memslot() is called when memslots are deleted and
-moved, with no MMU notifier invalidation.  This means that the shadow
-pages (HPTEs for PR, TLB entries for e500) retain mappings from host
-pfns to the old slot's gfns.
+Add tasklet_kill() in fsl_dma_chan_remove() to prevent a race where the
+tasklet is scheduled by the IRQ handler and runs after the channel has been
+freed.
 
-Implement the callback by unmapping the GFNs in the same way that Book3S-HV
-does it.  Note that kvmppc_core_flush_memslot_pr() does not need TLB
-invalidation, because kvmppc_mmu_pte_pflush() calls invalidate_pte()
-on the entries, and that in turn invalidates the entry through either
-the tlbie instruction or mmu_hash_ops.hpte_invalidate().
-
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260910202846.48941-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b076667f98ae` to the checked-out Linux v7.3.6 tree.** On
-this tree, KVM calls the PowerPC backend to invalidate a memory slot
-before moving or deleting it. Both affected backends leave that callback
-empty, so a guest can retain a translation to the slot’s former backing.
-The patch connects those callbacks to invalidation code already present
-in v7.3.6. It applies without edits, and the patched objects compiled
-for all four configurations checked.
+Backport `32ac4723e5526` to the checked-out **Linux v7.3.6** tree. The
+driver frees its IRQ handlers before destroying each DMA channel, but a
+handler can have already queued the channel’s tasklet. That tasklet
+takes a lock inside the channel and reads a channel register. The one-
+line fix waits for it to finish while both the channel and its register
+mapping are still valid. The patch applies unchanged, and I compiled the
+patched driver for PowerPC. Hardware runtime testing remains unverified.
 
 ## Verification
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-- **1.1 Record:** The subsystem is `KVM: PPC`, the verb is “implement,”
-  and the stated intent is to invalidate shadow translations when BookE
-  or Book3S-PR loses a memory slot. I matched the subject and supplied
-  diff to upstream commit `b076667f98ae`. [Upstream commit](https://linu
-  x.googlesource.com/virt/kvm/kvm/%2B/b076667f98ae16366ac6612cb535e4675d
-  81d9b3)
-- **1.2 Record:** `git show` found one trailer, `Signed-off-by: Paolo
-  Bonzini <pbonzini@redhat.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** The author identifies a specific failure. Moving or
-  deleting a slot need not change the host virtual mapping, so KVM
-  cannot rely on an MMU notifier to invalidate existing translations.
-  Book3S-PR can retain hashed page-table entries, and e500 can retain
-  shadow TLB entries. The message gives no affected release, crash
-  trace, reproducer, or field report. [Original submission](https://lkml
-  .iu.edu/hypermail/linux/kernel/2611.2/16931.html)
-- **1.4 Record:** This fixes an existing callback contract. The local
-  header defines `kvm_arch_flush_shadow_memslot()` as the operation that
-  flushes translations pointing to the slot. [KVM callback
-  declaration](/home/sasha/linux-cve/include/linux/kvm_host.h:1264)
+- **1.1 Record:** Subsystem `dmaengine: fsldma`. Action verb `kill`. The
+  stated intent is to drain the channel tasklet before removal.
+- **1.2 Record:** `git show` confirmed all five trailers, in order:
+  `Assisted-by: opencode:big-pickle`, `Signed-off-by: Rosen Penev
+  <rosenp@gmail.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`,
+  `Link:
+  https://patch.msgid.link/20260910202846.48941-1-rosenp@gmail.com`, and
+  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The candidate carries
+  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Original submission](https://lore.kernel.org/all/20260910202
+  846.48941-1-rosenp@gmail.com/)
+- **1.3 Record:** The body describes an IRQ scheduling a tasklet that
+  can run after the channel is freed. It gives no affected version,
+  observed crash, stack trace, or reproducer. I verified the lifetime
+  error against the local code in Phase 5.
+- **1.4 Record:** This is an explicit use-after-free fix. The subject
+  describes the synchronization operation, and the body identifies the
+  object whose lifetime it protects.
 
-### Phase 2 — Diff and correctness
+### Phase 2 · Diff and correctness
 
-- **2.1 Record:** `git show --numstat --patch` found two hunks in two
-  functions. `book3s_pr.c` gains seven lines and loses one. `booke.c`
-  gains eight. Total scope is **15 insertions and one deletion**,
-  entirely within PowerPC KVM.
-- **2.2 Record:** `kvmppc_core_flush_memslot_pr()` previously returned
-  immediately. It now passes the old slot’s half-open guest frame range
-  `[base_gfn, base_gfn + npages)` to `kvm_unmap_gfn_range_pr()`. BookE’s
-  `kvmppc_core_flush_memslot()` previously had an empty body. It now
-  passes the same range to `kvm_unmap_gfn_range()` and calls
-  `kvm_flush_remote_tlbs()` when requested. Both hunks change the normal
-  slot-update path.
-- **2.3 Record:** The bug is missing translation invalidation. PR’s
-  helper walks the VM’s vCPUs and invalidates matching entries. The
-  local e500 helper returns `true` unconditionally, making the caller’s
-  remote flush essential. [PR range unmap](/home/sasha/linux-
-  cve/arch/powerpc/kvm/book3s_pr.c:435) · [e500 range
-  unmap](/home/sasha/linux-cve/arch/powerpc/kvm/e500_mmu_host.c:683)
-- **2.4 Record:** The range and flush decision match the local helpers.
-  The patch adds no allocation, lock, or public interface. Its main cost
-  is a per-vCPU cache walk on PR or a full shadow TLB flush on e500
-  during slot changes. One inherited limitation is that PR’s lower-level
-  helper represents byte-range endpoints as `unsigned long`, which
-  limits their width on 32-bit hosts. [PR physical-range
-  flush](/home/sasha/linux-cve/arch/powerpc/kvm/book3s_mmu_hpte.c:292)
+- **2.1 Record:** `git show --numstat` reported **1 insertion, 0
+  deletions**, entirely in `drivers/dma/fsldma.c`. The only modified
+  function is `fsl_dma_chan_remove()`.
+- **2.2 Record:** The existing helper disposes of the IRQ mapping,
+  unlinks the channel, unmaps its registers, and frees it. The sole hunk
+  inserts `tasklet_kill(&chan->tasklet)` before those operations. It
+  covers normal removal and probe-error cleanup. [Channel removal
+  helper](/home/sasha/linux-cve/drivers/dma/fsldma.c:1206)
+- **2.3 Record:** This is a synchronization bug with a memory-safety
+  consequence. `free_irq()` waits for executing IRQ handlers. A tasklet
+  already queued by a handler has its own execution state.
+  `tasklet_kill()` waits on its scheduled and running states, closing
+  that gap. [IRQ teardown](/home/sasha/linux-
+  cve/kernel/irq/manage.c:2006) · [Tasklet
+  synchronization](/home/sasha/linux-cve/kernel/softirq.c:1045)
+- **2.4 Record:** The placement is correct on both callers. Normal
+  removal releases the controller or channel IRQs first. On partial per-
+  channel IRQ setup failure, the unwind releases previously installed
+  handlers before channel cleanup. Neither caller holds
+  `chan->desc_lock` across the new wait. The additional cost is confined
+  to teardown. [IRQ setup and unwind](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:1050) · [Removal ordering](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:1311)
 
-### Phase 3 — Git history and prerequisites
+### Phase 3 · Git history
 
-- **3.1 Record:** Targeted `git blame`, `git show`, and release-tag
-  ancestry checks distinguish the origin of the callbacks from a later
-  rename. The empty PowerPC per-slot hook appears in `2df72e9bc4c5` in
-  v3.7. Commit `dfe49dbd1fc7`, first in v3.8, implemented the HV
-  behavior and left BookE and PR empty. Commit `3a167beac07c`, first in
-  v3.13, carried the PR no-op into the current operations callback. Both
-  backend stubs are present at local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. The provenance
-  above comes from the actual diffs and ancestry checks.
-- **3.3 Record:** I inspected the last 20 local changes to the two files
-  and the adjacent upstream PowerPC changes. The candidate’s parent,
-  `599210e5544d`, removes a redundant configuration guard from BookE’s
-  TLB-request handler. Both local configurations that build `booke.o`
-  already satisfy that guard. The separate `93862ef1afdd` change handles
-  whole-VM flushing. The local move/delete path invokes the per-slot
-  callback independently.
-- **3.4 Record:** `MAINTAINERS` lists Paolo Bonzini as the KVM
-  maintainer. A path-limited author history also confirms earlier e500
-  MMU work, including `55f4db79c4d94` and `03b755b2aa48d`. [KVM
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:14274)
-- **3.5 Record:** Searches for the affected functions, inspection of
-  their declarations and build guards, and the four object builds
-  confirmed that the range type, both unmap helpers, and the remote-
-  flush operation exist locally. No prerequisite cherry-pick was
-  identified.
+- **3.1 Record:** Line-range blame attributes the current `kfree(chan)`
+  spelling to `a1c0331901806`, a variable rename. Inspecting the older
+  source shows that `77cd62e8082b9` introduced the normal removal helper
+  with an IRQ release and channel free but no tasklet drain. Ancestry
+  checks place that commit in **v2.6.28**, after v2.6.27, and in local
+  `HEAD`. The original driver, `173acc7ce8538`, already scheduled a
+  channel tasklet in v2.6.25.
+- **3.2 Record:** The candidate has no `Fixes` target. A separate
+  September submission named `d3f620b2c4fe`, which is in local `HEAD`. I
+  checked its parent and found both IRQ tasklet scheduling and undrained
+  channel removal already present. That commit reorganized IRQ handling.
+  [Separate submission](https://lore.kernel.org/stable/20260923135301.24
+  48228-1-qwe.aldo@gmail.com/)
+- **3.3 Record:** The path-limited file history and diffs show that
+  `59cd818763e8b` converted tasklet initialization, `cbc0ad004c03a`
+  disposed of the controller IRQ mapping on removal, and `b202d4e82531a`
+  added channel cleanup on probe failure. The immediately preceding
+  upstream file change, `eb18901d48197`, changed kernel-doc comments
+  only.
+- **3.4 Record:** Author-filtered DMA history shows Rosen Penev
+  contributed other DMA fixes, including `493949e28a12a`, an analogous
+  tasklet fix in `mv_xor`. Local `MAINTAINERS` lists Zhang Wei for
+  fsldma, Vinod Koul as DMAengine maintainer, and Frank Li as DMAengine
+  reviewer. [DMAengine entry](/home/sasha/linux-cve/MAINTAINERS:7700) ·
+  [Freescale DMA entry](/home/sasha/linux-cve/MAINTAINERS:10379)
+- **3.5 Record:** File- and function-scoped history, the parent diff,
+  and the local build identified no prerequisite. The tasklet member,
+  its initialization, and the exported `tasklet_kill()` implementation
+  all exist in this tree.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 · Mailing-list evidence
 
-- **4.1 Record:** `b4 dig -c b076667f98ae` matched the submission by
-  exact patch ID. `b4 dig -a` found one revision, v1, dated November 20,
-  2026. The thread saved with `b4 dig -m` contained only the original
-  submission. It records no objection, requested change, review
-  endorsement, or stable nomination. [Matched thread](https://patch.msgi
-  d.link/20261120133623.479601-1-pbonzini@redhat.com)
-- **4.2 Record:** `b4 dig -w` confirmed that the recipients included KVM
-  reviewer Sean Christopherson, PowerPC KVM maintainer Madhavan
-  Srinivasan, reviewer Nicholas Piggin, and the KVM, Linux kernel, and
-  `linuxppc-dev` lists. The retrieved thread establishes delivery to the
-  review audience. [Submission
-  headers](https://lists.openwall.net/linux-kernel/2026/11/20/1925) ·
-  [PowerPC KVM maintainers](/home/sasha/linux-cve/MAINTAINERS:14338)
-- **4.3 Record:** The commit and retrieved submission contain no bug-
-  report link or reporter. Field incidence, user count, and reporter-
-  assessed severity are **unverified**.
-- **4.4 Record:** The exact-match submission is a standalone `[PATCH]`.
-  Its diff matches the commit, and `b4` found no numbered series or
-  later revision.
-- **4.5 Record:** Searches of accessible indexes found the submission
-  and KVM pull request. Direct stable-list searches returned HTTP 403 on
-  retry, and alternate archive queries also failed. A separate stable
-  nomination or objection is **unverified** and carries no weight in the
-  verdict.
+- **4.1 Record:** `b4 dig -c 32ac4723e5526` matched the September 10
+  standalone v2 by patch ID. `b4 dig -a` also found June 5, 9, and 10
+  versions. Frank Li requested clearer wording and line wrapping and
+  supplied `Reviewed-by`. The September thread contains Vinod Koul’s
+  upstream application notice. An automated review raised pre-existing
+  concerns, including hardware DMA shutdown. I found no human objection
+  to the tasklet drain or stable nomination in the matched review
+  thread. [Frank Li’s
+  review](https://lore.kernel.org/all/aii_d2iifIoDetMW@SMW015318/) ·
+  [September thread](https://lore.kernel.org/all/20260910202846.48941-1-
+  rosenp@gmail.com/)
+- **4.2 Record:** `b4 dig -w` listed Zhang Wei, Vinod Koul, Frank Li,
+  and the DMAengine, Linux PowerPC, and Linux kernel lists. Frank Li’s
+  review is independently visible in the June thread.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  retrieved threads contain a source-level diagnosis and an author-
+  reported PowerPC LLVM `allmodconfig` series build. I found no hardware
+  crash report, sanitizer trace, runtime test result, or affected-user
+  count. [Series cover letter](https://lore.kernel.org/all/2026060922192
+  6.35538-1-rosenp@gmail.com/)
+- **4.4 Record:** The fix was patch 1 in the June cleanup series. The
+  September changelog explicitly says the author split it out. Comparing
+  the posted diffs confirmed the same one-line change. An early
+  description discussed managed allocation, but local v7.3.6 explicitly
+  calls `kfree(chan)`. The subsequent allocation conversions are
+  unnecessary here. [June patch](https://lore.kernel.org/all/20260605220
+  134.43295-2-rosenp@gmail.com/) · [Standalone patch](https://lore.kerne
+  l.org/all/20260910202846.48941-1-rosenp@gmail.com/)
+- **4.5 Record:** A scoped stable-archive search found two September 23
+  postings by Aldo Ariel Panzardo proposing the same line and copying
+  stable. They credit Sashiko and supply no runtime trace. The follow-up
+  asks whether more testing is needed. I found no technical objection in
+  those threads. [Stable-list discussion](https://lore.kernel.org/stable
+  /20260923135301.2448228-1-qwe.aldo@gmail.com/)
 
-### Phase 5 — Code paths
+Direct web access to lore failed, and initial `lei` searches encountered
+a full `/tmp` inode table and a timeout. I recovered the discussions
+with `b4 dig -m`, `b4 mbox`, and the public-inbox search endpoint. A
+separate sanitizer-subject search returned HTTP 404, so the absence of a
+report beyond the retrieved threads is unverified.
 
-- **5.1 Record:** The only modified functions are
-  `kvmppc_core_flush_memslot_pr()` and BookE’s
-  `kvmppc_core_flush_memslot()`. Semcode was unavailable, so I used `git
-  grep` and read the definitions and callers.
-- **5.2 Record:** In v7.3.6, `kvm_invalidate_memslot()` calls
-  `kvm_arch_flush_shadow_memslot(kvm, old)`. PowerPC forwards it to
-  `kvmppc_core_flush_memslot()`. BookE implements that symbol directly.
-  Book3S dispatches through `kvm_ops->flush_memslot`, which selects the
-  PR callback for a PR VM. [Generic caller](/home/sasha/linux-
-  cve/virt/kvm/kvm_main.c:1841) · [PowerPC
-  forwarding](/home/sasha/linux-cve/arch/powerpc/kvm/powerpc.c:767) ·
-  [Book3S dispatch](/home/sasha/linux-cve/arch/powerpc/kvm/book3s.c:863)
-- **5.3 Record:** PR’s `kvmppc_mmu_pte_pflush()` calls
-  `invalidate_pte()` for matching entries. The 32-bit implementation
-  clears the hardware entry and issues `tlbie`. The 64-bit
-  implementation calls `mmu_hash_ops.hpte_invalidate()`. This accounts
-  for the absence of a separate PR shootdown. On BookE, the vCPU handles
-  `KVM_REQ_TLB_FLUSH` through `kvmppc_core_flush_tlb()`, which
-  invalidates shadow TLB state and clears its tracking data. [PR
-  32-bit](/home/sasha/linux-
-  cve/arch/powerpc/kvm/book3s_32_mmu_host.c:49) · [PR
-  64-bit](/home/sasha/linux-
-  cve/arch/powerpc/kvm/book3s_64_mmu_host.c:24) · [BookE
-  flush](/home/sasha/linux-cve/arch/powerpc/kvm/e500_mmu_host.c:292)
-- **5.4 Record:** I traced the VM memory-region ioctl through
-  `kvm_vm_ioctl_set_memory_region()`, `kvm_set_memory_region()`, and
-  `kvm_set_memslot()`. The generic code publishes the invalid slot
-  before calling the architecture hook with the old slot. This is
-  reachable during a userspace VM-management operation. [Slot
-  update](/home/sasha/linux-cve/virt/kvm/kvm_main.c:1903) · [VM
-  ioctl](/home/sasha/linux-cve/virt/kvm/kvm_main.c:5228)
-- **5.5 Record:** Book3S-HV already invalidates mappings in its own slot
-  callback. PR dirty logging already uses the same per-vCPU physical-
-  range flush. KVM’s MMU-notifier code also honors a backend’s request
-  for a remote flush. [HV slot flush](/home/sasha/linux-
-  cve/arch/powerpc/kvm/book3s_64_mmu_hv.c:855) · [PR dirty
-  logging](/home/sasha/linux-cve/arch/powerpc/kvm/book3s_pr.c:1875) ·
-  [Generic flush decision](/home/sasha/linux-
-  cve/virt/kvm/kvm_main.c:639)
+### Phase 5 · Code semantics and reachability
 
-### Phase 6 — Local applicability and tests
+- **5.1 Record:** Semcode was unavailable. The hunk and `git grep`
+  identify `fsl_dma_chan_remove()` as the sole changed function.
+- **5.2 Record:** It has exactly two local call sites:
+  `fsldma_of_probe()` after IRQ setup fails, and `fsldma_of_remove()`
+  during platform-device teardown. Both operate on channels whose
+  tasklets were initialized during channel probe.
+  [Initialization](/home/sasha/linux-cve/drivers/dma/fsldma.c:1155) ·
+  [Probe unwind](/home/sasha/linux-cve/drivers/dma/fsldma.c:1301) ·
+  [Normal removal](/home/sasha/linux-cve/drivers/dma/fsldma.c:1323)
+- **5.3 Record:** The helper’s existing callees include
+  `irq_dispose_mapping()`, `list_del()`, `iounmap()`, and `kfree()`. The
+  callback it must outlive, `dma_do_tasklet()`, recovers the enclosing
+  channel, takes `chan->desc_lock`, sets `chan->idle`, and calls
+  `fsldma_cleanup_descriptors()`. That routine calls `get_cdar()` to
+  read the channel’s mapped registers. Both the allocation and the
+  mapping therefore matter. [Tasklet callback](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:980) · [Register access](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:75)
+- **5.4 Record:** The per-channel IRQ handler schedules the tasklet
+  directly. The controller IRQ handler dispatches to that same handler.
+  This is the driver’s sole tasklet scheduling site. I also traced
+  administrative device unbind through the driver core to the platform
+  remove callback. No unprivileged trigger was verified. [IRQ
+  scheduling](/home/sasha/linux-cve/drivers/dma/fsldma.c:975) ·
+  [Controller dispatch](/home/sasha/linux-cve/drivers/dma/fsldma.c:1019)
+  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) ·
+  [Platform callback](/home/sasha/linux-
+  cve/drivers/base/platform.c:1518)
+- **5.5 Record:** The local `mv_xor` driver uses the same ordering on
+  its channel-add unwind: `free_irq()`, then `tasklet_kill()`, then
+  resource release. [Sibling DMA driver](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:1163)
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  and `HEAD` is `1a0388846138e`. I verified both no-op bodies in that
-  checkout. [Local PR callback](/home/sasha/linux-
-  cve/arch/powerpc/kvm/book3s_pr.c:1893) · [Local BookE
-  callback](/home/sasha/linux-cve/arch/powerpc/kvm/booke.c:1847)
-- **6.2 Record:** `git apply --check --index` passed for the exact
-  upstream diff. I applied it to temporary copies of the local sources
-  and cross-compiled the affected objects for **Book3S-32 PR, Book3S-64
-  PR, e500v2, and e500mc**. `file` and `llvm-nm` confirmed PowerPC
-  objects and callback symbols. The first e500v2 build stopped because
-  Clang rejected the configuration’s `8540` CPU name. It passed with
-  `CONFIG_TARGET_CPU=8548`. `git diff --check` and `checkpatch.pl` also
-  passed.
-- **6.3 Record:** Path-limited history and current source showed no
-  equivalent local fix. Related commit `bcb63dcde8299` corrected which
-  slot the generic caller passes. Both backend bodies still do nothing
-  with it. An isolated test of the patched callback bodies verified the
-  old slot pointer, range boundaries, and flush call counts for two
-  ranges and both BookE helper return values. Hardware behavior was
-  **not runtime-tested**. The host is x86-64 and has no `/dev/kvm`.
+### Phase 6 · Local applicability
 
-### Phase 7 — Subsystem context
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138e`. The Makefile independently reports `7.3.6`. The
+  checked-out removal helper contains the undrained free, and `git
+  merge-base --is-ancestor` confirmed the historical removal commit is
+  in `HEAD`.
+- **6.2 Record:** `git apply --check --index` passed on the exact
+  upstream diff. Comparing the local file with the candidate’s parent
+  showed only unrelated kernel-doc differences. In an isolated copy of
+  local `HEAD`, I applied the patch and built `drivers/dma/fsldma.o`
+  with LLVM and `corenet64_smp_defconfig`, with `CONFIG_FSL_DMA=y`.
+  `file` confirmed a 64-bit PowerPC object, and `llvm-nm` confirmed its
+  reference to `tasklet_kill`. Earlier build attempts encountered
+  incomplete temporary source snapshots and an unsupported `8540` CPU
+  option on a different configuration. The CoreNet build completed
+  successfully. Final status showed no driver changes or temporary
+  review files left in the checkout.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`. More
+  importantly, direct inspection, path-scoped history searches, and both
+  call paths found no equivalent tasklet drain in the local driver.
 
-- **7.1 Record:** **IMPORTANT, platform-specific.** The affected code
-  enforces guest memory mappings for PowerPC KVM. The build rules select
-  these objects for Book3S PR and e500 configurations. [PowerPC KVM
-  build rules](/home/sasha/linux-cve/arch/powerpc/kvm/Makefile:124)
-- **7.2 Record:** `git log -20 -- arch/powerpc/kvm/` showed active local
-  work, including recent MMU locking and memory-lifetime fixes.
-  `MAINTAINERS` describes 64-bit PR as receiving occasional fixes and
-  lists Book3E and 32-bit support as orphaned. [Subsystem
-  status](/home/sasha/linux-cve/MAINTAINERS:14338)
+### Phase 7 · Subsystem context
 
-### Phase 8 — Impact and risk
+- **7.1 Record:** **PERIPHERAL**, specific to the Freescale Elo-family
+  DMA controller driver. `CONFIG_FSL_DMA` depends on `FSL_SOC`. Its
+  device table matches `fsl,elo-dma`, `fsl,eloplus-dma`, and
+  `fsl,elo3-dma`. [Kconfig](/home/sasha/linux-
+  cve/drivers/dma/Kconfig:207) · [Device matches](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:1393)
+- **7.2 Record:** The last 20 local `drivers/dma/` commits show active
+  subsystem maintenance. The fsldma file history shows comparatively
+  little recent churn, and blame traces the affected teardown back to
+  the driver’s early history.
 
-- **8.1 Record:** The affected population is VMs using Book3S-PR or
-  BookE/e500 on PowerPC hosts. Book3S-HV has a separate callback.
-- **8.2 Record:** The relevant operation is a move or deletion of a slot
-  with cached guest translations. The ioctl is available to a process
-  with the VM file descriptor and the owning address space. I found no
-  additional capability check on this path. Deployment permissions and
-  the frequency of slot changes are **unverified**. [VM ownership
-  check](/home/sasha/linux-cve/virt/kvm/kvm_main.c:5206) · [Memory-slot
-  API](/home/sasha/linux-cve/Documentation/virt/kvm/api.rst:1367)
-- **8.3 Record:** **HIGH severity.** A cached guest translation can
-  continue to select the old backing after KVM has revoked that guest-
-  physical mapping. That is a concrete memory-isolation and correctness
-  failure. An observed crash, data-corruption incident, or guest escape
-  is **unverified**.
-- **8.4 Record:** **High benefit, low backport risk.** The patch
-  restores invalidation at the point where generic KVM requires it,
-  using existing backend mechanisms. The principal trade-off is the work
-  of flushing cached translations during slot updates. I did not measure
-  its latency.
+### Phase 8 · Impact and risk
 
-### Phase 9 — Stable rules and decision
+- **8.1 Record:** The affected population is systems running this driver
+  on matching hardware. The CoreNet build verified one configuration
+  that enables it.
+- **8.2 Record:** The failure requires teardown to overlap a queued or
+  running tasklet. Normal removal and partial IRQ-setup unwind provide
+  concrete paths. The sysfs unbind attribute has mode `0200`, and module
+  removal checks `CAP_SYS_MODULE`. Trigger frequency and unprivileged
+  reachability remain unverified. [Driver-core
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Module
+  removal permission check](/home/sasha/linux-
+  cve/kernel/module/main.c:804)
+- **8.3 Record:** **HIGH severity.** The callback can access freed
+  kernel memory and an unmapped register. A kernel fault is a credible
+  consequence of those verified accesses. An actual crash or privilege
+  escalation was not established.
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch closes a channel lifetime error with a wait at two
+  teardown sites. It changes no transfer submission path, IRQ fast path,
+  hardware programming, or public interface.
 
-- **9.1 Record:** The evidence for backporting is the reachable local
-  bug, the existing invalidation helpers, the clean apply, and the build
-  and callback tests. The qualifications are the full e500 flush cost,
-  the inherited 32-bit PR range width, and the absence of a PowerPC
-  runtime result. Field incidence and separate stable-list discussion
-  remain unverified.
-- **9.2 Record:** I checked the six requested criteria against the diff,
-  the local code, and the tests above. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7)
+### Phase 9 · Stable decision
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Existing backend semantics
-  match the new calls. Four object builds and isolated callback tests
-  passed. Hardware runtime coverage remains open. |
-  | Fixes a real user-affecting bug | PASS | The VM slot-update path
-  reaches two empty invalidation callbacks. |
-  | Important issue | PASS | Stale translations compromise guest memory-
-  map integrity. |
-  | Small and contained | PASS | Two callback bodies, 15 insertions, one
-  deletion. |
-  | No new feature or API | PASS | Implements the existing per-slot
-  invalidation contract. |
-  | Applies to the local tree | PASS | Exact upstream diff applies to
-  v7.3.6 and the affected objects compile. |
+- **9.1 Record:** The verified evidence for backporting is the live bug
+  in v7.3.6, the IRQ shutdown ordering that makes the drain effective,
+  the independent code review, clean application, and successful target
+  build. The limitations are the hardware-specific scope, unknown
+  incidence, and lack of verified runtime testing. The mailing-list
+  concern about halting hardware is a separate teardown question.
+- **9.2 Record:** I checked the local stable rules, upstream ancestry,
+  and `checkpatch.pl`, which reported zero errors and zero warnings.
+  [Local stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | IRQ producers are removed before
+the drain. The patched local driver compiled for PowerPC. Testing
+verified here is build-level. |
+| Fixes a real bug affecting users | PASS | The local driver can free a
+channel while its scheduled callback still references it. |
+| Important issue | PASS | Kernel use-after-free and possible access to
+unmapped registers. |
+| Small and contained | PASS | One added line in one driver teardown
+helper. |
+| No new feature or API | PASS | Uses the existing `tasklet_kill()` API.
+|
+| Applies to this tree | PASS | Exact diff passed the index
+applicability check and compiled unchanged. |
 
 - **9.3 Record:** No exception category is needed. This qualifies as a
-  correctness fix under the ordinary stable rules.
-- **9.4 Record:** Backport the upstream diff unchanged to the checked-
-  out v7.3.6 tree.
+  memory-safety fix.
+- **9.4 Record:** The verified teardown ordering and successful local
+  build support taking the single upstream line in v7.3.6.
 
 **YES**
 
- arch/powerpc/kvm/book3s_pr.c | 8 +++++++-
- arch/powerpc/kvm/booke.c     | 8 ++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ drivers/dma/fsldma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/powerpc/kvm/book3s_pr.c b/arch/powerpc/kvm/book3s_pr.c
-index ecfb88bf6464d..babe42a98c8a3 100644
---- a/arch/powerpc/kvm/book3s_pr.c
-+++ b/arch/powerpc/kvm/book3s_pr.c
-@@ -1893,7 +1893,13 @@ static int kvm_vm_ioctl_get_dirty_log_pr(struct kvm *kvm,
- static void kvmppc_core_flush_memslot_pr(struct kvm *kvm,
- 					 struct kvm_memory_slot *memslot)
+diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
+index 6ce0e5668dc2a..5eca8ab235646 100644
+--- a/drivers/dma/fsldma.c
++++ b/drivers/dma/fsldma.c
+@@ -1207,6 +1207,7 @@ static int fsl_dma_chan_probe(struct fsldma_device *fdev,
+ 
+ static void fsl_dma_chan_remove(struct fsldma_chan *chan)
  {
--	return;
-+	struct kvm_gfn_range range = {
-+		.slot = memslot,
-+		.start = memslot->base_gfn,
-+		.end = memslot->base_gfn + memslot->npages,
-+	};
-+
-+	kvm_unmap_gfn_range_pr(kvm, &range);
- }
- 
- static int kvmppc_core_prepare_memory_region_pr(struct kvm *kvm,
-diff --git a/arch/powerpc/kvm/booke.c b/arch/powerpc/kvm/booke.c
-index 13ad4cf5fa71f..4ecdf29e87dd5 100644
---- a/arch/powerpc/kvm/booke.c
-+++ b/arch/powerpc/kvm/booke.c
-@@ -1846,6 +1846,14 @@ void kvmppc_core_commit_memory_region(struct kvm *kvm,
- 
- void kvmppc_core_flush_memslot(struct kvm *kvm, struct kvm_memory_slot *memslot)
- {
-+	struct kvm_gfn_range range = {
-+		.slot = memslot,
-+		.start = memslot->base_gfn,
-+		.end = memslot->base_gfn + memslot->npages,
-+	};
-+
-+	if (kvm_unmap_gfn_range(kvm, &range))
-+		kvm_flush_remote_tlbs(kvm);
- }
- 
- void kvmppc_set_epcr(struct kvm_vcpu *vcpu, u32 new_epcr)
++	tasklet_kill(&chan->tasklet);
+ 	irq_dispose_mapping(chan->irq);
+ 	list_del(&chan->common.device_node);
+ 	iounmap(chan->regs);
 -- 
 2.53.0
 
