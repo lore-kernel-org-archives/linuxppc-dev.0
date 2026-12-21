@@ -2,60 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E88C60987F1
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D64611D7E5
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMsTE6U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQKM0qTHz3c2G;
-	Tue, 22 Dec 2026 04:31:19 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874279;
-	cv=none; b=l/eqa3M3TkqUVGeY+t+1L6eIzQxwRoKuFxIWNaoQ7EvJNpIBWXybpQl0NDTCK1v+2sEywB8/FlO8c1WdEdL+cN0CGa3sex4wAaDB+xCbOKtdpUhZnlAxPUX3YNbejTWDvgQb9i7d6PCDUAjxyTFCS6vcOVlAr9y9ZXSjdvDUtwhgTPBX7xYGCvZd8LI0E9NILqAwbsQejvUe3UMBa8/oFrROWgdOWua3hNJQJpaitpk9Lvad+Dzf2s1i/Oi6akFiccLw5hvPNjxQRhgvjTjDE0Fkl54qD1tfEpQZ3EhKGqEb8PzfByo+vagL+fnjb67LPZ1KM8bq9bCZtwED48S3Ug==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQP81gL3z3c2G;
+	Tue, 22 Dec 2026 04:34:36 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797874476;
+	cv=none; b=mJz98kTrT3TcBCWGMIo9m40pmP0CjY8ZLYgIHVZgemispDGbYrTkbkVnOeaHrJdcrSAwA1uS+qlVmv/6J4v2+Fu5fikzj7MEYcv34SwTvZf47XeQAc0qdfYKCTYorwW/PEOaLi9d6BQhRzPZwah15CMseUhAF8ykZenXd+haDQSGFdZvw4ZeYz1OmwS1L2H/oVsZY0UhGsGG5s87cNScFyf590lkycBCOodVsqq1P7Mx7KKGnFlDt1nPpvKEb/dQMleF4TdHlX7k970Orb5fAWjzlQ4yEMSVdJIRElg4UyO+QqiyOdC7ozYYXHFOBXIhAAdF4HI9XAcV/AVAjZ+how==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797874279; c=relaxed/relaxed;
-	bh=NppqbK9umYeQop0iGtdIdJDPK5YKaR4JbXBOM8k9G9Q=;
+	t=1797874476; c=relaxed/relaxed;
+	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=Pi6wQK7y8fBGIXGuNch5x5e05zdVZpDJLI7SHwvnttgzwuUam6ScXWpC6L3DVZ4kOqfhRm1BEyGmBbDv6UoJcpHY2TL4eEckTUQXeYiIlp6u1hBDCO+DP3dKzh8JFfTCY+ZZNvmVdyIjE2vSOIN1lSbyDFLvQH2GiS4lfqq6cVb1GEwZjEBDJq8rKyvlT1d6uBPtfi/oy2JV9JloDykiadc4kqHcAsiAvY9YkTu3X9/En4yQffdzTPisQJhRQkQ/BDYesm9Mmgm0db2QFhpetyWY4a+VxtNw/WQpHt3cv9hVzILlj0Q5c+Nh3WY3S//zrWJ1/qnm8m37ZBp845Jlag==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMsTE6U; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=APG15Rct0v1p4sgT4NxuPQzYC3qZOCxqVT48PFhPkfs5W3hPm4+8iymopqYOI2rH/zAroJrVI/YET/6qmSrlNGKwLbRCw5b5/Dx3NMD/ZQSZWXISXE9DnbKIHvUgXGc6UlXaXSBzIlhLLUL3hwFag18g5pdoQBzdsFf5kxwVwMVh3TToKPAma5F4vcgsmdhtZn7AajQA4CWUEX5xVTqnVjvL2vPzYcWrMWlnG3iVMLlvszjR9I/wGPx++XGpWvHXaJ+VzZZ5Trk1KG8YjV1iDKG/6DOug72QYwqNmjBlLESZFq2ptHo/rJIDNXK7FFidFmwVTCS0Cf24ZEQ+YfzoxA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMsTE6U;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQKK5h3sz3bjc
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:31:17 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQP66Z0pz3bjc
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:34:34 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8CFFA61CCF;
-	Mon, 21 Dec 2026 17:31:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5318D1F000E7;
-	Mon, 21 Dec 2026 17:31:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A541143D19;
+	Mon, 21 Dec 2026 17:34:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7928F1F000DA;
+	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874275;
-	bh=NppqbK9umYeQop0iGtdIdJDPK5YKaR4JbXBOM8k9G9Q=;
+	s=k20260515; t=1797874472;
+	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=faMsTE6U1wa4cwCHIRW4/h/dPX1FoYzt/s3VxJ9Rtph7fjc1aCIgRGu9oNwq+aVil
-	 NtLws6C8NwwbEHZh44/3OEV76ZMTwcRlLajTHvBfBEOSHQ1wKT5bkn9ls7Jv8mpCeu
-	 KnnAxL5sszwi15qJsHDrm2WrhdcGdht7qUGyluRpa4LuwnAuhVnvYt9XQO9KMazc+8
-	 Qh0ecBK9cxKrzZ8iQrWOIbdJ3ivgMNiKyg7OEcEl9kTsTGKpDZpq1VkKX6TlUa+oW2
-	 XFEyOIZ9zRc/vECeFzlDgEBtfGA0qpplj2k+TvXfU37TP7JYy+0tikeQRcUEhLRRnD
-	 cqqMEHviCNOEw==
+	b=YZfUKo3GSPbn/QIG2XUSLHF3QwwJf1mMyetn7F30Z+Aus3HnMTx3MNZl7hlapOmuu
+	 xF8ulqdbSJ8sVECJ7dMu8v8zGeyTSn42rkWJO0Ju1TXBJmRi046InDtXvh08vWsSTa
+	 y7ZQIJsXd/MXguOzFXk9lKlElFoN2i2mvdtKQ9GgwjwzV9A8maOJAixG8I9sXIU0Aq
+	 saFDL9y1afakUJaGMj4q6OPcTgqzRmvLA3rm07K96vPEcVUGBGMAWGTIHrqL8VgAiL
+	 FbsVtChh4MhjhkEb8lUhrPRhRYwdEx4wZ06Er82wb7E4zz2ahGySsBtWMKq1f9YzpE
+	 Ookq5WUxTediw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiannan Du <shatyuka@qq.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Link Mauve <linkmauve@linkmauve.fr>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jirislaby@kernel.org,
+	mpe@ellerman.id.au,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] tty: hvc: dcc: Detect JTAG connection only on CPU core 0
-Date: Mon, 21 Dec 2026 11:58:10 -0500
-Message-ID: <20261221171316.1184659-575-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] =?UTF-8?q?powerpc/sstep:=20Don=E2=80=99t?= =?UTF-8?q?=20define=20variables=20we=20won=E2=80=99t=20be=20using?=
+Date: Mon, 21 Dec 2026 12:00:00 -0500
+Message-ID: <20261221171316.1184659-685-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,6 +73,7 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
@@ -83,272 +85,305 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jiannan Du <shatyuka@qq.com>
+From: Link Mauve <linkmauve@linkmauve.fr>
 
-[ Upstream commit 1184f87e2790e8af9be3116f608d2e86b4792d7d ]
+[ Upstream commit 16736e0587530a2ad074ef716a6a2f1d45f63827 ]
 
-On SMP, migration can occur inside hvc_dcc_check() during device_initcall,
-so the CPU writing the probe character and the CPU reading the TXfull
-status may not be the same, which can hang the system.
+When compiling with W=1 on 32-bit PowerPC, -Wunused-but-set-variable was
+set, and alongside -Werror caused the build to fail with this error:
+```
+../arch/powerpc/lib/sstep.c: In function 'analyse_instr':
+../arch/powerpc/lib/sstep.c:1350:28: error: variable 'suffix' set but not used [-Werror=unused-but-set-variable]
+ 1350 |         unsigned int word, suffix;
+      |                            ^~~~~~
+../arch/powerpc/lib/sstep.c:1346:38: error: variable 'rc' set but not used [-Werror=unused-but-set-variable]
+ 1346 |         unsigned int opcode, ra, rb, rc, rd, spr, u;
+      |                                      ^~
+cc1: all warnings being treated as errors
+```
 
-Commit 4419da5d5d4b1788568b ("tty: hvc: dcc: Bind driver to CPU core0
-for reads and writes") cached the DCC availability detected on core 0
-during console_initcall. However, this is not sufficient: if core 0
-does not detect DCC as available and another CPU later calls
-hvc_dcc_check(), the check is not actually performed on core 0.
-
-Since JTAG is not expected to be plugged or unplugged during kernel
-boot, especially between console_initcall and device_initcall, checking
-DCC availability multiple times is unnecessary. Cache the return value
-from hvc_dcc_console_init and reuse it in hvc_dcc_init. This avoids
-complex SMP-related code and ensures the result is always from core 0.
-
-Signed-off-by: Jiannan Du <shatyuka@qq.com>
-Link: https://patch.msgid.link/tencent_77968AD30F111278CBAE934BCFD0AF00E807@qq.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260730065007.964703-3-linkmauve@linkmauve.fr
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES for this v7.3.6 tree.** It fixes a boot-time race
-that can lock up the system, the change is 8 lines added and 22 removed
-in one file, and it applies cleanly here.
+**Backport `16736e058753` to the checked-out v7.3.6 tree.** GCC 15.2
+reproduced both reported errors in `analyse_instr()` with
+`pmac32_defconfig` and `W=1`. The backport cleared both errors, and the
+PPC64 control build also passed. One line of surrounding context differs
+from upstream. I applied and tested the fix without its companion
+cleanup.
 
-## Phase 1: Commit message forensics
-- **1.1** Subsystem is `tty: hvc: dcc` (the ARM JTAG DCC console). The
-  verb is "detect ... only on CPU core 0". The intent is to make sure
-  the JTAG check result always comes from core 0.
-- **1.2** Tags: the author's SoB (Jiannan Du), a `Link:` to the v3
-  posting, and Greg KH's SoB. There is no Fixes:, Reported-by:, Tested-
-  by:, Reviewed-by: or Cc: stable.
-- **1.3** The bug: `hvc_dcc_check()` writes a probe character and then
-  polls the TX-full status. If the task migrates between the write and
-  the poll during device_initcall, the poll reads another CPU's DCC
-  status register. The commit says this "can hang the system". Commit
-  4419da5d5d4b1 cached a positive core-0 result, but when core 0 found
-  DCC unavailable, a later call on another CPU still ran a real check
-  there.
-- **1.4** This is an explicit hang fix, written as a simplification.
+## Phase 1 — Commit message
 
-Record: tty/hvc_dcc; a race in the JTAG probe leads to a false result
-and then a hang.
+- **1.1 Record:** `powerpc/sstep` is the subsystem. “Don’t define” is
+  the action. The patch limits two decoder variables to the kernel
+  configuration that reads them.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Link Mauve
+  <linkmauve@linkmauve.fr>`, `Reviewed-by: Christophe Leroy (CS GROUP)
+  <chleroy@kernel.org>`, `Signed-off-by: Madhavan Srinivasan
+  <maddy@linux.ibm.com>`, and the `Link` to the original submission.
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
+  stable `Cc` trailers. [Original submission](https://patch.msgid.link/2
+  0260730065007.964703-3-linkmauve@linkmauve.fr)
+- **1.3 Record:** The author supplied GCC diagnostics for both `suffix`
+  and `rc`. On PPC32, `W=1` exposes the unused-but-set warning, and
+  `-Werror` stops compilation. The message names the architecture and
+  flags but gives no affected release range.
+- **1.4 Record:** The cleanup wording describes a build fix. Both
+  diagnostics reproduced at the reported lines in this checkout.
 
-## Phase 2: Diff analysis
-- **2.1** One file, `drivers/tty/hvc/hvc_dcc.c`, +8/-22. It touches
-  `hvc_dcc_check()`, `hvc_dcc_console_init()` and `hvc_dcc_init()`.
-  Surgical, single file.
-- **2.2**
-  - The function-static `dcc_core0_available` moves to file scope.
-  - The `get_cpu()`/SERIALIZE_SMP shortcut is removed from
-    `hvc_dcc_check()`.
-  - The console_initcall now stores the check result.
-  - The device_initcall reads the cached value instead of probing again.
-- **2.3** Category: race / logic fix. Here is the failure path I traced:
-  1. With no JTAG attached, the console_initcall probe on CPU0 leaves
-     CPU0's TX-full bit stuck.
-  2. The device_initcall probe writes on CPU X and migrates to CPU Y,
-     whose TX bit is clear. `hvc_dcc_check()` returns true by mistake.
-  3. `hvc_alloc()` registers hvc0, and `hvc_check_console()` may
-     register it as the console.
-  4. The next write spins forever in `hvc_dcc_put_chars()` (`while
-     (__dcc_getstatus() & DCC_STATUS_TX) cpu_relax();`). That runs under
-     `spin_lock_irqsave(&hp->lock)` from `hvc_write()`, so it is a hard
-     lockup with interrupts off.
-- **2.4** The fix is obviously correct. `console_init()` runs in
-  `start_kernel()` (init/main.c:1127), before `smp_init()`
-  (init/main.c:1667), so the cached value always comes from the boot
-  CPU, which is CPU 0. The only behaviour change is that there is no
-  second probe: a JTAG attached between console_initcall and
-  device_initcall would no longer be seen. Regression risk is very low.
+## Phase 2 — Diff
 
-## Phase 3: Git history
-- **3.1** Blame: `hvc_dcc_check()` comes from f377775dc0835 (v3.13). The
-  second probe in the device initcall dates from 3d27070108216 (v4.4) or
-  earlier. The SERIALIZE_SMP cache comes from 4419da5d5d4b1 (v5.19). All
-  of them are in this tree.
-- **3.2** There is no Fixes: tag. The referenced commit 4419da5d5d4b1 is
-  in HEAD.
-- **3.3** This is a standalone patch, not part of a series. Upstream it
-  is 1184f87e2790e, which is in v7.4-rc1. I found no later commits to
-  `drivers/tty/hvc/` that build on it or reference it.
-- **3.4** The author has no other tty commits (first-time contributor).
-  It was merged by Greg KH, the tty maintainer.
-- **3.5** No prerequisites. `git diff HEAD 1184f87e2790e~1 --
-  drivers/tty/hvc/hvc_dcc.c` is empty, so the file here is identical to
-  upstream's parent.
+- **2.1 Record:** The patch changes one function, `analyse_instr()`, in
+  one file, with seven lines added and two removed across two hunks.
+  [Decoder source](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1340)
+- **2.2 Record:** The first hunk puts the `rc` and `suffix` declarations
+  and the `ppc_inst_suffix()` assignment under `CONFIG_PPC64`. The
+  second puts the extraction of `rc` from instruction bits 6–10 under
+  the same guard. Both affect normal decoder setup.
+- **2.3 Record:** Every read of `rc` is in 64-bit multiply-add handling.
+  Every read of `suffix` is in 64-bit prefixed-instruction handling. On
+  PPC32, `ppc_inst_suffix()` returns constant zero, and the `rc`
+  assignment is a shift and mask. Removing those evaluations discards no
+  side effect. [Instruction accessor](/home/sasha/linux-
+  cve/arch/powerpc/include/asm/inst.h:64)
+- **2.4 Record:** The guards cover exactly the two unused locals and
+  their assignments. The function signature, opcode cases, and return
+  paths are untouched. I assess regression risk as low.
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig` found v2 and v3. The lei search also showed a v1
-  posting with three replies; I only read the bot's reply, not the other
-  two.
-  - v1 and v2: the sashiko-bot only flagged that the commit message had
-    the initcall order backwards. The author agreed it was a typo.
-  - v2 changed only the SoB name.
-  - v3 fixed the commit message and a comment. The bot reported no
-    issues, and v3 is what was applied.
-- **4.2** Sent to Greg KH, Jiri Slaby, linux-serial and LKML.
-- **4.3** There is no bug report. Nobody objected or NAKed. Nobody asked
-  for stable.
-- **4.4/4.5** Single patch, no series. No stable discussion of this fix
-  was found.
+## Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1/5.2** `hvc_dcc_check()` has two callers, both `__init` initcalls
-  in this file.
-- **5.3** It calls `__dcc_putchar` and `__dcc_getstatus` (reads of the
-  per-CPU `mdccsr_el0` register).
-- **5.4** The racy path runs on every boot with CONFIG_HVC_DCC=y and
-  SMP. It is not reachable by unprivileged users.
-  - arm64 selects ARCH_HAS_PREEMPT_LAZY, and in 7.3 PREEMPT_NONE and
-    PREEMPT_VOLUNTARY are unavailable there. So the up-to-100 ms busy-
-    poll loop can be preempted and migrated.
-  - The hang shows up once hvc0 is written to, either as the console or
-    by userspace.
-- **5.5** No sibling code has the same pattern.
+- **3.1 Record:** `930d6288a267` introduced `rc` for multiply-add
+  decoding in the v5.1 development cycle. `650b55b707fd` introduced the
+  unconditional `suffix` assignment in the v5.8 cycle. Blame attributes
+  the current spelling of the `rc` assignment to `777e26f0edf8`, which
+  switched to the instruction accessor. All three commits are ancestors
+  of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  diffs and release ancestry independently establish the source history.
+  They do not date the first compiler failure.
+- **3.3 Record:** The candidate was patch 2/2. Its immediate parent,
+  `a3b88f816f1b`, converted bit-width guards throughout `sstep.c` and is
+  absent locally. The latest local file changes include `cd54714e938d`
+  for scoped user access and `a26c4dbb3d9c` for VSX helper linkage.
+- **3.4 Record:** Link Mauve has prior PowerPC work in local history,
+  including `73b741adb264`. The local `MAINTAINERS` entry lists
+  Christophe Leroy as a PowerPC reviewer and Madhavan Srinivasan as
+  maintainer. [PowerPC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15018)
+- **3.5 Record:** The companion patch accounts for one context mismatch.
+  `git apply -C2` applied both fix hunks to an isolated copy of v7.3.6,
+  and both word sizes compiled. The guard conversion is unnecessary for
+  this backport.
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The buggy two-probe code is present, with
-  the SERIALIZE_SMP cache from v5.19.
-- **6.2** The patch applies cleanly; the file is byte-identical to the
-  upstream parent.
-- **6.3** No earlier fix for this is in the tree.
+## Phase 4 — Mailing-list evidence
 
-## Phase 7: Subsystem
-This is a peripheral driver: a debug JTAG console for ARMv6+ and arm64,
-not in the arm64 defconfigs. The file changes rarely.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID and found v1
+  and v2. On v1, Leroy independently observed the `W=1` condition and
+  requested `CONFIG_PPC64` and a shared declaration. V2 incorporated all
+  three points. He reviewed both patches. No NAK or stable nomination
+  appeared in the recovered discussion. [V1
+  review](https://lore.kernel.org/linuxppc-
+  dev/c48b748a-67d9-4fd4-b516-c54d2cf70704@kernel.org/) · [V2
+  review](https://lore.kernel.org/linuxppc-
+  dev/3c39b0e5-8265-4d39-ab39-196ccf560a05@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that Srinivasan, Leroy, Michael
+  Ellerman, Nicholas Piggin, `linuxppc-dev`, and LKML were among the
+  recipients. Leroy supplied the recorded review.
+- **4.3 Record:** The author supplied the compiler output, and Leroy
+  confirmed the warning condition on his build. The number of affected
+  users is unknown.
+- **4.4 Record:** Patch 1/2 changed 51 guard lines in each direction.
+  Patch 2/2 contains the build fix. The isolated build verified that the
+  smaller change suffices here. [Series cover
+  letter](https://lore.kernel.org/linuxppc-
+  dev/20260730065007.964703-1-linkmauve@linkmauve.fr/)
+- **4.5 Record:** The global archive search recovered the submission and
+  review threads. Stable-specific archive requests returned errors, so
+  any separate stable-list discussion remains **unverified** and carries
+  no weight in the decision.
 
-## Phase 8: Impact and risk
-- **Who is affected:** arm64 and ARMv6+ kernels built with
-  CONFIG_HVC_DCC and SMP.
-- **Trigger:** a timing-dependent migration during the boot probe,
-  usually with no JTAG attached.
-- **Failure mode:** a hard lockup when writing to hvc0. Severity is high
-  when it triggers.
-- **Benefit vs risk:** moderate benefit (rare, but it is a hang) against
-  very low risk (net 14 lines removed, init-only code, obviously correct
-  ordering).
+## Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-- **For:** it fixes a real hang mechanism, which I verified by tracing
-  the code. The change is small and simplifies the code, applies
-  cleanly, was merged by the maintainer, needs no prerequisites and has
-  no follow-up fixes.
-- **Against:** niche config, no user report, and a race window that is
-  not easy to hit.
-- **Stable rules checklist:**
+- **5.1 Record:** `analyse_instr()` is the only modified function.
+- **5.2 Record:** The direct PowerPC callers are `fix_alignment()`,
+  `wp_get_instr_detail()`, `mce_find_instr_ea_and_phys()`,
+  `can_optimize()`, `kvmppc_emulate_loadstore()`, `emulate_step()`, and
+  the test helper `emulate_compute_instr()`.
+- **5.3 Record:** The relevant helpers are `ppc_inst_val()`,
+  `ppc_inst_primary_opcode()`, and `ppc_inst_suffix()` for decoding, and
+  `mlsd_8lsd_ea()` for a 64-bit consumer of `suffix`. The multiply-add
+  cases read `regs->gpr[rc]`.
+- **5.4 Record:** One verified runtime chain is `alignment_exception()`
+  → `fix_alignment()` → `analyse_instr()`. It can decode a userspace
+  instruction. The reported failure occurs earlier, when Kbuild compiles
+  the unconditional `sstep.o` target. [Alignment
+  handler](/home/sasha/linux-cve/arch/powerpc/kernel/align.c:292) ·
+  [Kbuild target](/home/sasha/linux-cve/arch/powerpc/lib/Makefile:67)
+- **5.5 Record:** The neighboring `suffixopcode`, `prefixtype`, and
+  `prefix_r` declarations already use `CONFIG_PPC64`. The patch follows
+  that local pattern.
 
-| Rule | Result |
-|---|---|
-| Obviously correct | PASS |
-| Fixes a real bug | PASS |
-| Important issue (hang / hard lockup) | PASS |
-| Small and contained | PASS |
-| No new features or APIs | PASS |
-| Applies to this tree | PASS |
+## Phase 6 — Applicability to this checkout
 
-- **Exception categories:** none apply.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local declarations are at lines 1346 and 1350, and
+  the unconditional assignments are at lines 1354 and 1472. [Local
+  decoder](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1346)
+- **6.2 Record:** Plain `git apply --check` failed on the second hunk
+  because the following context says `#ifdef __powerpc64__` locally and
+  `#ifdef CONFIG_PPC64` upstream. `git apply -C2 --check` succeeded. I
+  inspected the applied diff and verified that it retained the local
+  guard and made exactly the intended edits.
+- **6.3 Record:** File history and a warning-specific commit search
+  found no equivalent fix. The unmodified checkout reproduced both
+  errors.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL by architecture scope.** The affected
+  code is the PowerPC instruction decoder. Its object is built
+  unconditionally within the PowerPC library.
+- **7.2 Record:** The local PowerPC history is active. Its most recent
+  20 entries include interrupt, ftrace, BPF, and KASAN fixes. The unused
+  assignments have separate, older origins verified by blame.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is builders of 32-bit PowerPC
+  kernels with extra warnings and fatal warning handling.
+- **8.2 Record:** On `pmac32_defconfig`, `W=1` alone reproduced the
+  failure. That configuration enables `CONFIG_PPC_WERROR`, which adds
+  architecture-local `-Werror` even with global `CONFIG_WERROR`
+  disabled. No runtime action or timing condition is involved. [PowerPC
+  warning policy](/home/sasha/linux-cve/arch/powerpc/Kbuild:2) · [W=1
+  handling](/home/sasha/linux-cve/scripts/Makefile.warn:111)
+- **8.3 Record:** **MEDIUM severity overall.** The compiler cannot
+  produce a required object under the affected settings, blocking that
+  kernel build. The demonstrated impact is build availability.
+- **8.4 Record:** The benefit is high for affected builders and the
+  regression risk is low. Both patched object builds passed. PPC64
+  disassembly and relocations matched the baseline exactly. PPC32
+  disassembly differed even in a same-flags comparison, so the PPC32
+  correctness assessment rests on the verified dead assignments and
+  successful compilation. Runtime behavior was not tested.
+
+## Phase 9 — Decision
+
+- **9.1 Record:** The evidence for backporting is the independently
+  confirmed build condition, exact local reproduction, narrow source
+  change, subsystem review, and successful patched builds. The limiting
+  factors are the strict-warning trigger and the minor context
+  adjustment. Wider deployment impact and separate stable-list
+  discussion are unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | All consumers are 64-bit-only.
+  Both patched object builds passed. |
+  | Real bug affecting users | PASS | GCC reproduced both reported
+  errors on local PPC32. |
+  | Important issue | PASS | A required object fails to build. The
+  stable rules explicitly include build errors. |
+  | Small and contained | PASS | One function, one file, +7/−2. |
+  | No new feature or API | PASS | Only local declarations and
+  assignments change. |
+  | Applicable to the local tree | PASS | Tested with a context-only
+  adjustment and no companion commit. |
+
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** Backport the two guard hunks to v7.3.6. The broader
+  guard conversion adds no required functionality for this fix.
 
 ## Verification
-- [Phase 1] Read the upstream commit 1184f87e2790e with `git show`; tags
-  are as listed above.
-- [Phase 2] Read the current `hvc_dcc.c`; `hvc_dcc_put_chars()` busy-
-  waits on TX-full. `hvc_write()` holds `spin_lock_irqsave`, and
-  `hvc_alloc()` calls `hvc_check_console()`.
-- [Phase 2] init/main.c: `console_init()` (line 1127) runs before
-  `smp_init()` (line 1667).
-- [Phase 3] Blame gives f377775dc0835 (v3.13) and 4419da5d5d4b1 (v5.19);
-  both are ancestors of HEAD. 1184f87e2790e is in v7.4-rc1. No follow-
-  ups in `drivers/tty/hvc/`.
-- [Phase 3] `git diff` against upstream's parent is empty, so the patch
-  applies cleanly.
-- [Phase 4] Read the v2 and v3 threads with `b4 dig -a` and `b4 mbox`,
-  and the v1 bot reply via lei. Only bot comments about the commit
-  message; no NAKs.
-- [Phase 5] arm64/Kconfig selects ARCH_HAS_PREEMPT_LAZY; Kconfig.preempt
-  limits PREEMPT_NONE to ARCH_NO_PREEMPT.
-- [Phase 6] `git describe` gives v7.3.6.
-- UNVERIFIED: which distributions ship CONFIG_HVC_DCC=y, and whether
-  anyone has actually hit this hang (there is no report).
-- UNVERIFIED: the contents of the two other replies to the v1 posting.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the project-memory location, checkout identity, Makefile
+version, and upstream commit message. The matching project had no memory
+directory. The initial sandbox launch failed because `/tmp` had
+exhausted its inodes. Subsequent checkout checks succeeded. |
+| 2 | Read the upstream diff and `--numstat`, mapped each variable use
+to its preprocessor guard, and inspected both accessor implementations.
+Confirmed two hunks and no PPC32 consumer. |
+| 3 | Ran bounded blame, inspected the introducing diffs, checked
+release and `HEAD` ancestry with `merge-base --is-ancestor`, and
+searched file, author, and function history by path. Confirmed both
+origins and the companion commit’s absence. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the recovered reviews,
+and searched by subject, author, and diagnostic. Direct web fetches
+failed, but `b4` recovered both revisions. The separate stable archive
+search remained inconclusive. |
+| 5 | Used source searches and manual call tracing because semcode was
+unavailable. Verified the seven direct PowerPC callers, representative
+runtime chain, helper behavior, sibling guards, and unconditional object
+selection. |
+| 6 | Matched the isolated source checksum to `HEAD`, checked default
+and reduced-context application, and inspected the resulting diff.
+Initial isolated builds lacked host-tool and preparation inputs.
+Supplying them from the same release allowed the tests to reach
+`sstep.c`. |
+| 7 | Read `MAINTAINERS` and the latest 20 path-limited PowerPC history
+entries to verify roles and subsystem activity. |
+| 8 | Cross-built `arch/powerpc/lib/sstep.o` with GCC 15.2 using
+`pmac32_defconfig` and `ppc64_defconfig`. Strict results before/after
+were **fail/pass on PPC32** and **pass/pass on PPC64**. Checked
+architecture warning flags, repeated the PPC32 control with only this
+diagnostic demoted, and compared `objdump -dr` output. |
+| 9 | Checked the local stable rules against the observed results.
+Removed the disposable build files and verified the checkout’s `sstep.c`
+still matched `HEAD`. Full kernel links and boots were outside the
+object-build test. |
 
 **YES**
 
- drivers/tty/hvc/hvc_dcc.c | 30 ++++++++----------------------
- 1 file changed, 8 insertions(+), 22 deletions(-)
+ arch/powerpc/lib/sstep.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/hvc/hvc_dcc.c b/drivers/tty/hvc/hvc_dcc.c
-index dfc5c9c38f074..0223b26b5b284 100644
---- a/drivers/tty/hvc/hvc_dcc.c
-+++ b/drivers/tty/hvc/hvc_dcc.c
-@@ -29,6 +29,9 @@ static DEFINE_SPINLOCK(dcc_lock);
- static DEFINE_KFIFO(inbuf, u8, DCC_INBUF_SIZE);
- static DEFINE_KFIFO(outbuf, u8, DCC_OUTBUF_SIZE);
- 
-+/* Cached result of hvc_dcc_check() on core 0 */
-+static bool dcc_core0_available;
-+
- static void dcc_uart_console_putchar(struct uart_port *port, u8 ch)
+diff --git a/arch/powerpc/lib/sstep.c b/arch/powerpc/lib/sstep.c
+index f0d6aa657c1ac..971a00d6a07f6 100644
+--- a/arch/powerpc/lib/sstep.c
++++ b/arch/powerpc/lib/sstep.c
+@@ -1342,16 +1342,19 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
  {
- 	while (__dcc_getstatus() & DCC_STATUS_TX)
-@@ -90,36 +93,18 @@ static ssize_t hvc_dcc_get_chars(uint32_t vt, u8 *buf, size_t count)
- }
+ #ifdef CONFIG_PPC64
+ 	unsigned int suffixopcode, prefixtype, prefix_r;
++	unsigned int rc, suffix;
+ #endif
+-	unsigned int opcode, ra, rb, rc, rd, spr, u;
++	unsigned int opcode, ra, rb, rd, spr, u;
+ 	unsigned long int imm;
+ 	unsigned long int val, val2;
+ 	unsigned int mb, me, sh;
+-	unsigned int word, suffix;
++	unsigned int word;
+ 	long ival;
  
- /*
-- * Check if the DCC is enabled. If CONFIG_HVC_DCC_SERIALIZE_SMP is enabled,
-- * then we assume then this function will be called first on core0. That way,
-- * dcc_core0_available will be true only if it's available on core0.
-+ * Check if the DCC is enabled. This function will be called once on core 0.
-  */
- static bool hvc_dcc_check(void)
- {
- 	unsigned long time = jiffies + (HZ / 10);
--	static bool dcc_core0_available;
--
--	/*
--	 * If we're not on core 0, but we previously confirmed that DCC is
--	 * active, then just return true.
--	 */
--	int cpu = get_cpu();
--
--	if (IS_ENABLED(CONFIG_HVC_DCC_SERIALIZE_SMP) && cpu && dcc_core0_available) {
--		put_cpu();
--		return true;
--	}
--
--	put_cpu();
+ 	word = ppc_inst_val(instr);
++#ifdef CONFIG_PPC64
+ 	suffix = ppc_inst_suffix(instr);
++#endif
  
- 	/* Write a test character to check if it is handled */
- 	__dcc_putchar('\n');
+ 	op->type = COMPUTE;
  
- 	while (time_is_after_jiffies(time)) {
--		if (!(__dcc_getstatus() & DCC_STATUS_TX)) {
--			dcc_core0_available = true;
-+		if (!(__dcc_getstatus() & DCC_STATUS_TX))
- 			return true;
--		}
- 	}
+@@ -1469,7 +1472,9 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
+ 	rd = (word >> 21) & 0x1f;
+ 	ra = (word >> 16) & 0x1f;
+ 	rb = (word >> 11) & 0x1f;
++#ifdef CONFIG_PPC64
+ 	rc = (word >> 6) & 0x1f;
++#endif
  
- 	return false;
-@@ -265,7 +250,8 @@ static int __init hvc_dcc_console_init(void)
- {
- 	int ret;
- 
--	if (!hvc_dcc_check())
-+	dcc_core0_available = hvc_dcc_check();
-+	if (!dcc_core0_available)
- 		return -ENODEV;
- 
- 	/* Returns -1 if error */
-@@ -279,7 +265,7 @@ static int __init hvc_dcc_init(void)
- {
- 	struct hvc_struct *p;
- 
--	if (!hvc_dcc_check())
-+	if (!dcc_core0_available)
- 		return -ENODEV;
- 
- 	if (IS_ENABLED(CONFIG_HVC_DCC_SERIALIZE_SMP)) {
+ 	switch (opcode) {
+ #ifdef __powerpc64__
 -- 
 2.53.0
 
