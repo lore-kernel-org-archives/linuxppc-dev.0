@@ -2,68 +2,59 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C44660A382A
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7F7607962D
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arA6ykHP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtPyL28x9z3bcy;
-	Tue, 22 Dec 2026 04:14:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873290;
-	cv=none; b=aTRPsnCCB1neRhWfmhinthJZ4PZ8oMZ3YE6T9GkBp/yqjrdzuOmCVuy0JOPE3WD/ndRs1arNRBByi9P1sY9mXIyZY8oYSx68uZ+VW3QsAxLFuPAxlQ1ZwM7PPgis6FRkUAj2AyVzDzrIlfQCxJrdzYctNc3SF9X1us4aohdIvkgKCZCC/F++M3Q5CMorAVs4dab/SMA2Jw7uSQ3Pwly3bp+Z2RLEUZNVQIXCwsavX2jP8/kN8aZMJt6mBiRd2Xzb/Qdj99IWdBwF5XeQa5cY8GiUkvYqDTt4Zv/6jVTN5WvaSMY2zTQLVfnX1tOH7onNVYiWA88/kPTlAx+ty6nrZQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQ0H52Nkz3bjc;
+	Tue, 22 Dec 2026 04:16:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873391;
+	cv=none; b=N50QxFdQKfVWgJ+q1NBunfamKB8I39uzzlyFvZ7V8LEpWz2d1iRwRFz/d+b6gExgqtbH8jw8pk9mtADZP6kR6H5gd5rfywRDv6C0rC6YEqloJ7/t0nt66+6W4dlXWuo6yQDRx87sm72Wlvfh5fW4uKT2DrGBdHxCl886/Sd0dayP8gh5/LBM8tmeIF3K6BB4V7YuBhEZ656GC6leDZijqzglrm+gBIwcHlrdrOgktfAdZNuDJnZ2CK8/KJb8TrM0/zH8/d93+awVrfVTrxqZePz8ucHFYxdCHeY0coiFquQT31QTzzU0nIKPIO1RJ7o/wHAMOvVx9Oxz27AeOC72Fg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797873290; c=relaxed/relaxed;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	t=1797873391; c=relaxed/relaxed;
+	bh=deBA9UMRH4Ij8OSKzhk6MGlh3d0DBsR6+Ayr90cNjdo=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=ech/8GswC0K3MFJDO+L01Ri7MjRqUcOOzscnJ0Q6eC7+mwmLgyrQlXrzlDhoTMaGihS+oSPkbLnas3SKJQ1SpNc/kgaXLZFc7eT2F3+1am7kPkKqZMfGUYaszTztrkSzs9ZImFl/xmnt85gGcWmzGBhpsKdo22FklTeAfgKsLSVP5taz9SvO8rGTB5WpFnEcALbiuCwPQds2TBMrTQ+2INRGKV5O12zJVl//HwvrV3irU5KDLPqw1/kz8blf6AIxjjR+nZpbZG8Evgvg2r0O1HjHNxLA5qAFZ+hABrqBwUGC27DGGwhUHma0yaZDug+Ucso3YOF5CSR6ex8fTZbJMA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=HkFhz1Tul2N/fJr127QnlU2tFmgiPS8cr1gu78w0wg247/Jq0j4cB3oS+02erUDw2cF1SvhxxHZdZ3YG01PqccdwihCTnWPZiIMdgTxfMYB+NtHIBAu7lTLeY7ECrcOJzdPGdl2PgZrNcNhLB/sKubWEQnRu8Ss4AAzbhOdgyxyUyAX3Qk0BZ32APa7ZErkgGECkPXxhxEcuTg5yCPYEJ05mcmuuYilr/4/uE1FT/34g+FM/epNV4YzJ/GMRV06rydh2pl1ZVXIS+D+IMPiKRb+3lZVVOZ+mvvhJYgc1NKJY6Hh1849qcFHws9Yk0GkBrVHRoFV/Nvf0lUMGKfWMgA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arA6ykHP; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arA6ykHP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtPyJ6ts3z3bbx
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:14:48 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQ0G6cj7z3bcy
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:16:30 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 90A0E40129;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
-	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0319662235;
+	Mon, 21 Dec 2026 17:16:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7951F00AC4;
+	Mon, 21 Dec 2026 17:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873286;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	s=k20260515; t=1797873387;
+	bh=deBA9UMRH4Ij8OSKzhk6MGlh3d0DBsR6+Ayr90cNjdo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
-	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
-	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
-	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
-	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
-	 RIXCiDIarLUyw==
+	b=arA6ykHP8R3MqpPhkl5RkkhN1jeZ165kk+ARgPAUKe74ETiZEH+9jH94Pi3a9+Wiq
+	 Bdb9mFjelVJdWT7oSyEzcJEcmIYJ0Oxxasy63vNAokmcLOwLHbhxmgHH1yS8dkFPQF
+	 apVQi9lrykhr4Y1XsKTt4hrg39I3bbK4TqorT7C9orMVTuczX5NrLcRKMcMuKefqdn
+	 rdZR2Gg8TxYRtsrK/JDL4UFw4Om0Ho5d00ujoe3criNCp627fBprRalN6QhmXGhfVa
+	 9LeTRizOSE1Kr/OnoVJpOyYlfZO2IjbrUrBXtqZodc9IfaDDfzdn4y+UrK4gdV0BkP
+	 6zjydD77GaD0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	shawnguo@kernel.org,
-	alsa-devel@alsa-project.org,
+	benh@kernel.crashing.org,
 	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in hw_free
-Date: Mon, 21 Dec 2026 11:49:23 -0500
-Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] macintosh: ans-lcd: use get_user() for reading user bytes
+Date: Mon, 21 Dec 2026 11:50:19 -0500
+Message-ID: <20261221171316.1184659-104-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -92,353 +83,207 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
+[ Upstream commit 7170bd79ca52afbe1e0258f3080401385a6b3c49 ]
 
-imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
-and returns, while the DAI hw_free() synchronously gates the audio
-clock. The two can then run concurrently, and this concurrent access to
-the shared audio clock path can cause a stop failure or even hang the
-system.
+anslcd_write() checks the user buffer with access_ok() and then reads it
+one byte at a time with __get_user(), writing each byte to the LCD in
+between.  The ANSLCD_SENDCTRL ioctl does the same with the ioctl
+argument, but with no access_ok() at all, so on architectures where
+__get_user() does not check the address it will read from any address it
+is given.
 
-Flush the workqueue in a new component hw_free(), which runs before the
-DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
-CLOSE stays the last message.
+Use get_user() in both places.  The ignored return values stay as they
+were: a fault still reads as zero, which ends the SENDCTRL loop.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+This is part of getting rid of __get_user() and __put_user() entirely.
+
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
-adjustment: add the component `.hw_free` flush and retain the existing
-flush in `.close`.** The first flush orders an already-queued TERMINATE
-before the DAI releases the audio master clock. The second covers work
-queued between hardware free and close. Both the upstream patch and this
-11-line adjustment compiled for arm64. Hardware behavior was not tested.
+## Analysis: macintosh: ans-lcd: use get_user() for reading user bytes
+(upstream 7170bd79ca52a)
 
-## Phase 1 — Commit message
+**Tree:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6).
 
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
-finish pending RPMsg stop work before releasing the stream’s clock. |
-| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
-<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>` · `Link:` [original
-submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
-There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
-Cc. |
-| 1.3 | The author describes an asynchronous TERMINATE overlapping
-synchronous clock gating. The reported possible symptoms are a failed
-stream stop and a system hang. The message gives no affected version,
-board, trace, reproduction, or failure frequency. |
-| 1.4 | This is an explicit synchronization fix. “Flush” changes which
-operation must finish before another can start. |
+### Phase 1: Commit message
+- **1.1** Subsystem `macintosh: ans-lcd:`. The verb is "use get_user()".
+  Despite the cleanup wording, it closes an unchecked user-pointer
+  dereference.
+- **1.2** Tags: the only tag is Linus's `Signed-off-by`. There is no
+  Reported-by, Tested-by, Reviewed-by, Link or Fixes tag.
+- **1.3** The message says `ANSLCD_SENDCTRL` reads its ioctl argument
+  with `__get_user()` and never calls `access_ok()`. On architectures
+  where `__get_user()` does not check the address, the kernel will read
+  any address it is given. The `write()` path already calls
+  `access_ok()`, so changing it is cleanup only. The message also says
+  it is "part of getting rid of `__get_user()` and `__put_user()`
+  entirely", which makes it one of a long series.
+- **1.4** Record: this is a hidden bug fix, a missing `access_ok()` on a
+  user-controlled pointer.
 
-## Phase 2 — Diff analysis
+### Phase 2: Diff
+- **2.1** One file, +3/−3, in `anslcd_write()` and `anslcd_ioctl()`. It
+  is a surgical change.
+- **2.2** `write`: `access_ok(buf, count)` is already checked, so
+  `get_user()` only repeats the range check and behaviour does not
+  change. `ioctl SENDCTRL`: before the patch, `arg` was dereferenced
+  byte by byte with no range check. After it, a non-user address fails
+  `access_ok()`, `ch` is set to 0 and the loop ends.
+- **2.3** Category: memory safety / missing `access_ok`. In this tree,
+  powerpc `__get_user()` (`arch/powerpc/include/asm/uaccess.h:327-339`)
+  does `barrier_nospec`, a KUAP open and the load, with no address
+  check. `get_user()` (`:344-351`) adds `access_ok()` and sets x=0 on
+  failure. So userspace can make the kernel load bytes from any kernel
+  address, including ioremapped MMIO, and write them to the LCD control
+  register.
+- **2.4** The fix is obviously correct. For valid user pointers
+  behaviour is identical. On a fault x is still 0 in both versions (I
+  checked `__get_user_size_allowed` at `:248-258`, which sets `x = 0` on
+  the fault label), so the "fault ends loop" behaviour is kept.
+  Regression risk is close to zero.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
-adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
-updates the `imx_rpmsg_soc_component` callback table. |
-| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
-`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
-flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
-callback. The affected path is PCM teardown. |
-| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
-returns. The worker sends the command and waits for a reply or an error.
-In the local tree, the DAI can call `clk_disable_unprepare()` before
-that worker finishes. ASoC invokes component hardware free before DAI
-hardware free, so the new flush closes this window for queued TERMINATE
-work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
-cve/sound/soc/fsl/fsl_rpmsg.c:86) |
-| 2.4 | The new callback is small and uses a sleepable teardown path.
-Removing the close-time flush weakens a separate ordering guarantee. A
-flush covers work queued by the time it starts. The low-power audio
-timer can enqueue a notification later. Retaining the close flush
-preserves the existing wait for work already queued when close begins.
-[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
-[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:200) · [Existing close path](/home/sasha/linux-
-cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
+### Phase 3: Git history
+- **3.1** `git blame`: both `__get_user` sites date to `^1da177e4c3f41`
+  (the initial 2.6.12 import), so the bug is in every tree.
+- **3.2** There is no Fixes: tag. The buggy code predates git.
+- **3.3** The file has had only cosmetic changes since 2019
+  (`a486e512d1f3f`, `6ce6ae7c178b9`, `3775026a654c1`). No prerequisites.
+- **3.4** Linus wrote it as part of a large `__get_user`/`__put_user`
+  removal series. Neighbouring commits include `0c5db8acc6e99`
+  (nwflash), `8d1cec6c76705` (/dev/port), `198db29840c4c` (PCI/proc) and
+  `95a214f31a3b1` (vringh). Each commit stands alone.
+- **3.5** No dependencies. `git diff HEAD 7170bd79ca52a --
+  drivers/macintosh/ans-lcd.c` shows exactly the 3-line change, so the
+  file in this tree matches the commit's parent.
 
-## Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1–4.5** `b4 dig -c 7170bd79ca52a` failed with "Server returned an
+  error" on all three match methods. `lei q` for `s:"ans-lcd"
+  s:get_user` returned nothing. UNVERIFIED: I found no review discussion
+  and no stable nomination.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both the queued TERMINATE and the close-time
-flush to `3c00eceb2a539`, which introduced the PCM driver.
-`b73d9e6225e86` introduced the DAI clock release. Both first appear in
-the **v5.13** release cycle and are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
-ancestry independently establish the origin of both sides of the race. |
-| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
-skipped during open rollback. It leaves TERMINATE ordering untouched.
-Compared with the candidate’s parent, the local driver differs only by
-six lines of explanatory comment in `.open`. |
-| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
-history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
-`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
-maintainer and authored both original driver commits. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
-| 3.5 | The callback slot, ordered workqueue, flush API, and required
-ASoC callback ordering all exist locally. No prerequisite change was
-identified. |
+### Phase 5: Semantics
+- **5.1–5.2** Both changed functions are file_operations of the
+  `/dev/anslcd` misc device (`anslcd_fops`).
+- **5.3** Callees: `out_8()` to the LCD MMIO registers, plus `udelay()`.
+- **5.4** The path is `ioctl(fd, ANSLCD_SENDCTRL, arg)` →
+  `anslcd_ioctl`, with no `capable()` check on that command. It is
+  reachable by anyone who can open `/dev/anslcd`. The miscdevice sets no
+  `.mode`, so the devtmpfs default of 0600 (root) applies, and no udev
+  rule here widens it.
+- **5.5** The sibling series commits fix the same pattern elsewhere.
 
-## Phase 4 — Mailing-list evidence
+### Phase 6: This tree
+- **6.1** The buggy code is present unchanged in v7.3.6.
+- **6.2** The patch applies cleanly.
+- **6.3** No other fix for this is in the tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
-**v1**, submitted October 19, 2026. The five-message thread contains two
-human reviews, an automated review, and Mark Brown’s application notice.
-The automated review raised the timer issue and a separate concern about
-stop transitions that bypass `.hw_free`. No human NAK or stable
-nomination appeared in the thread. [Submission and
-thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
-review](https://lore.kernel.org/linux-sound/sashiko-
-outbox-176736@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
-Liam Girdwood, and Mark Brown received the patch, along with the sound,
-PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
-each supplied a `Reviewed-by` reply. |
-| 4.3 | The `Link:` leads to the patch submission. The thread and
-archive searches yielded no separate incident report, hardware test
-result, or affected-user count. |
-| 4.4 | The submission is a standalone **1/1** patch. The nearby
-rollback fix is separate. No companion patch was identified in the
-series or the author search. |
-| 4.5 | The stable archive returned “No results found” for both the
-patch subject and the TERMINATE/clock query. This establishes the result
-of those searches only. |
+### Phase 7: Subsystem
+- **7.1** This is a PERIPHERAL driver. `CONFIG_ANSLCD` depends on
+  `ADB_CUDA && PPC_PMAC` and serves the front-panel LCD of the Apple
+  Network Server. No powerpc defconfig enables it (grep returned no
+  matches).
+- **7.2** The driver is essentially dormant: its last real change was in
+  2019.
 
-## Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1** Only PowerMac/ANS hardware with this driver loaded is
+  affected, which is a tiny population.
+- **8.2** The trigger is a crafted `SENDCTRL` ioctl with a kernel or
+  MMIO address. Opening the device is root-only by default; an
+  unprivileged user can trigger it only if the node permissions were
+  widened.
+- **8.3** Failure mode: the kernel reads arbitrary kernel memory, which
+  can include MMIO reads with side effects, and sends it to the LCD
+  controller. The data does not come back to the caller. Severity is
+  LOW–MEDIUM, but it belongs to the security-relevant "missing
+  access_ok" class.
+- **8.4** Benefit is small. Risk is essentially none: 3 lines,
+  `get_user()` is a strict superset of `__get_user()` for valid
+  pointers, and fault semantics are unchanged.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
-the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
-component registration. |
-| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
-during hardware cleanup, including eligible rollback paths.
-`snd_soc_component_close()` dispatches the close callback. Both are
-reached through ASoC’s PCM operations. [Hardware-free
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
-| 5.3 | The new callback drains the device’s ordered queue, which serves
-playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
-Command sends wait for a response with a timeout. The flush therefore
-guarantees completion of the host worker, including its error path. A
-timeout leaves successful remote termination unconfirmed.
-[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
-[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:53) |
-| 5.4 | An ordinary PCM release can reach the race.
-`snd_pcm_release_substream()` drops the stream, runs hardware free for a
-configured stream, then calls close. A running stream’s STOP reaches
-`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
-free without receiving STOP. Low-power playback can arm its timer while
-prepared, so a later timer enqueue is a concrete reason to preserve the
-close barrier. [PCM release](/home/sasha/linux-
-cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
-cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
-free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
-scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
-| 5.5 | The generic DMAengine PCM code provides a comparable
-`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
-component has no such callback. Reconfiguration can invoke
-`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
-scope of the second review concern. That path is separate from the DAI
-hardware-free race under decision. [PCM
-reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
-[DMAengine synchronization](/home/sasha/linux-
-cve/sound/core/pcm_dmaengine.c:333) |
+### Phase 9: Synthesis
+- **For:**
+  - It closes a real unchecked user-pointer dereference that has existed
+    since 2.6.12.
+  - The fix is trivially correct, applies cleanly and needs nothing
+    else.
+  - The stable trees routinely take missing-`access_ok` fixes.
+- **Against:**
+  - The hardware is obsolete and the device node is root-only by
+    default.
+  - The leaked bytes go to an LCD, not back to userspace.
+  - The commit comes from a cleanup series rather than a bug report.
+- **Unresolved:** no lore thread found (tooling error).
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Fixes a real bug: PASS (a missing `access_ok()` on an ioctl
+     pointer).
+  3. Important: PASS, but marginal (security class, limited exposure).
+  4. Small and contained: PASS (3 lines).
+  5. No new features: PASS.
+  6. Applies here: PASS.
+- **Exception category:** none.
 
-## Phase 6 — Local applicability
+A user-controlled pointer the kernel dereferences without `access_ok()`
+is a security-class bug. The fix cannot regress correct users, so even
+with the narrow exposure, backporting it does no harm and is worth
+doing.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the queued TERMINATE, the close-only flush, and the
-DAI MCLK release. |
-| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
-Two hunks needed six-line offsets due to the comment difference. The
-exact patch and the version retaining the close flush both compiled for
-arm64 with the RPMsg audio drivers enabled. |
-| 6.3 | Local source and path-limited history show no equivalent
-ordering fix. The rollback correction in this tree does not drain the
-queue before clock release. |
-
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, by the requested classification. This is the
-NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
-machine despite the driver-specific exposure. |
-| 7.2 | The subsystem is actively maintained. The latest 20 local
-`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
-clock fixes. The specific teardown ordering dates to the original
-drivers. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is platform- and configuration-specific. It concerns
-playback or capture using the i.MX RPMsg PCM component and an MCLK
-managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
-cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
-handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
-| 8.2 | The trigger is normal stream teardown while TERMINATE remains
-outstanding. A process with permission to use the PCM device can reach
-it through ordinary audio operations. Failure depends on timing. Its
-frequency is unknown. |
-| 8.3 | **CRITICAL potential severity.** The author reports that the
-overlap can hang the system or cause stop failure. The host-side
-ordering defect is verified in source. No board-level hang was
-independently verified. |
-| 8.4 | **High benefit on affected hardware, low implementation risk
-with the close flush retained.** Hardware free can now wait for work
-from either stream, including a command timeout. The adjustment
-preserves the old close barrier at a cost of 11 added lines and no
-deletions. It does not establish that the timer itself is quiescent. |
-
-## Phase 9 — Stable decision
-
-**9.1 Record:** The strongest evidence for backporting is the verified
-ordering defect on ordinary stream teardown, the author’s stated hang
-consequence, two human reviews, clean application, and successful arm64
-compilation. The strongest evidence against a verbatim pick is the
-removal of a close-time wait that still has a reachable producer of new
-work. Hardware failure frequency, firmware behavior on timeout, and
-hardware validation remain unresolved.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **FAIL for the full upstream claim**
-| The TERMINATE ordering is verified and both forms compile. A timer can
-enqueue after the early flush, so the claim that CLOSE always stays last
-is too strong. No runtime test was documented or performed here. |
-| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
-the host to release MCLK while the stop worker is outstanding. |
-| 3. Important issue | **PASS** | Failed audio stop and a possible
-system hang are the stated consequences of that ordering. |
-| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
-or +11/−0 with the existing close flush retained. |
-| 5. No new feature or API | **PASS** | Uses an existing component
-callback and workqueue API. |
-| 6. Applies to this tree | **PASS** | Dry application and arm64 object
-builds succeeded. |
-
-**9.3 Record:** No exception category applies. This qualifies on the
-technical merit of a runtime synchronization fix.
-
-**9.4 Record:** Take the callback addition and its registration. Keep
-the three lines in `.close` that the upstream diff deletes. This fixes
-the verified TERMINATE/MCLK race while preserving the protection v7.3.6
-already gives work queued before close.
-
-## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to
-`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
-trailers with `git log` and `git show`. |
-| 2 | Inspected all three hunks and `--numstat`. Read the local queue
-producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
-clock operations, and `__flush_workqueue()` semantics. |
-| 3 | Ran targeted blame on both driver files. Inspected both
-originating commits and checked ancestry against the release boundary
-and `HEAD`. Reviewed path-limited driver history, author history,
-function-name searches, and the diff against the candidate parent. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
-messages. Initial direct web requests failed, and some uncached `b4`
-requests returned HTTP 503. Successful cached-thread retries recovered
-the revisions and recipients. Public-inbox mailbox searches verified the
-broader subject, related-patch, and stable-list results. |
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
-writes, timer enqueue, worker execution, and RPMsg reply completion.
-Checked `timer_delete()` semantics and the generic DMAengine comparison.
-|
-| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
-history, and clean patch application. Built the exact candidate’s PCM
-and DAI objects for arm64, then rebuilt the PCM object with the close
-flush retained. Disassembly confirmed the expected flush calls in each
-version. The tracked driver file was unchanged. |
-| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Checked PCM device entry points, stream states, MCLK ownership,
-shared queue use, and response timeout handling. **Unverified:**
-hardware reproduction, frequency, affected-user count, and runtime
-behavior of either build. No sound or RPMsg device was exposed in this
-environment. |
-| 9 | Compared the findings with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). Independently counted both diff variants and confirmed
-that retaining the close flush changes the backport to +11/−0. |
+### Verification
+- [Phase 1] Read the full commit message via `git show 7170bd79ca52a`:
+  one SoB, no other tags.
+- [Phase 2] Read powerpc `__get_user` and `get_user` in this tree:
+  `__get_user` has no address check, `get_user` calls `access_ok()` and
+  sets x=0 on failure, and `__get_user_size_allowed` sets x=0 on a
+  fault.
+- [Phase 3] `git blame`: both lines come from `^1da177e4c3f41`. File
+  history shows no prerequisites. The series context comes from `git log
+  --author=torvalds` around the commit.
+- [Phase 4] `b4 dig` and `lei q` failed or returned nothing. UNVERIFIED.
+- [Phase 5] Read the driver: `SENDCTRL` has no `capable()` check, the
+  miscdevice has no `.mode`, and no udev rule mentions anslcd.
+- [Phase 6] `git describe` gives v7.3.6. `git diff HEAD 7170bd79ca52a`
+  on the file shows only this commit's change, so it applies cleanly.
+- [Phase 7] Kconfig: `depends on ADB_CUDA && PPC_PMAC`. Not set in any
+  powerpc defconfig.
 
 **YES**
 
- sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/macintosh/ans-lcd.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-index 30e75fee51757..54bc9e29fd88e 100644
---- a/sound/soc/fsl/imx-pcm-rpmsg.c
-+++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
- 	return 0;
- }
- 
-+static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
-+				 struct snd_pcm_substream *substream)
-+{
-+	struct rpmsg_info *info = dev_get_drvdata(component->dev);
-+
-+	flush_workqueue(info->rpmsg_wq);
-+
-+	return 0;
-+}
-+
- static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
- 					       struct snd_pcm_substream *substream)
- {
-@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
- 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
- 	struct rpmsg_msg *msg;
- 
--	/* Flush work in workqueue to make TX_CLOSE is the last message */
--	flush_workqueue(info->rpmsg_wq);
--
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
- 		msg = &info->msg[TX_CLOSE];
- 		msg->s_msg.header.cmd = TX_CLOSE;
-@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
- 	.open		= imx_rpmsg_pcm_open,
- 	.close		= imx_rpmsg_pcm_close,
- 	.hw_params	= imx_rpmsg_pcm_hw_params,
-+	.hw_free	= imx_rpmsg_pcm_hw_free,
- 	.trigger	= imx_rpmsg_pcm_trigger,
- 	.pointer	= imx_rpmsg_pcm_pointer,
- 	.ack		= imx_rpmsg_pcm_ack,
+diff --git a/drivers/macintosh/ans-lcd.c b/drivers/macintosh/ans-lcd.c
+index fa904b24a600a..673ff672af8ae 100644
+--- a/drivers/macintosh/ans-lcd.c
++++ b/drivers/macintosh/ans-lcd.c
+@@ -71,7 +71,7 @@ anslcd_write( struct file * file, const char __user * buf,
+ 	for ( i = *ppos; count > 0; ++i, ++p, --count ) 
+ 	{
+ 		char c;
+-		__get_user(c, p);
++		get_user(c, p);
+ 		anslcd_write_byte_data( c );
+ 	}
+ 	mutex_unlock(&anslcd_mutex);
+@@ -102,10 +102,10 @@ anslcd_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		break;
+ 	case ANSLCD_SENDCTRL:
+ 		temp = (char __user *) arg;
+-		__get_user(ch, temp);
++		get_user(ch, temp);
+ 		for (; ch; temp++) { /* FIXME: This is ugly, but should work, as a \0 byte is not a valid command code */
+ 			anslcd_write_byte_ctrl ( ch );
+-			__get_user(ch, temp);
++			get_user(ch, temp);
+ 		}
+ 		break;
+ 	case ANSLCD_SETSHORTDELAY:
 -- 
 2.53.0
 
