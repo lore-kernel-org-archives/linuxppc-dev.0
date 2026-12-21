@@ -2,80 +2,81 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B0F606A33A
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0534606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH9rnr5X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giS0hn7K
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtJ1q6vtdz30hq;
-	Mon, 21 Dec 2026 23:47:27 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25" arc.chain=kernel.org
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtJ1x2LgTz3bSK;
+	Mon, 21 Dec 2026 23:47:33 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip=172.234.252.31 arc.chain=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797849826;
-	cv=pass; b=Q8R5UZZLkQsA4iTYHsvLHWuFHrS1I/dkS1yH0yAyK5fbZdWh3EX+AmkoUvVpjqAHC/5M/qHutXIgrI+fpWy8uk/HDK0bBjW5XxMrW3MIaKSdJ78/B9sbsFBBVwouL/O0F7jvVPnOWGisChY1nRNHSYZ1RiGDUzaORzPPIivNiZ8tLFC0P/qJ/LI6jHc+kDWCnBuU9oilbtPHeyf+70QFNUsHZE8C9NefDU/tmEgT3SkrUOKlPE9R4mihX1ErcX2H7dG134hqzPwwjY0Bhe7QJ6BMYOE1fJLUyaD79FiZyc3RrLVrsUGkz27FnDPPYpKV3ttmcTe2yN4skkguQW6zyw==
+	cv=pass; b=daVV2wpr+LPhl666WAA37Vrmpfy/rEPRjrlaUzp6aUZeebW2hmbxsknCTdK2esA7TLOa7yFMDbFb820VI+XIvaO2+dT1by/7djOyxEtzyK5XfH/dssp8To+zM0sCk/ZhBGp0G1xUs4Qc+ujCvJuLClQCorDdaBw0FxBkP5kWUnGC2vcs+KmkxmUBkgwsKjjLmAb6h4ZePJc0d/dwq38k3n0mbuekqLGFvhLbgqOotftR977wZjK90bXYEYG/bOle+B3ON/PdcvHAH/G//zjzIcqRE6Q7Pgs6HgD+2do4haJdpFlDg6Tqyoj6MBC3Ydu2Ui0dJ/45n8CHtpTN7BLNug==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797849826; c=relaxed/relaxed;
-	bh=9gjLiUtOwTewDK72yRRM2VTfdts5fnWlskZ5dkFIxos=;
+	bh=qpa3V+QNOiUuQ2hL/J3KgRoFHPRzjrmI9mLhvUPToV8=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=i/sGN2ofsryfpJPFkMMbHG3tvOcJL2ag21xCHU9iaa8GhBims5M5cjgOl/8HFg/E0bDflGh/7YWgrURbF2aAo0WmWLOqVPdA1sqta32oDMO4AyniEGDzzl0rJ6NWJK//0QO5slNUV9evesNtZ0y4QW5lrynot83Vlruadt6UpqzSx6KKqFOP8oULHEXMnQmI29+T4zieWoWYdtFTrYVaGVk5twMQXj9XH48z/ovl8VY45E3y0ohQtCZ/Z1imM1u1HJNjkGeho/EfldsL6E4u+DVzIXbGGNx0QLjokRS9mi0qILkMXyIQuz6KTkuqbu+zEO3R6iNl7QBd6/ZoyTYTrA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH9rnr5X; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=devnull+pavee.zheng.gmail.com@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=KMfvLRwSofczm5WWtAHdnfdfwaYXr/SU008tsuZZZqIosBvfDZpNRDrIfakk04pujknjGz62x7GCcwlcJQgLrLjgoWvvSyF+flyZ6MWNoMhdYBlUwqKhA4+bhxR+MZ6CBfC2nUPcq9VTFmn8qFaYK+4vxzC25VadrJ/c/EtG5qPeRrstFzX34EVQ5wHYnweX5vcFMqCvYFHVcbKCg36ksjj0ukLoKSupLyn6W0BM5itQVZrKk2bTLMW+L+77vKcoXnGttba9rReswiTYf3MgA9sHENQppiwlaZqFWJLFvhWvEK90Xcbk3jHwOvohVOMpCYOByb6ZzOqHIH3PR7tU1w==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giS0hn7K; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=devnull+pavee.zheng.gmail.com@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH9rnr5X;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giS0hn7K;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=devnull+pavee.zheng.gmail.com@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=devnull+pavee.zheng.gmail.com@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtFH43qM3z3bSw
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 21:43:44 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtFH54brmz3bSK
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 21:43:45 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 40A3944E1C;
+	by sea.source.kernel.org (Postfix) with ESMTP id D102B44D48;
 	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797849822;
-	b=foBNdb9DZUmbmUQEjH7ZEO/lC+4pGyMJ6hTaIhi74lkLP61XjEaBt0r7nzK+yIqGFzU+
-	 sbhqO1xFztjlTg3W4VKJ4U2wwko7so7gqoeLjPb4N3TlqccDbWgAEFhXbmI4G7DxN2yro
-	 fx47grEjigSIg2/x4PnVQ6aEuq8h9kld5PAyc5u8P6JBzLRh5FFWM8m+6jWCi+ZvHprRh
-	 k3m5wdLG5o0kwYTDIHJfwwuqSE3MCLc/KyBF3k4/vCHVVHt+dJUcz/Y5Lr2p3az0iq+5d
-	 nsEDuKqM4hwWyqzZTwe0wdMTl5SdB/lsK1sjJxAqhyg5rItp32+OZo7oHdZz7UXqXhQ==
+	b=Ra/QIMa5V9wq4yPMZP152TnxR3HEO9B9e6XUIPd25R+/H4i/k3cs6jCktzIP5HA0Mwl8
+	 jeVpjuKCDjMETIyBQlxaYEQNfHnujWgvf7JkHxmH3IIy2pgiil4RHlejs95Ccd2Fl3QaJ
+	 IJ/uMprPuWj4xHCV1r7Y+CkREEY6ZrR9l5tLqd1Whl2Wbh5flKEp28f+lcu+zhzbnFdAf
+	 8QEihB8KV+XOnbVNgPcnTBuP3ZWCl8fHR8puN8tML/5MTwrm68JCZNUTEM8ZBVfhjRXUE
+	 WY8+1EzCeG3dlirs+cpRHYRgt1HTJBfTgiCBmqmFWj/3V28IYgkG500wO4oAJ/gQLrA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797849822;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9gjLiUtOwTewDK72yRRM2VTfdts5fnWlskZ5dkFIxos=;
-	b=FYi6Vn6VRH8B0VHMndPXVfW7kTdO5rd3zHd29FOzhW6Iz0uDgcgrJ1H8a1MwSA71xzKy
-	 7r6t1MtUcw29QGBoimTpVmltZM+jhxa6FjQk0Cbs1L17P+pEptu52UjkH0LAZnfQ7AggQ
-	 6iHk6A226b08uu2InA3k3bLXNnT6T1O39dfesKHXE6kuAxyNBle9NOudL9hQ5hmdVodjB
-	 bANDPy0qR/FNlGkbGsQqdxBwforrcXUe1CSN8KIwUc8l6mK/tl0DLQW32I6sY0iE/Bqqa
-	 1D/ChuRmj8M4KiqolP0P5/GwJUhkAgxCnzjI4wXTf3jGxSAhPqNebSqxMdr+sfRE2pA==
+	bh=qpa3V+QNOiUuQ2hL/J3KgRoFHPRzjrmI9mLhvUPToV8=;
+	b=QHq/8C/7ngPDWJssUXU5hGF7ofwLdKG5YyHJ1ID/6+3PS9v3Eu0coUs2oOC2YiKPeWQ8
+	 OZdua70jbvUsCrHcAEN2HuWw14yTZ8LuBG3GxP7kCuUZeA1xOT6cnTXG2tiZsTqUVpfuW
+	 vpIUwiHGBZ0sCtBARkaqotS6dYVrBmxfO6idHvCdATSC+6sUd/zBECiO+3QdezX8aBrY+
+	 qyK44Whhl60+CjRgGMCNaf4vCw6M9VHNcMvmINiJ2iY5oUZSC6k0VIB5U8CUss9RDY2eb
+	 jDcw9iHkgsbIhRm6PzeOXFvGAVXrLdv9/i5Sbn9CMg8OqxiOpLlzIDhaJ7jGgnDYEpw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B90B91F000DB;
-	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AA6A71F000E4;
+	Mon, 21 Dec 2026 10:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797849822;
-	bh=9gjLiUtOwTewDK72yRRM2VTfdts5fnWlskZ5dkFIxos=;
+	bh=qpa3V+QNOiUuQ2hL/J3KgRoFHPRzjrmI9mLhvUPToV8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NH9rnr5XN00JT8PHPCYsyCBtUfYW6/R9ntBGpj6OqBlpUVPc9P2I80td7K/gD3fbX
-	 Q30X1GVdjY1Z75xFoAT47O8ZevDL4k5yZqb3TorFxig6pSjf7JoKnvtPUWIBDjf+8Z
-	 pXsCiyzCTBvY0Tjx4TX9p0AulEnT3RdB7R1AL9ljHNOKZfayummaSWSzAm+4dvH6Ji
-	 iU3chT1UuXIxnV+VGlzhXlV3dm6Bd6U+SRJpaNxaSrvIVhaMCC7oO/YcmBbJvnba14
-	 MZpnTj0WP+Q1cIcwGiqRIU8k2ZOC2qG6fvtAEglnYcBr+UY1CdpT/tzIHqYyidmI+0
-	 6gHcfJc1EoSrQ==
+	b=giS0hn7KlWnfwn+J2RprRpPnxcLAzegRft3BAoVSdUH9lnSD3PkVBcN4qc4DN7MW6
+	 l91ZJXXXA3OgCU79uay9ufHDgu5nTSGs30qEBIbI/f+objKPc9ASPY0ytcx3B/rVuB
+	 4PebztatPSzn4XHXWc77Y4MQ/haO3ZZFF/O21OKkdId2/irWG12xYZGRVH0uJlLtnu
+	 SbjnMIq4Jc7sg6Q+KUFaRHOWRXVNXGq2OplDkBk5K0jTDa5pJoeykJfN9IbJCTW6Hx
+	 QCHYBCVWhFF0UU0GjIJKwFHRWwggDc7NGpeOUPgEHhz+trMwYrRx8tQk1psIQP3AMN
+	 L1uOVgwVx3yzQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3F487561AA;
+	by lkml.kernel.org (Postfix) with ESMTP id F31C5561BE;
 	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 18:43:36 +0800
-Subject: [PATCH 1/5] mm/gup, hmm: honor pud_protnone() on huge PUDs
+Date: Mon, 21 Dec 2026 18:43:39 +0800
+Subject: [PATCH 4/5] riscv: mm: treat PROT_NONE PUD entries as present in
+ pud_present()
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -90,7 +91,7 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-1-ad2d165c88a4@gmail.com>
+Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-4-ad2d165c88a4@gmail.com>
 References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -128,11 +129,11 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
  linux-s390@vger.kernel.org, linux-arch@vger.kernel.org, 
  Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=8443;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=2827;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=eId6aOrzazt9kBjSkRvkQ1EwMBy920JMa7lJ5tgykro=;
- b=CGUAUD9Sqp0ylHgD+ajHT+raE3X6eZFGvuUivUgevbotFT8bE+KjopbxJTlCstph5s4CdxW/2
- 6I4L+AjPQ6QDFbi4auIgyMWR6Sh+X6NfN+l9b8DZVrGx9K46FkT+/LU
+ bh=4GPS7YvbwPCqJOYUNZoaBBzjzHLuAfRHtmGqlfQIG9I=;
+ b=I4abaCcDId7wSxHyuSEc+kitKf3OLh7P92Gaw+n+sTdd8ZhQu5Ime+rNbbviRmhVkDi84tD+5
+ Oyckg/M6dXtDaS6sUm3P1EunNgDvu+iuXgeupDB0usMVXsZL2mWO0yx
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
@@ -150,226 +151,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Huge PUD lookup paths in GUP and HMM lack the PROT_NONE checks that PTE
-and PMD paths perform:
+Unlike pte_present() and pmd_present(), riscv64's pud_present() only
+tests _PAGE_PRESENT and omits _PAGE_PROT_NONE. Because pud_leaf() and
+pud_trans_huge() depend on pud_present(), they all return false for
+PROT_NONE 1 GiB HugeTLB and huge PUD leaves, violating the pgtable
+contract documented in include/linux/pgtable.h.
 
-- gup_fast_pud_leaf() does not reject PROT_NONE PUDs before calling
-  pud_access_permitted(). Architectures that inherit the generic
-  pud_access_permitted() fallback (pud_present(pud) && (!write ||
-  pud_write(pud))) therefore allow non-FOLL_FORCE read GUP-fast to
-  return PROT_NONE huge PUD pages. On s390, 2 GiB (PUD_SIZE) HugeTLB
-  PROT_NONE entries set _REGION3_ENTRY_PRESENT | _REGION3_ENTRY_LARGE
-  with _REGION3_ENTRY_READ clear, so read GUP-fast already bypasses
-  PROT_NONE; riscv is likewise exposed once its pud_present() treats
-  PROT_NONE PUDs as present.
-- follow_pud_mask() and follow_huge_pud() do not check pud_protnone()
-  against gup_can_follow_protnone(), allowing slow GUP to bypass
-  userfaultfd RWP protection on present PROT_NONE PUD leaves (such as
-  1 GiB HugeTLB pages on arm64, and on x86/riscv once pud_present()
-  treats PROT_NONE PUDs as present).
-- pud_to_hmm_pfn_flags() does not exclude PROT_NONE entries; exclude
-  them for defensive consistency with pte_to_hmm_pfn_flags() and
-  pmd_to_hmm_pfn_flags() (HugeTLB VMAs walk via
-  hmm_vma_walk_hugetlb_entry() and change_huge_pud() does not currently
-  install PROT_NONE entries on accessible VMAs).
+Since commit 9cb28da54643 ("mm/gup: handle hugetlb in the generic
+follow_page_mask code"), 1 GiB HugeTLB slow GUP uses follow_pud_mask()
+and pud_present() instead of pte_present(). On a PROT_NONE 1 GiB
+HugeTLB mapping, FOLL_FORCE GUP sees !pud_present(), calls
+hugetlb_fault() which sees pte_present() is true and returns 0 without
+modifying the entry, and livelocks in __get_user_pages() until SIGKILL.
+For a PROT_NONE 1 GiB DAX PUD installed by change_huge_pud(),
+!pud_leaf() and !pud_trans_huge() also cause change_pud_range() to
+descend into change_pmd_range() using the 1 GiB DAX PFN as a PMD table,
+and zap_pud_range()/copy_pud_range() to clear the entry as pud_bad().
 
-Define pud_protnone() for all architectures implementing
-CONFIG_ARCH_HAS_PTE_PROTNONE (arm64, loongarch, powerpc, riscv, s390,
-and x86) together with a generic fallback in include/linux/pgtable.h
-that does not depend on CONFIG_TRANSPARENT_HUGEPAGE. Wire pud_protnone()
-into follow_pud_mask(), follow_huge_pud() (before
-can_follow_write_pud(), matching follow_page_pte()),
-gup_fast_pud_leaf(), and pud_to_hmm_pfn_flags(). In follow_pud_mask(),
-return NULL rather than no_page_table() so FOLL_DUMP does not skip
-populated private 1 GiB HugeTLB pages under VM_UFFD_RWP, matching
-follow_page_pte().
+Include _PAGE_PROT_NONE in pud_present() to match pte_present(). Do not
+include _PAGE_LEAF, since swap entries with _PAGE_SWP_SOFT_DIRTY reuse
+_PAGE_EXEC. With _PAGE_PROT_NONE included, PAGE_NONE PUD leaves (which
+carry _PAGE_PROT_NONE | _PAGE_READ) satisfy pud_present(), pud_leaf(),
+pud_protnone(), and pud_bad(), while swap entries remain non-present.
+All riscv and core mm pud_present() callers handle pud_leaf() safely,
+and gup_fast_pud_leaf() now rejects pud_protnone() before calling the
+generic pud_access_permitted() fallback.
 
-Backports prior to commit c6f11553c067 ("mm: decouple protnone helpers
-from CONFIG_NUMA_BALANCING") must define pud_protnone() unconditionally
-(not gated on CONFIG_NUMA_BALANCING) on architectures that inherit the
-generic pud_access_permitted() fallback (in particular s390 and riscv,
-where riscv defconfig disables CONFIG_NUMA_BALANCING), so that
-gup_fast_pud_leaf() cannot bypass PROT_NONE when CONFIG_NUMA_BALANCING
-is disabled.
+Backports require the preceding commit ("mm/gup, hmm: honor
+pud_protnone() on huge PUDs"). Because riscv inherits the generic
+pud_access_permitted() fallback and disables CONFIG_NUMA_BALANCING in
+defconfig, backports prior to commit c6f11553c067 ("mm: decouple
+protnone helpers from CONFIG_NUMA_BALANCING") must define
+pud_protnone() unconditionally on riscv rather than gating it on
+CONFIG_NUMA_BALANCING, or gup_fast_pud_leaf() would permit
+non-FOLL_FORCE reads of PROT_NONE 1 GiB HugeTLB pages.
 
-Fixes: 1a42010cdc26 ("s390/mm: convert to the generic get_user_pages_fast code")
-Fixes: 7974c238531b ("mm: handle VM_UFFD_RWP in khugepaged, rmap, and GUP")
+Fixes: 9cb28da54643 ("mm/gup: handle hugetlb in the generic follow_page_mask code")
 Cc: stable@vger.kernel.org
 Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
- arch/arm64/include/asm/pgtable.h             |  5 +++++
- arch/loongarch/include/asm/pgtable.h         |  5 +++++
- arch/powerpc/include/asm/book3s/64/pgtable.h |  5 +++++
- arch/riscv/include/asm/pgtable.h             |  5 +++++
- arch/s390/include/asm/pgtable.h              |  6 ++++++
- arch/x86/include/asm/pgtable.h               |  6 ++++++
- include/linux/pgtable.h                      |  5 +++++
- mm/gup.c                                     | 10 ++++++++++
- mm/hmm.c                                     |  2 +-
- 9 files changed, 48 insertions(+), 1 deletion(-)
+ arch/riscv/include/asm/pgtable-64.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 4ed6c2cd91b3..635199b5180a 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -534,6 +534,11 @@ static inline int pmd_protnone(pmd_t pmd)
+diff --git a/arch/riscv/include/asm/pgtable-64.h b/arch/riscv/include/asm/pgtable-64.h
+index eb7708e35cf9..7b8ea0b6a79f 100644
+--- a/arch/riscv/include/asm/pgtable-64.h
++++ b/arch/riscv/include/asm/pgtable-64.h
+@@ -210,7 +210,7 @@ static inline u64 riscv_page_io(void)
+ 
+ static inline int pud_present(pud_t pud)
  {
- 	return pte_protnone(pmd_pte(pmd));
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return pte_protnone(pud_pte(pud));
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- #define pmd_present(pmd)	pte_present(pmd_pte(pmd))
-diff --git a/arch/loongarch/include/asm/pgtable.h b/arch/loongarch/include/asm/pgtable.h
-index 9a62b87c246d..5edf8683a94e 100644
---- a/arch/loongarch/include/asm/pgtable.h
-+++ b/arch/loongarch/include/asm/pgtable.h
-@@ -628,6 +628,11 @@ static inline long pmd_protnone(pmd_t pmd)
- {
- 	return (pmd_val(pmd) & _PAGE_PROTNONE);
- }
-+
-+static inline long pud_protnone(pud_t pud)
-+{
-+	return (pud_val(pud) & _PAGE_PROTNONE);
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- #define pmd_leaf(pmd)		((pmd_val(pmd) & _PAGE_HUGE) != 0)
-diff --git a/arch/powerpc/include/asm/book3s/64/pgtable.h b/arch/powerpc/include/asm/book3s/64/pgtable.h
-index dff8790a047d..2a427d8d0b47 100644
---- a/arch/powerpc/include/asm/book3s/64/pgtable.h
-+++ b/arch/powerpc/include/asm/book3s/64/pgtable.h
-@@ -1065,6 +1065,11 @@ static inline int pmd_protnone(pmd_t pmd)
- {
- 	return pte_protnone(pmd_pte(pmd));
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return pte_protnone(pud_pte(pud));
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- #define pmd_write(pmd)		pte_write(pmd_pte(pmd))
-diff --git a/arch/riscv/include/asm/pgtable.h b/arch/riscv/include/asm/pgtable.h
-index 07ccacd51ab5..8c5baf3e695c 100644
---- a/arch/riscv/include/asm/pgtable.h
-+++ b/arch/riscv/include/asm/pgtable.h
-@@ -545,6 +545,11 @@ static inline int pmd_protnone(pmd_t pmd)
- {
- 	return pte_protnone(pmd_pte(pmd));
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return pte_protnone(pud_pte(pud));
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- /* Modify page protection bits */
-diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
-index 2d5c2ab06de9..175549b37f57 100644
---- a/arch/s390/include/asm/pgtable.h
-+++ b/arch/s390/include/asm/pgtable.h
-@@ -842,6 +842,12 @@ static inline int pmd_protnone(pmd_t pmd)
- 	/* pmd_leaf(pmd) implies pmd_present(pmd) */
- 	return pmd_leaf(pmd) && !(pmd_val(pmd) & _SEGMENT_ENTRY_READ);
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	/* pud_leaf(pud) implies pud_present(pud) */
-+	return pud_leaf(pud) && !(pud_val(pud) & _REGION3_ENTRY_READ);
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- static inline bool pte_swp_exclusive(pte_t pte)
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index a27708212187..e239ef3e5b79 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -1001,6 +1001,12 @@ static inline int pmd_protnone(pmd_t pmd)
- 	return (pmd_flags(pmd) & (_PAGE_PROTNONE | _PAGE_PRESENT))
- 		== _PAGE_PROTNONE;
- }
-+
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return (pud_flags(pud) & (_PAGE_PROTNONE | _PAGE_PRESENT))
-+		== _PAGE_PROTNONE;
-+}
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
- 
- static inline int pmd_none(pmd_t pmd)
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index b920984c4c4b..c4aa33f55326 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -2181,6 +2181,11 @@ static inline int pmd_protnone(pmd_t pmd)
- 	return 0;
+-	return (pud_val(pud) & _PAGE_PRESENT);
++	return (pud_val(pud) & (_PAGE_PRESENT | _PAGE_PROT_NONE));
  }
  
-+static inline int pud_protnone(pud_t pud)
-+{
-+	return 0;
-+}
-+
- #ifndef PAGE_NONE
- #define PAGE_NONE ({ BUILD_BUG(); (pgprot_t){0}; })
- #endif
-diff --git a/mm/gup.c b/mm/gup.c
-index 00e61a5aebcf..8d081a47f102 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -746,6 +746,9 @@ static struct page *follow_huge_pud(struct vm_area_struct *vma,
- 
- 	assert_spin_locked(pud_lockptr(mm, pudp));
- 
-+	if (pud_protnone(pud) && !gup_can_follow_protnone(vma, flags))
-+		return NULL;
-+
- 	if ((flags & FOLL_WRITE) &&
- 	    !can_follow_write_pud(pud, pfn_to_page(pfn), vma, flags))
- 		return NULL;
-@@ -1047,6 +1050,9 @@ static struct page *follow_pud_mask(struct vm_area_struct *vma,
- 	if (!pud_leaf(pud))
- 		return follow_pmd_mask(vma, address, pudp, pud, flags, page_mask);
- 
-+	if (pud_protnone(pud) && !gup_can_follow_protnone(vma, flags))
-+		return NULL;
-+
- 	ptl = pud_lock(mm, pudp);
- 	pud = *pudp;
- 	if (unlikely(!pud_present(pud))) {
-@@ -3128,6 +3134,10 @@ static unsigned long gup_fast_pud_leaf(pud_t orig, pud_t *pudp,
- 	struct folio *folio;
- 	unsigned long nr_pages, i;
- 
-+	/* See gup_fast_pte_range() */
-+	if (pud_protnone(orig))
-+		return 0;
-+
- 	if (!pud_access_permitted(orig, flags & FOLL_WRITE))
- 		return 0;
- 
-diff --git a/mm/hmm.c b/mm/hmm.c
-index 9871d3c3cd07..2f09a54151cc 100644
---- a/mm/hmm.c
-+++ b/mm/hmm.c
-@@ -481,7 +481,7 @@ static int hmm_vma_walk_pmd(pmd_t *pmdp,
- static inline unsigned long pud_to_hmm_pfn_flags(struct hmm_range *range,
- 						 pud_t pud)
- {
--	if (!pud_present(pud))
-+	if (!pud_present(pud) || pud_protnone(pud))
- 		return 0;
- 	return (pud_write(pud) ? (HMM_PFN_VALID | HMM_PFN_WRITE) :
- 				 HMM_PFN_VALID) |
+ static inline int pud_none(pud_t pud)
 
 -- 
 Git-157)
