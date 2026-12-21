@@ -1,51 +1,73 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B43606A339
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 13:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30E3606A338
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 13:52:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gy/ZghRL
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U0db/cE6
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtKCV6w1Rz30Yb;
-	Tue, 22 Dec 2026 00:40:54 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797860454;
-	cv=none; b=iLGTPf49g9pDdVJyE7VwYwvL1qIAKSyW27aa6KPeIekhit61ktq+N7qn4DWrfPt3WYZPppGyCJ6iiJ9G3H5I+EjdxEPqrQJJuOJypFbdalbas+1UCVywGpSXae3z4IQZpMzofrONTPrICgBgKsZGGqf/t7PhIi1Bu4FesCxKTHuLWusjzVlRaPc2C16mD0wLa5UzUgxXgXshV3Ye9kLKB2Yokar61x29iJpIEceymFicg7VNE6DCFxP/DNr9gA201joakvVo6lkEnHb+sfdcY45yicfo+Fva5mTvhuqD5l5dgV57Zd+7BjF5EENTlKFQnfiBW2b+oKwypp9aMZCS1g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtKSd6jNvz30Yb;
+	Tue, 22 Dec 2026 00:52:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797861137;
+	cv=none; b=jOM7IyCzjTwpKDKJ31cIRQeD8mppw8KnD+DC/D5grfB4ZellN7odguPwLlqFA9eUj2LbFr8DNyxOy5/xz+LFj7lZRrv5hiaPEOEQ7kKj4cGgprdXcf2xmPEjzEV7Oh3ZCY/FyvQ3jz4P18lnnFoaKr8sAvAcRj0105x8vzI8A8FRafIMjSszwc2PTl18VkiSBQGtaPJ2SJnGXgDcaJ/pQpvbgOLQSuAjPo0oiOARJcA5fH/F9LKZfg6zxjfTMo64ARptFnvEAM4aRzhsXvQB6OZ/Zv90L30CTKDpxn30tlZf8gUwjmUtGso2bgex6rZlGQpydUQD/IN0cNG3cAQAjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797860454; c=relaxed/relaxed;
-	bh=FMyBUzEOAsxMoEnOHwCricrNwkOaB/qK1cPoR/YdVr8=;
+	t=1797861137; c=relaxed/relaxed;
+	bh=+bxWnmiLNC0j1m3i3An26kE1Aa3EyMztTC2fSyqSAuw=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=bL+DGpe8w27B4DC2tr/2jDFRnVsZmt7yTCMMgHy9wyKNVBMtQg73X/5Bu6ginSkvjyj0V5Ncg+8msmeGDQqn3/JefrUalWLUxF/1OKBmTxD4YeXWril2nb8ylbp5wWYTwWD/dALtaY/kMPNsbVMqJXY52vrLrs3xDUU0ZurpkCh80v6TiUDE8tDpRjbocxnXi6VS024GldHaXx5BCFc6XbfcovJN4A2LyVqFNLQJUmjsgO+VggMK5fCm/lvs/ggcchk6/ArF0f+whR3hnEK5Aqr1LfLFAJCNMnKfEIPKHgHrQZNvVyVKTHi1lbzZsUqlpYfcADvQuES2Ii6dtZE7ag==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gy/ZghRL; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	 In-Reply-To:Content-Type; b=Kgs0Wk3umqro7sdZVb4ZUsG0bcpXs7qKG0/i6f5JJ4bA9RdS3T6WMyglGvNcD6rjVQBBVUlGxa9KMRYAaolkMXcti5LPoLc5QxleOrVIVgJPOfyhSVaqY8DnGGifdW1ySqcXud5Nur8+Ql71hSy1ycCx7WFP17oaSDq0zAjrU2HBZBEABY/2wUD/ZQ9E8ytGegJIoJSfoxqWfHgwkuajFgY+NCEvuBCYTyH1qk+/+V6vlP2PsV79Hg4w9dcSgi0QWmYZN3ycbHH4rrFQz0tWzwzz4ExZ6/wslUCL19t/UP+jCADJdCUL5oZVda4sXSiv4SG54LGxK1Ymfb2ocvjd5Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U0db/cE6; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gy/ZghRL;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U0db/cE6;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtKCV20yCz30Wh
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 00:40:54 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D6AE41B17;
-	Mon, 21 Dec 2026 13:40:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63261F000D9;
-	Mon, 21 Dec 2026 13:40:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860451;
-	bh=FMyBUzEOAsxMoEnOHwCricrNwkOaB/qK1cPoR/YdVr8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gy/ZghRLCTrEjWSeruXq7bUz1ItbMn9n5FwgTZtxFGN+6TUx5tGvNTkI8P7GZ9KL5
-	 vIisAr9dGBZVdJnkkktjuyxwat+Xm4dp/44FZZH4B/io+P2QJ1GIPqoeyb9WDa4EB3
-	 ZaB8AYnEwUZm/4H4PRPcYkzywsbmu+81cyF8FwJoYLZGQDIVDvN1HrFhUShIqQmksM
-	 L/ZrsDffOOz2cIhSKhqj6+z/QBZHYshm1TD/8X/qOeWyZVBIwY5v+9sE0emKfanyvy
-	 gcBv9OLLye232vj3zQDRqPvvY5NmQVW5j20nJGjrfNpdprcqJ9XYfbpyCdT8pytAh/
-	 oId1/4GwYRbmQ==
-Message-ID: <e62accdb-6961-467b-814b-85489df2b09d@kernel.org>
-Date: Mon, 21 Dec 2026 14:40:48 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtKSd1xj2z30Wh
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 00:52:16 +1100 (AEDT)
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUDwM1416986;
+	Mon, 21 Dec 2026 13:52:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=+bxWnm
+	iLNC0j1m3i3An26kE1Aa3EyMztTC2fSyqSAuw=; b=U0db/cE6kLALQ640ikPwmg
+	T2i1iV00VR1zFx1aZE47WYryLnwS6Rbny+zRK8Zjif3bFGq8KL29GLvKVmxAEv3G
+	ePa+8aYsIx4f3cdHHghoXcctcKidenqy6qrU89eIz1oQlYUMZk0sm8Oqv4Nq2f3L
+	EpARq5ztMxwY4dPyoFbGdemXP/AT2xl5ipeISEMOMUeJ79wjA5vVEsGLTcN1mtXO
+	MstsWO5JTgPpWsOqYCDB87gufnvtiysRuKGvcR+yUWSgz6unFyCZtUoIPiFAnqrq
+	zli8LffKU9095SycZAP8UTWzITBCjaRHM8UiUs607grkXE8ryvGyXHqw0ZMhOiWA
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusrttn-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 13:52:07 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYLsH3214355;
+	Mon, 21 Dec 2026 13:52:06 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pw10k-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 13:52:06 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLDq2LT10092876
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 13:52:03 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D4A292004B;
+	Mon, 21 Dec 2026 13:52:02 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7D36A20043;
+	Mon, 21 Dec 2026 13:52:00 +0000 (GMT)
+Received: from [9.39.19.157] (unknown [9.39.19.157])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 13:52:00 +0000 (GMT)
+Message-ID: <2d628a4c-cada-40f9-b9a2-bfca6bae0d41@linux.ibm.com>
+Date: Mon, 21 Dec 2026 19:21:59 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -60,146 +82,112 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] powerpc/boot: add "memory" clobber to MMIO helpers in
- io.h
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>,
- Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin
- <npiggin@gmail.com>, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-References: <179784542786.438758.15642953234060751385@otcaix.iscas.ac.cn>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <179784542786.438758.15642953234060751385@otcaix.iscas.ac.cn>
+Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
+ operations
+To: Srikar Dronamraju <srikar@linux.ibm.com>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>, Nysal Jan <nysal@linux.ibm.com>,
+        Samir Mulani <samir@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+References: <20261219023909.859278-2-srikar@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261219023909.859278-2-srikar@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX5T3nRR89oFLh
+ 88IVptrSPZk79Q34tdTonQCq0M6+maa5C7fmJ8q4Vxde/TXHPQBB+TF+EfyvLWzX45vLdlY4ovN
+ j87yW9iAZWU3TvauNm7cLZAxoiERZ9OHW10y20C8RkWK79XyYtoP26tHM7qxNKFOqL0POG87usz
+ 7+rqVzgBn7LIUAodR4zWB5tC+gZH/B7U+tSKyzH1GHNJ8wfcHZ12UBXUehwxJv6gSZ3NqAQVppg
+ 1nrpJNBq0uS34pR+JXxpne94VpQ5fMPBov/hiFE4DvQV0Px2LSQWONTQ/xKsOwEquVJ2lNApTae
+ 8KLvhmwnox8K5xkD/m/eBYqfbdtR9lFd5kDZK3dLSvr1zaqHpLXxJQabup27N21S+nCWTIwVJoW
+ Vmo8UrRazcyhdL+JF1dheKXY9ViE15eZIpLv15Hjl5XZdff4FLVL/KBsqvl69bvk74PIoD8UxRp
+ JLOBMGEQisyLpaWY6kw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX4pZInJbn42nt
+ ycUSG1EXTezcKltoYqEjza2onlt6Xy+BmzZjW6jmIcqBJCpWMT+/Klb85kSb7FO3WMcjozCHLTv
+ VqVRDmbt81dMRFV8hX/w9Fq9+PDCNdA=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b292f08 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=6nTC0IXxyV4QDKumAGcA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: XidS9HyWfW0wQMGhj1TuWyqVCbT2Tar7
+X-Proofpoint-GUID: JAAPtV3FU8GHE11M6db6nVO5rCgPk7ox
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210031
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Srikar,
 
-
-Le 21/12/2026 à 10:30, wangyang a écrit :
-> [Vous ne recevez pas souvent de courriers de wangyang25@otcaix.iscas.ac.cn. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
+On 12/19/26 8:09 AM, Srikar Dronamraju wrote:
+> In pseries DLPAR CPU add and remove paths, finds the logical CPU
+> corresponding to each interrupt server by walking cpu_present_mask.
+> Currently, the lookup starts from the beginning of the mask for every
+> thread.
 > 
-> The in_*() and out_*() MMIO helpers in arch/powerpc/boot/io.h execute
-> hardware ordering instructions (twi/isync or sync), but omit "memory"
-> from their inline assembly clobber lists. Without "memory", the compiler
-> may reorder non-volatile memory accesses (such as DMA descriptor updates
-> or ring buffers) across MMIO reads and writes.
-
-I can't see why you want to enforce ordering of other surrounding 
-accesses. The purpose of the twi/isync here is to ensure ordering in 
-view of the current access. If your code has some logic which relies on 
-ordering of other accesses, it has to use explicit memory barrier. 
-in_*() and out_*() are not meant to be memory barrier I think.
-
-In addition, it looks like those twi/isync are historical debug 
-remainders that are overkill and not necessary. To be investigated.
-
-Christophe
-
+> Avoid repeatedly searching from the beginning of cpu_present_mask.
+> Remember the previously matched CPU and use it as the starting point
+> for the next lookup. Use for_each_cpu_wrap() so that the entire
+> cpu_present_mask is still searched if necessary.
 > 
-> The kernel counterpart DEF_MMIO_IN_*/DEF_MMIO_OUT_* macros in
-> arch/powerpc/include/asm/io.h, as well as sync()/eieio()/barrier() at
-> the bottom of arch/powerpc/boot/io.h, already include "memory". Add it
-> to all ten helpers to match.
+> This reduces repeated traversal of cpu_present_mask while preserving
+> the existing lookup semantics.
 > 
-> Not build- or runtime-tested on PowerPC hardware (verified patch context
-> against current mainline).
+> Also add few changes to maintain consistency like pr_warn instead of
+> printk, check for nr_cpu_ids instead of num_possible_cpus(), return
+> -EINVAL, if property not available.
 > 
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 > ---
-> diff --git a/arch/powerpc/boot/io.h b/arch/powerpc/boot/io.h
-> --- a/arch/powerpc/boot/io.h
-> +++ b/arch/powerpc/boot/io.h
-> @@ -14,14 +14,14 @@
->          int ret;
+> Changes since v1:
+> v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
+> - pseries_add_processor() now returns -EINVAL if property is not
+>    available or or not enough length. (Shrikanth)
+> - Use pr_warn instead of printk for consistency (Shrikanth)
+> - Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
 > 
->          __asm__ __volatile__("lbz%U1%X1 %0,%1; twi 0,%0,0; isync"
-> -                            : "=r" (ret) : "m" (*addr));
-> +                            : "=r" (ret) : "m" (*addr) : "memory");
->          return ret;
->   }
+>   arch/powerpc/platforms/pseries/hotplug-cpu.c | 25 +++++++++++++-------
+>   1 file changed, 17 insertions(+), 8 deletions(-)
 > 
->   static inline void out_8(volatile unsigned char *addr, int val)
->   {
->          __asm__ __volatile__("stb%U0%X0 %1,%0; sync"
-> -                            : "=m" (*addr) : "r" (val));
-> +                            : "=m" (*addr) : "r" (val) : "memory");
->   }
-> 
->   static inline unsigned in_le16(const volatile u16 *addr)
-> @@ -29,7 +29,7 @@
->          unsigned ret;
-> 
->          __asm__ __volatile__("lhbrx %0,0,%1; twi 0,%0,0; isync"
-> -                            : "=r" (ret) : "r" (addr), "m" (*addr));
-> +                            : "=r" (ret) : "r" (addr), "m" (*addr) : "memory");
-> 
->          return ret;
->   }
-> @@ -39,20 +39,20 @@
->          unsigned ret;
-> 
->          __asm__ __volatile__("lhz%U1%X1 %0,%1; twi 0,%0,0; isync"
-> -                            : "=r" (ret) : "m" (*addr));
-> +                            : "=r" (ret) : "m" (*addr) : "memory");
->          return ret;
->   }
-> 
->   static inline void out_le16(volatile u16 *addr, int val)
->   {
->          __asm__ __volatile__("sthbrx %1,0,%2; sync" : "=m" (*addr)
-> -                            : "r" (val), "r" (addr));
-> +                            : "r" (val), "r" (addr) : "memory");
->   }
-> 
->   static inline void out_be16(volatile u16 *addr, int val)
->   {
->          __asm__ __volatile__("sth%U0%X0 %1,%0; sync"
-> -                            : "=m" (*addr) : "r" (val));
-> +                            : "=m" (*addr) : "r" (val) : "memory");
->   }
-> 
->   static inline unsigned in_le32(const volatile unsigned *addr)
-> @@ -60,7 +60,7 @@
->          unsigned ret;
-> 
->          __asm__ __volatile__("lwbrx %0,0,%1; twi 0,%0,0; isync"
-> -                            : "=r" (ret) : "r" (addr), "m" (*addr));
-> +                            : "=r" (ret) : "r" (addr), "m" (*addr) : "memory");
->          return ret;
->   }
-> 
-> @@ -69,20 +69,20 @@
->          unsigned ret;
-> 
->          __asm__ __volatile__("lwz%U1%X1 %0,%1; twi 0,%0,0; isync"
-> -                            : "=r" (ret) : "m" (*addr));
-> +                            : "=r" (ret) : "m" (*addr) : "memory");
->          return ret;
->   }
-> 
->   static inline void out_le32(volatile unsigned *addr, int val)
->   {
->          __asm__ __volatile__("stwbrx %1,0,%2; sync" : "=m" (*addr)
-> -                            : "r" (val), "r" (addr));
-> +                            : "r" (val), "r" (addr) : "memory");
->   }
-> 
->   static inline void out_be32(volatile unsigned *addr, int val)
->   {
->          __asm__ __volatile__("stw%U0%X0 %1,%0; sync"
-> -                            : "=m" (*addr) : "r" (val));
-> +                            : "=m" (*addr) : "r" (val) : "memory");
->   }
-> 
->   static inline void sync(void)
-> 
+> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> index 640f52b799ab..7dd44acf9a26 100644
+> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> @@ -220,9 +220,11 @@ static int pseries_add_processor(struct device_node *np)
+>   
+>   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> -		return 0;
+> +		return -EINVAL;
+>   
+>   	nthreads = len / sizeof(u32);
+> +	if (!nthreads)
+> +		return -EINVAL;
 
+The same check could be added in other three places.
+While there I was suggesting, to keep the code bloat minimal.
+
+if (!intserv || !nthreads)
+	return -EINVAL;
+
+
+Other than that, rest looks good to me.
+
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
 
