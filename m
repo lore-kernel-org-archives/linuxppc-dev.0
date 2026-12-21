@@ -2,72 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30663606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 08:02:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1819A606A334
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 08:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LXNDD5mw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MW9zLURf
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jt9jQ6Xptz2xnS;
-	Mon, 21 Dec 2026 19:02:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797840170;
-	cv=none; b=NZ5rcgys0cVoVHoFL+yQcC/ZAHU5TRyJfCVEbe15E5z8Onm/psY2zrZweSYHDIKaYH4m3cLxAVjXiwTcpeHDToOqeZrDY6R+wZex7sJYTm1Er7CrvW6qYCwDmtTxp7iA/3VXakidmVJmScdIs4pBYz6GIN22rPzlwSqTgiksaoJbd8teOvmKGfY3j93XQrF9SfJeTDYQBn/7cwb9ZC/GG/EIcq6IjKIcYlwhrqirrz8ZJ71epU5qppSjH2XnYjgl/VbbfjycHUuGPST+Upkpw1qVbJ6kRWUUdIneD2R5I3n5PRCx3Y3/HR+UXehSEoDenuZUP2Z/z5+bjhlN9+QWlQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtBVx4HLsz2yVP;
+	Mon, 21 Dec 2026 19:38:49 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797842329;
+	cv=none; b=SN++eh6BoEaDvSzTzLylfp50MQiFvhbmW/80pHEXNEdaI7w9X/AYtwfbUhrBKbY5CHp9Yybz+2sYCAECMTHeyCN/mWBDB1JoV8OWatdzqo8KeaEFPqL1+M9uMtVhDyUwgbGTOm3MwNLdKmu3DBDFU89w8If9V6ZvCfar37AzMxY58s9u96QBgdoN0nIQvSv8nAZhQlQ1GNE/T2gwj0A8kdmW/4uvRWD5KQNJ/dq0asXA62w4A3pBZnYfr/bRNWHNAfMbeEnj7/8XWRm/+1Uh+0iixWsrEncQfqHinyw0gMNmotEwD+RAwAjo0cAJ/0sIu4T8FzBZmZMEK4GEGGN8Wg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797840170; c=relaxed/relaxed;
-	bh=u37z6euNdofdTTwp+S6jmVxvOEaxo/B2VBW4TLFJApk=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=DVJpuVA9i5VD2TKh40gOnijteDi8YeTFJLl//YphiB9DLu93XN2JesvOSgKAnPBNdGySvWYJwI3ZfdblxfChY3qkp7ArwOPR/axOSb9W2WJK3hXfPN85wiLjYEqXlKdiVCwC5gYkmwOyrhlYTjJ+9GlRRdiFv6uvaGcte6Iy7amgxbpqU+7idPQDgM7Q9hkHpL3vVaiwnlEGHPqTOvZVHnnUJZ/GfD6aITNnu4fPDOiymb0iar1X8D6JBzjEHacSACM8M1nMEmFJDLHdASSYIe9c47eEzUIIuoiWeqsjqMDBtqDhee6tlhjRaw+duXBLKC7XJN5mv2iVuY269iUO/g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LXNDD5mw; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=samir@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1797842329; c=relaxed/relaxed;
+	bh=mV8HDzySrEuF1mlCPnH2jcWu/YDh1hTG4+JX6l7vt10=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=U4+gsn9PnPXjzj6YHNOKEMhQUsURtAhl5v28YGo3niW0WRU4Ma58xAGyVmeJHL9q9qc85hE8eMeac9M5RfuBTWMeSQJZqKluhoRbfGNhai76c8bqq1t2Mlp/0J364wZ9gm33mAOhZi+jVdgZx5R186gsunwRuLZ2WIY8CkFcS7aIAf4TGWYxFOhRDhQojlQuTuv+irQC+wt7V4MI+kBIUkgyrlj4J6uaA26xQu6z6uqG6u5Nz6o47cmYTViQAhFxBxVisRXc26Kk+724GzGyBmOod4ujxV4S1Zrk3GQ5Z7wotvbbyUVz5LuPjCub6fbtQO4GEb4fRKrE6ljIC56mlA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MW9zLURf; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LXNDD5mw;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MW9zLURf;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=samir@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jt9jQ0d4bz2xmk
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 19:02:49 +1100 (AEDT)
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80HeR1069226;
-	Mon, 21 Dec 2026 08:02:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=u37z6e
-	uNdofdTTwp+S6jmVxvOEaxo/B2VBW4TLFJApk=; b=LXNDD5mwH9m8Jxzm0FTBzU
-	CSGtnshZIaa/uPDXiuHOJnrMH+p+gUR4/+9SW2RgcEFPbD6PWkmhOLYNDhj9244J
-	XqiQDvJbrCRP39OHe1LQKEckBsKLYaj/FWKeacVhLe+8d/6Iai8qcmn4cwZLOSrH
-	Mo+NOKAW1NDYhgn1Fewua0lE+tVY4tmC/5iNte1aU0CBPHFJst95o0PgxsiKHMjj
-	AzUkkKK03EZme+6AChZP4mAuWhctnYo9fC7Koc4lR9c5d3s/WMevPzSvfUi+Zr49
-	4dCv2HVSgj0QdPtSzHMqDEYiFp9Easj7F0qwLtXM37ZSSeP9uaJVHKoT54aumWhQ
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4yncw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:02:22 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oXUM1985828;
-	Mon, 21 Dec 2026 08:02:21 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffus8g-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:02:21 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL82KmN1901562
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 08:02:20 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1C49858054;
-	Mon, 21 Dec 2026 08:02:20 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9A91D58066;
-	Mon, 21 Dec 2026 08:02:13 +0000 (GMT)
-Received: from [9.123.5.193] (unknown [9.123.5.193])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 08:02:13 +0000 (GMT)
-Message-ID: <347ffa95-13c8-43d3-8435-6f20b1ab0b33@linux.ibm.com>
-Date: Mon, 21 Dec 2026 13:32:12 +0530
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jtBVw5bBgz2yTK
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 19:38:48 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 1E34660F25;
+	Mon, 21 Dec 2026 08:38:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 421E91F000D9;
+	Mon, 21 Dec 2026 08:38:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797842325;
+	bh=mV8HDzySrEuF1mlCPnH2jcWu/YDh1hTG4+JX6l7vt10=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MW9zLURf0EbfWktNYDqSs+PBQ2FAMsK+ej9x3kesigtWdqjz3prB5I/Hgf8Hw9W3Y
+	 bTvbRIDvv0c8XCphFGDCtuVQ5oj+DtBZ8xhDMEvqh5Icw6oaILqgFHPLGooxTuupZn
+	 kKVLTwyCDiNyj1mnMuhDzVllkbgJrqae75w1GTLE88OjZ/31E5Kc2jxtzf5AwYCaTk
+	 OCZFab3jhyjbhLvhMKXb9Y35CcXnCwhCGY1kDkpg3RtlXIMndd+bu4rOFVeYcnBNf0
+	 JKWWDK39PVKYINyBYwcDSCMLpq0ZjAYd3UrA4qkuuyUTTMwh9AYpuh1ZpnRb6O1PX1
+	 luC/m4h694aGg==
+Date: Mon, 21 Dec 2026 10:38:42 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Subject: Re: [PATCH v4 00/17] tpm: Refurbish tpm_transmit_cmd()
+Message-ID: <ayjlkqLAuprDmvQL@kernel.org>
+References: <20261221073841.3407880-1-jarkko@kernel.org>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,107 +88,37 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/5] powerpc/kexec: Preserve /cpus node ordering on
- kexec and CPU hotplug
-To: Srikar Dronamraju <srikar@linux.vnet.ibm.com>
-Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Baoquan He
- <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        Pratyush Yadav <pratyush@kernel.org>,
-        Dave Young <ruirui.yang@linux.dev>,
-        Hari Bathini <hbathini@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Anushree Mathur <anushree.mathur@linux.ibm.com>,
-        Shivang Upadhyay <shivangu@linux.ibm.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>, linux-kernel@vger.kernel.org,
-        kexec@lists.infradead.org
-References: <20261218044203.685330-7-srikar@linux.ibm.com>
- <2d9d28a1-96d6-4d00-8fbd-31d995848b5e@linux.ibm.com>
- <ayYosrmFaJkzi2x5@linux.vnet.ibm.com>
-Content-Language: en-US
-From: samir <samir@linux.ibm.com>
-In-Reply-To: <ayYosrmFaJkzi2x5@linux.vnet.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX68A7s5+60RgK
- 1Lt/77bsTrjc7ZwunMwn6SEsnU3DKQ0TFZ5pPhMZB8KAGBbv0vieS+ck2+WIM5WJBGMw6cLIkIc
- sjzRH53HwPU+VEGKogiUD7QZekOQzEc=
-X-Proofpoint-GUID: 27fLwFNnY05AznLzXOrkrZXXg5-t2Wda
-X-Proofpoint-ORIG-GUID: 3L3KtCSLyHFLzW7p41kxiCMCR4Ba8Vyz
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b28dd0f cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=NEAV23lmAAAA:8
- a=VnNF1IyMAAAA:8 a=IFdw6vxXMvQARZg3W_cA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfXys8a3eV4ZYO5
- aqVNsuwBafGHZria65WoaFNDlFOIX/Gn/v+GFgKfNgRhqC+ckhFXHXr/7+pEVHSg3yB1/i8H8PH
- ZAQtdDzNjVRaLUDwEqzsHJXxDQAz+/jHSmnDUnNaYLEWY4kuX80ldKyQqFAKSNByr0OHY/+yspy
- tEZHlBPJ21qbdHPiD9lxbmt6LyXRZ12i4P3qVJ7ONuojjRGCR4bIx4jcD0xbDH3mWetMUK03Otc
- Ju1UI0bm1cDkYmm/A3SOKjmaus4X4ju3EjjyU2gQ7fNeWKptvFkcVDFX2wujfjERmdfUglkZinU
- xrD6ED0ktmx+81tPHpcgnwImAclKcYWZL5WwxTMlTZdB6/HvY6L8KN5iWcCbunkwQsA6nlfkMkR
- wGaspecHEeY9eQOKhVf1Hom+HiFvSU4C6IjvIZ7nJyoj82JLgnnVujE1iidZqn1pJYoOPyztRln
- WbE8GhGHaaSlJM6Mhfw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210022
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221073841.3407880-1-jarkko@kernel.org>
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Srikar,
-On 19/12/26 12:18 pm, Srikar Dronamraju wrote:
-> * samir <samir@linux.ibm.com> [2026-12-18 18:15:10]:
->
->> Hi Srikar,
->>
->> I verified the patch with the configuration and tests below. No issues are
->> observed.
->>
->> *Repository:* https://github.com/linuxppc/linux.git (powerpc-next)
->>
->>
->> Test configuration
->>
->>   * Architecture: ppc64le
->>   * Cores: 10
->>   * Processor mode: Dedicated
->>   * Kernel: 7.4.0-rc4+
->>
->> Tests performed
->>
->>   * DLPAR operations combined with SMT on/off.
->>   * kexec boot of the installed kernel, both before and after DLPAR
->>     operations.
->>   * Manually triggered kdump, both before and after DLPAR operations.
->>
->> No call traces or other warnings in dmesg during testing. All tests passed.
->>
->> Regards,
->> Samir
-> Thanks Samir for testing the patchset. Please confirm if I should add your
-> tested-by tag to the patchset?
-Yes, please feel free to add my Tested-by tag to the patchset.
-Thanks!
+On Mon, Dec 21, 2026 at 09:38:23AM +0200, Jarkko Sakkinen wrote:
+> [1] [PATCH v3 0/8] tpm: Refurbish the vTPM proxy driver
+>     https://lore.kernel.org/r/20261220174406.2545901-1-jarkko@kernel.org/
+> [2] [PATCH 0/7] tpm: Unsorted collection of bug fixes
+>     https://lore.kernel.org/r/20261221061422.2218551-1-jarkko@kernel.org/
+[3] [PATCH v4 00/17] tpm: Refurbish tpm_transmit_cmd()
+    https://lore.kernel.org/linux-integrity/20261221073841.3407880-1-jarkko@kernel.org/
+[4] [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy 
+    https://lore.kernel.org/keyrings/20261217235106.2732079-1-jarkko@kernel.org/
 
+[1], [2] and [3] are the most recent versions of the corresponding patch
+sets and Sashiko did not report issues. They can be applied in any
+order, and reviewed independently of each other.
 
-Regards,
-Samir
+There will be no further updates for [1], [2] and [3] until addressing
+possible review feedback.
+
+[4] has shrunk into:
+
+	$ git log --oneline tpm2-refurbish..tpm2-policy|wc -l
+	22
+
+Br, Jarkko
 
