@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73499606A33C
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 06:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E64C606A33B
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 06:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiB45HRR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx63vNtN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jt7Jr56d5z30hr;
-	Mon, 21 Dec 2026 17:14:52 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797833692;
-	cv=none; b=h+hzEd1ZOU1qGVKfd6obBbFKzvoYPZFdYDBGjwVwEIOtUhsPHznCSedhMbZjrzxFsjiF5tAiehHtw3ojlRHrl8pLKVJBEjmA6zOhn1wX60sgk3MeDxtXsVi/FDiEZeSMtAU1K2sScxs7LrC8eoRWVj4TCGBTssK1GWKe55x3Xa/Cxr3OZqwOZ241gx8FC/cNaR9kfDTalEf8VFE10miQILpYw3NZ2UG/G5FVJ30Bl0fnj7lDAj+PgBxf+HmUfF3Q2zcGkQGvNM27ddBn6v9F80NmznMMmsBHrQ3ZaIjOZ3ryJNPbdGmwOD+wkHpx4vOYYqGs4aEm0VJI1+qFqgB0ZA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jt7Jw0wDFz3bZs;
+	Mon, 21 Dec 2026 17:14:56 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797833696;
+	cv=none; b=W1XG8Hl4VG6ylG87NnFZRHqEpN4966xC3DQQGX1yUHT9KRKe9+Am8Rxp/+vu2I+94MOQuBW1H8dMRkmeIf2VDD6ZUWQw8UPL3f5iYYznXGsLyJ2jGsFYelAu2AGiQ5SqlcHGZaH6QSUdjyx4I5jXi6xwZIcJk4/PQT3OkK8NirlD7fkCgW+07Hl9Hw7mwAnlKJjWyzz6UfDW2pij8JX3lo3GXV7Rp8e1seA4UyGM8xnNHfvhVVKVCCVUDrUaDzouQNLGDFVrIIiyCiZ51K+zRWqjh5VtAufOs0X8MeBNFdoLa8NOsdcWSiPCGlwaQfnhRYGOA5YNnBC0BJTkFRnuGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797833692; c=relaxed/relaxed;
-	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
+	t=1797833696; c=relaxed/relaxed;
+	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=KGzOkHzmJ+xvgbg23LIyPpbtK30ZtHdLM1ScE75bMjtlGAzlJO/m1WvDDvsHknbzxGm3MoXwXaSQODwh8QYvDmxjWHqs2qq08F1xPdRK36o8TCscevPILwTqBckocme7DvCh70ClwP8ABnoou7IcagAZdR2jkpPShkPPfkgmklu6XokVYrUH5ufFn217gVkDRNodgHagr3LrFU/axdjCJZSR8/5QERRFDKuN/PUq3KMzgEbE9slWM7ZOuy+JWtahp4FIbs15OGXNAHkHXb2MltfjjoYzcXS+RGpS/X1RL+5pziEX2nIi62uilymeFt0MpWEHIRsYYvv6tuJJZl065g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiB45HRR; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=lfecgUx7WVPylOzHbP09/zCi0MxJ0eSFLLXYwCsGL3NfrV0ZL7wAPbW7+hvzXl0WqwHHZmALudo0yOwyeKKW2CqP2S6JtUWnXeQkywd7NfAwAfFgRg6DjirJ1UEdPcacwSEPcGLG4m841kSgkPB5zfVID8+tT6NvrRoI4MVDpIElJeTGegeffA+r74QODxksE4ZdYkzZRMCZmMN6fxkd2e4ZSdlakVAGr4XxuykhrX0flfdgv6Ani73M7Ym1DBiF0VAy7zNZdaRr/ijFmjgUYBKrNK1yTaOVLS1x05EMhsXpxYD/k9PWT7smOS1Xhg8uw98HeQtx2+6bHvARQtrRAg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx63vNtN; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiB45HRR;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx63vNtN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jt7Jq6pgwz2y1Y
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 17:14:51 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jt7Jv35fLz2y1Y
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 17:14:55 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id D130B6124C;
-	Mon, 21 Dec 2026 06:14:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0874C1F000D9;
-	Mon, 21 Dec 2026 06:14:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 63AD94351A;
+	Mon, 21 Dec 2026 06:14:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B092F1F000D9;
+	Mon, 21 Dec 2026 06:14:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797833688;
-	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
+	s=k20260515; t=1797833692;
+	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LiB45HRR82TJyC/2zd7gm2QxMTcLhHtQfMCKXIPhPGIvXsPfgzz5UWNt3vfAKxrCW
-	 sfIvUr9/odOJBUD/4z78XVXywNbvA6SRRESo62arntsNek9w7YG8OPvn4s3EcAQFyV
-	 Ybb/4ngnpnATXloduYlSRrMTfcF3MkETWFagjL3zO70LaH60c7dOS5fA22v9pB0hQN
-	 0OaBafzOmrqQfU15PsLxhiE+Kmq6hZMQL/dtilSQKcyRFJL07FlZCEqlrutpaqOiEs
-	 06ZIRb0TqmO35/qal/Uo6KBK7rKWmBZFQa6/lZ9auF+HkUlLZjRDQlA90GMuvlpiDN
-	 jpK7xX+xXR9wQ==
+	b=Fx63vNtNFjQvdRIBhW8/EVxUtJAmEXaHsVzxhGensWgJWNAnsp1RobDZfX9e+q7Zr
+	 Nvd764S8aCL4ITUL9UYiRx9f5HvE0WLoMkw7LljQ/yhSTiPZKBTLdQvVguUWjybYtG
+	 ufs9hSh9gnLriz18Zy9V3gQgqu5WB44Xo9HAmaeo7GGHv+H6GrvA2XvN4bXLGYNOfx
+	 RDUmX9YfX7gPFNwiBXdUbA3V59cbG17L0uM8TiI9YEza4uSSgqSwl8W1PyQNifxRyH
+	 YTXIOxBfTTGvZ8E9TwL/P6QIzvFhFpqL70ZLjrCx0qzupiXQeZWdCEWndJ93mhj387
+	 fufKXj+cYlxyg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -73,9 +73,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Stefano Garzarella <sgarzare@redhat.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 1/7] tpm: Drain callbacks when cdev registration fails
-Date: Mon, 21 Dec 2026 08:14:16 +0200
-Message-ID: <20261221061422.2218551-2-jarkko@kernel.org>
+Subject: [PATCH 2/7] tpm: ibmvtpm: Release resources when probe fails
+Date: Mon, 21 Dec 2026 08:14:17 +0200
+Message-ID: <20261221061422.2218551-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221061422.2218551-1-jarkko@kernel.org>
 References: <20261221061422.2218551-1-jarkko@kernel.org>
@@ -102,51 +102,142 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Removing a cdev after failed registration does not close files that
-are already open. TPM callbacks can still run while probe releases
-the transport.
+tpm_ibmvtpm_probe() returns a tpm_chip_register() error without
+releasing the IRQ, CRQ or DMA buffers. The other failures after
+request_irq() also leave the IRQ registered.
 
-Drain callbacks and clear chip->ops before returning the error. Call
-tpm_tis_clkrun_enable() directly in the TIS probe unwind so it does not
-depend on chip->ops.
+Route those failures through free_irq() before releasing the CRQ and
+DMA buffers. Return the original probe error.
 
-Fixes: d972b0523fa9 ("tpm: fix call order in tpm-chip.c")
+Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm-chip.c     | 5 +++++
- drivers/char/tpm/tpm_tis_core.c | 3 +--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ drivers/char/tpm/tpm_ibmvtpm.c | 51 +++++++++++++++++++++-------------
+ 1 file changed, 31 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
-index 0be5dbfaa72e..b5cc885c10a3 100644
---- a/drivers/char/tpm/tpm-chip.c
-+++ b/drivers/char/tpm/tpm-chip.c
-@@ -593,6 +593,11 @@ int tpm_chip_register(struct tpm_chip *chip)
- out_hwrng:
- 	if (tpm_is_hwrng_enabled(chip))
- 		hwrng_unregister(&chip->hwrng);
+diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+index 98e0fea94b59..e0e08e1b9509 100644
+--- a/drivers/char/tpm/tpm_ibmvtpm.c
++++ b/drivers/char/tpm/tpm_ibmvtpm.c
+@@ -618,7 +618,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 	ibmvtpm = kzalloc_obj(struct ibmvtpm_dev);
+ 	if (!ibmvtpm) {
+ 		dev_err(dev, "kzalloc for ibmvtpm failed\n");
+-		goto cleanup;
++		goto out_free_state;
+ 	}
+ 
+ 	ibmvtpm->dev = dev;
+@@ -628,7 +628,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 	crq_q->crq_addr = (struct ibmvtpm_crq *)get_zeroed_page(GFP_KERNEL);
+ 	if (!crq_q->crq_addr) {
+ 		dev_err(dev, "Unable to allocate memory for crq_addr\n");
+-		goto cleanup;
++		goto out_free_state;
+ 	}
+ 
+ 	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+@@ -639,7 +639,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 
+ 	if (dma_mapping_error(dev, ibmvtpm->crq_dma_handle)) {
+ 		dev_err(dev, "dma mapping failed\n");
+-		goto cleanup;
++		goto out_free_crq_page;
+ 	}
+ 
+ 	rc = plpar_hcall_norets(H_REG_CRQ, vio_dev->unit_address,
+@@ -649,20 +649,20 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 
+ 	if (rc) {
+ 		dev_err(dev, "Unable to register CRQ rc=%d\n", rc);
+-		goto reg_crq_cleanup;
++		goto out_unmap_crq;
+ 	}
+ 
+ 	rc = request_irq(vio_dev->irq, ibmvtpm_interrupt, 0,
+ 			 tpm_ibmvtpm_driver_name, ibmvtpm);
+ 	if (rc) {
+ 		dev_err(dev, "Error %d register irq 0x%x\n", rc, vio_dev->irq);
+-		goto init_irq_cleanup;
++		goto out_free_crq;
+ 	}
+ 
+ 	rc = vio_enable_interrupts(vio_dev);
+ 	if (rc) {
+ 		dev_err(dev, "Error %d enabling interrupts\n", rc);
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 	}
+ 
+ 	init_waitqueue_head(&ibmvtpm->wq);
+@@ -675,42 +675,53 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 
+ 	rc = ibmvtpm_crq_send_init(ibmvtpm);
+ 	if (rc)
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 
+ 	rc = ibmvtpm_crq_get_version(ibmvtpm);
+ 	if (rc)
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 
+ 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
+ 	if (rc)
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 
+ 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
+ 				ibmvtpm->rtce_buf != NULL,
+ 				HZ)) {
+ 		rc = -ENODEV;
+ 		dev_err(dev, "CRQ response timed out\n");
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 	}
+ 
+-
+ 	if (!strcmp(id->compat, "IBM,vtpm20"))
+ 		chip->flags |= TPM_CHIP_FLAG_TPM2;
+ 
+-	return tpm_chip_register(chip);
+-init_irq_cleanup:
++	rc = tpm_chip_register(chip);
++	if (!rc)
++		return 0;
 +
-+	/* A file opened before cdev removal can still hold a chip reference. */
-+	down_write(&chip->ops_sem);
-+	chip->ops = NULL;
-+	up_write(&chip->ops_sem);
- out_ppi:
- 	tpm_bios_log_teardown(chip);
++out_free_irq:
++	free_irq(vio_dev->irq, ibmvtpm);
++out_free_crq:
+ 	do {
+ 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
+ 	} while (rc1 == H_BUSY || H_IS_LONG_BUSY(rc1));
+-reg_crq_cleanup:
++
++	/* The IRQ handler may have allocated the RTCE buffer. */
++	if (ibmvtpm->rtce_buf) {
++		dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
++				 ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
++		kfree(ibmvtpm->rtce_buf);
++	}
++out_unmap_crq:
+ 	dma_unmap_single(dev, ibmvtpm->crq_dma_handle, CRQ_RES_BUF_SIZE,
+ 			 DMA_BIDIRECTIONAL);
+-cleanup:
+-	if (ibmvtpm) {
+-		if (crq_q->crq_addr)
+-			free_page((unsigned long)crq_q->crq_addr);
+-		kfree(ibmvtpm);
+-	}
++out_free_crq_page:
++	free_page((unsigned long)crq_q->crq_addr);
++out_free_state:
++	dev_set_drvdata(dev, NULL);
++	dev_set_drvdata(&chip->dev, NULL);
++	kfree(ibmvtpm);
  
-diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
-index 143ef160820e..1751a0cc283a 100644
---- a/drivers/char/tpm/tpm_tis_core.c
-+++ b/drivers/char/tpm/tpm_tis_core.c
-@@ -1334,8 +1334,7 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
- 	dev_err(dev, "TPM vid 0x%X, did 0x%X init failed with error %d\n",
- 		vendor_id, device_id, rc);
- 
--	if (chip->ops->clk_enable != NULL)
--		chip->ops->clk_enable(chip, false);
-+	tpm_tis_clkrun_enable(chip, false);
- 
- 	tpm_tis_remove(chip);
- 
+ 	return rc;
+ }
 -- 
 2.47.3
 
