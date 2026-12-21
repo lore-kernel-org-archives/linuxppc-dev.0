@@ -2,125 +2,64 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA647606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 15:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568B7606A68F
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql67WQPJ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtM6g28cjz3bmc;
-	Tue, 22 Dec 2026 02:06:51 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=202.12.124.156
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797865611;
-	cv=none; b=gLE2FaQmp587BX3PGzW3rvp9FjC04rkQgKKMbr/ma7Q7EdkW4SyoGJx3eIXNqxAtWlATOiJdipTIuezxeFSpRl08TnVbA0w5VuHbTp4dP3JSACVF11FewGdjOPT1A/y2WQKR/Y/qx9nqw5hj1fcqJ/6QPATacpZWO+Xc/iD1MpNM9WMI8G3s/wAw+QO2Rgl3V1JsooPF9GKSj017D26B11AYchUbzjJ8yekKwRgzlgPdL6wlPFl/M34jDgIURY4NJpvHF6eQ3yvSvDHNTZT6hc/f++UjNee8pZ4lMitq1SB62B8+bzUBuZGhdcS/m5y67B6d7sKOnDdoVYW2vVxSQw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtPwh2LwSz3bcy;
+	Tue, 22 Dec 2026 04:13:24 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873204;
+	cv=none; b=E2mSzG1au5GlXbfVGk1wqSwNj4XTTAtPIN4hcZC0mzfKGsqPKQYaXXver5Qob44GlSTQsxhf7wNAU+d01BFrhE62KohSC/CRGs5DY1OLFQ8jZSw7P0o2s4oiid2e3dlIe/Yyb2rVz6g3n0xihUWJIxEIOL9jfaMWUF6y21cdfAjVjULkcmqr82noomweEuApjwlywQNEFiS8NGJK3XBSEuY3pDYJUZHTlxwvwXGRgOBHwf8IMO9qbEQiutkcfP+UmL+1D2/rga/pf8DahetA3TkZxtDl4CrpxQ5fQ/dtAcfJUajbVElVB6dgaDIqIZ1Gida5mq5UQvPgxnBnxdY0sQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797865611; c=relaxed/relaxed;
-	bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=;
-	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=CtfBYl9aer1Ob1aoQtUBuFAisGdL+YdWlzqb1Q+VpFy/v43uQK4mioAXFO+ldjwCeJUq0+C9lISU2aMCHjl+F1aY2qYDGKSjvJTwn0sUX/3kilpqldcbCvOTo1w6htV1ASQsie9Eo3Ph763LYt6DuZaRJ7PZG7X1ESdTafFhoiyh9Ca22XC+oBus5I0wxyw0ixQobXYVfySpnpcjxTGs4Knlwgo2u39opva/yOkTC+w/dTy7MEyDmwhEFtvfisSmIlWQ5LpfwpF8dTPvye+VrVXqdtCbDerjqdKF/GsWj8tpYn2Tb/sEhvWcj8q1NfLVgO2M7rq65dDaVnosRM6Etw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=shazbot.org; dkim=pass (2048-bit key; unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4; dkim-atps=neutral; spf=pass (client-ip=202.12.124.156; helo=fhigh-b5-smtp.messagingengine.com; envelope-from=alex@shazbot.org; receiver=lists.ozlabs.org) smtp.mailfrom=shazbot.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+	t=1797873204; c=relaxed/relaxed;
+	bh=XeOyuzRcINyEUARTefjGTwpH25+QcNusslSaopdUChM=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=CTRNb3rMMka9F0gRKdJsYRTCZUIaFbBPlRQcDexBgx12z8mJt41/W9S7yCD8YR5DqChzhwnH/h5pSBp0zXAWAMN0lqqqGj1FEJLpkTTSCmwAhAwqzLc9c6sH4emCU327tUpKUkaddiEhdkF4WUmJKInowX5FyqVfe0OjG/ghqRWslX9XzU9A6SGWw3luqq/CzRpVo2Osy4nsW0jJtXpoNgC0BWYsjivNVkV2k1xUsTWczoS5BOG9RGrMJ/z9tdkCaD2tuV+5Dl5q4vTZfcsoRhqE1lqQtF8ZCWtTkgsaIevDywkgfHoGt51JnKctgG0P/MqSqTF46ZEy3VgxB2F1jQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql67WQPJ; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
-	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql67WQPJ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=shazbot.org (client-ip=202.12.124.156; helo=fhigh-b5-smtp.messagingengine.com; envelope-from=alex@shazbot.org; receiver=lists.ozlabs.org)
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtM6b6YLfz3bcy
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 02:06:46 +1100 (AEDT)
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 6F4517A0130
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 10:06:43 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 10:06:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797865599;
-	 x=1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=
-	ZcAKupAGSWa3hy8R4kwAPnsO82FwQyfZuOWfKnjZN9g8OE6Mv2rGaMOLPyUOUCWY
-	2qzQ04WWIg4hDEaJ7TKCQCwziy+MhJXvqcBlU4ZlkyVoVr6yPxo/BUZv83x9/N+Z
-	gxJ22YKqK4z84SrO2/ftyh0Gu49vGLGDvleZ8i196vyys9K8EjPjAvsBGu4CPPMY
-	pzpJiBUgpG8Br/oEHyj9SM4qfHQA+/IZVFvt1yeQmD629v4r7B+pC14XybmxfBLl
-	1Gd1vly1p0I8dJO7EM1u5/wk16Zda8Abzn26q86Q8igaEjsqEUUkKce2/TNSw+zO
-	6NVu4QWok4UwUIjmVLKQ+A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797865599; x=
-	1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=k
-	v2mcnJ466MRA9ag/+wRTDfENfpFrz2Ci7WSkWfVF/uGazf7TeSw0A80Ia7syyTMD
-	hsRu1QdvTFtZvqH54Ih7zSe/HAfRvEo0JijNebCHZk9oyNtbDf3VFM8P/yadVhUh
-	TPEfmTipb97AR8vlpjzOtvXTCemr40kWFZJ/YoEj43ektlMvKVMPKE8EgtO44MLP
-	G8ZPVmC7DR5ueFPiOznXQUT1IcJX1gXhi99WQET4CFtNSNxY3GP9bE50J0Ux7B7w
-	J8jOObza4I0W6xSj5FMFrPSvxL0xOe3sih/VUXlgt999WQbKPBBijq0saSXgXfuM
-	hI64u1ch7SPFBgzhrextg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797865599; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
-	s=fm3:rsa-sha256:XWCPCCvSr48ynScBO7RyxJ6BYtFkdcZiK4Oiw3yPmB45Guc
-	sEo+xPKaIL7Vq8k/xGPQLPE1TMmRMX5FhtIaD8xMkVr/MZH6TaiWy+pB58+G32DT
-	KAnGoWjno4eazsNyG5SkWrEUdRW8VctEeJhQV5Yiz/1lwRT7qitTlDGrfETK/phW
-	Ium5DDOUjHiTuUK+S0Lp2sqi2pS6qoidBEfPLVW+HFZl1dcdEdA8LzwUdRJtNodT
-	NcNm2EQpWd/dWgq0bPR0ITQIuRpYPLzT1EtxfguFGtGv29FMSHLqaiij54qo3OYf
-	el+tU48ZGDIQiD3eovwVRqxhmqulx551t882TNg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eQ7/GGKHgkQq91TDqsIHCP7OHEbtnD1v2x2Pl3FHWtA=:hMYIWMJ8my2/zxP+Ii4XbQ/kMWWkZr4aq4Ds6ni9uBg=;
-X-ME-Sender: <xms:f0ApayNhK-9R8p8DlMYvta6TtIMMZf53Ab98cSW7WHOsWQauUoyCAg>
-    <xme:f0Apa-YT3Ad_rzWd5-7l8dixlKG0JduiuK8W4OHj4cF5lIDWDinL42e8TgGI1F6a3
-    9jMKEYMld0G0WiAGxjr8ljKZECvI0-AycH17Q2pyTpnqQvqf3K4YGY>
-X-ME-Received: <xmr:f0Apa5PY7fwHZq_yxFmu0b7M7aITxT2AvDLmOryH9aTVUMh3OACNldpRwVfEaQ>
-X-ME-Proxy-Cause: dmFkZTEqobTcF90xhcuEE6INedGZHXl8aeyYTVOtVY4HWExLUdRvuk6K8M2rfLcJzEicdn
-    q0wjjTIjUr7WvUpbvGFt1ORdgvRTYgDz7Ae9McUKxAlCpkopoQ6nTIFo0i50HvCtXwc3Qr
-    6XibA47XzBhesI3tAlyKMQ4/J30dQrwsxvtQxutoIgvEUEmCxk+YXnPJbnFrZm926n31we
-    twxZIRNWfBkG4VkKmzt6StsUdYHsVGO6KquJb88X2KYNjRhEfPUN8HSohLzBgWmvbxyn3z
-    Sdp+powZ+/qFdYDPyM6Fr5jYvKg8vfYVJF6JF6tvUghYdIcxu77sVbvg9riApJWGl/aUK0
-    FxV9lBCKarDkPvjsQW5apPTPuVd8KPbavHjRviestQt5VIwbo3KrqLeaC8cqDRn9aDxUPL
-    bdsKHn1oypdXE1HbTX0aFe93S20bKi+PGRZfkrFDxV04LafDkSPPQkSnV6G+vq/NJ9ZS39
-    EQ7oOQgj9JX0HDQvPKnHlfVSF3dsTJGENisWr3aM6D1quxyVa77NkIpmc9V8y6nEV9KVy2
-    uO+dQJTfVMreR4YVyiHe8nFxRsNN+HCQ2eInEcIoVZDY7vPvJ8Lk9c8QsPyX7iTC4735kb
-    4x3qkdK5R8KP/1cgc1TqzSX0sSZm040/CcobE9akHGDbR+3UEpmvW/yICPtg
-X-ME-Proxy: <xmx:f0Apa0Xhoe3uiHt7S2sNZfILgrlgbUZqYL6JDfbWfJkBXb-2cwmykQ>
-    <xmx:f0Apa6dAsUrOPDW68ZWL1UV5y18qjI3BWv-rrjinulUetYOR_z2log>
-    <xmx:f0Apa9jC4GoJOOb0DzsZHhtluunNHMgM6u143qiaRgQPCbcHnGf7IQ>
-    <xmx:f0ApazhvsqmXWm80GMnSgu15UyXq2Ym18mLVv0ogDe1K8q0xRm_yeg>
-    <xmx:f0Apa1XTLsG3gquz6ujzsxwdvrkbO7JwbaqpDmMxmxAQraEvrEqqujTa>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 10:06:37 -0500 (EST)
-Date: Mon, 21 Dec 2026 08:06:35 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>
-Cc: David Matlack <dmatlack@google.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>, Nick
- Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>, Vipin Sharma <vipinsh@google.com>,
- Raghavendra Rao Ananta <rananta@google.com>, Alex Mastro <amastro@fb.com>,
- Sean Christopherson <seanjc@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Rubin Du <rubind@nvidia.com>, Josh Hilke <jrhilke@google.com>, Shivaprasad
- G Bhat <sbhat@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
- kvm@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, alex@shazbot.org
-Subject: Re: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE
- v2 IOMMU support
-Message-ID: <20261221080635.07eba344@shazbot.org>
-In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtPwf42j9z3bbx
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:13:22 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 952BB6219A;
+	Mon, 21 Dec 2026 17:13:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1021E1F000D9;
+	Mon, 21 Dec 2026 17:13:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873199;
+	bh=XeOyuzRcINyEUARTefjGTwpH25+QcNusslSaopdUChM=;
+	h=From:To:Cc:Subject:Date;
+	b=Ql67WQPJuVwGdXWftXVD3MX8wwdRplN8B7tiBW6Hnd3sZwqyyvwsDJYjfqIYcxlwt
+	 4ZG/eRY9R2LozP+OA/mksqPb/LGUvl8ysA9T9UZbIUzE+FHyFzx+mO6hz/is8YEL+/
+	 2Ondw1XiWNWcEJvCT8x/stRPQEEROJqTvFkHS8/PIIpyJgG+SbVr0KALaFz02AbVqX
+	 NTWeRGfrjQubFDTg8prHYHZTwd0Iay0g05Oxxdvyli+6Th+vs3xhDWQ+/OiiyqwtLc
+	 CFKoaM3/+c/MJCGOizq6JJK4I6e9WZq+YV+EApYZyMtPyc12dhBH7xfGAaURVMdd06
+	 9OA+sHbZz/8cg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	qiang.zhao@nxp.com,
+	leoyang.li@nxp.com,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] soc: fsl: qe: drop GPIOD_FLAGS_BIT_NONEXCLUSIVE
+Date: Mon, 21 Dec 2026 11:48:36 -0500
+Message-ID: <20261221171316.1184659-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -134,39 +73,423 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=no autolearn_force=no version=4.0.1
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 20:00:54 +0530
-Narayana Murty N <nnmlinux@linux.ibm.com> wrote:
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-> The VFIO selftests currently build only for arm64 and x86, and use
-> iommufd as the default IOMMU backend. PowerPC hosts using the sPAPR TCE
-> IOMMU require the legacy VFIO group interface and memory registration
-> before DMA mapping, and the VFIO device cdev interface is not available
-> with CONFIG_SPAPR_TCE_IOMMU. The DMA address space is a default window
-> plus optional dynamic DMA windows (DDW) that userspace creates and
-> removes.
-> 
-> This series makes the selftests build and run on 64-bit PowerPC, adds
-> the sPAPR TCE v2 mode of the legacy VFIO container to libvfio, and
-> tests its window and mapping handling. The existing Type1 and iommufd
-> modes remain supported, and variants that a host cannot use are skipped.
+[ Upstream commit 31d42d67c6eb66efc058069f426d69abb48ec0dd ]
 
-TBH, I don't see why we should bother with this.  SPAPR needs to move to
-IOMMUFD, legacy support will eventually be phased out, we can't even
-get SPAPR support for patches proposed on list[1][2].  I can't see any
-reason to add 2500 more lines of code for something we're already
-failing to maintain or advance.  Thanks,
+The GPIOD_FLAGS_BIT_NONEXCLUSIVE flag for gpiod_get() is deprecated. For
+actually shared GPIOs, it should be replaced by using the functionality
+provided by gpio-shared-proxy. The Freescale QUICC Engine GPIO driver
+uses it as a workaround to access the GPIO descriptor already requested
+by the caller of qe_pin_request() in order to access the private GPIO
+chip data.
 
-Alex
+As the existing comment itself states, the user already requested this
+GPIO and the only user in tree is the FHCI USB driver which does in fact
+request it, we can safely modify the function to take the *exclusive*
+GPIO descriptor as argument and stop using the deprecated flag.
 
-[1]https://lore.kernel.org/all/20261204102826.6541bfc6@shazbot.org/
-[2]https://lore.kernel.org/all/20261204101403.6ab8973b@shazbot.org/
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com
+Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+**Backport `31d42d67c6eb` to the checked-out v7.3.6 tree, retaining the
+existing null-chip check.** FHCI acquires three GPIO lines that it later
+drives during USB port reset. On this tree, QE’s second, nonexclusive
+lookup returns the same descriptors without acquiring another reference.
+QE then calls `gpiod_put()`, releasing FHCI’s reservations while the
+driver still uses them. Managed cleanup later puts each descriptor
+again. Passing the descriptors directly fixes that ownership error.
+[FHCI probe](/home/sasha/linux-cve/drivers/usb/host/fhci-hcd.c:624) ·
+[QE lookup and release](/home/sasha/linux-
+cve/drivers/soc/fsl/qe/gpio.c:224) · [gpiolib busy
+path](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:4863)
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `soc: fsl: qe`. Action `drop`. The stated
+intent is to remove `GPIOD_FLAGS_BIT_NONEXCLUSIVE` from QE pin lookup. |
+| 1.2 Tags | `Signed-off-by: Bartosz Golaszewski
+<bartosz.golaszewski@oss.qualcomm.com>` · `Acked-by: Greg Kroah-Hartman
+<gregkh@linuxfoundation.org>` · `Signed-off-by: Christophe Leroy (CS
+GROUP) <chleroy@kernel.org>` · [`Link:` original
+submission](https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-
+nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com). These are all four
+trailers. |
+| 1.3 Body | The author explains that FHCI already owns the GPIO and QE
+only needs the controller and pin offset. The message gives no affected
+version, runtime symptom, crash trace, or reproduction. |
+| 1.4 Hidden fix | The diff removes a `gpiod_put()` for which the busy-
+line lookup acquired no reference. That is a concrete lifetime fix
+independent of the flag’s deprecation. |
+
+### Phase 2 — Diff analysis
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/soc/fsl/qe/gpio.c` **+7/−22**,
+`drivers/usb/host/fhci-hcd.c` **+1/−1**, `include/soc/fsl/qe/qe.h`
+**+4/−2**. Total **+12/−25**. One exported helper, its sole in-tree
+caller, and its declaration and stub change together. |
+| 2.2 Hunks | In QE, `qe_pin_request()` takes a descriptor instead of an
+index, removes the second get/put pair, and derives the same chip-
+relative offset from the borrowed descriptor. In FHCI, the probe passes
+`fhci->gpiods[j]`. The header forward-declares `struct gpio_desc` and
+updates both signatures. The disabled-config stub still returns
+`-ENOSYS`. |
+| 2.3 Mechanism | An already-requested line makes
+`gpiod_request_commit()` return `-EBUSY`. `gpiod_request()` takes a
+GPIO-device reference only on success. The nonexclusive fallback returns
+the descriptor anyway. QE’s put clears the requested bit and drops the
+GPIO-device reference. FHCI’s registered devres action subsequently
+calls `gpiod_put()` again on teardown. [Request and free
+paths](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:2595) · [Managed
+release](/home/sasha/linux-cve/drivers/gpio/gpiolib-devres.c:22) |
+| 2.4 Quality and risk | Borrowing is correct for all three pins. One
+detail merits a backport adjustment. The original guard tests `gc`. The
+candidate tests `gdev`, then passes `gc` unchecked to
+`gpiochip_get_data()`, which dereferences it. Gpiolib can clear
+`gdev->chip` during provider removal. Retaining the `!gc` check
+preserves the existing `-ENODEV` path. Concurrent provider removal
+during FHCI probe was not established. [Chip
+accessor](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:337) ·
+[Dereference](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:1123) ·
+[Provider removal](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:1432) |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `66310b5a0fc1` introduced the nonexclusive lookup and
+immediate put. It first appeared in the v6.2 development cycle and is an
+ancestor of this HEAD. Blame attributes FHCI’s prior managed acquisition
+to `a4efdb8a423b`. |
+| 3.2 Introducing change | The candidate has no `Fixes:` trailer.
+Inspection of the blame-identified commit showed that it worked around
+an earlier exclusive second request that failed because FHCI had already
+reserved the pins. |
+| 3.3 File history | Recent local changes include QE GPIO interrupt
+support and `get_direction()`. Neither changes descriptor ownership. The
+upstream parent also has `5af2ccc8ec74`, a sparse-warning fix affecting
+saved registers. The candidate applies without it. |
+| 3.4 Author | `MAINTAINERS` lists Bartosz Golaszewski as a GPIO
+maintainer. His earlier QE changes include `52ccf19527fd` and
+`12702f0c3834`, both GPIO callback conversions. |
+| 3.5 Prerequisites | The descriptor array and both GPIO accessors are
+present locally. The change is standalone. No shared-proxy driver or
+prerequisite cherry-pick is needed. |
+
+### Phase 4 — Mailing-list research
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`-a` found one revision, v1. In the four-message thread, Christophe
+Leroy requested Greg Kroah-Hartman’s acknowledgment for the USB change,
+and Greg supplied it. The thread contains no objection, revision
+request, or stable nomination. [Original
+thread](https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-
+nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the QE, USB, and GPIO
+maintainers were addressed, along with linuxppc-dev, linux-arm-kernel,
+linux-kernel, linux-usb, and linux-gpio. Greg supplied the explicit
+acknowledgment. [Review exchange](https://lists.openwall.net/linux-
+kernel/2026/09/08/1398) |
+| 4.3 Bug report | The linked thread is the patch submission. It
+contains no field report, sanitizer finding, hardware test result, or
+count of affected users. |
+| 4.4 Series | The submission was one patch. The archived acknowledgment
+identifies it as `[1/1]`. [Archived
+discussion](https://patchew.org/linux/20260908-usb-fhci-drop-gpio-
+nonexclusive-v1-1-8e405dc67874%40oss.qualcomm.com/) |
+| 4.5 Stable history | Targeted searches did not establish a separate
+stable discussion. Direct stable-archive queries returned errors, so the
+existence of discussion elsewhere remains **unverified**. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The changed implementations are `qe_pin_request()` and
+`of_fhci_probe()`, plus the config-disabled inline stub for
+`qe_pin_request()`. |
+| 5.2 Callers | A tree-wide C/header symbol search found exactly one
+call to `qe_pin_request()`, in `of_fhci_probe()`. The platform driver
+registers that function as its probe callback. [Driver
+registration](/home/sasha/linux-cve/drivers/usb/host/fhci-hcd.c:779) |
+| 5.3 Callees | FHCI requests the descriptors with
+`devm_gpiod_get_index()`. QE allocates a `qe_pin`, obtains chip-private
+data, computes the offset, and verifies the controller’s firmware
+compatibility. `qe_pin_free()` frees only that wrapper. [QE
+helper](/home/sasha/linux-cve/drivers/soc/fsl/qe/gpio.c:205) · [Wrapper
+cleanup](/home/sasha/linux-cve/drivers/soc/fsl/qe/gpio.c:269) |
+| 5.4 Reachability | Platform probe reaches the faulty put before host
+registration. Later, the USB root-hub port-reset path drives those same
+three descriptors. The enum order and the MPC836x RDK device tree both
+identify them as USBOE, USBTP, and USBTN. [Pin
+ordering](/home/sasha/linux-cve/drivers/usb/host/fhci.h:223) · [Port
+reset](/home/sasha/linux-cve/drivers/usb/host/fhci-hub.c:127) · [Board
+wiring](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc836x_rdk.dts:231)
+|
+| 5.5 Similar patterns | The nearby Freescale SoC and USB host sources
+contain no second use of the flag. Gpiolib’s managed helper explicitly
+avoids registering duplicate release actions for repeated managed
+nonexclusive gets. QE uses an unmanaged second get, so that safeguard
+does not cover it. [Managed acquisition](/home/sasha/linux-
+cve/drivers/gpio/gpiolib-devres.c:94) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Checked-out tree | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile agrees. Both the second lookup and its
+matching source-level `gpiod_put()` are present in this checkout. |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed for all
+three files. The two QE hunks were offset by five lines. Both changed
+objects cross-compiled for 32-bit PowerPC from a temporary copy of this
+HEAD. The variant retaining the chip guard also compiled. |
+| 6.3 Equivalent fixes | Local source inspection and path-limited
+history found no equivalent ownership fix. The current `gpiod_free()`
+calls `gpio_device_put()` even when the requested bit was already clear,
+which makes the later managed put significant on this tree. [Local free
+implementation](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:2700) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The affected path is the Freescale
+QUICC Engine GPIO interface used by the FHCI USB host controller.
+`USB_FHCI_HCD` depends on PowerPC, `QE_GPIO`, and `QUICC_ENGINE`. [FHCI
+Kconfig](/home/sasha/linux-cve/drivers/usb/host/Kconfig:611) |
+| 7.2 Activity | The local QE history shows active maintenance,
+including GPIO direction and IRQ support and interrupt-controller fixes.
+Blame independently establishes that the ownership error predates those
+changes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of matching PowerPC boards with FHCI
+enabled. The MPC836x RDK is a concrete in-tree example. The optional
+speed and power GPIOs lie outside the three-pin loop. |
+| 8.2 Trigger | Every FHCI probe that reaches and completes the three QE
+pin requests releases all three reservations prematurely. No timing race
+or userspace action is required. A direct unprivileged probe trigger was
+not established. |
+| 8.3 Severity | **HIGH on affected systems.** FHCI continues using
+lines that gpiolib now considers available to another consumer. On
+unbind or a later probe failure, devres drops a GPIO-device reference
+again for each affected line. The ownership loss and reference imbalance
+follow directly from the code. A resulting crash on hardware is
+unverified. |
+| 8.4 Trade-off | High benefit for the affected driver and low in-tree
+backport risk with the guard retained. The exported helper’s argument
+type changes, so an external caller using the old index signature would
+need an update. The sole in-tree caller is updated in the same patch. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The decisive evidence is the unmatched reference release
+on the normal probe path, followed by continued use and managed cleanup.
+The fix applies cleanly, builds for the target architecture, and has the
+USB maintainer’s acknowledgment. The limitations are the exported
+signature change, the moved null check, and the absence of a verified
+hardware run.
+
+**9.2 Record:** The six stable criteria assess as follows. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
+
+| Criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS for the ownership fix with
+the chip guard retained.** The get/put accounting was traced and both
+variants were cross-compiled. Hardware behavior was not tested. |
+| 2. Fixes a real user-affecting bug | **PASS.** Probe releases three
+GPIOs the USB controller continues to drive. |
+| 3. Important issue | **PASS.** The checked-out tree loses exclusive
+ownership and drops excess GPIO-device references during cleanup. |
+| 4. Small and contained | **PASS.** 12 additions, 25 deletions, 89 hunk
+lines including context, across the helper, caller, and header. |
+| 5. No new feature or API | **PASS.** It changes an existing in-kernel
+function signature and adds no userspace interface or feature. |
+| 6. Applies locally | **PASS.** Clean apply check and successful
+PowerPC object builds. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+resource-ownership fix.
+
+**9.4 Record:** Backport the descriptor handoff to v7.3.6 and preserve
+the existing `-ENODEV` handling for a null GPIO chip.
+
+### Verification
+
+- **Phase 1.** Located the commit by exact subject and affected path on
+  `origin/master`. `git show` confirmed the body and all four trailers.
+- **Phase 2.** Inspected each diff hunk and `--numstat`. Read the local
+  request, busy-fallback, free, device-reference, chip-accessor, and
+  devres implementations.
+- **Phase 3.** Blamed all three affected files, inspected
+  `66310b5a0fc1`, and checked ancestry against v6.1, v6.2-rc1, v6.2, and
+  HEAD. Reviewed path-limited file, author, function, and later history.
+  Checked maintainer roles in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
+  recovered messages. Direct web and stable-archive queries failed or
+  returned no independently verifiable stable discussion. The recovered
+  mbox verified the original review.
+- **Phase 5.** Used `git grep` and direct source inspection because
+  semcode was unavailable. Checked the platform callback, GPIO and pin
+  enums, port-reset calls, board wiring, managed cleanup, and nearby
+  uses of the flag.
+- **Phase 6.** Checked the tag, Makefile, HEAD, ancestry, parent diff,
+  and clean patch application. After supplying missing build inputs in
+  the temporary source copy, built `gpio.o` and `fhci-hcd.o` with Clang
+  21 and `CONFIG_USB_FHCI_HCD=y`. `file` confirmed 32-bit big-endian
+  PowerPC objects, and `llvm-nm` confirmed the expected helper
+  references. Rebuilt with the chip guard restored. The checkout’s three
+  tracked files stayed clean.
+- **Phases 7–9.** Checked Kconfig and the last 20 QE subsystem commits.
+  Traced the probe, port-reset, failed-probe, and unbind paths. Compared
+  the verified scope and impact against the local stable rules. Hardware
+  outcomes, installed population, and a separate stable-list discussion
+  remain **unverified** and do not determine the decision.
+
+**YES**
+
+ drivers/soc/fsl/qe/gpio.c   | 29 +++++++----------------------
+ drivers/usb/host/fhci-hcd.c |  2 +-
+ include/soc/fsl/qe/qe.h     |  6 ++++--
+ 3 files changed, 12 insertions(+), 25 deletions(-)
+
+diff --git a/drivers/soc/fsl/qe/gpio.c b/drivers/soc/fsl/qe/gpio.c
+index 5cd59cfbf22fa..5a3a1d5df669b 100644
+--- a/drivers/soc/fsl/qe/gpio.c
++++ b/drivers/soc/fsl/qe/gpio.c
+@@ -196,18 +196,17 @@ struct qe_pin {
+ /**
+  * qe_pin_request - Request a QE pin
+  * @dev:	device to get the pin from
+- * @index:	index of the pin in the device tree
++ * @gpiod:	GPIO descriptor associated with this pin
+  * Context:	non-atomic
+  *
+  * This function return qe_pin so that you could use it with the rest of
+  * the QE Pin Multiplexing API.
+  */
+-struct qe_pin *qe_pin_request(struct device *dev, int index)
++struct qe_pin *qe_pin_request(struct device *dev, struct gpio_desc *gpiod)
+ {
++	struct gpio_device *gdev;
+ 	struct qe_pin *qe_pin;
+ 	struct gpio_chip *gc;
+-	struct gpio_desc *gpiod;
+-	int gpio_num;
+ 	int err;
+ 
+ 	qe_pin = kzalloc_obj(*qe_pin);
+@@ -216,34 +215,20 @@ struct qe_pin *qe_pin_request(struct device *dev, int index)
+ 		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+-	/*
+-	 * Request gpio as nonexclusive as it was likely reserved by the
+-	 * caller, and we are not planning on controlling it, we only need
+-	 * the descriptor to the to the gpio chip structure.
+-	 */
+-	gpiod = gpiod_get_index(dev, NULL, index,
+-			        GPIOD_ASIS | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
+-	err = PTR_ERR_OR_ZERO(gpiod);
+-	if (err)
+-		goto err0;
+-
+-	gc = gpiod_to_chip(gpiod);
+-	gpio_num = desc_to_gpio(gpiod);
+-	/* We no longer need this descriptor */
+-	gpiod_put(gpiod);
+-
+-	if (WARN_ON(!gc)) {
++	gdev = gpiod_to_gpio_device(gpiod);
++	if (WARN_ON(!gdev)) {
+ 		err = -ENODEV;
+ 		goto err0;
+ 	}
+ 
++	gc = gpio_device_get_chip(gdev);
+ 	qe_pin->controller = gpiochip_get_data(gc);
+ 	/*
+ 	 * FIXME: this gets the local offset on the gpio_chip so that the driver
+ 	 * can manipulate pin control settings through its custom API. The real
+ 	 * solution is to create a real pin control driver for this.
+ 	 */
+-	qe_pin->num = gpio_num - gc->base;
++	qe_pin->num = desc_to_gpio(gpiod) - gc->base;
+ 
+ 	if (!fwnode_device_is_compatible(gc->fwnode, "fsl,mpc8323-qe-pario-bank")) {
+ 		dev_dbg(dev, "%s: tried to get a non-qe pin\n", __func__);
+diff --git a/drivers/usb/host/fhci-hcd.c b/drivers/usb/host/fhci-hcd.c
+index 71e785f445a30..d572f0c1dffaf 100644
+--- a/drivers/usb/host/fhci-hcd.c
++++ b/drivers/usb/host/fhci-hcd.c
+@@ -643,7 +643,7 @@ static int of_fhci_probe(struct platform_device *ofdev)
+ 	}
+ 
+ 	for (j = 0; j < NUM_PINS; j++) {
+-		fhci->pins[j] = qe_pin_request(dev, j);
++		fhci->pins[j] = qe_pin_request(dev, fhci->gpiods[j]);
+ 		if (IS_ERR(fhci->pins[j])) {
+ 			ret = PTR_ERR(fhci->pins[j]);
+ 			dev_err(dev, "can't get pin %d: %d\n", j, ret);
+diff --git a/include/soc/fsl/qe/qe.h b/include/soc/fsl/qe/qe.h
+index 8f967d15e4797..7f0e4165c3b0c 100644
+--- a/include/soc/fsl/qe/qe.h
++++ b/include/soc/fsl/qe/qe.h
+@@ -24,6 +24,7 @@
+ #include <linux/types.h>
+ 
+ struct device;
++struct gpio_desc;
+ 
+ #define QE_NUM_OF_SNUM	256	/* There are 256 serial number in QE */
+ #define QE_NUM_OF_BRGS	16
+@@ -193,12 +194,13 @@ static inline int par_io_data_set(u8 port, u8 pin, u8 val) { return -ENOSYS; }
+  */
+ struct qe_pin;
+ #ifdef CONFIG_QE_GPIO
+-extern struct qe_pin *qe_pin_request(struct device *dev, int index);
++extern struct qe_pin *qe_pin_request(struct device *dev, struct gpio_desc *gpiod);
+ extern void qe_pin_free(struct qe_pin *qe_pin);
+ extern void qe_pin_set_gpio(struct qe_pin *qe_pin);
+ extern void qe_pin_set_dedicated(struct qe_pin *pin);
+ #else
+-static inline struct qe_pin *qe_pin_request(struct device *dev, int index)
++static inline struct qe_pin *
++qe_pin_request(struct device *dev, struct gpio_desc *gpiod)
+ {
+ 	return ERR_PTR(-ENOSYS);
+ }
+-- 
+2.53.0
+
 
