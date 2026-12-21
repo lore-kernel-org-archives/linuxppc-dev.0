@@ -2,59 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7F7607962D
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FEB6073522
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arA6ykHP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaOwzuli
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQ0H52Nkz3bjc;
-	Tue, 22 Dec 2026 04:16:31 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtQ2G1zNzz3c2H;
+	Tue, 22 Dec 2026 04:18:14 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873391;
-	cv=none; b=N50QxFdQKfVWgJ+q1NBunfamKB8I39uzzlyFvZ7V8LEpWz2d1iRwRFz/d+b6gExgqtbH8jw8pk9mtADZP6kR6H5gd5rfywRDv6C0rC6YEqloJ7/t0nt66+6W4dlXWuo6yQDRx87sm72Wlvfh5fW4uKT2DrGBdHxCl886/Sd0dayP8gh5/LBM8tmeIF3K6BB4V7YuBhEZ656GC6leDZijqzglrm+gBIwcHlrdrOgktfAdZNuDJnZ2CK8/KJb8TrM0/zH8/d93+awVrfVTrxqZePz8ucHFYxdCHeY0coiFquQT31QTzzU0nIKPIO1RJ7o/wHAMOvVx9Oxz27AeOC72Fg==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797873494;
+	cv=none; b=aMhXwWcPC7V7fSv1RzUMMLNvo8Q9JlGKmbprMCRqSxNrGrA5ARrlnb/XbEEDCW7ZCna5QF2/bMdXsm2f0yh//I+AuaVxVeQ8afSt8+LqugW1HeLwzIJrXoLMAxvRkZHQgVPsipo6W7Khpbyh3kRJS+7dcsgGWf67P679HI/9YO2neRGX9lcVWh+QJJrOJv1630GhX3q30QXfb7GLwBiTxZzT5JNA4WZ5XeiOj5mF0oBneC3eo/H+5XkSSM+wPmANRNFHgZS9P0QQMbapIRfgBBwSb/azl7e5FoHA7NEj4tgbQGPOK3F2OnoPev1vnRd+BgNM+U8DgS7n8rNDJKaLFw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797873391; c=relaxed/relaxed;
-	bh=deBA9UMRH4Ij8OSKzhk6MGlh3d0DBsR6+Ayr90cNjdo=;
+	t=1797873494; c=relaxed/relaxed;
+	bh=loaae28MOaCMH1lUs5I2nexj0EWlRP9qaIJJudz5uR8=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=HkFhz1Tul2N/fJr127QnlU2tFmgiPS8cr1gu78w0wg247/Jq0j4cB3oS+02erUDw2cF1SvhxxHZdZ3YG01PqccdwihCTnWPZiIMdgTxfMYB+NtHIBAu7lTLeY7ECrcOJzdPGdl2PgZrNcNhLB/sKubWEQnRu8Ss4AAzbhOdgyxyUyAX3Qk0BZ32APa7ZErkgGECkPXxhxEcuTg5yCPYEJ05mcmuuYilr/4/uE1FT/34g+FM/epNV4YzJ/GMRV06rydh2pl1ZVXIS+D+IMPiKRb+3lZVVOZ+mvvhJYgc1NKJY6Hh1849qcFHws9Yk0GkBrVHRoFV/Nvf0lUMGKfWMgA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arA6ykHP; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version:Content-Type; b=FD0UB/Kyp54dk5zHx3vgtwz/TTivD3cogZqGcMnhheH/XTkTT45Cmezkjf7Wp0uKiZjRTDQzvzUL4b5wV916XsSO+YIeg9DbWm2R1eK8PPWPfVKjaYqfeiU9k+YuUBVhKB3RBjlHmS+RMRD0saRsRJG9J20AHOqJZRygUpObwH4AuG3kDsmDvU0vQ8c3ypkdJCQOJigh15lJWIRxLtY8l9MYGY4IQnGybQYtZY62sYc8JLmWQdtT2uWhxnddw1d0+WoeGvgJyvVg8tTv+7kM65ljhqxiEFGY45noRISc7xY3iM1V93+ZY0nGobDDcc6OySLCFdN6JFTydRGueulfEQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaOwzuli; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arA6ykHP;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaOwzuli;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQ0G6cj7z3bcy
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:16:30 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtQ2F1c0Vz3c2G
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:18:13 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0319662235;
-	Mon, 21 Dec 2026 17:16:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7951F00AC4;
-	Mon, 21 Dec 2026 17:16:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4352E6224B;
+	Mon, 21 Dec 2026 17:18:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8FD91F000DA;
+	Mon, 21 Dec 2026 17:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873387;
-	bh=deBA9UMRH4Ij8OSKzhk6MGlh3d0DBsR6+Ayr90cNjdo=;
+	s=k20260515; t=1797873491;
+	bh=loaae28MOaCMH1lUs5I2nexj0EWlRP9qaIJJudz5uR8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=arA6ykHP8R3MqpPhkl5RkkhN1jeZ165kk+ARgPAUKe74ETiZEH+9jH94Pi3a9+Wiq
-	 Bdb9mFjelVJdWT7oSyEzcJEcmIYJ0Oxxasy63vNAokmcLOwLHbhxmgHH1yS8dkFPQF
-	 apVQi9lrykhr4Y1XsKTt4hrg39I3bbK4TqorT7C9orMVTuczX5NrLcRKMcMuKefqdn
-	 rdZR2Gg8TxYRtsrK/JDL4UFw4Om0Ho5d00ujoe3criNCp627fBprRalN6QhmXGhfVa
-	 9LeTRizOSE1Kr/OnoVJpOyYlfZO2IjbrUrBXtqZodc9IfaDDfzdn4y+UrK4gdV0BkP
-	 6zjydD77GaD0Q==
+	b=UaOwzuli/DZ/hJqeaY+DARW4LN1Fv1eIu2idLewfAU+cP8YGwblc2pead0Q6hjK7P
+	 RP7GGftqK/KFKCj/uOiZAfyItDouRP1cOJxLCixZlLu3anGsJuWncDQE0nQ1vT7KPx
+	 idb9lIbGZpmMNCjvhnRmvPzYN/Cu7YYLE9/aDynQmJZwm06avkaFnJLBerOzBjQOWF
+	 8b2RRPrGe5t0ku+q85Pw5cp/c5j1VTxde7qK09SnQ656cg6UT+kgbObAdJU3mm3sow
+	 p7Us8TDdSfgEiOB6Olb/r3uBcUFg9PFYOXKnqh4XON9l6aZWfoI3akPozufvI4NYvF
+	 l3JsVJ6ZYGg2Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+Cc: Shivang Upadhyay <shivangu@linux.ibm.com>,
+	Anushree Mathur <anushree.mathur@linux.vnet.ibm.com>,
+	Anushree Mathur <anushree.mathur@linux.ibm.com>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	benh@kernel.crashing.org,
+	mpe@ellerman.id.au,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] macintosh: ans-lcd: use get_user() for reading user bytes
-Date: Mon, 21 Dec 2026 11:50:19 -0500
-Message-ID: <20261221171316.1184659-104-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] powerpc/fadump: collect dump when CPU_STATE_DATA is less than reserved
+Date: Mon, 21 Dec 2026 11:51:13 -0500
+Message-ID: <20261221171316.1184659-158-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -83,207 +87,308 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Shivang Upadhyay <shivangu@linux.ibm.com>
 
-[ Upstream commit 7170bd79ca52afbe1e0258f3080401385a6b3c49 ]
+[ Upstream commit b3d75e2bc299a759de2fd11649c7ed275b1b2067 ]
 
-anslcd_write() checks the user buffer with access_ok() and then reads it
-one byte at a time with __get_user(), writing each byte to the LCD in
-between.  The ANSLCD_SENDCTRL ioctl does the same with the ioctl
-argument, but with no access_ok() at all, so on architectures where
-__get_user() does not check the address it will read from any address it
-is given.
+During Fadump in Qemu VM, when maxcpus value is set to more than current
+cpus, following failure is observed.
 
-Use get_user() in both places.  The ignored return values stay as they
-were: a fault still reads as zero, which ends the SENDCTRL loop.
+    [    0.045806] [      T1] rtas fadump: Dump taken by platform is
+        incomplete (0)
 
-This is part of getting rid of __get_user() and __put_user() entirely.
+This is because the CPU_STATE_DATA is allocated for maxcpus, while the
+data is only filled for current cpus. As per current implementation
+of Fadump, dumped_bytes and source_len for a region have to match,
+Which is failing for qemu's case, Even tough the dumped bytes are
+reported correctly for only the current cpus. After this /proc/vmcore
+generatition also fails.
 
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Allowing dumped_bytes to be lesser than or equal to allocated length, for
+CPU_STATE_DATA Fadump region.
+
+Reported-by: Anushree Mathur <anushree.mathur@linux.vnet.ibm.com>
+Closes: https://lore.kernel.org/all/5e66daf4-3f55-4044-94a5-4f50bb040849@linux.ibm.com/T/#u
+Tested-by: Anushree Mathur <anushree.mathur@linux.ibm.com>
+Reviewed-by: Sourabh Jain <sourabhjain@linux.ibm.com>
+Signed-off-by: Shivang Upadhyay <shivangu@linux.ibm.com>
+[Maddy: Fixed ppc -> powerpc in title]
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260928101646.415278-1-shivangu@linux.ibm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: macintosh: ans-lcd: use get_user() for reading user bytes
-(upstream 7170bd79ca52a)
+# Backport analysis: "powerpc/fadump: collect dump when CPU_STATE_DATA
+is less than reserved" (mainline `b3d75e2bc299a`)
 
-**Tree:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6).
+**Local tree:** v7.3.6. The commit is not in this tree, and it applies
+cleanly.
 
-### Phase 1: Commit message
-- **1.1** Subsystem `macintosh: ans-lcd:`. The verb is "use get_user()".
-  Despite the cleanup wording, it closes an unchecked user-pointer
-  dereference.
-- **1.2** Tags: the only tag is Linus's `Signed-off-by`. There is no
-  Reported-by, Tested-by, Reviewed-by, Link or Fixes tag.
-- **1.3** The message says `ANSLCD_SENDCTRL` reads its ioctl argument
-  with `__get_user()` and never calls `access_ok()`. On architectures
-  where `__get_user()` does not check the address, the kernel will read
-  any address it is given. The `write()` path already calls
-  `access_ok()`, so changing it is cleanup only. The message also says
-  it is "part of getting rid of `__get_user()` and `__put_user()`
-  entirely", which makes it one of a long series.
-- **1.4** Record: this is a hidden bug fix, a missing `access_ok()` on a
-  user-controlled pointer.
+**Recommendation: backport.** In a pseries guest started with `maxcpus`
+greater than the current CPU count, the capture kernel rejects the
+firmware dump, so no vmcore is produced. The fix is a 15-line change
+confined to one validation check, follows PAPR, and was reviewed and
+tested.
 
-### Phase 2: Diff
-- **2.1** One file, +3/−3, in `anslcd_write()` and `anslcd_ioctl()`. It
-  is a surgical change.
-- **2.2** `write`: `access_ok(buf, count)` is already checked, so
-  `get_user()` only repeats the range check and behaviour does not
-  change. `ioctl SENDCTRL`: before the patch, `arg` was dereferenced
-  byte by byte with no range check. After it, a non-user address fails
-  `access_ok()`, `ch` is set to 0 and the loop ends.
-- **2.3** Category: memory safety / missing `access_ok`. In this tree,
-  powerpc `__get_user()` (`arch/powerpc/include/asm/uaccess.h:327-339`)
-  does `barrier_nospec`, a KUAP open and the load, with no address
-  check. `get_user()` (`:344-351`) adds `access_ok()` and sets x=0 on
-  failure. So userspace can make the kernel load bytes from any kernel
-  address, including ioremapped MMIO, and write them to the LCD control
-  register.
-- **2.4** The fix is obviously correct. For valid user pointers
-  behaviour is identical. On a fault x is still 0 in both versions (I
-  checked `__get_user_size_allowed` at `:248-258`, which sets `x = 0` on
-  the fault label), so the "fault ends loop" behaviour is kept.
-  Regression risk is close to zero.
+## Phase 1: Commit message
 
-### Phase 3: Git history
-- **3.1** `git blame`: both `__get_user` sites date to `^1da177e4c3f41`
-  (the initial 2.6.12 import), so the bug is in every tree.
-- **3.2** There is no Fixes: tag. The buggy code predates git.
-- **3.3** The file has had only cosmetic changes since 2019
-  (`a486e512d1f3f`, `6ce6ae7c178b9`, `3775026a654c1`). No prerequisites.
-- **3.4** Linus wrote it as part of a large `__get_user`/`__put_user`
-  removal series. Neighbouring commits include `0c5db8acc6e99`
-  (nwflash), `8d1cec6c76705` (/dev/port), `198db29840c4c` (PCI/proc) and
-  `95a214f31a3b1` (vringh). Each commit stands alone.
-- **3.5** No dependencies. `git diff HEAD 7170bd79ca52a --
-  drivers/macintosh/ans-lcd.c` shows exactly the 3-line change, so the
-  file in this tree matches the commit's parent.
+- **1.1 Subject.** Subsystem `powerpc/fadump` (pseries RTAS). Verb
+  "collect dump when…", which means "stop rejecting valid dumps". It is
+  a bug fix.
+- **1.2 Tags.**
+  - Reported-by and Tested-by: Anushree Mathur (IBM).
+  - Reviewed-by: Sourabh Jain (fadump developer).
+  - Signed-off-by: Madhavan Srinivasan (powerpc maintainer).
+  - Closes: a lore bug report. Link: the v5 posting.
+  - No Fixes: tag and no Cc: stable, which is expected for this review.
+- **1.3 Body.**
+  - With `maxcpus > cpus`, firmware sizes the CPU_STATE_DATA region for
+    `maxcpus` but fills it only for present CPUs.
+  - The kernel requires `bytes_dumped == source_len`, prints "Dump taken
+    by platform is incomplete (0)", and vmcore generation fails.
+- **1.4 Hidden fix?** No. It is an open bug fix for validation that is
+  too strict.
 
-### Phase 4: Mailing list
-- **4.1–4.5** `b4 dig -c 7170bd79ca52a` failed with "Server returned an
-  error" on all three match methods. `lei q` for `s:"ans-lcd"
-  s:get_user` returned nothing. UNVERIFIED: I found no review discussion
-  and no stable nomination.
+## Phase 2: Diff
 
-### Phase 5: Semantics
-- **5.1–5.2** Both changed functions are file_operations of the
-  `/dev/anslcd` misc device (`anslcd_fops`).
-- **5.3** Callees: `out_8()` to the LCD MMIO registers, plus `udelay()`.
-- **5.4** The path is `ioctl(fd, ANSLCD_SENDCTRL, arg)` →
-  `anslcd_ioctl`, with no `capable()` check on that command. It is
-  reachable by anyone who can open `/dev/anslcd`. The miscdevice sets no
-  `.mode`, so the devtmpfs default of 0600 (root) applies, and no udev
-  rule here widens it.
-- **5.5** The sibling series commits fix the same pattern elsewhere.
+- **2.1 Scope.** One file, `arch/powerpc/platforms/pseries/rtas-
+  fadump.c` (+15/-3), one function, `rtas_fadump_process()`. A small
+  single-file fix.
+- **2.2 Behaviour change.**
+  - It now decodes `bytes_dumped` and `source_len` once.
+  - For CPU_STATE_DATA it accepts `bytes_dumped <= source_len`.
+  - HPTE and REAL_MODE regions still need an exact match.
+  - `bytes_dumped > source_len` is still rejected, now reported as
+    "corrupted".
+  - It adds a pr_debug line.
+  - The PARAM_AREA check is rewritten to use the decoded locals, with
+    the same meaning.
+- **2.3 Mechanism.** Logic fix: a size check that is too strict rejects
+  a valid, PAPR-conformant partial CPU-state dump.
+- **2.4 Quality.**
+  - The boolean `!(eq || (cpu && le))` is correct.
+  - The equality case behaves exactly as before.
+  - The consumer, `rtas_fadump_build_cpu_notes()`, walks only `num_cpus`
+    entries from the REGSAVE header and checks each CPUSTRT marker, so a
+    shorter region is parsed correctly.
+  - Regression risk is minimal. The code runs only in the capture kernel
+    after a crash.
 
-### Phase 6: This tree
-- **6.1** The buggy code is present unchanged in v7.3.6.
-- **6.2** The patch applies cleanly.
-- **6.3** No other fix for this is in the tree.
+## Phase 3: Git history
 
-### Phase 7: Subsystem
-- **7.1** This is a PERIPHERAL driver. `CONFIG_ANSLCD` depends on
-  `ADB_CUDA && PPC_PMAC` and serves the front-panel LCD of the Apple
-  Network Server. No powerpc defconfig enables it (grep returned no
-  matches).
-- **7.2** The driver is essentially dormant: its last real change was in
-  2019.
+- **3.1 Blame.** The check and the per-region loop come from
+  `78d5cc15fb7d1` ("add support for multiple boot memory regions", 2024,
+  v6.10-era). The equality requirement goes back to `f35120115b767`
+  (2019). The buggy code is present in this tree.
+- **3.2 Fixes: target.** None given.
+- **3.3 File history.** The newest local change is `b3580dd1c68ce` (RTAS
+  busy-wait timeout). This file is identical to the upstream parent of
+  the fix. It is a standalone patch, not part of a series.
+- **3.4 Author.** Shivang Upadhyay (IBM) is a fadump contributor;
+  another commit of theirs is `6ed8332639853` (kmsg_dump in the fadump
+  panic path), which is unrelated. The patch was merged by the powerpc
+  maintainer.
+- **3.5 Dependencies.** None. `git apply --check` succeeds on v7.3.6.
 
-### Phase 8: Impact and risk
-- **8.1** Only PowerMac/ANS hardware with this driver loaded is
-  affected, which is a tiny population.
-- **8.2** The trigger is a crafted `SENDCTRL` ioctl with a kernel or
-  MMIO address. Opening the device is root-only by default; an
-  unprivileged user can trigger it only if the node permissions were
-  widened.
-- **8.3** Failure mode: the kernel reads arbitrary kernel memory, which
-  can include MMIO reads with side effects, and sends it to the LCD
-  controller. The data does not come back to the caller. Severity is
-  LOW–MEDIUM, but it belongs to the security-relevant "missing
-  access_ok" class.
-- **8.4** Benefit is small. Risk is essentially none: 3 lines,
-  `get_user()` is a strict superset of `__get_user()` for valid
-  pointers, and fault semantics are unchanged.
+## Phase 4: Mailing list
 
-### Phase 9: Synthesis
-- **For:**
-  - It closes a real unchecked user-pointer dereference that has existed
-    since 2.6.12.
-  - The fix is trivially correct, applies cleanly and needs nothing
-    else.
-  - The stable trees routinely take missing-`access_ok` fixes.
-- **Against:**
-  - The hardware is obsolete and the device node is root-only by
-    default.
-  - The leaked bytes go to an LCD, not back to userspace.
-  - The commit comes from a cleanup series rather than a bug report.
-- **Unresolved:** no lore thread found (tooling error).
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS (a missing `access_ok()` on an ioctl
-     pointer).
-  3. Important: PASS, but marginal (security class, limited exposure).
-  4. Small and contained: PASS (3 lines).
-  5. No new features: PASS.
-  6. Applies here: PASS.
-- **Exception category:** none.
+- **4.1 History.**
+  - `b4 dig -a` finds v4 (2026-08-28) and v5 (2026-09-28); the merged
+    commit is v5.
+  - v1 was a QEMU patch padding placeholder CPU entries, posted on qemu-
+    devel. During review, Aditya Gupta pointed out that QEMU follows
+    PAPR and asked whether the fix belongs in the kernel.
+  - v2 moved the fix to the kernel.
+  - On v2, Sourabh Jain wrote: "as per PAPR, firmware only promises to
+    send CPU data of online CPUs, so it is OK to accept bytes dumped
+    less than the source_len for CPU_STATE_DATA." His other comments
+    were style points (checkpatch, a redundant variable).
+  - There were no NAKs.
+- **4.2 Reviewers.** Sourabh Jain reviewed it. linuxppc-dev, the powerpc
+  maintainers (mpe, npiggin, chleroy) and Maddy were on Cc. Maddy
+  applied it (b4-ty on 2026-10-14).
+- **4.3 Bug report.**
+  - Reported against a distro 6.12-based kernel running on QEMU pseries
+    with `-smp 8,maxcpus=64`.
+  - Symptom: "Dump taken by platform is incomplete (0)", followed by a
+    storm of OOPSes and a guest crash.
+  - The reporter retested with the fix and gave Tested-by.
+- **4.4 Series.** Single patch.
+- **4.5 Stable discussion.** Not checked: a direct lore web search
+  returned 403, and a `lei` query I tried found nothing.
 
-A user-controlled pointer the kernel dereferences without `access_ok()`
-is a security-class bug. The fix cannot regress correct users, so even
-with the narrow exposure, backporting it does no harm and is worth
-doing.
+## Phase 5: Code semantics
 
-### Verification
-- [Phase 1] Read the full commit message via `git show 7170bd79ca52a`:
-  one SoB, no other tags.
-- [Phase 2] Read powerpc `__get_user` and `get_user` in this tree:
-  `__get_user` has no address check, `get_user` calls `access_ok()` and
-  sets x=0 on failure, and `__get_user_size_allowed` sets x=0 on a
-  fault.
-- [Phase 3] `git blame`: both lines come from `^1da177e4c3f41`. File
-  history shows no prerequisites. The series context comes from `git log
-  --author=torvalds` around the commit.
-- [Phase 4] `b4 dig` and `lei q` failed or returned nothing. UNVERIFIED.
-- [Phase 5] Read the driver: `SENDCTRL` has no `capable()` check, the
-  miscdevice has no `.mode`, and no udev rule mentions anslcd.
-- [Phase 6] `git describe` gives v7.3.6. `git diff HEAD 7170bd79ca52a`
-  on the file shows only this commit's change, so it applies cleanly.
-- [Phase 7] Kconfig: `depends on ADB_CUDA && PPC_PMAC`. Not set in any
-  powerpc defconfig.
+- **5.1–5.3 Call path.**
+  - `rtas_fadump_process()` is called only through
+    `fw_dump.ops->fadump_process`.
+  - That is called from `fadump_process()` in
+    `arch/powerpc/kernel/fadump.c`, early in capture-kernel boot, when
+    `dump_active` is set.
+  - On failure it jumps to `err_out`, which calls
+    `fadump_invalidate_release_mem()`: the elfcorehdr is dropped, the
+    preserved memory is released, and `/proc/vmcore` is never exported.
+- **5.4 Reachability.** Any pseries LPAR or KVM guest using fadump whose
+  firmware dumps fewer CPUs than it reserved space for. With QEMU, that
+  means any guest with `maxcpus > cpus`, which is common with libvirt
+  CPU-hotplug setups. It is not triggered by unprivileged users; it
+  happens after any kernel crash.
+- **5.5 Similar patterns.** The PARAM_AREA case still uses an exact
+  match, which is fine there.
+
+## Phase 6: Local tree
+
+- **6.1** The buggy check sits at `arch/powerpc/platforms/pseries/rtas-
+  fadump.c:472` and is identical to the upstream pre-image.
+- **6.2** The patch applies cleanly; the file has no divergence from
+  upstream.
+- **6.3** No earlier or alternative fix is present.
+
+## Phase 7: Subsystem
+
+- **7.1** powerpc pseries firmware-assisted dump: platform-specific, but
+  it is the main crash-dump mechanism on IBM Power.
+- **7.2** The subsystem is mature and moderately active.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** pseries users (KVM guests and possibly
+  PowerVM) with fadump enabled and fewer online CPUs than the firmware
+  reserved for.
+- **8.2 Trigger.** Deterministic: every fadump capture in that
+  configuration.
+- **8.3 Severity.**
+  - The crash dump is lost: no vmcore, so post-mortem analysis of
+    production crashes is impossible.
+  - The reporter also saw a cascade of OOPSes in the capture kernel. I
+    did not establish that they are caused by the failed-processing
+    path, so they do not drive this decision.
+- **8.4 Benefit vs risk.** Medium-high benefit: the crash-dump feature
+  becomes usable again. Very low risk: a few lines, only the capture-
+  kernel path, exact-match behaviour unchanged.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a real, reported, reproducible failure, and the reporter tested
+  the fix.
+- Reviewed by a fadump developer and merged by the powerpc maintainer.
+- PAPR only guarantees data for online CPUs, so the old check was wrong.
+- The fix is small, clean, and self-contained.
+- The bug is in this tree, and the reporter hit it on a distro
+  6.12-based kernel.
+
+**Against backporting:**
+- Platform-specific.
+- The most visible trigger is QEMU's pseries fadump, which is fairly
+  recent.
+
+**Unresolved:**
+- Whether PowerVM ever reports a short CPU_STATE_DATA.
+- What causes the OOPS cascade.
+- Whether stable has discussed this before.
+
+**Stable rules checklist:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (Tested-by, logic checked) |
+| 2. Fixes a real bug | PASS |
+| 3. Important issue | PASS (lost crash dump, MEDIUM-HIGH) |
+| 4. Small and contained | PASS (+15/-3, one function) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (clean) |
+
+**Exception category:** Not strictly one. In practice it works like a
+firmware-compatibility workaround.
+
+## Verification
+
+- [Phase 1] Read the full commit message of `b3d75e2bc299a` on
+  `origin/master`; all tags confirmed as listed.
+- [Phase 2] Read the local `rtas_fadump_process()` and
+  `rtas_fadump_build_cpu_notes()`: the notes builder loops over
+  `num_cpus` from the header and checks CPUSTRT for each.
+- [Phase 2] `cpu_state_data_size` comes from the firmware's
+  `ibm,configure-kernel-dump-sizes` (`rtas_fadump_dt_scan`), confirming
+  source_len is set by the firmware.
+- [Phase 3] `git blame`: lines 460–483 come from `78d5cc15fb7d1` (2024),
+  the comment from `f35120115b767` (2019).
+- [Phase 3] `git merge-base --is-ancestor`: the commit is NOT in HEAD.
+  `git describe --contains` places it in mainline after 7.3.
+- [Phase 3] `git diff b3d75e2bc299a~1 HEAD -- rtas-fadump.c/.h`: empty,
+  so the file is identical. `git apply --check`: applies cleanly.
+- [Phase 4] `b4 dig -a`: v4 and v5 found. The v5 mbox has only the patch
+  and the maintainer's b4-ty, with no objections.
+- [Phase 4] Read the v1/v2 QEMU threads and the v2 kernel thread
+  (Aditya's PAPR argument, Sourabh's review); confirmed there were no
+  NAKs.
+- [Phase 4] Read the original bug report: distro 6.12 kernel, QEMU `-smp
+  8,maxcpus=64`, the "incomplete (0)" error, and the OOPS traces.
+- [Phase 5] `arch/powerpc/kernel/fadump.c`: `fadump_process()` jumps to
+  `err_out` and calls `fadump_invalidate_release_mem()`.
+  `elfcorehdr_addr` is never set, so there is no vmcore.
+- [Phase 6] `git describe HEAD` = v7.3.6; the buggy check is at line
+  472.
+- UNVERIFIED: the root cause of the OOPS cascade seen in the report.
+- UNVERIFIED: whether PowerVM firmware triggers the same mismatch.
+- UNVERIFIED: stable-list history (lore web search returned 403; the
+  `lei` query found nothing).
+- UNVERIFIED: no ppc64 build was run locally. The file is identical to
+  upstream, so the upstream build applies.
 
 **YES**
 
- drivers/macintosh/ans-lcd.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/powerpc/platforms/pseries/rtas-fadump.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/macintosh/ans-lcd.c b/drivers/macintosh/ans-lcd.c
-index fa904b24a600a..673ff672af8ae 100644
---- a/drivers/macintosh/ans-lcd.c
-+++ b/drivers/macintosh/ans-lcd.c
-@@ -71,7 +71,7 @@ anslcd_write( struct file * file, const char __user * buf,
- 	for ( i = *ppos; count > 0; ++i, ++p, --count ) 
- 	{
- 		char c;
--		__get_user(c, p);
-+		get_user(c, p);
- 		anslcd_write_byte_data( c );
- 	}
- 	mutex_unlock(&anslcd_mutex);
-@@ -102,10 +102,10 @@ anslcd_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 		break;
- 	case ANSLCD_SENDCTRL:
- 		temp = (char __user *) arg;
--		__get_user(ch, temp);
-+		get_user(ch, temp);
- 		for (; ch; temp++) { /* FIXME: This is ugly, but should work, as a \0 byte is not a valid command code */
- 			anslcd_write_byte_ctrl ( ch );
--			__get_user(ch, temp);
-+			get_user(ch, temp);
- 		}
- 		break;
- 	case ANSLCD_SETSHORTDELAY:
+diff --git a/arch/powerpc/platforms/pseries/rtas-fadump.c b/arch/powerpc/platforms/pseries/rtas-fadump.c
+index 3bb4ac2ab6cc3..9b9e09f3d9000 100644
+--- a/arch/powerpc/platforms/pseries/rtas-fadump.c
++++ b/arch/powerpc/platforms/pseries/rtas-fadump.c
+@@ -459,6 +459,8 @@ static int __init rtas_fadump_process(struct fw_dump *fadump_conf)
+ 	/* Check if the dump data is valid. */
+ 	for (int i = 0; i < be16_to_cpu(fdm_active->header.dump_num_sections); i++) {
+ 		int type = be16_to_cpu(fdm_active->rgn[i].source_data_type);
++		uint64_t bytes_dumped = be64_to_cpu(fdm_active->rgn[i].bytes_dumped);
++		uint64_t source_len = be64_to_cpu(fdm_active->rgn[i].source_len);
+ 		int rc = 0;
+ 
+ 		switch (type) {
+@@ -469,10 +471,20 @@ static int __init rtas_fadump_process(struct fw_dump *fadump_conf)
+ 				pr_err("Dump taken by platform is not valid (%d)\n", i);
+ 				rc = -EINVAL;
+ 			}
+-			if (fdm_active->rgn[i].bytes_dumped != fdm_active->rgn[i].source_len) {
+-				pr_err("Dump taken by platform is incomplete (%d)\n", i);
++
++			/*
++			 * Make sure that dump is collected for entire region.
++			 * CPU_STATE_DATA region is allowed to dump less than allocated space.
++			 */
++			if (!(bytes_dumped == source_len ||
++			(type == RTAS_FADUMP_CPU_STATE_DATA && bytes_dumped <= source_len))) {
++				pr_err("Dump taken by platform is %s (%d)\n",
++					(bytes_dumped < source_len ? "incomplete" : "corrupted"), i);
++				pr_debug("type -> %d, bytes_dumped -> %llx, source_len -> %llx\n",
++					 type, bytes_dumped, source_len);
+ 				rc = -EINVAL;
+ 			}
++
+ 			if (rc) {
+ 				pr_warn("Region type: %u src addr: 0x%llx dest addr: 0x%llx\n",
+ 					be16_to_cpu(fdm_active->rgn[i].source_data_type),
+@@ -482,7 +494,7 @@ static int __init rtas_fadump_process(struct fw_dump *fadump_conf)
+ 			}
+ 			break;
+ 		case RTAS_FADUMP_PARAM_AREA:
+-			if (fdm_active->rgn[i].bytes_dumped != fdm_active->rgn[i].source_len ||
++			if (bytes_dumped != source_len ||
+ 			    fdm_active->rgn[i].error_flags != 0) {
+ 				pr_warn("Failed to process additional parameters! Proceeding anyway..\n");
+ 				fadump_conf->param_area = 0;
 -- 
 2.53.0
 
