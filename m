@@ -2,99 +2,53 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5CF606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:55:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE007606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 21 Dec 2026 13:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hXu6BuFb
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=O8DfsTG3
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtJBs3wbDz2xHX;
-	Mon, 21 Dec 2026 23:55:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1229"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797857717;
-	cv=none; b=Jy767TSNzgNxZIRqvka7Gu48LgXrF03YzjEwrBeT4yb2cnczV0p8o4tcn3WAlhfjpYn2bH0AEt1hV0rNg/TH5bvf8siRuS05/9JvF+KGWhVqlYArhpkAax9kqj/IL7f+MMKCe4OYsX5I7g8RuMkh2mTRopmHsal9FLx+IZUpT+oNQr2/D0DIfrBAQTWBplnwg7elFtRGl3doBTenELgWVqEN/RlK6AAXTvyjgBWRaAjw8vRTIx5WAUNJc4tHRtPNxObpkgjOdp8rgdwh1ts2X39htQxzoVmc0WQFiu/Y6hRBGzzekXZBYpdNkY7Z68wwCtvTreWJgE578F2rqW/qPA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtJSR3VBRz2ySk;
+	Tue, 22 Dec 2026 00:07:03 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:67c:2050:0:465::102"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797858423;
+	cv=none; b=hj5Um9Cw5ws3Vknmboq36uO8Bl+2Gsd/aTGIcwZBS2INLZHS/IOMjx7/AYrx4Ech8zG/6q0uZaDJXTvedqk1xoMKs4Z/gU811ZTIJ5MkZmBqEq2h2kQemNJN2cn67NvQhEHBhtAy4u1+bYdp0hHKeft1FvXjQVZclKFXWzfIhlz0NFImO4giZyre1oEKKWd4zYqL6I9Bz9S/g2uF6u53r0lNCQS7TfqNlYIDVfX6dItEHrZ6eIJv2vAAqUhw/Lglt2d09oLT4MVf1ZIZSbojXRGFip678t0X/wUbLxIeO6smOSDd9f3pxDP183xYmCMAjZqHnN/PB4XIX4Li7QP1fw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797857717; c=relaxed/relaxed;
-	bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version; b=RoHNfdpMsSDHLpoyYfZhf1vrEroA09sflDMje3ddmgEUwvPUtmkdjtsIrfHhwkbZlm5SqIFTLUfCdfF8+IMVSU/5/8bP1hcWMAUhENO8zgwaenJa7Zr9bClEX7nxT6MpjKDYU4e1HIarheKqB0hlBGCiTybAW23uoOchV2Tk3LqffMq5NSS1evO1NzgQGwS3cHVB0Mhb5QB80GWBcpKTXrJCWTjpfzTozjwxJIDphbXvKQ8/5kqQRLj1RxBy30NoH8AYDimqDOySeNofAiRGNx2cVVJTksJpXtUc1uzr7llmekVwUssSiGfbdMlv3saSv8dLueut0bPMvw97FqKnkQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hXu6BuFb; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797858423; c=relaxed/relaxed;
+	bh=ZmHE2xOlP/oUE1IVTW8ru1CH2qy6s38DW9Ge+OC9Esw=;
+	h=Content-Type:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To; b=OB2cc+h5C5b5Z6TFeKgUr/ivngW2mR6wUN0I2R7niq3MT8weQSDf2paLNOQg2bOdxqI1Nliy0HykqI7n9KbnUTc1smzGO4xfSfb9Mf8E01sYrSNbbhNPXpEXodEbDM0nQW9aLKfqIEnTstM/RWeAZT5c33TB/d2V+hQaRQjpX7c7osubAcL33T0RS8iwSB9kEojUHeFKbb0vQYGSetiGV7igSSPUNAnqYRthRTgiXz5srOTE8IZFxliC2HwMDCK6lTYnOrkaebA+FNGWNZC9wIIDQW5QbWaAv5/W0QJc8XyTlnmQwyCg4X0mzUHwlO3S8L2rciOMUResrMDiNU+nug==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org; dkim=pass (2048-bit key; secure) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=O8DfsTG3; dkim-atps=neutral; spf=pass (client-ip=2001:67c:2050:0:465::102; helo=mout-p-102.mailbox.org; envelope-from=erhard_f@mailbox.org; receiver=lists.ozlabs.org) smtp.mailfrom=mailbox.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hXu6BuFb;
+	dkim=pass (2048-bit key; secure) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=O8DfsTG3;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1229.google.com (mail-dl1-x1229.google.com [IPv6:2607:f8b0:4864:20::1229])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=mailbox.org (client-ip=2001:67c:2050:0:465::102; helo=mout-p-102.mailbox.org; envelope-from=erhard_f@mailbox.org; receiver=lists.ozlabs.org)
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [IPv6:2001:67c:2050:0:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bit raw public key) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtJBr0SFyz2yST
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 23:55:15 +1100 (AEDT)
-Received: by mail-dl1-x1229.google.com with SMTP id a92af1059eb24-1c00498b961so4517499c88.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 04:55:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797857713; x=1798462513; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
-        b=hXu6BuFb7CwZx8+dm8f2iW/ZJYFJ6ojU2J2Q52VarjaLZexXDi0l2cwtL9xDP7Slro
-         ocE3mSIka2ENpxLS1/t2wkpGQRIksWhOyUBJcuJbQ634X6sQP4hiLDP7ggChnm4hU9PI
-         AOj4v8eFEePo1UMtppB/A2NtHQ2xEts/gWaqm/VOnkvxidxx6HbVcqRNSkX73UAtEQij
-         aHPEgateCtDK4YG1GAappiCnl/r8gSTpwfOhNb8OVEze+MQaEuUD4c0fqe/mwBU2dwWv
-         CODhr3LN0zlkFPQqBMQ83l0DpCJsJDA4ijRiuGSDjR0qFQjPFy/nDFEsq6YOEnEn1AJI
-         xskw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797857713; x=1798462513;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
-        b=J4oZS3gkISsDdJY4Jt63xriOmAfGhEOHbq31bRHDi2HoOflDgjn51uHhzR6BEDKVhE
-         AGFjn401O+oQbOyPWkEgCYB7caJ4SrjD1Hwurk5Hu3/ZBJHtLpeTIx6aogbE16X2Ka7Z
-         QEAnBFrPlB31WMOvI8bG0c5pp2onEO4XnA9Njs9kEHzMV4Op7AW4aeD/sRjyelLED+61
-         jnWObsGlCRq5ysVHQk1hKWJ8XkuhTzmUJkTwB7s3kqXk4skk9ksXRAcNeQtVobn+3u2S
-         LaRN4KpgvXbmEftYxTNiUtCFeE+P3fyq0q09m8N7qMvIwEYtvyPQE/U+rPu3DxpeYhhS
-         Cs0A==
-X-Forwarded-Encrypted: i=1; AL+hErHEZ4jAaWelkG2sg3X73G3ABAg6n7GG369egN2R3W8QoImzFFgdBrDlBUuEAs/LqPQcDj5c2svpiEPJ55w=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEJe186kg6sINKbuJVo8W91wrt2mlDA1UOKWhLOR+J6sQAFEO+V
-	Fl5oxVjqoDpmbgDk526mp4pcYTzNHWOiz33nidermAnPbwYdM7bMaBiA
-X-Gm-Gg: AZFdTZeywm2kB9EHe/KGZ9vTUJQrm4b+cr/b/uRKYWgAT/Y8jDDrs6CsAQot+FQKf9c
-	TXKc+KiynRZGIZjovs//bXkA0P57niNE39r8npH6K+bX5tOJ1Cl0+nxutnSM7wgllICM6Koizp5
-	RhvFXYrUCq1wCOzOqcJqLTzo7qZUhGTYaWmAbIU7RYLzpF7s2j+6ln4OL0PDjUebrQChsFvtOMu
-	pu3NfMKEhXuzw3c771xJG6Gv48Cfr+YmRZSibauSOHuuftVV7C4BMhIFAUubu5C6UulVPtoUs3R
-	xAHXIxDktkplDsiJEithNRm/usesptgXFFRyIO+wr7shwtVjWkPlp8Yl2QNOc7lLgvom5prHBEQ
-	gE7y3qWeONYlRdnYBtsrDuu55fnbUlC1D0CWVfmx9TOZ+tQF9UKinJAKu+c24rUs4f3X/+P5lO8
-	1Ou1PDU17av2QGwmmNbw9EuDtrxkyskzmlH2Mh8AN9/4ZeAN6mofexauYOOxEh5rOQoXGYXas4g
-	+zIW+hHlpSYLAbJ+fGBFbJnvfafPxGcE9kXULEhi+uWc1l8ZUSfBLRiI6ObvhVq26M0GLlMymzw
-	gFE6yq2m+MpPqN00S1ev8T2QtUKXsaVL//JTBEO15IrpNWKEvOy3+kMdDE5++oDzMHqfcrBmZLw
-	Y2Z6g2nj/mYS56q6d0nA+jCcB7V+WF/M9LL7/Q/XKEUI=
-X-Received: by 2002:a05:7300:220b:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-38a9cf769fcmr10430089eec.12.1797857712802;
-        Mon, 21 Dec 2026 04:55:12 -0800 (PST)
-Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([49.207.201.152])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm24271304eec.28.2026.12.21.04.55.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:55:12 -0800 (PST)
-From: "Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>
-To: maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	mkchauras@gmail.com,
-	msuchanek@suse.de,
-	atrajeev@linux.ibm.com,
-	renzo@cs.unibo.it,
-	agordeev@linux.ibm.com,
-	bwiedemann@suse.de,
-	mchauras@linux.ibm.com,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH V3] powerpc: Support for generic TIF bits
-Date: Mon, 21 Dec 2026 18:25:02 +0530
-Message-ID: <20261221125502.609880-1-mkchauras@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtJSP3xXPz2ySN
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 00:07:00 +1100 (AEDT)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jtJS95yLtzKmLg;
+	Mon, 21 Dec 2026 14:06:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797858409;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZmHE2xOlP/oUE1IVTW8ru1CH2qy6s38DW9Ge+OC9Esw=;
+	b=O8DfsTG3EbG637i/McOOAfYJnSg8GTY3gwWlnSq5MuPqhyBSGbkMdCsBfDNtj52o+fgHQr
+	oR8yokg1F0rx9wGn6ihszYLKjEPZaQne+OklO5s50aTkJVWV9ywLpKqZQWevDxAGrTTBX8
+	rLoGzXGYprdDpIyIHIrbZM0YtLZNWqgatc7PnUHDp04/mYRp0IlVSRSgQ1BVidKw6iiFLo
+	fvZtAt3TKt4IqNl2Fi9z1VDvJcNLABb+noE1/PslSzBxD8HMaxUrV6xCP9mrE3MWaB+gpP
+	AhJqzg5senZf/ZxGsBcRW/KHlduEZ5tRnP7xEPamdZLjCsIQkahLdmgwrsmqaA==
+Content-Type: multipart/mixed; boundary="------------4i2aKPl0I7250qvRHG276CW5"
+Message-ID: <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
+Date: Mon, 21 Dec 2026 14:06:43 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -108,172 +62,270 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>, Matt Turner
+ <mattst88@gmail.com>, Christian Zigotzky <chzigotzky@xenosoft.de>,
+ Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+ Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+ chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org,
+ dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev,
+ mingo@kernel.org, peterz@infradead.org, tglx@kernel.org,
+ sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+ kprateek.nayak@amd.com, srikar@linux.ibm.com, tim.c.chen@linux.intel.com,
+ yu.c.chen@intel.com, ritesh.list@gmail.com, jhladky@redhat.com,
+ blum@kernel.org, venkat88@linux.ibm.com, samir@linux.ibm.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+ <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+ <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
+ <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
+Content-Language: en-US, de-DE
+From: Erhard Furtner <erhard_f@mailbox.org>
+In-Reply-To: <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
+X-MBO-RS-META: 34ws7p4dt1zqjed6yyd1br3k47gxw5ox
+X-MBO-RS-ID: f14964a603b4c28ebc7
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-powerpc already uses GENERIC_ENTRY for the irq entry/exit path.  That
-means the generic entry code handles all the arch-independent
-thread_info flags (TIF_SIGPENDING, TIF_NOTIFY_RESUME, TIF_NOTIFY_SIGNAL,
-TIF_NEED_RESCHED, TIF_NEED_RESCHED_LAZY, TIF_UPROBE, TIF_PATCH_PENDING,
-TIF_MEMDIE, TIF_RSEQ, TIF_HRTIMER_REARM, TIF_USER_RETURN_NOTIFY) on
-behalf of the arch.  The only remaining blocker was that powerpc defined
-its own bit numbers for those flags, which conflicted with the layout
-required by the common header include/asm-generic/thread_info_tif.h.
+This is a multi-part message in MIME format.
+--------------4i2aKPl0I7250qvRHG276CW5
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-This patch selects HAVE_GENERIC_TIF_BITS and switches powerpc's
-thread_info.h over to include <asm-generic/thread_info_tif.h> for the
-arch-independent bits, using HAVE_TIF_NEED_RESCHED_LAZY to opt in to
-the lazy-preemption flag.  The powerpc-private bits (TIF_RESTORE_TM,
-TIF_SINGLESTEP, TIF_RESTOREALL, TIF_NOERROR, TIF_EMULATE_STACK_STORE,
-TIF_ELF2ABI, TIF_POLLING_NRFLAG, TIF_32BIT, TIF_SYSCALL_RET) are
-renumbered to start at bit 16, which is the reserved range for arch use.
+On 12/21/26 06:27, Shrikanth Hegde wrote:
+> Hi Erhard. Thanks for testing.
 
-Enabling HAVE_GENERIC_TIF_BITS unlocks the following features that were
-previously unavailable on powerpc because their Kconfig dependencies
-could not be satisfied:
+Now tested also on my Talos II (Gentoo Linux, ppc64):
 
-  1. RSEQ_SLICE_EXTENSION (CONFIG_RSEQ_SLICE_EXTENSION)
-     Allows userspace to register an RSEQ critical section and request
-     a limited time-slice extension when the task is about to be
-     preempted.  The kernel grants the extension (via the RSEQ shared
-     data ABI) so the critical section can complete, avoiding the
-     thundering-herd problem where many threads spin on the same
-     lock/resource after a preemption.  This feature requires a
-     dedicated TIF_RSEQ bit, which only exists when HAVE_GENERIC_TIF_BITS
-     is set.  Depends on: RSEQ && HIGH_RES_TIMERS && GENERIC_ENTRY &&
-     HAVE_GENERIC_TIF_BITS.
+  # lscpu
+Architecture:                ppc64
+   CPU op-mode(s):            32-bit, 64-bit
+   Byte Order:                Big Endian
+CPU(s):                      128
+   On-line CPU(s) list:       0-127
+Model name:                  POWER9, altivec supported
+   Model:                     2.2 (pvr 004e 1202)
+   Thread(s) per core:        4
+   Core(s) per socket:        16
+   Socket(s):                 2
+   Frequency boost:           disabled
+   CPU(s) scaling MHz:        87%
+   CPU max MHz:               2503.0000
+   CPU min MHz:               2154.0000
+Caches (sum of all):
+   L1d:                       1 MiB (32 instances)
+   L1i:                       1 MiB (32 instances)
+   L2:                        8 MiB (16 instances)
+   L3:                        160 MiB (16 instances)
+NUMA:
+   NUMA node(s):              2
+   NUMA node0 CPU(s):         0-63
+   NUMA node8 CPU(s):         64-127
 
-  2. HRTIMER_REARM_DEFERRED (CONFIG_HRTIMER_REARM_DEFERRED)
-     Defers re-arming of the hrtimer interrupt to the return-to-user
-     path, using the dedicated TIF_HRTIMER_REARM bit.  This avoids
-     redundant hrtimer_interrupt() invocations within the same tick
-     period and reduces latency jitter for high-resolution timer users
-     (e.g., PREEMPT_RT workloads, audio, real-time tasks).  Depends on:
-     GENERIC_ENTRY && HAVE_GENERIC_TIF_BITS && HIGH_RES_TIMERS &&
-     SCHED_HRTICK.
+Most of the scripts tests were fine, but lscpu-extended.txt differed to 
+a greater extent, so I thought better to report it.
 
-  3. Dedicated TIF_RSEQ flag (fast-path RSEQ handling)
-     Without HAVE_GENERIC_TIF_BITS, TIF_RSEQ falls back to aliasing
-     TIF_NOTIFY_RESUME, forcing the generic entry slow-path to run on
-     every return-to-user for all RSEQ-registered threads.  With the
-     dedicated bit, the fast path can skip RSEQ work unless the flag
-     is actually set, reducing overhead in the common case.
+Both lscpu-extended.txt attached.
 
-  4. TIF_USER_RETURN_NOTIFY
-     The generic bit for the user-return-notifier subsystem
-     (kernel/user-return-notifier.c).  Used by KVM on x86 to lazily
-     restore guest MSRs; having the generic bit available means future
-     powerpc KVM work can use the same infrastructure.
+> Script was written for powerVM. It may need more modification for
+> PowerNV. As jirka mentioned ways_of_associativity might be populated
+> as 0 in addition.
 
-The arch-specific bits that do not exist in the generic header retain
-their private numbering in the powerpc-reserved range (bits 16+), so
-no existing powerpc functionality is affected.
+As on this machine:
 
-Tested on powerpc (POWER11 pSeries CONFIG_RSEQ=y +
-CONFIG_RSEQ_SLICE_EXTENSION=y + CONFIG_HRTIMER_REARM_DEFERRED=y):
+[...]
+@@ -3576,9 +3830,11 @@
+  127	index2	shared_cpu_map	ff000000,00000000,00000000,00000000
+  127	index2	size	512K
+  127	index2	type	Unified
++127	index2	ways_of_associativity	0
+  127	index3	level	3
+  127	index3	number_of_sets	8
+  127	index3	shared_cpu_list	120-127
+  127	index3	shared_cpu_map	ff000000,00000000,00000000,00000000
+  127	index3	size	10240K
+  127	index3	type	Unified
++127	index3	ways_of_associativity	0
+cache sysfs values excluding id and uevent: FAILED
 
-  * tools/testing/selftests/rseq/ -- all tests pass (basic_test,
-    param_test, basic_percpu_ops_test, syscall_errors_test,
-    slice_test via run_timeslice_test.sh)
-  * tools/testing/selftests/timers/hrtimer-rearm.sh -- deferred=1
-    events observed; no new dmesg warnings
-  * Boot and basic workload testing shows no regression
 
-Signed-off-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
----
-This patch is applicabe on powerpc/next-test
+Happy Holidays!
+Erhard
+--------------4i2aKPl0I7250qvRHG276CW5
+Content-Type: text/plain; charset=UTF-8; name="lscpu-extended_before.txt"
+Content-Disposition: attachment; filename="lscpu-extended_before.txt"
+Content-Transfer-Encoding: base64
 
-Changelog:
-V2 -> V3:
- - Rebased to latest powerpc/next-test
-V2: https://lore.kernel.org/all/20261027074710.129819-1-mkchauras@gmail.com/
+Q1BVIENPUkUgU09DS0VUIE5PREUgTDFkOkwxaTpMMjpMMwogIDAgICAgMCAgICAgIDAgICAg
+MCAwOjA6MDowCiAgMSAgICAwICAgICAgMCAgICAwIDA6MDowOjAKICAyICAgIDAgICAgICAw
+ICAgIDAgMDowOjA6MAogIDMgICAgMCAgICAgIDAgICAgMCAwOjA6MDowCiAgNCAgICAxICAg
+ICAgMCAgICAwIDE6MTowOjAKICA1ICAgIDEgICAgICAwICAgIDAgMToxOjA6MAogIDYgICAg
+MSAgICAgIDAgICAgMCAxOjE6MDowCiAgNyAgICAxICAgICAgMCAgICAwIDE6MTowOjAKICA4
+ICAgIDIgICAgICAwICAgIDAgMjoyOjE6MQogIDkgICAgMiAgICAgIDAgICAgMCAyOjI6MTox
+CiAxMCAgICAyICAgICAgMCAgICAwIDI6MjoxOjEKIDExICAgIDIgICAgICAwICAgIDAgMjoy
+OjE6MQogMTIgICAgMyAgICAgIDAgICAgMCAzOjM6MToxCiAxMyAgICAzICAgICAgMCAgICAw
+IDM6MzoxOjEKIDE0ICAgIDMgICAgICAwICAgIDAgMzozOjE6MQogMTUgICAgMyAgICAgIDAg
+ICAgMCAzOjM6MToxCiAxNiAgICA0ICAgICAgMCAgICAwIDQ6NDoyOjIKIDE3ICAgIDQgICAg
+ICAwICAgIDAgNDo0OjI6MgogMTggICAgNCAgICAgIDAgICAgMCA0OjQ6MjoyCiAxOSAgICA0
+ICAgICAgMCAgICAwIDQ6NDoyOjIKIDIwICAgIDUgICAgICAwICAgIDAgNTo1OjI6MgogMjEg
+ICAgNSAgICAgIDAgICAgMCA1OjU6MjoyCiAyMiAgICA1ICAgICAgMCAgICAwIDU6NToyOjIK
+IDIzICAgIDUgICAgICAwICAgIDAgNTo1OjI6MgogMjQgICAgNiAgICAgIDAgICAgMCA2OjY6
+MzozCiAyNSAgICA2ICAgICAgMCAgICAwIDY6NjozOjMKIDI2ICAgIDYgICAgICAwICAgIDAg
+Njo2OjM6MwogMjcgICAgNiAgICAgIDAgICAgMCA2OjY6MzozCiAyOCAgICA3ICAgICAgMCAg
+ICAwIDc6NzozOjMKIDI5ICAgIDcgICAgICAwICAgIDAgNzo3OjM6MwogMzAgICAgNyAgICAg
+IDAgICAgMCA3Ojc6MzozCiAzMSAgICA3ICAgICAgMCAgICAwIDc6NzozOjMKIDMyICAgIDgg
+ICAgICAwICAgIDAgODo4OjQ6NAogMzMgICAgOCAgICAgIDAgICAgMCA4Ojg6NDo0CiAzNCAg
+ICA4ICAgICAgMCAgICAwIDg6ODo0OjQKIDM1ICAgIDggICAgICAwICAgIDAgODo4OjQ6NAog
+MzYgICAgOSAgICAgIDAgICAgMCA5Ojk6NDo0CiAzNyAgICA5ICAgICAgMCAgICAwIDk6OTo0
+OjQKIDM4ICAgIDkgICAgICAwICAgIDAgOTo5OjQ6NAogMzkgICAgOSAgICAgIDAgICAgMCA5
+Ojk6NDo0CiA0MCAgIDEwICAgICAgMCAgICAwIDEwOjEwOjU6NQogNDEgICAxMCAgICAgIDAg
+ICAgMCAxMDoxMDo1OjUKIDQyICAgMTAgICAgICAwICAgIDAgMTA6MTA6NTo1CiA0MyAgIDEw
+ICAgICAgMCAgICAwIDEwOjEwOjU6NQogNDQgICAxMSAgICAgIDAgICAgMCAxMToxMTo1OjUK
+IDQ1ICAgMTEgICAgICAwICAgIDAgMTE6MTE6NTo1CiA0NiAgIDExICAgICAgMCAgICAwIDEx
+OjExOjU6NQogNDcgICAxMSAgICAgIDAgICAgMCAxMToxMTo1OjUKIDQ4ICAgMTIgICAgICAw
+ICAgIDAgMTI6MTI6Njo2CiA0OSAgIDEyICAgICAgMCAgICAwIDEyOjEyOjY6NgogNTAgICAx
+MiAgICAgIDAgICAgMCAxMjoxMjo2OjYKIDUxICAgMTIgICAgICAwICAgIDAgMTI6MTI6Njo2
+CiA1MiAgIDEzICAgICAgMCAgICAwIDEzOjEzOjY6NgogNTMgICAxMyAgICAgIDAgICAgMCAx
+MzoxMzo2OjYKIDU0ICAgMTMgICAgICAwICAgIDAgMTM6MTM6Njo2CiA1NSAgIDEzICAgICAg
+MCAgICAwIDEzOjEzOjY6NgogNTYgICAxNCAgICAgIDAgICAgMCAxNDoxNDo3OjcKIDU3ICAg
+MTQgICAgICAwICAgIDAgMTQ6MTQ6Nzo3CiA1OCAgIDE0ICAgICAgMCAgICAwIDE0OjE0Ojc6
+NwogNTkgICAxNCAgICAgIDAgICAgMCAxNDoxNDo3OjcKIDYwICAgMTUgICAgICAwICAgIDAg
+MTU6MTU6Nzo3CiA2MSAgIDE1ICAgICAgMCAgICAwIDE1OjE1Ojc6NwogNjIgICAxNSAgICAg
+IDAgICAgMCAxNToxNTo3OjcKIDYzICAgMTUgICAgICAwICAgIDAgMTU6MTU6Nzo3CiA2NCAg
+IDE2ICAgICAgMSAgICA4IDE2OjE2Ojg6OAogNjUgICAxNiAgICAgIDEgICAgOCAxNjoxNjo4
+OjgKIDY2ICAgMTYgICAgICAxICAgIDggMTY6MTY6ODo4CiA2NyAgIDE2ICAgICAgMSAgICA4
+IDE2OjE2Ojg6OAogNjggICAxNyAgICAgIDEgICAgOCAxNzoxNzo4OjgKIDY5ICAgMTcgICAg
+ICAxICAgIDggMTc6MTc6ODo4CiA3MCAgIDE3ICAgICAgMSAgICA4IDE3OjE3Ojg6OAogNzEg
+ICAxNyAgICAgIDEgICAgOCAxNzoxNzo4OjgKIDcyICAgMTggICAgICAxICAgIDggMTg6MTg6
+OTo5CiA3MyAgIDE4ICAgICAgMSAgICA4IDE4OjE4Ojk6OQogNzQgICAxOCAgICAgIDEgICAg
+OCAxODoxODo5OjkKIDc1ICAgMTggICAgICAxICAgIDggMTg6MTg6OTo5CiA3NiAgIDE5ICAg
+ICAgMSAgICA4IDE5OjE5Ojk6OQogNzcgICAxOSAgICAgIDEgICAgOCAxOToxOTo5OjkKIDc4
+ICAgMTkgICAgICAxICAgIDggMTk6MTk6OTo5CiA3OSAgIDE5ICAgICAgMSAgICA4IDE5OjE5
+Ojk6OQogODAgICAyMCAgICAgIDEgICAgOCAyMDoyMDoxMDoxMAogODEgICAyMCAgICAgIDEg
+ICAgOCAyMDoyMDoxMDoxMAogODIgICAyMCAgICAgIDEgICAgOCAyMDoyMDoxMDoxMAogODMg
+ICAyMCAgICAgIDEgICAgOCAyMDoyMDoxMDoxMAogODQgICAyMSAgICAgIDEgICAgOCAyMToy
+MToxMDoxMAogODUgICAyMSAgICAgIDEgICAgOCAyMToyMToxMDoxMAogODYgICAyMSAgICAg
+IDEgICAgOCAyMToyMToxMDoxMAogODcgICAyMSAgICAgIDEgICAgOCAyMToyMToxMDoxMAog
+ODggICAyMiAgICAgIDEgICAgOCAyMjoyMjoxMToxMQogODkgICAyMiAgICAgIDEgICAgOCAy
+MjoyMjoxMToxMQogOTAgICAyMiAgICAgIDEgICAgOCAyMjoyMjoxMToxMQogOTEgICAyMiAg
+ICAgIDEgICAgOCAyMjoyMjoxMToxMQogOTIgICAyMyAgICAgIDEgICAgOCAyMzoyMzoxMTox
+MQogOTMgICAyMyAgICAgIDEgICAgOCAyMzoyMzoxMToxMQogOTQgICAyMyAgICAgIDEgICAg
+OCAyMzoyMzoxMToxMQogOTUgICAyMyAgICAgIDEgICAgOCAyMzoyMzoxMToxMQogOTYgICAy
+NCAgICAgIDEgICAgOCAyNDoyNDoxMjoxMgogOTcgICAyNCAgICAgIDEgICAgOCAyNDoyNDox
+MjoxMgogOTggICAyNCAgICAgIDEgICAgOCAyNDoyNDoxMjoxMgogOTkgICAyNCAgICAgIDEg
+ICAgOCAyNDoyNDoxMjoxMgoxMDAgICAyNSAgICAgIDEgICAgOCAyNToyNToxMjoxMgoxMDEg
+ICAyNSAgICAgIDEgICAgOCAyNToyNToxMjoxMgoxMDIgICAyNSAgICAgIDEgICAgOCAyNToy
+NToxMjoxMgoxMDMgICAyNSAgICAgIDEgICAgOCAyNToyNToxMjoxMgoxMDQgICAyNiAgICAg
+IDEgICAgOCAyNjoyNjoxMzoxMwoxMDUgICAyNiAgICAgIDEgICAgOCAyNjoyNjoxMzoxMwox
+MDYgICAyNiAgICAgIDEgICAgOCAyNjoyNjoxMzoxMwoxMDcgICAyNiAgICAgIDEgICAgOCAy
+NjoyNjoxMzoxMwoxMDggICAyNyAgICAgIDEgICAgOCAyNzoyNzoxMzoxMwoxMDkgICAyNyAg
+ICAgIDEgICAgOCAyNzoyNzoxMzoxMwoxMTAgICAyNyAgICAgIDEgICAgOCAyNzoyNzoxMzox
+MwoxMTEgICAyNyAgICAgIDEgICAgOCAyNzoyNzoxMzoxMwoxMTIgICAyOCAgICAgIDEgICAg
+OCAyODoyODoxNDoxNAoxMTMgICAyOCAgICAgIDEgICAgOCAyODoyODoxNDoxNAoxMTQgICAy
+OCAgICAgIDEgICAgOCAyODoyODoxNDoxNAoxMTUgICAyOCAgICAgIDEgICAgOCAyODoyODox
+NDoxNAoxMTYgICAyOSAgICAgIDEgICAgOCAyOToyOToxNDoxNAoxMTcgICAyOSAgICAgIDEg
+ICAgOCAyOToyOToxNDoxNAoxMTggICAyOSAgICAgIDEgICAgOCAyOToyOToxNDoxNAoxMTkg
+ICAyOSAgICAgIDEgICAgOCAyOToyOToxNDoxNAoxMjAgICAzMCAgICAgIDEgICAgOCAzMDoz
+MDoxNToxNQoxMjEgICAzMCAgICAgIDEgICAgOCAzMDozMDoxNToxNQoxMjIgICAzMCAgICAg
+IDEgICAgOCAzMDozMDoxNToxNQoxMjMgICAzMCAgICAgIDEgICAgOCAzMDozMDoxNToxNQox
+MjQgICAzMSAgICAgIDEgICAgOCAzMTozMToxNToxNQoxMjUgICAzMSAgICAgIDEgICAgOCAz
+MTozMToxNToxNQoxMjYgICAzMSAgICAgIDEgICAgOCAzMTozMToxNToxNQoxMjcgICAzMSAg
+ICAgIDEgICAgOCAzMTozMToxNToxNQo=
+--------------4i2aKPl0I7250qvRHG276CW5
+Content-Type: text/plain; charset=UTF-8; name="lscpu-extended_after.txt"
+Content-Disposition: attachment; filename="lscpu-extended_after.txt"
+Content-Transfer-Encoding: base64
 
-V1 -> V2:
- - Commit message updated
-V1: https://lore.kernel.org/all/20261021144453.232372-2-mkchauras@gmail.com/
+Q1BVIENPUkUgU09DS0VUIE5PREUgTDFkOkwxaTpMMjpMMwogIDAgICAgMCAgICAgIDAgICAg
+MCAwOjA6ODo4CiAgMSAgICAwICAgICAgMCAgICAwIDA6MDo4OjgKICAyICAgIDAgICAgICAw
+ICAgIDAgMDowOjg6OAogIDMgICAgMCAgICAgIDAgICAgMCAwOjA6ODo4CiAgNCAgICAxICAg
+ICAgMCAgICAwIDE6MTo4OjgKICA1ICAgIDEgICAgICAwICAgIDAgMToxOjg6OAogIDYgICAg
+MSAgICAgIDAgICAgMCAxOjE6ODo4CiAgNyAgICAxICAgICAgMCAgICAwIDE6MTo4OjgKICA4
+ICAgIDIgICAgICAwICAgIDAgMjoyOjE2OjE2CiAgOSAgICAyICAgICAgMCAgICAwIDI6Mjox
+NjoxNgogMTAgICAgMiAgICAgIDAgICAgMCAyOjI6MTY6MTYKIDExICAgIDIgICAgICAwICAg
+IDAgMjoyOjE2OjE2CiAxMiAgICAzICAgICAgMCAgICAwIDM6MzoxNjoxNgogMTMgICAgMyAg
+ICAgIDAgICAgMCAzOjM6MTY6MTYKIDE0ICAgIDMgICAgICAwICAgIDAgMzozOjE2OjE2CiAx
+NSAgICAzICAgICAgMCAgICAwIDM6MzoxNjoxNgogMTYgICAgNCAgICAgIDAgICAgMCA0OjQ6
+MjQ6MjQKIDE3ICAgIDQgICAgICAwICAgIDAgNDo0OjI0OjI0CiAxOCAgICA0ICAgICAgMCAg
+ICAwIDQ6NDoyNDoyNAogMTkgICAgNCAgICAgIDAgICAgMCA0OjQ6MjQ6MjQKIDIwICAgIDUg
+ICAgICAwICAgIDAgNTo1OjI0OjI0CiAyMSAgICA1ICAgICAgMCAgICAwIDU6NToyNDoyNAog
+MjIgICAgNSAgICAgIDAgICAgMCA1OjU6MjQ6MjQKIDIzICAgIDUgICAgICAwICAgIDAgNTo1
+OjI0OjI0CiAyNCAgICA2ICAgICAgMCAgICAwIDY6Njo0MDo0MAogMjUgICAgNiAgICAgIDAg
+ICAgMCA2OjY6NDA6NDAKIDI2ICAgIDYgICAgICAwICAgIDAgNjo2OjQwOjQwCiAyNyAgICA2
+ICAgICAgMCAgICAwIDY6Njo0MDo0MAogMjggICAgNyAgICAgIDAgICAgMCA3Ojc6NDA6NDAK
+IDI5ICAgIDcgICAgICAwICAgIDAgNzo3OjQwOjQwCiAzMCAgICA3ICAgICAgMCAgICAwIDc6
+Nzo0MDo0MAogMzEgICAgNyAgICAgIDAgICAgMCA3Ojc6NDA6NDAKIDMyICAgIDggICAgICAw
+ICAgIDAgODo4OjQ4OjQ4CiAzMyAgICA4ICAgICAgMCAgICAwIDg6ODo0ODo0OAogMzQgICAg
+OCAgICAgIDAgICAgMCA4Ojg6NDg6NDgKIDM1ICAgIDggICAgICAwICAgIDAgODo4OjQ4OjQ4
+CiAzNiAgICA5ICAgICAgMCAgICAwIDk6OTo0ODo0OAogMzcgICAgOSAgICAgIDAgICAgMCA5
+Ojk6NDg6NDgKIDM4ICAgIDkgICAgICAwICAgIDAgOTo5OjQ4OjQ4CiAzOSAgICA5ICAgICAg
+MCAgICAwIDk6OTo0ODo0OAogNDAgICAxMCAgICAgIDAgICAgMCAxMDoxMDo1Njo1NgogNDEg
+ICAxMCAgICAgIDAgICAgMCAxMDoxMDo1Njo1NgogNDIgICAxMCAgICAgIDAgICAgMCAxMDox
+MDo1Njo1NgogNDMgICAxMCAgICAgIDAgICAgMCAxMDoxMDo1Njo1NgogNDQgICAxMSAgICAg
+IDAgICAgMCAxMToxMTo1Njo1NgogNDUgICAxMSAgICAgIDAgICAgMCAxMToxMTo1Njo1Ngog
+NDYgICAxMSAgICAgIDAgICAgMCAxMToxMTo1Njo1NgogNDcgICAxMSAgICAgIDAgICAgMCAx
+MToxMTo1Njo1NgogNDggICAxMiAgICAgIDAgICAgMCAxMjoxMjo3Mjo3MgogNDkgICAxMiAg
+ICAgIDAgICAgMCAxMjoxMjo3Mjo3MgogNTAgICAxMiAgICAgIDAgICAgMCAxMjoxMjo3Mjo3
+MgogNTEgICAxMiAgICAgIDAgICAgMCAxMjoxMjo3Mjo3MgogNTIgICAxMyAgICAgIDAgICAg
+MCAxMzoxMzo3Mjo3MgogNTMgICAxMyAgICAgIDAgICAgMCAxMzoxMzo3Mjo3MgogNTQgICAx
+MyAgICAgIDAgICAgMCAxMzoxMzo3Mjo3MgogNTUgICAxMyAgICAgIDAgICAgMCAxMzoxMzo3
+Mjo3MgogNTYgICAxNCAgICAgIDAgICAgMCAxNDoxNDo4MDo4MAogNTcgICAxNCAgICAgIDAg
+ICAgMCAxNDoxNDo4MDo4MAogNTggICAxNCAgICAgIDAgICAgMCAxNDoxNDo4MDo4MAogNTkg
+ICAxNCAgICAgIDAgICAgMCAxNDoxNDo4MDo4MAogNjAgICAxNSAgICAgIDAgICAgMCAxNTox
+NTo4MDo4MAogNjEgICAxNSAgICAgIDAgICAgMCAxNToxNTo4MDo4MAogNjIgICAxNSAgICAg
+IDAgICAgMCAxNToxNTo4MDo4MAogNjMgICAxNSAgICAgIDAgICAgMCAxNToxNTo4MDo4MAog
+NjQgICAxNiAgICAgIDEgICAgOCAxNjoxNjoyMDQ4OjIwNDgKIDY1ICAgMTYgICAgICAxICAg
+IDggMTY6MTY6MjA0ODoyMDQ4CiA2NiAgIDE2ICAgICAgMSAgICA4IDE2OjE2OjIwNDg6MjA0
+OAogNjcgICAxNiAgICAgIDEgICAgOCAxNjoxNjoyMDQ4OjIwNDgKIDY4ICAgMTcgICAgICAx
+ICAgIDggMTc6MTc6MjA0ODoyMDQ4CiA2OSAgIDE3ICAgICAgMSAgICA4IDE3OjE3OjIwNDg6
+MjA0OAogNzAgICAxNyAgICAgIDEgICAgOCAxNzoxNzoyMDQ4OjIwNDgKIDcxICAgMTcgICAg
+ICAxICAgIDggMTc6MTc6MjA0ODoyMDQ4CiA3MiAgIDE4ICAgICAgMSAgICA4IDE4OjE4OjIw
+NjQ6MjA2NAogNzMgICAxOCAgICAgIDEgICAgOCAxODoxODoyMDY0OjIwNjQKIDc0ICAgMTgg
+ICAgICAxICAgIDggMTg6MTg6MjA2NDoyMDY0CiA3NSAgIDE4ICAgICAgMSAgICA4IDE4OjE4
+OjIwNjQ6MjA2NAogNzYgICAxOSAgICAgIDEgICAgOCAxOToxOToyMDY0OjIwNjQKIDc3ICAg
+MTkgICAgICAxICAgIDggMTk6MTk6MjA2NDoyMDY0CiA3OCAgIDE5ICAgICAgMSAgICA4IDE5
+OjE5OjIwNjQ6MjA2NAogNzkgICAxOSAgICAgIDEgICAgOCAxOToxOToyMDY0OjIwNjQKIDgw
+ICAgMjAgICAgICAxICAgIDggMjA6MjA6MjA3MjoyMDcyCiA4MSAgIDIwICAgICAgMSAgICA4
+IDIwOjIwOjIwNzI6MjA3MgogODIgICAyMCAgICAgIDEgICAgOCAyMDoyMDoyMDcyOjIwNzIK
+IDgzICAgMjAgICAgICAxICAgIDggMjA6MjA6MjA3MjoyMDcyCiA4NCAgIDIxICAgICAgMSAg
+ICA4IDIxOjIxOjIwNzI6MjA3MgogODUgICAyMSAgICAgIDEgICAgOCAyMToyMToyMDcyOjIw
+NzIKIDg2ICAgMjEgICAgICAxICAgIDggMjE6MjE6MjA3MjoyMDcyCiA4NyAgIDIxICAgICAg
+MSAgICA4IDIxOjIxOjIwNzI6MjA3MgogODggICAyMiAgICAgIDEgICAgOCAyMjoyMjoyMDg4
+OjIwODgKIDg5ICAgMjIgICAgICAxICAgIDggMjI6MjI6MjA4ODoyMDg4CiA5MCAgIDIyICAg
+ICAgMSAgICA4IDIyOjIyOjIwODg6MjA4OAogOTEgICAyMiAgICAgIDEgICAgOCAyMjoyMjoy
+MDg4OjIwODgKIDkyICAgMjMgICAgICAxICAgIDggMjM6MjM6MjA4ODoyMDg4CiA5MyAgIDIz
+ICAgICAgMSAgICA4IDIzOjIzOjIwODg6MjA4OAogOTQgICAyMyAgICAgIDEgICAgOCAyMzoy
+MzoyMDg4OjIwODgKIDk1ICAgMjMgICAgICAxICAgIDggMjM6MjM6MjA4ODoyMDg4CiA5NiAg
+IDI0ICAgICAgMSAgICA4IDI0OjI0OjIwOTY6MjA5NgogOTcgICAyNCAgICAgIDEgICAgOCAy
+NDoyNDoyMDk2OjIwOTYKIDk4ICAgMjQgICAgICAxICAgIDggMjQ6MjQ6MjA5NjoyMDk2CiA5
+OSAgIDI0ICAgICAgMSAgICA4IDI0OjI0OjIwOTY6MjA5NgoxMDAgICAyNSAgICAgIDEgICAg
+OCAyNToyNToyMDk2OjIwOTYKMTAxICAgMjUgICAgICAxICAgIDggMjU6MjU6MjA5NjoyMDk2
+CjEwMiAgIDI1ICAgICAgMSAgICA4IDI1OjI1OjIwOTY6MjA5NgoxMDMgICAyNSAgICAgIDEg
+ICAgOCAyNToyNToyMDk2OjIwOTYKMTA0ICAgMjYgICAgICAxICAgIDggMjY6MjY6MjEwNDoy
+MTA0CjEwNSAgIDI2ICAgICAgMSAgICA4IDI2OjI2OjIxMDQ6MjEwNAoxMDYgICAyNiAgICAg
+IDEgICAgOCAyNjoyNjoyMTA0OjIxMDQKMTA3ICAgMjYgICAgICAxICAgIDggMjY6MjY6MjEw
+NDoyMTA0CjEwOCAgIDI3ICAgICAgMSAgICA4IDI3OjI3OjIxMDQ6MjEwNAoxMDkgICAyNyAg
+ICAgIDEgICAgOCAyNzoyNzoyMTA0OjIxMDQKMTEwICAgMjcgICAgICAxICAgIDggMjc6Mjc6
+MjEwNDoyMTA0CjExMSAgIDI3ICAgICAgMSAgICA4IDI3OjI3OjIxMDQ6MjEwNAoxMTIgICAy
+OCAgICAgIDEgICAgOCAyODoyODoyMTEyOjIxMTIKMTEzICAgMjggICAgICAxICAgIDggMjg6
+Mjg6MjExMjoyMTEyCjExNCAgIDI4ICAgICAgMSAgICA4IDI4OjI4OjIxMTI6MjExMgoxMTUg
+ICAyOCAgICAgIDEgICAgOCAyODoyODoyMTEyOjIxMTIKMTE2ICAgMjkgICAgICAxICAgIDgg
+Mjk6Mjk6MjExMjoyMTEyCjExNyAgIDI5ICAgICAgMSAgICA4IDI5OjI5OjIxMTI6MjExMgox
+MTggICAyOSAgICAgIDEgICAgOCAyOToyOToyMTEyOjIxMTIKMTE5ICAgMjkgICAgICAxICAg
+IDggMjk6Mjk6MjExMjoyMTEyCjEyMCAgIDMwICAgICAgMSAgICA4IDMwOjMwOjIxMjg6MjEy
+OAoxMjEgICAzMCAgICAgIDEgICAgOCAzMDozMDoyMTI4OjIxMjgKMTIyICAgMzAgICAgICAx
+ICAgIDggMzA6MzA6MjEyODoyMTI4CjEyMyAgIDMwICAgICAgMSAgICA4IDMwOjMwOjIxMjg6
+MjEyOAoxMjQgICAzMSAgICAgIDEgICAgOCAzMTozMToyMTI4OjIxMjgKMTI1ICAgMzEgICAg
+ICAxICAgIDggMzE6MzE6MjEyODoyMTI4CjEyNiAgIDMxICAgICAgMSAgICA4IDMxOjMxOjIx
+Mjg6MjEyOAoxMjcgICAzMSAgICAgIDEgICAgOCAzMTozMToyMTI4OjIxMjgK
 
- arch/powerpc/Kconfig                   |  1 +
- arch/powerpc/include/asm/thread_info.h | 34 +++++++++-----------------
- 2 files changed, 12 insertions(+), 23 deletions(-)
-
-diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index c3b6cd655606..46e4b8398aa4 100644
---- a/arch/powerpc/Kconfig
-+++ b/arch/powerpc/Kconfig
-@@ -255,6 +255,7 @@ config PPC
- 	select HAVE_FUNCTION_GRAPH_TRACER
- 	select HAVE_FUNCTION_TRACER		if !COMPILE_TEST && (PPC64 || (PPC32 && CC_IS_GCC))
- 	select HAVE_GCC_PLUGINS
-+	select HAVE_GENERIC_TIF_BITS
- 	select HAVE_HARDLOCKUP_DETECTOR_ARCH	if PPC_BOOK3S_64 && SMP
- 	select HAVE_HARDLOCKUP_DETECTOR_PERF	if PERF_EVENTS && HAVE_PERF_EVENTS_NMI
- 	select HAVE_HW_BREAKPOINT		if PERF_EVENTS && (PPC_BOOK3S || PPC_8xx)
-diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
-index 8ea422efcff3..93e9e03a6454 100644
---- a/arch/powerpc/include/asm/thread_info.h
-+++ b/arch/powerpc/include/asm/thread_info.h
-@@ -93,43 +93,31 @@ void arch_setup_new_exec(void);
- 
- #endif /* __ASSEMBLER__ */
- 
-+#define HAVE_TIF_NEED_RESCHED_LAZY
-+
-+#include <asm-generic/thread_info_tif.h>
- /*
-  * thread information flag bit numbers
-  */
--#define TIF_SIGPENDING		1	/* signal pending */
--#define TIF_NEED_RESCHED	2	/* rescheduling necessary */
--#define TIF_NOTIFY_SIGNAL	3	/* signal notifications exist */
--#define TIF_RESTORE_TM		5	/* need to restore TM FP/VEC/VSX */
--#define TIF_PATCH_PENDING	6	/* pending live patching update */
--#define TIF_SINGLESTEP		8	/* singlestepping active */
--#define TIF_NEED_RESCHED_LAZY	9       /* Scheduler driven lazy preemption */
--#define TIF_RESTOREALL		11	/* Restore all regs (implies NOERROR) */
--#define TIF_NOERROR		12	/* Force successful syscall return */
--#define TIF_NOTIFY_RESUME	13	/* callback before returning to user */
--#define TIF_UPROBE		14	/* breakpointed or single-stepping */
--#define TIF_EMULATE_STACK_STORE	16	/* Is an instruction emulation
-+#define TIF_RESTORE_TM		16	/* need to restore TM FP/VEC/VSX */
-+#define TIF_SINGLESTEP		17	/* singlestepping active */
-+#define TIF_RESTOREALL		18	/* Restore all regs (implies NOERROR) */
-+#define TIF_NOERROR		19	/* Force successful syscall return */
-+#define TIF_EMULATE_STACK_STORE	20	/* Is an instruction emulation
- 						for stack store? */
--#define TIF_MEMDIE		17	/* is terminating due to OOM killer */
- #if defined(CONFIG_PPC64)
--#define TIF_ELF2ABI		18	/* function descriptors must die! */
-+#define TIF_ELF2ABI		21	/* function descriptors must die! */
- #endif
--#define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
--#define TIF_32BIT		20	/* 32 bit binary */
-+#define TIF_POLLING_NRFLAG	22	/* true if poll_idle() is polling TIF_NEED_RESCHED */
-+#define TIF_32BIT		23	/* 32 bit binary */
- 
- /* as above, but as bit values */
--#define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
--#define _TIF_NEED_RESCHED	(1<<TIF_NEED_RESCHED)
--#define _TIF_NEED_RESCHED_LAZY	(1<<TIF_NEED_RESCHED_LAZY)
--#define _TIF_NOTIFY_SIGNAL	(1<<TIF_NOTIFY_SIGNAL)
- #define _TIF_POLLING_NRFLAG	(1<<TIF_POLLING_NRFLAG)
- #define _TIF_32BIT		(1<<TIF_32BIT)
- #define _TIF_RESTORE_TM		(1<<TIF_RESTORE_TM)
--#define _TIF_PATCH_PENDING	(1<<TIF_PATCH_PENDING)
- #define _TIF_SINGLESTEP		(1<<TIF_SINGLESTEP)
- #define _TIF_RESTOREALL		(1<<TIF_RESTOREALL)
- #define _TIF_NOERROR		(1<<TIF_NOERROR)
--#define _TIF_NOTIFY_RESUME	(1<<TIF_NOTIFY_RESUME)
--#define _TIF_UPROBE		(1<<TIF_UPROBE)
- #define _TIF_EMULATE_STACK_STORE	(1<<TIF_EMULATE_STACK_STORE)
- 
- #define _TIF_USER_WORK_MASK	(_TIF_SIGPENDING | _TIF_NEED_RESCHED | \
--- 
-2.56.1
-
+--------------4i2aKPl0I7250qvRHG276CW5--
 
