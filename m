@@ -2,44 +2,104 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0254B606A336
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 07:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E7A606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 09:06:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=usmwVoPn
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=HiWmdBg0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UYy8R0fl
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtmYP2lhCz2ySc;
-	Tue, 22 Dec 2026 18:12:57 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.30.101
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797923577;
-	cv=none; b=G84bCAzPWbngb2TeDMmm0RFHRBFvwCYGV8yduS+9ZMlv49YCCBXijB9P2+yIOsQ39/+v2fr8274rxzX/g2uAqYJliOVGdHLfJuHuFTQwH66nCqW2lQvS2lWBuBad0FmCB10Hc2KgjZRhCIPCo7fWcB3LPKAR7k94t6NLbND2S2dUxCbZXscjeClvp9hX+uRCkI++ASxA1I9bAgH5C9lxmy0pPHi51T1MqsnQ/VsHm5fYMmxxByPwPvHISkqwhWkpMtdxV2g8dVWGrG4fEljKVs7UGrKljkNzVcSnW9J8ZwadFWKMUot4sW8yqer2ZPI/KwGcqPVOeJXWRMg+h18EAw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtq486dltz2yHD;
+	Tue, 22 Dec 2026 20:06:16 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=202.12.124.159
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797930376;
+	cv=none; b=Zn8mZ2uJOcCiprQRWSYL92lfySaSxVuBQt0UGMy6Rk2gtxMd6olIAMboeIFkOr1Fw8DDqhdgFbhW6Gn2v8br5Qz9JpIPi0Eu2ibDtFiGKqZJ2+HsVv/ER02hjhBF48xGhNd7SfoQj0WFOBxaxDsOUyju1Zmj84BTBj83nWef+jzaCsRONcOB8A0O46R1tTCINskDdWXmAOZ0KVOm+wu93LmNF7IEbLjxX/Y3XAQ8AQ9F9TzxgLRZiAC/6I8ZJIfZRHQ+iGsR9gm21twmwlYOiqTgZSWcjmY2lGiY/a8qaN3uvS8EwlH9QHEFeDv6uu6dvxjPsQsrxhDhtjsgWKyjjg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797923577; c=relaxed/relaxed;
-	bh=Nywh7utjIm45Hw1Z+K8T+k7FCdPGHYJHVDoUQN53Tqw=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=PlYHY0Huf0G+MxFAgLfnJtg342DFz23kBzOebTD2UFvqz8aoHxW0QkIBX/DUEd/YUphHyWja5yBbCE4GRH3BU1UlFsq+GjfE/9CuMSKOM3baU58F8JDG6IBzOdgormBu+2HM/UAtRbmA10YTGqZvMRCrac6vfpRpVrkP2d7giIYiv/1qfBPsqayWHYZClBslKZ/gO47+AcEYVYJx8zzFGVdRbY/I4ArbWqVcFWSr8449mAsfYl98Tqt9HXbe3h2hMBDiNsx9NHYXWaLVyAgqySRL9DuBu7/T2BKtjFasdAuaxzSXauYYf9H/XQGtfsQ6GrTR5PggsQzKqzq9L6yOWA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com; dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=usmwVoPn; dkim-atps=neutral; spf=pass (client-ip=115.124.30.101; helo=out30-101.freemail.mail.aliyun.com; envelope-from=baolin.wang@linux.alibaba.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.alibaba.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+	t=1797930376; c=relaxed/relaxed;
+	bh=vF1Za2Yaikx72BbfVyOCzgQjcsqtgCR1VvU7+LTqEHU=;
+	h=MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type; b=F1FZrMOiwmIpXqqSqQlrTQhQ/7MTbqVEjekJuR3m7CR8j5Gc+yzdlxEAAG7kj++0SXitymYZ+X55zEvXPEFOX8C+w+IrVFSGRqciD0gRhE76GhBZ0JYDZEQzyGMf1PKy36eiAJoVesNHxi3hCpk8B9EHbUgBu88QqAT1XXQ/FrrBDWqLGXvXnRBczCXziv3UIUpq35NNTzdm07jJmq/zZMTgCtuaVYsO4KRc7N1Wrp5JachtyLOPRLsTn9duyESTEwhCJ/xCoI3jOcKEyw6eTACKY5xHQsUbzRhLt9PptthQjKpWkmNg9Zux3AgyDhKwSKX3rn5AGOGy2H4H/XAnKg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de; dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=HiWmdBg0; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UYy8R0fl; dkim-atps=neutral; spf=pass (client-ip=202.12.124.159; helo=fhigh-b8-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org) smtp.mailfrom=arndb.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=arndb.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=usmwVoPn;
+	dkim=pass (2048-bit key; unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=HiWmdBg0;
+	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UYy8R0fl;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.alibaba.com (client-ip=115.124.30.101; helo=out30-101.freemail.mail.aliyun.com; envelope-from=baolin.wang@linux.alibaba.com; receiver=lists.ozlabs.org)
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=arndb.de (client-ip=202.12.124.159; helo=fhigh-b8-smtp.messagingengine.com; envelope-from=arnd@arndb.de; receiver=lists.ozlabs.org)
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtmYL6Phsz2ySb
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 18:12:53 +1100 (AEDT)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797923567; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Nywh7utjIm45Hw1Z+K8T+k7FCdPGHYJHVDoUQN53Tqw=;
-	b=usmwVoPneU6EKRzh6zwgOi4XaFzDBhc+XQfv/6dsWc6rq1nTefk1liImWx3+HpV/BT1RxLWzogku6XVScrNsSVJ50nhMjCQwk480XrIUQwmAVA6nZKRbMkXRWrLa8dmYwScq2+3ahk9qWLpWzmn+4zw/lijM8QKQ6Ts2KGcN1HU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=61;SR=0;TI=SMTPD_---0XI2swzJ_1797923558;
-Received: from 30.74.144.130(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XI2swzJ_1797923558 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 15:12:43 +0800
-Message-ID: <8eefdba2-9534-4964-a08d-295ba540d21c@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 15:12:37 +0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtq455YmJz2yFC
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 20:06:11 +1100 (AEDT)
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 4AFA67A01A5
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:06:08 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 04:06:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797930361;
+	 x=1798016761; bh=vF1Za2Yaikx72BbfVyOCzgQjcsqtgCR1VvU7+LTqEHU=; b=
+	HiWmdBg0R8uykwNEJKwkpmWXmRahfKN/quDSiR5KA5w0esiYrH50cU0TY1jedouv
+	TdpwnA5qf9+su+nF3k7uuLGf7RZ10oA9DVSIn2pN1g50wFFXWPVWeXVGYLMPtt0/
+	YG6Q5j7vLFetxE4pcHVSRpIdOLm+IfFjsWWVKdLsKrsufa5s7qvJ1KxXE+Mq5+fq
+	vflnMQPHHhNmXN8ztvI6cTGGsGdIkJsBEVcmJ+3WbknBsd86rm8uEY/tR0Dd7Y+x
+	mWzJI/0+sh/xdBUp+YMvwqiN3YcVfRhqDp4Abn5FhSZbEdWxXSLsG6SbAz3lZ6jm
+	+aD7eAMad18YNJ4LNKVNxg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797930361; x=
+	1798016761; bh=vF1Za2Yaikx72BbfVyOCzgQjcsqtgCR1VvU7+LTqEHU=; b=U
+	Yy8R0flzCxJV5N02pmEpRVorNhX2xQO76cWGdH2YEhRcv/xMR7EcxwKFtAs4DuIK
+	i9OAt+dHXkC2CUlO4z9scFrkNLuGmJ4OriRpAbY1k5vVWEISXpbT3jIbXq5XEtLW
+	/mmJmvVuApc6Ezy998fo9uGSomgZWhA3JAqfl97nWVl+AIW0S1aBghlEkov/teCE
+	C0iz6W9DdRTAmGwOhn8dWpspvgVb9qtAbQS41TC1T8KC58/LO9CZiRaa8GJi36LE
+	kK0GCYvsY8vyqdBooIS+E5eV+I/3aoPK6SdczQeZSpSddZ9P+Rwx0hW3DS7DdAIo
+	4je2QUHiSCk1/B786/Btg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797930361; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==;
+	s=fm3:rsa-sha256:WLma2XqdV0jlwXgf6L4UKWYSKslwthC6jFuI4NFELu0U+PW
+	OlQ/H4jeOy8337y70vhjRxKeJrpm2xbRlcOzlGTLCLNCxSnqsiljSpaG0GEaKNDy
+	SmMfF5HI4LHSKdacEVTBy4aVfT0eBkTjG9hljT+Y1+E7YE7KWrvCnQWoMx1GaPBm
+	Y9AK3DFJ2GABI9PmmDn48brAJtwOaTb8B5FvMKU3SWAkJ7j8FpbxGjF5Brrn6B47
+	1yceFmG8fSX9biK4vnl57w+D5BkRLffdTt/lI6TlZt3WXs9Ypa3rmC5nj6Mh38Ra
+	EUNmthfHHJZgVTF670rvGk9s51u6DOxYw54dpMg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:wBFNmxX7mMxagNznbxAsA0NwzdPADWNnXZtLhsryT0s=:PUYr/thZm6mcF84bmAXwrHeOe7p6NFi8k4zQw6s+gu4=;
+X-ME-Sender: <xms:cT0qa9D8xNG5MEdq6NhnAvjkIE4ta4Zfpdw8n3ZFj-WKVlXXvEgWlQ>
+    <xme:cT0qa2VYUZcOsIj4ga9PxorD3j2ya5etWvDA-FweJmibCxvzmeZewqnwv2B4G5f_4
+    ZUI74zxiE-h9e3pZlCWFm2VXPqwI6YJBpbEHyCkYT-1r0e_YVr3DG4>
+X-ME-Proxy-Cause: dmFkZTG3e/ZlTdHQyZS+9QW9tCfmVthyjBjwmLlCUtWtOZVBm78weZMg/wT3Xxs9Blg17s
+    LymOjD+YMN8mQXsnoWPoQbQTdt6ZwRK4ovE9kbYWLNj8tTBgQyaRbwXux3mo3dJj58s5d2
+    lcxWZ6AyvPml5WOcSdyHc3CwmdV7hz3rfEytnIcp0xCAHvlAvejpZKDqPBjzLKuKSAR0Dz
+    7MswSzNrcmOXk4T2yDz6Jr8ZQVEOB8dpoVJFO5TIowSRtI9V9Mw60mhhuMRFXnlhANOx2s
+    MszIwboYmz6t9uts7X4c48bhJokUPh69TCHxJN6vb8tZWBpy/rggaoc/rnoSaFLB7hhNAW
+    qPSXty75fXCf4Sf2WlSjSoyzCoHcGvegq16VJUnJX+XDS3u8+qEz7/LzpuwhIhFF/w8huP
+    m0+Ws/Q7prm85tk4uJdUZCArMm9eoOLwbnFkrsoh5nyXGmlE21s4EPex1/Crx0L4uFQ5p7
+    DKwQuhQjlYWi+2YZx821jsg7uQ74Y8+tNZ79ALMv5GTLW0D8AzWsD9nnwLT8fPwulRHNfu
+    A69MZVC6YIZblCIAQY7omfm/s8OS5FGsgRtielG4CYBYzVcbWb/B+vV3+H6zXaCVdfduAC
+    zTS0hIjTmmnr5GL6ixL+TpBP/kpnMX+CL6sbXdQr/NCbotXgiGXh7U3cvIFw
+X-ME-Proxy: <xmx:dD0qa_EiTS4J0orjsEgeWLXNR1b0V1FAGYp1p5Dpbssyc8MX0jq34w>
+    <xmx:dD0qax7GG-xR1Nttn4HZanmG2A6P_hfjCJjtKItk3_CGMrP_Ly2Xzg>
+    <xmx:dD0qa6vWyzdfAQkbTYawG3Y4CDJjBRo2032882zmUCNuQ4QR2IQsFA>
+    <xmx:dD0qa99G0vMzilF4DZ5Y1AgXEYnk_5RZ3wuUAvCNl8D_qFDund0dKw>
+    <xmx:eT0qa4MD7TI57llgqnMtLuB9mWKIdRpjimY7snosVmVLwTN3g17O4-gl>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 5299632A009C; Tue, 22 Dec 2026 04:05:53 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -53,122 +113,82 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 19/28] mm/shmem: don't splice zeros for a hole filled by a
- racing write
-To: "Gregory Price (Meta)" <gourry@gourry.net>,
- "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Naman Jain <namjain@linux.microsoft.com>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Chris Mason <mason@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-19-294d43c772ab@kernel.org>
- <179749316743.2329398.6992676448439197861.b4-reply@b4>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <179749316743.2329398.6992676448439197861.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-ThreadId: AH7sH3nyAnZF
+Date: Tue, 22 Dec 2026 10:05:12 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: =?UTF-8?Q?Trung_L=C3=AA?= <8@tle.id.au>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Michael Ellerman" <mpe@ellerman.id.au>,
+ "Nicholas Piggin" <npiggin@gmail.com>,
+ "Christophe Leroy" <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ "Shrikanth Hegde" <sshegde@linux.ibm.com>,
+ "Segher Boessenkool" <segher@kernel.crashing.org>,
+ "Julian Vetter" <julian@outer-limits.org>,
+ "Madalin Bucur" <madalin.bucur@nxp.com>,
+ "Sean Anderson" <sean.anderson@linux.dev>,
+ "Andrew Donnellan" <andrew+kernel@donnellan.id.au>
+Message-Id: <aeec8edc-bff3-4d0c-8b9b-0e7b49852cf6@app.fastmail.com>
+In-Reply-To: <20261221232105.3275-2-8@tle.id.au>
+References: <20261221232105.3275-1-8@tle.id.au>
+ <20261221232105.3275-2-8@tle.id.au>
+Subject: Re: [PATCH 1/2] powerpc/io: Use machine word accesses in the I/O block
+ operations
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, Dec 22, 2026, at 00:21, Trung L=C3=AA wrote:
+> _memcpy_fromio(), _memcpy_toio() and _memset_io() access the device fo=
+ur
+> bytes at a time, also on 64-bit, and fall back to single bytes for the
+> whole block when the device pointer and the memory pointer are not both
+> aligned to four bytes.
+>
+> Access the device one machine word at a time, as lib/iomem_copy.c does,
+> and only require the device side to be aligned; the memory side goes
+> through get_unaligned()/put_unaligned(). Nothing changes on 32-bit apa=
+rt
+> from the alignment handling.
+>
+> The cost of these functions is the number of device accesses, so this
+> halves it on 64-bit. amdgpu saves 32 MiB of VRAM with memcpy_fromio()
+> while probing a card that needs long memory training
+> (psp_v11_0_memory_training()). On a POWER9 (Blackbird, Radeon RX 6600)
+> that single call, measured with the function graph tracer during boot,
+> takes
+>
+>   before   12.22 s
+>   after     6.11 s
+>
+> and the display comes up that much earlier.
+>
+> On 64-bit, callers that use these functions on a block of registers
+> rather than on memory now see 8-byte accesses. That is what such calle=
+rs
+> already get on the architectures that use lib/iomem_copy.c. The ones I
+> found are fsl_lbc (save and restore of the local bus registers), fman
+> and the ocxl global MMIO sysfs file; I could not test those.
 
+The changes look good to me
 
-On 12/17/26 3:39 PM, Gregory Price (Meta) wrote:
-> On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
->> When shmem_file_splice_read() finds a hole, it splices the zero page up
->> to i_size. It runs without i_rwsem; therefore, it re-reads i_size after
->> looking up the folio. If the file was truncated concurrently, it will
->> not return zeros beyond EOF.
->>
->> However, a concurrent write can fill the hole and grow the file after
->> the folio lookup. Consequently, we splice zeros up to the new i_size,
->> within the hole's page, instead of the data that was just written,
->> although these bytes were never zero: they were either beyond EOF or
->> contained the new data.
->>
->> For example, if a file was grown using ftruncate(), a reader racing
->> with a write that crosses the old end of the file can end up with zeros
->> instead of the written data.
->>
->> Let's fix it by limiting the zeros for a hole to the i_size we read
->> before the lookup.
->>
->> This has low urgency, as it requires racing with a write that both
->> fills a hole and grows the file. No need to CC stable.
->>
->> Fixes: bd194b187115 ("shmem: Implement splice-read")
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> I was really confused reading:
-> 
-> shmem_reread_isize(...) {
->     if (folio)
->         return i_size_read(inode);
-> ...
-> }
-> 
-> I was thinking there had to be another race condition here where the
-> folios get replaced in the middle of an operation.
-> 
-> Found a truly contrived scenario:
-> 
->     Reader                   truncater
->     get_folio(folio_A)
->     folio_unlock(folio_A)
->                              ftruncate(...) # detach folio_A
-> 			    pwrite(...)    # attach folio_B
->     i_size_read(inode)
-> 
-> if folio_A has i_size=1 and folio_B has i_size = 4096, then
-> we'll read beyond folio_A's i_size and get 0's, when folio_B
-> would have had data.
-> 
-> The race condition is so stupidly narrow it can only happen
-> inside VMs - but i did reproducie it w/ a kprobe to simulate
-> a vmexit.
+> Moving powerpc to lib/iomem_copy.c instead would be a larger change:
+> these functions are called through the EEH wrappers and order the block
+> against the surrounding accesses with an mb() at each end. This keeps
+> that structure and changes the access width only.
 
-Good catch.
+Not sure about the reasoning here: EEH is only used on memcpy_fromio()
+but not the two write-only functions, and I'm don't see why powerpc
+would need an ieieo() here when the other architectures do not need
+any serialization. The way these are defined they are only meant for
+memory behind MMIO windows, not for registers, so for the portable
+version, we decided not to order them.
 
-> I think you can get rid of shmem_reread_isize() and just do the i_size
-> read just before you drop the folio lock and put the min() case in an
-> else block.
-
-Yes, looks reasonable to me.
+      Arnd
 
