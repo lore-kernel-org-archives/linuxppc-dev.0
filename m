@@ -1,90 +1,58 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F370606A68F
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 04:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F4C1606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 05:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyoWt7Ie
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsepTwRY
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jthdc5MkDz3bTf;
-	Tue, 22 Dec 2026 15:16:20 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::42c"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797912980;
-	cv=none; b=jTAgkeiUMcWYycBGqbMQXgscI8uzGH2HCMTFOT3rDwYbdp1pPu2oOuA3Nr6QIgAlWMv2t/bFT3hXQ13DKfmrZMsta7rA46nyx+yglkIVVbMRG/cpM7t3din4x0wMvG7iE0woCLifcQwXYwhP2iqJ3DL3jBwgjNjhPROHIy27svlhLpuhRjE7+6+mlF8BHfZ138gZdZESn92HimnAUGLe0kC1YF97OCVbbavkAW5W/d/616+RHXSq9VKpB/2cubx4+X/Ku3jpu6xa6z70Z/g58pDnxZ4WzTUsmlBJulmAvTOiaAfYqJER/9uZO16oo6oV2+mg2AIAr8in1FKd9Mfn6Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtjsD32wgz3bb6;
+	Tue, 22 Dec 2026 16:11:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797916288;
+	cv=none; b=JEQgw45GEFuXLMEdTCXyfxFA4K7mehFkUOSvqUfxktAMn/QjJi4SngWqg3HUMlekWYVAcoMLuHrdbBCwqhAEP+6eivFIyLLpDYLjpgzk7Rm06gUjT3JgrmxvQOsxsi6G+9wBqIEXsb5aAWYERM3M9BJ6fMYsqJqLdarpCnCMfbYiYBmZOFUoXYMMkRSTpa3f3+RH+ab6F0ySBaWrIv2dN1xLDQYuSBlQKNTWwu3ih9CHsK0r2cicihBahCb2RITYxB52dYZbTyPG+R0W83KWwSyGahoX+128Tufrm4lOEPRO6DKuWzzBj1h6jNtY5bUOeO5dpMoazIhtubH9+mVjqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797912980; c=relaxed/relaxed;
-	bh=H4sqLZtdJsLzaB2sJJ6ngq+1fpHnGDBmtfVm3NlP+Dw=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References; b=XcrPJr1VlnKOzneIYKiDgqUS9SENerY0dlFfHESl7Y55hZkX4rcVd8N1TOraZNR2PU6/fsg6cZAezJIxXzHENncfwtYITUugZwyBAWlMuGA1hYdnMo17prBU4mCQ10/4eU+v/ewfsVDrnM6qYiyGFmbvZH4wgNDEI4bQGZmTyDYIcJc3+NESYQPM6plJfT8l4HgRlgaoyn6KZvqNd8V1P6sLrhqv+3TpJ97jGGZehwvQT0nOK4rsz3F5397hTq6tBme3IqOQGatHuhsSWBzkVbREH9P0w9eAO8mhhnqqMjMSHO+cpzYcvK+CxYYjfY4D0KbS679TD8HhQu2oW1y3wg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyoWt7Ie; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::42c; helo=mail-pf1-x42c.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797916288; c=relaxed/relaxed;
+	bh=m4EdY9U8AOQcXHktDo7AfxDJKHS09s/Kf4AmAgmF81A=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=JcDneb0U1qqdhiDWm63TRipmfyX8NuF7hIbUwhD2igQxymdQkvY2yoFhFbApmHkfmEc1Mq9ZnoFdoLrwR87vkLirqIbCmbj6dsT2S+pAqjTE8/nGLIMrOW2nJO2uOFvEGq7EaOLfJZd5c31tVX8ccHHgMQoG0aJiuD7HNqdEtNz5885cQxFmrXejNzhSw5NQ9Mm76i5lwmUDUTY+RlMB4WRPre/ZR7jOL20i2jju+fpGujQ08waxh1kar0+t0UUoKsJFR2RTLVzpMywrDPstXko4RMWs2Mb1x2y/jRuCUcwgHN1UcDeh9BkvjSy4RrE52q8cib5HhbtCi653g/ueuA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsepTwRY; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=baohua@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyoWt7Ie;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsepTwRY;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::42c; helo=mail-pf1-x42c.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x42c.google.com (mail-pf1-x42c.google.com [IPv6:2607:f8b0:4864:20::42c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=baohua@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jthdb2DzLz2ybK
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 15:16:18 +1100 (AEDT)
-Received: by mail-pf1-x42c.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso476102b3a.1
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 20:16:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797912977; x=1798517777; darn=lists.ozlabs.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=H4sqLZtdJsLzaB2sJJ6ngq+1fpHnGDBmtfVm3NlP+Dw=;
-        b=UyoWt7IeMi1CUAk4JVusm80SyPknEs7ASOCv/kl8vjDnET3WmKmHX4e34pHqRs8gCd
-         wzmQjjdUyYip6ninCVZWp4LFw6/talG+gMfvs4nPs3EdOkHLs+CZ2HLOWzzC/m3XnELF
-         c42PQZYTJ3Ns/qBwzhNMe73upJ8cDL0UYW7J+CTv+7lFNjmA3wo1oSrqLZNZ6+JV3eAf
-         jwzm6pEYX1v9RWZPFzeVJBzylC1nHsQ6vb+rjulw2noJcDBLiqxpt6OfzIlvyry0Kwpb
-         YPTUbV7keLWUiWITN3WXUDIrEI0rob8dHnv9zV+gP2RrlgY5gymuaidvYCFM2oQFmeZ5
-         Gcpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797912977; x=1798517777;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H4sqLZtdJsLzaB2sJJ6ngq+1fpHnGDBmtfVm3NlP+Dw=;
-        b=dgauEMOm4ZHi4ZDgfi/Jd/BKN4fMq3pBVyuKJX/qSGHxDCiIkEpY/SowsujXuhIo/Y
-         wxTCTw0w7SEYkQ6FXVJqhim+e3PnF5fgFOSGCnMGhkkqgMG4FW41TL84niXp87MZPvUb
-         n7YmQLf6nUxO/SqwtvL5cEJGgoVpmCjEa8ZlKBhBt32vwtI7r1DzRGKK+MmFKNTSy5Uv
-         1OCM3taSvJGMWacqSBzPjfiPfvSMANymQbvc8hSSMciNw7Bhe/AjmyYasDyj0ZQARiTw
-         Z9ZkPKZ+diApct9VQNv941a+udBA2k3tVJILmCGF1EDVVwROETQO5SDlIAK+lXRWqM2w
-         PsHg==
-X-Forwarded-Encrypted: i=1; AL+hErFwm2he1I+fjf7+LifEfQdQKABFnhrIzYkEGCDRI+SBLaFfULJVVlx6xUR16MgVlARu1w9aKZI2KrFjiyI=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFqkfezyvzV47cYJQVaVh1v8a0GL8rJeQTu13tIlh3CvWeq+nn8
-	mWGLygPpQVdttTtRZ43VqJUMnKMqLXRgzWQkbKo8iuEGcqKs0KpxiZxI
-X-Gm-Gg: AZFdTZe0FNKf/RWnit3qjjp9GS9Gai6+KucpACfvxChJ+TDxChowN2jUHpLALFtnYl+
-	ijYiiNsG1wY+x7Z/7PUclO9FPrdiH8sDLLXN/ycS5tzvpIOV5eTUcI4SVL+4JJJXsyk371AT00C
-	uk4kpzfF6Rt7hm2w4RNC57geKmCg7BGFPJgXDw9XOBbqxpZ/PBySkj/IwBOLydvnSMfXQslOhje
-	IafxOAce30clO1PCLW8eCQkiId+FoFU6rF6vD/iE04eSbQ7+0ScdU4uDsxHMZ52hpBH+yjIQOOM
-	cXowc8CziCsuCmP99E39VayDwLLbBFwLoot++BxxUUMq0eZDkQ951hdQgfo4OcBiQJw9y+UR3/U
-	NpvloFsJmXuYzE7TEb/93dbTZacNvWEuRIvrHAky9V4lo0qYVcDL7A0jFlm8xEcE1ZBCY0PpcJE
-	3OtUbb+rO9Z5w0WsUrtDh+cLJ7Er+4WIi/wrEgffmQVwNINzTBhnJTEi/A5l262KkmWhtUis1VN
-	gEZZRVhzdJLKPz0hkEFU0JQmXlWUAKNXBB6TFmA3gTs/uN8bhj76PAM263H/zBsIXHua9HvL6u7
-	qpjVuqBMIAansUHz48+fNh2NR3SYzf0ZdBEVjQlMexaJ6ypNFkqUBu0VxhKJxuSi6wZlog==
-X-Received: by 2002:a05:6a00:aa0b:b0:8dc:85e3:abcb with SMTP id d2e1a72fcca58-8f26f675997mr1311473b3a.3.1797912976533;
-        Mon, 21 Dec 2026 20:16:16 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462928c5sm6908891b3a.51.2026.12.21.20.16.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 20:16:16 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Erhard Furtner <erhard_f@mailbox.org>, "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: WARNING: kernel/locking/lockdep.c:4448 at lockdep_hardirqs_on_prepare+0x26c/0x330, CPU#0: swapper/0/0 (v7.4, ppc64)
-In-Reply-To: <adee3157-3c1a-4659-bb75-b5cdf6a8afa3@mailbox.org>
-Date: Tue, 22 Dec 2026 09:35:47 +0530
-Message-ID: <ld5ic63o.ritesh.list@gmail.com>
-References: <adee3157-3c1a-4659-bb75-b5cdf6a8afa3@mailbox.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtjsC30zNz30hg
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 16:11:27 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B93294511A
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 05:11:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A136F1F000DD
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 05:11:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797916284;
+	bh=m4EdY9U8AOQcXHktDo7AfxDJKHS09s/Kf4AmAgmF81A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gsepTwRYE5UjxGU3aUmryzlVaAT8XOAPCnLCiw0g6xyiFsxBsMhU6CB2vVfz7Nmn7
+	 tdmJyNd/OnWf8I7fAc084ssU2OhhpUKOCmTsYwL3e7KwRLhWlXYCkgt+WPqjXAv7da
+	 wqN9HOJgPSdQjC4nvJEcygpURaIXyzWWS6ypEbgikDrTzd8F3pXh8LTvYsgF/HDlne
+	 gWXC9Xq5EBe5klrWSbhWsSstKcvvGtrbpZS3zQEnQxdCF1BY1CwingpmZEq9oEvlp5
+	 QdaHZ9nDU1+mk3e9lFQvB9VjDKIutMcH1Vh2hos4MrJEbszzC0lu7TZcpBXqPVd4+c
+	 1ZopgUimMDrZA==
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-954564905e3so35869685a.3
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 21 Dec 2026 21:11:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGI5doKFb87rBD6h2snbuX81mzvLczd2lOkZ7fgdL21zCYjp3fMwn7M39ONYVoz5yxDlL8V90z8n23zHyM=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFWPu9de5YH0ZrrawYIkxd2/OYbzHUGiJ/dx8OhDjWJgxF8JTd/
+	GYvYdhuR+YDvTN8qqpmIgbOvlpDUZDKyROzNAc8L1GaqSbtC80ViYVXaHcjDYlMCXHHlpOOwFhg
+	18xmv6VG4DEJobQBf6CKcsGxijntrZV0=
+X-Received: by 2002:a05:620a:4091:b0:94c:8fef:6d5b with SMTP id
+ af79cd13be357-9562b93e29cmr140910185a.36.1797916283336; Mon, 21 Dec 2026
+ 21:11:23 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -97,30 +65,85 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org> <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 22 Dec 2026 13:11:12 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4ykLggjWf-+a1tjJG15DrTk2tVSS41n5+5YVCDpyo6TVA@mail.gmail.com>
+X-Gm-Features: Aa3M54qEfkJR8pW0xMIr0eAWAOzPTLgJOIqiwsfRfxAHu1g9n85Kx8IvqxUDD-4
+Message-ID: <CAGsJ_4ykLggjWf-+a1tjJG15DrTk2tVSS41n5+5YVCDpyo6TVA@mail.gmail.com>
+Subject: Re: [PATCH 15/28] mm/huge_memory: deposit page table before mapping
+ the PMD in UFFDIO_MOVE
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
+	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
+	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+	Naman Jain <namjain@linux.microsoft.com>, Michael Kelley <mhklinux@outlook.com>, 
+	Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Anshuman Khandual <anshuman.khandual@arm.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+	Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+	Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
+	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-Erhard Furtner <erhard_f@mailbox.org> writes:
-
-> Greetings!
+On Thu, Dec 17, 2026 at 4:07=E2=80=AFAM David Hildenbrand (Arm)
+<david@kernel.org> wrote:
 >
-> Getting this on my Talos II on v7.4 with CONFIG_PROVE_LOCKING=y, 
-> DEBUG_LOCKDEP=y:
+> When mapping a THP through a PMD, we must deposit the page table before
+> setting the PMD. On ppc64 with the hash MMU, the lockless hash fault
+> handler relies on that, as it will use the deposited page table once it
+> walks the PMD. Note that ppc64 has proper memory barriers in place to
+> make this work correctly.
 >
-> [...]
-> Console: colour dummy device 80x25
-> printk: legacy console [tty0] enabled
-> ------------[ cut here ]------------
-> DEBUG_LOCKS_WARN_ON(lockdep_hardirq_context())
-> WARNING: kernel/locking/lockdep.c:4448 at 
-> lockdep_hardirqs_on_prepare+0x26c/0x330, CPU#0: swapper/0/0
+> However, move_pages_huge_pmd() sets the destination PMD before
+> depositing the page table. Consequently, a concurrent hash fault can
+> dereference a NULL page table. An unprivileged user can trigger this
+> through UFFDIO_MOVE.
 
-Thanks Erhard for reporting it. This has been fixed by this commit [1].
-Note there were other fixes too in that series. But if you are testing
-things, then you may as well try it on latest mainline tree, these
-changes have been merged in there too [2].
+It would be nice to include the oops message here, if available.
+Perhaps Gregory has one? Either way, it's not essential.
 
-[1]: https://lore.kernel.org/linuxppc-dev/6a02babe73f316616cf829af3ddbbfc61fb4066a.1795603946.git.ritesh.list@gmail.com/
-[2]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/arch/powerpc?id=2a1d5fadcf6989956f9c4885c3451864cf0db560
+>
+> Let's fix it by depositing the page table before setting the destination
+> PMD, like move_huge_pmd() does.
+>
+> This has medium urgency: it can crash the kernel, but only on ppc64 with
+> the hash MMU and 64K pages.
+>
+> Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
--ritesh
+Thanks for the fix!
 
+Reviewed-by: Barry Song <baohua@kernel.org>
 
