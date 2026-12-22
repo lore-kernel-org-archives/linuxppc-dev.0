@@ -2,77 +2,76 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E17606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 10:25:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40244606A33E
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 10:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8BFJFOY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BchDDwEE
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtrq73gVtz3cCM;
-	Tue, 22 Dec 2026 21:25:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::434"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797935107;
-	cv=none; b=MreFYZlppoOeluy8J4w+tGFA7qfMshtXvg0+TVNjn6znmJ1HqYZ+0qMSi+q5jyYdDnd4nJaPQLjr42f5HuWMDfaFm6puYW48UPpQ3l9YBYq+7dI/iMG9IfbsxCn7KBj5y9wNHWB60hQf5yMtT4QpLfhxzNJOh6Tnf2l91d0qsRM8WF6uHv8ALHHNsqfQOzLVbuXNg9FMMW9YoFC6qDKPU+bCzmfauWYoQ0BBbAm5CHCs+wkKB1k2V4NfmRdVNNOmowMg6rl7WC/jns5kprxgnNCD27ZKTN6x5BlwnDHfkI88Vg293eCkZpEgmoPZJC/DsjLDqtAN1yMnnVrtX1+qiA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtrqB4W8lz3bcj;
+	Tue, 22 Dec 2026 21:25:10 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::42a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797935110;
+	cv=none; b=ALoFGmDB08bnhjnpdnGJzW84keUt/Si+ss3pfXkD0rkz9paMlBOAVFSsq5vwJxUw3QIMEIfvir/zPS6lEc4hDdQLNZ4VgoPSvmVscrjIVz5jBqa3Uh1nAAH1zwdkGT21LbrAKdU+ju+x9cxP1X37MeAMnwVtg+7Mj4bDe5u53EnhEg4LoJu85vCSyotWa0KjyI5YdJ/O3w+TG5F2ctwE0952FyulzQkyfc4WSLjYoYaJZUZ3Vb39vCIdrt3A4v8cBgXrAG+2PfnWnjGCErKJElUgIXA83+B1eQh9MNxkHd53aqgYai4XJoGOuFwChs4TMblU/FNhIbZsWU6xi6cgZw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797935107; c=relaxed/relaxed;
-	bh=5zoeZLE+UV6bNGiVa8CpWuEwBsVBspcMQawfBi2CxuA=;
+	t=1797935110; c=relaxed/relaxed;
+	bh=DKYGCmV8ZEm6Q09dqfqOShk9bXtRrFi0Fi9/RcnOksE=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=IFvYxn2GbSa2xTSu5KxGcjuAzvJ8+Kk0LtgZZ0Kd4IprAlEzzi3wUABKb4DmDO/J7uUd79nFAXXyczWJ6kMR5nYdM2WyZviMdJg/p3vfJVS0JiuJrAYQZOVuDyGIqYwRpwbV0gLN/URN4k7QlE1gA0WZbdW32DhdKr8Dv2mIPcdUAFFJYsRhqrS+RMOW0Dcqye6vAwy6rsbLD8chZmu9rdZ9Kt0zpT7j++RUXqmR1bGX8RRla2yksfpfXkOxDiJ3TMkAw/TYWZiorNYUJMFBWIL5HAKN+d4byVZQlwwhla7MmPaKGPFVh+qV8zm1kZ6fnnSry2EgNWifiIc5Ix52xw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8BFJFOY; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::434; helo=mail-pf1-x434.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=U0HfSarV6QHxxZXNt1eWJWyCiFUHmw+yEnx/zl/MYTZMOmQrNFt8HBm9eocULynb+HovCCOETNatO/xbF59hdFXSHdGKLPljF0PY5VxyLub62eZl6qEYy0GcLHPIj/AqomHU8NFZz0zWy5wQMacyGf+V735EMYRRjznMaJbJ7ZpJ45jxkMln2KBAwjGZQ0GeXSXinxPn8T1R2sNsm5F3/8jgG3FAChkkOiL7Ih0Won8QYgsgE7Z+vGliBI73x9Ebz/4KEE2WYdopSvkb6xyhv8T8vDgbdxJC69JHjGSVD70dFj2fNflSC/YqiPKaxN3r18O7slBXTHNIHgNCvJwGMA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BchDDwEE; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::42a; helo=mail-pf1-x42a.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8BFJFOY;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BchDDwEE;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::434; helo=mail-pf1-x434.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x434.google.com (mail-pf1-x434.google.com [IPv6:2607:f8b0:4864:20::434])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::42a; helo=mail-pf1-x42a.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x42a.google.com (mail-pf1-x42a.google.com [IPv6:2607:f8b0:4864:20::42a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtrq64v6Lz3bcj
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 21:25:06 +1100 (AEDT)
-Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso12730b3a.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 02:25:06 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtrq96ljMz3cFM
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 21:25:09 +1100 (AEDT)
+Received: by mail-pf1-x42a.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so451457b3a.3
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 02:25:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797935104; x=1798539904; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797935108; x=1798539908; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5zoeZLE+UV6bNGiVa8CpWuEwBsVBspcMQawfBi2CxuA=;
-        b=S8BFJFOY7R+2WBqQYg4bhRg1O4I7qqxpjt1Pxl2B1G+jv4FbdzugrAmg43AXOh8LNu
-         KbsRWNbSj8lci6m+AK6jcM3iXMw5nEx3KnzxdAMEfqKFlO1RAN7zLxFgYHxqdYxMdOHR
-         3ikIl9tz20H24lTg2Q5UpWrv0mv2M4pcdJsNzM5RbsDNcXJBn7fknWglTcNKpx+u6muN
-         fTUzH2l2IU+0bq8dDCeNCMQv6RZpN+n0CTxnGlWVk7BYga0Kgndf5SjvP0O+9/Czv4L/
-         9KEySENo8L4UeKBD0l5JSzfI2wqNLISx5YyMOlutQNC+6RM0VVISlCR261jsAubh2kbm
-         pGNQ==
+        bh=DKYGCmV8ZEm6Q09dqfqOShk9bXtRrFi0Fi9/RcnOksE=;
+        b=BchDDwEETPsaSAOcJGp+RQ1KCtJRmEhpUMzMqJVVyEIerkaG+s4z6GNtVCdpWW/zB6
+         eI009sDQdZWLNA7H47r1VYLGJMQjBWJOAH6NIPO34do19jo7GgbsT1SkRjTQ310b5wwu
+         TU1Mdfej/m36kJTeeAsaBJr1qTltRx29TKmAck80llDbrKGAj9fQpgHSGbBXQgbGlPzn
+         93lm3Sf7VrS3tDmqE3n3VWqE07hcbpw5mxvVEAQIJE/6BfbSl0JaBoBqwmTWixR2oMgz
+         0ujbndsDcnYMU9ZxiocZ6Nfo2GjKWW5+hMvbP9PA7L3Bvy8aAc4jWxJAeiOVwOANWOiL
+         z/Zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935104; x=1798539904;
+        d=1e100.net; s=20260707; t=1797935108; x=1798539908;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5zoeZLE+UV6bNGiVa8CpWuEwBsVBspcMQawfBi2CxuA=;
-        b=mDCte6wrkiG9ruNlg+hVn6IBmZ8kJ7//qCyFxWm5xT55q7+FwKw3tvShgTFy/ITFDC
-         VWNKIZmgk4oC/U3BQ8oqssWVuH28sWBrVqJCgo89BJtcbxY6HYgDUdv/jwm2c1YvKbFt
-         9TJ02uV4KtrmyoalFU+WXrY0YWMNEm1FMfMA3Hn2L/msCC7IbnOhYUmqN101qFLFCgTD
-         uVz5QHY6VtiBTtUeXOpfcmMzEL/NCnFzppvS4sFqlEgls5T0iKDM0XvGt50oBL+BIgQj
-         xZcdGbv3oyXCnFHUaClRppxTuiogPGKtOBps2ioZREdxJzyY4FxRaVDeS3T9152mRTaj
-         N5bg==
-X-Gm-Message-State: AB4q+uGDSvwXK2fAV1mYuOyVbWEVYjU/XGJ5iBuVVfXjJJ+mb49OSKEs
-	Tuo9uo1DR4o7PksS8Q7tYVJ5doVsNbSoVmdYNEK6B11UtblAxNriO3oqUmdkHQ==
-X-Gm-Gg: AZFdTZcfVrL1yERoh4hnxZfBsWxCL1MjgXOlQpjgWDI25Lb/fj4ZHtn4FfXfAPUbxas
-	eNVLGuZZvH3TZoM3RuCEMbdX3HGl7VF780TFDwiPAT7kbrMAX4nT9yEi+sulPw8vazVvE/6BQfY
-	rcdbwg3SF3C0soOia/9554TRFmRSyERJRxsoq1HbQ4Pb+K9Sgnz9Br/GouPaEuFwiGkGNmQmeNd
-	IsU2qZXnUpmpZ8lw8nBGSzuj2ZnSZXjSPNlPaMEdWoECLsrYRWzEFhNWgL5u6dVLMOcRVBOXXiJ
-	aaUHTx5vBg1IWXe/P7wYffEIdLRZXEywtz0u9qN059BKCScbZFJWbr5sPr9RtwbhAb9hOIhzGMB
-	aho33luVyL4KodAXDCWfP5R1jUGKTpp4A7cQoUKeJTrwDMW3TLYcp3/fg3ZxcJ9uZyWX86oP+pT
-	DPfih6LwCmjhEzl6ZoIXGwUXGup9vpmU5OOMIjfB5Byaa+oDnMuNMl+yTv5L+cZWQBHoOxoBDTa
-	cTT0O4SJFU735RFo8KSTWIQe4AsA3htLiZT54Bu44H9QK9kN1oYuWVdYZ+CXSjlpPgMoyZVcxAv
-	WHyurf40iR/eq3ZoraLOO/J+a0SRrFTMSSUBoSzkcZTEwvnOCPQCkpQrwQnqDNLqIjLWSiwArdo
-	B
-X-Received: by 2002:a17:90b:3c83:b0:3bb:ac94:3435 with SMTP id 98e67ed59e1d1-3bbbb4404d1mr1514738a91.15.1797935104421;
-        Tue, 22 Dec 2026 02:25:04 -0800 (PST)
+        bh=DKYGCmV8ZEm6Q09dqfqOShk9bXtRrFi0Fi9/RcnOksE=;
+        b=STxuqitS0gfhf6DjYmga4pSNWZ/hEuD9s2Z9Kxz7OoMEwXbXQWfZSYQ58F4NiRz4Fp
+         2m/FozhyyoUI7mJHM0yj7CzX02oL6rAcoePndhbHkANSvQBuv2eSe+NF3LqmmlEHta79
+         pj33lmb3ya6TzqOvyRYZL66+IakTKTUrZvwJonvQbDh6I30y8Kc7GX49GWkxr0YaVBlr
+         lWryW55X0Bn6uOuWf7sNwQ42Xhz2ctj4QMnWFZhKdQhJTqGVs2jreOX/PkeE3NBM2SrL
+         tuOr6VyAdo86drBv7DWc3iEDw0Q8hzVjy11vp/dhM0iYLYB0zAk14x/65JwdyyNiWvwv
+         PX7A==
+X-Gm-Message-State: AB4q+uG8cGN/SqYqUbammbEMHmip46EDmATn8vKPytlzdAT1mD0irx2F
+	RcHtORiHU3T0Fr8l6n5FIoLezRYDKi54IxtjkhHYTuVXPMnveDSsgOIT2mNb5Q==
+X-Gm-Gg: AZFdTZccdKpnDQBpNjTAGcta2fT3DFv1HhIV6QNn9I2b5GmcNZBDpaVido+wpmMHHOg
+	ugx9qDPi5U7DOwpg4W9BI/s0AMc2bbDzFlYj2M1gWyU3kv5WjdozeUyFKnA0KyaH7k1PgtA1XlP
+	v4ulp2HEBVYHKkh26kQkg9C70LhxyTWODTVi9qj8T9nXTydUO/0DUdvDIfB5mGKAEMumIiBZWhA
+	FR19tITl05XvakdYwLMC6Fx4Pu0Nf6jrKfw6O9fruAKdhQTt6nh4wQIXsdwxd5a1jTbfgrrArLa
+	RPQ4H463oWw+tpL28loAR67KN+SonXgQS8AOhUAKwKat1i9rzgTkDyukX05uNKpdqUJjJIg3He5
+	nfYst1itK2QqFX6GFqHHvtY5M2E47eyOXx+4GdLsk7TVyCsWZdcniwvgeMLiNuJ8rPolx1crEuW
+	QzrtxkFB0t8dx8F2mikhUmyhjQgVDmtq0aCi6e4+XAK2r20EEg+WgB/xyFE9pYNdsvcyMevUecK
+	1MzWeMG7Vf2kPJuRQdC2GKAVU09BLVX2GsoftvgUKMFcdqqibrptMhA4ZYigSSCEmkA/ucCkgta
+	TQvVm7bESq5VlvKhgdlb1kP4oj++79zi8RnOHJ4ifYseN64sNT89JTDb
+X-Received: by 2002:a17:90b:2807:b0:3b9:b938:9035 with SMTP id 98e67ed59e1d1-3bbbb7de9b4mr1513852a91.57.1797935107906;
+        Tue, 22 Dec 2026 02:25:07 -0800 (PST)
 Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.25.01
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.25.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:25:04 -0800 (PST)
+        Tue, 22 Dec 2026 02:25:07 -0800 (PST)
 From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Marco Elver <elver@google.com>,
@@ -83,9 +82,9 @@ Cc: Marco Elver <elver@google.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linux-kernel@vger.kernel.org,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC v2 06/15] pseries/papr-hvpipe: Fix hvpipe_status race between read() and IRQ handler
-Date: Tue, 22 Dec 2026 15:53:53 +0530
-Message-Id: <9f14415bebfc72d1670bbf7ad3342325c296c6a1.1797933993.git.ritesh.list@gmail.com>
+Subject: [RFC v2 07/15] pseries/papr-hvpipe: Return -EFAULT from write() on a bad user buffer
+Date: Tue, 22 Dec 2026 15:53:54 +0530
+Message-Id: <0db1a38c0c66799228be5e4fa84a465d17a330d4.1797933993.git.ritesh.list@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <cover.1797933993.git.ritesh.list@gmail.com>
 References: <cover.1797933993.git.ritesh.list@gmail.com>
@@ -111,220 +110,48 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The hypervisor holds one payload at a time. It does not send a new event
-until that payload is received. When an event comes in, the IRQ handler
-sets HVPIPE_MSG_AVAILABLE in the hvpipe_status of the source, with
-hvpipe_src_list_lock held. This flag is the only way for the driver to
-know that a payload is waiting.
+A write() which is given a buffer it cannot read from, should fail
+with -EFAULT. That is the error for a bad address and it is what
+read() of this file returns in the same situation.
 
-So read() should consume that event under the same lock and it should
-do so before it receives the payload, because the event for the next
-payload can come in as soon as the pipe is empty.
+But papr_hvpipe_handle_write() returns -EPERM instead, which wrongly
+tells the user that the write is not permitted.
 
-But read() clears the event only after it has received the payload. By
-then the event for the next payload may already have come in, so read()
-may end up clearing that one as well i.e.:
-(status below means src_info->hvpipe_status)
+Fix this by returning -EFAULT.
 
-	read()					IRQ handler
-	------					-----------
-	hvpipe_rtas_recv_msg()  /* payload 1 */
-						/* event for payload 2 */
-						status |= HVPIPE_MSG_AVAILABLE
-	status &= ~HVPIPE_MSG_AVAILABLE
+While at it, keep the return value in a ssize_t. It was an unsigned
+long which also had to hold the negative error codes.
 
-read() also clears the event without taking the lock. So the two
-updates below can run at the same time on two CPUs and one can
-overwrite the other i.e.:
-
-	read()					IRQ handler
-	------					-----------
-	status &= ~HVPIPE_MSG_AVAILABLE		status |= HVPIPE_LOST_CONNECTION
-
-In the first case payload 2 stays in the pipe and nobody knows about
-it. As no new event comes in until it is received, the pipe is stuck
-for all the sources. In the second case the user space is never told
-that the source has gone away.
-
-Fix this by clearing the event under the lock, before the payload is
-received.
-
-Fixes: cebdb522fd3e ("powerpc/pseries: Receive payload with ibm,receive-hvpipe-msg RTAS")
+Fixes: 56dbc6678bbb ("powerpc/pseries: Send payload with ibm,send-hvpipe-msg RTAS")
 Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 ---
- arch/powerpc/platforms/pseries/papr-hvpipe.c | 92 +++++++++++---------
- 1 file changed, 52 insertions(+), 40 deletions(-)
+ arch/powerpc/platforms/pseries/papr-hvpipe.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/arch/powerpc/platforms/pseries/papr-hvpipe.c b/arch/powerpc/platforms/pseries/papr-hvpipe.c
-index 08bc6ef655fc..dc3dad5205b0 100644
+index dc3dad5205b0..8f9a7c11ae16 100644
 --- a/arch/powerpc/platforms/pseries/papr-hvpipe.c
 +++ b/arch/powerpc/platforms/pseries/papr-hvpipe.c
-@@ -171,6 +171,31 @@ static struct hvpipe_source_info *hvpipe_find_source(u32 srcID)
- 	return NULL;
- }
- 
-+/* Read and clear the event under the lock, before the payload is received */
-+static u32 hvpipe_claim_event(struct hvpipe_source_info *src_info)
-+{
-+	u32 event = 0;
-+
-+	spin_lock_irq(&hvpipe_src_list_lock);
-+	if (src_info->hvpipe_status & HVPIPE_MSG_AVAILABLE)
-+		event = HVPIPE_MSG_AVAILABLE;
-+	else if (src_info->hvpipe_status & HVPIPE_LOST_CONNECTION)
-+		event = HVPIPE_LOST_CONNECTION;
-+	src_info->hvpipe_status &= ~event;
-+	spin_unlock_irq(&hvpipe_src_list_lock);
-+
-+	return event;
-+}
-+
-+/* Give back an event which read() could not deliver */
-+static void hvpipe_unclaim_event(struct hvpipe_source_info *src_info, u32 event)
-+{
-+	spin_lock_irq(&hvpipe_src_list_lock);
-+	src_info->hvpipe_status |= event;
-+	wake_up(&src_info->recv_wqh);
-+	spin_unlock_irq(&hvpipe_src_list_lock);
-+}
-+
- /*
-  * This work function collects receive buffer with recv HVPIPE
-  * RTAS call. Called from read()
-@@ -347,16 +372,6 @@ static ssize_t papr_hvpipe_handle_read(struct file *file,
- 		(size < HVPIPE_HDR_LEN))
- 		return -EINVAL;
- 
--	/*
--	 * Payload is not available to receive or source pipe
--	 * is not closed.
--	 */
--	if (!src_info->hvpipe_status)
--		return 0;
--
--	hdr.version = 0;
--	hdr.flags = 0;
--
- 	/*
- 	 * In case if the hvpipe has payload and also the
- 	 * hypervisor closed the pipe to the source, retrieve
-@@ -364,40 +379,35 @@ static ssize_t papr_hvpipe_handle_read(struct file *file,
- 	 * then notify the userspace about the hvpipe close in
- 	 * next read().
- 	 */
--	if (src_info->hvpipe_status & HVPIPE_MSG_AVAILABLE)
--		hdr.flags = HVPIPE_MSG_AVAILABLE;
--	else if (src_info->hvpipe_status & HVPIPE_LOST_CONNECTION)
--		hdr.flags = HVPIPE_LOST_CONNECTION;
--	else
--		/*
--		 * Should not be here without one of the above
--		 * flags set
--		 */
--		return -EIO;
-+	hdr.flags = hvpipe_claim_event(src_info);
- 
--	ret = copy_to_user(buf, &hdr, HVPIPE_HDR_LEN);
--	if (ret)
-+	/*
-+	 * Payload is not available to receive or source pipe
-+	 * is not closed.
-+	 */
-+	if (!hdr.flags)
-+		return 0;
-+
-+	if (copy_to_user(buf, &hdr, HVPIPE_HDR_LEN)) {
-+		hvpipe_unclaim_event(src_info, hdr.flags);
- 		return -EFAULT;
-+	}
- 
- 	/*
- 	 * Message event has payload, so get the payload with
--	 * recv HVPIPE RTAS.
-+	 * recv HVPIPE RTAS. For a lost connection there is only
-+	 * the header to return.
- 	 */
- 	if (hdr.flags & HVPIPE_MSG_AVAILABLE) {
- 		ret = hvpipe_rtas_recv_msg(buf + HVPIPE_HDR_LEN,
- 				size - HVPIPE_HDR_LEN);
- 		/*
--		 * Always clear MSG_AVAILABLE once the RTAS call has drained
--		 * the message, regardless of whether copy_to_user succeeded.
--		 */
--		if (ret >= 0 || ret == -EFAULT)
--			src_info->hvpipe_status &= ~HVPIPE_MSG_AVAILABLE;
--	} else if (hdr.flags & HVPIPE_LOST_CONNECTION) {
--		/*
--		 * Hypervisor is closing the pipe for the specific
--		 * source. So notify user space.
-+		 * The payload is still with the hypervisor if the RTAS call
-+		 * has failed. -EFAULT means that it has been received, but
-+		 * could not be copied to the user space.
- 		 */
--		src_info->hvpipe_status &= ~HVPIPE_LOST_CONNECTION;
-+		if (ret < 0 && ret != -EFAULT)
-+			hvpipe_unclaim_event(src_info, HVPIPE_MSG_AVAILABLE);
- 	}
- 
- 	if (ret >= 0)
-@@ -450,15 +460,17 @@ static int papr_hvpipe_handle_release(struct inode *inode,
+@@ -257,8 +257,9 @@ static ssize_t papr_hvpipe_handle_write(struct file *file,
  {
- 	struct hvpipe_source_info *src_info;
- 	unsigned long flags;
-+	bool msg_pending;
+ 	struct hvpipe_source_info *src_info = file->private_data;
+ 	struct rtas_work_area *work_area, *work_buf;
+-	unsigned long ret, len;
++	unsigned long len;
+ 	__be64 *area_be;
++	ssize_t ret;
  
  	/*
--	 * Hold the lock, remove source from src_list, reset the
--	 * hvpipe status and release the lock to prevent any race
--	 * with message event IRQ.
-+	 * Hold the lock, remove source from src_list and check the
-+	 * hvpipe status, to prevent any race with message event IRQ.
-+	 * The IRQ handler can't find the source after this.
- 	 */
- 	spin_lock_irqsave(&hvpipe_src_list_lock, flags);
- 	src_info = file->private_data;
- 	list_del(&src_info->list);
-+	msg_pending = src_info->hvpipe_status & HVPIPE_MSG_AVAILABLE;
- 	file->private_data = NULL;
- 	spin_unlock_irqrestore(&hvpipe_src_list_lock, flags);
- 	/*
-@@ -466,10 +478,8 @@ static int papr_hvpipe_handle_release(struct inode *inode,
- 	 * payload, issue recv HVPIPE RTAS so that pipe will not
- 	 * be blocked.
- 	 */
--	if (src_info->hvpipe_status & HVPIPE_MSG_AVAILABLE) {
--		src_info->hvpipe_status = 0;
-+	if (msg_pending)
- 		hvpipe_rtas_recv_msg(NULL, 0);
--	}
+ 	 * Return -ENXIO during migration
+@@ -329,7 +330,7 @@ static ssize_t papr_hvpipe_handle_write(struct file *file,
+ 		if (!ret)
+ 			ret = size + HVPIPE_HDR_LEN;
+ 	} else
+-		ret = -EPERM;
++		ret = -EFAULT;
  
- 	kfree(src_info);
- 	return 0;
-@@ -487,6 +497,7 @@ static int papr_hvpipe_dev_create_handle(u32 srcID)
- 	struct hvpipe_source_info *src_info;
- 	int fd;
- 	unsigned long flags;
-+	bool msg_pending;
- 
- 	src_info = kzalloc_obj(*src_info, GFP_KERNEL_ACCOUNT);
- 	if (!src_info)
-@@ -516,6 +527,7 @@ static int papr_hvpipe_dev_create_handle(u32 srcID)
- 	if (fd < 0) {
- 		spin_lock_irqsave(&hvpipe_src_list_lock, flags);
- 		list_del(&src_info->list);
-+		msg_pending = src_info->hvpipe_status & HVPIPE_MSG_AVAILABLE;
- 		spin_unlock_irqrestore(&hvpipe_src_list_lock, flags);
- 		/*
- 		 * if we fail to add FD, that means no userspace program is
-@@ -524,7 +536,7 @@ static int papr_hvpipe_dev_create_handle(u32 srcID)
- 		 * global list, then let's consume it here, to unblock the
- 		 * hvpipe
- 		 */
--		if (src_info->hvpipe_status & HVPIPE_MSG_AVAILABLE)
-+		if (msg_pending)
- 			hvpipe_rtas_recv_msg(NULL, 0);
- 		kfree(src_info);
- 		return fd;
+ 	rtas_work_area_free(work_buf);
+ out_work:
 -- 
 2.39.5
 
