@@ -2,80 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE17A606A337
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 23:05:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE96606A681
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 23:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=b/sY5clu
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=eTj03lsO
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jv9hC0vzMz3cH7;
-	Wed, 23 Dec 2026 10:05:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62d"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797980715;
-	cv=none; b=a12NjaXLBSf17FD7CuumT4ZK/XSDqG00Ux9MF7424Ohg6U/6+wa3UfeHrkZnJqwSx1IfNcK9c5+3E8xuGCjYxIGwQdzvSroPXLYwoajEnk7OaU+M5n3S4usYRbi+XJ1xl6rX5o54uB/XW+/LzMgCmP8LD+w5DJHWwYkKUsoAWsnKYgcONpHH3ciIfbFlES33n8WSpNFNEZikWBdmiOJIhKJH/Pmbd16UwwN0zV6DfCas+YnmBqq7ACmiY4hi56iGoc3IoySxqArgdrfkTONhfnL9AIU7g1PYHQOmkb+AcFiJGXXiyHx/JsdQ2vsKAB67VIIklHovUJSVDmfTEMmg0Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jv9hJ1hS3z2xLf;
+	Wed, 23 Dec 2026 10:05:20 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::629"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797980720;
+	cv=none; b=iltfySZGpx1nV3PMsQgYTqj13EMtR0/Jmw3MMV60IBkgmkgVeA1TwsiD8LyXl7o8yVzu0GR6fYXqmn/OzEuzoa28B0rxbbPgg0MTYvGOJDm39AZNJy1Q23Kq+oa4PWaco7f40+kPBvIGt6MWJtmgy8MSYnJ+4FTJTo/d5DbiohsMFgq3zB5o+l6UCKdnZHUoWwRV49z9h4ABYqr7D/dXwQWOmEyfvzKD0ODVN+SSAuOT1XaYUGTRGGbLPxqJB+46wa8vzG9HzfgdueYwFVpAGYlf3T294ulKc/FHt3J/OGY9qOTI8ujHA5EpkUqMMIbCLFbXhxV2FwCXvwfCuEgvVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797980715; c=relaxed/relaxed;
-	bh=KdV4NVQVvuJ7uOYO5jLhRfzjrkZKXIXsqCyS6ifhQ3I=;
+	t=1797980720; c=relaxed/relaxed;
+	bh=ezQKII7i+L7wyxOFUAYOC05/OhVw7LMNQj0kzCJJrGE=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=Z0xbLBqeK27dBpiRSIjFkSKxLWkex/awoxe4txrs6+mQTovYKpd7F65NMwAlvHS/c+1L/fZcnlOVOpVYKGliQ3uxU6pYBSJnF6gmA/s8XPnehbevBkHDnIDJjl7Q1pLsqH9dI+9hGBwuFIFwROYNjkGE0gQmDj2ktE3wSTubshPgoSYGsmHzjhijKvQ/CBMc6H73QAZF6D9rDkCOSIlfy6jw8pz6VmcDFOJT8dwfv4O7L/jj3n2RRY0rKvlx5vbR87x5Dgl8bjtDo9DuAyb3R8Q34jilUkTnuSwANrWc4XKDLKMG7N6GubY2uGjPFL6fCkgzs+gMng8YOQT7ASuHSw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=b/sY5clu; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
+	 MIME-Version:Content-Type; b=BzXRGpM4UJ/JXIREo6zTI8Gz5hZN2ihAoi6vXO9Zxr8deutb3YXVdM+MErUmmUFCaPrXo0i63eg2byWdpkigW5mQRpMcNmbpaYh2ut6FmZhG24aurnl7ENH2vsqhmeuJb83nXuo2pspkGWKnE5DnDTAR88BkhwSjrTAqvcSNuPv/2CGC04MRSf674bukZM9s7FP5H7maB5DfkCTttW+XoiDu8H9k0978AunYJ5Ap6h5Jh5r3mKt3QX9fVyrhdsUTOm3W/aS9j0gkuao7jmY84hgAj2eV6pXCQ8B5T50SkrFbqpREpgrTtMTa/eOczpP5HN0cx4FI7VI9KOJ9JvWvcQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=eTj03lsO; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::629; helo=mail-pl1-x629.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=b/sY5clu;
+	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=eTj03lsO;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x62d.google.com (mail-pl1-x62d.google.com [IPv6:2607:f8b0:4864:20::62d])
+Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::629; helo=mail-pl1-x629.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x629.google.com (mail-pl1-x629.google.com [IPv6:2607:f8b0:4864:20::629])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jv9hB3ScDz3cHC
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 10:05:14 +1100 (AEDT)
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f775b08c86so7187895ad.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 15:05:14 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jv9hH3nTlz2xGw
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 10:05:19 +1100 (AEDT)
+Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f7309e15a4so11310975ad.3
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 15:05:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797980712; x=1798585512; darn=lists.ozlabs.org;
+        d=tle.id.au; s=google; t=1797980717; x=1798585517; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=KdV4NVQVvuJ7uOYO5jLhRfzjrkZKXIXsqCyS6ifhQ3I=;
-        b=b/sY5clugoKMiReVhDcunu0hEPgUVdIDxsWB6J0/XYftssmOaVeR04R/B7bggu9VDt
-         Hsyft0m9/rsZOG+o2QGAK2/8E7Uch+f8MneadBKlGrpZXh9EDb8QROo0+PVB86p6IKaq
-         lCyBHi5N7igvlt6fOZAOfmxaKlwYMcUHcj9AE95sT05wSFLu9Mj0NBVkjfeyH3Z8XI0+
-         1zs4PVjPfWptQxIjzP2XQZvBaIuEjDAtU56znvpFcAUuh+XoesKOEY2osh0Hxq+WRwme
-         jxIgykIYddBbtyeI9URbsnQva1ZSDaBjpRgz30mrayPghHH/XmPFWup2STphA2ZVtJAx
-         ANxw==
+        bh=ezQKII7i+L7wyxOFUAYOC05/OhVw7LMNQj0kzCJJrGE=;
+        b=eTj03lsOoRGgv16CtHLHMlwqfXlxO8655Ll+XMkJIca/8RJpKWqbhHVwd8AJ61YWwQ
+         XUZZJ1msErmLGbli5v+atb57dqbBhHjOOvlzS2rkMslX1xx94Z7YdF/6hnbk1wGb4yhN
+         S4e1VG+U4qXIkZrEnsphVs/b61EAYQT65zkbeBq9q7pyrw2eHUE/+H1qIAE1xzGA8GAM
+         cayH0UiZHxjCZaEEe+5XB4/CYhcsSr1IrQdesu9S+Bg/FQkWp8s0lbbYwHDSo8WJhiTk
+         mwMomDH14HroVZl7I7L6lnBSbZL1/WU32xU1DaevKa87FcozMVkqWfxfmX8PftsJmjEx
+         QQ+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980712; x=1798585512;
+        d=1e100.net; s=20260707; t=1797980717; x=1798585517;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KdV4NVQVvuJ7uOYO5jLhRfzjrkZKXIXsqCyS6ifhQ3I=;
-        b=Rj9G0oWptW1fAg/Ka/wRbToEhCneDL7LS0bWQq631kM4b+9C9yfyTPpGrvN23/a/EE
-         VMz8sgr7wrWMZQvF8ufGIMjydnflh2UKkd0yLGrqxTVPVaTS8cVbysHrVRWSS7hxtxFl
-         foqZHnXFpSlSAHlZCqwnURM8xVMyDaqBmnYQ9lmnXxpB3L9Q40UXqAcsFFv1Iqm8vMIv
-         7ZjsTuWX/0aKKtASX7SjKjoQgx8rEmySZ09ZLazdMlWOFSb9oUubpYk5F9oa7cpsPtnM
-         cZXRgNvw4guZL9XA86K+PhE6t+l6VPPVu2HW0XJuuMfJQBcxRlnLPSUULBDn1KImI7c/
-         XlaA==
-X-Gm-Message-State: AB4q+uGlwupOxnnpKsbqFBOgmcRX5DnVG0aeyQuCRluTXHGvaZIsLMko
-	dy2qFkibLPnoRglVlfApRUn15ETLvIm9eg5Ut4cBAFZGy9xb031ZWhgZsiyvtBDjM4nkLkE71wp
-	XSYktSonBzw==
-X-Gm-Gg: AZFdTZe2ejARXYZTMJRAFu3zxs5kKBQC7wAxT0dCYTySYw6M9fx1KHu3MQbTCpDMDwP
-	39K+0B2Dh5f8bwfnO1QFm3ND5Biys89TXiuyFCTrly/4K76LffimNl6HMoVUXMzabJhLv3Vr6tJ
-	YmGV/fBK28wPBBD9AUL46BiK4afpF4xqBXD8yytOlskpVyeVaYR2koP9s6qBHQGYPSSgjeWrF5s
-	xfcmPX0BUNotR0jIe9MOJK31ihgVMndnJkm4dug17bxZ07ZDlVxvE4ufNoSEH39VytFRT7r23FW
-	6TvvGp02tvfjxJXQpVIpeZuRgRYYAg3X8RBDF/Af7IBX+g7AEcDlLCZB6RiGwUpQHzsBHNPUrnI
-	x4qjiuVMaqSeH8YcwFDFeYeAHsrSrHjBG9oIrvySUoQ8ZvV2dTZ8bycYQTYvOZ+D/EL7v763yVA
-	FqwKWlwyPIFPIueUosxzhe960MO86G1vLYySrbUQUX86anPKoqWRN+mPMDIjRurLu7rvFHRecCe
-	By6RHgomBfeg77YIcpnBm0H5BOq7Ji4zJE35Ge88dbSRqjrp/UhGGkDUZDq1HXt8I03rvTk4kzp
-	37GIc+t9rU01FO/lfJ/0z+Ncnc5LpD+yHz5nKf0V79TPqlXOwDqUMgSWxowL107t3E84NLdobXj
-	/3Nd/K0dr75z1OKj/0/QRPZs6vMiU8Y3rpAQGYJWFRWy1mkSjtZJrHP6/NuJd++/eLo0LuJ8EJt
-	iO+ixonxQXerhln9f8
-X-Received: by 2002:a17:903:9cc:b0:2f5:323b:cb50 with SMTP id d9443c01a7336-2f7723a4f45mr31890115ad.42.1797980712356;
-        Tue, 22 Dec 2026 15:05:12 -0800 (PST)
+        bh=ezQKII7i+L7wyxOFUAYOC05/OhVw7LMNQj0kzCJJrGE=;
+        b=vEkdyzxkul+rKNXNJQH6hT2UXvzjNSHZmzLAVF24Gv8p59W/76XBts2ujK50JPcVHg
+         O9TcfK9M7gVuQgHVapjc1l58Vv695d6hl76t1zI1bndHvHofGAbqYFnI17rvIakQMlIA
+         lXtKh7nAwRgQvQIZ2EPL61CSDGjXKwO1S64q50yVVaBvDF0WLX7FwdhzsvJZRSBPLQjG
+         lCs1yV+rJmIiuyrjL2Wrbf8QH/Cn6CmeD7uQTonux5OvXgDxZgVFx1IIbdA+vkTC1ia/
+         TTf+vHZHZsZrgGzklqbWt4drx6YR4wyHOcPBAQUFPCDgnuFnxkAKOH12WUwMI2bGXdaz
+         7kKw==
+X-Gm-Message-State: AB4q+uFlnBlVIU9kXRz5bDdcDbcBV4aT4DpcKvhHzNlDo4wVY329xfYP
+	8U9cYU/rCgD+yaRjO0HXibOxeFsYwH+vTJc3D/tQ/R/Tb1X2v8dC/oVQ7HoCx1TvbGy86RFtJRk
+	zg9GkHbxMFA==
+X-Gm-Gg: AZFdTZcCbw+K8iBmwSEb+2ETin1a3Dr4hcM7/jjvxnOY0ObEW+bGjRPlbfkg7Vog/aD
+	ad50W5GmeKunKkQgUnuHYXTHVkF9muQzIbX5YMWiyW+3400qWwSmqjMz/NZuGgJm8CUNrJ3FPTl
+	Rqa6t1t5btRL4W4hi0FMA+XsQflkjaMfyJ9FgSLFzoR2CvoExm+bX5Wvi6w+FEiGeUQ3TO5RoNc
+	O1b9pUtauOJxa0dwf3QzMPmLGud2qiRAtyXdLlKssnJ0fYawf04emMrbBVGJl+YEzUBXWzbEgFD
+	ffafVILzjv36rywdor4rcbYppB0SnGyAfX4aP+7zM7hECoD14LVuCXPHbt6L47jpmmy/Gle/g0P
+	kjWl7VZA0X9GE3XqPzyQC4ZMFDJ3egaUBiLQbVZf17Ue5Tfqud21PwvRkkAkqYNNYeIFMZK5riI
+	U9ukKxQrGKHLEX0ov4WgJxsPCO2XjYzK/gLE5Fvjb1Ke6G9RHcY9xg1gQcYHf7SiCB/ptUksRuS
+	fwb5oLXZ4PZ1W0iYncT9wQPir/rRTqHeJIOmfdOU6P9eqNEs59YFUNVr+u1XeZhFVh6YEJ/Tw1u
+	+hGDcFsTE9ZsKK2kw+JMzLVMSLb2NShfsedj5159bjgQjUP6ODHAgiPLNRh3gnNeTsW8YrQnfdK
+	SM6i/N/1M+XdAv4+VJClOLRQw5xBjpi91avhZswcve/B7a/auvRFQoIesPurctpndw8uDdnL6o4
+	dFfOs/xIBVez9GX2Y=
+X-Received: by 2002:a17:903:98d:b0:2f7:1a51:56cf with SMTP id d9443c01a7336-2f7722ffedemr34541885ad.18.1797980717621;
+        Tue, 22 Dec 2026 15:05:17 -0800 (PST)
 Received: from MacBookPro.lan (2403-4800-34cf-9200-a4e5-8a22-4475-4a35.sta.dodo.net.au. [2403:4800:34cf:9200:a4e5:8a22:4475:4a35])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.05.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.05.12
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 15:05:12 -0800 (PST)
+        Tue, 22 Dec 2026 15:05:17 -0800 (PST)
 From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -89,9 +89,9 @@ Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 3/6] powerpc/swsusp: Touch the hard lockup watchdog on resume
-Date: Wed, 23 Dec 2026 10:04:42 +1100
-Message-ID: <20261222230445.35663-4-8@tle.id.au>
+Subject: [PATCH 4/6] powerpc/swsusp: Copy the image back in real mode under radix
+Date: Wed, 23 Dec 2026 10:04:43 +1100
+Message-ID: <20261222230445.35663-5-8@tle.id.au>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261222230445.35663-1-8@tle.id.au>
 References: <20261222230445.35663-1-8@tle.id.au>
@@ -117,47 +117,176 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The hard lockup watchdog measures in timebase ticks. A kernel resumed
-from a hibernation image still has the heartbeat time of the moment
-the image was taken, while the timebase now reads whatever it reads in
-the machine that was booted to resume. When that is less than the
-stored heartbeat, the unsigned difference is enormous and the first
-check reports a lockup:
+swsusp_arch_resume() copies the pages of the image to their places
+with the MMU on, using the linear mapping of the kernel that loaded
+the image. That mapping is not always complete. KFENCE keeps guard
+pages and freed objects unmapped, and the image has contents for those
+pages too. Each write to one faults:
 
-  watchdog: CPU 0 self-detected hard LOCKUP @ pick_eevdf+0xb0/0x310
-  watchdog: CPU 0 TB:14694510923, last heartbeat TB:14785700139 (17582052945076ms ago)
-  watchdog: CPU 0 became unstuck TB:15883470830
+  BUG: KFENCE: invalid write in copy_page_loop+0x4/0x1c
+  BUG: KFENCE: out-of-bounds write in copy_page_loop+0x4/0x1c
+  BUG: KFENCE: use-after-free write in copy_page_loop+0x4/0x1c
 
-That is from a QEMU pseries guest under TCG, where it happened in 2
-resumes of 3 with this patch left out of the series. Under KVM it did
-not happen in 3.
+One resume of a 4 CPU QEMU pseries guest gave 274 of these under TCG
+and 260 under KVM. KFENCE handles each by reporting it and mapping the
+page, which means taking a stack trace, printing and allocating in the
+middle of the copy, in a kernel whose memory is partly its own and
+partly the image's. The page tables in use are themselves among the
+pages being overwritten.
 
-do_after_copyback() already calls touch_softlockup_watchdog(). Call
-touch_nmi_watchdog() instead, which does that and also restarts the
-hard lockup heartbeat of this CPU and clears it from the SMP
-detector's pending set. The other CPUs are offline at this point and
-start their own clocks as they come up.
+Under radix, switch to real mode for the copy loop and the cache flush
+after it: both MSR[IR] and MSR[DR] off, by way of rfid, and on again
+the same way. Every address used in between, and the code itself, is
+in the linear mapping, and real mode ignores the top bits of those, so
+between the two switches nothing depends on a page table.
 
-do_after_copyback() is shared by all 64-bit platforms, so this
-changes what runs on resume on each of them.
+Turning translation back on does depend on one: it uses the page
+tables the image has just put in place, through the process table the
+loading kernel registered. That works because the kernel that loads
+the image is the kernel in the image, booted the same way, with its
+tables in the same places. The code assumed as much before this
+patch. The generic code checks that the two are the same version and
+build; nothing checks where things are.
 
+MSR[RI] has to be clear while SRR0 and SRR1 are loaded for each rfid.
+It is left clear from the first one until MSR is restored from the
+save area, further down. In between, the paca, the stacks and the
+kernel data that a machine check or system reset handler uses are being
+overwritten, and after the copy they are the image's while the
+registers are not yet. Such an interrupt cannot be handled safely, and
+with RI clear it is treated as unrecoverable instead of being returned
+from. Under hash nothing changes here: MSR is not touched and RI stays
+set, as before.
+
+SRR0 and SRR1 are not part of the image. After the resume they hold
+what the loading kernel left in them, which with this patch is what
+the rfid used. Call srr_regs_clobbered() so that the resumed kernel
+does not trust them.
+
+Hash is left as it is: a hash guest cannot reach all of its memory in
+real mode, and hash is not tested.
+
+With the whole series there were no KFENCE reports during the resume:
+see the cover letter for the runs. Taking the image still trips KFENCE
+about 300 times (invalid, out-of-bounds and use-after-free reads in
+copy_data_pages), because kernel_page_present() is a stub on powerpc.
+That is a separate problem, not addressed here.
 Signed-off-by: Trung Lê <8@tle.id.au>
 ---
- arch/powerpc/kernel/swsusp_64.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/powerpc/kernel/swsusp_64.c    |  7 ++++
+ arch/powerpc/kernel/swsusp_asm64.S | 62 ++++++++++++++++++++++++++++++
+ 2 files changed, 69 insertions(+)
 
 diff --git a/arch/powerpc/kernel/swsusp_64.c b/arch/powerpc/kernel/swsusp_64.c
-index 160005f13718..c569e11b69f1 100644
+index c569e11b69f1..562ea7e51f55 100644
 --- a/arch/powerpc/kernel/swsusp_64.c
 +++ b/arch/powerpc/kernel/swsusp_64.c
-@@ -32,6 +32,6 @@ void do_after_copyback(void)
- 	}
- #endif
- 	iommu_restore();
--	touch_softlockup_watchdog();
-+	touch_nmi_watchdog();
- 	mb();
- }
+@@ -13,11 +13,18 @@
+ #include <linux/nmi.h>
+ #include <asm/mmu.h>
+ #include <asm/tlbflush.h>
++#include <asm/interrupt.h>
+ 
+ void do_after_copyback(void);
+ 
+ void do_after_copyback(void)
+ {
++	/*
++	 * SRR0/1 are not part of the image: they hold what the kernel that
++	 * loaded it left there.
++	 */
++	srr_regs_clobbered();
++
+ #ifdef CONFIG_PPC_BOOK3S_64
+ 	/* Drop the translations of the kernel that loaded the image */
+ 	if (radix_enabled()) {
+diff --git a/arch/powerpc/kernel/swsusp_asm64.S b/arch/powerpc/kernel/swsusp_asm64.S
+index 68a7aaef2933..a9d7646799b5 100644
+--- a/arch/powerpc/kernel/swsusp_asm64.S
++++ b/arch/powerpc/kernel/swsusp_asm64.S
+@@ -12,6 +12,9 @@
+ #include <asm/thread_info.h>
+ #include <asm/ppc_asm.h>
+ #include <asm/asm-offsets.h>
++#ifdef CONFIG_PPC_BOOK3S_64
++#include <asm/exception-64s.h>
++#endif
+ #include <asm/feature-fixups.h>
+ #include <asm/firmware.h>
+ #include <asm/mmu.h>
+@@ -147,6 +150,44 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
+ 	cmpdi	r12,0
+ 	beq-	nothing_to_copy
+ 	li	r15,PAGE_SIZE>>3
++
++#ifdef CONFIG_PPC_BOOK3S_64
++	/*
++	 * Copy in real mode. The pages being written include the page tables
++	 * in use, and pages of the linear mapping may be unmapped on purpose
++	 * (KFENCE), so with translation on the loop can fault, in a kernel
++	 * whose memory is half old and half new. Every address used from
++	 * here until translation is switched back on is in the linear
++	 * mapping, and real mode ignores the top bits of those.
++	 *
++	 * Radix only: a hash guest cannot reach all of its memory in real
++	 * mode.
++	 *
++	 * MSR[RI] is cleared here and stays clear until MSR is restored
++	 * from the save area below. A machine check or system reset taken
++	 * in between would run on a paca, stacks and kernel data that are
++	 * being overwritten, or that are the image's already while the
++	 * registers are not, and must not be taken for recoverable.
++	 *
++	 * Under hash MSR is not touched here and RI stays set, as before.
++	 */
++BEGIN_MMU_FTR_SECTION
++	mfmsr	r9
++	li	r0,MSR_RI
++	andc	r7,r9,r0
++	mtmsrd	r7,1			/* SRR0/1 are about to be used */
++	li	r0,(MSR_IR | MSR_DR)
++	andc	r8,r7,r0
++	bcl	20,31,$+4
++10:	mflr	r10
++	addi	r10,r10,(11f - 10b)
++	mtspr	SPRN_SRR0,r10
++	mtspr	SPRN_SRR1,r8
++	RFI_TO_KERNEL
++	b	.
++11:
++END_MMU_FTR_SECTION_IFSET(MMU_FTR_TYPE_RADIX)
++#endif
+ copyloop:
+ 	ld	r13,pbe_address(r12)
+ 	ld	r14,pbe_orig_address(r12)
+@@ -180,6 +221,27 @@ nothing_to_copy:
+ 
+ 	sync
+ 
++	/*
++	 * Translation on, whether or not it was switched off above, and
++	 * MSR[RI] still clear. Until do_after_copyback() the TLB is still
++	 * that of the loading kernel.
++	 */
++BEGIN_MMU_FTR_SECTION
++	mfmsr	r9
++	li	r0,MSR_RI
++	andc	r7,r9,r0
++	mtmsrd	r7,1
++	ori	r7,r7,(MSR_IR | MSR_DR)
++	bcl	20,31,$+4
++12:	mflr	r10
++	addi	r10,r10,(13f - 12b)
++	mtspr	SPRN_SRR0,r10
++	mtspr	SPRN_SRR1,r7
++	RFI_TO_KERNEL
++	b	.
++13:
++END_MMU_FTR_SECTION_IFSET(MMU_FTR_TYPE_RADIX)
++
+ 	/* The old-format tlbie is for hash, and traps in a guest */
+ BEGIN_MMU_FTR_SECTION
+ BEGIN_FW_FTR_SECTION_NESTED(96)
 -- 
 2.56.1
 
