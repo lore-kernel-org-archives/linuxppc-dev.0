@@ -2,77 +2,77 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EB2606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 10:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0495D606A686
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 10:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBHiR/4b
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmRp5zKZ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtrqg1MBNz3cVt;
-	Tue, 22 Dec 2026 21:25:35 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.215.182
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797935135;
-	cv=none; b=GTp4gvHzvofPkao9/Gf5sDAocS+I+c3SWZBbXkzSKmnslUFrEcK1QLIzKB1VM4LYwFvZAqP+PpSwd0iEUEoxp1/8JoZW1F/C0L4y+KvVxpld3TejA5W7IPuXAJaoOaGNv3wH5K/iHS4+4nOehBL1aziD60hbAyerqwCyN1cmXHLyZyh/U7X49NnQuHghlL+9uFua/eIbXGCsJERW9uMTnwkroGPmTkGOl3W+P3Enw4Hz+61TSjNCErl6UMKaz8y3wykF0o/ukoVUkob7Fo7wU4zUuRagkV4xRKtxrxXqQrQtiY6m06lu8XsBEg2/xtSRu/IK340zw5/EEPTJ60TkGw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtrqk5Jdtz3cVK;
+	Tue, 22 Dec 2026 21:25:38 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.215.180
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797935138;
+	cv=none; b=UrOrtSHwsnJ4XNEWKAzbPfiCR6+c+mm3Nd0VzDH6B8dml5FHvn0yY7+hy/ley5P2inxRJffjSKrkFY7oSxI1NE3yg4ngMXJAmPfa5Wpyp1giM9mk8fK2A+cxFNO5MNzWLTyAJHxRpWo6TFlzy3pKjK7a94rm915GbUt8S2s8120Vz4NPzFv+O2M+7pKYwqd29MdLc88294mAK/xK94so8JMkmmurpZWJjABnV7q9zkZI9NquzjnXEWz9K3er5O2wkrqve8ueA6wmQZ/jlvxT/LN1yxzq6ovM05+RSzBH0XvimQbnXJws5KU3+sNA9kIilV+hJY4Urjm4Noh320TI9Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797935135; c=relaxed/relaxed;
-	bh=grBXh75pw18ppX1st2mxEcrUEs5MeY6r1/IAefm7WcY=;
+	t=1797935138; c=relaxed/relaxed;
+	bh=rByJaDdWPPvgL2ZbEOzSOLZrgUzfw/Iq4DVG8OnWpBI=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=H6Q80vW18oN/V9KCixlpbfJtUEwZCqAOG+/EHkzHmx/zzmee0V1eDJSY/CiYWoXP6dcEUWcxaKDT5c7uskMlqWsvVlpzAp9CMluHLcKpXDYMhcxF8FTdWtxF+Mv5o2S5JxWtiaCpwIdIESSnYhxXeXxeOC3TRjM63ZRBp/PxBHR9p/bVwHdhS6U9oxGlp8Ay2VEM1omzr9KzPwXZysokl1Tw9wOQBWsI3+JeAaqbnEGMomTIJTXqvfbI/ULMEYoGZZzm93ti8H9xrY8hOJWLa2Yv8tJ0qtIYE9vg41ygKhjp9vaWs3ZinRX/8I7T+xMXWpCV0qwDgnd12g6V3sCjAw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBHiR/4b; dkim-atps=neutral; spf=pass (client-ip=209.85.215.182; helo=mail-pg1-f182.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=cqOL57ShElZjOhjclW1R52/UFh+REDlqBefNJeFZFtwvf3I4o0WVUvuyMyb+8ltVOdNOCi7WlLF87t+e+8aXWImmI1Q3YAv/XHICmj5HFjPFhH1jH1uJrx6IL/CaF7j2P4GYD0IvS+ZMH1fKYHCMghAEeVlQSu7YN6BK1u+ph/Sr83X6JPIAhJh9Ll8kQ7603RKdw/VuNMcl4QTn+bEzc/cJe11xanHvU5Sx2Ppe6fHBQXdeZmJ8946WrGJOlXwZe3HUQMb+RHnUvc8FrBq5XYloaaAuc3Bwb1cfGRjNgu8PLE8+MpHUkfiKgLfZmjACVtndMCGaSZxlKS8AL9ngRA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmRp5zKZ; dkim-atps=neutral; spf=pass (client-ip=209.85.215.180; helo=mail-pg1-f180.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBHiR/4b;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmRp5zKZ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=209.85.215.182; helo=mail-pg1-f182.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=209.85.215.180; helo=mail-pg1-f180.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtrqf3nK9z3cVK
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 21:25:34 +1100 (AEDT)
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so410397a12.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 02:25:34 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtrqk0FKGz3bhG
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 21:25:38 +1100 (AEDT)
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso315017a12.2
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 02:25:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797935132; x=1798539932; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797935136; x=1798539936; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=grBXh75pw18ppX1st2mxEcrUEs5MeY6r1/IAefm7WcY=;
-        b=KBHiR/4bC32W3gVPFhK5c8eOt/PovnqTmeTob/U8BxIpVdXDeubV8Py9EbL2nItpqB
-         Mw3lmkTj6oA+urgj5i0azz9MJ2aSpqTNY/O0zKL+eY6AC3rEXqUn+4yZj/UMfaLuGuR3
-         /h9opkL3mUngj+HEdchCem5aJa+EGpdRikj4maAZUimg5ps4sqjH8CXL5E1Dt3vduoCs
-         DL//yrYHjmbNTbYEhwdZpDhNqLYfBtw/eh2GRFM+gqt3JUBFo0vNUFne/RNajmmMm1wS
-         pS9WTRiIwxYISHbxeGPvHlCDpgXQFIi7BjdMDvZ6BNY27PIuN5cIS574LLEdLV8Iophd
-         +AvQ==
+        bh=rByJaDdWPPvgL2ZbEOzSOLZrgUzfw/Iq4DVG8OnWpBI=;
+        b=HmRp5zKZ99ZrSFNonIH4sZ6x7pf1Rie5IV2qHOxu22nZUE2kPejWOrEKk2uZ7NShn0
+         7zvuOHqeY8QG3ktqD3mOHQTuQtTZFiePWPCa8KU2J3lumh0bhmJcAWHMl4+NfTIXD28I
+         l0NLEvyUl60eCBaPEfw66yTdnXnEDeoHUR5p4gTwNPzefy5nUHja7bQyGX5LcHzGWbEV
+         iG0C64ojY/3PVadLXj/xcj9pPdAcHbDloGBPE36GhjZDk7BF1t9wPQndaOwEkeKXFip5
+         lq0AWtbfb22nU0n9yWlCCIpsq6OgeJSkEu0a7ducYCrVNIxmDi+yQYV9UGiYMVnFgpOS
+         FX4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935132; x=1798539932;
+        d=1e100.net; s=20260707; t=1797935136; x=1798539936;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=grBXh75pw18ppX1st2mxEcrUEs5MeY6r1/IAefm7WcY=;
-        b=vO4axh5iakNwDVMqRSqfKDTKFEXFNh1uwG8gJR8+Z9CROtabuSVGY0+GKil2AJHRna
-         3Nb5HEh0yXfxdO4831osMLAbJu+FvgJy4hZRB++c8NYygOQkSE7y9RTzSzxUF4T7WI9R
-         GX+9VKLsYfvfd+bhAb1ILZ4uZbS6DLJ5nV+ZLMFff2nMJVYkaIh9NMoDAxYTCYL8KwCg
-         jPYNs1zhbPazCmF19UC0cQRoJt0sGpjEWC/zSXPqR+RHMKXqkoAZhFv9bEReJeaMFK/X
-         zdWZ0MBKXv/iP8qSDTV6RnRUhHlPP387fXsTAiDi6SL/i7lhelfwiic6hphYm1Vi9qEi
-         gwdw==
-X-Gm-Message-State: AB4q+uHAxma6i/dDxrgUbNoFumRAY0NBrOSCv5Acxq+/V+TM5Q0K/IhQ
-	ov1A+IwMQpMsv2UnbVemoVyM0RLyZLHWDYEOTBAL+ihVO0kcc4xEHhjNsqGVzQ==
-X-Gm-Gg: AZFdTZdz/opO2KNo+h0FYWng8+BcscC+Vbypeh1kJa2QzqtyMuoX9SnzqnI1N+vS6fp
-	/1JR8wXcCteloF3nKI7fCaYhSK/1K1hwnL2m8C4+icKYryMrtXrTHw1PwNz8XrvAwKRQEpcuhmZ
-	yRRujC7SCg3ob6Ods5DgVydfQv1S1rU7vfCjbWExH453gZsEUJZk55EaIrr5w9QqfW3G5jw4Uol
-	I1B2+ZW97ksm0QVPL+oSyAkHgmVAdb1mKvpD87HOgPdzJBwXCM3AHvhADDNw8E3oMePpQDDvpzk
-	YYo3XAtFvdoJx7uXFxWC1fEGdKJMnkKIp/KQGrlVBtNi/d0HZRb9Ey3u3OmCyzo84a+XT5AhQxi
-	gR+oqWeAcD3OeHPZZibF0fKRBGgYKAQlLfPjP2NYDBdK8TbaFFkCamyeLtFweb8rAi107IpnaUa
-	9JEtuQVm0PPVkIvMz4PEscONE00tKPWTMnkp5d9u+29yYSNpNtWE/Hid7Pyn9akQNJIoWM0EH5a
-	d3baX9Gx+ed+W67/k17y9FSqs4GsFSHYJ69/7hjCu3y2YA9fAoyvQQF2UCxeViVFHr+g8WCckY7
-	VD0Pbdz56LnqiWQlUAhszrWEKAmDKtRgvGoXB+hXOg+JBU5gNWs18/6PxRj2eEIY8/aIVnRxU3Q
-	B
-X-Received: by 2002:a17:90b:4f44:b0:3bb:6668:32b1 with SMTP id 98e67ed59e1d1-3bbbaeabc73mr938343a91.5.1797935132060;
-        Tue, 22 Dec 2026 02:25:32 -0800 (PST)
+        bh=rByJaDdWPPvgL2ZbEOzSOLZrgUzfw/Iq4DVG8OnWpBI=;
+        b=006cTL/RDUhE0j8Anpgxl7KVKoR8/FTi4PvXthczafLZ6WheyL49M42hPmOanrGIwC
+         IcoDC+jeTb9ruzLGfdAuXRCGIGYK72OGDWgJce8+skfvLhTVUHj9cuz42iQxv5ckxuSJ
+         KuUv4ra4gUJyn01sSJRS7iIkiJYO64zjGcDpwgbAw9ReI08E2aT475cy0FNvhIaS4bfd
+         wyEXxHNPnl7tZLQZeaWYHbhcQIEaRq8dC/IOFcBteHbD2t0ID0eQPib/Tt39mbsSAvVO
+         kJeeGlgxPQKTMnh8NSodVgxFJkcmYsMd7aHmnrDtrGrPc9VbapWlDFeAA3ftWOpa995C
+         K6DQ==
+X-Gm-Message-State: AB4q+uHSgNbT6XsFw/3duG3HmIdSZnARtDJjKmI4wmrlx4KuITmH2sJK
+	OB3eqTYYhU3BjmEX77uqTQlHlLE12xFOhVH6ao7RjVgbDfH1SuFBgJMoDDdKfQ==
+X-Gm-Gg: AZFdTZcuq1UansO+MSQmM156OB+XqE6l3IoQQr3naOtcsI/pyhPvSSmsXqJ5km9/lF8
+	gzwt6QBplt5iAfCp6zmRvcagH7QSdcfXvHl9te1nUpNwMeF4BteWggD/nyOwfEAZAM37ndzSDVZ
+	y0Tn4Y8QsQ6Pk+W5TLGi4Q9rcq1wFhYSvCz35CKlOeragBD2Rwzy0NmxyqaH8JG6cGZq7B+HKFg
+	B8IC6oPpXEYmkxcC8cNLLUtVIVd2pheyttApqBBcanc6G67BunBtwFkFGLwH6Bm9kRj+CD/u3xK
+	PQGmS1UPdo2ELppzvSjugwkwk1O4n73kpFmYxLIG0bzF3+xmW8typLzCtqbIG7w/7BqPpp/VbLf
+	Sa+ot08yfmAFgjUbF9IcBD4pxBBIZnj2mskaFQFtfESj8ule2/LKzM4HNJhCkju3c++6NF04yiU
+	3wD7dUyP4kkYHkWrmMl/Gxk7cWDF+JNkAFsfRuhOhMRrvQ9s7UsIvWEgmgrzvnhh4BIWLDhmG6G
+	O1Oyqd7BtYrb5L+XfBzfwOwH1QViDmgt6KsV8g40XNGCR4HqIxjXzWTKJ8hFHjy5/GeWVcomEM+
+	Y48kvaAqT2EpXDWpI0RJCEoL3w2f0zkx81AjYV9JrpekFqFdhtRwuPMtTwneTeHQn+LVbPQtDe9
+	d
+X-Received: by 2002:a17:90b:540d:b0:3b9:8904:e355 with SMTP id 98e67ed59e1d1-3bbbb422ad6mr1355235a91.26.1797935135545;
+        Tue, 22 Dec 2026 02:25:35 -0800 (PST)
 Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.25.29
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.25.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:25:31 -0800 (PST)
+        Tue, 22 Dec 2026 02:25:35 -0800 (PST)
 From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Marco Elver <elver@google.com>,
@@ -83,9 +83,9 @@ Cc: Marco Elver <elver@google.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linux-kernel@vger.kernel.org,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC v2 14/15] pseries/papr_scm: Drop the lockless list_empty() from the MCE handler
-Date: Tue, 22 Dec 2026 15:54:01 +0530
-Message-Id: <c51cadbf6f14b57a0ac427542796e27e367fadf6.1797933993.git.ritesh.list@gmail.com>
+Subject: [RFC v2 15/15] pseries/papr_scm: Annotate locks for Clang context analysis
+Date: Tue, 22 Dec 2026 15:54:02 +0530
+Message-Id: <4314cd0e7f93df7dbe9a7a43e734d18ce3da9280.1797933993.git.ritesh.list@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <cover.1797933993.git.ritesh.list@gmail.com>
 References: <cover.1797933993.git.ritesh.list@gmail.com>
@@ -111,36 +111,126 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-handle_mce_ue() checks list_empty(&papr_nd_regions) before it takes
-papr_ndr_lock and walks the list of nvdimm regions.
+This adds Clang context analysis annotations for the locks used in
+the papr_scm driver i.e.:
 
-Since the walk which follows handles an empty list anyway, we may as
-well drop the list_empty() check. All it saves is taking an uncontended
-mutex on a path which only runs on a memory error. So it should not
-cause us any performance problems either.
+- health_mutex: This protects the cached health bitmap of a nvdimm, the
+  time it was fetched and the inject mask which is applied to it.
 
-This also means that the list is now always looked at with papr_ndr_lock
-held.
+- papr_ndr_lock: This protects the list of nvdimm regions which the
+  MCE handler walks.
+
+Two places access the health data without health_mutex. Mark both
+with context_unsafe():
+
+- health_bitmap_inject_show() reads the inject mask with READ_ONCE().
+  The mask is always written with WRITE_ONCE().
+
+- papr_scm_nvdimm_init() queries the health before the nvdimm is
+  created, so nothing else can reach the nvdimm yet.
 
 Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 ---
- arch/powerpc/platforms/pseries/papr_scm.c | 3 ---
- 1 file changed, 3 deletions(-)
+ arch/powerpc/platforms/pseries/papr_scm.c | 28 +++++++++++++++--------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
 diff --git a/arch/powerpc/platforms/pseries/papr_scm.c b/arch/powerpc/platforms/pseries/papr_scm.c
-index 0bebc7e90081..b9efdb667740 100644
+index b9efdb667740..607b0d154cc8 100644
 --- a/arch/powerpc/platforms/pseries/papr_scm.c
 +++ b/arch/powerpc/platforms/pseries/papr_scm.c
-@@ -1332,9 +1332,6 @@ static int handle_mce_ue(struct notifier_block *nb, unsigned long val,
- 	if (evt->error_type != MCE_ERROR_TYPE_UE)
- 		return NOTIFY_DONE;
+@@ -49,6 +49,10 @@ struct papr_scm_perf_stats {
+ 	struct papr_scm_perf_stat scm_statistic[];
+ } __packed;
 
--	if (list_empty(&papr_nd_regions))
--		return NOTIFY_DONE;
++/* Protects papr_nd_regions, the list of regions which the MCE handler walks */
++static DEFINE_MUTEX(papr_ndr_lock);
++static LIST_HEAD_GUARDED(papr_nd_regions, papr_ndr_lock);
++
+ /* private struct associated with each region */
+ struct papr_scm_priv {
+ 	struct platform_device *pdev;
+@@ -68,16 +72,16 @@ struct papr_scm_priv {
+ 	struct resource res;
+ 	struct nd_region *region;
+ 	struct nd_interleave_set nd_set;
+-	struct list_head region_list;
++	struct list_head region_list __guarded_by(&papr_ndr_lock);
+
+ 	/* Protect dimm health data from concurrent read/writes */
+ 	struct mutex health_mutex;
+
+ 	/* Last time the health information of the dimm was updated */
+-	unsigned long lasthealth_jiffies;
++	unsigned long lasthealth_jiffies __guarded_by(&health_mutex);
+
+ 	/* Health information for the dimm */
+-	u64 health_bitmap;
++	u64 health_bitmap __guarded_by(&health_mutex);
+
+ 	/* Holds the last known dirty shutdown counter value */
+ 	u64 dirty_shutdown_counter;
+@@ -86,7 +90,7 @@ struct papr_scm_priv {
+ 	size_t stat_buffer_len;
+
+ 	/* The bits which needs to be overridden */
+-	u64 health_bitmap_inject_mask;
++	u64 health_bitmap_inject_mask __guarded_by(&health_mutex);
+ };
+
+ static int papr_scm_pmem_flush(struct nd_region *nd_region,
+@@ -121,9 +125,6 @@ static int papr_scm_pmem_flush(struct nd_region *nd_region,
+ 	return rc;
+ }
+
+-static LIST_HEAD(papr_nd_regions);
+-static DEFINE_MUTEX(papr_ndr_lock);
 -
- 	/*
- 	 * The physical address obtained here is PAGE_SIZE aligned, so get the
- 	 * exact address from the effective address
+ static int drc_pmem_bind(struct papr_scm_priv *p)
+ {
+ 	unsigned long ret[PLPAR_HCALL_BUFSIZE];
+@@ -497,6 +498,7 @@ static void papr_scm_pmu_register(struct papr_scm_priv *p) { }
+  * health information.
+  */
+ static int __drc_pmem_query_health(struct papr_scm_priv *p)
++	__must_hold(&p->health_mutex)
+ {
+ 	unsigned long ret[PLPAR_HCALL_BUFSIZE];
+ 	u64 bitmap = 0;
+@@ -1074,8 +1076,9 @@ static ssize_t health_bitmap_inject_show(struct device *dev,
+ 	struct nvdimm *dimm = to_nvdimm(dev);
+ 	struct papr_scm_priv *p = nvdimm_provider_data(dimm);
+
++	/* Context-safety: lockless, the mask is written with WRITE_ONCE() */
+ 	return sysfs_emit(buf, "%#llx\n",
+-			  READ_ONCE(p->health_bitmap_inject_mask));
++			  context_unsafe(READ_ONCE(p->health_bitmap_inject_mask)));
+ }
+
+ static DEVICE_ATTR_ADMIN_RO(health_bitmap_inject);
+@@ -1214,6 +1217,7 @@ static int papr_scm_nvdimm_init(struct papr_scm_priv *p)
+ 	struct nd_region_desc ndr_desc;
+ 	unsigned long dimm_flags;
+ 	int target_nid, online_nid;
++	u64 health;
+
+ 	p->bus_desc.ndctl = papr_scm_ndctl;
+ 	p->bus_desc.module = THIS_MODULE;
+@@ -1240,9 +1244,13 @@ static int papr_scm_nvdimm_init(struct papr_scm_priv *p)
+ 	 * Check if the nvdimm is unarmed. No locking needed as we are still
+ 	 * initializing. Ignore error encountered if any.
+ 	 */
+-	__drc_pmem_query_health(p);
++	/* Context-safety: the nvdimm is not visible to anyone else yet */
++	context_unsafe(
++		__drc_pmem_query_health(p);
++		health = p->health_bitmap;
++	);
+
+-	if (p->health_bitmap & PAPR_PMEM_UNARMED_MASK)
++	if (health & PAPR_PMEM_UNARMED_MASK)
+ 		set_bit(NDD_UNARMED, &dimm_flags);
+
+ 	p->nvdimm = nvdimm_create(p->bus, p, papr_nd_attr_groups,
 --
 2.39.5
 
