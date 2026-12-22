@@ -2,80 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1A7606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 23:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE17A606A337
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 23:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=RLfvrHKC
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=b/sY5clu
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jv9h62mppz3cD1;
-	Wed, 23 Dec 2026 10:05:10 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::629"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797980710;
-	cv=none; b=Bw4g1Rexu1VoxxQgYJH14UxgLg18ARNrt4dP9RRHMYzg0g5SkNn+e4b375hnG1pL9acWpBBEAQsBw4bMACZn0cWmUNXaL78WmqgiWaF/edn757zzacRgtSQaRSR8qwGLM6kju4HtDY7AzemrQp6fVygk9KHcXkUNr5ToH0BLEJKuD3HCWnC8hZb8nGXUsr3Rq9otAez7SoIEIBOaHMcEbeTaT3DQUd+Ltm5GK1gK4TYOEs1X9cXAjlGaPKtG+PP8YN8cakK1JM3+69gsNasXWA9tHa1y6/5d9pPFLZr11y8jSCr2ZLxLo/dmLcGSY6QsR+PwQ2Aq1JkVOllgC9Dl4g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jv9hC0vzMz3cH7;
+	Wed, 23 Dec 2026 10:05:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62d"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797980715;
+	cv=none; b=a12NjaXLBSf17FD7CuumT4ZK/XSDqG00Ux9MF7424Ohg6U/6+wa3UfeHrkZnJqwSx1IfNcK9c5+3E8xuGCjYxIGwQdzvSroPXLYwoajEnk7OaU+M5n3S4usYRbi+XJ1xl6rX5o54uB/XW+/LzMgCmP8LD+w5DJHWwYkKUsoAWsnKYgcONpHH3ciIfbFlES33n8WSpNFNEZikWBdmiOJIhKJH/Pmbd16UwwN0zV6DfCas+YnmBqq7ACmiY4hi56iGoc3IoySxqArgdrfkTONhfnL9AIU7g1PYHQOmkb+AcFiJGXXiyHx/JsdQ2vsKAB67VIIklHovUJSVDmfTEMmg0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797980710; c=relaxed/relaxed;
-	bh=xPKNfDs4aKeXFKNkQf6Brlrene2sFnO8oyb+tu795d4=;
+	t=1797980715; c=relaxed/relaxed;
+	bh=KdV4NVQVvuJ7uOYO5jLhRfzjrkZKXIXsqCyS6ifhQ3I=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=f/1SFWEldYC0QsiJ6/2ep4f0kE4/rb2p+xe/044XqxcJqTRoTzt8l64Cqxs+RfWsvLUFbxlk2m73+UEO7M04F5DiT6FUIznOm0he8Zy/EucOe8NCVNjCd4xgGlP1fVpt1v5ucA+4FUffZ2FrBVdEQiEdyYCzMF96famPpnRH1iteiHMGgk6QsWt3+rWlGYEV1XHUEORoROBRe16wZz+D6gD8NHpM20eTu9D9ekQLbHsxiuoCHkjEFi+u4THI7ZGUDxhMH4+XDC1J/dcbgamcrTyFfDyrV/VnZnibQgVr85l8z9oO2yenbTznTNu5jBTJHVEN5/2vcYiQXqaNMlLMYw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=RLfvrHKC; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::629; helo=mail-pl1-x629.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
+	 MIME-Version:Content-Type; b=Z0xbLBqeK27dBpiRSIjFkSKxLWkex/awoxe4txrs6+mQTovYKpd7F65NMwAlvHS/c+1L/fZcnlOVOpVYKGliQ3uxU6pYBSJnF6gmA/s8XPnehbevBkHDnIDJjl7Q1pLsqH9dI+9hGBwuFIFwROYNjkGE0gQmDj2ktE3wSTubshPgoSYGsmHzjhijKvQ/CBMc6H73QAZF6D9rDkCOSIlfy6jw8pz6VmcDFOJT8dwfv4O7L/jj3n2RRY0rKvlx5vbR87x5Dgl8bjtDo9DuAyb3R8Q34jilUkTnuSwANrWc4XKDLKMG7N6GubY2uGjPFL6fCkgzs+gMng8YOQT7ASuHSw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au; dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=b/sY5clu; dkim-atps=neutral; spf=none (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org) smtp.mailfrom=tle.id.au
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=tle.id.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=RLfvrHKC;
+	dkim=pass (2048-bit key; unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=b/sY5clu;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::629; helo=mail-pl1-x629.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x629.google.com (mail-pl1-x629.google.com [IPv6:2607:f8b0:4864:20::629])
+Authentication-Results: lists.ozlabs.org; spf=none (no SPF record) smtp.mailfrom=tle.id.au (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=8@tle.id.au; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x62d.google.com (mail-pl1-x62d.google.com [IPv6:2607:f8b0:4864:20::62d])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jv9h52Bf4z3cCt
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 10:05:09 +1100 (AEDT)
-Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f402a5e13bso8351145ad.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 15:05:09 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jv9hB3ScDz3cHC
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 10:05:14 +1100 (AEDT)
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f775b08c86so7187895ad.0
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 15:05:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797980707; x=1798585507; darn=lists.ozlabs.org;
+        d=tle.id.au; s=google; t=1797980712; x=1798585512; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xPKNfDs4aKeXFKNkQf6Brlrene2sFnO8oyb+tu795d4=;
-        b=RLfvrHKCf/1ICXZLaFuozZ4e860pd54wzWF4t22EYR8gdBJgJSreJRJ5lgr5vUKFIN
-         527Co10S1SporETH27nA+JF98RxR7ILYD172dNcvomeVwLK1hi1c/ouY5/SAQfvcZH2i
-         wyGEwEeVvYs0WTXG4duT3Hg7YS1ZJU+PnQixte55i967qUaEwUxoGMxx0HFv6KhrJFxh
-         DG5V6vKRjgVe9B/EUgcR55Vlrl0zo+Wbpxub3st3n6DXNoG21m4NTSjVnuRRB7PwroM4
-         bdwQoev3gcb+mvOq6KEr6W54QllMyCKOtDWDaMKTr9yE4UgER3tWqgEwWa88maZJcjAV
-         CpIQ==
+        bh=KdV4NVQVvuJ7uOYO5jLhRfzjrkZKXIXsqCyS6ifhQ3I=;
+        b=b/sY5clugoKMiReVhDcunu0hEPgUVdIDxsWB6J0/XYftssmOaVeR04R/B7bggu9VDt
+         Hsyft0m9/rsZOG+o2QGAK2/8E7Uch+f8MneadBKlGrpZXh9EDb8QROo0+PVB86p6IKaq
+         lCyBHi5N7igvlt6fOZAOfmxaKlwYMcUHcj9AE95sT05wSFLu9Mj0NBVkjfeyH3Z8XI0+
+         1zs4PVjPfWptQxIjzP2XQZvBaIuEjDAtU56znvpFcAUuh+XoesKOEY2osh0Hxq+WRwme
+         jxIgykIYddBbtyeI9URbsnQva1ZSDaBjpRgz30mrayPghHH/XmPFWup2STphA2ZVtJAx
+         ANxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980707; x=1798585507;
+        d=1e100.net; s=20260707; t=1797980712; x=1798585512;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xPKNfDs4aKeXFKNkQf6Brlrene2sFnO8oyb+tu795d4=;
-        b=yoounaMitIvpF7aER0EN7/bGe5QvoC+zXY/2yzg/xiQ7NF9nCtkFgiwuLaPTGpCIqR
-         3C21d1Ev3jPkiDfHHTO3/gRwhozV6wWOEJt0554CpcNSvPWpH9kasRzflLwoD3cqlB57
-         Z6NSiqLaBFhYqkcV35yqKeR8LUdwhXtQaeo0mjywIV2nwinp7LaNeAUu8ZNdYGCSgVgH
-         kddBIzBmaTI9ulQSNDV2MuDl0iLemDGiAMGToJ1XMCC89x3JszC7C0hfFh5I7rxrr+St
-         zvx8bM2koF/LDsrJccIwP4/0oTd0r1j27u3si8ru4lI4Zc1JdhXrt88SAl7RDXl9UAba
-         qFkw==
-X-Gm-Message-State: AB4q+uGlusOYQNMrTx/+PDljxRalrq9ic4+gwe9nqIvKiM5E20uOR8rB
-	Qzqn8t7QGdWtVcDeBPxUGTZonnm1p7NYKOSvrQfBFU/CML2RRjNsfD5/k61SbwSw415h08DbfDB
-	g7ypazm2E+A==
-X-Gm-Gg: AZFdTZck2ADRSROR3H7HiZAE8dgQ70deMSilz9YfOEJir4lc8nfkG7+R3ji34UFfHmC
-	rqf3ZpzZk8z0OaN1V/NjYHhrwolmODUz89D1tgWexHH591vflRV6pSZcYppdv0onGdnTbocpNzx
-	BFHptKxS/eDryNLFfwlUbfkeRSy3h5+a/URzgegmC/KbYXcOEp/XzwiXAogb9Ppmq5AGggl62qy
-	r5kMSlH92pKYB1gq1iJDDgyYQffcrH44SrgfPvAcchNscGXcwnrtZShnI5BSCTGfkU35wek/51G
-	Q1NPlCQWRK+GysY9Tw4e3K2VSyp8tMThmXqPcNrvEl9VhzoOz9OgAHORt9XFgrvbwE7YXuWy/fL
-	NVqNPLf9dFYrEytR6vt5DGhf+lLw1blrsQwBWL9l1uy9NjUq4AfvxRyvY2KPo5xB5J3Qygla2tA
-	H5v7yv8No5p76piP0cPxynqz7Zyjb83JY+kDLil175pVu/qfC/z7/RuiPTODmSYMOBXXI4DH3/r
-	1ZAmBJtpwIvpZNNsEAv5nhsF62DLMePQCD9EeIfkAm3eAqNTrNgJbUGQXZYyYn6NeU67BlczWNl
-	xZFAZZ+q2mKKyxH35DMrCCXjumGa79eFd/tOxqQlq652cl4np425h0r2bAEh7LHho3IkNOrNbWT
-	vpcJzfpDGhYrl72dZoqjgTCg7ZQL2AJ4g3MaUhfdjCSK+NhmAqkWHmVIz7Ogi0LB+CJLyEfBuih
-	epaqXtrmHmE/0bqGo=
-X-Received: by 2002:a17:902:e5c4:b0:2f0:39c6:8ec8 with SMTP id d9443c01a7336-2f771d4aa5amr33411395ad.2.1797980707148;
-        Tue, 22 Dec 2026 15:05:07 -0800 (PST)
+        bh=KdV4NVQVvuJ7uOYO5jLhRfzjrkZKXIXsqCyS6ifhQ3I=;
+        b=Rj9G0oWptW1fAg/Ka/wRbToEhCneDL7LS0bWQq631kM4b+9C9yfyTPpGrvN23/a/EE
+         VMz8sgr7wrWMZQvF8ufGIMjydnflh2UKkd0yLGrqxTVPVaTS8cVbysHrVRWSS7hxtxFl
+         foqZHnXFpSlSAHlZCqwnURM8xVMyDaqBmnYQ9lmnXxpB3L9Q40UXqAcsFFv1Iqm8vMIv
+         7ZjsTuWX/0aKKtASX7SjKjoQgx8rEmySZ09ZLazdMlWOFSb9oUubpYk5F9oa7cpsPtnM
+         cZXRgNvw4guZL9XA86K+PhE6t+l6VPPVu2HW0XJuuMfJQBcxRlnLPSUULBDn1KImI7c/
+         XlaA==
+X-Gm-Message-State: AB4q+uGlwupOxnnpKsbqFBOgmcRX5DnVG0aeyQuCRluTXHGvaZIsLMko
+	dy2qFkibLPnoRglVlfApRUn15ETLvIm9eg5Ut4cBAFZGy9xb031ZWhgZsiyvtBDjM4nkLkE71wp
+	XSYktSonBzw==
+X-Gm-Gg: AZFdTZe2ejARXYZTMJRAFu3zxs5kKBQC7wAxT0dCYTySYw6M9fx1KHu3MQbTCpDMDwP
+	39K+0B2Dh5f8bwfnO1QFm3ND5Biys89TXiuyFCTrly/4K76LffimNl6HMoVUXMzabJhLv3Vr6tJ
+	YmGV/fBK28wPBBD9AUL46BiK4afpF4xqBXD8yytOlskpVyeVaYR2koP9s6qBHQGYPSSgjeWrF5s
+	xfcmPX0BUNotR0jIe9MOJK31ihgVMndnJkm4dug17bxZ07ZDlVxvE4ufNoSEH39VytFRT7r23FW
+	6TvvGp02tvfjxJXQpVIpeZuRgRYYAg3X8RBDF/Af7IBX+g7AEcDlLCZB6RiGwUpQHzsBHNPUrnI
+	x4qjiuVMaqSeH8YcwFDFeYeAHsrSrHjBG9oIrvySUoQ8ZvV2dTZ8bycYQTYvOZ+D/EL7v763yVA
+	FqwKWlwyPIFPIueUosxzhe960MO86G1vLYySrbUQUX86anPKoqWRN+mPMDIjRurLu7rvFHRecCe
+	By6RHgomBfeg77YIcpnBm0H5BOq7Ji4zJE35Ge88dbSRqjrp/UhGGkDUZDq1HXt8I03rvTk4kzp
+	37GIc+t9rU01FO/lfJ/0z+Ncnc5LpD+yHz5nKf0V79TPqlXOwDqUMgSWxowL107t3E84NLdobXj
+	/3Nd/K0dr75z1OKj/0/QRPZs6vMiU8Y3rpAQGYJWFRWy1mkSjtZJrHP6/NuJd++/eLo0LuJ8EJt
+	iO+ixonxQXerhln9f8
+X-Received: by 2002:a17:903:9cc:b0:2f5:323b:cb50 with SMTP id d9443c01a7336-2f7723a4f45mr31890115ad.42.1797980712356;
+        Tue, 22 Dec 2026 15:05:12 -0800 (PST)
 Received: from MacBookPro.lan (2403-4800-34cf-9200-a4e5-8a22-4475-4a35.sta.dodo.net.au. [2403:4800:34cf:9200:a4e5:8a22:4475:4a35])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.05.02
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.05.07
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 15:05:06 -0800 (PST)
+        Tue, 22 Dec 2026 15:05:12 -0800 (PST)
 From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -89,9 +89,9 @@ Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 2/6] powerpc/swsusp: Restore PID on resume under radix
-Date: Wed, 23 Dec 2026 10:04:41 +1100
-Message-ID: <20261222230445.35663-3-8@tle.id.au>
+Subject: [PATCH 3/6] powerpc/swsusp: Touch the hard lockup watchdog on resume
+Date: Wed, 23 Dec 2026 10:04:42 +1100
+Message-ID: <20261222230445.35663-4-8@tle.id.au>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261222230445.35663-1-8@tle.id.au>
 References: <20261222230445.35663-1-8@tle.id.au>
@@ -117,70 +117,47 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The copy-back in swsusp_arch_resume() runs in the context of the task
-that loaded the image, in the kernel that loaded it. Under radix
-nothing afterwards sets PID for the task that resumes. Printing both
-in do_after_copyback(), in a QEMU pseries guest, gave this in 8
-resumes out of 8 (4 with TCG, 4 with KVM):
+The hard lockup watchdog measures in timebase ticks. A kernel resumed
+from a hibernation image still has the heartbeat time of the moment
+the image was taken, while the timebase now reads whatever it reads in
+the machine that was booted to resume. When that is less than the
+stored heartbeat, the unsigned difference is enormous and the first
+check reports a lockup:
 
-  PID register 1, current mm context id 6, task init/1
+  watchdog: CPU 0 self-detected hard LOCKUP @ pick_eevdf+0xb0/0x310
+  watchdog: CPU 0 TB:14694510923, last heartbeat TB:14785700139 (17582052945076ms ago)
+  watchdog: CPU 0 became unstuck TB:15883470830
 
-The kernel puts PID right at the next switch to a different mm. Until
-then every access to user memory, by the task or by the kernel on its
-behalf, goes through the wrong PID. With this patch left out of the
-series, init was killed with SIGSEGV on its way out of the write()
-that started the hibernation, in 8 resumes of 10 under KVM HV on a
-POWER9, and in none of 10 under TCG:
+That is from a QEMU pseries guest under TCG, where it happened in 2
+resumes of 3 with this patch left out of the series. Under KVM it did
+not happen in 3.
 
-  PM: hibernation: hibernation exit
-  Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
-  [...] get_signal+0xa18/0xb70
-  [...] do_signal+0x78/0x3f0
-  [...] exit_to_user_mode_loop+0xbc/0x8f0
-  [...] syscall_exit_prepare+0x20c/0x500
-  [...] system_call_vectored_common+0x168/0x2ec
-  ---- interrupt: 3000 at 0x100e0178
+do_after_copyback() already calls touch_softlockup_watchdog(). Call
+touch_nmi_watchdog() instead, which does that and also restarts the
+hard lockup heartbeat of this CPU and clears it from the SMP
+detector's pending set. The other CPUs are offline at this point and
+start their own clocks as they come up.
 
-Call radix__switch_mmu_context() for the current mm. It is done in
-do_after_copyback(), which is the first C code to run in the resumed
-kernel, and not next to the 32-bit switch_mmu_context() call in
-restore_processor_state(), which runs later.
+do_after_copyback() is shared by all 64-bit platforms, so this
+changes what runs on resume on each of them.
+
 Signed-off-by: Trung Lê <8@tle.id.au>
 ---
- arch/powerpc/kernel/swsusp_64.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ arch/powerpc/kernel/swsusp_64.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/powerpc/kernel/swsusp_64.c b/arch/powerpc/kernel/swsusp_64.c
-index 6cbeea748d3b..160005f13718 100644
+index 160005f13718..c569e11b69f1 100644
 --- a/arch/powerpc/kernel/swsusp_64.c
 +++ b/arch/powerpc/kernel/swsusp_64.c
-@@ -9,6 +9,7 @@
- #include <linux/irq.h>
- #include <linux/sched.h>
- #include <linux/interrupt.h>
-+#include <linux/mmu_context.h>
- #include <linux/nmi.h>
- #include <asm/mmu.h>
- #include <asm/tlbflush.h>
-@@ -19,10 +20,16 @@ void do_after_copyback(void)
- {
- #ifdef CONFIG_PPC_BOOK3S_64
- 	/* Drop the translations of the kernel that loaded the image */
--	if (radix_enabled())
-+	if (radix_enabled()) {
-+		/*
-+		 * PID still has the value of the task that loaded the image,
-+		 * in the kernel that loaded it.
-+		 */
-+		radix__switch_mmu_context(NULL, current->active_mm);
- 		tlbiel_all();
--	else
-+	} else {
- 		slb_flush_and_restore_bolted();
-+	}
+@@ -32,6 +32,6 @@ void do_after_copyback(void)
+ 	}
  #endif
  	iommu_restore();
- 	touch_softlockup_watchdog();
+-	touch_softlockup_watchdog();
++	touch_nmi_watchdog();
+ 	mb();
+ }
 -- 
 2.56.1
 
