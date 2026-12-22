@@ -2,77 +2,76 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E9F606A338
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 10:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD2F606A681
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 10:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+aiAUrb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pdv/jZVS
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtrps1mYlz3bkP;
-	Tue, 22 Dec 2026 21:24:53 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::52f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797935093;
-	cv=none; b=OrjjuFU1IaWM/CuDC50EwjzsYnDInOyJD0U638uzO8e7c+viFS6IUaXsNVJSqL9mlTCcVcvB2iVjDtaghvLbNV1tFsSrfK3yUJeCK/sGhBy150W4yq7qOSEwv8LptNnRgqO3+pEnT9vnNdeToxq3fQbnC5/7tvKyzDt13NH7tNi3+O/CbOZQE3pYLjEYk2fc1KOD82uHvBK82uHEcZ6Prz17qfhVQchdpNCi6ZIhyPlL4QL4WGMN5mlp6abVg/H83qr2PriFlSsiPF3p6b7lbzLPTAnQPDo/wYxbgtZYO/N9ekIOU52xTLqTZUzXKC48xC9A0igoZwlY2ri8bVkzIA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtrpw4bYHz2yl0;
+	Tue, 22 Dec 2026 21:24:56 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::52c"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797935096;
+	cv=none; b=b0hxIzWv8v26DVG2Lnlv+NKmrcfrNJeui54n1Z0qiNqPohjbJAmpVNhc9kBw4KwOsObnAXXLtYhCOjqKZIGIlsVxvXWwm6nPTuUFxEqv4P51tBU89ad4eCDWttBYmxQiCVjLcfk5ZTyXKRYBqfBUCrhcF4GMbtDj/TBe+svGViiV12/zR/jrmL98f5eZWlmfadS7lAKd9PzpTQ2udQxlS7iUK4sG8Td9hh9FDQqdNgKsecmlClkzAg9yGTUv2pi0seuexBbuFA549U2JWRtdoXAr6tmILuL6I/uMDHNgj0dztGqMkTeI3VY9grPhLm7P0CjXLHI4yLIPIlR9D5H3jg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797935093; c=relaxed/relaxed;
-	bh=MNCkRNj9zJdlM/rfuBY3DzuVVAEqeKOS2+foU/sMds0=;
+	t=1797935096; c=relaxed/relaxed;
+	bh=6KNiYihZDIsRL/JrUakkP+gnSbKNRPBNU9fDn8CHuC8=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=ouluSJEsKSxDNj9U+UcNiSX6JaPCfPxCS/XhQPN5MkSA5Jksvq0WSk7myj0g2dew5FGOjfQGdOIoKxJTq7lsXZNHDTg7iGjZCVYeOykCvOpAqIUo+eFi6XdWywV7v7bbi+IxUIMuwzKQs/KSmboUbDuTOAFiQJ2G6ErFIZF2lSVrwPXCqj1OYdyQeZSvmVEuC3AR2iCeo5x7/3Cg4kFvNgnY9XjncPgLrYS0RDxg9tNj2wEL99D6HFtKOgatZtXoxD+iLBjPgeU8n4Oz9NiRM6H/gOzaI9M0A2uSjvYOqeSpldtU9Qj0JpQFIxZmk+tvmnPmJHeS5v00+IGhREqJbA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+aiAUrb; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::52f; helo=mail-pg1-x52f.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=bc0nKVPfE0p5+08z479IwMec+VCF/kYojFazyjqKMkxWS8Vj/Z0hSC9BBunuSEuzqn1qSQ3e+6SugfiYdFYozBBFLZaSQlpolsSJhcsCYPALaYleJk3aiiNNOdNvIgGWz8t8HclpINQ7mKTaF4ad3/ujLkLrpWqcGFcRMkqF5XwshO7au4C7CJgN9GYU+yRMuOrrj3P8WtUWNLrwI8oCuL7CEIaZ/ut4QIXAmcvF/iNkLmMZJY1Tr1T08kYVLnJg5QqvPg7ZC0D2eBumQ4bY2HUxfCY4xz+xtT9QNIHnK0gdzmjAszCCeQrr3qlA4w7r1a3lo4FeryvMfVvMh9/b0Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pdv/jZVS; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::52c; helo=mail-pg1-x52c.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+aiAUrb;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pdv/jZVS;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::52f; helo=mail-pg1-x52f.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pg1-x52f.google.com (mail-pg1-x52f.google.com [IPv6:2607:f8b0:4864:20::52f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::52c; helo=mail-pg1-x52c.google.com; envelope-from=ritesh.list@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pg1-x52c.google.com (mail-pg1-x52c.google.com [IPv6:2607:f8b0:4864:20::52c])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtrpr3xPgz2yk0
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 21:24:52 +1100 (AEDT)
-Received: by mail-pg1-x52f.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so567592a12.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 02:24:52 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtrpw0DqDz2yk0
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 21:24:55 +1100 (AEDT)
+Received: by mail-pg1-x52c.google.com with SMTP id 41be03b00d2f7-ce1ded16011so382065a12.1
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 02:24:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797935090; x=1798539890; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797935094; x=1798539894; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MNCkRNj9zJdlM/rfuBY3DzuVVAEqeKOS2+foU/sMds0=;
-        b=W+aiAUrbLztXJI/sL3rSzhtndgIxLJFfQGYAk1wvAs6Fap8zN3yvRLSyY+XCYo2bih
-         8MwPNGYBS/QMVSiHL+MMzsSh8rw4bfnzwgFaF00t3eta8YHPLnKwTnfmTgWI6Atp4paQ
-         /fG5SN37CX86IweQjjQIw3768pEt0qgrCELbexBbzTmrSaAZhuTmFLkxKUMMMhLcpnQo
-         tssy3w5NCPcrUXnFOfBLEJLfCkLS4GK1ehnp5MMZheuVVCjbgleIY54whIMAVVc0i87m
-         QejuBmSbsSGb9RTnYuRKpUy9XCVUEkNdJ0edoooTZ+PdMU+Gdm0W1zqnwSCpmJ9GIk8J
-         Oeog==
+        bh=6KNiYihZDIsRL/JrUakkP+gnSbKNRPBNU9fDn8CHuC8=;
+        b=Pdv/jZVS5281/QRJZ8gN7DHqYZrwwP2tRDaPsG6/RoZGgHM/AVic81o8dUv5ScWwEF
+         Vd/VSdC6vZ00u0fEfxwPGWIgsRGPaYwe8nk5XmoAXslfE33nj30xgstMQXvIwqOoGoAk
+         kM2geXmilrfHZOcMm6ILJ4NhIBMMucuO9qX4yLB4U8kp2Ga2gIyM/i8j8uAevCRkKrsU
+         1C4QqUzSHMqq1WAma1XcB8vtPpShkB2fWaUQjtw9Xo7S/dKIY1ZPGmVwN7QTB8BFKHhu
+         7nSMXcI1bAPN3NxyL4gDHRwH9BhBAkTonk11JqqrFg23l0Blhw7WD4YJnVtAMmSHP0rT
+         cNGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935090; x=1798539890;
+        d=1e100.net; s=20260707; t=1797935094; x=1798539894;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MNCkRNj9zJdlM/rfuBY3DzuVVAEqeKOS2+foU/sMds0=;
-        b=b1kwD1DzTi7By7hrIqwzcxGiioz7cuvlAWN7lgbdmg7TD56+25KDm9JQ978WFk7i7m
-         Tp8ewAVmw5a2loGpe4hAqxh4igpzyCK6GspFHKehBX4vHsu9TG+rkqzW7OBCuzSnTvMm
-         J7HsyvX9lTtTbybdD9n6UP7jbhzfGZNO/nlCIbTkn2VunTGIKhX6MGAoxZ7fiC7a89eK
-         R5VwYxNwI/DbzTafRmXIRrkgNYsPJOP5YJaR9IPR6OzrA/oQhHM5xM7GChpq+fQEeXgL
-         loE7e3SuJMXX6Zx93TBG5Us7VXJnjt4t5btTqJUwsV0/+QyZT25/eZGSrxgYztkX50vs
-         6lTw==
-X-Gm-Message-State: AB4q+uFFxJ3iZXwPcucjiHnplfo3At/A50v71cTAupdRty7yFUlZ8k6j
-	P7k32+r7AiVDyw7gX87McLH8JfjtLZEkXAbLdfVqvx+4psbScQMTjr5coxIuGA==
-X-Gm-Gg: AZFdTZdQG44hN7+2vRk4ag2lszZgks4AcaeW8m5fsV01CdmYkhrC4i+h6QvTu6cA4B+
-	iIyul06WalqUfq+0+fDoLRVbHdUBGoXhdNr7m4I4ei/4APndWR6Ubt/goy/z+J1K1zeWj2KBZrV
-	Qa3lRzj1g6uwcOiVtqsUOUwJHYXyKtFOxHoyO1PR7HSSNi7Ujpk8kjk/ZOqBNChz6aO1fj6/Msi
-	cd4QuNcVMxJ5svHb7RmM1nnDdBG54W0IF//NSEW9kTtGdrtWU5noIBnSxtPiBWEYx/F5aqR2j1G
-	y4E75lLMSBsFWI3R/t6hTfSVJ0qFssSjqotS3emoxajJSh6ZpM+h5a1apdJwly9Wf7cBHEmTlh2
-	97QJYcbaqNZKVXDCQ9lNHxeLMqfru+42rvAzAWgfAajGCrJf3gaU31oLl5SizbrzgFJeFj0NAhf
-	Uc1K80YeqX+MeHRVSQw03YJ0eOBuMCp+EPogOZVyOrHN7umZ7lEa2gA9p5A4oFWL3TzF7iiA2jQ
-	rk42PIPy02oKBKxvaipOaBvO87CWDXLI/oU3zhyQh4jdaTSIViSUIWSLax9dq/pcn2edDTi/Et6
-	pn0KaJymlIQxmITCpKfBIeViMdFgZvmUiMwc9ofDniQTtX3blripVCMRjVIkhYi2GNCs0kOa0j4
-	E
-X-Received: by 2002:a17:90b:4984:b0:3bb:7312:a78c with SMTP id 98e67ed59e1d1-3bbbaeb7b14mr1721177a91.5.1797935090165;
-        Tue, 22 Dec 2026 02:24:50 -0800 (PST)
+        bh=6KNiYihZDIsRL/JrUakkP+gnSbKNRPBNU9fDn8CHuC8=;
+        b=AWYMTr6RBXJGHGf2fkBiU1bn86wCUL70EZv7kZoXsZ0eNpfUKRF0jG9lS168DBSaQ/
+         +ofB8j7JREiXIVo0tDHp1LqSW/dqLvAX4oUFKy60COgt8yBbLzg2/thcidZLtrkEsAGb
+         tIDHokxUbs6mGccSaz0yIR72Wb8YzPrQsf/qudVUEXsFij4TBUmAFtQOD47O1OrAtfhZ
+         iHOHI63aRtEBMUsZHBrQ1PFaE6sjn9duAtgu0SyKmLz5zxyVD1BaHiBWlOBtp1cpBxh2
+         Jihy/fQKt6LQkhb4b3f6UdY+186iTdPliRiomxp+TjCeuuhOUWxXxR9OqumwrKdvKbMA
+         B7Lg==
+X-Gm-Message-State: AB4q+uFSCWjfOxEQIMjO4HDhsIfVeuDtw0gfjBDAvINdC0q4qJGEnMlh
+	WR90j8Nw4Pz7SgM5cXYAtlVk8VtOc4LsLymJm/36B7izSfAgzuAAnRI3Ngh84Q==
+X-Gm-Gg: AZFdTZe7Tj3DHbIqWoyNpXWeA5gq5Dieu93fDSydc3M57keY4xVPpIZFWw8JDh6pWOx
+	JLKmI7afpw+AQSfSAPBRw4D4sBkZF4mlE6Qkmyic2F4LJh95bB7TopZM4iR8lXs+x5hWQpFatIW
+	tKwV+qnQ5urRAosx2xa5K7ZCwoW65Mbt/HITSBgE/kEqZ4JMTYws6gwmrmNLF+5AbwpTKtNt3DF
+	ALoiKHBlBAQVUKAZ5vBvxntPyei+icSwivhiI6Rlrw9E1UVk4aTCRfvyOquOZJm+Snph57A4kkA
+	y3DZVWt/3uVZ1BvJDdviY/u+unttyx2Cy1pNzCez1IFsRMBEDelcXqMtaSKP5DjNoLEiMV7r4v0
+	xhAgDH6xKxRLMfFc/TN4QLofE5tlWn9I9880MaE094HElUM5xxLXUzj2LxVdv21OYwO2XzSxXH5
+	hTFJnV7/Qt+15+KUsOAn34/L/LxnX3bWbFWerZwrSY3RE7mVct9Xshpsxs0OziqIuKJc7sI9gVJ
+	LapfIMd/14pP9jJx8YPRy+iWBkC8E1FtPDgXVr9aCYDS//zMDv7j7AfGcub+2PInsDbsMDEVwb5
+	gWqbN91hiyYH+UxUEh5zR8SvpUO/ef0bTZ4MjwVhmPoDcKes049gRbs=
+X-Received: by 2002:a17:90b:384c:b0:3bb:c4b9:3ae9 with SMTP id 98e67ed59e1d1-3bbc4b94901mr970964a91.26.1797935093634;
+        Tue, 22 Dec 2026 02:24:53 -0800 (PST)
 Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.24.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm6354912a91.0.2026.12.22.02.24.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:24:49 -0800 (PST)
+        Tue, 22 Dec 2026 02:24:53 -0800 (PST)
 From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Marco Elver <elver@google.com>,
@@ -83,9 +82,9 @@ Cc: Marco Elver <elver@google.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linux-kernel@vger.kernel.org,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC v2 02/15] powernv/memtrace: Fix cleanup order in memtrace_free_regions()
-Date: Tue, 22 Dec 2026 15:53:49 +0530
-Message-Id: <8777441fef5fe8fe2dd6fbf5cccee4eb26f7edaf.1797933993.git.ritesh.list@gmail.com>
+Subject: [RFC v2 03/15] powernv/memtrace: Don't free the trace memory while it is in use
+Date: Tue, 22 Dec 2026 15:53:50 +0530
+Message-Id: <5d8d857453604007d3f3c7e47ecaf4260be5ecb5.1797933993.git.ritesh.list@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <cover.1797933993.git.ritesh.list@gmail.com>
 References: <cover.1797933993.git.ritesh.list@gmail.com>
@@ -111,57 +110,150 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The debugfs "trace" file only makes sense as long as it fully
-represents trace memory which the user can read. So when the trace
-memory is torn down, the "trace" file should be removed first, before
-we unmap the io mapping and give the memory back to the kernel.
+The trace memory should stay around for as long as a "trace" file is
+open or mapped. A write to the "enable" file which frees or resizes
+that memory should therefore not go ahead while the file is in use.
 
-memtrace_free_regions() does it the other way round. It removes the
-file last and only if the memory could be given back. If that fails,
-the file is left behind without its io mapping and reading it can
-dereference a NULL pointer.
+Nothing ensures that today. The write to "enable" can free everything
+while a reader is still using it:
 
-Fix this by removing the debugfs files first.
+	read() of trace				write to enable
+	---------------				---------------
+	memtrace_read()				memtrace_enable_set()
+	  ent = filp->private_data		  memtrace_free_regions()
+						    iounmap(ent->mem)
+						    free_contig_range()
+						    kfree(memtrace_array)
+	  simple_read_from_buffer(ent->mem)
 
-Fixes: d3da701d3308 ("powerpc/powernv: Allow memory that has been hot-removed to be hot-added")
+The same problem exists for a process which has mmap()ed the trace
+file. Its mapping keeps pointing to the pages after they have gone
+back to the page allocator, so the process can read and write
+whatever those pages are used for next.
+
+Fix this by counting the users of the trace files and failing the
+write to "enable" with -EBUSY while there are any.
+
+Fixes: 08a022ad3dfa ("powerpc/powernv/memtrace: Allow mmaping trace buffers")
 Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 ---
- arch/powerpc/platforms/powernv/memtrace.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ Documentation/ABI/testing/ppc-memtrace    | 10 +++++++
+ arch/powerpc/platforms/powernv/memtrace.c | 35 ++++++++++++++++++++---
+ 2 files changed, 41 insertions(+), 4 deletions(-)
 
+diff --git a/Documentation/ABI/testing/ppc-memtrace b/Documentation/ABI/testing/ppc-memtrace
+index 2de9fd18715e..8fca8ab0ed53 100644
+--- a/Documentation/ABI/testing/ppc-memtrace
++++ b/Documentation/ABI/testing/ppc-memtrace
+@@ -19,6 +19,13 @@ Description:	Write an integer containing the size in bytes of the memory
+ 		re-add memory to the kernel, echo 0 into this file (it will be
+ 		automatically onlined).
+ 
++		Writing to this file fails with EBUSY while any of the trace
++		files below is open or mmapped.
++
++		The kernel does not know whether the hardware trace macro is
++		running. Stop it before giving the memory back to the kernel,
++		otherwise it keeps writing into memory that is in use again.
++
+ What:		/sys/kernel/debug/powerpc/memtrace/<node-id>
+ Date:		Aug 2017
+ KernelVersion:	4.14
+@@ -44,3 +51,6 @@ KernelVersion:	4.14
+ Contact:	linuxppc-dev@lists.ozlabs.org
+ Description:	This is where the hardware trace macro will output the trace
+ 		it generates.
++
++		Opening this file fails with EBUSY while a write to the
++		enable file is setting up or tearing down the trace memory.
 diff --git a/arch/powerpc/platforms/powernv/memtrace.c b/arch/powerpc/platforms/powernv/memtrace.c
-index 18fd3f03114e..49413d1d7801 100644
+index 49413d1d7801..c77ff3c6369c 100644
 --- a/arch/powerpc/platforms/powernv/memtrace.c
 +++ b/arch/powerpc/platforms/powernv/memtrace.c
-@@ -235,10 +235,14 @@ static int memtrace_free_regions(void)
- 		if (ent->nid == NUMA_NO_NODE)
- 			continue;
+@@ -6,6 +6,7 @@
  
-+		/* Remove the debugfs files first, they need the io mapping */
-+		debugfs_remove_recursive(ent->dir);
-+		ent->dir = NULL;
+ #define pr_fmt(fmt) "memtrace: " fmt
+ 
++#include <linux/atomic.h>
+ #include <linux/bitops.h>
+ #include <linux/string.h>
+ #include <linux/memblock.h>
+@@ -36,6 +37,22 @@ static u64 memtrace_size;
+ static struct memtrace_entry *memtrace_array;
+ static unsigned int memtrace_array_nr;
+ 
++/* Open trace files (> 0), or -1 while "enable" is reconfiguring */
++static atomic_t memtrace_users;
 +
- 		/* Remove from io mappings */
- 		if (ent->mem) {
- 			iounmap(ent->mem);
--			ent->mem = 0;
-+			ent->mem = NULL;
- 		}
++static int memtrace_open(struct inode *inode, struct file *filp)
++{
++	if (!atomic_inc_unless_negative(&memtrace_users))
++		return -EBUSY;
++
++	return simple_open(inode, filp);
++}
++
++static int memtrace_release(struct inode *inode, struct file *filp)
++{
++	atomic_dec(&memtrace_users);
++	return 0;
++}
  
- 		if (memtrace_free(ent->nid, ent->start, ent->size)) {
-@@ -248,11 +252,7 @@ static int memtrace_free_regions(void)
- 			continue;
- 		}
+ static ssize_t memtrace_read(struct file *filp, char __user *ubuf,
+ 			     size_t count, loff_t *ppos)
+@@ -67,7 +84,8 @@ static int memtrace_mmap(struct file *filp, struct vm_area_struct *vma)
+ static const struct file_operations memtrace_fops = {
+ 	.llseek = default_llseek,
+ 	.read	= memtrace_read,
+-	.open	= simple_open,
++	.open	= memtrace_open,
++	.release = memtrace_release,
+ 	.mmap   = memtrace_mmap,
+ };
  
--		/*
--		 * Memory was freed successfully so clean up references to it
--		 * so on reentry we can tell that this chunk was freed.
--		 */
--		debugfs_remove_recursive(ent->dir);
-+		/* Mark the chunk as freed so that a retry skips it */
- 		pr_info("Freed trace memory back on node %d\n", ent->nid);
- 		ent->size = ent->start = ent->nid = NUMA_NO_NODE;
+@@ -270,6 +288,7 @@ static int memtrace_free_regions(void)
+ static int memtrace_enable_set(void *data, u64 val)
+ {
+ 	int rc = -EAGAIN;
++	int no_users = 0;
+ 	u64 bytes;
+ 
+ 	/*
+@@ -284,23 +303,31 @@ static int memtrace_enable_set(void *data, u64 val)
+ 
+ 	mutex_lock(&memtrace_mutex);
+ 
++	/* The trace memory can't go away while a trace file is in use. */
++	if (!atomic_try_cmpxchg(&memtrace_users, &no_users, -1)) {
++		rc = -EBUSY;
++		goto out_unlock;
++	}
++
+ 	/* Free all previously allocated memory. */
+ 	if (memtrace_array && memtrace_free_regions())
+-		goto out_unlock;
++		goto out_users;
+ 
+ 	if (!val) {
+ 		rc = 0;
+-		goto out_unlock;
++		goto out_users;
  	}
+ 
+ 	/* Allocate memory and give it back if that fails midway. */
+ 	if (memtrace_init_regions_runtime(val) || memtrace_init_debugfs()) {
+ 		memtrace_free_regions();
+-		goto out_unlock;
++		goto out_users;
+ 	}
+ 
+ 	memtrace_size = val;
+ 	rc = 0;
++out_users:
++	atomic_set(&memtrace_users, 0);
+ out_unlock:
+ 	mutex_unlock(&memtrace_mutex);
+ 	return rc;
 -- 
 2.39.5
 
