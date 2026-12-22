@@ -1,51 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE4A606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 19:44:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C1F606A33C
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 20:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6u5FkBT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jv5DZ1gdkz3bcJ;
-	Wed, 23 Dec 2026 06:44:30 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797968670;
-	cv=none; b=GOR9lT+ae9Df+YH06SYzDjvnyFJuqeDY6KtCc35YayEKOEua8U9ewGM7HjJubgmEWHgTDm8Lu+MDEHIYNQCTcPaX4lH+fZvcqzmVlp3+TI/SWvD3j2sY3oIZYKGW+3WgUZ49LKTb/qIt4dXfJO/o6gFHO3La9BC4bXS0FpswUmSVrlaFGm39uOOGCu20RMFEtf+wBdIwcXBI5D9ZZSRNkmdddZFJcKqan/WbIAaM3edQmiNjrBNpvLkSlHGETU7DumM09kN+IsnBXpT9+SA9wgc4xr5IbRJmZr9T5L/H6dVQbQ1v/Kw2ZOmmK3PHdFtwngqvnO3BcLfwojk9r0bkOQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jv6BC557hz3bb6;
+	Wed, 23 Dec 2026 07:27:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797971251;
+	cv=none; b=NMh31mf26Kc1Mno22DzHX2+nLWF6RfCMmOhgrtREv76edyhMvrj4iBPC+p9+BeZtLhbXDxXgzJXp+OaiTFosE6/S5RaxuqvkVB5MFjUhbL0yxBXZ5Kcv9xrhleH3qwNMBXCFy7fDHRj6dAe4j24+s0G58o1acvZ/eclhehi0EnsCwkvk/CSbZncIXkucYfE+67H0fMg6X9Hp2odutMs10HokWbrto/zzQE6V2YG5x1vxTKmkLiVXZ7Av4T9v3eyC2yuxX+S5oYp08dkZF4waptJziQ6GDbf14eMwG8eZc0VWuazZJTsi7zIpJQ8wWFnFG4oC13VfXIrnHQ+i6wHcWw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797968670; c=relaxed/relaxed;
-	bh=F2O4udRsxgfnaOk4vWxn5mg5dp60kXN/ZXr+q9e5Y7k=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=orrJddbyyn2nBuPxxiU5i04PHOnVxqtI0DcpocuTbj/t0X6CwqsIXrb01mv0W2pILwgI7kiHhX5yUHJxMNaf9CS7pMGqO1r6sywK3+h0TP/M8uePkdHTpvDk0S2UiLY+c12iT7BdOHmsf6pscat9Ht7ekQV3nAW491rmKBogOOUQimn0MnDcKP4mVPjDJanF0wR9VuiNDSgWQ7dod9e/0Zrkq4YLmr0xRqrrAF+u8jW00QtMnD3JfpXCzKAeIKC6SVp8hnNaMMvrZCs38dtwHZOKdv9vz8ab/U1W/dIsoOxsA9TZuAZyjXNdaP/7ZNxXbV9DdXRCsu1ocx8+2twsOQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6u5FkBT; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797971251; c=relaxed/relaxed;
+	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=Mmw1+ynLA+RjN9Ld0iTdJfHb4cvRq9CdnQhAdsq1Nmf+6RSAumCjL6bzwalpwJSaJnDNsDEA0h1g6DQV+Q3A2Anx9x5BllROIM/TeWd3m0B0fny30n/80CVAtMfSZwYTan2uPMVoabIzCJr1VSfZQvnCQOPy9R3OHi+pyB3lfbz8abdnTIDRMS3E18RHxxQouzXSNIHZFGMiIQp/tgIYJvGCWiyf+ZhQkMtq5YFJEQ6wke6haJ5BwSb5lXtFSoPiFzsFDiJucLXevc4xiiSQBXBvpKzVXuVZhuapgodOGQQxpJk89wgurPLjDt17kkzTRBGCnleqy6B4PnyE9Xiwpw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6u5FkBT;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=chleroy@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jv5DX5CY4z30VT
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 06:44:28 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jv6BB1cpxz3bTf
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 07:27:30 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B9AD760098;
-	Tue, 22 Dec 2026 19:44:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA191F000D9;
-	Tue, 22 Dec 2026 19:44:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 6BC04601C0;
+	Tue, 22 Dec 2026 20:27:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FFFC1F000DB;
+	Tue, 22 Dec 2026 20:27:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797968665;
-	bh=F2O4udRsxgfnaOk4vWxn5mg5dp60kXN/ZXr+q9e5Y7k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=E6u5FkBTP46XuTzAtPO54vSiw/43OzHEZmzAM7mGOwMQqVsxYpkjBwaLVpn/DFPXu
-	 USONNUnvXCrpaeQaLtbUP7qvDxaa26Cv+RiyTAniMtisS2eKjkf/sZGps23nVegU/p
-	 xBwvWmzquDJD2sGUNnKQlF11TW7vO8cnJt7mj/EReHU/RqXi7Pv5s5cNF1MpsLTR7Z
-	 s2VtovpCLzRt5fBh4pcwCN2nfUh/soSF+NBkO9vRJoj8LFQ43y3iqDV5iorAz0d96X
-	 xNAn00i4GdBztXD4ecPuaMMyc1Hotxr/I5iDRTIwtOxFA6Gv4nKtufsOte+Vri5wro
-	 6qcx7oLVQqdgA==
-Message-ID: <47c28667-09f9-457e-83cc-9ab53d863e4f@kernel.org>
-Date: Tue, 22 Dec 2026 20:44:17 +0100
+	s=k20260515; t=1797971247;
+	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HnmdAq1OfIuQFo7qEUrbH047ytAheBvPgDTQfhAOjyGngl25TUW5OtwsZez/jfKpw
+	 D/ASVTLEu5ocbzLIm0uub2HOoHPo+FrjASDGhNc5dDsmYHB0ARQ/N2v5Hl+zMu7bW+
+	 kG9bjsc3whlpf/zOahfY3Y+npaHHNvdF7ohKdLfL7FIS4lybQP/bf5rYQWvUXmq5lD
+	 QulPWg2HOU5NRZUWjhNDKH2sQkw/Ix7tL7+xZP6LM10SvzV6yX14bZo1AyNmAKsCkW
+	 3Z0YbDZJxFjcGWs3cQdOv9tcIf0FI+OBIwSAtWyF82sTyAarAqR7NGllMwFkcYshdY
+	 AATiYZLyf1OPg==
+Date: Tue, 22 Dec 2026 22:27:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linux-integrity@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
+	co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ
+ interrupts
+Message-ID: <ayrdK_V5BGsc-SIc@kernel.org>
+References: <20261217184504.3315792-3-bestswngs@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,97 +75,100 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] powerpc/io: Use machine word accesses in the I/O
- block operations
-To: =?UTF-8?B?VHJ1bmcgTMOq?= <8@tle.id.au>, Arnd Bergmann <arnd@arndb.de>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- Ritesh Harjani <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Segher Boessenkool <segher@kernel.crashing.org>,
- Julian Vetter <julian@outer-limits.org>,
- Madalin Bucur <madalin.bucur@nxp.com>,
- Sean Anderson <sean.anderson@linux.dev>,
- Andrew Donnellan <andrew+kernel@donnellan.id.au>
-References: <aeec8edc-bff3-4d0c-8b9b-0e7b49852cf6@app.fastmail.com>
- <20261222142045.21101-1-8@tle.id.au>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261222142045.21101-1-8@tle.id.au>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217184504.3315792-3-bestswngs@gmail.com>
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-Le 22/12/2026 à 15:20, Trung Lê a écrit :
-> On Tue, Dec 22, 2026, Arnd Bergmann wrote:
->> The changes look good to me
+On Thu, Dec 17, 2026 at 10:45:06AM -0800, Weiming Shi wrote:
+> tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
+> calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
+> VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
+> completion after ibmvtpm_reset_crq() re-registers the queue across
+> kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
 > 
-> Thanks for looking at this.
-> 
->> Not sure about the reasoning here: EEH is only used on memcpy_fromio()
->> but not the two write-only functions,
-> 
-> You're right, that sentence is wrong as written. Only memcpy_fromio()
-> goes through eeh_memcpy_fromio(), which looks at the last four bytes
-> read for all-ones. That check could wrap a generic copy as well, so EEH
-> is not a reason. I'll fix the message.
-> 
->> and I'm don't see why powerpc would need an ieieo() here when the
->> other architectures do not need any serialization.
-> 
-> Patch 2 removes the eieio between the reads for that reason. What this
-> series keeps is the mb() at each end of the block, and I kept it
-> because I could not convince myself that it can go, not because I know
-> that it is needed.
+>   BUG: Kernel NULL pointer dereference on read at 0x00000000
+>   Oops: Kernel access of bad area, sig: 11 [#1]
+>   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
+>   Call Trace:
+>    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
 
-According to kernel documentation, memcpy_fromio() are guarantied to 
-copy data in order, see 
-https://www.kernel.org/doc/html/latest/driver-api/device-io.html
+I guess this would be enough, or?
 
-So, unless we can make sure that this function is only used with guarded 
-memory, the eieio is needed to ensure ordering, no ?
-
-
+>    __handle_irq_event_percpu (kernel/irq/handle.c:209)
+>    handle_irq_event (kernel/irq/handle.c:246 kernel/irq/handle.c:263)
+>    handle_fasteoi_irq (kernel/irq/chip.c:768)
+>    generic_handle_irq (include/linux/irqdesc.h:188 kernel/irq/irqdesc.c:687 kernel/irq/irqdesc.c:702)
+>    __do_irq (arch/powerpc/kernel/irq.c:259)
+>    do_IRQ (arch/powerpc/kernel/irq.c:269 arch/powerpc/kernel/irq.c:308 arch/powerpc/kernel/irq.c:315 arch/powerpc/kernel/irq.c:313)
+>    hardware_interrupt_common_virt (arch/powerpc/kernel/exceptions-64s.S:1652)
+>    ---- interrupt: 500 at plpar_hcall_norets (arch/powerpc/platforms/pseries/hvCall.S:126)
+>    LR: vio_enable_interrupts (arch/powerpc/platforms/pseries/vio.c:1712)
+>    tpm_ibmvtpm_probe (drivers/char/tpm/tpm_ibmvtpm.c:655)
+>    vio_bus_probe (arch/powerpc/platforms/pseries/vio.c:1240)
+>    really_probe (drivers/base/dd.c:707)
+>    __driver_probe_device (drivers/base/dd.c:869)
+>    device_driver_attach (drivers/base/dd.c:1211)
+>    bind_store (drivers/base/bus.c:267)
+>    drv_attr_store (drivers/base/bus.c:125)
+>    sysfs_kf_write (fs/sysfs/file.c:145)
+>    kernfs_fop_write_iter (fs/kernfs/file.c:351)
+>    vfs_write (fs/read_write.c:575 fs/read_write.c:667)
+>    ksys_write (fs/read_write.c:719)
+>    system_call_exception (arch/powerpc/kernel/syscall.c:42)
+>    system_call_common (arch/powerpc/kernel/interrupt_64.S:289)
+>   Kernel panic - not syncing: Aiee, killing interrupt handler!
 > 
-> readl() and writel() here are "sync; load; twi; isync" and "sync;
-> store", so each accessor orders itself against what came before. With
-> the leading mb() gone, a writel() that tells a device to fill a buffer,
-> followed by memcpy_fromio() of that buffer, has nothing between the
-> store and the first load. I don't know whether that matters in
-> practice; someone who knows the architecture better than I do would
-> have to say. The trailing mb() looks redundant to me, since whatever
-> accessor comes next starts with a sync.
-
-As far as I know, the twi/isync sequence is an historical debuging 
-remainder from the past, it is there because otherwise you may not know 
-exactly which instruction triggered a fault, see check_io_access()
-
-Christophe
-
+> Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
+> registering the CRQ, which also avoids resetting crq_q->index after an
+> early interrupt advances it.
 > 
->> The way these are defined they are only meant for memory behind MMIO
->> windows, not for registers,
+> This change was developed with assistance from an LLM.
 > 
-> That is the other thing I was wary of. lite5200_pm.c and fsl_lbc.c call
-> _memcpy_fromio()/_memcpy_toio() directly to save and restore blocks of
-> registers. fman clears registers with memset_io(), and ocxl reads an
-> AFU's global MMIO area with memcpy_fromio().
+> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
+> Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
+> Reported-by: <co+f1852cd9e7afa305@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> Cc: stable@vger.kernel.org
+> ---
+>  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
 > 
-> If the powerpc maintainers think the mb() can go, I'm happy to move
-> powerpc to lib/iomem_copy.c, keeping the EEH check on reads and
-> converting those two callers. I would rather do that as a follow-up
-> than in this patch, which only changes the access width. Or would you
-> prefer the conversion instead of this?
+> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+> index 51c7e2add3d2..08efc48a5a5c 100644
+> --- a/drivers/char/tpm/tpm_ibmvtpm.c
+> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
+> @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  	}
+>  
+>  	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+> +	crq_q->index = 0;
+>  	init_waitqueue_head(&crq_q->wq);
+> +	init_waitqueue_head(&ibmvtpm->wq);
+>  	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
+>  						 CRQ_RES_BUF_SIZE,
+>  						 DMA_BIDIRECTIONAL);
+> @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  		goto init_irq_cleanup;
+>  	}
+>  
+> -	init_waitqueue_head(&ibmvtpm->wq);
+> -
+> -	crq_q->index = 0;
+> -
+>  	dev_set_drvdata(&chip->dev, ibmvtpm);
+>  
+>  	spin_lock_init(&ibmvtpm->rtce_lock);
 > 
-> Trung
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.56.1
+> 
 
+Br, Jarkko
 
