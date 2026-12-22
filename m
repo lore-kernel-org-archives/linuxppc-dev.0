@@ -2,19 +2,19 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71FB606A337
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 02:58:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4F6606A338
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 02:58:02 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtfvD326lz3bTf;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtfvD39Bdz3bZs;
 	Tue, 22 Dec 2026 13:58:00 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797908280;
-	cv=none; b=U9wcBtB+rWvM3UksiRO4xRHWij6Z+tTuvDv8oC5qaFdrax7vLIdntnkY3EkPHoAlIkzXnBQllgj4yUl1xPZW5NC3sBEB1OhJ8fK2kkhQhwmc6llma3C8KnAKcct0H9E+cTUjq7FIIFRnlXRhlVrJRbvwf0C83kwF8HJJ5wzbvI16ZTGNwWt/yPXQCgP6Lukyiu7MSck3sb77swaKTUsA1eVAqqQOpfoCKofcPtPzdoShs03g8ohpF6CPQNK3ogmBSdCLChoUsT+k0kvNVqXxbJn6iT7yaeWWhy6hDkgG9ylVvz8vSkoycwZp1juicuxn7jYgVREzEoNvzE3BHENEHQ==
+	cv=none; b=fFPiNyiosM4Ec8vcfS59r3ALbhv5FLu2hubL9TTUz7M7DSDypbE60To3gS+K/W0VTynoGfiiKPbf5iRe/WOAqQ5HOd8quxxbT3gA56kSfz5pXpNR8OxtP/XueEmQnBKVGRbX9ThAN0jofFVxnFRZNfs/Ujo2UR5Rvcvyoow/vzV3fQzjn6xT2ipmTFzsEBunplHUMZr+DLjgS2n+9EFwQJKE26OhPauhF0h0mJ6jp+e9rFAAumgm9dpz7zXm+UJbI9XAKhoG8D5A3XcGJMM61+zbR398FDm7aa125xp9p/8gJzAWTkONseWiG+unaXdoJNy42wvMeyEbNNbVKcfDHA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797908280; c=relaxed/relaxed;
-	bh=NTyQwgqKuw9N4ZNGpsW+AiQL4S7P1jqciot8aHZlytg=;
+	bh=jIYk5envhJk9NVklPjj5P3tNW/AqflS6T7fRbg6PVOE=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=MS4yeVR0wrOwrDXuH7g00u+bkZ8C1pbbJU0ER0RsUf3UAG/QikOLIsemlQwUHUmy0n/Uq6MyNlPm6DiG7Zxip6HI4jECrX1bb5wL/gTsjhuHyPUxVH9YWzg9nXARZYWTBFllHZmAOmG2ERYvbE6YOYMbgAiehf1nrGo5M6zoZOgeRFcUPExAlz4hUVaLuUbMgLFUhGQE86O/1tUDArEncpKuvFGwVMl5Cr3eWKfCHSum3PUyI7dBWMwU1G2WUHcPhBK65i2FJjgznltuMNGuQCXI/VDsAm7fH9GK8Uwu+OYWsOLEvFZXYF3Gf9DbPnOTAPU8+s+ugI/m8v3aZQ/ovQ==
+	 Content-Type:MIME-Version; b=PV94JExHR82zXHvrbevK5TJgth0oRz/h0PjyUef2Uge7vUXs2HBzoY7GE7chL+N+PiM66+DhJT9fz6ECSUC6FhX7HaQSIIsghLCEgayV4B4VKZ9XUBM7E9N2EC+xcfZmjkhOjrB9RbJBEYgSHiKCzP78Hw4XraVHSzliPGgKLu08Ld+Xixz9+cSoEnhYI/Bsk1hErkkQk8ftLi+yRvZwEsvNsqulb8DdrIiEB3BgqPRqSf7YntgPtRiUU7k05pOZnEXgUhCmrYkBOmjGldTV6G3R/xuxl8sKplnrg/9cGREbwIZdrS2Tvgzohrp1wTt6q8YgzJIFPyj1cQ+F/NTYbA==
 ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn; spf=pass (client-ip=159.226.251.25; helo=cstnet.cn; envelope-from=wangyang25@otcaix.iscas.ac.cn; receiver=lists.ozlabs.org) smtp.mailfrom=otcaix.iscas.ac.cn
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=otcaix.iscas.ac.cn (client-ip=159.226.251.25; helo=cstnet.cn; envelope-from=wangyang25@otcaix.iscas.ac.cn; receiver=lists.ozlabs.org)
@@ -22,19 +22,19 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtfvB4YKKz30hg
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtfvB4W4zz30Yb
 	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 13:57:56 +1100 (AEDT)
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S20;
-	Tue, 22 Dec 2026 10:57:48 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S21;
+	Tue, 22 Dec 2026 10:57:49 +0800 (CST)
 From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] powerpc/boot: add "memory" clobber to MMIO helpers in io.h
+Subject: Re: [PATCH] powerpc/code-patching: add "memory" clobber to cache-sync asm
 Date: Tue, 22 Dec 2026 02:54:20 +0000
-Message-ID: <179790806015.1290947.16030829927055409107@otcaix.iscas.ac.cn>
-In-Reply-To: <e62accdb-6961-467b-814b-85489df2b09d@kernel.org>
-References: <179784542786.438758.15642953234060751385@otcaix.iscas.ac.cn> <e62accdb-6961-467b-814b-85489df2b09d@kernel.org>
+Message-ID: <179790806015.1290947.657587762320126471@otcaix.iscas.ac.cn>
+In-Reply-To: <f67fb7ce-ee17-4b9a-b02e-f7c751219bcc@kernel.org>
+References: <179784542787.438758.5085458909128796548@otcaix.iscas.ac.cn> <f67fb7ce-ee17-4b9a-b02e-f7c751219bcc@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
@@ -50,9 +50,9 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S20
+X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S21
 X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOh7k0a2IF6F4UM7kC6x804xWl14x267AK
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOh7k0a2IF6F1UM7kC6x804xWl14x267AK
 	xVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
 	A2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28l
 	Y4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr
@@ -65,7 +65,7 @@ X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
 	026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF
 	0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42
 	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280
-	aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8s0ePUUUUU==
+	aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7xRZGYLUUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -75,11 +75,8 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Christophe,
 
-Thanks for the context. My patch assumed callers relied on the same
-compiler ordering around in_*()/out_*() as
-arch/powerpc/include/asm/io.h. If boot/io.h does not promise ordering
-for surrounding accesses and the twi/isync sequence itself is a
-historical remainder, I am happy to drop this patch.
+Thank you for pointing out the existing patch and linuxppc issue 480.
+Please disregard my duplicate submission.
 
 Regards,
 Yang Wang
