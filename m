@@ -2,88 +2,77 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9332F606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 12:57:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E464E606A334
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 22 Dec 2026 13:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wR1o7pUf
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WnS0bmh2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtwC40HBkz2yqN;
-	Tue, 22 Dec 2026 23:57:36 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::102f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797944255;
-	cv=none; b=hmSeXdCXjvqrslcttXgispBAlOwfVKASyNZO5pSEyrQB83xZJ1H4KDX6ESj+rKLVV+2HAuNt15qTo46y88tfLEIagmc8oFaJE3RNtbo0SpQj3aDH6o5jLW9+88pH3bUmiS1XdMkIn3jALeJ+eKkFw7Fu8KTARso1Q7pKLToZFX9lyUe6yp50QdryllsSNm4kwvTpW92N4ctv/1r2jYqGKB6MNuknIJZzbAR2MkVChlr8fU0gx/46j8w3AP5yGrbarqrOff4nqUHKTuhIG9VYY7rvCOFZSqYphowSyH7mujRmHaSCfdk9iTEuwxTS4qJglATRPIr+qC4+4U9sBbZcbw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtx5W4YX5z3bbW;
+	Wed, 23 Dec 2026 00:37:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797946671;
+	cv=none; b=GkREKPP3k+Uk72lDmOqIjEVt/dX40fW2cS8aJrH3IqMuqjyXs4t9bVaqRJzcVmiWcax1KQlKWEs71or8AR8zQd87JUevleVdOegCiK3aFgu5Z/PO+h/RHY2ofYCBH/iQUYpdSC9jzRJENBJbBok/162vioLXeoXRMHgHRdxTwVJuYlMz+VDtJ2sOLtEZq8Ex2shxGyBNmGCTn6S7zUm+8l/RyJ8WYRx7Aaz7+Gjdhf/nw3YglADc7+doM1ULlxXu53j4ZMZXXjQ+g+gJRiF82huWAP1lcLJO5nJ/j+dY23Ut3DOyXljXXRH8c2TKapiEYBnpzOmsjgt/7ZbCIhHwhA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797944255; c=relaxed/relaxed;
-	bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=jisMwQm9xflgLsqm9CqzcKbXO31i+sHztDkomF7h5etpKq1gk3Exzi8midJI8BA3+GVfItlRSjDI+hWAnRUXFNUzJs6BkG1eUkcs4XaYhOtZu6BMZXv9KwVkdKiCrmZksLSnBXz5pRnGSDzsYirk/69WcXsngfdg27/1HwFRDJs/vrumAYzk1QpqQ+rg38rrBvTj3el6BL80b8ydvk2oIr/WE0PmcsCRgfVOdTbasxnRuv1udH8NT7nClBvkNQi3qWLcGO1AeJsBRd/rCK1F+9OUoJtwDaWA+AyItif9C2i26r3uOy/4ATbYLUOLxjGcsYD48QN1yYe3cKsTrOFm1A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wR1o7pUf; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::102f; helo=mail-pj1-x102f.google.com; envelope-from=yigejiang86@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797946671; c=relaxed/relaxed;
+	bh=+67UmbICbDNmuRl3osoToDGOtoClMUpKM29k/PBXOl8=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=KfwKALp+AQev3Bi3PgeH4ijTJckrMOxDVSW/rH3JLsuuFIYjY3ArTvwRD72okYUBJFt5wh+7wwjjWPVJ32Uf/16QHnzKjaGeh/kn+CqSQNsUig1XE2dzuNzUPgm7pFkAY6lmy9tjf4fj3xzfkD0+t1ijuTc5rhziaZ4RqHbcsMUK/R+ydkHHXaRaEzkvuW2l1/AuAXAfstMBsxXOphniFptZ/SW8p3btycZ//o/53VD9EX31JzrjTm2JTFjLwaNnlE3wz3Y51ke22L3ha0eHwul1OgByuNwwI40IhZOIu9Vs6dpQlXjMQgGS7L6Jj7GcRZrv+/RrEZ7cRPspqoK6rQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WnS0bmh2; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wR1o7pUf;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WnS0bmh2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::102f; helo=mail-pj1-x102f.google.com; envelope-from=yigejiang86@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x102f.google.com (mail-pj1-x102f.google.com [IPv6:2607:f8b0:4864:20::102f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtwC3021nz2yjn
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 23:57:34 +1100 (AEDT)
-Received: by mail-pj1-x102f.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so347455a91.1
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 04:57:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797944252; x=1798549052; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
-        b=wR1o7pUfwQuMLsKaOrCHrI7KUXUwxR64Uvv7iExB3D3yIYf9zG9mMpUPrN2Kl+Wf//
-         UiE8+PN1pp8RuJbe2EeR7tBEzgmWjIKNhz02OpIrSof3rj/K/CvT/tTTYbUZy3RLNybL
-         j2FRj1iKkHsoWOgCXJrEDpuf5OyWSXdKbmMtgI8MJQQrFyyYu+oJRgBN0W7W2vT9Ywbg
-         t46EQh4vPyX0XMiO13ETE7CTpCZRgOVJF2LnlrmU13Th0JtombbrQfo8cWEScPsO/dwx
-         r52uN5MhdFJabU/rzbtJHBs/By96Nt3LNOjU88auME5gDySuFMtzqsQOzzIV1nWhKh6e
-         Btww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797944252; x=1798549052;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+oQVP8oz4mHVap1FVvTmlHdhRjX5o0YPGDX+MKrE6Y4=;
-        b=zf3H9FUoSTiy3oe9kK2J5IeCd0QSuzC651+dz+miCGPb9dfhzh52H6DgUp2R21phZ0
-         AXgtvUsnq6OqrchhOT1y5fPUMw0TWfR+wQMHH5e1X2O/nGD4FUd2/MrLlNaBNscBo3V/
-         wmtdRCQawOflmA58WgF9vvSE4Geq/V/YHCWZ8EZeGlk094APfjKeDDcB9gMz8hDb3GZA
-         HqhoE5gvON0N8PlGvYqfyY+4kUKhbRx2guglm60QJ636GN5iLlYcNmtuCGR64ww+YtS1
-         AKZKpZ2KmAunuYE7qnpJs2KjfIdhcqddJxdFxwDsmkGT8iJDFqjTQVaDwEPfKcein23p
-         Iv1w==
-X-Forwarded-Encrypted: i=1; AL+hErHYFy/34zQkDk3f8xyBI1giFkpUWXCr1JmqWhvSzZWawsdf7Jn8OUafroZRsfgJpjSp7KHhnY00ppSqRp8=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGsWr8mlu7Hy+/hf+KR+Q8v7lT67w2ZWtUbGCI/QoyBDfKIG/Xm
-	umhUIpLZ0SpQcSlz3fRGAgQD8zHxQmXKfGC/uCQ3n1bYYwn3jbBIpqFejlh+
-X-Gm-Gg: AZFdTZeHUzQCudTpbBQMwaAN9Un6NwvzG4BrncepzUzbDXSRaARcLLRo4rJ4wq30aUn
-	9ATA2d3Mwe88l6CDGEqk8g/o/voqpr2ku0uYeL9rL6ENZYghahKsrbdG9dElg/gktmg0K6i4lg6
-	2g+qPcFA6evOhOlgQu6aSgPk2+BByOQ+JvpFK6RXNOqpRNP/SQr2iq+AV4N4qY0AKh/DrARbNI7
-	3vPlRwRBhtF3A7EEzVTOhvk3gb9OVuyqVwqJESoeC8Ncna8qXBa07zCuwTwBOkNCgjQbQUGNrNr
-	Me+FiMYaajN3PfF87Y8Axgw6fh25OfCF2ippS+WAyVfDbfMThTK41iHg8rIV7deWnRbdgnLsIVs
-	x9tl+lhJJEDyBncJHuOsZVtlGTOtLHDrOzR2m2hWveyepMF/0UFXmvtIj7A3hHAcn3PjjnE4KKa
-	0xxbr4bLuZopuxfVVRULECofvbP1WylpFV9t0RQ7Y6ucQYC1pwvO4Ghw5tIX1XFEdZyPRexN22R
-	Hg6ByXiSbv/6gN4CyQLtpWzyu5Y7dlUWB4UAQgcZWkMJRF8iYXguP5YTlMVM2snzYKSbwfAnulE
-	GQE35qNVugWHSWJbLpjn2E5OhkSdGZvBCvnhOPI6iA8WrFYE4603tw4XcWaxnRgaNTHyNyBZdCp
-	WQbCFyZjXHTE8AHhimm4pzTN3wBsOEA2yOfY=
-X-Received: by 2002:a17:90b:2686:b0:3b9:8f72:7f03 with SMTP id 98e67ed59e1d1-3bbbbbc76e1mr1637190a91.56.1797944252090;
-        Tue, 22 Dec 2026 04:57:32 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm16872084a91.16.2026.12.22.04.57.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:57:31 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	linux-serial@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] tty: hvcs: check the tty_port_get() result in hvcs_get_by_index()
-Date: Tue, 22 Dec 2026 20:57:26 +0800
-Message-ID: <rc-900-20261210-vc-427-50f92d8d8a3a@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtx5V6C7rz2y2T
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 00:37:50 +1100 (AEDT)
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMDXUOd584958;
+	Tue, 22 Dec 2026 13:37:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=+67UmbICbDNmuRl3osoToDGOtoClMUpKM29k/PBXO
+	l8=; b=WnS0bmh2z9iDf3kk6edHiihVm2ulojlGyqc2IUOgpfNX7G0Qg1Pwy6gr5
+	Sz1s7Xf0iFneoCYNNVCwtaMjLh2K96v+67sqgyCSeDVGmGFh/utOy6V2U353AhfJ
+	cTv0SUhJ2/kJ4M+Sx9Lz/2W4+ZmTYpoTbfuVWjfCEfhGPs4Aqxir5hSd4PHQqgXw
+	ODQzjUpSfw5K5MNw/m+J8pw379VF3FKkUzSaGgcdTRxFMFl6gIsBYdRaphHZkjv2
+	w5JB9FivkPxdhPCFZl/W+n8vjpg0HV2aUsTw3C/7DaluD9RJGKLJqlTzeBDyKyvZ
+	ePRfxssS7Biz4D47Zp7gw1869B/iw==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefjets-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 13:37:33 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMDYMsS822678;
+	Tue, 22 Dec 2026 13:37:33 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xygmc0-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 13:37:33 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BMDbWWX29491766
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 22 Dec 2026 13:37:32 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 169145803F;
+	Tue, 22 Dec 2026 13:37:32 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F01AE58056;
+	Tue, 22 Dec 2026 13:37:28 +0000 (GMT)
+Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.39.20.174])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 22 Dec 2026 13:37:28 +0000 (GMT)
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org
+Cc: sshegde@linux.ibm.com, christophe.leroy@csgroup.eu,
+        linux-kernel@vger.kernel.org, ritesh.list@gmail.com, npiggin@gmail.com,
+        mpe@ellerman.id.au
+Subject: [PATCH 00/11] powerpc: cleanup of few dead code blocks
+Date: Tue, 22 Dec 2026 19:07:15 +0530
+Message-ID: <20261222133726.206675-1-sshegde@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -98,66 +87,83 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2a7d1e cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=GnpX5iO4Y8zVe-6n8eoA:9
+X-Proofpoint-ORIG-GUID: aGnGHleajWoYRlBU2HhsiAxlWGlrI08W
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfX8lDbUiS7escw
+ 48rqlOPQ0ltBHjj1Lneh2F7kW7iOrjKO2B8R7seC1zppZO8MN2tFMd+vZmFCk9Tsl/z2WyfnbhX
+ mYxKFsopuWeiC3GL90uBEm+Drf6D2dEwB9XXxgz3b0Crm+wCZrB2Ci3yzXaXhQkkCKDquJ8I1PM
+ jaZ2jYpXv8cihkRhPuWSDRLEKIU0ZZWk3V5HpLooJja0OzyPwJ4idxae0xgZBIEXyFD7rjifWQx
+ wF/GbkV54cyaAAYX9H9Ceb09HaQLw/SmBUwjo4x9YfOBV3OExnEynV38+JWXDRXZRleGGhAGmGo
+ jijwW+8eJKFLpKJzXyxr6yF0YFxmkuM9xMOmpEIIl+bs/0dtd5KRILfOx66D2t98w4YsN4y+Dak
+ L+3ZP3kBkfBxo+grsAghxtf3ZkAG4V/ZdVii2kQV2vRKV+HyFmSzPPrCmIRbw9UCfnraug5uENN
+ Y8gJBKH9ZX3fqDMO4xg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfX4dftpBj0eOAV
+ b0eu5pPPZl2ydkE8BhPxKGbB8aOnI/LINWHyJMOkRJcVtF9iHBUVveXQNCGdfqCs1obxjq1tEHt
+ FxeIjgI1916CCE6ptJc45MRNn3VcfVM=
+X-Proofpoint-GUID: ePixs9jbW6nFSgkLEl7AZmSlhccuy2aT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_04,2026-12-22_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220037
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hvcs_get_by_index() ignores the return value of tty_port_get(). An
-hvcs_struct is unlinked from hvcs_structs only in hvcs_destruct_port(),
-after its last port reference is gone, so an open that finds it in
-that window takes no reference. hvcs_install() then uses the
-hvcs_struct while hvcs_destruct_port() frees it, stores it in
-tty->driver_data and later drops a reference it never took. Root can
-hit this by removing a vty-server adapter (DLPAR or unbind) while
-/dev/hvcsN with the same index is being opened.
+While going through the code noticed a few places where code
+is effectively dead and not being used for quite some time.
+For example, topology_inited, smt-snooze-delay= etc.
 
-Return the hvcs_struct only if tty_port_get() succeeded, so that
-hvcs_install() fails with -ENODEV as it does for a missing adapter.
+That prompted to do a few more checks across the arch/powerpc/.
+Most were manually found and a few were identified by LLM.
+Also fix the coding style where it is appropriate.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: powerpc64 (ppc64_defconfig), GCC 14.2, W=1, CONFIG_PPC64=y CONFIG_PPC_PSERIES=y CONFIG_HVC_CONSOLE=y CONFIG_HVCS=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: an open of /dev/hvcsN racing the final tty_port_put() of the same hvcs_struct, e.g. root removing the vty-server adapter (DLPAR or unbind from hvcs); PowerVM LPARs hosting vty-server adapters only, narrow window, both sides normally need root.
-Found by our LLM-integrated static analysis tool under development.
+No changes to the underlying PowerPC functionality are intended.
 
- drivers/tty/hvc/hvcs.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Note: 
+1. This is not a exhaustive cleanup of all such callsites.
+2. None of them carry fixes tag, since it is not worth the backport
+   effort.
 
-diff --git a/drivers/tty/hvc/hvcs.c b/drivers/tty/hvc/hvcs.c
-index b94d59fa3627..43179072fb47 100644
---- a/drivers/tty/hvc/hvcs.c
-+++ b/drivers/tty/hvc/hvcs.c
-@@ -1037,16 +1037,21 @@ static int hvcs_enable_device(struct hvcs_struct *hvcsd, uint32_t unit_address,
- static struct hvcs_struct *hvcs_get_by_index(int index)
- {
- 	struct hvcs_struct *hvcsd;
-+	struct tty_port *port;
- 	unsigned long flags;
- 
- 	spin_lock(&hvcs_structs_lock);
- 	list_for_each_entry(hvcsd, &hvcs_structs, next) {
- 		spin_lock_irqsave(&hvcsd->lock, flags);
- 		if (hvcsd->index == index) {
--			tty_port_get(&hvcsd->port);
-+			/*
-+			 * hvcsd stays on hvcs_structs until hvcs_destruct_port(),
-+			 * so its last reference may already be gone.
-+			 */
-+			port = tty_port_get(&hvcsd->port);
- 			spin_unlock_irqrestore(&hvcsd->lock, flags);
- 			spin_unlock(&hvcs_structs_lock);
--			return hvcsd;
-+			return port ? hvcsd : NULL;
- 		}
- 		spin_unlock_irqrestore(&hvcsd->lock, flags);
- 	}
+Shrikanth Hegde (11):
+  powerpc/numa: Remove stale topology_inited
+  powerpc/sysfs: Remove stale smt-snooze-delay=
+  powerpc/setup: Remove stale ppc_do_canonicalize_irqs
+  ppc32/mm: Remove stale agp_special_page
+  pseries: Remove redundant CONFIG_SMP checks
+  powernv: Remove redundant CONFIG_SMP checks
+  pseries: Remove redundant CONFIG_HOTPLUG_CPU checks
+  powernv: Remove redundant CONFIG_PCI checks
+  powerpc: Cleanup stale comments in __cpu_die
+  powerpc/udbg: Remove functionally stale #if 0 referrences
+  powerpc/eeh: Remove unused eeh_addr_cache_print
 
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+ arch/powerpc/kernel/eeh_cache.c          | 23 ----------
+ arch/powerpc/kernel/setup-common.c       |  6 ---
+ arch/powerpc/kernel/smp.c                |  4 --
+ arch/powerpc/kernel/sysfs.c              | 58 ------------------------
+ arch/powerpc/kernel/udbg.c               |  9 ----
+ arch/powerpc/mm/init_32.c                |  5 --
+ arch/powerpc/mm/numa.c                   |  9 ----
+ arch/powerpc/platforms/powernv/Makefile  |  5 +-
+ arch/powerpc/platforms/powernv/powernv.h | 13 ------
+ arch/powerpc/platforms/powernv/subcore.h |  4 --
+ arch/powerpc/platforms/pseries/Makefile  |  4 +-
+ arch/powerpc/platforms/pseries/pseries.h | 13 ------
+ 12 files changed, 3 insertions(+), 150 deletions(-)
+
+-- 
+2.52.0
+
 
