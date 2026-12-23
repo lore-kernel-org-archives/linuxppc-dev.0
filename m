@@ -1,84 +1,90 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B11606A336
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 12:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2D7606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 15:11:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UOkaRpyb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XMjdjrR1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvWFf2M2Mz30FP;
-	Wed, 23 Dec 2026 23:16:54 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798028214;
-	cv=none; b=cIuKMNsUFEU+Eeiu8ZQ8Fum1++5v+1FIPG5yjf5LZjaIr28uOOdUvVjNkNUU+Nm5VCH0i5T9Ah4iJgtZTCtLVsCjNyqC9KYdxEZ4q8uKCLtEQqoGZG5oVKFaQx6+SAseTjygi4z4RFJSD761fdw839rNz9OSASulGRM0kLtgLt80luXAY1gO3quikKAbAJKuKHF4vCWNlai/w1SXhC07K5yp7ZQ6SIn7YZuR5xY18YhITT13eX5RgBOePiCl/a5BySnOYuObM/g0bxP3cHkuaQvsiGx2E/QtpxRFZXv1nJabBKtkm9jmpJz6J98t3S9APSiCoyLc7qfKDmBGZWUxqg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvb7b14X7z2yrC;
+	Thu, 24 Dec 2026 02:11:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::122a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798038715;
+	cv=none; b=S/Zy2uiwT1+1ZYx+sR4gzE4fztPK5EaQn7RzPHJSGyVluDz0C8MkgXZk0q8WLU/ObN2tRbuVxcIlgIszy//w+vlR8MWqUHdL0yvtHHrZXDjHTuQQ4QQDQNaV4vnsx0apbsFj3PxypbQgi4E+VrtqHdT4xbzLspuWaQCPYiY8tY7HqMH4rNx5tzC63W09yCBSgyTwSWH4MdKXflSr5PJ8MXxYM5BuviHOoTkZcYD4kehpjJEvi4++3BSdavvg+erSzF9xfxhf15VOjPZvUZypIj6Nq3ai0QlIDahzW4T1DZWqSVOtDaNqxiSTkR0ma7bmkbU54R6Lt1+HrQOtVFduNQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798028214; c=relaxed/relaxed;
-	bh=9Wsn+TMOqO0FAJjdEKfUOMHNJQRm6vU7jr7xYteao3M=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=D5e91m7IchRlQO6gPlZnAQcxGATmG4sVa+I55j1a9DizamEDOlMs2pf+P6y+3/aoPzJwX6ZkOEls0iIttIcpVaJtZqPRFLUdJ0wTd0LlMGKbS+fAziGq1GKA1uqGopuj2hN3dzZrwMy0cpQ0cwGPtGCbboK103aw9jpoSc/NWqdmjIx4VcK17t/0MCoBsqH/AH+KV/RzHwjQjwatwUvFS2vtIQwk0/mR6pwhipfaUNpxnzmxc4Jd6I7cqSfLm5NbT+0Nf/YWYOj7fHxT2YoIb0Z6oQyIxMtS/IHGMkJe9D5ZEuP32BQ5xH24zKGrraG0XvHAk79ba4hFwvAXXJUwNA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UOkaRpyb; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1798038715; c=relaxed/relaxed;
+	bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=Hbt/KB1t4wZKo40zXuTWTkwUiKlD/oIzGdMfZ4qYWLB92V+yqh/IS0tUeIP3FvI0giyyvIEiLY5l6WDJP2Ro7SYMiSP/S/XJH3fBiWKVpsOb2OOI7hXmgHRjFKIBKtFuPjoiy55jCnj7AKbcc8yXU6qyXklUDnxgNlYX08HMqNpgXfvW+1x/jY3r9XvoL2kkWOLaDiLFFU6WvwTIEqfFq+Du9MoMuE24Vf/1UzkSPv77l/tCqtvlkCVLI8FFDRmcq1qPHV8FCFEIHSE3/lJL+UMR3w00w+8a1PPSA78HNi9kRiB3Neo3RoOQlcDNbGcn1FCzja3fSSLZKUntKaVnnQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XMjdjrR1; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::122a; helo=mail-dl1-x122a.google.com; envelope-from=kaylovefoss@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UOkaRpyb;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XMjdjrR1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::122a; helo=mail-dl1-x122a.google.com; envelope-from=kaylovefoss@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dl1-x122a.google.com (mail-dl1-x122a.google.com [IPv6:2607:f8b0:4864:20::122a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvWFd4rtHz30DY
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 23:16:53 +1100 (AEDT)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC4eFF3480269;
-	Wed, 23 Dec 2026 12:16:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:to; s=pp1; bh=9Wsn+TMOqO0FAJjdEKfUO
-	MHNJQRm6vU7jr7xYteao3M=; b=UOkaRpybCcloToXSV3seqrGnhEsSFC8Tnvcym
-	tdKd2cI9rTHydojdkuPVuE154J9qNKR2DaNB9z/bXD4leB6UcUEFQKuuXZ+/gJc/
-	0QYcFPqmZdidQ+45qdsWXbyOlmeq2H56pK0toVl2+vf6p8Gogruk7qHCxP/Tl9sJ
-	DD+lPP4YCG1h6x80zNESj3GIBwVQbsY1SrbFDIIhlaeb5TlQnIOEfy78jyvkRNDN
-	d+qCPMTIUzn8MHLUT+4zTxWrsKgubR6B2q3T3+J7ur1p64i5SGTSymiZIhXHwO0a
-	0qLU027l12BR+sNchCIC9Y63EY8B+lORVYdwY5cDn6mypwfzw==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefpdr2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 12:16:41 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC5QiM3376936;
-	Wed, 23 Dec 2026 12:16:41 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rh49r0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 12:16:41 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BNCGdip4916118
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 23 Dec 2026 12:16:39 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C1F425805C;
-	Wed, 23 Dec 2026 12:16:39 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F210358059;
-	Wed, 23 Dec 2026 12:16:35 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.126.150.29])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with SMTP;
-	Wed, 23 Dec 2026 12:16:35 +0000 (GMT)
-Date: Wed, 23 Dec 2026 17:46:34 +0530
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: powerpc-utils-devel@googlegroups.com, maddy@linux.ibm.com,
-        linuxppc-dev@lists.ozlabs.org, christophe.leroy@csgroup.eu,
-        linux-kernel@vger.kernel.org, ritesh.list@gmail.com, npiggin@gmail.com,
-        mpe@ellerman.id.au
-Subject: Re: [PATCH 02/11] powerpc/sysfs: Remove stale smt-snooze-delay=
-Message-ID: <ayu7ogVezh2himKi@linux.ibm.com>
-Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
-References: <20261222133726.206675-1-sshegde@linux.ibm.com>
- <20261222133726.206675-3-sshegde@linux.ibm.com>
- <aytKJgV7NOx1e-_9@linux.ibm.com>
- <31ce3d2a-fa4f-432f-a454-acb87b9e155b@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvb7Z1zV6z2ygn
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 24 Dec 2026 02:11:53 +1100 (AEDT)
+Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1c00498b961so3188954c88.0
+        for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 07:11:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798038712; x=1798643512; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
+        b=XMjdjrR1sSJ8iSYHb3kJ1uaiGNTqiYqoS6DPg/4KeXRuwuUkPXD/wnei+dbQsDW5oK
+         2vCn4BT3P9hmQx4qBY/W1iwckBrv78WXhqdvB/B72vmro/HijwE69cQL5DlIk0ErrXhG
+         TuG1yDL5HPZ/yJE1UlTeG+pTYjt256fV4lMZ0HiCuioOE0sDIMoV3qv7AJZkN1dj90IM
+         QQVTySpgKy0d6NFFl6kLJcwn3qzNY4c9FUbeouKE3YM6cXAfMlhgSy0m7Lv4WDt2Pnaz
+         dcn9/gzDnhpSdT7YgcdYTTf8zvSUQg705JG0FMqRb0ONr0WTDmHeODiAaeFjmnqMEzDW
+         ktoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798038712; x=1798643512;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ENuQ4dBVAovi1mzl5hi75Uc80/JlH8FhhbaJIadi+yw=;
+        b=0mSQaB+c0KZVy246VBAS1dtUATTm70qO9A4g06CWID5qC7J8ddnNNxh8yfKqwfaM31
+         ODZWwfCbvVbviItRha2+zk96sFeahSH/7SxTkQ6mn0NMOw/TXsJsIGEvHvcwWC695J/6
+         8+BX3sJZ2WqVxs5VNqXZlM9c6TJJIC/6PAT7OztwBvR84WXq96BZrLyaRHKEjCn/3fbA
+         2l/T0AvjRceztRsX8odnllbqYUO65VTJOXU2Dij+OA8zmUgOLPZoV9+HCozAmjcF0oGK
+         yPVdDSIFMVi9IDZjVzN+AxH2aV9lfK+W/33t+oQSixN20FumQiE4QlN07b2+MfL4PLha
+         9ljg==
+X-Forwarded-Encrypted: i=1; AL+hErEZkSTN6FqGAY7A2NPJWiENGoONB1nZ7Wql2iTL0dbjoMQK+DN0wTSdntB/trt6eP25fMtKWhgz2fZM+fU=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHL4SsvQDOX8ersCv2Db238P/9JruUa/P6GXq+1ghplMLGGt9qY
+	9cR2y5Z8PPXBANOcIpfxFXqNymFfKpwEG+Xz2FZZnlpmFikxyNVaJplF
+X-Gm-Gg: AZFdTZeJLxwF+AiNDxHPh6X5zV0eHhqKxxhmtYRZyxFXP4lf88HlDJg55VE+boj9d4W
+	tc8bQ/Rrs87EKzLA0mE8Xf83DdyGNwpTefya6xgPn+Tr6d/Z4rT6q/orcpSWD6ByF5tbLRBdF4e
+	6JPtF4PkNfBP+xrZrmi4/OhHznvwaP4hUt5eZxRvRFT85EIllQmCf4ie5+sRilbokAswsr8i23S
+	Gd9ASqFFdXrkNkZnHsWPLkrlpQ/Q8tfAI5MT9HwcBs0BZwoWUcCS0X0/cf6VZ1I9XdED5VqdPTz
+	tiXT8NBbcY7qtL2JUFgapVd5IokcvNrHzDZoqJbg7t9owg5LOCfNJCQk+PTx2zXnRTgbyzcZW9x
+	X7ahubABruQGPKLCeDJSWg0VFekpuBExjUn/dotimgN95NiYVdWDpXK3jJ+h4bJwlksquWkOgwg
+	hfIgus1s0bmW2/K/RPlVvhkqZc6CbL905cIvNLZZfLpLCL9oaOpxAxAR2ZzLXtOM3rIstkldSWi
+	41VgSWQB+Mm0agzD0AGlFGDnaJ76K3U7PAhDG8U/hJFeFy8pL610+P7Wbr6c9cc/n7r2EVl8vRu
+	FDWQPt/8rRHfH5Ezlf/OpDPTqsfyj5GZBo7W3GoMDjyZEbtuYxqYPig+H0Q+tfu7Kg8=
+X-Received: by 2002:a05:7300:7309:b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-38b278cfd7emr7909882eec.21.1798038711601;
+        Wed, 23 Dec 2026 07:11:51 -0800 (PST)
+Received: from nixos ([171.239.163.10])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm38353347eec.4.2026.12.23.07.11.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:11:51 -0800 (PST)
+From: Bui Nguyen Nhu Quynh <kaylovefoss@gmail.com>
+To: mpe@kernel.org,
+	maddy@linux.ibm.com
+Cc: pengpeng@iscas.ac.cn,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com
+Subject: [PATCH v2] powerpc/rtas-proc: reject oversized sensor properties
+Date: Wed, 23 Dec 2026 22:11:46 +0700
+Message-ID: <20261223151146.12001-1-kaylovefoss@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -92,110 +98,62 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <31ce3d2a-fa4f-432f-a454-acb87b9e155b@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2bbbaa cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=P-emGNyU5yDf4u0OGGYA:9 a=wPNLvfGTeEIA:10
-X-Proofpoint-ORIG-GUID: VPRhvfPqvzeG1kGQ10bUejn8-tn1oOsh
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0NSBTYWx0ZWRfXwRjXZneaJF0q
- 3u4ikOPI1O4UhUbCV8xaDotIvRg08E/j5wBhqcEJTom5RSsIY9eqE6fgY8liBBUB/NbV78wFSuG
- xslzgRLNN4OUYgr18R+8m3Kwo+pdkVk2wkR/YY01LZBjf9lQhuBUcKgL4ycL+syV2kGLs9M0Evf
- 5DH/NUemam7iQl+nAsLBu1pt4r5VRzR0DFJaAax+eYTBZ14y31ccgL7e2H4bmTzgGAJ+sUw6ZyM
- OdAbezv6n1mipQcjyvwE/mBsjKmwzJhYe2lqlizAKZS9Jz7NmUPRVPSAJZ6Awu+uN9SEROfkN0V
- zrcp/BnlS+Pkli1uHbUPP0BqFxH+2C8Zf3DpbFnfTxZjYpFgMMdp8fWWoBPHvpvzzRdDjJzKeRO
- bjYnzBNR63vyBbsrGCMucV73z3koD+/Ye2l6BBteGnwQzfu0MmqY37n8WsbI2C2t6z083oHjy46
- 98QJ1ovMxQGoN1MhNFQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0NSBTYWx0ZWRfX9m4ZZejClwa+
- XNMUedvNtP31g3FUk5d0S/g/y1/TySjEMOgZ8z5JHWTfta11LEeJN03Xjh7pOboknIkJdijTojk
- 3p2AcY2IO+7F1G7CefC4FrnM6mFRadg=
-X-Proofpoint-GUID: 6lqrPsaQv3jAy9B89cwcQIHllEQI922d
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230045
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-* Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-23 10:22:07]:
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-> 
-> Let me cc power-utils mailing list too.
-> 
-> On 12/23/26 9:42 AM, Srikar Dronamraju wrote:
-> > * Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-22 19:07:17]:
-> > 
-> > > The SMT snooze delay has not been functional since commit
-> > > 3fa8cad82b94 ("powerpc/pseries/cpuidle: smt-snooze-delay cleanup").
-> > > 
-> > > The sysfs attribute currently returns a fixed value of 100 on reads
-> > > and ignores writes, while the kernel command-line parameter has no
-> > > effect.
-> > > 
-> > > power-utils too have deprecated the support with commit
-> > > c788e48 ("ppc64_cpu: Remove smt_snooze_delay"). That was the only user
-> > > of it.
-> > > 
-> > 
-> > What would happen for users who may have a power-utils which is older and
-> > doesn't have the said commit but want to try a newer kernel(with your
-> > changes)
-> > 
-> > 
-> 
-> 
-> Yes, looking at diff c788e48, older versions of powerpc-utils would print an
-> error when trying to retrieve smt_snooze_delay.
-> 
-> -       if (!sysattr_is_readable("smt_snooze_delay")) {
-> -               perror("Cannot retrieve smt snooze delay");
-> -               return -2;
-> -       }
-> 
-> 
-> However, the failure is non-fatal in set_smt_state().
-> The code sets update_ssd = 0 and continues with the SMT operation.
-> 
-> -       rc = get_smt_snooze_delay(&ssd, &inconsistent);
-> -       if (rc)
-> -               update_ssd = 0;
-> -
->         for (i = 0; i < threads_in_system; i += threads_per_cpu) {
->                 /* Online means any thread on this core running, so check all
->                  * threads in the core, not just the first. */
-> @@ -343,9 +316,6 @@ static int set_smt_state(int smt_state)
->                 }
->         }
-> -       if (update_ssd)
-> -               set_smt_snooze_delay(ssd);
-> 
-> 
-> So while older versions may print a warning, their SMT operations should continue to work.
-> 
-> The snooze delay itself has had no effect since 2014,
-> and powerpc-utils removed support for it in 2020.
-> 
-> So, given how long it has been, I guess we are good for removal. No?
+ppc_rtas_find_all_sensors() uses the length of the rtas-sensors
+property to determine how many descriptors to copy into a fixed array
+of 17 entries. A longer property causes a write past the end of the
+array when a user reads /proc/powerpc/rtas/sensors.
 
-Yes,  This I think is a valid stance, given that its going to print a
-warning but not going to hurt its behaviour
+In QEMU with an 18-descriptor (144-byte) property and CONFIG_KASAN=y,
+an unprivileged read triggered a global-out-of-bounds
+write in ppc_rtas_sensors_show(). It is unknown whether shipping
+PowerVM firmware supplies more than 17 descriptors.
 
-Reviewed-by: Srikar Dronamraju <srikar@linux.ibm.com>
+Reject the property before copying any descriptors if the count
+exceeds the capacity of the array.
 
--- 
-Thanks and Regards
-Srikar Dronamraju
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+[Bui Nguyen Nhu Quynh: expand the commit message with test results]
+Signed-off-by: Bui Nguyen Nhu Quynh <kaylovefoss@gmail.com>
+---
+Michael, as discussed in November, I'm picking up Pengpeng's April
+patch. I tested on cbbddb6b08cc in QEMU as uid 65534. With the same
+18 descriptors, the patched kernel logged "too many sensors reported: 18"
+and the read returned "No sensors are available" without a KASAN
+report. Allocating the table dynamically can be a follow-up.
+
+Changes in v2:
+  - Expand the commit message with the QEMU results. No code changes.
+
+v1: https://lore.kernel.org/linuxppc-dev/20260401160317.88585-1-pengpeng@iscas.ac.cn/
+Discussion: https://lore.kernel.org/all/5d7c5630-2834-4320-9b53-01bf8624527e@kernel.org/
+
+ arch/powerpc/kernel/rtas-proc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/powerpc/kernel/rtas-proc.c b/arch/powerpc/kernel/rtas-proc.c
+index f38df72e64b8..97a7d76ecf77 100644
+--- a/arch/powerpc/kernel/rtas-proc.c
++++ b/arch/powerpc/kernel/rtas-proc.c
+@@ -437,6 +437,10 @@ static int ppc_rtas_find_all_sensors(void)
+ 	}
+ 
+ 	sensors.quant = len / 8;      /* int + int */
++	if (sensors.quant > ARRAY_SIZE(sensors.sensor)) {
++		pr_err("too many sensors reported: %u\n", sensors.quant);
++		return 1;
++	}
+ 
+ 	for (i=0; i<sensors.quant; i++) {
+ 		sensors.sensor[i].token = *utmp++;
 
