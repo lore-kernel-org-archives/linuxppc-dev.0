@@ -2,94 +2,84 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E76606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 00:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAF5606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 00:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNS7a6/W
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I+XRur4B
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvCMD4KFhz2xLs;
-	Wed, 23 Dec 2026 11:20:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::a2a" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797985240;
-	cv=pass; b=BFIZzI8rAz2f/HZOCJdIldf04bS7hi0STMhuCqizBDJzRcS8Oe0RWSvu/Qnu3ibZLoOvX0mR+luWxM8okAPhLNNgz6/slvMB/3hLyGjmk8Dmw4egcYckOhVFVDhHZIovhe14Yy7V4cqT9jXO2lArYIUsxSfSfs9Pox1x6U09GilybiZfYMfdUVDwupJpQTXnYiwtV6OptM9cgo1YrRf96FbWI8HajapbKke5E9AQVThuIfc/dbu91l2/Bqkycl1obKyoorhed+vI0LxA6AAM+O34jOcMIgL2Rvrsn/HYiNtHkgxEyOqfXy1nfEhJCfu+YJswj+KO/DvHhWqr2OY77Q==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797985240; c=relaxed/relaxed;
-	bh=wKjVfSX+4U+NRr6yHsMagYMyetiXmrScbv0gvrwZqPU=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=QkDWSxJCKudODPv7uLK+d79gOkCClFHTtfyF425FzQiqU/i1VXkwTtfbUCX89uYBMifQ6nRdB9//qHEOrP76l1FYbHv0Klpc5tSdpst6+ImpvfzM41FhSvZrf8CDp7x0FGTEN+V2PNNrMj/aT0r+BLVbZzjAnb7bybRqKKv3WigrWjoUnjxegU6sRKuaooBn03PsAxG3+X/9aPCrqambAje+ROsQju9U/JkWgifkcXHUphCvDPOKtS7MbRlVUlQOVRnn2o01qSXj96gTevIrplwKZ4dVKybPvCyvbPQ9qB5aLh9fPbULzZe9WUbWOu0FLojsN+fZRsHlrekaSz0NAw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNS7a6/W; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::a2a; helo=mail-vk1-xa2a.google.com; envelope-from=janntasticmug@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvCqT1RqHz30RN;
+	Wed, 23 Dec 2026 11:41:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=202.12.124.152
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797986501;
+	cv=none; b=AeuOxVRigSYsv3/BsoakVsv37tRvM5ibtrU2J9KJ25NAjqiKjLU55ZLwJNqO21M/DBE4m/9PiH6mcWR0fr77nWjoIza8LuWNP36INmsTCPNuFKhvYNkhUOhmAKOOI9cBh7hzUNp1Ub8mdyAwgFxeM61EFXgPyFcWE/NRaUENg7exSayr8ILAoxm1wruBWEeratAMRz0sqywbD6Z/NHnEvTRvS6DeFFY87W21Xugqtr381s6ezSMJpQ/Que6Ci4XwxRVUVKt/ihG4LxSvsy8Y7jcuI9GaVFuQRfuC+WcuzZNo+g9oYXTavFPK3zN22HKayE0H1Rux9WjPlmsiPH2TMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797986501; c=relaxed/relaxed;
+	bh=+Xq2jH2i75ERGazpJ4rDEPFrhM6p3mHyheBLS6SFPnw=;
+	h=Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
+	 MIME-Version:Content-Type; b=MbxIQwZV2cDNkKFpCsUoefyIFC265V6jD5DKZRZKWIFOOKeFsN8jNjBqIuJEQ8gCOkhP8Bt9eimZpw22r52A9F3Tc5jbeeX3UOUkhslQVwfJmQuJsEyotEM4FDx70g++IY151kbQHzqciFqxyPYUPiK6GEr7Y86Tv+sYe60SChuGyD5oxo0uy7yqZhYq97bWMxL/QwdMX2VHyhMJM882lgtnB+V2riFCWfftFis/TofJClsya4LjiT67XCb21MP/mxE4BmWA05nt9+DMoXHoIkUwKesa6pdqVx7fTlBOvgv4e6JUOUn7BdVf2hjUJIS5zfgCRbjh3l0Y6hunH6CDrA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I+XRur4B; dkim-atps=neutral; spf=pass (client-ip=202.12.124.152; helo=fhigh-b1-smtp.messagingengine.com; envelope-from=fthain@linux-m68k.org; receiver=lists.ozlabs.org) smtp.helo=fhigh-b1-smtp.messagingengine.com
+Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNS7a6/W;
+	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I+XRur4B;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::a2a; helo=mail-vk1-xa2a.google.com; envelope-from=janntasticmug@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-vk1-xa2a.google.com (mail-vk1-xa2a.google.com [IPv6:2607:f8b0:4864:20::a2a])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.helo=fhigh-b1-smtp.messagingengine.com (client-ip=202.12.124.152; helo=fhigh-b1-smtp.messagingengine.com; envelope-from=fthain@linux-m68k.org; receiver=lists.ozlabs.org)
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvCMB4xTBz2xKQ
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 11:20:38 +1100 (AEDT)
-Received: by mail-vk1-xa2a.google.com with SMTP id 71dfb90a1353d-5f04b691931so418417e0c.1
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 16:20:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797985236; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Bm9TdEXykcjWyAMBMvkUfjMlJ1fkxkOee1nVPeLZjuOJFZZ2gs4TlZlrUx2Fe7xAhR
-         3kEC2pBfvnJYauBv8yFvw4+DzH1Nc+CSHFJZZZNVeBMRn8Z3CuyDHkS42zwmGCh0lqmZ
-         nF6FzuUd/tYk69p50ivFHo3T7xpdPniIa/LlsniLYKpIcqj24ZyB6yg4m2hC440k9WoH
-         khmW7Hb7weswLTluqpOloZCA1o6laMA2qelOjdBPBYO8URwCMo26WhwnQhQ2f7TMT+0C
-         fQCUUC4t4/xfnw5QAVnKlfS1ysf6AaAMiT0jgmbpOoQ6PDpdWed2c457Bdd30Mgps+BE
-         21WA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wKjVfSX+4U+NRr6yHsMagYMyetiXmrScbv0gvrwZqPU=;
-        fh=wzn1kjig2uEXdmdgrpOMpbttFPaiDZ9fwPy2nkKS4+Q=;
-        b=ilXUCo222hidl8/XpxGQO8FkXBBqHCs1ahOxxvBRobRyVY0l3ftbaL2zHmUPWO+ccO
-         VTZmLDjzsXoJE7DeKMmUp1BFTg/kg53o6RYEJ+xesXGlf4FYD7qLmOmYY8pCdZFC8IkY
-         d7ZsnRFdjIseM16maTVgGbfMW9oKZzfFsLqw4fE4sk0JtaqfoUP6dcWlR3v+FNzpdg0/
-         4bvmn4fqGlP5PlPO/FP4rRm4u1u6fo7Md3NQ9p6nTsl3iHpOOIEFjPWP35RURQTN57M+
-         lWP3VJkIJvs1N8BTRPNagbUNKx+V4Gc/S/woPsYXF2sdrb7u5OjSkJDgqOD2NuugxbcV
-         rjJA==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797985236; x=1798590036; darn=lists.ozlabs.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wKjVfSX+4U+NRr6yHsMagYMyetiXmrScbv0gvrwZqPU=;
-        b=yNS7a6/Wim000dsWTHJ9ll0SWLl6l3gXNM+Ma6n2VF9xxJGiASj/PkvJeTVnIid0Qq
-         GNxIpaBUlgGVLqnzqLJoZCydnHgKFa0CG1JH1/Y6ZCrLGn7ETd1CnYkrE/oEhmdyEzGr
-         hfWNlG+RJsIADCbxdRz3QCB6dCoyQY0fw9+rpD8P2tHUZGgmmXeBzudRI+9CdnPo0wgr
-         67xxgdhCDWF8YhIk/pIPTQ46NMsVC4Wpdu9geE3jUWcUva38DRE640azZ53HhqC6TeWt
-         JXbL2kLAz/zdnf4hwLtS+jOzvWY0LIn+C1/HMrP/SPowslpJ5FnyvEN9ON8672GLz2xt
-         rrYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985236; x=1798590036;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wKjVfSX+4U+NRr6yHsMagYMyetiXmrScbv0gvrwZqPU=;
-        b=VZUwuX/soiIHfX1Jx050enNxczEdoPBZSQoXg7cr/CYc4e7RB8jOomyiOHHYwd8L4B
-         h7DV8tmu/LtSYo72ooFEvJfjx4/Vlc0ZGAczviG+ZU58MrDb9Nh1ypqKiD8dBiyGYCSy
-         vHQ/6qR40Zy+88GRwgwFahxRtE3eD3YEt+PPYZ/tWbO6ENHYNRg6trjzyf7mKO3qtl3b
-         /hahzWAYc7ruhPmNedJzsY2bSOAqYnpWMtDml2ckTDMQqJHGLqjjRuaRiJnaWYK5ianO
-         o+p89+xBwWkpCgLNliy6B+/NcN981fRbVW0GK1Eyengr2XGIzbLmo+Bao2EgUndK5Pol
-         F+XQ==
-X-Forwarded-Encrypted: i=1; AL+hErECwG9lonxCaQjb0lSq2A5r/BwRz0RKGaAAyr6VZcacZ+ZO5zZNKaly/Sz5CBPoTOT9PiXtFijK1Jpnqxg=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGim7JrlN8hl8f68TgAb8nVEJbN8pUbVP7iAcSlMeQmr8v1MJ4+
-	ZuPpYTK9fYLWMt0gl8sTqMbL9ZZD/wU+5VqWh+upohwAcV2UqwQ3qwwzMCwKxebwN0dkaYx+Zno
-	RJyBgp3Ad5HwTNP8YCQuTy+Za3K8yVj0=
-X-Gm-Gg: AZFdTZfLrRhWgOooqmLHNbPXYXEeU0U1Jhp+v1uO2/XlSpM31+e7B2Op3lEgqGvL5L6
-	oc8vXSjSKiSIWTZjFOCa7COzgk+/MJWCYk9GzHMXIokTksaoh5otXAAQ624ounxeslNQHzovqFa
-	nROMZw+lcCrKyV9mUY6LiRjGXZ+7G3giIsVVHXtBJm1k+3ZoEWX1MUO3WchWX1JZ65Dg+V24UKi
-	osb2IWxUMYigv/P49q2XNU9GoNZBBPuXYzCb3X4s9+psVQCeTcuVqCyjEEQQJOPAnSGYP1YqHNE
-	BJyip/CUB3GB5X1Ef0si3u4McSoWFhmoxDe7niSbHB5o8Qz5GHcSsdDvHhvsmsIksvaLFF4+jsR
-	73l+u/v2CQBHfVEQ29tOlHdKgIuUTzeruXBqMErDjWJ2JfJTok9FWACXKo95X5zo80Xqo9nWRBJ
-	GhidsYIga3wYFSMQ==
-X-Received: by 2002:a05:6122:3291:b0:5f1:cb48:3f54 with SMTP id
- 71dfb90a1353d-5f1f4be1722mr1576486e0c.16.1797985235592; Tue, 22 Dec 2026
- 16:20:35 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvCqS2vr0z30P3
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 11:41:39 +1100 (AEDT)
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 52C5E7A0362;
+	Tue, 22 Dec 2026 19:41:37 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 19:41:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797986497; x=1798072897; bh=+Xq2jH2i75ERGazpJ4rDEPFrhM6p3mHyheB
+	LS6SFPnw=; b=I+XRur4B1j2fRGTk2i3Mnt0Y9iIWc1ti+zd52aoCy3dF7gKTT69
+	EHA4m74NlHX6nGu7JcBm+HJvbrHuuii31shjQiqoQ59jSnsvVT5mgTTtxBu4Take
+	Zjxb/Xs3Ns06oXILBQJft6++UG6YexxbwZg8lj1NgH/8HKZlgNnf3ZjRjbO9bbML
+	JCilaFcCyPujCdqXBtjRt91Xo9uP1/JtXj+4wYdNdwb8ZhSeMHvZANpoQAI/K3/k
+	XZJlghfwe4Yjn9zwsEGXwa0vzG8+9lZ25lyuAth/dQy6XgHTcXuV2yg6IjPGVCcK
+	HPlwSqtcSlU00g1RiblnxEbtUkSFubBGVHA==
+X-ME-Sender: <xms:wBgra6X3ZbVnmZKP8fmAmIwoTZrMkY7uQ6f1dSTbCctZZTlMOFkS_g>
+    <xme:wBgra_4e8h56CLxxA5FGtvebb8k-UlTCE6egj7zplINEm9Kn61jYVUY1Ml6-6DKsn
+    oWCXAAtPyjMd8u7B2vleVv1220Rw3YKIe6xia2WseXRb06UmsSBxJpi>
+X-ME-Received: <xmr:wBgra1o1jfF-eiaVayAP4qrkNyP873ONYbfbzIjHH0am2Eco_tJqYqa0gp8Zsy62ara29uGKNNoFW2blLv3HKis3wkTD8XKYdas>
+X-ME-Proxy-Cause: dmFkZTFPymaN8M6lBq8H6F0b9iLbljqqJSQiILc6XsLOo5l8pr8tbQeDprNW+KLGk9w5AQ
+    FKIjVMNmbbvM6V+DJlHgES8HlER2zl+8+gIfpdQAKN42we0IvUi0OAuevbiOMOxgcYKN7V
+    YHdYfxNK/+4UBwYrzf4qLLuPNgFk51Jx1qNoxInBQhtHFFExG6DAy3w8xmSoo0wzpVhntY
+    UQCiO78Xw5eYyc7g2B5HNM4wJ4cb0Dy2Tnk7MjQ2/IVhK9RtSNkJQ1HSxVhEtaW6CowNxf
+    xfl1u0c058uMbTzD+MBU9O3t1l2dmBJTQb1iSLaDuM4xTC3jmhoAMJh6FFfL6+uER2mQX9
+    Ja+0Zb4BiUW9V1HOv2auZJ65CTyzF5Pe3gL5miC5HxzT/5yF9fpc9qekcHhMEl4c4Rngx0
+    P7aH32tdarCQw5TgDoZ402ukBPlQH9HjmfmRq8Tu+xPZcm09M2yoA2Qqm7yKQizeQ1BjRZ
+    ldcLgihyTBwwIj6s004qr12G8ypSA/1KKIYmHyGQ/58fB8cfyQQjJgIVB0iH8gfurdaUVF
+    9iwbf/gZt1bnQbqTR25hX4vsGiq3slH7E/QrcbwAuuWB62Cxv8p87Bu6jVi8u2kwCbSItF
+    ErbGzxOQTek5Zkj2wzO/9oF57eZsCI7ucYjsNY0t8cNzcSuqHDWMbEIiF02g
+X-ME-Proxy: <xmx:wBgraymyNoFCy2RoLrJelNUsDpVyDdhq0iq0mXm8OvX8nMxrgb0a3A>
+    <xmx:wBgraxMoLwKYL5L4XcZDzGfCatxI8bUmLij_4f02mIpAPjz-ukB9OQ>
+    <xmx:wBgra2MmZ7ZfItpHRwnHuBCo7_G8wdK0zRwuXL9Mc2rwXYxdnoO6bA>
+    <xmx:wBgraygm8H50IIuRw_bpSspMmhog8EX-gLiz8fiSIemFJW0cmmxFqg>
+    <xmx:wRgra7_cIKy5oP5d6w7BdxCauwkNNOBLuxRtRR1LuzT7RlZ5HJBS3tp4>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 19:41:35 -0500 (EST)
+Date: Wed, 23 Dec 2026 11:41:38 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Jann Goldberg <janntasticmug@gmail.com>
+cc: Michael Ellerman <mpe@ellerman.id.au>, Thorsten Blum <blum@kernel.org>, 
+    "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+    linuxppc-dev@lists.ozlabs.org, Thorsten Blum <thorsten.blum@linux.dev>
+Subject: Re: Power Macintosh 9500 Regression.
+In-Reply-To: <CAE4y3eLohVYKSd+v5b66XbDANaQt16ZovLwmVgz4UQmjnicvkg@mail.gmail.com>
+Message-ID: <9eaa7573-c49d-aa75-c983-d9faaa4a29d9@linux-m68k.org>
+References: <CAE4y3e+qSEntDi4ZbOfbyBdfDdwiVnKSwn5EQ+TVCqCAra6dPw@mail.gmail.com> <9422d3c7-b4ef-4d1b-ab70-181cf3536577@kernel.org> <axV66teSWm4kywf_@kernel.org> <6c5c03ea-d151-8d1c-166b-42210a61edef@linux-m68k.org> <b69e0f8d-4dbb-98b5-37ee-4b90016f6590@linux-m68k.org>
+ <CAE4y3eKn+tvQQzB4dSaoJuX81AsC==TmHZC4JjW7smrUg0cUog@mail.gmail.com> <CAE4y3eJ7YtiHZngzR1RrWmr0MOYquZ_e84SyFawcLDhEw1NDXg@mail.gmail.com> <28145473-d0e1-a27d-d7ac-748e480c5fff@linux-m68k.org>
+ <CAE4y3eLohVYKSd+v5b66XbDANaQt16ZovLwmVgz4UQmjnicvkg@mail.gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -103,85 +93,54 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAE4y3e+qSEntDi4ZbOfbyBdfDdwiVnKSwn5EQ+TVCqCAra6dPw@mail.gmail.com>
- <9422d3c7-b4ef-4d1b-ab70-181cf3536577@kernel.org> <axV66teSWm4kywf_@kernel.org>
- <6c5c03ea-d151-8d1c-166b-42210a61edef@linux-m68k.org> <b69e0f8d-4dbb-98b5-37ee-4b90016f6590@linux-m68k.org>
- <CAE4y3eKn+tvQQzB4dSaoJuX81AsC==TmHZC4JjW7smrUg0cUog@mail.gmail.com>
- <CAE4y3eJ7YtiHZngzR1RrWmr0MOYquZ_e84SyFawcLDhEw1NDXg@mail.gmail.com> <28145473-d0e1-a27d-d7ac-748e480c5fff@linux-m68k.org>
-In-Reply-To: <28145473-d0e1-a27d-d7ac-748e480c5fff@linux-m68k.org>
-From: Jann Goldberg <janntasticmug@gmail.com>
-Date: Tue, 22 Dec 2026 18:20:24 -0600
-X-Gm-Features: Aa3M54qYuiXd-tfyyX3-vGHsmgEKaq3a4A1a1Y3Zvgspxn1MaC7VaHvBpJ2Uzso
-Message-ID: <CAE4y3eLohVYKSd+v5b66XbDANaQt16ZovLwmVgz4UQmjnicvkg@mail.gmail.com>
-Subject: Re: Power Macintosh 9500 Regression.
-To: Finn Thain <fthain@linux-m68k.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Thorsten Blum <blum@kernel.org>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Thorsten Blum <thorsten.blum@linux.dev>
-Content-Type: multipart/alternative; boundary="000000000000476ba20663420fc4"
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+Content-Type: multipart/mixed; boundary=8323328763353475179798649838
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000476ba20663420fc4
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-I tried a few. This machine started out as a 9500/132 with card 820-0742A
-132 MHz 604. That card worked. The one I mainly use is a 200 MHz 604e. This
-card is 820-0928-01. I also used an XLR8 Zif Card because I can swap
-between G3 and G4 without needing separate cards. But the one in there now
-is the 200 MHz 604e. It boots the newest mainline as well.
+--8323328763353475179798649838
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-On Tue, Dec 22, 2026 at 6:15=E2=80=AFPM Finn Thain <fthain@linux-m68k.org> =
-wrote:
 
->
-> On Tue, 22 Dec 2026, Jann Goldberg wrote:
->
-> > I have finally found the bad
-> > commit. 5580e96dad5a439d561d9648ffcbccb739c2a120
-> > Removing this from prom.c on 6.19 got it to boot.
+On Tue, 22 Dec 2026, Jann Goldberg wrote:
+
+> On Tue, Dec 22, 2026 at 6:15=E2=80=AFPM Finn Thain <fthain@linux-m68k.org=
+> wrote:
+>=20
+> > On Tue, 22 Dec 2026, Jann Goldberg wrote:
 > >
->
-> Well done. 'git bisect' is a lot of work and not always fruitful.
->
-> What kind of processor board is fitted to this machine? Apple put a
-> 661-NNNN part number on theirs. It would be good to know which one you
-> have there.
->
+> > > I have finally found the bad
+> > > commit. 5580e96dad5a439d561d9648ffcbccb739c2a120
+> > > Removing this from prom.c on 6.19 got it to boot.
+> > >
+> >
+> > Well done. 'git bisect' is a lot of work and not always fruitful.
+> >
+> > What kind of processor board is fitted to this machine? Apple put a
+> > 661-NNNN part number on theirs. It would be good to know which one you
+> > have there.
+> >
+>=20
+> I tried a few. This machine started out as a 9500/132 with card 820-0742A
+> 132 MHz 604. That card worked. The one I mainly use is a 200 MHz 604e. Th=
+is
+> card is 820-0928-01. I also used an XLR8 Zif Card because I can swap
+> between G3 and G4 without needing separate cards. But the one in there no=
+w
+> is the 200 MHz 604e. It boots the newest mainline as well.
+>=20
 
---000000000000476ba20663420fc4
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">I tried a few. This machine started out as a 9500/132 wit=
-h card 820-0742A 132 MHz 604. That card worked. The one I mainly use is a 2=
-00 MHz 604e. This card is 820-0928-01. I also used an XLR8 Zif Card because=
- I can swap between G3 and G4 without needing separate cards. But the one i=
-n there now is the 200 MHz 604e. It boots the newest mainline as well.</div=
-><div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr"=
- class=3D"gmail_attr">On Tue, Dec 22, 2026 at 6:15=E2=80=AFPM Finn Thain &l=
-t;<a href=3D"mailto:fthain@linux-m68k.org">fthain@linux-m68k.org</a>&gt; wr=
-ote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px=
- 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><br>
-On Tue, 22 Dec 2026, Jann Goldberg wrote:<br>
-<br>
-&gt; I have finally found the bad<br>
-&gt; commit. 5580e96dad5a439d561d9648ffcbccb739c2a120<br>
-&gt; Removing this from prom.c on 6.19 got it to boot.<br>
-&gt;<br>
-<br>
-Well done. &#39;git bisect&#39; is a lot of work and not always fruitful.<b=
-r>
-<br>
-What kind of processor board is fitted to this machine? Apple put a <br>
-661-NNNN part number on theirs. It would be good to know which one you <br>
-have there.<br>
-</blockquote></div></div>
-
---000000000000476ba20663420fc4--
+I think 820-NNNN refers to a printed circuit board. Whereas, the 661-NNNN=
+=20
+number is the service part number for the assembly. The latter number gets=
+=20
+used in the Service Source literature (particularly the Processor Card=20
+Matrix).
+--8323328763353475179798649838--
 
