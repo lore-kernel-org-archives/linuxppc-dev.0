@@ -2,92 +2,72 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81E5606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 04:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD36606A333
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 05:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAYqY3f6
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LGVnQUKp
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvKTW3LVnz30VT;
-	Wed, 23 Dec 2026 15:56:31 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::632"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798001791;
-	cv=none; b=BhEWG2Lt43h3+34mM2sLCGPIDC/6zmSRbQbklXqC9aKeVfs6eyGDwVk/ARVtX/mDOKM+q7z2uUNmlEVCxJl5teLx9CaZH7y8W7M6Nw32CuhlL3iTmpWSXoOzyysOgV9gEk4POg9TA8RGv9E7BAH9A9YhyMyanBlCLe8cpI+1RRcB8dXYNmKbbLnOVSZhbDneYHHOo0RxZZhzU3y4vL6LOUJKFLscDBj7vJsERyHxVPxMAjQgqlQZfngZKI5s0hLDa9Ale6bkCXR7N+PMyN+Y1p5fjKqUTEIRLqEAdaOBNaHw97HQ3Nl1GhHAGvuVdzvdXUaVxcHLqWVr8eyottn4uw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvKlW3wb9z2xjM;
+	Wed, 23 Dec 2026 16:08:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798002519;
+	cv=none; b=LWZqDw0cDMvBJxq/XUA16WGBFdJAssdG8RstLRykJ3fKgC5lBt+Y8QpyRgaPPpwTXjeXiziYERoArykNUj1mppexeIJSaD+b0H/57T/yM4rX4ZR8hjfkq/ss3jWU9gGH1uMgnarLZz9mySpR+wvbNboZw6mdOUlq2qDmLEVTxt4JoF4bRJ6Ul0nZAkZ/PW7OQynEfs/EvpKwDRiNSCoKxCLblx6UWDZGNUWR1aOV90n/fBuAb6eS5yLixEPqR78HNY7KCrfp+lH6t8KEO2xdX7XT/27zU9pTDJQ8bryYG4Vu3LTwvoDp/eti+6c0Df0fwC8pwunInswjMiy+lE6ieQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798001791; c=relaxed/relaxed;
-	bh=ns2HvBAoj7ARzAKi6n+FQ2JgY+LcHeJFBS9gvqh3g+w=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=EdSOUzj2STXGShgO7/WDpPK8Jeb2AepRjwchUnq9JA8H5eaavNkOyM+qgl46T/2OBJWyhQlx7CrZkJifZaxbAhViqvao1NwFusDgyr9AS1nEihG3lq8kg58dFRvn+OhnQWaavTtezomv1alA8o3tUmlyi+ia/tmSrz86GIhg7v++4Rwb7IBRqEAedKk95cHDB+4QyMDlCWm0zNXPJWlK/sOOorxpv3lkP3sLytARBtDv2TpnSU4j9w6RWRidIZD9p0enbvi2pQ5xH4FnRLkapxpzf9UXOYBSKTvrorP2EJOtgPWVV3ctg09xBhN+3IfWF73xv23pIIU4uy5uHdznWQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAYqY3f6; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::632; helo=mail-pl1-x632.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1798002519; c=relaxed/relaxed;
+	bh=tXlOipyX/jxNxbsVWbjACxKCAAuSk6tE/CFrgkZSvmI=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=MdQbUe3VyAL6cGjx6cDF9ixhveoRjpBQCfEXce9T93mOoO2wvxFsbBJHbpQU3BPRLPr87DuRb00Ky1Hkfs1SUCtewh3WQ62GNg77JdPGxqx8E/fFN+Wtvu20koLT6+32mOP5UYLPGsPBylPcCGeeazqfLpqCV2cIT3B6VLDAo4gQgjoln6BNjFGkRotd+7H8aofqr6SFZLc4qBhFg17qfRPCINox82J3l3mxONVaak5ylibnoJpIWdRxiCmR3wmAU6LKflHa3+Rb8k45UzJH6IDP/TvVhrifd0LklPVvlrS2Yb9IgHTXvbvURHRQVIASEfrl7OxHu0buEWQZs5mGkA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LGVnQUKp; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAYqY3f6;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LGVnQUKp;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::632; helo=mail-pl1-x632.google.com; envelope-from=mkchauras@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x632.google.com (mail-pl1-x632.google.com [IPv6:2607:f8b0:4864:20::632])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvKTV19jlz30VQ
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 15:56:29 +1100 (AEDT)
-Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2f76bb5e893so10679985ad.2
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 22 Dec 2026 20:56:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798001786; x=1798606586; darn=lists.ozlabs.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ns2HvBAoj7ARzAKi6n+FQ2JgY+LcHeJFBS9gvqh3g+w=;
-        b=EAYqY3f6B5TN1Wt8k5LF22pnolxYmWZqgN0rQtQUCOX+i4+Hw+Pa3/VW/iJx3d1AVw
-         vE1DqQGRwMel00z3gNyOUEjJf7WdEaPaOBj7LrqylOg04IbFS49C0u+Gr+/tFkz7vKmx
-         X0ycY2tPdbPjF+oJIXQerxJivP5YQH7n0pR6UPtLE4AClId8mRn0lud6sjU8KdGkidbk
-         z1nUxDNb9mZD/BvPkZcENlq76ZP3gcvIBk8gAUEGb4pfAYMu+ss7w5a2j5q2Fu2+9/m1
-         ebAcjcZ1AYv1FKXW+1qUxZe7q0dE0DphSB8PqbARpuX/KH9XDNcz7fUTl+KDuUUAAa6I
-         5S+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798001786; x=1798606586;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ns2HvBAoj7ARzAKi6n+FQ2JgY+LcHeJFBS9gvqh3g+w=;
-        b=ocgnC70cmI4GXJHyk3FTd00/wUXvoutgXonjLoTC5t1JLE8qSQghrXPy1TZV177Iui
-         gbxXiHSq09L9JvU1P77jhkg+MexOK0PKJwQwBTpDtR+SMtWmI7x7cEG7AYDRRduStMiK
-         l10ZwfuKs0wsbpY5O4CJa4+acmIJiEe3vFzn3LjKFEYd+HjCOdss5T5RTfXB4xbvlN4b
-         tyOCY62TAaexxRnQKKIQOYzncu0CfCUmwvZNI643DqyvnMbBjaxQicpfmAdw+Kik8aC0
-         OKrjjDXqQqU7tWm//JTYfWJtRzEJSdVLy7JwJwBIPdq1RbJ/ZV91QDWCSQ9WXEzGiIpT
-         9hPA==
-X-Forwarded-Encrypted: i=1; AL+hErGX7+N6m+UbPiQPhvsObjn7c8Dp39zP9Xut225FwESCBcsFoPUB6URvAXTBDMDXC6L/ptA3Rus2IHoQ8vg=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGg3VcabJOepRhxUkiEm641VdHsMqn4HULmwS5NCBGcoYPCB67z
-	+Qm+doFct2IujrQNVll6mU1iJGw+VcjgRYSdFstxKaVyPGQcT96Er+49
-X-Gm-Gg: AZFdTZfNc4yO0pRRFfxDFClm8XRtax8jSFX7K2/AyIUNAs+0feXvWBeGrTViyxPbr1k
-	9ptsiyecQDoKbKXnmGFh1+bB5fYim9pHukmtMj/1RyUCjIwYkd2alr+RAmQpAgmpgVdoAErPu2Q
-	ZfspqvMIp1PsDY0C+6QggKgwRLux+H8JiZpX4iG6hbuJY6OJLNNys3mvxB0Z9pFVOboLcEcrj4V
-	a19x4hSCNccdto41sL9tgwwk1TE6faBySomPeEVoWY20hnpM7O7LbsWmJm8f5MDscB0VQDOTl1a
-	LPUAl0zVNtAmklmqVuBb53OjavJxJpOtdwv3az9efgqSp/WtaUcQOl2l39qjxg/Ow85shvdwWWx
-	vqpIGYN6DOSA5MoCeBm/b5R9UhxGJqYEMmSqGntjWCxh0Kw+q9KNwNyHvpRngsCcD7FnfR0R6rH
-	7eb8RzTshXl+WabGL51WLiMkkUSOCGPBfdQxax6tEAKGRsOpSiVL3f6mAVMD4pG7F190g4uU/+c
-	m9Ee3DwMLNzZApttUDgOhv96U1Z5UuhAXrFed6i4NnRz1Ddls4ugezJqOBbn+UIRntQRzcpSGx3
-	FFIcu7hex65eQUoGOA08uzrol26ZPMaqlKrUDQOa60IKAyKx523aAJVyWsruHKDWa8L5o2MU0C9
-	LOVLNttWC6LFi444H577ing==
-X-Received: by 2002:a17:903:b0e:b0:2f7:349f:a746 with SMTP id d9443c01a7336-2f7722fd226mr43494095ad.16.1798001786010;
-        Tue, 22 Dec 2026 20:56:26 -0800 (PST)
-Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([49.207.201.152])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm83951875ad.73.2026.12.22.20.56.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:56:25 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:26:18 +0530
-From: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, ritesh.list@gmail.com, bigeasy@linutronix.de, 
-	clrkwllms@kernel.org, rostedt@goodmis.org, msuchanek@suse.de, atrajeev@linux.ibm.com, 
-	renzo@cs.unibo.it, agordeev@linux.ibm.com, bwiedemann@suse.de, 
-	mchauras@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, linux-rt-devel@lists.linux.dev, 
-	Venkat Rao Bagalkote <venkat88@linux.ibm.com>, Samir M <samir@linux.ibm.com>
-Subject: Re: [PATCH V3] powerpc: Support for generic TIF bits
-Message-ID: <aytT_CNQAGXQhiUH@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
-References: <20261221125502.609880-1-mkchauras@gmail.com>
- <f3e2aabd-a818-4c72-a72b-9f67705a733d@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvKlV5sfnz2xdV
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 16:08:38 +1100 (AEDT)
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41kcT2394307;
+	Wed, 23 Dec 2026 05:08:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=tXlOip
+	yX/jxNxbsVWbjACxKCAAuSk6tE/CFrgkZSvmI=; b=LGVnQUKpMKOMo5r1u1E/V/
+	QPlx1hjaYuPuI6M3E5YcIDde2KNW+ZgydUOC2Fy+J3iD9NemX3YCPwz6ftOKMknP
+	bZx0DHbF+xvlhiVie+j5l1evIyoxM6GILJ0TZ2uNPbVJhjFNdBkQeDzjxXiL+zIs
+	2QbU6LgeKAi6etCkEu0+XetovujK6A1ZOgPtLaElM26zkCeDwSuy3v+iF8jS6yaX
+	m0e8heifomJUnTemkPt52dWVLqqFdx41fm8+aO2GYQa0a1RwihOkkvDhfws3a8st
+	XM24HRM5LBd6qqSLk2t62iE0YryHWza2BB6a7BEmnshph6KHk8CSghmQ7mVedkDA
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkgjd3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 05:08:00 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44RRC1745331;
+	Wed, 23 Dec 2026 05:07:59 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g1un3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 05:07:59 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN57uWv51773812
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 05:07:56 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EA08120043;
+	Wed, 23 Dec 2026 05:07:55 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B07F320040;
+	Wed, 23 Dec 2026 05:07:41 +0000 (GMT)
+Received: from [9.124.210.231] (unknown [9.124.210.231])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 23 Dec 2026 05:07:41 +0000 (GMT)
+Message-ID: <2f053c20-f117-42d1-accc-aa327ef059aa@linux.ibm.com>
+Date: Wed, 23 Dec 2026 10:37:40 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -101,55 +81,111 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f3e2aabd-a818-4c72-a72b-9f67705a733d@linux.ibm.com>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V3] powerpc: Support for generic TIF bits
+To: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
+Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, bigeasy@linutronix.de,
+        clrkwllms@kernel.org, rostedt@goodmis.org, msuchanek@suse.de,
+        atrajeev@linux.ibm.com, renzo@cs.unibo.it, agordeev@linux.ibm.com,
+        bwiedemann@suse.de, mchauras@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, linux-rt-devel@lists.linux.dev,
+        Venkat Rao Bagalkote
+ <venkat88@linux.ibm.com>,
+        Samir M <samir@linux.ibm.com>
+References: <20261221125502.609880-1-mkchauras@gmail.com>
+ <f3e2aabd-a818-4c72-a72b-9f67705a733d@linux.ibm.com>
+ <aytT_CNQAGXQhiUH@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <aytT_CNQAGXQhiUH@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: oYz__YwT7vVTEr7W8hoJUhNj4rSpA2oZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAxNyBTYWx0ZWRfXzE96dUkPFe+s
+ cMEeAeY6WDShch5fFsVpIcu9tkblCVwDGvsMaif3pYrN1jPgVxEl34eWNuc+R51KvYZwshYz3Ss
+ jva78ZbmGYzpbWFgg9Zfcp1Jn4oODQU=
+X-Proofpoint-ORIG-GUID: rMZ83VomtABK_OZ6e-nH2rMJuIYnfS6y
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2b5731 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=HBEtfhJ8k_B1VygTMp4A:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAxNyBTYWx0ZWRfX6JlPn0Y+kyHm
+ hkBZ+R9x3xziOzmDzW4NR/oSg1SIlABdeo75EZtJumUbzgqHjL+9uYLMd61/Rc47W8MYZrRD8ix
+ fxiRW2+G59JxufJrxlklOhHjiWK3t0h+JOpMIwU13H47AkOAeGojTaZYU0/p3GzQ2j/icmVxMax
+ sJ2koXnxoVwdN3uZesvTbrCNmlJUsj7fWFZjwsswDJY/UnRBTdskT9Hc3OidIMqcdc1MBLvHtA6
+ fTy21BIYGALmV9XxfCO43i8p5o5q6vE2hP7ctNTQGgJ1sJPBeQiGpn+2MXLurjEDsVnY4pV+hnH
+ DB9s/8D25PKgm8KsDelVMiEiJwom65sLHWIpBNbYNIZXGQgX6pdjjT6wSubxP1tUln+OiwNitwj
+ sqPGhoBMbBQLbiTGsTEK9+Zct+owy5l4yHgb2rq3ycWkM4C+V+trHDpuLwdf3EWl9X75/2Tnj67
+ GquFF9052TTdw5XL0Qw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230017
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 07:09:03PM +0530, Shrikanth Hegde wrote:
-> Hi Mukesh.
-> 
-> Thanks for following this up.
-> Also please ensure to run ltp and our CI suite to not see any surprises.
-> 
-> +cc venkat, samir,
-[...]
-> >   						for stack store? */
-> > -#define TIF_MEMDIE		17	/* is terminating due to OOM killer */
-> 
-> TIF_MEMDIE is an independent cleanup. I would prefer to see it in different patch.
-> (Though it is one line code and seems to be a dead code)
-> 
-Hey Shrikanth,
 
-Thanks for the review.
-I'll add this as a separate patch.
 
-> >   #if defined(CONFIG_PPC64)
-> > -#define TIF_ELF2ABI		18	/* function descriptors must die! */
-> > +#define TIF_ELF2ABI		21	/* function descriptors must die! */
-> >   #endif
-> > -#define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
-> > -#define TIF_32BIT		20	/* 32 bit binary */
-> > +#define TIF_POLLING_NRFLAG	22	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+On 12/23/26 10:26 AM, Mukesh Kumar Chaurasiya wrote:
+> On Mon, Dec 21, 2026 at 07:09:03PM +0530, Shrikanth Hegde wrote:
+>> Hi Mukesh.
+>>
+>> Thanks for following this up.
+>> Also please ensure to run ltp and our CI suite to not see any surprises.
+>>
+>> +cc venkat, samir,
+> [...]
+>>>    						for stack store? */
+>>> -#define TIF_MEMDIE		17	/* is terminating due to OOM killer */
+>>
+>> TIF_MEMDIE is an independent cleanup. I would prefer to see it in different patch.
+>> (Though it is one line code and seems to be a dead code)
+>>
+> Hey Shrikanth,
 > 
-> TIF_POLLING_NRFLAG defined by include/asm-generic/thread_info_tif.h.
-> 
-> #ifdef HAVE_TIF_POLLING_NRFLAG
-> # define TIF_POLLING_NRFLAG     6       // idle is polling for TIF_NEED_RESCHED
-> # define _TIF_POLLING_NRFLAG    BIT(TIF_POLLING_NRFLAG)
-> #endif
-> 
-> So, please remove it.
-> 
-yeah, i'll remove this.
+> Thanks for the review.
+> I'll add this as a separate patch.
 
-Regards,
-Mukesh
-[...]
+
+Ignore that TIF_MEMDIE comment. I mistook it as only removal. generic tif has it
+already. Sorry for the noise.
+
+
+
+> 
+>>>    #if defined(CONFIG_PPC64)
+>>> -#define TIF_ELF2ABI		18	/* function descriptors must die! */
+>>> +#define TIF_ELF2ABI		21	/* function descriptors must die! */
+>>>    #endif
+>>> -#define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+>>> -#define TIF_32BIT		20	/* 32 bit binary */
+>>> +#define TIF_POLLING_NRFLAG	22	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+>>
+>> TIF_POLLING_NRFLAG defined by include/asm-generic/thread_info_tif.h.
+>>
+>> #ifdef HAVE_TIF_POLLING_NRFLAG
+>> # define TIF_POLLING_NRFLAG     6       // idle is polling for TIF_NEED_RESCHED
+>> # define _TIF_POLLING_NRFLAG    BIT(TIF_POLLING_NRFLAG)
+>> #endif
+>>
+>> So, please remove it.
+>>
+> yeah, i'll remove this.
+> 
+> Regards,
+> Mukesh
+> [...]
+
 
