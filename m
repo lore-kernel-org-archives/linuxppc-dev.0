@@ -2,63 +2,81 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364D2606A334
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 01:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BB1606A338
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 23 Dec 2026 04:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCjhLaTY
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A6s9Y+78
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvFR32nTkz2yQl;
-	Wed, 23 Dec 2026 12:54:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797990847;
-	cv=none; b=CK1vPeR6UdaJTAHo9bI037ICKZIxKgxxnBl9zjmETKegRzVqxAqL86Rxw9T6Ym6iTFxxWNuBXKoW7brP6x9DGVhCxY0HSSYSRx2AJ4Ld8A5JJOIi+c4lzxdkfGFDuqaq/ChxSGJl9g/d4cb/47dbidgNUR4UI9BLqOSCRhY2c82XQvtMZCCPlhzcLIjuKtcwEElYjCqbJ/rKv4DErIYlOj9IfmqzKW5M/JD7ZcHvnay9nwSm64YB7MKZWzYnsMORfU57brit1GKlxK5I0IcteGUD7GQ67Q+YTbhMEZC8INmleqZeTk4/PFM2sw3T6uxb7tMUGvVlCvRniGmpJnHdaA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvJZm0q8Tz2yDm;
+	Wed, 23 Dec 2026 15:16:00 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797999360;
+	cv=none; b=a4RPIIOzQoL0+jhGvgJtwt68KyUWjyFvynEvdhf3IZVJxfKDspHs9p569JuR5H2US4QHGKfyci3ikeZtIP4kF0tnsEmDuTnNA+0X/lurwXfSgQitiEvcDHAVX3ZxHWUEEvnaY8w8EYgJYZXzgNmNyyfd8Q1I6KvGbBEy7ekLrE03Or23Hp8bLJYCtJxBe8LoETnDAhILQglAOt/NBiaEjCcQEncfh2tre9Y2dXer/HNPX4oiXCNEenQ66R37+zysNyPd3bwJXz5RWLnvbFiapIEarat85VWIhduiOY3wLtmzqJlyEDvkQJbwKvKXYWOsp2BrpzaB3fCEXW0tmnHJUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797990847; c=relaxed/relaxed;
-	bh=byS/QfFiJqX2kPH4AyO1KIlEUnKTPb1IHJ/YOxAa2Uc=;
-	h=Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
-	 MIME-Version:Content-Type; b=QWZAX/ddwh4QKNDD0MtAc7dwVnoW4b1NbSnkpTsg9VhCv+Y+ZXsZka15/kRqbh5y5v/ztW3hAeZ+k70+MF60I+1DAT5E9C8E+wmgIhF3SXAXVZtqF8DA1Le+K4rroGpQ6RSs4mcFoC+9E3poeq5eMire+vau9qey5NTZzPh3aCHAcpumqAYtg9nGDQE/wZ7zh1bKDNxPEYPXuZzl0Nug78Ms1/w19kGX5e1NfX8R1lsKBCXeoF3SZikHkNI0l4shTTQzH8C9Tx1lo/IEppuCG0A/pJiDaVHtEu1AO3j9r2MQscrQi9TdtRynD8uCWvY9LZq0DDnnFO6/n9FWJaiKDg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCjhLaTY; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sstabellini@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1797999360; c=relaxed/relaxed;
+	bh=qFtIahHrMYVpJtMo6yNbPZDHZcjzbmZYk98QoPpyOj4=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=cMenDj8L3iX+BH8o1td3PvMz6coHvnMEbphm/93+D1cpGvSsEMhMZGMxUvthDgL6rzplB8uYxMQ4UBEl+gyrlMX2u/IuyooRNOEW3DjEgQZGN9/VMSn5ViIvkNmwId/vubwXXqfmO+60QiNJodm3dWn5hH8O97IB/bON5YDZxo6ihuVekW/qmJTkPC3fWxC1rh2lnzz2XzFj6VWbE9jSseEOihVe5txr7Y7WiabucHZw7sqSGjBWpGO46iIqVSYM8oDtMnTMX14m7pQgS5SsV96nunZwS+emIEo71fzugCkiCD/XywOeP28yE97QHKdImWu7PXuzIvZtQqiMta3z7Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A6s9Y+78; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCjhLaTY;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A6s9Y+78;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sstabellini@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvFR22ccFz2yHD
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 12:54:06 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 60F9F61874;
-	Wed, 23 Dec 2026 01:54:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD1DF1F000DB;
-	Wed, 23 Dec 2026 01:54:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797990843;
-	bh=byS/QfFiJqX2kPH4AyO1KIlEUnKTPb1IHJ/YOxAa2Uc=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=YCjhLaTYrV5kzLIO9fRjYQKGy8KJblzavSrZEBz0LtYSC01xBCdj1APshvMo0sTip
-	 tRHjS3HMtpxPi2+WJLY4Kmg0dH/IhnNEB1w53DvXF8rKC1UdVHDKx6F56Cvby2SMuQ
-	 eJSq3ig5iPni0KPkAOhE2X+jxaIYgjW5mv1rfOerelAI1+wIVv7DxopZtNi9Q/leIG
-	 cPkRT/h+n+UkSlc4Apii5+1ggT/k49wbAqV9hSEdiWhaQGT/qlQej41Kvl19wIZKCi
-	 A2OBnWz0rCMHhjaRvnHgw9VAW2Zq9O/CLGrfgTmcqok4SJDmXq0mVt/cM81mF4Pour
-	 3tFIk810pY62A==
-Date: Tue, 22 Dec 2026 17:54:00 -0800 (PST)
-From: Stefano Stabellini <sstabellini@kernel.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
-cc: Juergen Gross <jgross@suse.com>, 
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-    Jiri Slaby <jirislaby@kernel.org>, 
-    Stefano Stabellini <sstabellini@kernel.org>, 
-    Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, 
-    xen-devel@lists.xenproject.org, linux-serial@vger.kernel.org, 
-    linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hvc/xen: End foreign access to the ring page on
- disconnect
-In-Reply-To: <20261222011206.1115572-2-oss.patchbox@gmail.com>
-Message-ID: <ef2533c2-e234-c45a-cac6-7be550287f75@kernel.org>
-References: <20261222011206.1115572-2-oss.patchbox@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvJZl2Z1Tz2yDD
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 23 Dec 2026 15:15:58 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41tYw1116114;
+	Wed, 23 Dec 2026 04:15:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:to; s=pp1; bh=qFtIahHrMYVpJtMo6yNbP
+	ZDHZcjzbmZYk98QoPpyOj4=; b=A6s9Y+78RbIQrourRqWtUXeqKXnfc1H9AwlNN
+	T4z4vNjs8ueHT+tIDlyN3s6+hnG5Zl2MPw6ooQI5lQml+q3tW0ECGOlS3PWD9KYY
+	zhryWE1/vPnFxFIYphAfvbhh2edNdhGuA3oOtAnUdQnI+iisSEi0Yeky1k0LKz9u
+	SUzjDRvExfUAMvct91w7+dPD52UPTV5BYSNFH1MADENKdxhc9F4VDyUMVEhTx5GZ
+	QoRiYGOVqVwFW02+xITrQCadE2kqZh2woDh1QuUckjZ8umcwO+6NkKroZeWW5yUJ
+	vp8ntW25Gu8G4l5SZO3RJRGGwPp/zplQHwtQ3p/p3GT0D9DMA==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfwrcj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 04:15:49 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44DMV1745195;
+	Wed, 23 Dec 2026 04:15:48 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g1qjm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 04:15:48 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN4FkX355050512
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 04:15:46 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4D4D158061;
+	Wed, 23 Dec 2026 04:15:46 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 56A3958057;
+	Wed, 23 Dec 2026 04:15:43 +0000 (GMT)
+Received: from linux.ibm.com (unknown [9.126.150.29])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with SMTP;
+	Wed, 23 Dec 2026 04:15:43 +0000 (GMT)
+Date: Wed, 23 Dec 2026 09:45:42 +0530
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        christophe.leroy@csgroup.eu, linux-kernel@vger.kernel.org,
+        ritesh.list@gmail.com, npiggin@gmail.com, mpe@ellerman.id.au
+Subject: Re: [PATCH 03/11] powerpc/setup: Remove stale
+ ppc_do_canonicalize_irqs
+Message-ID: <aytK7tyzYcude9wa@linux.ibm.com>
+Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
+References: <20261222133726.206675-1-sshegde@linux.ibm.com>
+ <20261222133726.206675-4-sshegde@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -72,26 +90,61 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20261222133726.206675-4-sshegde@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: f_dM4tNID_f5MhaIP0i15qP3TF87S_TY
+X-Proofpoint-GUID: z7ZKxofK0-qDL9DwgDj-izWPHDf5n7sC
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2b4af5 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=m0HENwXS7-39Y_4frr8A:9 a=wPNLvfGTeEIA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAxMyBTYWx0ZWRfX9fHEh5EdOfj8
+ a9Zq626QhCKkaNR7iCMi0kC2ButR9UP2Bybs07EfkDIy6apJmSdTCvfbUUFaCPSN9bHXvO76PrD
+ 0z7Wlx23oRb69AXq7+lkqEUjXo2MvGU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAxMyBTYWx0ZWRfXySe8m1B98bLV
+ p1DAnQw/f/cEdP/Uf6hnFLk/ycEv1oKvx+pK1QYXHBIpIV++JyQJw1v8qFr8Dfy1LoHDYID+bxZ
+ KbhHp7TLy1gQbO88s4N6doiBNq/r/R0eF6Ukp4p+aPsB6XVWYzMu9OwoSCcOlrawcMupmHX7uLg
+ MF5DYnEvQc8Y/Od+FCxJTm+LsEeMfe/JpviI8Uyq2prTfRyLHOm91/xDQBYqI22e9X237y3Muaz
+ 2l9m0IeGm4FJwTNzJ5l9Vb9MhWljx4u7WT7XkuPsNKQ+XcYDBI8BfDn9P6tiPEceghK9m9YNnxd
+ FaqFttiHToQNl5jCPstLeoe0SQ0auteEKxfShB+Drj6YftdYiDB3fLAZR0+Mob8Nsxjeht/wrpC
+ GmXDoMDXYv4BGgHrW+WAgkytW3v+qhCIMUveUkAROAhTVyNSjWLCnYeNn1zdJic8DJjskwO/XDg
+ XqG1KammohY5GjTcSnA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230013
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026, Yuho Choi wrote:
-> xencons_disconnect_backend() puts the ring grant reference back on the
-> free list with gnttab_free_grant_references() but never revokes it. The
-> backend keeps access to the page after xencons_free() frees it, and a
-> sysfs unbind frees the page while the backend still has it mapped.
-> 
-> Use gnttab_end_foreign_access(), which revokes the grant and, if the
-> backend still maps the page, keeps a page reference until it unmaps.
-> 
-> Fixes: 02e19f9c7cac ("hvc_xen: implement multiconsole support")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+* Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-22 19:07:18]:
 
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+>  
+> -#ifdef __DO_IRQ_CANON
+> -/* XXX should go elsewhere eventually */
+> -int ppc_do_canonicalize_irqs;
+> -EXPORT_SYMBOL(ppc_do_canonicalize_irqs);
+> -#endif
+> -
 
+If exported, they can be used by modules outside the kernel tree.
+Now those start failing. Should we deprecate first and remove?
+
+I am not sure if anyone is using but need verification on whats the removal
+process for exported symbols.
+
+-- 
+Thanks and Regards
+Srikar Dronamraju
 
