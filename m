@@ -2,80 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1805D606A321
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 25 Dec 2026 00:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32D3606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 25 Dec 2026 00:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2jcBMvP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8cy2byk
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jwS6f26KCz3bf2;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jwS6f586jz3blc;
 	Fri, 25 Dec 2026 11:59:06 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32c"
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::329"
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798160346;
-	cv=none; b=Q8dpAK/dkMuWiwAZ+Wftxj3Qoq1CayiSfI1lpvYz9jVLuyeGQzlosC91EMf/WUMd69/GfpmYkOZUT8Wahk6XPVYzhFrFlrSAgo+a7JvYMTXM7gh8otwWRazU/VjzsUMwwq48JZi79zSvkBIJcqadhNmExBx6Zl97qLklZ+0W6AiYh/Zgu9ZW7KAeqDCcCIhS0IhDdIu1TNP/qML3W6LLo+PqfF4pq3iVDLQQaxgXftVSF/KOBu7v/If9W259mbmGDIts07hRQA9UXh30P2lJjFje5EcPAMyOE4uVmznmAeozYRiiBsqGqXybw9UqAt0cW56DboW14/b+thEiACNrgw==
+	cv=none; b=GSXBtOdq404QiUzk9TTfnVzeKc6QjTCubL46e0FVHAfhgFVrPdEsLbOgM6HyOzFhgUEhiiH2R8OpSP74/BmaxIH8DAUUOTZWTrLILQoYajXwnf/ZDYnnumWRWHBkkWx8kYMHA+Q3HzSCdYPdkfph/WJWMfZea/Y0SgWEU3o8PlaNTdALfOuftMOPV8lrJDMM1vaCODSPcj2UEbZAXzPgz1anjIpkGIyQG6MQnuFgEjJF9PHGbOubkFuBQ7nApjhET6BRQrCAvfmOJfs8ylnJ2AMG7mD24TI+AiqNJ7mTxn3DXlnGGAFofzzQ8oF/OuWwVU5/N1vam9lhpDuFxh1dyA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1798160346; c=relaxed/relaxed;
-	bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=T/C/ynVegekGLzapERstYPS/Irv0j9yC2rL3h1Bvai7FoxA0RnBUEq7sL5vGPf6DfTFuWrvWBQONYxG6wZg6tni49ARbgfEPUDHyqFQbo0m++AW8mY2XXWW49FVymB/1dTPWs2Jdesp94HWUh5HgVDMPd5Ih0+i2phj4XJbqKpHI1ahp7FYKNXvA8y98Aoq6ukFZT2oQ0Topugv4R/d1PyHj0tYJFokgB82MA72vQ0nNf0y9qxqUDDFxx0Tlqd5SeU979zd+Yc/vFygRUhUmCLXa9hdLk08pHfmK9MEqHJ2PUO59iqikP/YX2BYaBKakMCPw05v/UIxrYaFi599wdg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2jcBMvP; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	bh=0DucJQN7mWwB9Gu0TopWKmQHvcW6eHcK8aUEldYH1+A=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=CHLM+CaENdTiOhNrZhRVeBfnfe+yAZIx/d/omILs3nQEegx21DjYCRS1GuwO1WUWsn7oaI82c25xwP/Ehp8psH7Km7ACh4lNScnk2ihnF0sYq1dLWragbU7Ezfz5Oa9hpG0pe8FWpuU96HdCTNh524r5XArVHqezEiW0Jjd8zGqYznbT0QCVXcCtskiNVScD5UFEDKo15iWZd2ntcdT8nbXaa+tQAqicmaIH7pyBA+5d1ldsaE5lVXFH0VLVKOOlTvliltkyZFfUboEYrfKyEQ3Ow8RhIL6O3SwRbbnLV89tJsy98D7o4P6Ih+ltnQyKL8Io6sIFdRyiwV/dvWwZAQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8cy2byk; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2jcBMvP;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8cy2byk;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com [IPv6:2a00:1450:4864:20::32c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com [IPv6:2a00:1450:4864:20::329])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jwS6b3xSyz30Tf
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 25 Dec 2026 11:59:03 +1100 (AEDT)
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso22757025e9.0
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 24 Dec 2026 16:59:03 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jwS6d2cpGz3bNw
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 25 Dec 2026 11:59:04 +1100 (AEDT)
+Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso23625495e9.3
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 24 Dec 2026 16:59:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798160340; x=1798765140; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=y2jcBMvPKyLfAZXtP+gjDVnRvpEuCw3IyIXNHSH1KRG/YF/sNRKKs78RW7+cBeQBuo
-         xTJD2a2S1x1OlPe8CxsPLp5s+hKHp2dbwsuwlV/1Y6LdeChlPxvBJJEc3scvnCmtbcu0
-         7jZtVWsGETmWYbYiE+e/1b3RW82FA14jUgJqyMla/iz5co6LOatVjgrPcXNNIffPDBm1
-         1LYQvJmVKAsq0d4WkP2Cz7eZJvz3MtFNIBi3BUbBpcDqdGmVhg3KiDcYeKhYZg1Y15uU
-         Hp/OqCZhtEJ9ql5Qq0fmSK2s6tJovZwlDFYHwduSQj8ZKdtOeqZ2Re4lUiMl2mXj0x3p
-         XZcw==
+        d=gmail.com; s=20260707; t=1798160337; x=1798765137; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0DucJQN7mWwB9Gu0TopWKmQHvcW6eHcK8aUEldYH1+A=;
+        b=S8cy2bykq3cEHdjEKOn/xc6TBcwqYN2lgVnfxL36QWlTXYL7RRbcQMtlg4HuSrh3/y
+         QaehtZy3FohlWX2ynFON4zbfx10ib7g5IllqyvG9ME1X0/EnnugMZOGMqehAKvkxL/A2
+         oy6wwjYH1E5KgyI/CawKNdnT2T6mc1vLsS0P0nH6E4XTDawxYbE59fzwbMgA4wt6LkZH
+         n5gSYE/uvr/saPmEavOA23xTQbXag8Ok9rErm3QiHuWPFO+uWkHTqPB9KoD7VCoxyi//
+         PcVp3DMPiqFms1gdPYuyVb+SB+fappOEHsGVPcTD7smlNQQk6EsBGOnk3BpNBaBAzuE1
+         fmOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798160340; x=1798765140;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=0ZgEnaz2YcQjO9F6a8k/tKIfFJXWeK7h2l4LPdnsokDifhotIWvxvlamllat+6T0Tr
-         5z1t4kleyhZMgisiaMZMZS9tbLcPJA0mgu4vHPlhDUvc4DkIAquXCpzokLdp04FoIb0K
-         RDxPNm5A2qPGTvPbpeCrI6rIVeXKJR9t5LDsmSUSmE6IFno+oUAW+e6ccdeLTKe28J7B
-         yMFsGfngB/cgTM5U58gFUUur+9gWzVDIM2y1cVzN3DcgDdprdupcY5LBzo+OmjaeIviH
-         ScvExmvmJbbgoQpc7L4qQWzwRDLbpAJIMWgWU10g+RhXw0F7phNaRZFbJYbyyyTky9NR
-         YllQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnkjxBIFel0yx+1sRiNcofV2HQhkWrOcYxzRhSIdBRXZIN00PU5aWAvMeeYsuzAvslJlediqiVqbiMN24=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHBuR3jWgFDyGQFnuwMlUzs0d34b7g7N33t05c4aZ+kq2MwK3xT
-	g+vcYgt2we9OvvXyaKYrD6GXcNUTshWHhYerAj0QBQyawOkiQVGyyhFy
-X-Gm-Gg: AZFdTZdcd7dsjf11cRxPZUPMGwgD9SfUBV2xnFcYJcG5pp1sHw4pzgls/140ss1PDap
-	FpA4F84d84F7b2hqzaFO/g6gIUJ556RaSELPtzPvVfYG87cMz+lVwRcGteYEkzV0omMFQYZmJyL
-	YHx0WGH7Nlpx3pUlCuC9bNM6bvm9Xl/W86mO7Ng+syuuPDBQvEcLyrztg1nfv4FI/HX7XuQ+RrG
-	fIYsRjj3pBUQDkz1BbND9Wo8iX8mXA0gXigQuWMy5NDhmRWDopIvDoGPY8iZG9sJtk9mchEhPXm
-	6L7BJq7nG3Cmfsroeli20eIAJst36UbujKThzK/fgRcutpeD4UaVflLWbc8szw60W26fclZY8G2
-	GqSCsmBw5sgNLQnaJqS6LH4BAqQQDuIeGggwtwKvprM1685KZW1NMZtsAKxrm/8pwq68xHxWuSA
-	Qp/NmoK9T5gIqnQfWcnv7hfS3rf/bGVOVRbdKwaoV7HqB9Rk8/l9pdeV2wwEt36/TRvDhUePoC5
-	w1IzLHUzeleOa8gBX4Y5PAuzdkRIQ5rLP1tUDeW+jBNDiG5xFe8ISq2ybp/ItoOAJl0p4N1LyGd
-	5hSIkTVWCShGOzwf50QHEI8KimBsBOgKoUz7EyX2OGeoEQPwKPVAU712cFu2UuFuJInZJvOph27
-	qSKkHNBaY+EsbjVJGghxZLlksd3UEzDiyJJ6kAwxeZ/BimC+ok3k8zTU3IgSp05kIntKqE7ZEUG
-	D0i97Fjvw3YB4OJEJwA+fSHTNVwPBmQBCQK2BwVv/TQFyVgMyus+hBC3PqZacnJboSCF2kebOki
-	wI=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr179540655e9.12.1798160339987;
-        Thu, 24 Dec 2026 16:58:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798160337; x=1798765137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0DucJQN7mWwB9Gu0TopWKmQHvcW6eHcK8aUEldYH1+A=;
+        b=FCMBpu7LdlbCFDVbt8zChQsevwuBKnKetDIE3O6eNSogd7162CuGbN/5hKRHpVMo42
+         /z2IOS3avHmXVIIXF6LpDt5dOtZD3Lqp9pHQgXCdB0y7qvLS5tOaQ6WRz6rbTBnaQUFL
+         GvFoiVAK4Lxs/We0SXDGk1wqloHs57LG7xb0NwdGmLEWQN49G82TiseqiW2cY9E80S2G
+         R9ASMJnPIGOeGbOmlRTTv3F8s1lMDrbW6D4p1virMMHRLO+NWEuntqFEvSCo+h/A+jlH
+         cCbyM+wIO2D86iPls22pAtlowg/Kg5MkVi/olztZurWK/oxWxhoOJQxZ88pOwKOXAZHT
+         DUxw==
+X-Forwarded-Encrypted: i=1; AL+hErHcALFn9h0EEo27c48Br+f+X4TmfYVYw5ae5AY02FDWWXgJRO/mdRWFqQwq6ubdNYFVcZSIRLA2Pf9iKJ4=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHx08ONmbG7quPvM4uHnODMR/aqgQZD06y0pVoe9EZXKKh321IG
+	HhFOKxQEvwraTi+tZxWpkaqnz00Ju6FAIzrgTc6FwY+/iC5/Z23DxOdo
+X-Gm-Gg: AZFdTZezYpdWKo85p/p7qWt5sZoAZ+dSaxtWuNNpBU86v3St6XXiqWuYCuv0jDQqogD
+	22C8jC01oaiHnYix5cYPpZwLANuMiZbWnURiH0J57gnL3IxGdnbpAvxQtPwjcl3tWFee3zXsitr
+	WueZxcndQFuhpNHCgNRFxgV5cxFRo5FwOgeEXY7BHdLCR5aYsbr6bm9/hV62PaC0ilk4KtbsKsE
+	hA0CvW1cqyZYH7RoEfQthmhFg9XBd5P81EAnG9s66kpl+rld32pt11ccXw82IrABYNpjPMKpA+f
+	yD+vOy40qb0gr2Xkc7GxN3ngSXf6oidsjxxY+He0BnyCz4C+upZPuRRLFALbJyQe9CqPwZtbVGJ
+	JBfdd+XUCBD21HpVOzltwviG75c5KroqhTLgA9rWHayqEboBBzHu9ekSuC8nUCAmH1RFeEm9/wz
+	6WWbQ09avncP32hgWI3r/ZHYer3KmRc53WbmYpFqtnPk72Plx8oHnEB9Y/zcozbAP3PLLukV4EH
+	TmBQ0w5lvIeydljrU6+vGYlnx3dpkUEsIWty/gWuxK7qx2QXbd3KvQnHCSCWY7+bkCI9g0oI7jn
+	1O1+jtKaoQ67X/dgmlrPeb9hN+0gtYuXsMR8NTVLTDIYV+tsyAzE+9WGVncDJYaXs66J0U7HH7y
+	D9lO4NmxLMJfkYwS7AXo29Qvwq9jKaB84+8tLS9ssmIeUOU83XReCt9G5vMY25Y8MAz3vHODKr6
+	jsrYWmfh6CwLSmPc8kg0+bYtNYp4PS7JKODRR1geE3S6Y0B4HFBov6kQR/aIjW6RdjZUI/CFgSG
+	d8=
+X-Received: by 2002:a05:600c:620b:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bdcf8bfb23mr188946825e9.13.1798160336573;
+        Thu, 24 Dec 2026 16:58:56 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm511480135e9.3.2026.12.24.16.58.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm511480135e9.3.2026.12.24.16.58.55
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 16:58:59 -0800 (PST)
+        Thu, 24 Dec 2026 16:58:56 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -94,12 +92,15 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	kvm@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 4/4] powerpc/module_32: Set the type and the flags of the .plt sections
-Date: Fri, 25 Dec 2026 01:58:54 +0100
-Message-ID: <20261225005854.61216-5-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261225005854.61216-1-pepe.schlehofer@gmail.com>
-References: <20261225005854.61216-1-pepe.schlehofer@gmail.com>
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Breno Leitao <leitao@debian.org>,
+	Nayna Jain <nayna@linux.ibm.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
+	linux-crypto@vger.kernel.org
+Subject: [PATCH v2 0/4] powerpc/85xx: Fix building and running e500 kernels with Clang
+Date: Fri, 25 Dec 2026 01:58:50 +0100
+Message-ID: <20261225005854.61216-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -116,74 +117,72 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The module loader expects two empty sections for its trampolines in a
-module, .plt and .init.plt, and sets only their size. ld.lld has its own
-.plt section on 32-bit PowerPC, a writable table of addresses, and merges
-it into the one of the module:
+Building a kernel for e500v1 or e500v2 with Clang fails because Clang
+does not recognize -mcpu=8540 and its integrated assembler does not
+accept cmpi, cmpli and cmp with three arguments. The first two patches
+fix these build failures.
 
-  ld.bfd: .plt  NOBITS    AX
-  ld.lld: .plt  PROGBITS  WAX
+The third patch fixes an early boot crash caused by an lwsync
+instruction, which these cores do not have. QEMU executes it anyway, so
+the crash only shows up on real hardware. The last patch fixes loading
+modules linked with LLD, which marks the .plt section as both writable
+and executable.
 
-With CONFIG_STRICT_MODULE_RWX no module can be loaded then:
+I tested all four patches on a Turris 1.1 (P2020) running OpenWrt with
+Linux 6.18.68, built with Clang 23.1.8 and LLD. The kernel boots, loads
+modules, and both networking and the SD card work.
 
-  nfnetlink: section .plt (index 7) has invalid WRITE|EXEC flags
+I also tested the series on top of powerpc/next, using
+mpc85xx_smp_defconfig with debug info disabled and a few test modules
+enabled. Kernels built with Clang and GNU ld, and with GCC 16.2 and GNU
+ld, both boot and load modules in QEMU (mpc8544ds, e500v2).
 
-Without it, the loader copies data from the file into the table instead
-of leaving it empty, and do_plt_call() can write new entries past its
-end.
+LLD still fails to link vmlinux with this configuration.
+CONFIG_CRASH_DUMP selects CONFIG_RELOCATABLE, and LLD rejects the
+dynamic text relocations needed by a relocatable 32-bit PowerPC
+kernel [1]:
 
-Set the type and the flags too, like arm, arm64, loongarch and riscv do.
+  ld.lld: error: relocation R_PPC_ADDR16_LO cannot be used against local symbol
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- arch/powerpc/kernel/module_32.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+With both options disabled, the kernel built with Clang and LLD also
+boots and loads modules in QEMU.
 
-diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
-index 61152deff..d367460a9 100644
---- a/arch/powerpc/kernel/module_32.c
-+++ b/arch/powerpc/kernel/module_32.c
-@@ -125,6 +125,7 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 			      char *secstrings,
- 			      struct module *me)
- {
-+	Elf32_Shdr *plt;
- 	unsigned int i;
- 
- 	/* Find .plt and .init.plt sections */
-@@ -139,11 +140,20 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 		return -ENOEXEC;
- 	}
- 
--	/* Override their sizes */
--	sechdrs[me->arch.core_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 0);
--	sechdrs[me->arch.init_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 1);
-+	/*
-+	 * Override their sizes. ld.lld merges its own writable .plt into the
-+	 * one of the module, so set the type and the flags too.
-+	 */
-+	plt = &sechdrs[me->arch.core_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 0);
-+
-+	plt = &sechdrs[me->arch.init_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 1);
-+
- 	return 0;
- }
- 
+[1] https://github.com/llvm/llvm-project/issues/255879
+
+Changes in v2, both found by Sashiko:
+- Patch 1: Update the help text of CRYPTO_AES_PPC_SPE too.
+- Patch 3: Test CONFIG_PPC64 in asm/synch.h, because the 32-bit vDSO of
+  64-bit kernels got sync instead of lwsync. Nothing changes for 32-bit
+  kernels, so the test on the Turris 1.1 was not repeated.
+
+v1: https://lore.kernel.org/linuxppc-dev/20261224205552.40369-1-pepe.schlehofer@gmail.com/
+
+Josef Schlehofer (4):
+  powerpc/85xx: Use -mcpu=8548 to build for e500 cores
+  powerpc: Use cmpwi, cmplwi and cmpw instead of 3-argument forms
+  powerpc/barrier: Include asm/synch.h for LWSYNC
+  powerpc/module_32: Set the type and the flags of the .plt sections
+
+ arch/powerpc/crypto/Kconfig                  |  2 +-
+ arch/powerpc/include/asm/barrier.h           |  1 +
+ arch/powerpc/include/asm/synch.h             |  2 +-
+ arch/powerpc/kernel/head_85xx.S              |  2 +-
+ arch/powerpc/kernel/head_8xx.S               |  2 +-
+ arch/powerpc/kernel/module_32.c              | 20 +++++++++++++++-----
+ arch/powerpc/kvm/booke_interrupts.S          |  4 ++--
+ arch/powerpc/platforms/52xx/lite5200_sleep.S |  2 +-
+ arch/powerpc/platforms/52xx/mpc52xx_sleep.S  |  2 +-
+ arch/powerpc/platforms/Kconfig.cputype       |  4 ++--
+ 10 files changed, 26 insertions(+), 15 deletions(-)
+
+
+base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 -- 
 2.54.0 (Apple Git-157)
 
