@@ -2,72 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A021606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Fri, 25 Dec 2026 07:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F19B606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Fri, 25 Dec 2026 08:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Z9lO+5kt
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ceRtDaL/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jwdCx1cPdz2yR1;
-	Fri, 25 Dec 2026 18:49:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798184957;
-	cv=none; b=VjMmrlHdR2dJDjZekgnvba739XFGjesvggCVZ1NhJVjvIKW5Bk2xUJCdS11H5H/5PUadGy4P1i/Z4ze7KjJp3QzgnbtlUM1DzYPnImnx9u+AdTAlI9ra4nfIqn6j6oCfiOXsQPCIAe/yMpGxNAQm1166hv2dBNj1BAK3BkVyiQ319KM2Dlr1odN/MnVLlj75JOwq2m5LdkwvAF1xWj1LoOyC8qollnHMJNRLL0leiBnSAb8tQWVX9YSCy2ZpvQTpjN4I+Lvh+DaO064m/yntjHkAra9Aojo56+xfLDiX08YoewsvcCazO5yGCm+MYSyP2PoLL8F3PhvvnIflr7BCiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798184957; c=relaxed/relaxed;
-	bh=gQjIfZV0jOVMx2Rfu6boFbla7E7D3N+UbSj2om137g8=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=RXYk/3uyuNYtq2+1NUNarAJwHgqmptiAWyeCjjWLVMn69jnIgARYq2m4QfDFerx7LDKacunVWvIXlDdj4B3F+lkG9SifwycGyUCUx1549M0NfYvzuXfnw/1KDK7Y3jcjUv8dCW4ofE/+k/iQty/8uu7RhcEf8+x6vWA48OI1AiteFJkFRhcZI89FFr4I/OohzvUsJnEUs4EpSl3DlIjh7ZvmAWd6dCQ4yaXysHIcojAbILtskM+JXd9dh2QlaxKJoLcvomZApnvBpPBNsIOPkbeRcGzJeBMrty5Ct5R0yya2PF7fciLbrUbRHxSzE/Fk1J2rxwrHx/ONYBj9pTlH8A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Z9lO+5kt; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jwdvz71gsz2y7p;
+	Fri, 25 Dec 2026 19:20:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c200::3" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798186831;
+	cv=pass; b=LxvxjlPJ5pqk6R19/LNsxS5Fta80ke88M94a9E7L0DKU3BSSgpD7ToYPEtaO2kNLXOcOiooyiJkTsV1+V/FB3rtRySIETPeUMHMnAaLAwwX96txwOcwawd5n3wq2kaX4SKQmVW/mwqfwT+6fP2XEHghD0hCIhr8HFgF76k+E4wTkK8JMLORslAyTlBbJXIrKSe7LLDLYBtNzRqOXicogdaRxrFFoo3R1TWJ7QkZvRbALLf+gtJ+FD012wv6VCyJ0S8S8fIDNy/P1txucDbHKZB5/qq6OFfTDfLsSF1TXOjnm9tDV+ct02v4+NAzNVNe1usmhkaaNVk7/bB11IrEoEg==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798186831; c=relaxed/relaxed;
+	bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+	h=From:Subject:Date:Message-Id:Content-Type:To:Cc:MIME-Version; b=YKCEDLDQo0567+nt2yZ3p9heY+t/FrRvpNoB95keUXwSGGqp11G0/kW0NHp7kPhzgalSSwFaiM6qlIzImsUu5T8NKqAjSYLRFU/XhLeTXgHveQTVCKglHJxFo8ysHrK8fm46atn/QSZZB+BzaLfQOkdq+TV/BandV52oHtuBaoXVJ/wwKc8ON/cMwZ2izKv6XG0nT0ernyRrVjdaqwg8TuX7KOSS7udPljyKW7THxpPzFP6TGhiFuCkKSdCE0KVB4hOHBDMTxUrThoyEzZfBQ/8po4m0VdSgnEYEHDCVo3Nefc2q/AuPzHS8/T3KCIEMU/lTYn8WNFrVpkpzAED4Ww==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com; dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ceRtDaL/; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c200::3; helo=du2pr03cu002.outbound.protection.outlook.com; envelope-from=chancel.liu@oss.nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.nxp.com
+Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Z9lO+5kt;
+	dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ceRtDaL/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=oss.nxp.com (client-ip=2a01:111:f403:c200::3; helo=du2pr03cu002.outbound.protection.outlook.com; envelope-from=chancel.liu@oss.nxp.com; receiver=lists.ozlabs.org)
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c200::3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jwdCw2jMTz2yQn
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 25 Dec 2026 18:49:16 +1100 (AEDT)
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP40fil063899;
-	Fri, 25 Dec 2026 07:49:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=gQjIfZ
-	V0jOVMx2Rfu6boFbla7E7D3N+UbSj2om137g8=; b=Z9lO+5ktnWuPZYVTohzP6c
-	cpqTdMuOAkw1zhYUKEZcpT9YXoShHy+LCxn3iyhq92TMEzmc7sOtGgUmSYhYdi3y
-	fEQG6NnqgJX80cvmVNCJfj/5YFoVVI5IPMIXLGqORkZgITSQEzsLjJpSBossQq/s
-	as+2f4AIqM4u6LsgMPcq4UtpN48jq/dmtHX1D3NovGB6b/0tEfDczQZp2snrIw5X
-	SIsjJOAB0F8kUtloiuzNQRaDh2lQ4JEn9koYyTZSQ1uxjvqNQmFZHEkJQHMdKBlc
-	fC3Jf0AxhP1aMcWMyQXOemLwrLWF9i7HM2sWfG9toHXO7wu0bBEMh94DLnH04SlA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf66uj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 25 Dec 2026 07:49:05 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP72W6K781767;
-	Fri, 25 Dec 2026 07:49:05 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jskrh03b0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 25 Dec 2026 07:49:04 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BP7n1jb48824698
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 25 Dec 2026 07:49:01 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1EA4820043;
-	Fri, 25 Dec 2026 07:49:01 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B6D8B20040;
-	Fri, 25 Dec 2026 07:48:58 +0000 (GMT)
-Received: from [9.124.212.14] (unknown [9.124.212.14])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 25 Dec 2026 07:48:58 +0000 (GMT)
-Message-ID: <ee1c182e-1b59-4474-9ed8-d001f781153e@linux.ibm.com>
-Date: Fri, 25 Dec 2026 13:18:57 +0530
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jwdvy3ZyNz2y2B
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 25 Dec 2026 19:20:30 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=W1Hc9rDe20zTHaey88ZMBwwUr44jEp2YL4JqDAhEKTw5CBGMyI2hZTAhUAGCMXQwRBqYO5B5JtxfOPk8vgLIVVB8/hri+mgDpSCA3PVbw74oiAPDqmSs6cnR31di7dV7GAq84pb02/z7vVs1hD58KmYXRGL/slW8r6t3I+jRiOH/25iXuKZvbSqOysMgXWJYKfT6hoEx48LFfXbJPOniStQAeQqPc9Dw6R8Hp3cxFwevP08EP6Xela+vsYVqqMIjZmOwtZznXnY6AQEn1C9UtnUlqUsE8rGdyECO/6sOrQW9VVAszsLgl1GDJjYhzBxql5VFFZQoaBWUmy+PSA5ibg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+ b=VYjxuJdiYo7J2HWZo8i0iwa81xOH4CWwADze9XmPyFRwt1aL8xYsdjW0DEj4kK0u2S3AUkFUoYoZWh/7ijnjhnracOjpzyLlkRPd8VUT/CcP6DptZqTrYjvjzks5MOIQ6otvuGDH67P/+Qo7/OXLqpyOtJQzDRkvaPKeIH7yk5/fbnk1KsQJeMSDbaxGmiGkgi8AagsKXkcPoikyF2vBEVLJvbQI3bllvpEhJWmHHSyRr9ZP0mkqmp27I33xp+yy1XcBwYlkcZXHiA2jKiZ5PWI01tyGYPIho+Vya+dCfIDpvXjXZ1g12ivq2dg5ctyJTMsvx9MpdBEh7woupn6kIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+ b=ceRtDaL/JCoYh7W78ftPkN83HsRz4kHZR5xHRkDIaSdZD9SxQz4AShTUXZOs6RQmAWgRIAu95p1ZUISBEPChtuir6q6rbev8fRoudJ0JjxK/Idz2FSxVuboMSkO52WNDJlP8uUVGH1eeuvsLSzNkj9GTb8V2mnJaoQsCXl5S//ESIvP8QIV3fCSQI/8SRD2trO+SXvgvWgVsiKcHuKWtSY3Hoiv3t0TlKn2AJOfKL/XiHnT41dQzV95WWNcyzSO5CY7MxnyyhI0E15kNF7BwObXr1YliMja4wCn6hPA8Je/K0wzj6RZ95cE4TfsCrw0IlmCNpyt/BJLnbAMqvaj/qA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
+ (2603:10a6:150:112::20) by AM0PR04MB6804.eurprd04.prod.outlook.com with HTTP
+ via P2P; Fri, 25 Dec 2026 08:20:13 +0000
+Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
+ ([fe80::d247:853:3e16:1994]) by GVXPR04MB10021.eurprd04.prod.outlook.com
+ ([fe80::d247:853:3e16:1994%3]) with mapi id 15.21.0731.011; Fri, 25 Dec 2026
+ 08:20:13 +0000
+From: Chancel Liu <chancel.liu@oss.nxp.com>
+Subject: [PATCH 0/8] ASoC: Separate jack GPIO acquisition from card binding
+Date: Fri, 25 Dec 2026 17:19:55 +0900
+Message-Id: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACsnLmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyNT3bT8It281IoSXYNk07Qky6QUY4MUIyWg8oKi1LTMCrBR0bG1tQB
+ zeoAcWgAAAA==
+X-Change-ID: 20261225-for-next-0c5fb9bd30d2
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ Chancel Liu <chancel.liu@nxp.com>
+X-Mailer: b4 0.14.3
+X-ClientProxiedBy: SE2P216CA0104.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c4::8) To GVXPR04MB10021.eurprd04.prod.outlook.com
+ (2603:10a6:150:112::20)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,171 +89,132 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-To: Srikar Dronamraju <srikar@linux.ibm.com>, samir <samir@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Nysal Jan <nysal@linux.ibm.com>, linux-kernel@vger.kernel.org
-References: <20261219023909.859278-2-srikar@linux.ibm.com>
- <fc7672c6-ceb2-4f42-8536-3a65b13d85a9@linux.ibm.com>
- <ay4fXf9Yphmh38Ix@linux.ibm.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <ay4fXf9Yphmh38Ix@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyOSBTYWx0ZWRfX4FBw9TAM9mb2
- gUhIzDjOcLmkE78QvWxLrOQ+U9CMX+CXsOk06bGvQqSb9XY28h3RrsCuF2lJaxN1yN9d8Y5tgWn
- 5fjooOCvlSjgLlP3WCVzLJIIVDKSNjsO3W2NUXvDVuJ4F+lfkuN4tIEe/N1h2YyDMQMY4+uxLOx
- vxaCyxlYfdJFOt/MJ0DvL+CojubKyxccePxu/7tFWimyk2oDehdAaPn1FKvuTPDO5tmbfAfs3Sp
- Y3y4+Vv5sc01I25qNeSh6bwdGnkF3Ko2Y9e7OrsixLT72sgAdWLu94cCL+ctg3aWq0Taj8O/rVT
- 0MEj3tQCdqpDgWa1zg/3QC9Cmya+ywFMWYzJYZ8pphf6K8JfPi12j8STrIuX0fOpYbskBEdMbC+
- knM8CB7Ith6YCv4sm3yH2HAGP561/yDo4GBFdusgBsiB+jWQRwcFXRvvHmTLx1u5nHOAPDQBMLH
- Y6eUB+5fTVy82docbbg==
-X-Proofpoint-ORIG-GUID: b78tVctcslG9K-rAtjULCjp4AgPvs_Lz
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2e1ff2 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=KH4J0qnTFn7bdXHLH_4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyOSBTYWx0ZWRfX+PqZUkkjSFWn
- a1n/xl7WKqHd6WqMV450J4p1eragAG5EchEX8kKekK0h9dUhESp4KgtZQHSxgUpc4Be72MUULjl
- tv1dODKWuAyta3JVZVq/As1DzJ01y3I=
-X-Proofpoint-GUID: gHoR5Qm89ApFhpfKioJLWam0seqc1VIB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250029
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-MS-TrafficTypeDiagnostic: GVXPR04MB10021:EE_|AM0PR04MB6804:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: dad7e500-c299-4659-8f00-6dce4c198985
+request-id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Office365-Filtering-Correlation-Id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|7416014|19092799006|23010399003|366016|1800799024|56012099006|11063799006|6133799003|921020|18002099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	VhINOWyJSXOGXZD6ON+f1WhH1HR5ldMHqPuwmt+kTVXxVDekCj5Xtc+PEiO0GtE/QJBYBC1bU3lnfpkgMFkREcdg05pRSv81RwhB2ImRaQvBFFvebUYwcI3ezEJXXjLDPGrZNHK3BuYQLKQYhpx44ZSg82c/+y8uQtE37V0B0eUXzbQdAqcHjC4rFFydU3zUGGnmUHD7nKFCPOjivgIdV1XKZMICP8pTJX6qPrqMdM9RezpVTBU5cYK7ZUXqOY0SlbmLy5Vcw48YzPGIWf3pCpkVQtt6FxntFR+LQW+4YxuxpaTYMnhevi0t2BmOP4PA7pq1p657sxGRhYyKPX+Jgq4Br6rGQV0cbEyO1NJZDj/bv0inFTgIRix38xqGDYq/yztN8YZS5fh+XPpQ2wVwCCi9j/2dsVa4LBq4KYqkj9mUIc7v+90/qkeciXLrI5Y/1AihMaQ+XaOK0B2cTjy2hs5MXiHoTITVKYxIQwIkoSXgSFkCJr1P2CIf8/U5CaoWQkN0k9jfduCpfWwiCJiFMUcdp0oUy4T2bglN9JzsEYBUwQi/gwItLV8p4huzRAP4SpsFWrK+Cdsr6NGLeaIS30+cBiYas+o9E20a4AifXYnTBb+hIOX30Lcz9MbR07VmTK+rUIAsOo0UQ9gvlkfyZ8w5D5ozeXu9B6Q5i97hNbHEYrOu4BQAchKGyioB9i5aVOE9Qk4caT8BoF2sXMa0Dg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(7416014)(19092799006)(23010399003)(366016)(1800799024)(56012099006)(11063799006)(6133799003)(921020)(18002099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MTlpZnViRTlMZCthMVk5RmpqbEYyaUh2bzV2NVhtbUMwSHE2RUpUQkErQm9u?=
+ =?utf-8?B?SWJJdnNzVk5uMHgxeW5tNGR3Z3hyWVV1ck9EV0YwVkUwMGVuNmQydjd2OHBy?=
+ =?utf-8?B?eEt6NE1FcFBYM1dMN1pFYnpHczN3UFlyalp4ZDhZZnIvb0dLY0swVUw5Zk1Q?=
+ =?utf-8?B?THZINEVNZSttZFNIek10WXFLOHIxL3JnU04zK0NoSGJvK1owT3liYVNXTWhy?=
+ =?utf-8?B?S1lDbkgwUEtKTDU3UHpMRm9tM2pLMjNzcXJ0ZzJxM0ZMalZTcldleWNKNDJM?=
+ =?utf-8?B?bjUwbCszRkdpZndING8xbjlxYzF5cnBTeFRrNTBRUWFHN28xanJ6VTAvdjFL?=
+ =?utf-8?B?ZHNySU52WG1jczhlckJGTHhldVIrbElFY2k0WTZ2OWk0R21UWVpKSDZrOEs0?=
+ =?utf-8?B?KzlVejd5cHorK2F5QldZcDBOYllBZDF5ZlIzRU5uZ1lQd2JXWmxlcVoyaGZD?=
+ =?utf-8?B?N21qb0xURXhONUdEck5tMDZFTEZ3RzdYTldWM1FtalRBVVhYUlJQVlpEV3VM?=
+ =?utf-8?B?MjVSTFo1ZytiWEZPT1ZxTVpVaWhvUzEzcUZlQTNhT3J2cXZ0ZWp6VmRZTWJ3?=
+ =?utf-8?B?NkdsR3hnWE9neFhSaitmSHlOS25KMUVlcXNhTk44cmFybXZ2NTJVUlpRZWtC?=
+ =?utf-8?B?bTVKT0VVMjlhMXpiVkdnT3kvRXlCNDI4UHlJbnRkMUtrY01XR1d1ZlhHWURj?=
+ =?utf-8?B?cG1TZjk3TTJGTDI5ZUdUaVgrWWRWTVVGZjUrL0NYZFN0YlN5NFBWeXdlTHRW?=
+ =?utf-8?B?NXNLNkhiclUvdEF1SWE0K2xlMG1sSUEvbzdVTmZsU0wrN0htd3VvTEVCV0ZQ?=
+ =?utf-8?B?ZTFodU5OYndBL2dTc0pOenJZVGEwYURPOThCN2I1US9PdDlWdG12SHplT0c3?=
+ =?utf-8?B?QjY0QnMvWmJKRkM4Q0VEMHhnRFFTN0piRUdvNFZXM2NtMFpoWWkzL0l1RHZ4?=
+ =?utf-8?B?ckJZZVdNSlNNY0FwZzV2M3ZYaG1RUmNlN3hQR3plc09vTUZGSHNjcTV0clIr?=
+ =?utf-8?B?alBYSlFnN1dPZW5WaTAzNllyTkpoRktIckVEaWV3bzIvMW5uLzZYcEZaN2M0?=
+ =?utf-8?B?ZlBKclBGUXhuY0ZCUkw1U1A0Q0JaUE8zKzFocHJnME9mTVB0ZWd0SjdxeTBT?=
+ =?utf-8?B?K2lMOVVHL0tNc1RzbmtYV2J6U3l2bWtMRk53Y0owc3F3SGl4YUUreXZUdG5s?=
+ =?utf-8?B?NXJkNGZqeDJVUWFvV2IzdzE1anovNUkzVldacmNEYVNidUdQMFFaVE5YQmJK?=
+ =?utf-8?B?cGpsWmxHcGJjbkErSTFkdnZ3WmlhU0phZHozaXMrVzdDQzU2NTc5VnRDSFZS?=
+ =?utf-8?B?Y2IrL3RTOVc0dlJBRE5pN2V5d1dxTGJjdi9nMmtxa3MvWUhjdzVSbVUwSFdI?=
+ =?utf-8?B?OWdwenNkdEtCTnYxUXk0TTRLcnJuNFZtS0tTRUpDekFwOGgySVQ3aHVlTG4v?=
+ =?utf-8?B?S3RsdCtIbGNtTG43Q1kxNjhWR1RBaFg5UERvdWk3ZmhmYlRZTmxhT2tRWEZi?=
+ =?utf-8?B?QWp5OE9uRGNEWFZvSXlQYTJMamJKOURZZVdZSUNjbDZieDdXdTl5aVpWUWlV?=
+ =?utf-8?B?TW1rRVhudFFCMXVtY0NYZGhBL0g0c1J6QkE0TWJUSHdVamtjUEhPT1NaZXIv?=
+ =?utf-8?B?RlVpeGRkTERxRVNhVVlUMW5LZmloVzRGUXk0OW43eEM0NnVpbldMdThUQ0k0?=
+ =?utf-8?B?ZXY2czNzOUZpR3orcTFvNzd6UVIyQnhyS0ZGcFpNYUZGR0VjSW5OYmJIM2FY?=
+ =?utf-8?B?ajkzS3pyQkVLM3hGLzNJUDhpbUJlYnNINmVIeXljN0M3QzRJdnNsa1lkaEtG?=
+ =?utf-8?B?ZmdPbzkvK21xcm9KaFlPZ1lpenYxdUNBcmFvVFFNQVFLcC9xMW51d1QrdU5p?=
+ =?utf-8?B?dFA3WDFObkg4UmRvRDdCRjVMcFljeVdvblNnNlVpRG9LRWEwUTZSQ0ZqUWlL?=
+ =?utf-8?B?cmJRa3BvTUVtLzRBS3NCWHVzOG9UajBSSDNyaFFRdnFwUW9xNDlIejBBOGVj?=
+ =?utf-8?B?aElLU1BtbWVCQjBCbDVNZkdCUW1QSFI4SEhyYzdNQmsxSjFhelE5QzhlQVpn?=
+ =?utf-8?B?YU9teTFmZ3JzaWt4NVRuSXVJVFVVVUFKL1V5eC94YWJ6dGtxMVlGUGhxWVM3?=
+ =?utf-8?B?cjYwUTBqeENzTGhmM09jQ0VNL0N5b0Q0Q3dvZnN6ZjNROVovaU1MdDRTVTZO?=
+ =?utf-8?B?UFhvSkplK3RhTzRMYnVhUEVwOWVPRDVjQjVtVUN2QWphQldHWXpmVkhrVzh6?=
+ =?utf-8?B?RERJdnFCc2hRaDV5eDdsTGU4V0RCNllpNHRLVnoxOXpmWVpGeUU0ZjF3Tm1F?=
+ =?utf-8?B?ZEdBVERLR2xicmhFdHpQL3RRMUtuQStnektqb3U3TGtVRlppZXl2OGxoUnBQ?=
+ =?utf-8?Q?9OGg6qaHPIePt98jpP1Jar3rhVmA3uwRhNs9B?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB10021.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 08:20:12.9010
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UdRwAHaDmAE4dGTx6Z6qY3SA87WoJJMDhmg/+THRUfXfN60HiVp4YL0qXT0Bk902zC3vkGptWD6IViM1rSXNWRGwiPwnXqsR4f34zhXXAgPqAeatelURXY/ZMCJR2oaB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6804
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Looking up a jack GPIO during ASoC card binding can defer the card
+internally while the machine device remains bound. When the GPIO
+provider becomes available, the driver core can retry deferred device
+probes, but that does not trigger a retry of the ASoC card.
 
+Acquire jack GPIOs before registering the card so provider deferral
+reaches the driver core. Keep ALSA jack creation and detection in the
+card bind callbacks, before ALSA card registration.
 
-On 12/25/26 1:16 PM, Srikar Dronamraju wrote:
-> * samir <samir@linux.ibm.com> [2026-12-24 16:48:39]:
-> 
->> Hi Srikar,
-> 
-> Hi Samir,
-> 
->>
->> On 19/12/26 8:09 am, Srikar Dronamraju wrote:
->>> In pseries DLPAR CPU add and remove paths, finds the logical CPU
->>> corresponding to each interrupt server by walking cpu_present_mask.
->>> Currently, the lookup starts from the beginning of the mask for every
->>> thread.
->>>
-> 
->> I tried this patch on the latest upstream kernel and performed basic DLPAR
->> CPU add/remove operations. While testing DLPAR core add operations, I
->> encountered a kernel panic (“corrupted stack end detected inside
->> scheduler”).
->>
-> 
-> Thanks for testing the patch and finding a valid issue.
-> 
->> System Configuration:
->> #####################
->>
->> Hardware: IBM, POWER8 (architected) pSeries.
->> Processor mode: Dedicated mode
->> Number of cores: 100
->> Memory: 1000 GB
->> Kernel: Latest upstream kernel
->>
->> I tested the patch using three different methods to confirm reproducibility.
->> In all three cases, a kernel panic occurred during the DLPAR add operation,
->> though the call traces varied slightly:
->> ======================================================================
->> Case 1: Applied using b4 apply (applied directly via mbox)
->> ======================================================================
->> Applied cleanly on the latest upstream kernel. Upon booting and performing a
->> DLPAR add core operation, the following kernel panic was observed:
->>
->> [ 1119.205676][ T8207] Kernel panic - not syncing: corrupted stack end
->> detected inside scheduler
->> [ 1119.205682][ T8207] CPU: 20 UID: 0 PID: 8207 Comm: drmgr Kdump: loaded
->> Tainted: G        W   E 7.4.0-150700.51-default+ #2 PREEMPT(lazy)
->> c1f0f53e08dbbfad13d66e003ebb26ddcb5a0920
->> [ 1119.205689][ T8207] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
->> [ 1119.205691][ T8207] Hardware name: IBM,9119-MHE POWER8 (architected)
->> 0x4d0200 0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
->> [ 1119.205694][ T8207] Call Trace:
->> [ 1119.205696][ T8207] [c00000008d9b13c0] [c0000000012d9320]
->> dump_stack_lvl+0x84/0xc0 (unreliable)
->> [ 1119.205733][ T8207] [c00000008d9b13f0] [c000000000231c98]
->> vpanic+0x1b4/0x480
->> [ 1119.205746][ T8207] [c00000008d9b1490] [c000000000231fa0]
->> do_panic_on_target_cpu+0x0/0x30
->> [ 1119.205757][ T8207] [c00000008d9b14b0] [c00000000134b874]
->> __schedule+0x1d94/0x1da0
->> [ 1119.205768][ T8207] [c00000008d9b15e0] [c00000000134bbd8]
->> preempt_schedule+0x48/0x80
->> [ 1119.205778][ T8207] [c00000008d9b1610] [c000000000303f0c]
->> vprintk_emit+0x1fc/0x410
->> [ 1119.205787][ T8207] [c00000008d9b1680] [c000000000305b10]
->> vprintk+0x30/0x80
->> [ 1119.205796][ T8207] [c00000008d9b16a0] [c0000000003056bc]
->> _printk+0x3c/0x50
->> [ 1119.205804][ T8207] [c00000008d9b16c0] [c000000000686734]
->> __dump_page+0x124/0x310
->> [ 1119.205815][ T8207] [c00000008d9b18a0] [c000000000686958]
->> dump_page+0x38/0xc0
->> [ 1119.205825][ T8207] [c00000008d9b1910] [c0000000006f88f4]
->> free_large_kmalloc+0x104/0x140
->> [ 1119.205836][ T8207] [c00000008d9b1980] [c0000000001c82c0]
->> dlpar_free_cc_nodes+0x60/0xc0
->> [ 1119.205848][ T8207] [c00000008d9b19b0] [c0000000001c82a4]
->> dlpar_free_cc_nodes+0x44/0xc0
->>
-> 
-> As pointed by Shrikanth, the same issue was found by Sashiko in its review.
-> 
-> https://sashiko.dev/#/patchset/20261219023909.859278-2-srikar%40linux.ibm.com
-> 
-> Returning -EINVAL when ibm,ppc-interrupt-server#s is absent is indeed
-> breaking the code causing the panic.
-> 
-> A fix to avoid calling pseries_add_processor() when
-> ibm,ppc-interrupt-server#s is out of scope for this patch.
-> 
-> I think the best option right now is to go with v1.
-> 
-> Right now I can think of 2 options.
-> 1. pickup v1 as is. (preferred)
-> 2. I post Repost v1 as v3.
-> 
->> ======================================================================
->> Additional Note:
->> ======================================================================
->> I also tested the v1 version of this patch series in the same environment,
->> and DLPAR add/remove core operations worked without encountering any kernel
->> panic or errors.
-> 
-> Thanks for verifying that v1 works.
-> 
-> Madhavan, Shrikanth, do let me know which option to go?
+The card and the machine device also have different lifetimes. Keep
+the GPIO descriptors until the machine device unbinds, but stop the
+IRQ, PM notifier and delayed work before DAPM teardown, including
+on partial bind failure. This lets the same descriptors be reused
+when the card binds again, without touching the legacy jack GPIO
+devres records.
 
+Patch 1 adds an early card removal callback. Patch 2 balances GPIO IRQ
+wake references in the existing jack code, and patch 3 factors out the
+attach and detach helpers. Patches 4 and 5 convert the generic cards and
+fsl-asoc-card. Patch 6 fixes RPMsg reserved DMA memory lifetime before
+patch 7 converts the RPMsg jack. Patch 8 removes the unused simple-card
+jack initialization API.
 
-v1 with those minor cleanups would be good. (not v1 as is)
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+---
+Chancel Liu (8):
+      ASoC: core: Add an early card removal callback
+      ASoC: jack: Balance IRQ wake references on GPIO teardown
+      ASoC: jack: Support detection on borrowed GPIO descriptors
+      ASoC: generic: Separate jack GPIO acquisition from card binding
+      ASoC: fsl-asoc-card: Defer machine probe for jack GPIO providers
+      ASoC: imx-rpmsg: Manage reserved DMA memory with devres
+      ASoC: imx-rpmsg: Acquire the headphone GPIO before card registration
+      ASoC: generic: Remove the unused jack initialization helper
 
-> 
+ include/sound/simple_card_utils.h     |  15 ++--
+ include/sound/soc-jack.h              |  13 ++++
+ include/sound/soc.h                   |   2 +
+ sound/soc/fsl/fsl-asoc-card.c         | 106 +++++++++++++--------------
+ sound/soc/fsl/imx-rpmsg.c             |  37 ++++++----
+ sound/soc/generic/audio-graph-card.c  |  10 ++-
+ sound/soc/generic/audio-graph-card2.c |  10 ++-
+ sound/soc/generic/simple-card-utils.c | 110 +++++++++++++++-------------
+ sound/soc/generic/simple-card.c       |  24 +++----
+ sound/soc/soc-card.c                  |   7 ++
+ sound/soc/soc-jack.c                  | 132 ++++++++++++++++++++++++----------
+ 11 files changed, 286 insertions(+), 180 deletions(-)
+---
+base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+change-id: 20261225-for-next-0c5fb9bd30d2
+
+Best regards,
+-- 
+Chancel Liu <chancel.liu@nxp.com>
 
 
