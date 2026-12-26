@@ -1,86 +1,80 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DBD606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 26 Dec 2026 02:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB26606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 26 Dec 2026 18:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=M0nV7nlb
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ClwezZRt
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jx64P0fs1z3bt7;
-	Sat, 26 Dec 2026 13:29:25 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798252165;
-	cv=none; b=m0aY2t0QmFQ7l9urJNjhGncMglpwmodUUJriJG1jko3mokjFzt3n6n9K1gDYA66jkr7a9MXGTMiGosl+XPruSmZBjuwfYMd9DuLFNpocMQz8KguHXHH7TPZb7kCd907yvhGkqztxTPgLkp2T84tJpxpnMHfssFbqcTMSGup3hKqG0aE6UMNbPZun3dBVrZo3uAJcQ9gp75Zt88Xt+/NTxU3YhZ8YiK0y5XZhMsMU8UhcoEJph6xsSGo0vp0CuDxowwbqmIoHMqCchQ2sGOSZaq3+HMu7zkan0O4GLgQRqfrLNoWwM1kbzXU8Aq+dL+ckpkSj2IBVwn+TugzSjnjxBA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jxW4G6BlSz2y7p;
+	Sun, 27 Dec 2026 05:15:42 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::f33"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798308942;
+	cv=none; b=ovyqgKaOqbaqqvkuBlAQ6f/14RUYUBYwPBXbKjqNWgyiUL3cz/aV2s9PLMd3QMmAb6lCSLmuzvhqnsGxAm/S0T+vv5w2KN1iv+DxN917G6jG6A2bmgEDfgH4/x6Q52m5Sla2u0hYAKKojBvdZNe6CCJpZrY4dBVx1teTghL8zjVv8Fsr5nDLCA31knbuSNW37JOK67TxDBRSuk9PRz1RApgT1/0XEsFVxPq2vyh3FZwQEnQgQWf4BjQSXq/YyQPBDpfOzZks0S057deuFktVMNX6LU5f6ek4wP7K09LrLggv5MWMl8QjHKgXtStP7hXXyRoaA3N/vlv/E0C8FDeReA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798252165; c=relaxed/relaxed;
-	bh=3Rt3yAdSWHTWo6frn1C3Fggn8M5n0QLaQdqef6K6Yeo=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=ClredPYvPHfR6xakV3rTpbXGOW/mYmLws7EBb5LWf3H+bcr/CNdb8rEjcdnImBm2HlA87ASG0LPPmpmsHn0WiWTjyyLZ3oUB9O7qakn0qKpjbYyRyc5E7x9SE2QNtqLsDv0smGMLqETq2DsJZygyq8/1vstg6tG0bPF/DWqgr5c5aYnpnEl0WI5Yu+m2LRMws5rDsEIilSng1czI9HOKWDCTJWkSOzOKsd8XRIG2jm7nlDPVERLush4YZS0vzqDi0ix2TpwiiVpsvzcyas2J3yxHpd0b636ohzkjYPBDZKc5Eg+7aLZW/zdo3lQO0hHjIGwcLjPn2LVQ5J7xWsW9ww==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=M0nV7nlb; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1798308942; c=relaxed/relaxed;
+	bh=cx30eMupBbRR9qK7ZYurWJY2MMk+58USsxy+yI8ab18=;
+	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id; b=V6D2mzTewOsFlLpFNHxMO6S2ukEReIRVJmAXOwJABNV/jfKuke+RPoA0RwBmR5x4GzFEPLBOCjbG/QqPhZYNmvjdWe20ZiSuFyVv1buM/1nC04pJt4NNyXtkXQQ1etR9ZHg9chMkQQYAviPhb7DdUIJ8RTMxoAYPqpxrZPVc703bwJlfRv1RHbubop4sl0PQj30w9vVZcqHf+nNfONNLx6VphRr0ksiSNhGt6k9cKmFrAZtt8PW9iDIKm/1rmEMVwHPgn334+8naQa9b1qv3z3qpNBsFN0KkQPKBYvc/FTsJVwrbV5dNW7+boW8xP28WxuraxCl7mJFGrAIRVCszmw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net; dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ClwezZRt; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::f33; helo=mail-qv1-xf33.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org) smtp.mailfrom=gourry.net
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=M0nV7nlb;
+	dkim=pass (2048-bit key; unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ClwezZRt;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gourry.net (client-ip=2607:f8b0:4864:20::f33; helo=mail-qv1-xf33.google.com; envelope-from=gourry@gourry.net; receiver=lists.ozlabs.org)
+Received: from mail-qv1-xf33.google.com (mail-qv1-xf33.google.com [IPv6:2607:f8b0:4864:20::f33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jx64N1xy3z3bpM
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 26 Dec 2026 13:29:24 +1100 (AEDT)
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ00HgS2349667;
-	Sat, 26 Dec 2026 02:29:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=3Rt3yAdSWHTWo6frn
-	1C3Fggn8M5n0QLaQdqef6K6Yeo=; b=M0nV7nlbkMiXbxowNWiCEKai1HroZbQRB
-	pY7vCNk4zGeM0cM++pD6mLH86js3G8ZUPa9RLKpAw9BRTIhkYCB7NgVlMueMj84o
-	vRx9lx45wrC80qV6rWSrgjQqZSVxE38LyirG3rZEBz00lmHq6ro1W8S7f/InYrMp
-	a2duz3qMU6YcV52jhtJK+LCJG0RrFA/Mihx+IB50G2izfW90sBubtqsMJEtNUdjl
-	qD1r6QL/DKZT768mUtfhHzj6bdSbHf2djJisLknh6EdCx5cCU7jP1V5D6X2CRbt0
-	vJamwPO6FaD5kZUcw0/leHp5zCMIw3VfjKcCEHWFAHHH1SSFCBUiA==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkuab0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 02:29:14 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPNnM7t3359611;
-	Sat, 26 Dec 2026 02:29:14 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jscrwbr33-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 02:29:14 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BQ2TCXu16056988
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sat, 26 Dec 2026 02:29:12 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 68E3E58056;
-	Sat, 26 Dec 2026 02:29:12 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 08F5B58052;
-	Sat, 26 Dec 2026 02:29:08 +0000 (GMT)
-Received: from sapthagiri.in.ibm.com (unknown [9.111.50.205])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sat, 26 Dec 2026 02:29:07 +0000 (GMT)
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Srikar Dronamraju <srikar@linux.ibm.com>, Nysal Jan <nysal@linux.ibm.com>,
-        Haren Myneni <haren@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>
-Subject: [PATCH v4 5/5] powerpc/pseries: Assign NUMA nodes when CPUs become present
-Date: Sat, 26 Dec 2026 07:58:20 +0530
-Message-ID: <20261226022815.250406-12-srikar@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261226022815.250406-7-srikar@linux.ibm.com>
-References: <20261226022815.250406-7-srikar@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jxW4F06xYz2xxr
+	for <linuxppc-dev@lists.ozlabs.org>; Sun, 27 Dec 2026 05:15:40 +1100 (AEDT)
+Received: by mail-qv1-xf33.google.com with SMTP id 6a1803df08f44-9248f394562so47137676d6.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sat, 26 Dec 2026 10:15:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1798308936; x=1798913736; darn=lists.ozlabs.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cx30eMupBbRR9qK7ZYurWJY2MMk+58USsxy+yI8ab18=;
+        b=ClwezZRtcn4gG9nyz55bJk7hEUB8CTirkf/mqW5UDdXxqWdMSCSK01XoLUdqCrt3Ae
+         aA336xn6HGJ9paFRZ4oEU8P5z6cpuxUEUD3PtkxlKvFnNQL8KakmQVws6u6Yii7KoX9N
+         UK7R82emUG5ZEnMwAQpDf+Mqe5oFdA9F6ZBlUErSOtb58ZMqZZ4upkUec5Hr7niMaNKh
+         TnCmgzczWphrosifP4uhykO1+OV6YKXdqNn7dCq+D3CVuwKAGjdSqSkOquXwykn3+Ph+
+         l5ymwyF4tYAzieunX9VhbiGnI5i9/2u/pyYdGo5IBbYEEFZAENA2SBMBg85K5ETS943I
+         dwTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798308936; x=1798913736;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cx30eMupBbRR9qK7ZYurWJY2MMk+58USsxy+yI8ab18=;
+        b=Fwi9IFXAGy7yU2tpaBQDI4RouPIHDyx95ZxXAYNoOOLvaiTfJGtT4yg5dVIJxHLwnK
+         cNwnxkj8p/tiYYCu0ZwDKlDIr8v+VgRrKWm4UlyO90XYbhjHDENOMLdJKBpw9Zp64JFE
+         pwFk1BWb5+bcrvj7nSicZ/mpJfXUxv9qPSEdi3ktZGLRndODdHNK6iULE49+nvyFlXsv
+         PmfvNOQpEb0H4hcLudhLYF5KnrsgyzD9Uf3yEumL79pwSXdQC9Wv4hObtqDhwMlm+jD6
+         6iPC9ON/OoS/vUhGFbASNNfrZAK4Pf18mmuiaL2uKLQMJ+clDqAQ0n2UZoKAAaY7TUQ6
+         0ZkQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhfxLTKnWe1zIC+BWyGS56JU9smvn6T9qfDgtLa9l9WyMawaQcS0ESvZ3rdd+lS1AcBPmxpsHBiTTXsFk=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFkhDXxdWab83Qub+KjCO7Gcev4oyKbzmNl4kuVW17/p0DWK2Fm
+	Odci/6wA4hR/U2VAviXDh4yRxV1TeqdM6FD460Vl7CITAG/neVG5DRKJYPUS1x4RbBM=
+X-Gm-Gg: AZFdTZd/vWsVTEzwMpKwFLuxhIUGVgyqyxQUMG6iirZfxpsPJy/IvzPHm7zMPjAxzny
+	3I65RDXhgMHmi62bzu6sfop+xoFQ9TdbLPmBd6RTQcJhZjkAwefxFHQsRzfBhay1eZXei8Xhgyf
+	S0BDExDNL2Sxo44nbNwzgNFzotOQ2p3b+7Oev3lbRiwVeUAp9KSeEL+WT2IQpcr1cDVayRiWuBp
+	LrZLGZAPZVv/joMnBUm7VOuiApUz6pm2DQSC5aiB6/6FPZC0lHGNuqKf+mop8n3tvA1jj/EbzaX
+	aFrO3MyciZ/DBjjf89154RJMS1HSwsja3QXZ2zdW/xmXb5P5g+28QlrZ2LcllDesH61NOEu7oH5
+	fQiB5vf3DPIaKl8KhwysPsqRbLw9yt2CmiCX4mzgPSFBTaDpyw+DYp7bNLNBoDEXXGYTC5tlv9g
+	o/u+MG/0KCBl+Ebd6UWDScKxwUwExEYq2M2ahf8xuIKFnxPdOinWdgaEpY/S1srR9/6cXOrEdWC
+	6OWxYHxPOMmJK5BaKliFXVI1mkGsC9ekoXMmaXCJffyh9JUE+gEakeGz1f39CPQHgFi5DhnRvOe
+	bVH3K/FO3I7lpNzQTqCs0NmsC5vSUdOAJmXyPB8bhymKxXJskyd/snyaf08A1wwaC3IjIiEYAwt
+	jH1jvOOdWEHwh6NhfTBHcxnQMIlM=
+X-Received: by 2002:a05:6214:1313:b0:924:2a70:67ee with SMTP id 6a1803df08f44-9249fba24acmr283406506d6.4.1798308935883;
+        Sat, 26 Dec 2026 10:15:35 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm182859896d6.9.2026.12.26.10.15.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 10:15:35 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -94,170 +88,121 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: stgEt-E_RTQrOhJs71o9PsadnkQ4t0zm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAwNyBTYWx0ZWRfX4lDwcqp3vbT8
- 3u/YalOk5dchOKat0O8vBDVsgWpBlLVWhpMknPFPtVEpRBt6agJ20R6fWpVwRGUAWSB4lj70y5c
- D4Vol3dmXVtTSalcwk9Uuhl3Pze90yg=
-X-Proofpoint-ORIG-GUID: 8rG0KZaEVPT27mETDRV7h_-0Nb2aRGcu
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2f267b cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=DrYFBpLpyepU0ZEhJSUA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAwNyBTYWx0ZWRfX9FWJW543rCog
- LwF+6TbC0oD8g983iYGo5QbPviDAY21ZFJ9sFdL/fsyiWkN5oE3nDCyj3PCIK1V6whEXaXrmkaa
- +Od/eEvbdSLoQ+QZRJ0FJdu5M1CSRog7gYAppOEUN0T4ysl6jEN2TIHnuCJdFIgYpwse/bNTTtD
- 9i9i1Mn4O1t6/4/gCK1J5rD9YHbWCHbJFyiZSt8I03ycEkobIkAVO/xwXsguvJe8PbQMgb0lSi5
- n3FCNQ47M0AtioWJ1nPemUbqp1/uDF0iLZDP2DtxlcInVmpBrQnPyxdzdS9BAQZC38NgEV0wEYg
- /3UgM6WXdD4a2Wr631nHIwnQMEQ9NXw7XeI1C1Nf2m3RDS5fJIo8vK/Awve2iKUKmCFjIwo8qhA
- anpLHA6RCt4D/iGfKQxN7PgdFRpmiHvPBbyU357o0MHZEVnsQaAR0hAQtVFjJ6RSJiz/gdK2llL
- KlmQl+VF7/0C9eCNslA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_07,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260007
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Balbir Singh <balbirs@nvidia.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261218231526.5459155a94b128dded4e8c41@linux-foundation.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+ <62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
+ <20261217140256.cb28653c1a4c99cea3d8c4d6@linux-foundation.org>
+ <033ee89b-1074-4624-8846-062c53cc3b79@nvidia.com>
+ <20261218231526.5459155a94b128dded4e8c41@linux-foundation.org>
+Date: Sat, 26 Dec 2026 13:15:34 -0500
+Message-Id: <179830893406.3888756.13679870711263894236.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When CPUs are added through DLPAR while the system is running in a
-lower SMT mode, only the threads permitted by the current SMT mode
-are brought online. The remaining threads become present but stay
-offline.
+On 2026-12-18 23:15 -0800, Andrew Morton wrote:
+> On Fri, 18 Dec 2026 09:15:10 +1100 Balbir Singh <balbirs@nvidia.com> wrote:
+> 
+> > On 12/18/26 9:02 AM, Andrew Morton wrote:
+> > > On Fri, 18 Dec 2026 08:54:29 +1100 Balbir Singh <balbirs@nvidia.com> wrote:
+> > > 
+> > >>> Performance: no change beyond noise (within about 3%) in 24 of the 25
+> > >>> measurements.  GUP-fast over a packet ring, whose folios have no
+> > >>> mapping and so hit the check added by [11/28], took about 405 us per
+> > >>> 512 pages with the series against 190 or 370 us without (bimodal
+> > >>> without it, cause unknown).
+> > > 
+> > > This slowdown was bogus btw.  CPU frequency changes messed with the test.
+> > > 
+> > >>
+> > >> Andrew,
+> > >>
+> > >> Thanks! I am wondering if it is worth converting any of your lib/test_hmm
+> > >> changes and other tests into a permanent fixture, do we need a new security test
+> > >> suite for mm or should we get a new updated skill?
+> > > 
+> > > Sorry, I'm just not understanding what you're proposing here :(
+> > 
+> > Just trying to see what it would take to reproduce your results and it can be
+> > automated via an AI skill? I assume that the test bot wrote new tests to check
+> > for security issues?
+> 
+> Ah.
+> 
+> There aren't fixed security tests as such.  All the testing is planned
+> on the fly on a per-patchset basis according to a broad set of rules
+> I've given it.
+> 
+> For each patch it reads the diff, the code around it and the list
+> discussion, then writes its own tests: reproduce the claimed bug on the
+> unpatched kernel, adversarial tests on the patched one, find race
+> windows in the source and widen them with delays, inject faults into
+> every changed error path, and A/B performance runs.  The security
+> problems fall out of that.
+> 
 
-Since NUMA node assignment currently happens during CPU online,
-these offline threads do not receive a CPU-to-node mapping. Raising
-the SMT mode later fails to online them.
+fwiw re: race conditions
 
-Determine the processor's NUMA node using VPHN and the first hardware
-thread ID from its interrupt-server property, falling back to the
-device-tree association when necessary.
+I would explicitly say to use kprobes where reasonable to hold windows
+open until you the trigger condition is met.  This makes 99% of race
+condition patches I've been testing deterministic.
 
-Assign the resulting NUMA node to every newly present CPU before
-applying the SMT restrictions. Use assigned_node to preserve the
-existing CPU-ID allocation behavior when logical CPU IDs are reused
-from another node.
+It's basically as-if a VM were hit by an IPI at an inopportune time
+to cause a VM-exit.
 
-The NUMA association determined during processor addition is used
-for all threads, including those that remain offline. There is no
-need to query VPHN again when individual threads are subsequently
-brought online. If the kernel needs to track later changes to the
-NUMA association, these can be handled through the existing topology
-update mechanisms.
+This will save you an extraordinary amount of cycles and tokens.
 
-Avoid accessing the interrupt-server property when it contains no
-complete thread entries. Preserve the existing no-op behavior rather
-than returning an error, since the processor-add error path does not
-safely handle such failures.
+This kind of technique / skill is not particularly useful for
+bug-hunting because it requires you to already know where to inject
+the race and how to trigger it - but it's great for validations.
 
-Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>
-Fixes: d1099e2276df ("powerpc/pseries: Honour current SMT state when DLPAR onlining CPUs")
-Reported-by: Samir Mulani <samir@linux.ibm.com>
-Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
----
- arch/powerpc/mm/numa.c                       |  8 +------
- arch/powerpc/platforms/pseries/hotplug-cpu.c | 22 +++++++++++---------
- 2 files changed, 13 insertions(+), 17 deletions(-)
-
-diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
-index 4e9010bc92f1..b69ad3cdd091 100644
---- a/arch/powerpc/mm/numa.c
-+++ b/arch/powerpc/mm/numa.c
-@@ -1428,13 +1428,7 @@ static int topology_inited;
- 
- int find_hwid_nid(int hwid)
- {
--	int new_nid = vphn_get_nid(hwid, true);
--
--	if (new_nid < 0 || !node_possible(new_nid))
--		new_nid = first_online_node;
--
--	pr_debug("%s:%d hwid %d nid %d\n", __func__, __LINE__, hwid, new_nid);
--	return new_nid;
-+	return vphn_get_nid(hwid, true);
- }
- 
- static int topology_update_init(void)
-diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-index a0f41e34d75e..0887ee536c0e 100644
---- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
-+++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-@@ -223,17 +223,23 @@ static int pseries_add_processor(struct device_node *np)
- 		return 0;
- 
- 	nthreads = len / sizeof(u32);
-+	if (!nthreads)
-+		return 0;
- 
- 	if (!alloc_cpumask_var(&cpu_mask, GFP_KERNEL))
- 		return -ENOMEM;
- 
-+	node = find_hwid_nid(be32_to_cpu(intserv[0]));
-+
- 	/*
- 	 * Fetch from the DT nodes read by dlpar_configure_connector() the NUMA
- 	 * node id the added CPU belongs to.
- 	 */
--	node = of_node_to_nid(np);
--	if (node < 0 || !node_possible(node))
--		node = first_online_node;
-+	if (node < 0 || !node_possible(node)) {
-+		node = of_node_to_nid(np);
-+		if (node < 0 || !node_possible(node))
-+			node = first_online_node;
-+	}
- 
- 	BUG_ON(node == NUMA_NO_NODE);
- 	assigned_node = node;
-@@ -257,8 +263,9 @@ static int pseries_add_processor(struct device_node *np)
- 
- 	for_each_cpu(cpu, cpu_mask) {
- 		BUG_ON(cpu_present(cpu));
--		set_cpu_present(cpu, true);
- 		set_hard_smp_processor_id(cpu, be32_to_cpu(*intserv++));
-+		set_cpu_numa_node(cpu, assigned_node);
-+		set_cpu_present(cpu, true);
- 	}
- 
- 	/* Record the newly used CPU ids for the associate node. */
-@@ -384,7 +391,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
- static int dlpar_online_cpu(struct device_node *dn)
- {
- 	int rc = 0;
--	unsigned int cpu, nid;
-+	unsigned int cpu;
- 	int len, nthreads, i;
- 	const __be32 *intserv;
- 	u32 thread;
-@@ -394,10 +401,6 @@ static int dlpar_online_cpu(struct device_node *dn)
- 		return -EINVAL;
- 
- 	nthreads = len / sizeof(u32);
--	if (!nthreads)
--		return -EINVAL;
--
--	nid = find_hwid_nid(be32_to_cpu(intserv[0]));
- 
- 	cpu_maps_update_begin();
- 	for (i = 0; i < nthreads; i++) {
-@@ -414,7 +417,6 @@ static int dlpar_online_cpu(struct device_node *dn)
- 			}
- 
- 			cpu_maps_update_done();
--			set_cpu_numa_node(cpu, nid);
- 			rc = device_online(get_cpu_device(cpu));
- 			if (rc) {
- 				dlpar_offline_cpu(dn);
 -- 
-2.52.0
-
+Gregory Price (Meta) <gourry@gourry.net>
 
