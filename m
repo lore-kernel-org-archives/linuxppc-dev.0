@@ -2,68 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000EC606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 26 Dec 2026 02:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3FB606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 26 Dec 2026 02:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=p/YkqjIL
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=keDaNMZt
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jx63q59VLz30VV;
-	Sat, 26 Dec 2026 13:28:55 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798252135;
-	cv=none; b=dDcBuiX3Zw/X7sCW22MgEJno83uQLo7g9yl8ij6YqScf0IMQxrsZ4Te3pG/NXsv7vBiZpPSkKyzfA/Ffl+f9G8Tx7EKdbc4+PZauRfLCVa3BUcqJUrst9jlhQmGDrsAJqvr7jkHvn0VgsjXtT2s2Mla9nu6szJ95SHVV71P6oavd3nXJLD1kfk4LY0Mc3ne6iyd/vzPLd9//OHSXfqOmf7obKZnLQHRF3B6xEubvnoUa2dFqdbuVRnh9+rSdV0RIW/HRowXoANvwUEKS2B8MUTAK/PLSDL6XekddAQCA1b47onHOg6AV0VAiqY+EspeY2VpJaoS/BWK0rd0DU7n2sQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jx63y61Z6z30VV;
+	Sat, 26 Dec 2026 13:29:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798252142;
+	cv=none; b=Pk2FEeHOM/O4UR/KHYRKuYJpXXQWGpbly3W4b8UQWEDAMXXqRkTLsIQxpHf/GSYqHE2nWzQlsoXDjTOPiS1Ohp4ci9ksUyHKeGD3v4G4yDqq4X+gCpk9GfHA6AZBYpgqC1RUI8IglZ5mrgpDfDXzYc8uv7UkUw1JY8CfOOxx6/wwWsI7n5pAh1y80R24QwVJr4d0GrzMEatBjsaXkBS2mOfD37g8SYZLshpDledxLJtWZ2raKxdFOEbXdz4FXvdSH4Yvikgv4PuDrHgmAQOcM/f2tpBJyuV1c/1ZfxGZk1glt6Zz2h+Dwo+QQVL/oX1fSakgrHW6XdPFt+sDiJyfBA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798252135; c=relaxed/relaxed;
-	bh=WtYzllHt3myxyymrDhJcP77XQBDJrUEKS7j5Ghyoz6s=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=C+z2FtbhzaZBvli/gSRVF3n2DHUQSNO5dr7v8y9uU6jVqFji7fyMc4AkEWo3lhF68EU20qY/gpkiA7MhujEDsq9+aAM2D+n2Wr/XTZ6WZMXLra4wsrF2Jw3nIj2KDSmnEwmlt/lwZzdZ3xeJSTnHibU+W7V4ZxfkuoyWUKZhEi2aSkKccOXeA+jUZh5FpVtTO7KX9CTNVNctuCObfud4sTWp2cCIBTwBtYKoz5mtEZr+J7MUzF4e6OwnHlUuzwTrYhOC1DOxldEQsXltR1/uDF5yCF29co3SXpIqzyAlfpTN2x9e4JG3SS8pB3YO0sPoTaXAk/yI2njj0m1RSw2uUQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=p/YkqjIL; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	t=1798252142; c=relaxed/relaxed;
+	bh=Lwc5MpMlpaSy0LFsPj0iSxsu8By2wK3uXpBlJmNqQeY=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=QGoN+zI6SEbiuOjkJ5AlCOcAmg4pr2jvayYa0t/g9qzBN2qKiUbsUZIURMcrl9MwJEh3ex2jfqczdmdh+1TDgh8uJd8xH/8WhscOcsypCcQ//SQCSV1856/mFPD899WIwVBMHz8e5vH8VqS/eIviivxy5XCPcn5I9NDghPn9+bjYQBTPzqWzu58hNEwLTBd+zdcsxGqA0eFIyynGuMFmjVvzmyzY1Fg1dbg3pWe3vJW+6vVyy3+VeiHjJZtiihE619fOP4tHeCH7QvFSeVvTzgu3Z3luyOl7GMYb9CWW+Q6b3eup/VduI2RgwCd/AV00c8N/NyaLlKF3VUKfXWxo2Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=keDaNMZt; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=p/YkqjIL;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=keDaNMZt;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jx63p5Np5z30VQ
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 26 Dec 2026 13:28:54 +1100 (AEDT)
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ00cpX2318210;
-	Sat, 26 Dec 2026 02:28:46 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jx63y0pmBz30VQ
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 26 Dec 2026 13:29:01 +1100 (AEDT)
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ00F7R2349645;
+	Sat, 26 Dec 2026 02:28:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=WtYzllHt3myxyymrDhJcP77XQBDJrUEKS7j5Ghyoz
-	6s=; b=p/YkqjILCZLhYVMx3b5DnumeRnL2c4nsTBa7zcGuPZ+OGKrVXOL6OVA2Z
-	X5EcIy9OHeu3yOO0pdTHmkYT6Pi5Bm430B9RYgfA58l8Fa7a5/FBMAPEzbLYgrgJ
-	R6MiD1cmD5w56Sbg5u5lRa+jaytjLRrr/LBrpa0x3b+pKQND7jKWwutKoYHVUAjv
-	UdCbdCDD9TqomX1DDIaA4k8mxXLqGzlzW7cTetPVK9SuEzfddTWUyfcDYCcRIWKh
-	z7yx+VdcFIjuLHj+uK3UTqvNFuUjZtFQDHlvO9+zLPHAFFLwcXiAPi+DxY4sdH2T
-	z5wesV4H7mDFkVpoYgd+MXC8GCyRg==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeeg06ra-1
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=Lwc5MpMlpaSy0LFsP
+	j0iSxsu8By2wK3uXpBlJmNqQeY=; b=keDaNMZtqZknZpVmEdtAOUd/gIgqpx09g
+	F57x4jc6drB8w1m49r76xLsKxCxbc53i1jbFVT+6AY3rd20AlsgF4vSYbSRM2vS4
+	9uRnPkcbvMNmZw1IRo16b337u/8RGvwH72GHOt0Ifirt0Wt7uFEidQUKidqUlifq
+	bfvYqjxXxO/Ik4QHRX5PxPIR7K6QkAOMGZCB8IL3kokIEJarLVUfLnga4rW3vlWm
+	hkFFghZWxa1b94sEAwEoZj5udYq/Smncuf7zTjvQqEWuvyRcQacMGsCsbeDgEswI
+	e3cjO7Y8s1fz40w46gYRGMhQyP9grhmUImRpW/P8YX4Pp6XkN/nmw==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkuaaf-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 02:28:45 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPNo2dc1730813;
-	Sat, 26 Dec 2026 02:28:45 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jsdsquj1e-1
+	Sat, 26 Dec 2026 02:28:51 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPNnPsU2961231;
+	Sat, 26 Dec 2026 02:28:51 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4js4r5n4n4-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 02:28:45 +0000 (GMT)
+	Sat, 26 Dec 2026 02:28:51 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BQ2Si2t23790126
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BQ2Soph34865684
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sat, 26 Dec 2026 02:28:44 GMT
+	Sat, 26 Dec 2026 02:28:50 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3884558052;
-	Sat, 26 Dec 2026 02:28:44 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D84A45805E;
+	Sat, 26 Dec 2026 02:28:49 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2C84258056;
-	Sat, 26 Dec 2026 02:28:39 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4869B58052;
+	Sat, 26 Dec 2026 02:28:45 +0000 (GMT)
 Received: from sapthagiri.in.ibm.com (unknown [9.111.50.205])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sat, 26 Dec 2026 02:28:38 +0000 (GMT)
+	Sat, 26 Dec 2026 02:28:44 +0000 (GMT)
 From: Srikar Dronamraju <srikar@linux.ibm.com>
 To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
         Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -74,10 +75,12 @@ To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
         Shrikanth Hegde <sshegde@linux.ibm.com>
 Cc: Srikar Dronamraju <srikar@linux.ibm.com>, Nysal Jan <nysal@linux.ibm.com>,
         Haren Myneni <haren@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>
-Subject: [PATCH v4 0/5] powerpc/pseries: Fix CPU NUMA mappings during DLPAR
-Date: Sat, 26 Dec 2026 07:58:15 +0530
-Message-ID: <20261226022815.250406-7-srikar@linux.ibm.com>
+Subject: [PATCH v4 1/5] powerpc/numa: Use vphn_get_nid() in find_and_update_cpu_nid()
+Date: Sat, 26 Dec 2026 07:58:16 +0530
+Message-ID: <20261226022815.250406-8-srikar@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261226022815.250406-7-srikar@linux.ibm.com>
+References: <20261226022815.250406-7-srikar@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -94,113 +97,74 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2f265e cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+X-Proofpoint-GUID: 7pfkj5WpiFxtjUwik26HLyK2hGYBtL3x
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAwNyBTYWx0ZWRfXy9bCZmmvzKGy
+ rFtmUaztDpWvA6gn6tIMenSpFZE7vEkMWUZOmRRAAMWHA5YBEszwWQbJGD7+hVMBck+EkKLcl5e
+ UFqIjV1o/8s2jXlL34+8GHo8NyTkn+U=
+X-Proofpoint-ORIG-GUID: Fs26UaHwy-m8KOMN9_-dyvUEd8YvW71o
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2f2664 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=QLDAUNwiwVqcbF3jM6sA:9
-X-Proofpoint-ORIG-GUID: Tn5C48DZXbygoCXCjGJYMqSVllmhRWkb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAwNyBTYWx0ZWRfX8+1aJ7opyJdj
- HsWVe05bJJbSbaQPNn8CpNchcaYPObnEaLQ8DfDQRNPncqF6gTfX+gTeN8GoNRnGJgDSCETTIdz
- hmttat47F0Jhzfkio/9Ca0YDAwaeM2ndqAGvNwi1wOiKKD5YkyhbylW2+4y89xJqN/WmZelpcvM
- VZDMjuvl3vNSQCxg/xrUml39i3395hZiUAiQ64vAxO1ISQNmGJTwgAPbQpuSjc4htu8RecycaMK
- GPBKDsSdZ+4qNhNmWn99MxkIi+RqhmaQXvTd78/Zpn4/6S7wZLbKKnugaXvCowmwILz4Y7eWXKg
- rknaBqgZIKPfTkkzgcZbAtMELh5mJ7yqjEmsvp0A6s2bkdPY4FskGGqOMVYD+88rgjvsgw9+N8D
- 0LqMCR0RZ97anFWUUDFhPX1hJjPKJPP+8vjcshnBoSa1w5X2ILfkxfvkYmDMfybFDEA2b7QACfr
- rz8EM7IGen236fu0AiQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAwNyBTYWx0ZWRfX5TXAbPdS1DnM
- /xhMeuSuIsiykPJ66gsJIKpPLGB6/Zynl9zCVFLLQU5NsfQyYZnvf0erUA9QBb8ieHc2hDNVVvf
- AHVJefXkUOWFtK3opQME4jsm4QKCXJg=
-X-Proofpoint-GUID: 4zJRemdM-vxdKeD9el1AFolaQC_9ECuo
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=9whf7uUD2HCpeIwX8hUA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAwNyBTYWx0ZWRfX7aoxbVPomgLZ
+ EMS0AgAvAFJKDTUf0csQMgngtxfWZuBxPGER2RWDjV9Ovdqy3LCLSApg6cZEPfApCD4mHN2vmk6
+ /V2r1hK7lGEVVWe0doo7L8CHaEycvOI+GhhKMoyeFrwt9a5yvRsgxpum8uFrWuenZgIQ6KwufSa
+ FZnDHCt7CK0Y9F+DGpCx701mgcVUebD4KYb/tGJ2Qpl9Nl3e7eIRdihJvEm/UDc1ZmLZOFz32VD
+ B8r7lq7qMhoUWwVazwoxc6tevSRQiaG8HYGqIq9gWpYQ4rr1tKTsJbQsZI/hMuwzAE0dVLA8iog
+ ICZ5PT0+nB/eNS3yP60AC39OupG327vfw64KHA72iDEXNLLm2XBTZZPLJJNFAHt5Y4X08rBal+o
+ gdl5HPxLKE0mG+QIY0HATQf8mjtdAKd8BAZoiHgHNd1sU+yBoMGyG5c3OS7OksWEDpv04FJQfgo
+ w9FpzN3pDgjL7r18lFw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_07,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260007
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When CPUs are added through DLPAR while the system is running in a
-lower SMT mode, only the threads allowed by the current SMT mode are
-brought online. The remaining threads are made present but kept
-offline.
+find_and_update_cpu_nid() currently retrieves the CPU's associativity
+using vphn_get_associativity() and converts it to a NUMA node using
+associativity_to_nid().
 
-Currently, the CPU-to-node mapping is established when a CPU is
-brought online. Consequently, the offline threads do not get their
-NUMA node assigned. Increasing the SMT mode later fails to online
-these threads because their CPU-to-node mapping is missing.
+Use the existing vphn_get_nid() helper to perform this lookup and
+conversion, avoiding duplication of the VPHN lookup logic.
 
-Fix this by establishing CPU-to-node mappings when CPUs are made
-present, before applying the current SMT restrictions.
+This also prepares the helper for subsequent changes that separate
+NUMA node determination from assignment.
 
-On pseries, VPHN provides the NUMA association for the processor.
-Use the hardware thread ID from the interrupt-server property to
-determine the NUMA node during processor addition. This avoids
-relying solely on device-tree NUMA information and allows the node
-association to be established for all threads, including those that
-remain offline.
+Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+---
+ arch/powerpc/mm/numa.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-Refactor the existing NUMA lookup helpers to separate node
-determination from assignment and allow lookups using hardware
-thread IDs. This also avoids repeated VPHN queries when onlining
-threads belonging to the same processor.
-
-The series consists of:
-
-  1. Reuse vphn_get_nid() in the existing NUMA lookup helper.
-  2. Separate NUMA node determination from assignment.
-  3. Allow VPHN lookups using hardware thread IDs.
-  4. Avoid repeated VPHN lookups during DLPAR CPU online.
-  5. Establish CPU-to-node mappings during processor addition.
-
-The existing DLPAR CPU online path already updates cpu_to_node()
-before calling device_online(), without explicitly updating CPU/node
-sysfs links. This series preserves that behavior and does not change
-the handling of those links.
-
-Changes since v3:
-- Avoid accessing the first interrupt-server ID when the property
-  contains no complete entries.
-- Preserve the existing no-op behavior for nodes without usable
-  interrupt-server information.
-
-Changes since v2:
-- Preserve VPHN-based NUMA node determination instead of removing
-  find_and_update_cpu_nid() outright.
-- Refactor the NUMA lookup helpers to support hardware thread IDs.
-- Determine the NUMA node once per processor rather than separately
-  for each thread during DLPAR CPU online.
-- Assign CPU-to-node mappings when CPUs are made present.
-- Use assigned_node to handle logical CPU IDs allocated from another
-  node.
-- Do not reset CPU-to-node mappings to NUMA_NO_NODE during removal.
-- Drop the unrelated CPU lookup optimization from the series.
-
-v3: https://lore.kernel.org/all/20261225072818.125821-7-srikar@linux.ibm.com
-v2: https://lkml.kernel.org/r/20261218053844.698175-4-srikar@linux.ibm.com
-v1: https://lkml.kernel.org/r/20261012155549.557256-2-srikar@linux.ibm.com
-
-Srikar Dronamraju (5):
-  powerpc/numa: Use vphn_get_nid() in find_and_update_cpu_nid()
-  powerpc/numa: Separate NUMA node lookup from assignment
-  powerpc/numa: Support hardware IDs in VPHN lookups
-  powerpc/pseries: Avoid repeated VPHN lookups during DLPAR CPU online
-  powerpc/pseries: Assign NUMA nodes when CPUs become present
-
- arch/powerpc/include/asm/topology.h          |  4 +-
- arch/powerpc/mm/numa.c                       | 49 +++++++-------------
- arch/powerpc/platforms/pseries/hotplug-cpu.c | 16 +++++--
- 3 files changed, 31 insertions(+), 38 deletions(-)
-
-
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
+index 489f9cbc0b76..81345107f386 100644
+--- a/arch/powerpc/mm/numa.c
++++ b/arch/powerpc/mm/numa.c
+@@ -1424,15 +1424,7 @@ static int topology_inited;
+ 
+ void find_and_update_cpu_nid(int cpu)
+ {
+-	__be32 associativity[VPHN_ASSOC_BUFSIZE] = {0};
+-	int new_nid;
+-
+-	/* Use associativity from first thread for all siblings */
+-	if (vphn_get_associativity(cpu, associativity))
+-		return;
+-
+-	/* Do not have previous associativity, so find it now. */
+-	new_nid = associativity_to_nid(associativity);
++	int new_nid = vphn_get_nid(cpu);
+ 
+ 	if (new_nid < 0 || !node_possible(new_nid))
+ 		new_nid = first_online_node;
 -- 
 2.52.0
 
