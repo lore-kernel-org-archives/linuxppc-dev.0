@@ -2,69 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE40606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sat, 26 Dec 2026 01:43:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9826C606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Sat, 26 Dec 2026 01:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hCHjOCPF
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EtRoYN5G
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jx52x3ghmz30TY;
-	Sat, 26 Dec 2026 12:43:05 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jx5344MCBz30WF;
+	Sat, 26 Dec 2026 12:43:12 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798249385;
-	cv=none; b=RelMDfT6ZN9smYF83/B7X9dXvQvRVHyujP/nIrE5dvP+7B3X6M1TDo+f4tHWZ06rWwwUHNhi8sLEFQHOG9MDlHRu2UogxRVO2IXa3wr2Sz90OWpOQl4uDJc0PdmetS8X18uK+J+hR5XdjCxm9nKPJt9B7eYCaKwQDBbVG3dWWKmo42WxIQ4CJN5kNcxGj03WBBdNS8MrV7vG3bfg/xNeO/7rWvmsieWmUYkn/IjatXqgFaEV9xi4rLL/5Yev8etM76a5gXvd8CiWnqmUnCftWOOjRIy11F4eV75z9GPpaLD0xx0yTK6svfmFYzurqsJN2FplDLJn6MlboTdltTNX1Q==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798249392;
+	cv=none; b=AXjm8yD51lBsPu6e1UPPj8j3jL+XJ/80xfDCYvQH+sFV9RJjM5BGHyXBq75mcgzF7DCeh1S3pVtDr/9rAr9atMnstKWufJ/cr5UjgU3QmDoLJx2kUnwuoxBYmG0tZM42MXagm4DLlv3hGNxTnjZf44kgY5soGj0NNSKy7kUA66vwgE6Q8EJgL9UBTrvU+dOlAcj3Sp+xIfx8NLm5GBvm3MLTG1v5H2TzyMPzAa7nmWNu/EpMRwfLJjxwqgKs/jfx2wXvxUsrQ5oVDtH5YR7bA3wrmwVsMUQO0Jwsyd+H3GfiM38WFufrnyWZ7YHCe0ZPDVMUag9GTpPevT0qFepatg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798249385; c=relaxed/relaxed;
-	bh=nvxxAG57o2bhHfh7A7KMj0SfJvJr9Cbi4jqgo+Q0cj8=;
+	t=1798249392; c=relaxed/relaxed;
+	bh=+AeEGauspHWAJDW7H1PIF/wpZ66MKXPJkgzSnO+/wT0=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=KJ4MHD1T7Dwbupqs5zHeLiX75IJQfi1k91Jny2xOpjILeUHlZxhrgW58k7gbl7NofbWrGB/x7NYVYxTJmtBLUDRmGaQH5uIu/VyunzxnDle5WG0mafYnx23h51wcKcFcftSjW7DBCVSk1Qd5q4Bd5JgHMTyjAULD8HwQaX7FVW/Rbu8FRRJW9AIm6D4LLwTQ4iDCfL1bQyLLfNmuLJo7IIULPw5l9S7W30qVDo3e/aXgR1ZMCSqcsqJnKGqLLDX2biW8Rc9vgVzTxlxz/glMtVMQb2+hhifG7Pd1Rbh0NY0jk6+aONRgn8vZD+il6sHaYg227Hyv5T5FdRotwJ1gNw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hCHjOCPF; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+	 MIME-Version; b=lAnShLR9LxspnJt3snuET9rvJDkQHEkmOUyuOAIcWMyGLfoAbhxax4+Kbg9FGmvA1BNGPJFUmKBZRjzxFTSkK8PFv29xfo30TSyFZvZIbq7HD7KTWEvXjFX6J/2bU+j3PVZaAe+LiBNS3oWm7VtJ+ScCPaZfB8OGtZPCBLCTWW5r3y/zmKWVShDiW8LJd2x1P4Efe71vCvK8taf2iBFhiItcj2C33At4BOE54A187DRDo4UQnhnvGS/fUaCXj2GO0S9BktUn/4RX2/RggB5lVWRblMuIS/6mU2xgmfmhVZjUUEDFlq4zaQ03nLmcFmnY6Wxwq7ZG2rBt+X79jJmRnw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EtRoYN5G; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hCHjOCPF;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EtRoYN5G;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=srikar@linux.ibm.com; receiver=lists.ozlabs.org)
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jx52w41xKz30MY
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 26 Dec 2026 12:43:04 +1100 (AEDT)
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ0O8eW2424898;
-	Sat, 26 Dec 2026 01:42:45 GMT
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jx5335b4qz30Vn
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 26 Dec 2026 12:43:11 +1100 (AEDT)
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ00QMn2349871;
+	Sat, 26 Dec 2026 01:42:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=nvxxAG57o2bhHfh7A
-	7KMj0SfJvJr9Cbi4jqgo+Q0cj8=; b=hCHjOCPFc/UIzlrW3nRVKEzlVnlFgHyOp
-	wMPv451hgn2tyKDhktdJ4fVYI2BWZ5wDCu1D1jSmLTHZbKuehTlGEdHneBg/DONh
-	+whgzNC8VMzAS9O9Srlg0Ez87+au5RnNATWFH2lxR3ayJ+95IH5aGi6XkdLXCr0e
-	hYTs9vKejzYW08v9sj4SrKYSmYr7sXFQg1iUwUlC4lq/Q6WRYrXW9JbMXQ4KfzJP
-	teY2IkHwGjAHwETfb/v084mGmJWyGbtbHh1I26UzoGz6G4FuqK23ZTfex1e3dKNx
-	1Wjg5ajgsX0i53V8lpwXLLyDmCDem2VoRBf/Pn1iNDvPA7y6bbb7Q==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30hg4rf-1
+	:mime-version:references:subject:to; s=pp1; bh=+AeEGauspHWAJDW7H
+	1PIF/wpZ66MKXPJkgzSnO+/wT0=; b=EtRoYN5GSU8oi+H5CA8sIlT/L/JSd0zyW
+	6Z6a0lxHIMEtARYy6FUz9rMh06Y6nUP1J51cFZYR+3PoRvYJBLiUPJeuevs0IeDE
+	AUsEyQD/tj9957OhyOximCoZCHbFhSxSz31VvsrnwJEz6SMebIgD0hJvc6BLa4i7
+	fvV8GC6hxGtvZl5MPTDIeGVctQxjPBl/Dw+P0G1qZnWFvPD5lpsIvGMNABekCSgR
+	zD6y4Is+gW6iqgtX2eATpF/F3LtbUld04rO8e+6g8dvv9NHFgdVkEpqWEmsE4MJQ
+	+20AWirK+5bLklnJZPpsgWMLUTYV8NwCgCNE/d8qLfkNf1Bn/g0Zg==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmku83p-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 01:42:44 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPNnRI32961255;
-	Sat, 26 Dec 2026 01:42:44 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4js4r5n1vv-1
+	Sat, 26 Dec 2026 01:42:52 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPNnMaq1730189;
+	Sat, 26 Dec 2026 01:42:51 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jsdsquf8r-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 01:42:44 +0000 (GMT)
+	Sat, 26 Dec 2026 01:42:51 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BQ1ggbk61473268
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BQ1goOA32178752
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sat, 26 Dec 2026 01:42:42 GMT
+	Sat, 26 Dec 2026 01:42:51 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BEEA75806C;
-	Sat, 26 Dec 2026 01:42:42 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 7D1BE5806E;
+	Sat, 26 Dec 2026 01:42:50 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 501B258068;
-	Sat, 26 Dec 2026 01:42:36 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 0B9A75806C;
+	Sat, 26 Dec 2026 01:42:44 +0000 (GMT)
 Received: from sapthagiri.in.ibm.com (unknown [9.111.50.205])
 	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Sat, 26 Dec 2026 01:42:35 +0000 (GMT)
+	Sat, 26 Dec 2026 01:42:43 +0000 (GMT)
 From: Srikar Dronamraju <srikar@linux.ibm.com>
 To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
         Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -72,17 +72,17 @@ To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
         Nicholas Piggin <npiggin@gmail.com>,
         "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
         "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Hari Bathini <hbathini@linux.ibm.com>,
+        Sourabh Jain <sourabhjain@linux.ibm.com>
 Cc: Anushree Mathur <anushree.mathur@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
         Shivang Upadhyay <shivangu@linux.ibm.com>,
         Jinjie Ruan <ruanjinjie@huawei.com>,
-        Srikar Dronamraju <srikar@linux.ibm.com>,
-        Hari Bathini <hbathini@linux.ibm.com>, kexec@lists.infradead.org,
+        Srikar Dronamraju <srikar@linux.ibm.com>, kexec@lists.infradead.org,
         Samir M <samir@linux.ibm.com>
-Subject: [PATCH v5 4/5] powerpc/crash: Remove obsolete update_crash_fdt()
-Date: Sat, 26 Dec 2026 07:11:03 +0530
-Message-ID: <20261226014100.240260-11-srikar@linux.ibm.com>
+Subject: [PATCH v5 5/5] powerpc/kexec: Avoid reversing /cpus nodes in update_cpus_node()
+Date: Sat, 26 Dec 2026 07:11:04 +0530
+Message-ID: <20261226014100.240260-12-srikar@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261226014100.240260-7-srikar@linux.ibm.com>
 References: <20261226014100.240260-7-srikar@linux.ibm.com>
@@ -102,29 +102,29 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAwNSBTYWx0ZWRfX4+gffmsyjsEN
- 3MChnaya2JCaJ2Orf71mrbAn8X6w+yiSCJxkBYKIvYxhEqvtrcTevppMtHcADIm99vjwD1T+Etm
- XnFQvTUjHvrqJOVSFW0uo3JYC1rIUhQ=
-X-Proofpoint-GUID: 5dGVZfePhqX5BX4D9K-ZchdSSe48DMKF
-X-Proofpoint-ORIG-GUID: AP83R5At0I5HtyGV6-yFuVPBjXvDeOJX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAwNSBTYWx0ZWRfX3k6GhFv5FpQh
- HEV3nWBNyIBySW+EOz2Ovu3FiiVlQLmdbPzOy9rNGl3PUxwKh0wbD9IlYnu291xbn2/olAJxQ5I
- Q4auxKTXduOxSHnwczSay/yj7p8r/5wWIrD/5W6dY0PsiHznOdTHw7tQYtUKOPsc/vK8zWHDVCw
- pj+WCsvgU5m+QryOPFNvzjwlJVSyAm59qN3t7MBR+WmvMj1WuhxJzgB79rH+fQQ8BqdpqBEvJAm
- tjWssKhVOIiCDg3CANQFJ9VFoLgYS9S7d+u/TJhFbHThsr3IyzSfRlfen7HdKYYrLFNxKzTFB3y
- orLdDAZU7BVvkUXLD3+8A6WA5XC90BQpjL3qkIXcf83mhvkJkpB1Bpw0PLgLNmp2XozHXmf1DX2
- Z4nvVgX1iaxqRkmdYZEIENdIO0TVcN6/aDrJes9u/6DM8ZDHlic0WmjdRdukYDN3bMmnaaB0oWI
- jcvRYQmJXmfpB2gfuwg==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b2f1b95 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-GUID: AcgWYHxeP-Sl4yx-Gjjx4jGvmr4Np1xP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAwNSBTYWx0ZWRfX6VI0kXrFOKOC
+ uF8DfsH3xih7IIwjvH9Eop86HhNxdfWgIoAAw38p/XssrpKHlULbtA/szgdFtwEndaCN/vKm0Jg
+ AwR8tP35JnPrI4vDEpoS8uTxMvaFKDI=
+X-Proofpoint-ORIG-GUID: dRC_ssbW8lHFRn9h3UG557a_esSNpzLC
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2f1b9c cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=rjIRVGEUq2qB7TOfrIAA:9
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=Yc4H-riGG7dm2d1iAFYA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAwNSBTYWx0ZWRfXzf3sdv0n2DFa
+ 8DoVtkMCdqHK5RVSjdlZuhsFa4eeiDL0HazzzyBfdKYLFKGD4Ni9MM24ou7/FHOHbQCs2jATZeb
+ ocA9RldFhr6n2tOMylwZ5JIysfQPnc2R2LPh95RAJSZShXroFEk1klFFSax/KVdEGm+nWxau5hD
+ eSOoivZ8XiG8RpZT6/oILW4OsvggLNafrn6tvPyYjJj32bKEK0ZByi780rt+z4LZUnEdu1j5sLA
+ InGEcGY8gjIg2urhcpJlJmUPdCnL7itT8XDCwqqNit+rXJRfkw8ouwqTBNIH1fzQQMMho8MUy1Y
+ 3vq4Mc27eWlCi4rtIztLqNWGdPW/Vj4xXc/lNOMI+E8CdXyqE5RJ0Y1yMFJ23da4UFkb1i7KrvR
+ VBVUTb1e27fg+V2zFg1NwCEgZ7WheNLlOIMt9XyXUkqIZBmNqwKsW6q2wfrKsNoXcl+1unuLtuL
+ xPZUIE44BFx24C9MywA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_07,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260005
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -134,174 +134,308 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that crash FDT CPU node additions and removals are handled directly
-during DLPAR CPU hotplug via crash_update_hotplug(), remove the obsolete
-update_crash_fdt() and get_fdt_index() helpers from crash.c and skip
-CPU hotplug events in arch_crash_handle_hotplug_event().
+During kexec_file_load (kexec -s) on 64-bit PowerPC platforms (both
+pseries and PowerNV), update_cpus_node() deletes all CPU subnodes under
+/cpus in the FDT and re-adds them sequentially from the live device
+tree. Because fdt_add_subnode() inserts each new subnode at the head of
+the parent's child list, rebuilding /cpus this way reverses the order of
+all CPU nodes in the FDT. Additionally, prior DLPAR CPU add/remove
+operations prepend newly attached CPU nodes to the head of the live
+device tree's /cpus child list, altering their relative order.
 
+On both PowerVM (pseries) and OPAL (PowerNV), firmware populates /cpus
+subnodes in ascending hardware CPU ID order at boot, and
+smp_setup_cpu_maps() assigns logical CPU numbers by walking /cpus in
+device-tree order. When the kexec/kdump kernel subsequently boots with
+a reversed or reordered FDT, logical CPU numbering and NUMA node
+assignments end up inverted or shifted. For example, on a 12-core
+(96-CPU) system across 3 NUMA nodes:
+
+At initial boot (and with this fix):
+  # lscpu | grep NUMA
+  NUMA node(s):                            3
+  NUMA node0 CPU(s):                       0-55
+  NUMA node2 CPU(s):                       56-63
+  NUMA node3 CPU(s):                       64-95
+
+With kexec -s before this fix:
+  # lscpu | grep NUMA
+  NUMA node(s):                            3
+  NUMA node0 CPU(s):                       40-95
+  NUMA node2 CPU(s):                       32-39
+  NUMA node3 CPU(s):                       0-31
+
+Move add_cpu_node_fdt() out of CONFIG_CRASH_HOTPLUG and reuse it in
+update_cpus_node() so subnodes are consistently named using
+kbasename(dn->full_name) and duplicate entries are skipped if already
+present. Collect the live /cpus CPU device nodes in update_cpus_node()
+retrying the count and collection walks if concurrent DLPAR operations
+add CPU nodes in between. Sort the collected nodes in descending order
+of their base hardware CPU ID ("ibm,ppc-interrupt-server#s" or "reg",
+falling back to U32_MAX if neither property is present, with the node
+name as a deterministic tie-breaker) and insert them into the FDT via
+add_cpu_node_fdt() so that fdt_add_subnode() places them in ascending
+order matching initial boot.
+
+Fixes: 40c753993e3a ("powerpc/kexec_file: Use current CPU info while setting up FDT")
 Tested-by: Samir M <samir@linux.ibm.com>
 Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 ---
- arch/powerpc/include/asm/kexec.h |  2 +-
- arch/powerpc/kexec/core_64.c     |  6 ++-
- arch/powerpc/kexec/crash.c       | 75 ++++----------------------------
- 3 files changed, 13 insertions(+), 70 deletions(-)
+ arch/powerpc/kexec/core_64.c | 224 ++++++++++++++++++++++-------------
+ 1 file changed, 140 insertions(+), 84 deletions(-)
 
-diff --git a/arch/powerpc/include/asm/kexec.h b/arch/powerpc/include/asm/kexec.h
-index afa3bd064ddf..b9f24b529445 100644
---- a/arch/powerpc/include/asm/kexec.h
-+++ b/arch/powerpc/include/asm/kexec.h
-@@ -218,7 +218,7 @@ static inline void crash_send_ipi(void (*crash_ipi_callback)(struct pt_regs *))
- static inline void ppc_crash_update_fdt(struct kimage *image, void *arg) { }
- #endif /* CONFIG_CRASH_DUMP */
- 
--#if defined(CONFIG_KEXEC_FILE) || defined(CONFIG_CRASH_DUMP)
-+#ifdef CONFIG_KEXEC_FILE
- int update_cpus_node(void *fdt);
- #endif
- 
 diff --git a/arch/powerpc/kexec/core_64.c b/arch/powerpc/kexec/core_64.c
-index 0a237e908003..7c05e703e03d 100644
+index 7c05e703e03d..3ca0df916517 100644
 --- a/arch/powerpc/kexec/core_64.c
 +++ b/arch/powerpc/kexec/core_64.c
-@@ -450,7 +450,7 @@ static int __init export_htab_values(void)
- late_initcall(export_htab_values);
- #endif /* CONFIG_PPC_64S_HASH_MMU */
+@@ -18,6 +18,7 @@
+ #include <linux/hardirq.h>
+ #include <linux/of.h>
+ #include <linux/libfdt.h>
++#include <linux/sort.h>
  
--#if defined(CONFIG_KEXEC_FILE) || defined(CONFIG_CRASH_DUMP)
-+#if defined(CONFIG_KEXEC_FILE) || defined(CONFIG_CRASH_HOTPLUG)
- /**
-  * add_node_props - Reads node properties from device node structure and add
-  *                  them to fdt.
-@@ -477,7 +477,9 @@ static int add_node_props(void *fdt, int node_offset, const struct device_node *
+ #include <asm/page.h>
+ #include <asm/current.h>
+@@ -477,92 +478,8 @@ static int add_node_props(void *fdt, int node_offset, const struct device_node *
  	}
+ 	return ret;
+ }
+-#endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_HOTPLUG */
+ 
+-#ifdef CONFIG_KEXEC_FILE
+-/**
+- * update_cpus_node - Update cpus node of flattened device tree using of_root
+- *                    device node.
+- * @fdt:              Flattened device tree of the kernel.
+- *
+- * Returns 0 on success, negative errno on error.
+- *
+- * Note: expecting no subnodes under /cpus/<node> with device_type == "cpu".
+- * If this changes, update this function to include them.
+- */
+-int update_cpus_node(void *fdt)
+-{
+-	int prev_node_offset;
+-	const char *device_type;
+-	const struct fdt_property *prop;
+-	struct device_node *cpus_node, *dn;
+-	int cpus_offset, cpus_subnode_offset, ret = 0;
+ 
+-	cpus_offset = fdt_path_offset(fdt, "/cpus");
+-	if (cpus_offset < 0 && cpus_offset != -FDT_ERR_NOTFOUND) {
+-		pr_err("Malformed device tree: error reading /cpus node: %s\n",
+-		       fdt_strerror(cpus_offset));
+-		return cpus_offset;
+-	}
+-
+-	prev_node_offset = cpus_offset;
+-	/* Delete sub-nodes of /cpus node with device_type == "cpu" */
+-	for (cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset); cpus_subnode_offset >= 0;) {
+-		/* Ignore nodes that do not have a device_type property or device_type != "cpu" */
+-		prop = fdt_get_property(fdt, cpus_subnode_offset, "device_type", NULL);
+-		if (!prop || strcmp(prop->data, "cpu")) {
+-			prev_node_offset = cpus_subnode_offset;
+-			goto next_node;
+-		}
+-
+-		ret = fdt_del_node(fdt, cpus_subnode_offset);
+-		if (ret < 0) {
+-			pr_err("Failed to delete a cpus sub-node: %s\n", fdt_strerror(ret));
+-			return ret;
+-		}
+-next_node:
+-		if (prev_node_offset == cpus_offset)
+-			cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset);
+-		else
+-			cpus_subnode_offset = fdt_next_subnode(fdt, prev_node_offset);
+-	}
+-
+-	cpus_node = of_find_node_by_path("/cpus");
+-	/* Fail here to avoid kexec/kdump kernel boot hung */
+-	if (!cpus_node) {
+-		pr_err("No /cpus node found\n");
+-		return -EINVAL;
+-	}
+-
+-	/* Add all /cpus sub-nodes of device_type == "cpu" to FDT */
+-	for_each_child_of_node(cpus_node, dn) {
+-		/* Ignore device nodes that do not have a device_type property
+-		 * or device_type != "cpu".
+-		 */
+-		device_type = of_get_property(dn, "device_type", NULL);
+-		if (!device_type || strcmp(device_type, "cpu"))
+-			continue;
+-
+-		cpus_subnode_offset = fdt_add_subnode(fdt, cpus_offset, dn->full_name);
+-		if (cpus_subnode_offset < 0) {
+-			pr_err("Unable to add %s subnode: %s\n", dn->full_name,
+-			       fdt_strerror(cpus_subnode_offset));
+-			ret = cpus_subnode_offset;
+-			goto out;
+-		}
+-
+-		ret = add_node_props(fdt, cpus_subnode_offset, dn);
+-		if (ret < 0)
+-			goto out;
+-	}
+-out:
+-	of_node_put(cpus_node);
+-	of_node_put(dn);
+-	return ret;
+-}
+-#endif /* CONFIG_KEXEC_FILE */
+-
+-#ifdef CONFIG_CRASH_HOTPLUG
+ /**
+  * add_cpu_node_fdt - Add the node of a CPU to the /cpus node of the FDT.
+  * @dn:		      Device node associated with the CPU core.
+@@ -609,7 +526,146 @@ static int add_cpu_node_fdt(struct device_node *dn, void *fdt)
+ 
  	return ret;
  }
 +#endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_HOTPLUG */
  
 +#ifdef CONFIG_KEXEC_FILE
- /**
-  * update_cpus_node - Update cpus node of flattened device tree using of_root
-  *                    device node.
-@@ -558,7 +560,7 @@ int update_cpus_node(void *fdt)
- 	of_node_put(dn);
- 	return ret;
- }
--#endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_DUMP */
++static u32 cpu_node_id(const struct device_node *dn)
++{
++	u32 id;
++
++	/*
++	 * Each /cpus subnode represents a core whose interrupt servers
++	 * (or reg) start at the core's base hardware thread ID.
++	 */
++	if (!of_property_read_u32(dn, "ibm,ppc-interrupt-server#s", &id))
++		return id;
++
++	if (!of_property_read_u32(dn, "reg", &id))
++		return id;
++
++	return U32_MAX;
++}
++
++static int cpu_node_cmp(const void *a, const void *b)
++{
++	const struct device_node *dna = *(const struct device_node * const *)a;
++	const struct device_node *dnb = *(const struct device_node * const *)b;
++	u32 ida = cpu_node_id(dna);
++	u32 idb = cpu_node_id(dnb);
++
++	/* Sort descending so fdt_add_subnode() produces ascending FDT order */
++	if (ida < idb)
++		return 1;
++	if (ida > idb)
++		return -1;
++
++	return strcmp(kbasename(dnb->full_name), kbasename(dna->full_name));
++}
++
++/**
++ * update_cpus_node - Update cpus node of flattened device tree using of_root
++ *                    device node.
++ * @fdt:              Flattened device tree of the kernel.
++ *
++ * Returns 0 on success, negative errno on error.
++ *
++ * Note: expecting no subnodes under /cpus/<node> with device_type == "cpu".
++ * If this changes, update this function to include them.
++ */
++int update_cpus_node(void *fdt)
++{
++	int prev_node_offset;
++	const struct fdt_property *prop;
++	struct device_node *cpus_node, *dn, **cpu_nodes;
++	int cpus_offset, cpus_subnode_offset, nr_cpus, i, ret = 0;
++
++	cpus_offset = fdt_path_offset(fdt, "/cpus");
++	if (cpus_offset < 0 && cpus_offset != -FDT_ERR_NOTFOUND) {
++		pr_err("Malformed device tree: error reading /cpus node: %s\n",
++		       fdt_strerror(cpus_offset));
++		return cpus_offset;
++	}
++
++	prev_node_offset = cpus_offset;
++	/* Delete sub-nodes of /cpus node with device_type == "cpu" */
++	for (cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset); cpus_subnode_offset >= 0;) {
++		/* Ignore nodes that do not have a device_type property or device_type != "cpu" */
++		prop = fdt_get_property(fdt, cpus_subnode_offset, "device_type", NULL);
++		if (!prop || strcmp(prop->data, "cpu")) {
++			prev_node_offset = cpus_subnode_offset;
++			goto next_node;
++		}
++
++		ret = fdt_del_node(fdt, cpus_subnode_offset);
++		if (ret < 0) {
++			pr_err("Failed to delete a cpus sub-node: %s\n", fdt_strerror(ret));
++			return ret;
++		}
++next_node:
++		if (prev_node_offset == cpus_offset)
++			cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset);
++		else
++			cpus_subnode_offset = fdt_next_subnode(fdt, prev_node_offset);
++	}
++
++	cpus_node = of_find_node_by_path("/cpus");
++	/* Fail here to avoid kexec/kdump kernel boot hung */
++	if (!cpus_node) {
++		pr_err("No /cpus node found\n");
++		return -EINVAL;
++	}
++
++retry:
++	nr_cpus = 0;
++	for_each_child_of_node(cpus_node, dn) {
++		if (of_node_is_type(dn, "cpu"))
++			nr_cpus++;
++	}
++
++	cpu_nodes = kcalloc(nr_cpus, sizeof(*cpu_nodes), GFP_KERNEL);
++	if (!cpu_nodes) {
++		of_node_put(cpus_node);
++		return -ENOMEM;
++	}
++
++	i = 0;
++	for_each_child_of_node(cpus_node, dn) {
++		if (!of_node_is_type(dn, "cpu"))
++			continue;
++
++		if (i >= nr_cpus) {
++			of_node_put(dn);
++			while (i > 0)
++				of_node_put(cpu_nodes[--i]);
++			kfree(cpu_nodes);
++			goto retry;
++		}
++		cpu_nodes[i++] = of_node_get(dn);
++	}
++	/* Update nr_cpus in case nodes were detached between the two walks */
++	nr_cpus = i;
++
++	/*
++	 * Sort in descending hardware CPU ID order so fdt_add_subnode()
++	 * inserts them into the FDT in ascending order, even after DLPAR
++	 * add/remove operations have reordered of_root's child list.
++	 */
++	sort(cpu_nodes, nr_cpus, sizeof(*cpu_nodes), cpu_node_cmp, NULL);
++	for (i = 0; i < nr_cpus; i++) {
++		ret = add_cpu_node_fdt(cpu_nodes[i], fdt);
++		if (ret < 0)
++			break;
++	}
++
++	for (i = 0; i < nr_cpus; i++)
++		of_node_put(cpu_nodes[i]);
++	kfree(cpu_nodes);
++	of_node_put(cpus_node);
++	return ret;
++}
 +#endif /* CONFIG_KEXEC_FILE */
- 
- #ifdef CONFIG_CRASH_HOTPLUG
++
++#ifdef CONFIG_CRASH_HOTPLUG
  /**
-diff --git a/arch/powerpc/kexec/crash.c b/arch/powerpc/kexec/crash.c
-index 0ef10e39ae49..605cd5e095d9 100644
---- a/arch/powerpc/kexec/crash.c
-+++ b/arch/powerpc/kexec/crash.c
-@@ -16,7 +16,6 @@
- #include <linux/delay.h>
- #include <linux/irq.h>
- #include <linux/types.h>
--#include <linux/libfdt.h>
- #include <linux/memory.h>
- 
- #include <asm/processor.h>
-@@ -555,63 +554,6 @@ static void update_crash_elfcorehdr(struct kimage *image, struct memory_notify *
- 	kvfree(elfbuf);
- }
- 
--/**
-- * get_fdt_index - Loop through the kexec segment array and find
-- *		   the index of the FDT segment.
-- * @image: a pointer to kexec_crash_image
-- *
-- * Returns the index of FDT segment in the kexec segment array
-- * if found; otherwise -1.
-- */
--static int get_fdt_index(struct kimage *image)
--{
--	void *ptr;
--	unsigned long mem;
--	int i, fdt_index = -1;
--
--	/* Find the FDT segment index in kexec segment array. */
--	for (i = 0; i < image->nr_segments; i++) {
--		mem = image->segment[i].mem;
--		ptr = __va(mem);
--
--		if (ptr && fdt_magic(ptr) == FDT_MAGIC) {
--			fdt_index = i;
--			break;
--		}
--	}
--
--	return fdt_index;
--}
--
--/**
-- * update_crash_fdt - updates the cpus node of the crash FDT.
-- *
-- * @image: a pointer to kexec_crash_image
-- */
--static void update_crash_fdt(struct kimage *image)
--{
--	void *fdt;
--	int fdt_index;
--
--	fdt_index = get_fdt_index(image);
--	if (fdt_index < 0) {
--		pr_err("Unable to locate FDT segment.\n");
--		return;
--	}
--
--	fdt = __va((void *)image->segment[fdt_index].mem);
--
--	/* Temporarily invalidate the crash image while it is replaced */
--	xchg(&kexec_crash_image, NULL);
--
--	/* update FDT to reflect changes in CPU resources */
--	if (update_cpus_node(fdt))
--		pr_err("Failed to update crash FDT");
--
--	/* The crash image is now valid once again */
--	xchg(&kexec_crash_image, image);
--}
--
- int arch_crash_hotplug_support(struct kimage *image, unsigned long kexec_flags)
- {
- #ifdef CONFIG_KEXEC_FILE
-@@ -622,16 +564,12 @@ int arch_crash_hotplug_support(struct kimage *image, unsigned long kexec_flags)
- }
- 
- /**
-- * arch_crash_handle_hotplug_event - Handle crash CPU/Memory hotplug events to update the
-+ * arch_crash_handle_hotplug_event - Handle crash Memory hotplug events to update the
-  *				     necessary kexec segments based on the hotplug event.
-  * @image: a pointer to kexec_crash_image
-- * @arg: struct memory_notify handler for memory hotplug case and NULL for CPU hotplug case.
-+ * @arg: struct memory_notify handler for memory hotplug.
-  *
-- * Update the kdump image based on the type of hotplug event, represented by image->hp_action.
-- * CPU add: Update the FDT segment to include the newly added CPU.
-- * CPU remove: No action is needed, with the assumption that it's okay to have offline CPUs
-- *	       part of the FDT.
-- * Memory add/remove: No action is taken as this is not yet supported.
-+ * Update the kdump image.
-  */
- void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
- {
-@@ -640,8 +578,11 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
- 	switch (image->hp_action) {
- 	case KEXEC_CRASH_HP_REMOVE_CPU:
- 	case KEXEC_CRASH_HP_ADD_CPU:
--		update_crash_fdt(image);
--		break;
-+		/*
-+		 * /cpus device-tree nodes only change via DLPAR, which is
-+		 * handled directly by crash_update_hotplug().
-+		 */
-+		return;
- 
- 	case KEXEC_CRASH_HP_REMOVE_MEMORY:
- 	case KEXEC_CRASH_HP_ADD_MEMORY:
+  * remove_cpu_node_fdt - Remove node of a CPU from the /cpus node of the FDT.
+  * @dn:			 Device node associated with the CPU core.
 -- 
 2.52.0
 
