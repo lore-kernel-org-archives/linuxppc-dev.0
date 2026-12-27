@@ -2,76 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D69606A31A
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 27 Dec 2026 15:22:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B642606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 27 Dec 2026 15:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMfddjZP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdDf5eZ8
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jy39q2SXPz304Q;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jy39q63Fqz30DK;
 	Mon, 28 Dec 2026 02:22:23 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32a"
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798384943;
-	cv=none; b=UZePyZAbvJZt+RmPxjKPcqZMVHSwMs3kyihs+j5K2xa0BfZG8RhkP3txAbAtUoaND2Q2jtzPZm6EVNwz59iTEe3IEBimzrNiZy1NLGr1YGEbZOrW9TEr2jbcYWLzJXD+LfcvlLLgDVNfnGs19FbzMuIRc/x+W64xrEOhMOruSX0sumYJs16kyOSvv7p9Uo8JOtoz0bXJS12ce6nV/fCOtvRxwQ3ABYJXs2+oIEHjhhqL70q6MmqAYau4kN9vQmXqpIumceOxYKXiF5ZdulDND88rBbRkzRFDbnyjvK7UHr+MUrorlmuPbdBrR8j/Veh99dk7U7kVdIdQtwm90l5Ajg==
+	cv=none; b=f3f78TTMLHyKgUYeYamOWkmxwv2O3OLwjovSWSvtMLkItzKzQ2Xgdx/CJ+ur4tq3lhX75yuTm3MLtxZj5q1WgndB+NVL2cx190pnAz3zqf75uxpjQSNug+Xctsaeh8cjJtE6xER9AMyMNRzgZGiqvjNRUEQ4Rm0RzpC4RFcfYSBPyLVVsQmGgTlMBx4bm5odVbwim+fsWTt2QpTAZUxILyqKn7ew5BQKbQ4YQ/sAkFCDhV2KNG/7k+MyqQBMwBvgqVICjrChl1jIvGh0d9bsKk6iS0byyxQmJrv7RAt5kTlhCQaPHHA3dgeIa8xk2FxrTu0J95qpm2I+ApO+rYnOkg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1798384943; c=relaxed/relaxed;
-	bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=n929/SUta+K0+q/bcukfVlVdV0utpRSUaV6eIVCHGlbdfp6zeZ53vHir/Z1jD2RilwOWXEIMSVGTSibnLDfenjVb7jUwaLeeFnNi3GuEX848YrrgNDQmq54uzNwBAEiHSPm1E71pWM5PcSmcIxs6lltlYOWNeoSD6UVAZtXlfM7aShFfq96trFBk2oq2/athn0nwtoxC0PxDRs5N4rYKvRpLTdvRnKvAL653HVE46+pWacAJ99bzOOqJ1JDZp0CIwILFZsvEvbbmdwLNTvFbgG7JBB7+4gMIECnHvB6jcfnBe4iGHhfq93189Gzay0meSykRi6WcAIhnbj0aE8F+rA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMfddjZP; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	bh=/qfSFvlX+/6354ZUcxjiMMD8/lyGWItF+yvcyIpxGHE=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=k8jb1kXfVzwrNJieEgQsHxmB488DhKDoqmHKDH9bslivIBMFYUiQnOBpT0GuZe6nm/vQzLivxfGLowVu4i0AdUAH8iZaYKLqrD2f3Gp3qV7voF6AWmPuWwcCcQ6VXoTiMTO6vsDQTOQ2Isj6gt9JvCRPNKEHeMvXvRqImgeEqikpsRDIJ2JBnVSZKkS6s93Fm2SYxCUxQHso4WcWAgT0QEd2aKU8y9rZvX2ZtNGovqt+lo0tOsLtlAsG0QVCM4SOog+WqkwXu803AYFuDDfK0yuNiBk6mLxziL1Um/xb1Ff6CG6FCNJX0mtoGgeBygZxEWWed3xWdY8lalRof1XUYA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdDf5eZ8; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMfddjZP;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdDf5eZ8;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org)
 Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com [IPv6:2a00:1450:4864:20::32a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jy39p0T7Vz2xpt
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 02:22:21 +1100 (AEDT)
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso36112085e9.1
-        for <linuxppc-dev@lists.ozlabs.org>; Sun, 27 Dec 2026 07:22:21 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jy39p4B19z2yS4
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 02:22:22 +1100 (AEDT)
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso45032565e9.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sun, 27 Dec 2026 07:22:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798384933; x=1798989733; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
-        b=PMfddjZPhAiytWKpjRqNWIm8kXsDJrP9Ok7VBs42+qa9NJdOEKGkpe7sIHMsBEE6BL
-         j9b25lAI7YfbfIG5rlJYeXLP4yKLOGUzh1B0+ZXDqlSIJdtxag2TC4WxTQnPQOS5Qfxu
-         4pJKXVbZnIVB+vhm6S+ISMtAJFhdnPXeU5Pucixw8QwajrRZXPhYwqES54b+zoyFKeXy
-         7I85FTOKdu0z4vRE3NnYh04p+YnAdHC+zAq11xG4++Wc5ZkTHANgswGDFC6kYmxuejBj
-         hJPpe4+nGHix0DRwCLxVm6v2lqMcYSFDmEu+rOb15an2PMaFchzxp1HOT/MGZRh2xtlR
-         3QIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798384933; x=1798989733;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798384934; x=1798989734; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
-        b=OakTSwAM5H0YA2kWKcYJW0JA5KWbleW7LzMrU2sv2oy7xOJcNTAq0bI9uRsPH8cm/f
-         SNbzE65edtQko5Wc+FtsTU/I2Tk92mLrOVB/pfk+c9DdKH3w4MDLR0S0k6/MPUQ+TGxF
-         V1kWATgn/UL5nTkTDF0LWJUUW/cnrNHD9wNcYTZdu29CpWLVbeksuv5CIdGPsTIeIU2T
-         dpMuSlsopDG/2DzSsby/dCEZXoJ9kEQ79JPN5hvPvJnBPJRrWjBmMgTdX8ccp4X75HBL
-         rImvQ1T+zuXrsLH7Gf5sDHdEapoWzjTuqqG3+lZqQ+DuEptwXuT3oEDWe86TrTDKpwip
-         Ng2w==
-X-Forwarded-Encrypted: i=1; AL+hErFHHmxjnTMzsY0d/dWJXm+/dPHWKp78uyMehv+Sy+Teoq3clPTKkP8E45OkMBJXcjjed4VIr8+DjTJ9xc8=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uF1i2bhuAt4xjWaQQ+abo1q9nQwMPrZdjFDdIobCA//6/eXDv60
-	Quws4+fGqkfOqGnT8xCrBqanFVEnsd3wokd846IjbnaFUihtb88nuC7B
-X-Gm-Gg: AZFdTZe+KDE3DPqDx1Yd4j3Yqtp8m84wavyNm2KtFSS8mX2VK0ItEab+hOrSxcX9zPu
-	VBi1ZgF8mfKxaGaEFJFYuWkP+WOTIydUAfCsiFTMDHc4S6BZ5rfCUTlSivUFicWtn5iPtrLzuws
-	+9UWlZ9KB9V2WituumTmMFPDemhRCjz+vBAJvsujCbn1TL5iualGiHaXjmMkmLCInYPF2Vx0VwQ
-	U6hdOukZmciacTpU7k4SqHk3qxGr/p8CESQ7J9AOkHn0zYxqUUUHT6+81zQE0JJim6yXm4AtArv
-	4+0albwM0GuZxeAHDWzqQ8FBd6gaBd7gYV3hRvKQdnlY+pjiXrEPU2i9C5Y2q8u3QGjtNmf10dC
-	X0Xnc+VirGfU9rWUS8Zu5kkP84405Vj590yFu57RhGzDdwVs2vv7tuhj9Q72vtsbDexmzXIlFU4
-	B3rzz8sWbLLiEkM+4eWbVfrjPHgSUEfNCGhE1z0Cx764hSEQ6Q6q8W3tkMJTGNkENNfbwXHakLR
-	ChxqESr8JGqupuMjlsCI7DCfTmw937Zci7ghpDovPhNttFC9dL1727LpaSUfdC3XBwp7XIqb+c2
-	5PS+aPOsJQhE7R2fdNPU0tulwUZxff5EDyU9pkNMlC2QrIrjlfkUYg24GawB1UOwPhzF7a+gCu4
-	Mu1Odxm3UA1OUyKIQtWTpqkICE9uhA+63BtrFMu9pUHS0XySNVu0iMhe6npFiz2O7zzhRirR77C
-	JWJWIRCPf4N+ZZrFEONuUh8hIl71Mml4TP8RSimke7zdaDwj4tpbljNGe4hHdG8on5rTax9BwLv
-	g==
-X-Received: by 2002:a05:600c:c107:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdcf85bd45mr220551925e9.1.1798384933324;
+        bh=/qfSFvlX+/6354ZUcxjiMMD8/lyGWItF+yvcyIpxGHE=;
+        b=xdDf5eZ8yDi+L/8UceXx9iXsmQeATiYc72YaJuyxBDjiT+Yd6M0grsLBU2OQuBJ+u1
+         v3CZBMMT3TzuLnnRVncGk8Fe4I0okgMvJRrAJGRmnMDLwxzMgTCcAwj/gudBKnpOhTMF
+         VB4sELNjUXp+DGqlW2dYHJpZD7o6qhO5wwbEGRGqUU151gxyC9/jXC39rpn3oUqDA6cV
+         BWl69hPPQp4EgQkfqd5YeG/rAfMyknVlvkFWDknMQp0Je9d5CYuOUQUW643K9DGhYg5i
+         FiuFTrUpdCVtJwVJkJDv3j3I8pwUcZqXc3L2JRkLe4NgswETWOxfcpaswBwdQK330nv4
+         zK7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798384934; x=1798989734;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/qfSFvlX+/6354ZUcxjiMMD8/lyGWItF+yvcyIpxGHE=;
+        b=MGFvgTh1iWNaS3dkS2jWmK1MGWyB8EeJONIV4ika9/qwuju4vhsmaGyR2gSCVUcJu6
+         0hnLZfdbzX2eVOZ59amN0QtCcOBTd0GIByDte/rkz6FukV85emekzZofr1LxFXe3cog9
+         2dDBcGJaL4F9QU3yfsAeLJld736qB+B1RQ048QqdrIqDGuLMofgn8lHnn6FCRA38iIFn
+         /wV+ATZxScM0pJ2HIwx+yPMwqXOsqVuMHWyf0eigOp+5S2LOvkLowheotJ/NLfH2vbop
+         FGn2WeN86lFtKEL6sKEPfpvjSXC6uTeyGVOeLrq2pj6x93ZYztp4xwXgRP51aya4/gh5
+         GkGA==
+X-Forwarded-Encrypted: i=1; AL+hErHBoWOMxGNSjII/zJHPpCg3CCMDvRkSzjCMY1zhVKos8MM6jFBXTZKUjjIKvDp2cMa+gdoJkPLmmDDPrEk=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHfD5vVSo4zlO78YSQLqlauxWN1iHuiB4585cRBoWeRwp1nV7eH
+	qLiccWp8it2wgVHKm3eMxvHJsiBHrqBN1PtF6aEcTfV2c+iyQZhNV+Sl
+X-Gm-Gg: AZFdTZdIFECwToU3XxIkhbQpyjitlcsxj9i1XIdPtSwaWByZltQwOpqyR49jEhLcuKw
+	JsFB3YyCgxEwnYgd1stSx+WkwVSTzE0bQ/ij/AV0IG3bmOthjbKv9OFfWYSVcq4Zhd0yHrie8/q
+	bSSiaYckyQSSGoisJFi8BUX5YTwv9FM8dPDlsPrIY/x5XpweXpSrnLB6XsMHRo+UuivddqzuWtX
+	wP7dbmxBpWD+GyZsUKYTURPpjWPCHycLvzl2IfGAkkmeV9HsR/oH2HhnC2BxwXs4wwZOo+mZyCw
+	n85AkncnuBocC4wyER12OSZDDO1ddmeH6w9yPX+uygoYN9etgUpb15TLblRZxsFBZuSWk5O2yfT
+	XUW1NQMcyaRASIGpqx0U84rzpECBubdqkidKZijFgRWfZFVEH80Q0fQlKU4BlSSXzshe/Jt/dLX
+	6dtOqzyCq9OXvtuCuzWok3xr3QNLPXySe9bicItOzLkn62OCD/sMSbxi4jhPk0Cy9K2bmASxZPC
+	ekBSEKH6IM6cv9Um7rauh3z6E/oj6fqLAydgra9EA9Fd+AbBvv4TIu3ZKo+6Atd7IFfvwGv7IPM
+	lWxF2P6DhtRjk9jRiumLcBErDBYaUWvZjqpoj/FEYYCfewnh5wDppkcG5Jx2YjVXswVRxQcZiF1
+	QHIhmeltK0wgVRy04ROSblaFHAAMHPWUavAYFiQoloCUoW+q4LOV0XA0BcSnGtx78jbRmkf52Dw
+	KD6LOF8UDcoz9iMNqJcd+855JPaHzntQV4XlpiaQqIT6bnr7f15kSXOG32CCxq9aw83hNQKqHiO
+	w==
+X-Received: by 2002:a05:600c:e547:10b0:4bd:d033:5ba5 with SMTP id 5b1f17b1804b1-4bdd0335e38mr174777855e9.29.1798384933995;
         Sun, 27 Dec 2026 07:22:13 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm621942025e9.9.2026.12.27.07.22.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm621942025e9.9.2026.12.27.07.22.13
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
         Sun, 27 Dec 2026 07:22:13 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
@@ -82,11 +84,14 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	Ritesh Harjani <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] powerpc/64e: Make KUAP work again
-Date: Sun, 27 Dec 2026 16:22:10 +0100
-Message-ID: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] powerpc/64e: Check for KUAP faults on e6500
+Date: Sun, 27 Dec 2026 16:22:11 +0100
+Message-ID: <20261227152212.24084-2-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
+References: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -101,39 +106,60 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KUAP has been off on 64-bit Book3E since v6.6, and the TLB miss handler
-of the e6500 never had the check for it.
+With KUAP, the kernel runs with PID 0 on 64-bit Book3E and the TLB miss
+handlers refuse user addresses when MAS1[TID] is 0. The handler for the
+e6500 has no such check. It writes an indirect entry with TID 0 instead,
+and that entry is valid for every process.
 
-The order matters. With only the second patch, an access that KUAP
-should refuse leaves a TLB entry on the e6500 that is valid for every
-process.
+Add the check there as well. Also correct the comment for cr2.eq, which
+is set for user addresses.
 
-Tested in QEMU with corenet64_smp_defconfig on e5500 and e6500: LKDTM,
-the usercopy KUnit tests, huge pages, two CPUs and nosmap. QEMU does not
-emulate the hardware tablewalk of the e6500, so I added that locally for
-the test. I do not have the hardware.
-
-I also have a small test program and can send it to the maintainers in
-private.
-
-Josef Schlehofer (2):
-  powerpc/64e: Check for KUAP faults on e6500
-  powerpc/64e: Enable KUAP again
-
- arch/powerpc/kernel/cputable.c       |  7 +++++--
+Fixes: 57bc963837f5 ("powerpc/kuap: Wire-up KUAP on book3e/64")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
  arch/powerpc/mm/nohash/tlb_low_64e.S | 13 +++++++++++--
- 2 files changed, 16 insertions(+), 4 deletions(-)
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+diff --git a/arch/powerpc/mm/nohash/tlb_low_64e.S b/arch/powerpc/mm/nohash/tlb_low_64e.S
+index de568297d..a981a8220 100644
+--- a/arch/powerpc/mm/nohash/tlb_low_64e.S
++++ b/arch/powerpc/mm/nohash/tlb_low_64e.S
+@@ -289,7 +289,7 @@ itlb_miss_fault_bolted:
+  * r7  = esel_next
+  */
+ tlb_miss_common_e6500:
+-	crmove	cr2*4+2,cr0*4+2		/* cr2.eq != 0 if kernel address */
++	crmove	cr2*4+2,cr0*4+2		/* cr2.eq != 0 if user address */
+ 
+ BEGIN_FTR_SECTION		/* CPU_FTR_SMT */
+ 	/*
+@@ -374,7 +374,16 @@ ALT_FTR_SECTION_END_IFSET(CPU_FTR_SMT)
+ 	oris	r10,r10,MAS1_VALID@h
+ 	beq	cr2,4f
+ 	rlwinm	r10,r10,0,16,1		/* Clear TID */
+-4:	mtspr	SPRN_MAS1,r10
++#ifdef CONFIG_PPC_KUAP
++	b	6f
++4:
++	rlwinm.	r15,r10,0,0x3fff0000
++	beq-	tlb_miss_fault_e6500	/* KUAP fault */
++6:
++#else
++4:
++#endif
++	mtspr	SPRN_MAS1,r10
+ 
+ 	/* Now, we need to walk the page tables. First check if we are in
+ 	 * range.
 -- 
 2.54.0 (Apple Git-157)
 
