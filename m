@@ -2,49 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB7E606A335
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 22:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9636F606A697
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 23:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lamoQKYz
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jysBP1v0Fz30VX;
-	Tue, 29 Dec 2026 09:55:41 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798498541;
-	cv=none; b=ha5Jg54WckFaqZjAxhzCUGDtX4xj8o7fGm1X221Zp8PAL7oBiPg3XSQaHVoJ0E+F8Oh+4WjmbmfiMsZ8R9Mhljv9ai3R1rpn8OElNp36jbWBXzbA/nlzO+YNOoPoXf4L3I7u0udmkz7t9cREWOo0oaKPC+AE5YmkwjrxVAHl0BuylVrLSeClUGjpJDlnxdb70s1CDKxkU9dN9LCVX3XeEqivUhuLMQUg+55Zc+lRG13IRX50RnPQlPncAAW/yacA3rEnifKKTsfmgBJAESPh/Ya8DLnSQDkCDOIH7bpZwdfd9NcAwhxJ1mwUc/eqMLe9dsP/qjaX7QDL8qtcIWLo4w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jysQ36lbCz30fh;
+	Tue, 29 Dec 2026 10:05:47 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798499147;
+	cv=none; b=lQfbTmUJZOJzjjes3AbVOzkUs9lN1j71ildIyotlWKHj7vf1PjAq2+19wZ56i2lOcLuP45yEW6h1BriRolBprvb+Y5zZIlMoNkZmuhbEW1CcqXfEP4qjUtzbq0HySm2b7vjfjkCwWq2MEdqbYKLgVhAy90LbUXyg6RXBmSv/Q6bmL4xEa4u9uI0nZQdXZH/ShteFkzLqz5i4/bZy/9W59X85XTpto3sN5oXusbRRojtu1S6zoKLJWQ4OfohVAqHRC3Uw3vP0UF5rg2KXWONh+F7p0823su21VracJ86bTT/4CYAQgACZWqrxLpJs+rjV2YubjB80Mja0FRFNC60Ntw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798498541; c=relaxed/relaxed;
-	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
-	h=Content-Type:MIME-Version:Message-Id:In-Reply-To:References:
-	 Subject:From:To:Cc:Date; b=Wdj47++0vrytl3rB1CMumbEOuZnGkJYShjf42FPASWCKs2uPiLqvJvRQIvtQ3Axj06o8lDvKiNw5/gCCYh82Srkq8swkn0M6MjAG9XzbmS/qqLDq0IW72CGSyXqeEuMzkiVyRrWopC7eXpyqihT+XbTpDSm9UgC55J9bwfJ8fjcxZ37/0+pNXI5VP44T9id/5wTeEvvBIzqnVIPgYDuIJrLGWegQ9ntpsd8yze+VJ6s4/JQo7NRpvsujcUoeIUjUZ2hxzF+3eoUo1iXY42u71L+j7nHRBRuwgr6ugteyfkCOAi8+9vb3w8zedNmextCb2sPqYeXICqAp1QeuM5TQsA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=bot+bpf-ci@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1798499147; c=relaxed/relaxed;
+	bh=isnGMsiJPGalq2+yuiw+W81rcaebGQZIpR/6dKqwaas=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=lYLz1yk2YMCYHq/ZCaPEJUS9JtB55zlijFh1yZCPcfGngEoLN+i625qaQihG6FunAq+sTTa16w9HBFfT+eWxaS6QHYszp7vvXMJQzxsJKOfvr83cib+KoD9DTN7K3aLDgLakDPq8L1TeDbY1Y3kakgPEfk4q3hhC7WfKWFg/s5T5KO33DM6TSs7SQfRVG4C/JERUWpx1BLLU4PzM3/MWmtZpCbAC2Wme79cE05F58V3eeSNRobsqCH0mKSd2DLfqihc0C/y46odw9sj0+KjFY3Z/2136wm7snO2ai5XyZnKipbRMMDai/FPOuBIefAy7Gd/kGepfph3lBsrJUrLW2w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lamoQKYz; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lamoQKYz;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=bot+bpf-ci@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jysBN2bB9z30VT
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 09:55:40 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jysQ30tgTz30WQ
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 10:05:47 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A3026613EE;
-	Mon, 28 Dec 2026 22:55:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A199F1F000D9;
-	Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CF2F3400D7;
+	Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A621F000E7;
+	Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498537;
-	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=I+pKsmWzyEaxHJY42xn8+hCaevg7XGGHqTfTTlq1mBxV97nwtMdKx4E3EB+zg4Y4u
-	 elo7/3X4b6gvJ2Q07Hx0V3OIPou9FZFpZGdJcwZPoMQPdwEMEfiiu1dg8MxDl7sz+t
-	 VLf48lo+TMPnjNLmDRAiTcfr9m5A0nAIxdcYpBofRTEHR9rUBhn1PF/yUyPRbzcPMs
-	 VhZK2frVpurGiOFF4xX4mCs32nkuf/UFTyHLOtfMaAgKkXl0e7CnrVpoX/g/8wIadN
-	 EbS0zj5Knq38Xe9XrYpt12lBTxyHFfma/4gpaCYvqyV9lEQlr9Lyhx5HGQVIu3Fi2B
-	 YB5vVwla+k4PQ==
-Content-Type: multipart/mixed; boundary="===============7336091254886489896=="
+	s=k20260515; t=1798499144;
+	bh=isnGMsiJPGalq2+yuiw+W81rcaebGQZIpR/6dKqwaas=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=lamoQKYz/sV4mXShj92trWlyZfCBHoUC7flwReUZ0SQUf4HXicF/lWcNBdAoxv730
+	 u5lcK14PB/Hx+VEJWb0y/WyLXaUx50goI4kteIcthiEWbEevdR2dPMCI7+fZn8uUwx
+	 1TXSvMxbhutUuWvoNdL6blZjUsDF/W/hCaSW15/aOOB2THm3ukBKxmQ52L/1JtMax3
+	 1NbuPtsYluReELCN+xbaYWEhRdry3Zhhs3pgG+Bj88ie3NGbjGOGoY/iOrm70fGNM4
+	 ICQkOECjdxwgGNXcn11ZUQm+tNHMiUx0FcyMRBRo6ZTK/kyP3Wz6hKbBA2cfEwy3aP
+	 4oNlNwJlJLYRA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id BDD054363667;
+	Mon, 28 Dec 2026 23:05:42 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, shengjiu.wang@oss.nxp.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+In-Reply-To: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
+References: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
+Subject: Re: [PATCH] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
+Message-Id: <179833437158.962067.2773671426398456039.b4-ty@b4>
+Date: Sun, 27 Dec 2026 01:19:31 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -58,107 +72,54 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <e0d541cc336e95e9e958ed9805d5c26b3849e502e2e18d21914c1a7cd394defc@mail.kernel.org>
-In-Reply-To: <20261228221547.711994-2-utkuerol71@gmail.com>
-References: <20261228221547.711994-2-utkuerol71@gmail.com>
-Subject: Re: [PATCH bpf 1/2] bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
-From: bot+bpf-ci@kernel.org
-To: utkuerol71@gmail.com,bpf@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,hbathini@linux.ibm.com,chleroy@kernel.org,naveen@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,ritesh.list@gmail.com,sshegde@linux.ibm.com,utkuerol71@gmail.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=q3i/Vr7jz18par34UU5UvNnRLeMJkaZ9P4vEYvQRcS0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXrs9apIr5ZfNqD4hLsJqvea0cWwS83puvdeL329iu
+ 5lSvCe9o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABPR4WRk6PD8IK5xemNP74Uy
+ 2Zj2ygtPLbO5NP0WanbempGQtjgpiOGvoB83X1XePsmrpZPC9Z+cMkh/+yrL8OznVSmca92vRl9
+ lBwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DATE_IN_PAST_24_48,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7336091254886489896==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri, 18 Dec 2026 18:32:15 +0800, shengjiu.wang@oss.nxp.com wrote:
+> ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
 
-> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+Applied to
 
-TL;DR: Commit message only: the patch looks correct, but the claim that the
-merge could be re-added with three conditions is questionable, since some JIT
-sequences (64-bit MUL by power of two, 16-bit BPF_END) read dst_reg directly.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
->
-> When an ALU instruction follows a register MOV to the same destination,
-> the powerpc32 JIT drops the MOV and lets the ALU instruction read the
-> source of the MOV directly. The check for this only looks at the opcodes
-> and the destination registers, so it also merges when that changes the
-> result. For the merge to be correct, all of these would have to hold:
->
->  - insn[i] is not a jump target. Otherwise a branch that skips the MOV
->    lands on the merged instruction and still uses the source of the MOV
->    instead of the current value of the destination.
->
->  - The source register of insn[i], if it has one, is not its destination
->    register. Otherwise it is read as an operand while it still holds the
->    value from before the dropped MOV.
->
->  - The MOV is not sign extending (insn[i - 1].off == 0). Otherwise the
->    sign extension is lost.
->
-> None of them is checked. [ ... ]
->
-> Remove the merge. This costs a register move in the cases where it was
-> correct, but the JIT does not track jump targets, so keeping it would
-> need new code that is harder to backport. It can be added back on top
-> with the three conditions above. src2_reg is now always dst_reg, it is
-> left in place to keep the fix small.
+Thanks!
 
-[ ... ]
+[1/1] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
+      https://git.kernel.org/broonie/sound/c/bab809c3e077
 
-This isn't a bug in the code, but the changelog says the merge "can be added
-back on top with the three conditions above".  Are those three conditions
-sufficient?
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Some emission sequences in bpf_jit_build_body() read dst_reg directly
-instead of src2_reg, so the old merge gave wrong results for them even when
-all three conditions hold.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-For example, ALU64 BPF_MUL by a power of two:
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-	} else if (imm > 0 && is_power_of_2(imm)) {
-		imm = ilog2(imm);
-		EMIT(PPC_RAW_RLWINM(dst_reg_h, src2_reg_h, imm, 0, 31 - imm));
-		EMIT(PPC_RAW_RLWIMI(dst_reg_h, dst_reg, imm, 32 - imm, 31));
-		EMIT(PPC_RAW_SLWI(dst_reg, src2_reg, imm));
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-The rlwimi reads the top bits of dst_reg, not src2_reg.  For the
-straight-line sequence "r1 = r2; r1 *= 4" there is no jump target, the MUL K
-has no source register, and the MOV has off == 0, so the old check would
-still merge it.  The high word would then come out as
-(r2_hi << 2) | (old_r1_lo >> 30) instead of (r2_hi << 2) | (r2_lo >> 30).
+Thanks,
+Mark
 
-The same applies to BPF_END with BPF_FROM_LE and imm 16:
-
-	case 16:
-		/* Copy 16 bits to upper part */
-		EMIT(PPC_RAW_RLWIMI(dst_reg, src2_reg, 16, 0, 15));
-		/* Rotate 8 bits right & mask */
-		EMIT(PPC_RAW_RLWINM(dst_reg, dst_reg, 24, 16, 31));
-
-rlwimi keeps the low half of the old dst_reg.  With the merge,
-"r1 = r2; r1 = le16 r1" gives ((r2 & 0xff) << 8) | ((old_r1 >> 8) & 0xff)
-instead of the byte-swapped low half of r2.  BPF_END has no source register,
-so all three conditions hold here too.
-
-Removing the merge fixes these cases as well, so the patch itself looks
-correct.  Could the changelog either add a fourth condition (the JIT
-sequence for insn[i] must read only src2_reg/src2_reg_h, never
-dst_reg/dst_reg_h, before writing them) or drop the sentence about adding
-the merge back?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52400728433
---===============7336091254886489896==--
 
