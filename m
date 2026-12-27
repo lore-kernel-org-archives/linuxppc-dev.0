@@ -2,78 +2,78 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6638A606A320
-	for <linuxppc-dev@archiver.kernel.org>; Sun, 27 Dec 2026 15:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D69606A31A
+	for <linuxppc-dev@archiver.kernel.org>; Sun, 27 Dec 2026 15:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UbYZ9R6H
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMfddjZP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jy39p11RDz2xqt;
-	Mon, 28 Dec 2026 02:22:22 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798384942;
-	cv=none; b=Mx2Y5TqwpKlOSkO56IHXRPDaic7vH6hVH6abGQnofij3XZrAtN3uagAIDuO0/QQQKB3tvoHX29V+R/UCHXA8fNHfljG8H298plGgPUKJwUL/zwCjY85xv447AqZRA0JoL4RbjWqd6dUsx9fdwI9aJqSUxVRYyTI20b2oUblbPRG7cWo0k57X34kxR6KlFN9sQ7xFz/I/MI2YESzwtlL8eY0aPfN1sx3G4GqDHJ9pIhmjxCn35UgA/mG0CDwAiN0Omr6T22V0l/end8vMsbu1JHDqcwsF+ZofzGxydhRZ0l/dR/byGrUCK0RdgEgS3RZwbIiZDhlq3WekqqAN+vqvCA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jy39q2SXPz304Q;
+	Mon, 28 Dec 2026 02:22:23 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798384943;
+	cv=none; b=UZePyZAbvJZt+RmPxjKPcqZMVHSwMs3kyihs+j5K2xa0BfZG8RhkP3txAbAtUoaND2Q2jtzPZm6EVNwz59iTEe3IEBimzrNiZy1NLGr1YGEbZOrW9TEr2jbcYWLzJXD+LfcvlLLgDVNfnGs19FbzMuIRc/x+W64xrEOhMOruSX0sumYJs16kyOSvv7p9Uo8JOtoz0bXJS12ce6nV/fCOtvRxwQ3ABYJXs2+oIEHjhhqL70q6MmqAYau4kN9vQmXqpIumceOxYKXiF5ZdulDND88rBbRkzRFDbnyjvK7UHr+MUrorlmuPbdBrR8j/Veh99dk7U7kVdIdQtwm90l5Ajg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798384942; c=relaxed/relaxed;
-	bh=cXXw0gfWF+1nrmCXWwJNE4Kx3WHXYzNsH24ve5iZFzs=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=IGnYK3GsP55UeoDxfPRLuVcnDZDPR/vcPGex2dCa+2E1mXqsHy1zN4ovQpEaVcJaaA/02zkECSs3EBtMM46Linpklff0b/C5YMyjbIlOaeRCzrRB1s0ZwGO8KWWNkNSW+fuZSz9Rpkz5zpIi63nTDkNM52Jw9XRr3m42LcC7Nf2OGCdXCwDLsZMMoGuUizdDQCfEHZSugFgOH+jCUY/WVzuWtzKs8neRVPS3LCVJiYGIwnqHLVkEmwWtlxONKg2sStnwEl4SvsULFTat1EEO+/CqoIOjo6+LCM/iw3ExMFqXCBOM/NIaI1tR2P8Sktv2Fb9KsH5tdRD8VU+v+F0NRQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UbYZ9R6H; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1798384943; c=relaxed/relaxed;
+	bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=n929/SUta+K0+q/bcukfVlVdV0utpRSUaV6eIVCHGlbdfp6zeZ53vHir/Z1jD2RilwOWXEIMSVGTSibnLDfenjVb7jUwaLeeFnNi3GuEX848YrrgNDQmq54uzNwBAEiHSPm1E71pWM5PcSmcIxs6lltlYOWNeoSD6UVAZtXlfM7aShFfq96trFBk2oq2/athn0nwtoxC0PxDRs5N4rYKvRpLTdvRnKvAL653HVE46+pWacAJ99bzOOqJ1JDZp0CIwILFZsvEvbbmdwLNTvFbgG7JBB7+4gMIECnHvB6jcfnBe4iGHhfq93189Gzay0meSykRi6WcAIhnbj0aE8F+rA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMfddjZP; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UbYZ9R6H;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMfddjZP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com [IPv6:2a00:1450:4864:20::42a])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com [IPv6:2a00:1450:4864:20::32a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jy39m4J9Vz2xnQ
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 02:22:20 +1100 (AEDT)
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso2715380f8f.0
-        for <linuxppc-dev@lists.ozlabs.org>; Sun, 27 Dec 2026 07:22:20 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jy39p0T7Vz2xpt
+	for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 02:22:21 +1100 (AEDT)
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso36112085e9.1
+        for <linuxppc-dev@lists.ozlabs.org>; Sun, 27 Dec 2026 07:22:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798384937; x=1798989737; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1798384933; x=1798989733; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cXXw0gfWF+1nrmCXWwJNE4Kx3WHXYzNsH24ve5iZFzs=;
-        b=UbYZ9R6H69G/sxXTbnktMZIl1jBBDQrxfpIljOPTEVeMycg7Hjmbju6RmSGgIntvXS
-         /VpgyFXJ34zzYg3yy3LKkCwCAjWVV59SYJfZVTKcDQNbrjQZDp2NQwwQCgeV7UnM3f+g
-         lOq2XWRAbzV0f4DvM5y+pwy6fEa1rWRDIxXJtJGRaSKE//mvW8rtNlHQxbBWsW5Q4GeY
-         V2Win6S5aL0f2UkrygF8zsiZeIN+ZaDphMsKHxUnpPK5cIRXoq+Ep+4V0tMP23kRQgYt
-         mDOZaTeADWTnXRpz1wa8J3AXxT/v3rZmCenQXKkO9rWYohdFW7ajZsD+ZQOVQPAdJnc7
-         ME7g==
+        bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
+        b=PMfddjZPhAiytWKpjRqNWIm8kXsDJrP9Ok7VBs42+qa9NJdOEKGkpe7sIHMsBEE6BL
+         j9b25lAI7YfbfIG5rlJYeXLP4yKLOGUzh1B0+ZXDqlSIJdtxag2TC4WxTQnPQOS5Qfxu
+         4pJKXVbZnIVB+vhm6S+ISMtAJFhdnPXeU5Pucixw8QwajrRZXPhYwqES54b+zoyFKeXy
+         7I85FTOKdu0z4vRE3NnYh04p+YnAdHC+zAq11xG4++Wc5ZkTHANgswGDFC6kYmxuejBj
+         hJPpe4+nGHix0DRwCLxVm6v2lqMcYSFDmEu+rOb15an2PMaFchzxp1HOT/MGZRh2xtlR
+         3QIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798384937; x=1798989737;
+        d=1e100.net; s=20260707; t=1798384933; x=1798989733;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cXXw0gfWF+1nrmCXWwJNE4Kx3WHXYzNsH24ve5iZFzs=;
-        b=ChopVsNhBWVd19NtQJjeRpZx8UmKcV7+SgBs6UJ5EtoddKrCGkPTq6N58xSUbKB1kF
-         7B/tivqS3C6RZ+KUkvrdiKKHbYLDc+h4yeKdz1Xm9XJ4AviSqk4v42RxHeAX4RHdj129
-         ZI23B2dkjxVkbYi0544WmmBSU1SsWuUThpPRjv2Vy4utxzRhL18goqUlOCHNasFcWrnZ
-         vBXw/iKM4kIbSssAh/ooVen+huWmFAf3YUJElET0oT72aAYCk5J41hwQgMzZincBZYra
-         Yr1BtrWjMtDWq31gMpJ+0g/9un/7ECdkS+TnMyRxlopkbl6TPc8i0XGQ5WOgyUe/4Lgv
-         BBhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHAoZH9S1SkrHOOuQLHzoJ9KpLSwSNe6oJrMFnRMw9DU1M/rWgdqjdcdAtOZ3gnCn4io9jtTWJ0GS+RGHE=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHY5HVK29dvh5dDZIxehQc48G1XFxVpzf6K1L8jS9sCOcweyj2l
-	JjBSG+pUplCWe9zHo10uVRrUnlRZocgUXYRXAwM2tEOeltQBCHzBsFEC
-X-Gm-Gg: AZFdTZeP3Y/6FsYLZehZD2jJGofu7O+7ZLqUZqweWkJ3YNJGEQYeainrFfuAGrD6PmF
-	Vb/U+JJn9o16yuZYqmCtHRdoradsxkSq0bEH4+DGuzMTRGyvTCIOTzcaD/P+5H/YiGCv1PeAqpa
-	1sH+1SqgcMOz4a8BfzwbFLbisHHgZKO0ei75YC+c+fYGWhPqOkiq5snuilmAUf/t4ah/0U83bG/
-	anwg7W/c/PdfrbDURhYU4SFZ6pDi4x3h8kg2lZm+f9TQzwp/fkwzxwLmTh2Zrp+vRViEu3v2U3T
-	jEKGMLk4PnoyGTD8yY4aHLPqjnya+vIInRAZGsn1FR1M5GtmZsqrjq6W+LxdXEBWWma5hJ8NbEx
-	gp5yMadcLY91MHToKlBW+hstOZHlFI2ggiQ0rk9ImOkiA58QFF6XRatuXyrh8zprSDtYKRIz50b
-	zUgwE31bvoqvW38L9J09b679LyO3pzbqfm/SmNj1mGe8YPReEp/jO91BXE7GYhP57lA71+leTJf
-	QLdphMtrTm/pFaZbUl/Oh6PDZjxXuC8jYx4/N71yJ4MtPM65rQV84DPgYd9u6HGZ8HPBoG9x2Oe
-	C7MFk6uIucxrhvzEqGaKzyg+WOpynQ20Z/4QBjhUBO2o8K7pHOOo1EgyIstFRYkkFvjOhLo+jEU
-	THWtXOz6RgByqKdyjGsEXKX0KlmyenwyAkHB+TZ4XxyTzBZUJ2CHB3UGS76Bs+xqnX8KFqU2ha5
-	UbiQaeTPmn9yWHa0cXsRulM9GZIi8lGzla1cOeIO6bn9DuOcM47NBU5cO9pwUuINdDude/zUrtF
-	w==
-X-Received: by 2002:a05:6000:1789:b0:4f1:377f:70a0 with SMTP id ffacd0b85a97d-4f1377f71f4mr28385682f8f.30.1798384936836;
-        Sun, 27 Dec 2026 07:22:16 -0800 (PST)
+        bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
+        b=OakTSwAM5H0YA2kWKcYJW0JA5KWbleW7LzMrU2sv2oy7xOJcNTAq0bI9uRsPH8cm/f
+         SNbzE65edtQko5Wc+FtsTU/I2Tk92mLrOVB/pfk+c9DdKH3w4MDLR0S0k6/MPUQ+TGxF
+         V1kWATgn/UL5nTkTDF0LWJUUW/cnrNHD9wNcYTZdu29CpWLVbeksuv5CIdGPsTIeIU2T
+         dpMuSlsopDG/2DzSsby/dCEZXoJ9kEQ79JPN5hvPvJnBPJRrWjBmMgTdX8ccp4X75HBL
+         rImvQ1T+zuXrsLH7Gf5sDHdEapoWzjTuqqG3+lZqQ+DuEptwXuT3oEDWe86TrTDKpwip
+         Ng2w==
+X-Forwarded-Encrypted: i=1; AL+hErFHHmxjnTMzsY0d/dWJXm+/dPHWKp78uyMehv+Sy+Teoq3clPTKkP8E45OkMBJXcjjed4VIr8+DjTJ9xc8=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uF1i2bhuAt4xjWaQQ+abo1q9nQwMPrZdjFDdIobCA//6/eXDv60
+	Quws4+fGqkfOqGnT8xCrBqanFVEnsd3wokd846IjbnaFUihtb88nuC7B
+X-Gm-Gg: AZFdTZe+KDE3DPqDx1Yd4j3Yqtp8m84wavyNm2KtFSS8mX2VK0ItEab+hOrSxcX9zPu
+	VBi1ZgF8mfKxaGaEFJFYuWkP+WOTIydUAfCsiFTMDHc4S6BZ5rfCUTlSivUFicWtn5iPtrLzuws
+	+9UWlZ9KB9V2WituumTmMFPDemhRCjz+vBAJvsujCbn1TL5iualGiHaXjmMkmLCInYPF2Vx0VwQ
+	U6hdOukZmciacTpU7k4SqHk3qxGr/p8CESQ7J9AOkHn0zYxqUUUHT6+81zQE0JJim6yXm4AtArv
+	4+0albwM0GuZxeAHDWzqQ8FBd6gaBd7gYV3hRvKQdnlY+pjiXrEPU2i9C5Y2q8u3QGjtNmf10dC
+	X0Xnc+VirGfU9rWUS8Zu5kkP84405Vj590yFu57RhGzDdwVs2vv7tuhj9Q72vtsbDexmzXIlFU4
+	B3rzz8sWbLLiEkM+4eWbVfrjPHgSUEfNCGhE1z0Cx764hSEQ6Q6q8W3tkMJTGNkENNfbwXHakLR
+	ChxqESr8JGqupuMjlsCI7DCfTmw937Zci7ghpDovPhNttFC9dL1727LpaSUfdC3XBwp7XIqb+c2
+	5PS+aPOsJQhE7R2fdNPU0tulwUZxff5EDyU9pkNMlC2QrIrjlfkUYg24GawB1UOwPhzF7a+gCu4
+	Mu1Odxm3UA1OUyKIQtWTpqkICE9uhA+63BtrFMu9pUHS0XySNVu0iMhe6npFiz2O7zzhRirR77C
+	JWJWIRCPf4N+ZZrFEONuUh8hIl71Mml4TP8RSimke7zdaDwj4tpbljNGe4hHdG8on5rTax9BwLv
+	g==
+X-Received: by 2002:a05:600c:c107:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdcf85bd45mr220551925e9.1.1798384933324;
+        Sun, 27 Dec 2026 07:22:13 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f15dfa20e7sm13126879f8f.4.2026.12.27.07.22.16
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm621942025e9.9.2026.12.27.07.22.12
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 07:22:16 -0800 (PST)
+        Sun, 27 Dec 2026 07:22:13 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -82,11 +82,10 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	Ritesh Harjani <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] powerpc/e6500: Do not release the TLB lock without holding it
-Date: Sun, 27 Dec 2026 16:22:14 +0100
-Message-ID: <20261227152214.24173-1-pepe.schlehofer@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] powerpc/64e: Make KUAP work again
+Date: Sun, 27 Dec 2026 16:22:10 +0100
+Message-ID: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
@@ -102,55 +101,37 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The two threads of a core share a lock for changes in TLB1. When the
-kernel touches an address that is not in the vmalloc area and has no
-mapping, the TLB miss handler gives up before it takes that lock, but
-the code at tlb_miss_fault_e6500 releases it anyway. If the other thread
-holds it at that moment, both can write to TLB1 at the same time.
+KUAP has been off on 64-bit Book3E since v6.6, and the TLB miss handler
+of the e6500 never had the check for it.
 
-Set cr1.eq so that tlb_unlock_e6500 leaves the lock alone.
+The order matters. With only the second patch, an access that KUAP
+should refuse leaves a TLB entry on the e6500 that is valid for every
+process.
 
-Fixes: 28efc35fe68d ("powerpc/e6500: TLB miss handler with hardware tablewalk support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
-Found by reading the code. In QEMU, I set the lock by hand as if the
-other thread had taken it, and the handler cleared it. With the patch,
-it stays set. I did not test two threads at the same time, because I do
-not have the hardware. The patch does not depend on my KUAP series.
+Tested in QEMU with corenet64_smp_defconfig on e5500 and e6500: LKDTM,
+the usercopy KUnit tests, huge pages, two CPUs and nosmap. QEMU does not
+emulate the hardware tablewalk of the e6500, so I added that locally for
+the test. I do not have the hardware.
 
- arch/powerpc/mm/nohash/tlb_low_64e.S | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I also have a small test program and can send it to the maintainers in
+private.
 
-diff --git a/arch/powerpc/mm/nohash/tlb_low_64e.S b/arch/powerpc/mm/nohash/tlb_low_64e.S
-index de568297d..58e3bfc33 100644
---- a/arch/powerpc/mm/nohash/tlb_low_64e.S
-+++ b/arch/powerpc/mm/nohash/tlb_low_64e.S
-@@ -436,7 +436,7 @@ tlb_miss_huge_done_e6500:
- tlb_miss_done_e6500:
- 	.macro	tlb_unlock_e6500
- BEGIN_FTR_SECTION
--	beq	cr1,1f		/* no unlock if lock was recursively grabbed */
-+	beq	cr1,1f		/* no unlock if lock was not taken here */
- 	li	r15,0
- 	isync
- 	stb	r15,0(r11)
-@@ -493,6 +493,7 @@ tlb_miss_kernel_e6500:
- 	xoris	r15,r15,0xc		/* Check for vmalloc region */
- 	cmplwi	cr1,r15,1
- 	beq+	cr1,tlb_miss_common_e6500
-+	crset	cr1*4+eq		/* lock not taken, no unlock */
- 
- tlb_miss_fault_e6500:
- 	tlb_unlock_e6500
+Josef Schlehofer (2):
+  powerpc/64e: Check for KUAP faults on e6500
+  powerpc/64e: Enable KUAP again
+
+ arch/powerpc/kernel/cputable.c       |  7 +++++--
+ arch/powerpc/mm/nohash/tlb_low_64e.S | 13 +++++++++++--
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+
 
 base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 -- 
