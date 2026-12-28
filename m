@@ -1,79 +1,79 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E62606A687
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 23:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD68606A335
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 23:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbAy6ZCT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ny3q9C/w
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jysYM47LGz30g6;
-	Tue, 29 Dec 2026 10:12:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::62a"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798499527;
-	cv=none; b=YexNxC4k5UvU3vkkluMMvCbJ0JmEY5+++xxp4IBdV7ULTwbFEqArLIw5uZDc9gae6BjCl/2GEk7hUhLZku0oSWoOh5A0c5miS9OP9akGaTQYHohTu/efu87xeBlt9Hg4Lig4gwIeelvuivHqSQtr9nG72szPPYn4bqZuVbGTdylkn+Q+R3OetxQKcRfnx0M/U5kvyWFCUBJR3gEJleMzZM73o8mIV/K/DGIL+PwjdWAk4JUiQ43pS+ncYFlXILPx1pc/TsINA34oWbguAk76bh4jHNp87Shdz+X6YH4IqUyFhmFdF9Qh1BeShukg+VkKvrIBfFz0vEgVRNPXbvPw3g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jysYT5Qy0z30g6;
+	Tue, 29 Dec 2026 10:12:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::636"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798499533;
+	cv=none; b=auLw7htZfbQ2N9aDdadoxYwG5W07Wm5S0klPb04ygfY/C5VWWhjM4umvqvvxU/YNYH/Ay7LHmZp7WoKmafgsfbd74VrOU15WOyjvJhOzXMwwJAtJhgnAEc9YeqdYkpJcNRlhyuIx7HEl7lY88DXZgaN3fVQ4mYJ2zalLualyQ6WN9isqyMVhvIQMkmqKTwLGB8IHqUMzHc9dUynQ2NqqnWUh5ZFnrI3QtJipadcrXeYnaO2XU5L3kdDHZIqn2RnBHiE8QcSzwZ9y2hy9poiWOOVxqZfafDWa0SBg8oMBE40dryjP4GXsq7h256zC95QF0P4oZ/z1GZYYikqR1bJtcg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798499527; c=relaxed/relaxed;
-	bh=4oCmS0CzFtL6FM5wf9Vp0nkq+KaD9NJAEIOIBgD4PzA=;
+	t=1798499533; c=relaxed/relaxed;
+	bh=/eo9zFj6uKBxFvE728VDSCOnAmcW305JNfHgzvkVcg4=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=HirXfTTY/XJkwPkOomT5fam0tYpuiLbugH8JvkiuyWPKMqO99nZ65XDmr+DCpuFBWk7uG/AOz0z49oAH+Y8MdCqX+KaFmwi1dLNTA1qTY2BERGXjAEgGFCHcO4Awm/FbR0siKUKj5Tb6FCeJZvN7VcH1doS7R3GP/gS2mi3dPnh7t+bdlA/0/f7uCZ1Ts9hmMIl76Xlbzb5H9J+CLth2GqICBbGFdEz4Qhhb7rn+o0yheA12oim2yD2HAjTPokW443FbWJsYQpnh47gGDtJbyito7pSFVs4Er+FstjmmIez6F1ryjG8DUSgvx3e9Q60nxc5gR98j3nk0hG7pG5V2Kg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbAy6ZCT; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::62a; helo=mail-ej1-x62a.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=kXISqiKaSpwY3LrVX69crSr2XAZe6nTgHWvcanN1qA36e7mzuyo/AZMzaGpAgI86d9bUQYBiANlS3mXS5cZzV2sjpjnTR8a9p0c8v6KTTbn1xcLLdnOD6NdvwS2ecto0KdzLIaLj7KVzetXvGyfkPdAbZUTl2XfiabWMElmSXLobGXTWispA20Lf2rj8eXMgtV8F8gId1m3xPQqK0CAOwxK/lnBw4OgIubVHVo+EtRYuK1MGy7+8dKalzd5bC4HKOWJS33lkRnmvECj2Ssh9ditKSA0FCfnxeBBFZHjfIBMY2C1rkqZncEshq8PzdOkevL7uEu9EFJkWeAKFuxm02w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ny3q9C/w; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::636; helo=mail-ej1-x636.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbAy6ZCT;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ny3q9C/w;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::62a; helo=mail-ej1-x62a.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x62a.google.com (mail-ej1-x62a.google.com [IPv6:2a00:1450:4864:20::62a])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::636; helo=mail-ej1-x636.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-x636.google.com (mail-ej1-x636.google.com [IPv6:2a00:1450:4864:20::636])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jysYL3GYqz30fh
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 10:12:06 +1100 (AEDT)
-Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c598afac7ebso723467866b.1
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 15:12:05 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jysYS3pFWz30fh
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 10:12:12 +1100 (AEDT)
+Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c566eb60272so895594966b.1
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 15:12:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798499522; x=1799104322; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1798499529; x=1799104329; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4oCmS0CzFtL6FM5wf9Vp0nkq+KaD9NJAEIOIBgD4PzA=;
-        b=cbAy6ZCTPHQBgqONuUI9hu7A6yWtv1+BgvXaupNiahfUCYfR3IBuxzatv7vqJE2IrN
-         nokLz2w9U1AbBs8VDnVBY6+jUNDxjkjhbSnIMY2MO+EdnNo9nb4Uv24V1RDFMBEUqlQf
-         XvMrfrRRUAnpUMzzV8X2wLOmx92PQkv7pHhEMNj1UZwlFW/yBya3rXohHg3G34rmeCtz
-         UtNu8b0dlZZyGTBbLehZ6HYimrwd6Igx3Kv6DA+MFENszjM+21OM+nWf5uewH2iJYaUy
-         G4nL72s5ICP6JQ+IrlK38OWakqKLrHQAGGWuIyVd4xfMVrQuEHwdQLFEHsVv/vj+/2gq
-         j4iA==
+        bh=/eo9zFj6uKBxFvE728VDSCOnAmcW305JNfHgzvkVcg4=;
+        b=ny3q9C/wSJhVDyroEqSUXND8FaaYRQ0HGboMqF4NlIuPf/QB/Dvz9cbiLE+jfK4UJR
+         WHrRmXW19nqkbSMc29hON605Ke56ycyPEqn1hcs/IKnWWNe+LrU08gNBYsCSOoqzhXIa
+         6Au7DxKiQjqZwZ/bCkSsf1+bBzC2Ru3+oxMQCGEyjvW/SRjYdsw0Q1pwcs8KGx8YHgCn
+         PF/f/WDks6lMaJj3pcRoj6K1PNFZ0TFMiW8GOaz3jMJ4ZPujVW7g7Yj0yOpPFjlzGYln
+         UySDcADtIPPqJazePWsYdrkXGHIf1+06/cJJ8NuCaT9czYBGdvKaC86Lbz69ncs0GtFJ
+         WJIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798499522; x=1799104322;
+        d=1e100.net; s=20260707; t=1798499529; x=1799104329;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4oCmS0CzFtL6FM5wf9Vp0nkq+KaD9NJAEIOIBgD4PzA=;
-        b=vGeFCfFbuvsfmTnQ2Ykimu5v/Z3hNHUIji+mxrDOPUErbRKs8/yIcvTBY+N5d1TyiK
-         mjgXSisauygk+9GZ9HgYxILQKBqf8WeY573BO31Rb634ff04Nk/VkMmkirQQzVBrCIPn
-         1xKSTQieYp5AhAeOsqKT3OpghV4IKhtbDMO04mKgMJrkAnxWupFnFSyPjZrjQbyNAwCE
-         UbRm6vgKRo8pe+RonD48ztWpZQSOpQVXPbkqXytdkCp3cLhYz2yOY/xea1+g9BoZcmIT
-         qfENM/G5TQmEPHbAorTQuw2ZFV4ECnAiVOAdKXhXrJpPAqs49YiwFRck3r2B+E3UzLeM
-         tCmA==
-X-Gm-Message-State: AB4q+uEMbA0zrTAsaWXhbyC7aKojJACcBecKU+PzG3BZaJCp1/o4eUat
-	/I36CyQ6jNiErr4ysSz1bX0syqfpD9Cv0ZxsFzlYy1uat4+xX8j5YB6b
-X-Gm-Gg: AZFdTZfjVYib5qOIVc06/dC2PcU4Q9dqoU6vBhM/oeWIOK7xOPp6HB2OsbuVL9gXPfQ
-	r4vaBiEjictG1kuKJnsZeBmMlKG0AMs9OpTOxPA1OjbOKMutRYYizBbczhRTP7+2YGn6cKErWow
-	oGz97THsj5Gv5ilvUgTXWhCd6byiEMnpJ/lEOl1Y6FJsTRQIM9MbIAMLnFeq+A3iVwtL0y6ItGl
-	SeBxObsF0mBSzl4sI54hkdwbl0TL+icBEmfqXNIuq4TUTHfIpf3ySDiPDjPYLSM9PVv6b61y69+
-	NU1SRrhtVj4cTHkqLuNSbFayXgo8CtaCETXN6Rx3mD59Z5z1DHrvs0iljPsLN30v3AVl5rWbGiL
-	FfJe1gdmAw0Wu5RKYRrLkKF24joSRt8/1b52vqHdxVZMFAHvFA+EK5gOFQGGn4oOcvlLrYa5/a7
-	bl+/WRYr2RyAgFVH2M6b1DPkn26gUOqXjh+j2wwjXAklFNj+lxBd5qpvGcemDtiL7snkv6CTTTo
-	4z2fzRnDBeSAZlRMzV9YFDEHpa77F0ABHuReG2K8e93Tkq0yicY5xQxyOU4xF7v3dNkjscUSiDQ
-	9tNqhgQ9YBm7rARwA+I2HET5VR2DRegGxCImll4TYCrAOwraXOUOsuEe8rcNk28UpV4Hsx/3RSk
-	HYXU1YiDgfdRZG22b7cYKJJ4MrTXDWRTO/BKR6JvTJQCWCvG8jzowNHHyhoKx5t3UP/gGzutq1V
-	blkPqKUMQsj+QerznO6EEd1izN2KlsgrDjA1Okevd5qEUKvB71l/B7USgc4SMGcw==
-X-Received: by 2002:a17:907:3e1e:b0:c59:90be:18a4 with SMTP id a640c23a62f3a-c59ea5fbdf1mr1130202066b.7.1798499522328;
-        Mon, 28 Dec 2026 15:12:02 -0800 (PST)
+        bh=/eo9zFj6uKBxFvE728VDSCOnAmcW305JNfHgzvkVcg4=;
+        b=I0pwvKq7OFFI/yCEzNg8QPtcGTrW3BtLplphcpd0UuL5IHQUW78ftohyA/lE1CJlpt
+         g3Hs63wCcL0uDhGLyQzRLCl8Gc/Ml/RPS4C4so8dvapuNkpDzQwiG9tACXoN6gG2yv/w
+         PhTIxpdM/Xz2h0n1CnJX7K5yPIBBphCwL5H03S8Ojb89bI1Qj8SVXEQpAaS7SuJ4DjoC
+         /hhpEe5ruwQ7AoibJcoIu4tLKJHccGymwGpznyUb015inItiPSxYRRLsQfN/0lNQs+Um
+         v3WiEyqQsDZKq5ztccK5HQD6MbkEqCoD8y0mIDhDXA2jfY9pW6J4/+xjTQ73yGPBXNje
+         UlOw==
+X-Gm-Message-State: AB4q+uFNjtrTRZ6UiTW4l9/roKe1cIEOcC5MgjMlAhC22v76g9Ec9yZq
+	7S5AIOnZVz1j11a/6kXlith/tlfhHsdIFRXIrxfxq3os5Jm3WGsHY7VF
+X-Gm-Gg: AZFdTZdgCt6flDpgSYgjjKICnHhR6ZqKCf3kul71u5TvC+Vc7XqhUS8IOAzvjueU0kU
+	mvb5SnXpzcCwmz/c8e9CwMxi/eOscKzXnciJOE0+tsjdQUH6ykgxWWnFHX6Llz/iGXeo975iruW
+	1au7ApFJtcYYjHcmyPgn1vJyPbVS4zqbweYQ6sBvSg5QPK572qWL9FV7iwauJ+KbyxT6ggAP2Zl
+	3n73DzflVOs1xu2DWaR50m2JLTBjZpHyQybKRzfC+QOmNPT8S+qZC1NZJDD4+OUFKpbHHivH/1T
+	MoMBrcQ9QKIuE2fQNq/5bn/e/zXIwEja/ycxBzHY5lzIzAfOjAe2Y8t3f5EZboQOfgSEhGL5GFV
+	xiaxZ8GJiewX5FPRgGwwSVeJ2b1sTxnw9C9+11nzb54RxrQM2m/QQVxftgnZSrU+DH+Fy8sMoWy
+	NXHXkUFpRu4Na7alXPXHyRTHLu33N5sv7Q1W+krZNfC4go9yDGRY62daCjM3Uemut4+Wl6gq4gn
+	VVxSw6Ju76yEHsnEPUEpTUmchP84pQcjwJSj7LKz1VbL6x6j0Kh4Zdvv7kxpIBFGJV8kNF+XmZ9
+	vUQF5wJDT1KJy4uGaQwEaItM6OQqFwLqbVJEsDhK/ag1SfbFAbbzFdHjuEq9DidQLPHR3uuGxUY
+	PqCliTHvuyDcAxhj15B5eryXs81lCLEk+FtxJZqSh5gk7VkCF3VcrQ9vGExS22g0u4P77lIno3f
+	usY3XpGvlmSov1np4GTdAH5oR2EKFhsFvVDhQ5y7uj
+X-Received: by 2002:a17:907:3fa6:b0:c55:71c3:b7a5 with SMTP id a640c23a62f3a-c59ea81af16mr1445067166b.32.1798499529259;
+        Mon, 28 Dec 2026 15:12:09 -0800 (PST)
 Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a41ce89bfsm248350366b.75.2026.12.28.15.11.59
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a41ce89bfsm248350366b.75.2026.12.28.15.12.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 15:12:01 -0800 (PST)
+        Mon, 28 Dec 2026 15:12:08 -0800 (PST)
 From: Utku Erol <utkuerol71@gmail.com>
 To: bpf@vger.kernel.org
 Cc: linuxppc-dev@lists.ozlabs.org,
@@ -96,13 +96,15 @@ Cc: linuxppc-dev@lists.ozlabs.org,
 	Nicholas Piggin <npiggin@gmail.com>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Utku Erol <utkuerol71@gmail.com>
-Subject: [PATCH bpf v2 0/2] bpf, powerpc: Fix two PPC32 JIT miscompilations
-Date: Tue, 29 Dec 2026 02:11:48 +0300
-Message-Id: <20261228231150.734223-1-utkuerol71@gmail.com>
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bpf v2 1/2] bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+Date: Tue, 29 Dec 2026 02:11:49 +0300
+Message-Id: <20261228231150.734223-2-utkuerol71@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261228221547.711994-1-utkuerol71@gmail.com>
+In-Reply-To: <20261228231150.734223-1-utkuerol71@gmail.com>
 References: <20261228221547.711994-1-utkuerol71@gmail.com>
+ <20261228231150.734223-1-utkuerol71@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -117,53 +119,85 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes two cases where the powerpc32 BPF JIT computes a
-different result than the interpreter.
+When an ALU instruction follows a register MOV to the same destination,
+the powerpc32 JIT drops the MOV and lets the ALU instruction read the
+source of the MOV directly. The check for this only looks at the opcodes
+and the destination registers, so it also merges when that changes the
+result. For the merge to be correct, all of these would have to hold:
 
-Patch 1 removes the merging of a register MOV with the ALU instruction
-that follows it. The merge misses several conditions, one of them being
-that the ALU instruction can be a jump target. The register then holds a
-different value than the one the verifier tracks, so this is the more
-serious of the two.
+ - insn[i] is not a jump target. Otherwise a branch that skips the MOV
+   lands on the merged instruction and still uses the source of the MOV
+   instead of the current value of the destination.
 
-Patch 2 masks the count of 32-bit shifts by register as RFC 9669
-requires. It is the powerpc32 counterpart of the powerpc64 fix:
+ - The source register of insn[i], if it has one, is not its destination
+   register. Otherwise it is read as an operand while it still holds the
+   value from before the dropped MOV.
 
-  https://lore.kernel.org/bpf/20261228182723.664809-1-utkuerol71@gmail.com/
+ - The MOV is not sign extending (insn[i - 1].off == 0). Otherwise the
+   sign extension is lost.
 
-The patches are independent of each other and of the powerpc64 fix.
+None of them is checked. The result then differs from the interpreter
+and from the value the verifier tracks for the register, so bounds
+established by the verifier may not hold at run time. The first case
+does not need unusual code, a conditional assignment followed by
+arithmetic on the same variable is enough.
 
-Both problems were found and fixed with the assistance of an AI coding
-tool (Claude Code). The patches were tested under QEMU only, not on
-powerpc32 hardware. Reproducers are available to maintainers on request.
+Remove the merge. This costs a register move in the cases where it was
+correct, but the JIT does not track jump targets, so keeping it would
+need new code that is harder to backport. src2_reg is now always dst_reg,
+it is left in place to keep the fix small.
 
-Changes in v2:
- - Patch 1: drop the changelog sentence claiming the merge could be
-   re-added with the three listed conditions. As the automated CI review
-   noted, those conditions are necessary but not sufficient: some
-   emission sequences (ALU64 BPF_MUL by a power of two, 16-bit BPF_END)
-   read dst_reg directly, so the merge was wrong for them even when all
-   three held. No code change; the patch removes the merge entirely.
- - Patch 2: unchanged. It is kept in the series only because it applies
-   on top of patch 1; there is nothing new to review in its diff.
+This was found and fixed with the assistance of an AI coding tool
+(Claude Code) while working on the shift fix in the next patch. Tested
+under qemu-system-ppc (mac99, G4) with pmac32_defconfig, BPF_JIT=y and
+BPF_JIT_ALWAYS_ON=n, comparing the JIT with the interpreter on 12 small
+programs that cover the three cases. Over three boots each, 10 differed
+before and none after. A reproducer is available to maintainers on
+request.
 
-v1: https://lore.kernel.org/bpf/20261228221547.711994-1-utkuerol71@gmail.com/
+Fixes: 19daf0aef84f ("powerpc/bpf/32: perform three operands ALU operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+---
+ arch/powerpc/net/bpf_jit_comp32.c | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-Utku Erol (2):
-  bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
-  bpf, powerpc: Mask the count of 32-bit shifts by register on PPC32
-
- arch/powerpc/net/bpf_jit_comp32.c | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
-
+diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
+index f5b9441cf46a..86adafddc372 100644
+--- a/arch/powerpc/net/bpf_jit_comp32.c
++++ b/arch/powerpc/net/bpf_jit_comp32.c
+@@ -331,7 +331,6 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 
+ 	for (i = 0; i < flen; i++) {
+ 		u32 code = insn[i].code;
+-		u32 prevcode = i ? insn[i - 1].code : 0;
+ 		u32 dst_reg = bpf_to_ppc(insn[i].dst_reg);
+ 		u32 dst_reg_h = dst_reg - 1;
+ 		u32 src_reg = bpf_to_ppc(insn[i].src_reg);
+@@ -349,15 +348,6 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 		u32 true_cond;
+ 		u32 tmp_idx;
+ 
+-		if (i && (BPF_CLASS(code) == BPF_ALU64 || BPF_CLASS(code) == BPF_ALU) &&
+-		    (BPF_CLASS(prevcode) == BPF_ALU64 || BPF_CLASS(prevcode) == BPF_ALU) &&
+-		    BPF_OP(prevcode) == BPF_MOV && BPF_SRC(prevcode) == BPF_X &&
+-		    insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1) {
+-			src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
+-			src2_reg_h = src2_reg - 1;
+-			ctx->idx = addrs[i - 1] / 4;
+-		}
+-
+ 		/*
+ 		 * addrs[] maps a BPF bytecode address into a real offset from
+ 		 * the start of the body code.
 -- 
 2.34.1
 
