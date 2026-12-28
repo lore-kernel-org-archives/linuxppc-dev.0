@@ -2,110 +2,95 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AB25606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 12:01:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E8C606A683
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 17:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8JnhAgF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9kBEqaJ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jyZgP52GSz30Ng;
-	Mon, 28 Dec 2026 23:01:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798459281;
-	cv=none; b=eVXUzZwrJ+s+P3p+WyqGTwD4xvoQAGW/uV5MbbB5kw7ivknnZsvV1I5EuEaW6vD0Wi3avCV+4rWiIwznZOlM46uWp5JO01gAjUZJj343EEPlS7a68eM08s6Yr2gO5Pp2tPIbiLW+8rVNkbopQ/hYDdLsqtjj8avWfw/jf+oW0+4ryFGsL1/rMHdlzKWWJyKBOBvjwN844lG0IZJRLMykn5KG+2LdW8OtZRqMe7wBdPy4s01gv3BWgK7HVv1JD36wLQUlJLuEjMaosmKTMhxkxJWhUlB29LPs/bd8GMGXObbz0VmK/0gzYX+Sg3wvd77F2GrU1QuplzsqPd1xPfKZig==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798459281; c=relaxed/relaxed;
-	bh=a7nZi3/fj7+/9qOVsAG40/m47mP6fgI/qqqUsVwmQvs=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=nh0j4mD9DGQBsUvBtYoNEEq4tPEx+lYKBtwUhT5qCnTTm8V+k/BK4JZe9ILfS7q6NcuV8xmd9XYwNVSiyGUxqVMfqPjp+nD4xBIPObFImjz8CCUc/osr2Tg/SFpGYIMO6/m1b+eXNaDIBK4Ho/Fc/AIh6ku0rzEVkHAtMkwIiBzI2YjOrvsCWvunQP+1R9MR3Tw6HnMTsIPfomXupLz9c4WgYx+/cgOedEN0HzNR9nU6lycmw24Y1tyIdCmXlI82xguqvWmtn8YjJU5ZVTPuGbmHtrbDF96KuFcsF5zJKWIVhkyFKqLlNOFrGG6cmEsYl/NpN735ZVrb1DEIWCozCg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8JnhAgF; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jykH93Sgjz2ygm;
+	Tue, 29 Dec 2026 04:44:21 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::112d" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798479861;
+	cv=pass; b=ftFv8rkrhhIhX7stwGrWWfDVH0l/jKiu6I/+OTohX8undIrrWiKDr06oxTjwKizYEXTnc6Qe1V8nR04wQnW1YL8CNnxwQa9UBsvc3OpfFPcxf3kerip2O1yRVEJ8VCmXT4dmClLXpzuyygwz2P8zr2nrKF6W8LsD/vZPln1O/tdG2pgFJDj+Qg9c+tIPDAx9xoMALstnItyl6psTSRtxvgDztTZwqzS4zD8QSFdzY6R6z22QRkl7EHdn5KEmKyR56oKLn4B/3WCHHiddMBX/5fUh6t0/wzvN/tfS2cSCveIMV+XkvIoiQQuwNyEd7siHrhX3ElD/AODhZ6Tj5/gv0w==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798479861; c=relaxed/relaxed;
+	bh=Df4W9l641cDaEqCQ/drabkrPhDWf9K/ES1W5B38b36w=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=dENBW5ZhwfGNxqRUbPFfm7mFT+2H0jbrl8RvZumwrmIbYleYwcPSPft2YIQ45V7GKN7upQcJDWkuZk6J8RVc4xQ+dbFzuV8fIu6pM/jfwIm7L+o4qmxkj/fCzA4XPswIkUdWQp+tjep2HjzhpyIZczyPSQYm6GaZbODTyxCn5OdNgZ02qu72mfNs0aWSNrzaCh5doFn/xD5AZzyyLxvHfCFvsMOZhKyM1A982UR4bGOBjvYNw/+e0LySjKzZpsGcU1FvVPYy+6R/lJjQZ3GWGYS1uQ50xETMYwjr230DsHDIKyB2Fdat3LdeLkPfHY69hZSOt7E54d5YRHn7BRu9AQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9kBEqaJ; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::112d; helo=mail-yw1-x112d.google.com; envelope-from=bestswngs@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8JnhAgF;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9kBEqaJ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com [IPv6:2a00:1450:4864:20::32f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::112d; helo=mail-yw1-x112d.google.com; envelope-from=bestswngs@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-yw1-x112d.google.com (mail-yw1-x112d.google.com [IPv6:2607:f8b0:4864:20::112d])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyZgN4T1Jz2ykX
-	for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 23:01:20 +1100 (AEDT)
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so48242055e9.2
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 04:01:20 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jykH81xxDz2xdR
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 04:44:19 +1100 (AEDT)
+Received: by mail-yw1-x112d.google.com with SMTP id 00721157ae682-8b91030a189so45779437b3.3
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 09:44:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798479857; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vciw/G69QC4jDXONn+WnzeNtchw2HowqleqqHSoq4fpkRnF7FVJfbwt98ltL2DTuks
+         IHegLAADPWy4ZfJREIZOrsMWeC2MAHrI/5JDkANymt/O6Z3ndkXN2AEY4G1TPGXIq+Xw
+         FO4fMO8U9rtgLNkDTggaZk2Codr90K9F6a52dDyN4eiGybp0JSM1OIMW+asY4PM1Bakt
+         lxbOhjGHUjcSJCx9bFr5M7qxAOx+3y09jHDZ03izUW6mClFbaOWW3H2Pcdy5LGIKup07
+         Jv3ixpEHRgjNTqi/w4X2jPqnt+SYhqT4+aFMPRdUxPpiAAm9LXPb4HixqlrHjPFpdD0t
+         u4zw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Df4W9l641cDaEqCQ/drabkrPhDWf9K/ES1W5B38b36w=;
+        fh=HIpcrifLztRk7vSeMX6oJJ8df16Zh+cbG1mBGf68A2w=;
+        b=TkxAjb4NM/eMZ15urwZkrVpBANQ+CVkqpOxkP8E6VdXnOSrCwt/ffEW8tKXzFTckpI
+         2DyFxybU/4j4122xeA/bxQBnrYV8OqeXz4ge2Nntq3RqKrsywbzkUDZgcFC33065OesN
+         gyWaO41Wz3Gd+mWi0tyw8a6qmkwE5zq0cC5i/lLf0sAuly9ED064KpqwssCY3811/pe6
+         clVtoZJqAXl8HLx8dX1nc6AzuHtbE51Kf80AZHMkZwwqnx0Z/0N/hsGYPLgTkhQ5/5iD
+         2B5KbAyuy2cFUzG5M131I9tTUnWa1haDjN9PRxLWoaW6LCoslAYCKEbCDFWRKaS/A9mI
+         2+8A==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798459277; x=1799064077; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a7nZi3/fj7+/9qOVsAG40/m47mP6fgI/qqqUsVwmQvs=;
-        b=i8JnhAgFh/Ky9DKhWoRcTyEhueRwhIHthiEgbVfp04q/QYzq+wtEgArGyJ8H8lE2lp
-         xy9gzOkvaspZmJGx461oWkDQIiG9h9e4pp9Fyd6xUcbpdFOCRkRj9DQoF7n+sJU5O639
-         AdKbxYRNPYpEm9yWAP2+QN5g4s22U/vfWUm2yyzSo72VwT/UN83+4N5/VaLDC7EH63dj
-         XXxtiMs4Ui6++RN4Vx+JFpJwmY66Gf8u4H8RqgwaHx/B7IorNYMtiyknGSbqMIoPT3XH
-         jV8wirS3pinOskM+QCcRAOaKXvOdvGa93UfpQGXeJQTbDV8GDyOvWJCN2HgfkW6v1S2M
-         gEtQ==
+        d=gmail.com; s=20260707; t=1798479857; x=1799084657; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Df4W9l641cDaEqCQ/drabkrPhDWf9K/ES1W5B38b36w=;
+        b=d9kBEqaJMpNb/kj+4pXnwM7vnAKfFitC9EKg38f83bM0od+BpL7nkkhCSZwT210cvq
+         TgTPVEWTYJEN6rcKf0JHpRf73xWZb1pANc4FElUW4pOPAvMQNWUzc/gaP4I40zYpodTX
+         kWfKRz4Ybw0F72Ffiv177s85x6Tj9Z9M6ewU2+34BlBo2uakdsXXcPjdYIkZjyC55RID
+         dhjzCATPX+zEp3SGsDD9XhYbo8GxytfPKPP8JtuQm7lMTUdgXo1F9LZ41UuBP3vW74Ce
+         Kv28edGbnTNO1uhiW82Ph1VL+l51hL72AdP49dtEdW2UaoVt1wbeFgyOcFL0cM+hKMm3
+         +gzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798459277; x=1799064077;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a7nZi3/fj7+/9qOVsAG40/m47mP6fgI/qqqUsVwmQvs=;
-        b=u3uuurNpMtMqph57nGANbBZ+jybmIL1os+jc03VpsAH3+NUwhLmdFeF6Opu1simaR3
-         4+SqFSbaCFwUL3SxW5gqTklBOYgfpLXQV53jv7/v/cW5memuE67JvooMr55Pgt9tCmRf
-         IZARdNzG38TsJF8AqUTCQOgGlHCQpvXd7s7KjfMvi54SMPdoKzcHwhmI9QMz2iczOOt7
-         7l0NCR4h8GBVIUS/dqA8Q2uiNhuWHHZBqkOWj3KUuC5oFGmj/Qh59ukVaSOkRX3miYkw
-         qdLdYwr5Ni7OTizBwJhBkyM7TMUDkp2IM8FohE4pII5yAcn1u1Bo+FMTbCM8lqt3J/+e
-         9VXQ==
-X-Forwarded-Encrypted: i=1; AL+hErEsLBp8GMA5TW/OYOfW52bZ6gcLTg9qh84faXo9mga8d2R0U1faTxaN5NnTmgQ+9i8uVTdYIG2GrARdBKA=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGQRiENYqQ/jKF4TZaL/mU4huqGzC0NCabe2f2IVLW2nnY8HUqL
-	ine1DkwdK5yteqcvOLQgAa3BwcxfkawdS8hUvveaVDVh1UvqdeNm97Ob
-X-Gm-Gg: AZFdTZeXPGJMRgRrOyvIsCRqL7qlDtLmAy6o8oXI4iYt4fFFmhEQ1mNXix1pnU8g5wv
-	3ok8DEdUDY4hHeMvUYSzDhPZDytWMX3Cp9qBvw15EfzJmT6krPhza4BSdCGREntglfMjEwSPeSu
-	sJzR79GNP+DrD0RzlnLdfReZ2L421OE57l7Kkv7BnI4StqUe1cTXJv7PzbY8BySP5rlUgkeZUVv
-	GL4DhsxGPvDisQ2XQrvBBwccrFbPHLCImV2e6T3rKDZL/xqVPZvEK7xIdgu54LW26dA+NhEegHl
-	BAK8EJGPvxCKWaFL1aEGPFmY4J5c7SIbSV03lNw7TJDL5mSZzjOVP2zvyZiFdqe0K73Bbo3IwUo
-	lsuxoMnH2RiBvK/K17x/xFsZTBAVSK2AR/u4XzLyDCsJ56spigXHHDyczrFktt+wy2NoiEa7k2Q
-	We6X20pIiejvxqdM0/IZGnguX775qV/bvTq+n1BOwGMYcuGo2eg7xSbIRosUkw5CENHTNlfU3I8
-	ZZozPeIf85jSrk/kiH/nIpwzfncD0uZdZFEWsKEUAa5kNJAaeBju/WiODeHlkuUJqwLFK0wIm7A
-	cCcheXbu1dK4581JrO9YOUTmazjY3ndLS8l03Q/zSFu38di6P5/u8KN4/M08/cVOko4hEg4Ti0O
-	0iQu4KQevbhj4hVPLk/KJprqZfOBKAoV4JJmSNOlbUh58K0uJ5crgudTX/eSrmzS5jHm8nl3eXv
-	Mie/HGkakHJP9GuBnE7EZ9E+lCBQWRISL6bXafBOZFhlOyjSjirwfbPY02r/uF49VddS2Ay8/DO
-	gLOT6R6RVa01N2HI2q4k3PW
-X-Received: by 2002:a05:600c:3485:b0:4bd:c354:3886 with SMTP id 5b1f17b1804b1-4bdcf8e79fcmr294531095e9.34.1798459276949;
-        Mon, 28 Dec 2026 04:01:16 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1573-e1f4-a2fa-9031.ipv6.o2.cz. [2a00:1028:8388:a84e:1573:e1f4:a2fa:9031])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46af74bsm482248735e9.2.2026.12.28.04.01.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 04:01:16 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Hari Bathini <hbathini@linux.ibm.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Naveen N Rao <naveen@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Lukas Stockner <lukas@lukasstockner.de>,
-	linuxppc-dev@lists.ozlabs.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 4/4] powerpc32/bpf: Add exception table entries for BPF_PROBE_MEMSX loads
-Date: Mon, 28 Dec 2026 13:01:10 +0100
-Message-ID: <20261228120110.57898-5-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261228120110.57898-1-pepe.schlehofer@gmail.com>
-References: <20261228120110.57898-1-pepe.schlehofer@gmail.com>
+        d=1e100.net; s=20260707; t=1798479857; x=1799084657;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Df4W9l641cDaEqCQ/drabkrPhDWf9K/ES1W5B38b36w=;
+        b=NaK3DN3k3nYrN+U6hXxBGmGI8cnZ2dtlm0Zslpl5dINQMCsCnctBIyr0R3R5sTOAEn
+         NkrovNVP+1Y2eTTK5nr3CNZPEkIqMzqRK1v7PNI8jtskao3Q7Ht7ssrnHkK7ElQg/i5P
+         V+CRgUJToHZkibxGdEqGC1ARzzPU33Krkfr6u3+TPE5cyDxMaklv+2bPK/jIUfNkgjvs
+         SxcJ5BoJ743ss9uvQKgb04+QZr18eMophC8zcJbFCg0A0EkUhhwGBNyaIljnHAB/op48
+         jj42NObQsB5iPqfAKw1PiKEv1MP+hrgEW/NxdlAAJnGE5VnT3dC/MvuAJGzPGEFigSK/
+         GoTQ==
+X-Forwarded-Encrypted: i=1; AL+hErEaF+PBixyfb3cS3SqF27MFZ1+Q5hTrXj1xu1txDH5Y/wh/1+YR1CxIjOQNZOuliKdn/rfcydFWSTD4xrg=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHFbr6EmyDabdoYR6ZS/2+nk9xOZ+gXDR+zsAZzAoDpuYUWcx/r
+	/pw8PjkZRD1CY5l6KlXc75yJHADMtarNaQwCiQRNmywJ2yDyxpmrjR6nVyGAWdv5JKPBZR85Or1
+	xbJ82gKOgyI2N8fHfAmHZ0MsuMCVB824=
+X-Gm-Gg: AZFdTZcpx+XKDOfSmX3uSTT0R1l68c82zH9aUx1ZJ4TQ/J+PWS9QToUOB+UWCaSu772
+	fAblmNBZIQ1KClletsVGfGhYkTFiI9IUs7ZZwIupBnaYBbz0b5YXKmFn8Fg9G2AntcFCsJZHVCu
+	/1fAmSugIokXrIRVEJzosRZ6MEC5AHx/822XmyY0KR3izl9097/z14iYtKIshIbeRdgMslrDKvJ
+	V96aik0/iMzxuKB50lv0sUn7RyDEVvHRaNMTp3vvDqDPkUtD3kbGPFJo0x43BGg+Y+TsoxrH2aT
+	KuswKz7PppdtwzqIRhE2s/OBa6piZTShvvXypD46qPsexJCRb1d5px63ZlLLl9n6Abq5blnE7TV
+	v223MNIWn/X3hacv8rW0HSZqpNP6JTmgDhF9pxyL+a2xBAmImFthrral9ibVJhFda3xjWWB65pD
+	l8vbxKaIOVKcYAS68=
+X-Received: by 2002:a05:690c:c511:b0:8b9:3d8c:bc07 with SMTP id
+ 00721157ae682-8b93d8cbd1amr44397957b3.8.1798479856866; Mon, 28 Dec 2026
+ 09:44:16 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -119,61 +104,137 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+References: <20261217184504.3315792-3-bestswngs@gmail.com> <ayrdK_V5BGsc-SIc@kernel.org>
+In-Reply-To: <ayrdK_V5BGsc-SIc@kernel.org>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Tue, 29 Dec 2026 01:43:39 +0800
+X-Gm-Features: Aa3M54oGiPwYhZ_QmcCYR7fcw-whFeIXKpDpJZ06zJu96K3d3d7d1zLHDaGVeG4
+Message-ID: <CANgPUi3oqeszj2o6E49E6nxWPTtrU4222yX2Kfa=QFc92_dzBA@mail.gmail.com>
+Subject: Re: [PATCH] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ interrupts
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Peter Huewe <peterhuewe@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, linux-integrity@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	Xiang Mei <xmei5@asu.edu>, co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-BPF_PROBE_MEMSX is a BPF_PROBE_MEM load that extends the sign. When its
-address is not mapped, the program should get 0 and continue. But the JIT
-adds an exception table entry only for BPF_PROBE_MEM, so the kernel
-crashes.
+On Wed, Dec 23, 2026 at 4:27=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
+ wrote:
+>
+> On Thu, Dec 17, 2026 at 10:45:06AM -0800, Weiming Shi wrote:
+> > tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), an=
+d
+> > calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
+> > VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
+> > completion after ibmvtpm_reset_crq() re-registers the queue across
+> > kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
+> >
+> >   BUG: Kernel NULL pointer dereference on read at 0x00000000
+> >   Oops: Kernel access of bad area, sig: 11 [#1]
+> >   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kerne=
+l/sched/wait.c:153)
+> >   Call Trace:
+> >    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/t=
+pm/tpm_ibmvtpm.c:579)
+>
+> I guess this would be enough, or?
+>
+> >    __handle_irq_event_percpu (kernel/irq/handle.c:209)
+> >    handle_irq_event (kernel/irq/handle.c:246 kernel/irq/handle.c:263)
+> >    handle_fasteoi_irq (kernel/irq/chip.c:768)
+> >    generic_handle_irq (include/linux/irqdesc.h:188 kernel/irq/irqdesc.c=
+:687 kernel/irq/irqdesc.c:702)
+> >    __do_irq (arch/powerpc/kernel/irq.c:259)
+> >    do_IRQ (arch/powerpc/kernel/irq.c:269 arch/powerpc/kernel/irq.c:308 =
+arch/powerpc/kernel/irq.c:315 arch/powerpc/kernel/irq.c:313)
+> >    hardware_interrupt_common_virt (arch/powerpc/kernel/exceptions-64s.S=
+:1652)
+> >    ---- interrupt: 500 at plpar_hcall_norets (arch/powerpc/platforms/ps=
+eries/hvCall.S:126)
+> >    LR: vio_enable_interrupts (arch/powerpc/platforms/pseries/vio.c:1712=
+)
+> >    tpm_ibmvtpm_probe (drivers/char/tpm/tpm_ibmvtpm.c:655)
+> >    vio_bus_probe (arch/powerpc/platforms/pseries/vio.c:1240)
+> >    really_probe (drivers/base/dd.c:707)
+> >    __driver_probe_device (drivers/base/dd.c:869)
+> >    device_driver_attach (drivers/base/dd.c:1211)
+> >    bind_store (drivers/base/bus.c:267)
+> >    drv_attr_store (drivers/base/bus.c:125)
+> >    sysfs_kf_write (fs/sysfs/file.c:145)
+> >    kernfs_fop_write_iter (fs/kernfs/file.c:351)
+> >    vfs_write (fs/read_write.c:575 fs/read_write.c:667)
+> >    ksys_write (fs/read_write.c:719)
+> >    system_call_exception (arch/powerpc/kernel/syscall.c:42)
+> >    system_call_common (arch/powerpc/kernel/interrupt_64.S:289)
+> >   Kernel panic - not syncing: Aiee, killing interrupt handler!
+> >
+> > Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
+> > registering the CRQ, which also avoids resetting crq_q->index after an
+> > early interrupt advances it.
+> >
+> > This change was developed with assistance from an LLM.
+> >
+> > Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to suppor=
+t IBM vTPM")
+> > Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
+> > Reported-by: <co+f1852cd9e7afa305@bugs.sh>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> > Cc: stable@vger.kernel.org
+> > ---
+> >  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
+> >  1 file changed, 2 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmv=
+tpm.c
+> > index 51c7e2add3d2..08efc48a5a5c 100644
+> > --- a/drivers/char/tpm/tpm_ibmvtpm.c
+> > +++ b/drivers/char/tpm/tpm_ibmvtpm.c
+> > @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_de=
+v,
+> >       }
+> >
+> >       crq_q->num_entry =3D CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+> > +     crq_q->index =3D 0;
+> >       init_waitqueue_head(&crq_q->wq);
+> > +     init_waitqueue_head(&ibmvtpm->wq);
+> >       ibmvtpm->crq_dma_handle =3D dma_map_single(dev, crq_q->crq_addr,
+> >                                                CRQ_RES_BUF_SIZE,
+> >                                                DMA_BIDIRECTIONAL);
+> > @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_d=
+ev,
+> >               goto init_irq_cleanup;
+> >       }
+> >
+> > -     init_waitqueue_head(&ibmvtpm->wq);
+> > -
+> > -     crq_q->index =3D 0;
+> > -
+> >       dev_set_drvdata(&chip->dev, ibmvtpm);
+> >
+> >       spin_lock_init(&ibmvtpm->rtce_lock);
+> >
+> > base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> > --
+> > 2.56.1
+> >
+>
+> Br, Jarkko"
 
-Add the entry for both.
+Hi Jarkko,
 
-Fixes: 8ecf3c1dab1c ("powerpc/bpf/32: Fix failing test_bpf tests")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- arch/powerpc/net/bpf_jit_comp32.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+It looks good and should be enough.
+Sorry, too late. I'll send v2.
 
-diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-index df11a67027fc..a29162d1e5ad 100644
---- a/arch/powerpc/net/bpf_jit_comp32.c
-+++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -1115,7 +1115,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 					EMIT(PPC_RAW_LI(dst_reg_h, 0));
- 			}
- 
--			if (BPF_MODE(code) == BPF_PROBE_MEM) {
-+			if (BPF_MODE(code) == BPF_PROBE_MEM || BPF_MODE(code) == BPF_PROBE_MEMSX) {
- 				int insn_idx = ctx->idx - 1;
- 				int jmp_off = 4;
- 
-@@ -1129,8 +1129,16 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 				 * emitted for BPF_B/H/W case. So, set ex->insn to the
- 				 * instruction that could fault and skip over both
- 				 * instructions.
-+				 *
-+				 * BPF_PROBE_MEMSX always needs a second instruction for
-+				 * the higher 32-bit and BPF_B a third one.
- 				 */
--				if (size == BPF_DW || !fp->aux->verifier_zext) {
-+				if (size == BPF_DW || BPF_MODE(code) == BPF_PROBE_MEMSX ||
-+				    !fp->aux->verifier_zext) {
-+					insn_idx -= 1;
-+					jmp_off += 4;
-+				}
-+				if (size == BPF_B && BPF_MODE(code) == BPF_PROBE_MEMSX) {
- 					insn_idx -= 1;
- 					jmp_off += 4;
- 				}
--- 
-2.54.0 (Apple Git-157)
-
+Best regards,
+Weiming Shi
 
