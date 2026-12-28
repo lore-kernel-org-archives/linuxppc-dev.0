@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1EF606A683
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F06606A693
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpfsYmR/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6Bs2W3G
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jyrRs4hXgz2yjm;
-	Tue, 29 Dec 2026 09:22:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798496537;
-	cv=none; b=i7SxsJx6jfZa52lhxZLKaIaN1hVHKmg70dOWkPsw9KCiwbIERMNz9UyiV/VfAzwB5+IaT578juCSzY1rlH3TQ99q8tnSy1V+WRAtophsbhUlP0kXoAguoXa1YWZNuVtOkm60dYGc+LO/ffpTneiaeGOG3tbOrZdAmoDk5BqbrQYv7BUECmGULg+2UGjO/FrDe8Taj3eie8tROJn/7MwGqH/4hGsPHbAq2I7wjEiDAEgvytmeCU6hmszfZHKPTKQTOY23fQt9sXmgSnqSNQyvveoopFdRuUMMdIW5PrqBbjWkLfrRSxw74HKCeqMWhQx9o0mqqsFZNzVdqkcqn1/kkQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jyrRv1cNNz30MY;
+	Tue, 29 Dec 2026 09:22:19 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798496538;
+	cv=none; b=mDpHKYPyo9C0tjtSOH5uMW0XZFD5qO9nOu0uSX+/kam82ejfnRMQVgDKuUxmCnKms61KCPRX+whEd0vNzWeGaS0EY+lxpw3Z2YrkAk0Pjh/WxYiG9iu/OovpVWxqnPzVg0miMH/Nxa5oP2qFMlTb6STqwX0m4UhShYBfpujz0RT4916M8Bwd493NLxzd6O2jAbXfPdv6+M7T6ERULamvj4w4CrahWRkYIXbScReG0v57L8FntY3PXyI81GgUv569MXlwB3tROoOgZ2S5lLhMmC+slW2kcbBvUMvCvyI/XduyFUliuRbomGTKMRQbHejmFZRl9/MbXRlE3W1nh7T32Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798496537; c=relaxed/relaxed;
-	bh=SaCskmUeuM+3PPMx+qGMVG5dMWe1OFwsyOQ6wv/hWFk=;
+	t=1798496538; c=relaxed/relaxed;
+	bh=0yeuT+2/OecwWkrd/ku+HsvdYCuEV/PkaiNt78Ll/UU=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=VWL217SKvIC8mbG9/jA27/R1ofVSUvto2/TvUHJvgA1u5dcGFgXqNqVo1TT1yyMkag+EhNX1mJFsUdqrU1RhCgGjtv1FWATrV7Q8MRyoTJn0EUEpf53lC9Ymsx6+Xa5ISqyt+sin3Z67h4YoBBeWC+QkVQAVHilK9x4aw1oyyJbsO1+3GFxbi/uKXsFXP+Iya0njW0n1XE6OXnuvvqHdLHap9vpIjbGKY6fxruJ22fsfJqARvZ3jGuxRjmi0sU8dBoBNnBsaBpUa9mzzeU0JHu8yN/7qEfkfmqXXv+Tj+6Gu/X0UNqZQn3Zuxaz8EYQf/SSjS/3Lp341zYc7kFlvtA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpfsYmR/; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=H3zU0F8GfJsao1/FhKnxXKo/ye/05v78p8x0qRmwisUEBjc/lseUOZmQBp46m48kfJ/Fsa/CXXLUGVAJW/8O1YMBCQ+Ig1b1B/hd4rjC5WfZ774iCl8pdc1ZmSjUp3UkH/lnphOqrklKhHvBhTGF3S9BorT6PY7fhepbHvJQRw6zebB+Hs5P190Tf60IKKuHRTOIFq9E0vxiNghXxAOaEkC5Fiju6t5PFE+1rzJil2IWzcLV0CWOLtO/p7+V+ssS3zpADe6WhrFIr9B3lDRkyQV0SnLDhZNCrwJWLKZbxp/2NALYRAzFX1EQtRbqq9QIogppyfojRspSnvSgnFa1HQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6Bs2W3G; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpfsYmR/;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6Bs2W3G;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyrRr0zLYz2ygm
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 09:22:15 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyrRs1yh9z2yhY
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 09:22:17 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E127243F0D;
-	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639C71F000DB;
+	by sea.source.kernel.org (Postfix) with ESMTP id 71FDB40670;
+	Mon, 28 Dec 2026 22:22:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82F51F000D9;
 	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496533;
-	bh=SaCskmUeuM+3PPMx+qGMVG5dMWe1OFwsyOQ6wv/hWFk=;
+	s=k20260515; t=1798496534;
+	bh=0yeuT+2/OecwWkrd/ku+HsvdYCuEV/PkaiNt78Ll/UU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NpfsYmR/umaTYRiPaNjxtmJb3wry5aZ5qaHLVZh7S4REu+kcDOmWM+0LA+WPckE8c
-	 eRTKeAluqmqzykP/6KAjqRn8jV+c1ZH5ZR29fAUxdFojs5Z7iJdy/1qHJKxDEZFXNe
-	 44/xzXYGN9dZcdk8+OT9chRie9ercW0+YWGVbrU+5B2f1Y4DNXhouE8EPDHRJwvd/+
-	 6bnZpLTKyissLK3Ur0AFQxBBc3D9Kp5bJK4BqcReeDV5Urm1fYXsjwmO4RsADfg6Sy
-	 5v3DILuUXq4yGmvtq0OgPQEaNNACKzsrzSwHcADPr8Davi/bjRee6XO7as1ACuTkxZ
-	 D9VGvbIlm1s5g==
+	b=Y6Bs2W3GscXM1kpX0rO8PSGoJAG1IoAH8FXTMjICMENHkAUAdW6rKoW9bTDGIHCl2
+	 TMhAhHORtYuxMtzJoC+lnIPc/+WTh0DGhc285hR1AcGsAmuYuUxDyJxrsGd+Zs3BmH
+	 GKEFE5H155zEsKizkoC6GVo4ateJxm97/2eNSIkLmOnvOYNjTLNQbNIjdj1GTSo9Xc
+	 xk5dakob2yaKRcf8/vMq2sBkvJ3C48Ks15QikO02OwAYnq4I283G9vM1zcF2BP/9wz
+	 EWls0sHckQ/2cblbnWrN1aIAw3mPujR3qioxe/OS0ro+qMlCBlsEQ6TRf3csGczHx/
+	 TrS6fa32ENbIA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -59,9 +59,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 01/40] crypto: aes - Prioritize library modes over template instances
-Date: Mon, 28 Dec 2026 14:21:04 -0800
-Message-ID: <20261228222145.1157409-2-ebiggers@kernel.org>
+Subject: [PATCH 02/40] crypto: arm/ghash-ce - Disable on big-endian kernels
+Date: Mon, 28 Dec 2026 14:21:05 -0800
+Message-ID: <20261228222145.1157409-3-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -86,102 +86,44 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The "*-aes-lib" crypto_skcipher and crypto_aead algorithms directly
-implement various AES modes without using the corresponding template.
-Currently, several of these algorithms have the same priority as the
-underlying algorithms (or in some cases, even lower).  This specifically
-affects: "cts", "xts", "gcm", "rfc4106", and "ccm".
+arch/arm/crypto/ghash-ce-core.S has two big-endian bugs:
 
-This makes them tie (or lose to) the template instances if those get
-instantiated too.  That's undesirable since it can make the less
-efficient template instances be used instead of the proper direct
-implementation of the modes.
+- gcm_aes_setkey() expands the AES round keys as CPU-endian u32 words,
+  whereas aes_encrypt loads them using vld1.8 rather than vld1.32.  On
+  big-endian kernels this loads each round key word with its bytes
+  reversed and produces wrong AES-GCM output.
 
-Of course, normally the existence of the direct implementations blocks
-the templates from being instantiated.  However, it's still possible for
-it to happen, e.g. via a user requesting "xts(ecb-aes-lib)".
+- ghash_update loads the optional head block using vld1.64 rather than
+  vld1.8 before unconditionally running vrev64.8 on it.  On big-endian
+  kernels, the two byte-swaps cancel out and produce wrong GHASH output
+  whenever a head block is passed.  This affects split AAD in AES-GCM,
+  and in older kernels it also affects standalone GHASH.
 
-Fix this by bumping up the priorities of the direct algorithm
-implementations to be above that of the underlying algorithms.
+For stable backports, just disable CRYPTO_GHASH_ARM_CE on big-endian
+kernels so that a working implementation is used instead.  A later
+commit migrating this code into lib/crypto/ will fix this to be
+endian-independent.
 
-Fixes: 20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
-Fixes: 94efa0c9fb36 ("crypto: aes - Add XTS support using library")
-Fixes: 8ca62072faa1 ("crypto: aes - Add GCM support using library")
-Fixes: f70ad727d1d6 ("crypto: aes - Add CCM support using library")
+Fixes: b575b5a1e625 ("ARM: 9286/1: crypto: Implement fused AES-CTR/GHASH version of GCM")
 Cc: stable@vger.kernel.org
-Acked-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- crypto/aes.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ arch/arm/crypto/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/crypto/aes.c b/crypto/aes.c
-index 2d884ff8c6945..71f4bf9f31c79 100644
---- a/crypto/aes.c
-+++ b/crypto/aes.c
-@@ -672,9 +672,10 @@ static struct skcipher_alg skcipher_algs[] = {
- 	{
- 		.base.cra_name = "cts(cbc(aes))",
- 		.base.cra_driver_name = "cts-cbc-aes-lib",
-+		/* 10 above cts(cbc-aes-lib) */
- 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
- 				      IS_ENABLED(CONFIG_SPARC) ||
--				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
-+				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
- 		.base.cra_blocksize = AES_BLOCK_SIZE,
- 		.base.cra_ctxsize = sizeof(struct aes_key),
- 		.base.cra_module = THIS_MODULE,
-@@ -726,9 +727,10 @@ static struct skcipher_alg skcipher_algs[] = {
- 	{
- 		.base.cra_name = "xts(aes)",
- 		.base.cra_driver_name = "xts-aes-lib",
-+		/* 10 above xts(ecb-aes-lib) */
- 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
- 				      IS_ENABLED(CONFIG_SPARC) ||
--				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
-+				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
- 		.base.cra_blocksize = AES_BLOCK_SIZE,
- 		.base.cra_ctxsize = sizeof(struct aes_xts_key),
- 		.base.cra_module = THIS_MODULE,
-@@ -1209,7 +1211,10 @@ static struct aead_alg aead_algs[] = {
- 	{
- 		.base.cra_name = "gcm(aes)",
- 		.base.cra_driver_name = "gcm-aes-lib",
--		.base.cra_priority = IS_ENABLED(CONFIG_X86) ? 500 : 110,
-+		/* 10 above gcm_base(ctr-aes-lib,ghash-lib) */
-+		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
-+				      IS_ENABLED(CONFIG_SPARC) ||
-+				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
- 		.base.cra_blocksize = 1,
- 		.base.cra_ctxsize = sizeof(struct aes_gcm_key),
- 		.base.cra_module = THIS_MODULE,
-@@ -1224,7 +1229,10 @@ static struct aead_alg aead_algs[] = {
- 	{
- 		.base.cra_name = "rfc4106(gcm(aes))",
- 		.base.cra_driver_name = "rfc4106-gcm-aes-lib",
--		.base.cra_priority = IS_ENABLED(CONFIG_X86) ? 500 : 110,
-+		/* 10 above rfc4106(gcm-aes-lib) */
-+		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
-+				      IS_ENABLED(CONFIG_SPARC) ||
-+				      IS_ENABLED(CONFIG_X86)) ? 520 : 130,
- 		.base.cra_blocksize = 1,
- 		.base.cra_ctxsize = sizeof(struct aes_rfc4106_key),
- 		.base.cra_module = THIS_MODULE,
-@@ -1251,7 +1259,13 @@ static struct aead_alg aead_algs[] = {
- 	{
- 		.base.cra_name = "ccm(aes)",
- 		.base.cra_driver_name = "ccm-aes-lib",
--		.base.cra_priority = 110,
-+		/*
-+		 * 10 above ccm_base(ctr-aes-lib,cbcmac-aes-lib), which averages
-+		 * ctr-aes-lib (500 or 110) and cbcmac-aes-lib (300).
-+		 */
-+		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
-+				      IS_ENABLED(CONFIG_SPARC) ||
-+				      IS_ENABLED(CONFIG_X86)) ? 410 : 215,
- 		.base.cra_blocksize = 1,
- 		.base.cra_ctxsize = sizeof(struct aes_ccm_key),
- 		.base.cra_module = THIS_MODULE,
+diff --git a/arch/arm/crypto/Kconfig b/arch/arm/crypto/Kconfig
+index f884b8b2fd933..b3819016b8b45 100644
+--- a/arch/arm/crypto/Kconfig
++++ b/arch/arm/crypto/Kconfig
+@@ -4,7 +4,7 @@ menu "Accelerated Cryptographic Algorithms for CPU (arm)"
+ 
+ config CRYPTO_GHASH_ARM_CE
+ 	tristate "AEAD cipher: AES in GCM mode (ARMv8 Crypto Extensions)"
+-	depends on KERNEL_MODE_NEON
++	depends on KERNEL_MODE_NEON && !CPU_BIG_ENDIAN
+ 	select CRYPTO_AEAD
+ 	select CRYPTO_LIB_AES
+ 	select CRYPTO_LIB_GF128MUL
 -- 
 2.98.0
 
