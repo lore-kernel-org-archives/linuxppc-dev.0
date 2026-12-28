@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7AC606A335
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB0E606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx7vK/mn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRODPLqf
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jyrS02vGTz3bgd;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jyrS06cjvz30DZ;
 	Tue, 29 Dec 2026 09:22:24 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798496544;
-	cv=none; b=PEw6dKmZIIbD3qTsWq0M7T15EAi5ULEXO0ah42JL0QTJEHugHcGsXeW21HYqQxFSKz+Nb5yIpQbXbx7Gb9/2Bj62DJs3SOo0zJZieJlysQO9J/3c9sSKVDeo4rpFhVeIeBlYFbogUVZjhJmJ3zklMbL1vldG3mptaZuWYAriF+d3Y4eN0wmz75TeK60Mc+DUN/Slo1Nv2iqM2ebNKHbfZHDWfN80AcewAk1fh8o+yGy5CSyGvdBJpVgf4y87ihi/UjhDRhoqWPQBmgt2WoJeI0zQtMm4TVITUyI3IXF8XeKaBtuqjPyJbH5ferB6NT513HWfwerjq1+XSWJBD/b6Vg==
+	cv=none; b=nyxBq/mlwE/Ifduczd5sg3sGEqmgH4oIUs9WCLLYTzRDbX3/KA0nioc0IZ9EiI1OBilb8wjLRMLQHbEQJbOUE96/KroZHrYu+5YbWi9I+/fUWNv8ghWokGpnUxdgs1Fy6bm7rzXNX20T74I+cCaw6hNMBeFs0YLSxmumIPBbb6CAmBQ5pTNKPgSP6jM69S4t6bQK9LqwutWkiC2Ce30HFGwceele2gO1tsXmkXaVXwmajQHRArP7wigm4be+LanhCUY840QRLFk47OA1xYJ+gHGE7i8w9LZw5JsNkih7nFjRFO8dw8u4ls60ydVzsprYX1jrsmg88qIi/UkIe9p3LA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1798496544; c=relaxed/relaxed;
-	bh=dD/1X54x3swhlGmXJ7ANWep7/7Ji/E3dUy/Ggh4TO0o=;
+	bh=EI8xtO76HzES0iidHBaOd/ahXGUkvigUJP0XP7YNnpw=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=HrcWgbAi3vhTv4VCLv4VUSWsqm73/vgDy/JTqnxZ8x728r7rQmtfXakaDjrSWQ6DJDiOirN6KFZrGHTgJUaIT7+Ppquxckgntlqm9WtkZXmMZMTAxHXnid7vKZ8/Va9QJUMQp17kgNaFn//nuR7bmTPg7vD+h7TesLhSTsyHI3dDiTEcSyj0TOXpsIeBna5izoXr2fClmzA68NhGlDAooipnhXE0TKrrpAUpJ7HqlOnO14FjkcV5F3GwlIprRuM8I9JUNz5L7q6g9JmxrRPo7c2DhX0EH/FEEJs6ZQ7KzJmX51hU/PkMVgQ4scxLOMRQNE3dJhaRMVXMwpJ8vzkZig==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx7vK/mn; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=Q5jmPk4HIQ9R61FeDbwd3YWAYCyQx0O2QbEV8+zttolfiWxFhlxSkWge8mso1ERBqFWRl/4NN3Rh47w0L1PcFLWAaHaAxMThO2YLTSy/jZFw9p/IqjAmgwtdsPeUwuMNYb7tneMcydIQHr1PHwV5hdEOqbriRd9AO10Cyeifej5rejWw5DETL2RhQYGjNX4W/mRT/O9FbrpAHbFpveXYmOvr5A2tQkIdNAO2CyfbN90KednMwqyjOK+O6ypvhS2bcVEjPR/zEAQPhm+Rmi18LI0x9bZuZiVBKzHU2IV0nJxxw/H3JZ59myova4jP3q7Ne2FL8W/nK9HsKpuszrDlKQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRODPLqf; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx7vK/mn;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRODPLqf;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyrRs2WTxz2yhv
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 09:22:17 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyrRv6z1Kz30WF
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 09:22:19 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8050343251;
-	Mon, 28 Dec 2026 22:22:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 096891F000DE;
-	Mon, 28 Dec 2026 22:22:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C602E60091;
+	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21EEE1F000D9;
+	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496535;
-	bh=dD/1X54x3swhlGmXJ7ANWep7/7Ji/E3dUy/Ggh4TO0o=;
+	s=k20260515; t=1798496537;
+	bh=EI8xtO76HzES0iidHBaOd/ahXGUkvigUJP0XP7YNnpw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cx7vK/mnQP2d7+7EO60/IVXAoIrR1Yj3veUJOP+UTv7qyfENmEsMquMGSVj/03lCW
-	 atL/Z2ZdWG6WfggRJqYUI0mHLiTXgL0EzjDrewuuk7GKdnk1xKeEn0n6HR1gOmxi1+
-	 s+30Xerwx0Jxm5Uf/5c7Bn5fweX5RjiWBVTHVH+4ir1Ezl9VaJTucWgiHo6jelxkVQ
-	 8U3MKUkCu52/7fwktDVXxXhHmM7X4zeJXj/ceFvjs6H2dWR+dgijti6iuVvpKA22VC
-	 6ME01H19IRYRhv26vidyBUlPcyfsARvt4vv8kqDQKTtzBhZ5z8/4nmbyPdnEtD3yp3
-	 /68Bxmz9hYmbg==
+	b=hRODPLqfuJLf99c3B4Jh8/WTSFz5LBotaiLq69M1hKEmMZssbfo0+iYI74zEZ2V+g
+	 EtHL4RwkbK1wILWzxYF7ymKQrFx5dkFyxhf6yP+/i2TxgoejetiToJ0vQYq6cG/iht
+	 CBgLLeGLzXbvzInmPU6IAEcGpqD/PWWOGfAQUu7BLuyIJLcdAgpJKSEafp/acpKl09
+	 XsmP2qpdHhXTv8r8xPYzh9tDh9YA2urIT7gNcaK5TvdTI/Lx62tkXRVsE2X6SR4Py6
+	 bc65P5sKNGyUiDqJ8X0wHDO964DniU7DZ050Vh7ivDKPGDvCWxLroT3AjoMR7u8LPj
+	 7S0b7xO5VrubA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -58,9 +58,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 04/40] lib/crypto: tests: Add long-length incremental AEAD and skcipher tests
-Date: Mon, 28 Dec 2026 14:21:07 -0800
-Message-ID: <20261228222145.1157409-5-ebiggers@kernel.org>
+Subject: [PATCH 08/40] crypto: arm64/aes-neonbs - Use 32-bit registers for 'int rounds'
+Date: Mon, 28 Dec 2026 14:21:11 -0800
+Message-ID: <20261228222145.1157409-9-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -86,368 +86,118 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To bound preemption latency while using kernel-mode SIMD/FPU,
-arch-optimized symmetric cipher implementations can process data in
-chunks, often 4 KiB or 32 KiB.  Of the code tested by
-{aead,skcipher}-test-template.h, currently only the x86 AES-GCM code
-actually does this, but more code is expected to do it soon.
+Per AAPCS64, the upper 32 bits of registers holding 32-bit integer
+arguments are unspecified.  Use 32-bit registers when operating on
+'int rounds' in aes-neonbs-core.S.
 
-Commit 50f027997152 ("lib/crypto: tests: Test some longer lengths in
-AEAD tests") and commit 048d80634195 ("lib/crypto: tests: Test some
-longer lengths in skcipher tests") helped, but testing gaps remain such
-as AES-{GCM,CCM} incremental updates and AES-XTS continuation calls.
+In practice, this bug was very unlikely to be hit with the existing
+callers in aes-neonbs-glue.c.  On arm64, 32-bit loads and arithmetic
+instructions zero the upper 32 bits of the destination register.
+'rounds' is always a small positive 32-bit integer, never narrowed from
+a 64-bit value, and has no adjacent struct field to coalesce into a
+64-bit load.  Still, the assembly should comply with the ABI.
 
-Therefore, add test_aead_incremental_long() and
-test_skcipher_incremental_long() to cover these cases.
-
-Do this instead of simply increasing the max_data_len of
-test_aead_incremental_updates() and test_skcipher_incremental() so that
-the test runtime does not greatly increase and so that specific edge
-cases are tested.
+'blocks' has the same bug.  Later commits will fix that separately.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- lib/crypto/tests/aead-test-template.h     | 146 ++++++++++++++++++++++
- lib/crypto/tests/skcipher-test-template.h | 137 +++++++++++++++-----
- 2 files changed, 251 insertions(+), 32 deletions(-)
+ arch/arm64/crypto/aes-neonbs-core.S | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/lib/crypto/tests/aead-test-template.h b/lib/crypto/tests/aead-test-template.h
-index 3971ba0223c24..dfc0840d5a855 100644
---- a/lib/crypto/tests/aead-test-template.h
-+++ b/lib/crypto/tests/aead-test-template.h
-@@ -544,6 +544,151 @@ static void test_aead_incremental_updates(struct kunit *test)
- 	}
- }
+diff --git a/arch/arm64/crypto/aes-neonbs-core.S b/arch/arm64/crypto/aes-neonbs-core.S
+index ba1f981a5464d..74c7db2d76101 100644
+--- a/arch/arm64/crypto/aes-neonbs-core.S
++++ b/arch/arm64/crypto/aes-neonbs-core.S
+@@ -20,7 +20,7 @@
  
-+static size_t aead_min_nonce_len(void)
-+{
-+	size_t min_len = AEAD_VALID_NONCE_LENS[0];
-+
-+	for (size_t i = 1; i < ARRAY_SIZE(AEAD_VALID_NONCE_LENS); i++)
-+		min_len = min(min_len, AEAD_VALID_NONCE_LENS[i]);
-+	return min_len;
-+}
-+
-+/*
-+ * Test incremental encryption and decryption with long updates up to 64 KiB,
-+ * focusing on common SIMD chunk boundaries of 4 KiB and 32 KiB.  Each length is
-+ * tested as a single update, after a small partial-block prefix, and before a
-+ * small suffix.  Exact-size guarded buffers are used to detect overruns.
-+ */
-+static void test_aead_incremental_long(struct kunit *test)
-+{
-+	static const size_t lens[] = {
-+		4095, 4096, 4097, 16384, 32767, 32768, 32769, 65535, 65536,
-+	};
-+	static const struct {
-+		size_t prefix_len;
-+		size_t suffix_len;
-+	} splits[] = {
-+		{ 0, 0 },
-+		{ 7, 0 },
-+		{ 0, 7 },
-+	};
-+	const size_t max_len = 7 + 65536;
-+	/*
-+	 * Use the shortest valid nonce length.  For AES-CCM, longer nonces
-+	 * restrict the maximum message length to as little as 65535 bytes.
-+	 */
-+	const size_t nonce_len = aead_min_nonce_len();
-+	size_t tag_len;
-+	struct AEAD_KEY *key = aead_alloc_random_key(test, &tag_len);
-+	struct AEAD_CTX *ctx = alloc_buf(test, sizeof(*ctx));
-+	const u8 *pt_end = alloc_guarded_rand_buf(test, max_len) + max_len;
-+	const u8 *ad_end = alloc_guarded_rand_buf(test, max_len) + max_len;
-+	const u8 *nonce = alloc_rand_buf(test, nonce_len);
-+	u8 *ct_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 *out_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 *tag = alloc_buf(test, tag_len);
-+	u8 *tag2 = alloc_buf(test, tag_len);
-+	int err;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(lens); i++) {
-+		const size_t len = lens[i];
-+
-+		for (size_t j = 0; j < ARRAY_SIZE(splits); j++) {
-+			const size_t prefix_len = splits[j].prefix_len;
-+			const size_t suffix_len = splits[j].suffix_len;
-+			const size_t total_len = prefix_len + len + suffix_len;
-+			const u8 *pt, *ad;
-+			u8 *ct, *out;
-+
-+			KUNIT_ASSERT_LE(test, total_len, max_len);
-+			pt = pt_end - total_len;
-+			ad = ad_end - total_len;
-+			ct = ct_end - total_len;
-+			out = out_end - total_len;
-+
-+			/* One-shot encryption and decryption. */
-+			memset(ct, 0, total_len);
-+			memset(tag, 0, tag_len);
-+			err = AEAD_ENCRYPT(ct, pt, total_len, tag, ad,
-+					   total_len, nonce, nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			memset(out, 0, total_len);
-+			err = AEAD_DECRYPT(out, ct, total_len, tag, ad,
-+					   total_len, nonce, nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, pt, out, total_len,
-+				"Decryption didn't invert encryption; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+
-+			/* Incremental encryption. */
-+			memset(out, 0, total_len);
-+			memset(tag2, 0, tag_len);
-+			err = AEAD_INIT(ctx, total_len, total_len, nonce,
-+					nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			if (prefix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad, prefix_len);
-+			AEAD_AUTH_UPDATE(ctx, ad + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad + prefix_len + len,
-+						 suffix_len);
-+			if (prefix_len)
-+				AEAD_ENCRYPT_UPDATE(ctx, out, pt, prefix_len);
-+			AEAD_ENCRYPT_UPDATE(ctx, out + prefix_len,
-+					    pt + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_ENCRYPT_UPDATE(ctx, out + prefix_len + len,
-+						    pt + prefix_len + len,
-+						    suffix_len);
-+			AEAD_ENCRYPT_FINAL(ctx, tag2);
-+			KUNIT_ASSERT_TRUE_MSG(
-+				test, mem_is_zero(ctx, sizeof(*ctx)),
-+				"encrypt_final didn't zeroize context");
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, ct, out, total_len,
-+				"One-shot and incremental encryption gave different ciphertexts; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, tag, tag2, tag_len,
-+				"One-shot and incremental encryption gave different auth tags; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+
-+			/* Incremental decryption. */
-+			memset(out, 0, total_len);
-+			err = AEAD_INIT(ctx, total_len, total_len, nonce,
-+					nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			if (prefix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad, prefix_len);
-+			AEAD_AUTH_UPDATE(ctx, ad + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad + prefix_len + len,
-+						 suffix_len);
-+			if (prefix_len)
-+				AEAD_DECRYPT_UPDATE(ctx, out, ct, prefix_len);
-+			AEAD_DECRYPT_UPDATE(ctx, out + prefix_len,
-+					    ct + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_DECRYPT_UPDATE(ctx, out + prefix_len + len,
-+						    ct + prefix_len + len,
-+						    suffix_len);
-+			err = AEAD_DECRYPT_FINAL(ctx, tag);
-+			KUNIT_ASSERT_EQ_MSG(
-+				test, 0, err,
-+				"Incremental decryption failed; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+			KUNIT_ASSERT_TRUE_MSG(
-+				test, mem_is_zero(ctx, sizeof(*ctx)),
-+				"decrypt_final didn't zeroize context");
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, pt, out, total_len,
-+				"One-shot and incremental decryption gave different plaintexts; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+		}
-+	}
-+}
-+
- /*
-  * Test using guarded buffers for the plaintext, ciphertext, and associated
-  * data.  This detects out-of-bounds accesses, even in assembly code.
-@@ -1018,6 +1163,7 @@ static void benchmark_aead(struct kunit *test)
- 	KUNIT_CASE(test_aead_all_nonce_lens),		\
- 	KUNIT_CASE(test_aead_all_tag_lens),		\
- 	KUNIT_CASE(test_aead_incremental_updates),	\
-+	KUNIT_CASE(test_aead_incremental_long),		\
- 	KUNIT_CASE(test_aead_data_buffer_overruns),	\
- 	KUNIT_CASE(test_aead_alignment_consistency),	\
- 	KUNIT_CASE(test_aead_inplace),			\
-diff --git a/lib/crypto/tests/skcipher-test-template.h b/lib/crypto/tests/skcipher-test-template.h
-index 6053bc407c001..e1ff8fdaef985 100644
---- a/lib/crypto/tests/skcipher-test-template.h
-+++ b/lib/crypto/tests/skcipher-test-template.h
-@@ -570,6 +570,106 @@ static void test_skcipher_incremental(struct kunit *test)
- 	}
- }
+ 	.text
  
-+static void skcipher_check_split(struct kunit *test,
-+				 const struct SKCIPHER_KEY *key, const u8 *pt,
-+				 const u8 *ct, u8 *out, size_t data_len,
-+				 size_t split, const u8 *orig_iv,
-+				 const u8 *next_iv_enc, const u8 *next_iv_dec)
-+{
-+	const bool check_iv = skcipher_is_next_iv_defined(data_len);
-+	u8 iv[SKCIPHER_IV_BUF_SIZE];
-+
-+	memset(out, 0, data_len);
-+	skcipher_copy_iv(iv, orig_iv);
-+	SKCIPHER_ENCRYPT(out, pt, split, iv, key, false);
-+	SKCIPHER_ENCRYPT(&out[split], &pt[split], data_len - split, iv, key,
-+			 true);
-+	KUNIT_ASSERT_MEMEQ_MSG(test, ct, out, data_len,
-+			       "Wrong ciphertext with data_len=%zu split=%zu",
-+			       data_len, split);
-+	if (check_iv)
-+		KUNIT_ASSERT_MEMEQ_MSG(
-+			test, next_iv_enc, iv, SKCIPHER_IV_LEN,
-+			"Wrong next IV after encryption with data_len=%zu split=%zu",
-+			data_len, split);
-+
-+	memset(out, 0, data_len);
-+	skcipher_copy_iv(iv, orig_iv);
-+	SKCIPHER_DECRYPT(out, ct, split, iv, key, false);
-+	SKCIPHER_DECRYPT(&out[split], &ct[split], data_len - split, iv, key,
-+			 true);
-+	KUNIT_ASSERT_MEMEQ_MSG(test, pt, out, data_len,
-+			       "Wrong plaintext with data_len=%zu split=%zu",
-+			       data_len, split);
-+	if (check_iv)
-+		KUNIT_ASSERT_MEMEQ_MSG(
-+			test, next_iv_dec, iv, SKCIPHER_IV_LEN,
-+			"Wrong next IV after decryption with data_len=%zu split=%zu",
-+			data_len, split);
-+}
-+
-+/*
-+ * Test incremental encryption and decryption with long updates up to 64 KiB,
-+ * focusing on common SIMD chunk boundaries of 4 KiB and 32 KiB.  Each length is
-+ * tested after a minimal non-final prefix and, when aligned, before a minimal
-+ * suffix.  Exact-size guarded buffers are used to detect overruns.
-+ */
-+static void test_skcipher_incremental_long(struct kunit *test)
-+{
-+	static const size_t lens[] = {
-+		4080,  4095,  4096,  4097,  4112,  16384, 32752,
-+		32767, 32768, 32769, 32784, 65520, 65535, 65536,
-+	};
-+	const size_t prefix_len =
-+		max(SKCIPHER_MIN_DATA_LEN, SKCIPHER_NONFINAL_DATA_LEN_ALIGN);
-+	const size_t max_len = prefix_len + 65536;
-+	const struct skcipher_test_keys *keys = skcipher_alloc_test_keys(test);
-+	const u8 *pt_end = alloc_guarded_rand_buf(test, max_len) + max_len;
-+	u8 *ct_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 *out_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 orig_iv[SKCIPHER_IV_BUF_SIZE];
-+	u8 next_iv_enc[SKCIPHER_IV_BUF_SIZE];
-+	u8 next_iv_dec[SKCIPHER_IV_BUF_SIZE];
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(lens); i++) {
-+		const size_t len = lens[i];
-+		const size_t data_len = prefix_len + len;
-+		const struct SKCIPHER_KEY *key = skcipher_pick_key(keys, i);
-+		const u8 *pt;
-+		u8 *ct, *out;
-+
-+		if (!skcipher_is_data_len_valid(len))
-+			continue;
-+
-+		KUNIT_ASSERT_LE(test, data_len, max_len);
-+		pt = pt_end - data_len;
-+		ct = ct_end - data_len;
-+		out = out_end - data_len;
-+
-+		rand_bytes(orig_iv, sizeof(orig_iv));
-+
-+		/* Compute the expected results using one-shot en/decryption. */
-+		memset(ct, 0, data_len);
-+		skcipher_copy_iv(next_iv_enc, orig_iv);
-+		SKCIPHER_ENCRYPT(ct, pt, data_len, next_iv_enc, key, false);
-+		memset(out, 0, data_len);
-+		skcipher_copy_iv(next_iv_dec, orig_iv);
-+		SKCIPHER_DECRYPT(out, ct, data_len, next_iv_dec, key, false);
-+		KUNIT_ASSERT_MEMEQ_MSG(
-+			test, pt, out, data_len,
-+			"Decryption didn't invert encryption; data_len=%zu",
-+			data_len);
-+
-+		skcipher_check_split(test, key, pt, ct, out, data_len,
-+				     prefix_len, orig_iv, next_iv_enc,
-+				     next_iv_dec);
-+		if (len % SKCIPHER_NONFINAL_DATA_LEN_ALIGN == 0)
-+			skcipher_check_split(test, key, pt, ct, out, data_len,
-+					     len, orig_iv, next_iv_enc,
-+					     next_iv_dec);
-+	}
-+}
-+
- static void skcipher_check_all_splits(struct kunit *test,
- 				      const struct SKCIPHER_KEY *key,
- 				      const u8 *pt, u8 *ct, u8 *out,
-@@ -578,13 +678,10 @@ static void skcipher_check_all_splits(struct kunit *test,
- 	u8 orig_iv[SKCIPHER_IV_BUF_SIZE];
- 	u8 next_iv_enc[SKCIPHER_IV_BUF_SIZE];
- 	u8 next_iv_dec[SKCIPHER_IV_BUF_SIZE];
--	u8 iv[SKCIPHER_IV_BUF_SIZE];
+-	rounds		.req	x11
++	rounds		.req	w11
+ 	bskey		.req	x12
  
- 	rand_bytes(orig_iv, sizeof(orig_iv));
+ 	.macro		in_bs_ch, b0, b1, b2, b3, b4, b5, b6, b7
+@@ -395,7 +395,7 @@ SYM_FUNC_START(aesbs_convert_key)
+ 	movi		v15.16b, #0x80
+ 	ldr		q16, M0
  
- 	for (size_t data_len = 0; data_len <= max_data_len; data_len++) {
--		bool check_iv = skcipher_is_next_iv_defined(data_len);
--
- 		if (!skcipher_is_data_len_valid(data_len))
- 			continue;
+-	sub		x2, x2, #1
++	sub		w2, w2, #1
+ 	str		q7, [x0], #16		// save round 0 key
  
-@@ -597,35 +694,10 @@ static void skcipher_check_all_splits(struct kunit *test,
+ .Lkey_loop:
+@@ -415,7 +415,7 @@ SYM_FUNC_START(aesbs_convert_key)
+ 	not		v5.16b, v5.16b
+ 	not		v6.16b, v6.16b
  
- 		for (size_t split = SKCIPHER_MIN_DATA_LEN;
- 		     split + SKCIPHER_MIN_DATA_LEN <= data_len;
--		     split += SKCIPHER_NONFINAL_DATA_LEN_ALIGN) {
--			skcipher_copy_iv(iv, orig_iv);
--			SKCIPHER_ENCRYPT(out, pt, split, iv, key, false);
--			SKCIPHER_ENCRYPT(&out[split], &pt[split],
--					 data_len - split, iv, key, true);
--			KUNIT_ASSERT_MEMEQ_MSG(
--				test, ct, out, data_len,
--				"Wrong ciphertext with data_len=%zu split=%zu",
--				data_len, split);
--			if (check_iv)
--				KUNIT_ASSERT_MEMEQ_MSG(
--					test, next_iv_enc, iv, SKCIPHER_IV_LEN,
--					"Wrong next IV after encryption with data_len=%zu split=%zu",
--					data_len, split);
--
--			skcipher_copy_iv(iv, orig_iv);
--			SKCIPHER_DECRYPT(out, ct, split, iv, key, false);
--			SKCIPHER_DECRYPT(&out[split], &ct[split],
--					 data_len - split, iv, key, true);
--			KUNIT_ASSERT_MEMEQ_MSG(
--				test, pt, out, data_len,
--				"Wrong plaintext with data_len=%zu split=%zu",
--				data_len, split);
--			if (check_iv)
--				KUNIT_ASSERT_MEMEQ_MSG(
--					test, next_iv_dec, iv, SKCIPHER_IV_LEN,
--					"Wrong next IV after decryption with data_len=%zu split=%zu",
--					data_len, split);
--		}
-+		     split += SKCIPHER_NONFINAL_DATA_LEN_ALIGN)
-+			skcipher_check_split(test, key, pt, ct, out, data_len,
-+					     split, orig_iv, next_iv_enc,
-+					     next_iv_dec);
- 	}
- }
+-	subs		x2, x2, #1
++	subs		w2, w2, #1
+ 	stp		q0, q1, [x0], #128
+ 	stp		q2, q3, [x0, #-96]
+ 	stp		q4, q5, [x0, #-64]
+@@ -493,7 +493,7 @@ SYM_FUNC_END(aesbs_encrypt8)
  
-@@ -1223,6 +1295,7 @@ static void benchmark_skcipher(struct kunit *test)
- #ifdef SKCIPHER_INCREMENTAL
- #define SKCIPHER_INCREMENTAL_KUNIT_CASES			\
- 	KUNIT_CASE(test_skcipher_incremental),			\
-+	KUNIT_CASE(test_skcipher_incremental_long),		\
- 	KUNIT_CASE(test_skcipher_incremental_all_splits),
- #else
- #define SKCIPHER_INCREMENTAL_KUNIT_CASES
+ 	.align		4
+ SYM_FUNC_START_LOCAL(aesbs_decrypt8)
+-	lsl		x9, rounds, #7
++	lsl		w9, rounds, #7
+ 	add		bskey, bskey, x9
+ 
+ 	ldr		q9, [bskey, #-112]!		// round 0 key
+@@ -568,7 +568,7 @@ SYM_FUNC_END(aesbs_decrypt8)
+ 	mov		x19, x0
+ 	mov		x20, x1
+ 	mov		x21, x2
+-	mov		x22, x3
++	mov		w22, w3
+ 	mov		x23, x4
+ 
+ 99:	mov		x5, #1
+@@ -594,7 +594,7 @@ SYM_FUNC_END(aesbs_decrypt8)
+ 	ld1		{v7.16b}, [x20], #16
+ 
+ 0:	mov		bskey, x21
+-	mov		rounds, x22
++	mov		rounds, w22
+ 	bl		\do8
+ 
+ 	st1		{\o0\().16b}, [x19], #16
+@@ -641,7 +641,7 @@ SYM_FUNC_START(aesbs_cbc_decrypt)
+ 	mov		x19, x0
+ 	mov		x20, x1
+ 	mov		x21, x2
+-	mov		x22, x3
++	mov		w22, w3
+ 	mov		x23, x4
+ 	mov		x24, x5
+ 
+@@ -675,7 +675,7 @@ SYM_FUNC_START(aesbs_cbc_decrypt)
+ 	ld1		{v7.16b}, [x20]
+ 
+ 0:	mov		bskey, x21
+-	mov		rounds, x22
++	mov		rounds, w22
+ 	bl		aesbs_decrypt8
+ 
+ 	ld1		{v24.16b}, [x24]		// load IV
+@@ -764,7 +764,7 @@ SYM_FUNC_START_LOCAL(__xts_crypt8)
+ 	stp		q16, q17, [x6]
+ 
+ 	mov		bskey, x2
+-	mov		rounds, x3
++	mov		rounds, w3
+ 	br		x16
+ SYM_FUNC_END(__xts_crypt8)
+ 
+@@ -838,7 +838,7 @@ SYM_FUNC_START(aesbs_ctr_encrypt)
+ 	next_ctr	v7
+ 
+ 	mov		bskey, x2
+-	mov		rounds, x3
++	mov		rounds, w3
+ 	bl		aesbs_encrypt8
+ 
+ 	ld1		{ v8.16b-v11.16b}, [x1], #64
 -- 
 2.98.0
 
