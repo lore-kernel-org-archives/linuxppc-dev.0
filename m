@@ -2,71 +2,111 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170A5606A335
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 23:12:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31774606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 23:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KUzFCwg+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jysYy5qqLz3bb2;
-	Tue, 29 Dec 2026 10:12:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798499558;
-	cv=none; b=dEYOfw4puyxBfQqO5yyHXWSIxMners4Es2c2Zk3Vvynhqz7/RiGq2QqBf7xck7rzeMZ2oY+CbsDD3I00/nyFlp2bRg2KB1FQqt2SUOKVDIqHySXAuIaVk0yDF7V8GYbV1T4jpn51CHwC/8is8cZ8e0xG75L02PQrK7DXZJwWRph2gKlCj1DkWSBhFZDnCeiud8BKTcKQj1IaxOAsq43K4Vt6H1hK3xM4E8Sv3ba2DHSnhJc4zoOsJAHxGS5w6sNBiixQ5KSjlzfrLkpxWKfEOtLhrUKD3VJWYvk+vtW1OUwiJhkLY5VXyIWLk5LEdC6H3jlCKJCyyBFImn3AuiGt/A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jytXX182Vz3bYf;
+	Tue, 29 Dec 2026 10:56:28 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798502188;
+	cv=none; b=Lhx16zIgGxwXXsrX8cuXgUybVBnrckI4eIzGHK9Ad9db++HSKgvsQaTsmKlA2RmZFOxR0dFAlsKD8PN30y+bTHPczwoNYi0jEb3Wq9S/tUbNMCVVzaMbgJ1feelBfus35k93+KFQYGl33wsZjJtx700PzZ5x/AGMV02jPoSLLO59LpLxRvJYtI2TWCo0OlPj3mBPkyGqEyngbuN7RYXbn4cWZhSDgDx19gmtYHjY8OGQnRi+PFvNBlUj6Dq7E9sZXQ/reDPw+KyEPwb+FhNtvRf+ltIjvFiZdD/dztJzWuiJ3oKTZ771fdGMg4F9jhRLeO+BSoSxYDlawYE+ja46pw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798499558; c=relaxed/relaxed;
-	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=fD/bS5czh6Sq35YdR1XsNYY4Vz+nTjf2QvWU4WxwbuWcHe91W5H1cMJwjdZmpR3joP+bltigAFXUcWd8L/R5/mP1RFZu+pq+tewQbSv5rP1XIuen5ukTn0W1JhFdFXVyKTIyvKavsLmvXgnrRkPXd6eNpOGEsXTQPsmzb/kstLqNNUWerojJ0HFCpa1oT3pzFryngCLOZgSAg+ph4fHCwc8EWLoxqAoVutpPMQGY9JQ9+5pk3qMOd4Ys33dkcNS4Qq7+UNWV4ocQYzjNoX9MOjNdT7fpQn56OxwKH/mXTKrRb44vHD3lUlGpmX41Z1pEvjHWC3AixPpiYrQxfstc4w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1798502188; c=relaxed/relaxed;
+	bh=YAhIUvM6XFTTvflaoqJwfk6/614RbmnowcIHD9Ckra8=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=WRspeOH/jMyabr0tYOlAAyeFeU8JjLj/QZ6z2XyZEQwssRN5wileRh9FLkHAaz7R4/pvGo4fRaaDg1DeF+ojCAGKCvc2/r+/hrusy5s+CWc8mnlQxxiBRgLsai1LaOOFGae7uAVqGF+usyeLRFj5zVip3hIbeQAEKuulLc+2Q9wTLckLLQnSpqoNZToK+HBsPxqMcyOSmfKzaJjTMwX8Q2+NQtksiiWUwBhW7hKwe6pcMV7vYRIqfuNmLVV4heAbJ2iNLTGDsjwJONtzuWNKBpL38/aUS5s+nPyq5C1aeRCP1DZXqU673efysqyLnzab9p4jm+/sn6wmBspEEVEasQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KUzFCwg+; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KUzFCwg+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com; envelope-from=pepe.schlehofer@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com [IPv6:2a00:1450:4864:20::32e])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jysYx75Fbz3bZm
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 10:12:37 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1A67B61228;
-	Mon, 28 Dec 2026 23:12:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46C5B1F000DA;
-	Mon, 28 Dec 2026 23:12:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499555;
-	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OTc2ux8T94xtTYXoYBIoMnQKfD7xdfGnjjzH4tgpSgKQeNBYLBbFXIiwyxl9KAZ7B
-	 oP4mfVnaR3MlpLENwPYUnkBMOzf7jnAXUTPcP7gf7hBADE2u583n2/GmvydZ5kP9sU
-	 de6hRtxyrFeoPodlXn2VxtBSXO4FlmaDWfN9AfcLaaSvVeF/uAGejdC3xLTdFP0nT7
-	 JAuDTWHkqoDrwiPFQJ06cWzwQKBRcvDe7UVe1oGQlucgbIlRxxDqnrY05g4F34e0RY
-	 dwKqS3z4plvtrIJHar/30vW3fwdiCxbkvmkAbX+muCq4wl1iLcoV9ZRqptUus8DMG1
-	 FD28CGIhMNKdQ==
-Date: Mon, 28 Dec 2026 15:12:28 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
-	linux-crypto@vger.kernel.org,
-	=?us-ascii?B?PT9VVEYtOD9xP0JyZW5vPTIwTGVpdD1DMz1BM28/PQ==?= <leitao@debian.org>,
-	Nayna Jain <nayna@linux.ibm.com>,
-	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into
- lib/crypto/
-Message-ID: <20261228231228.GL2550@sol>
-References: <20261228222145.1157409-1-ebiggers@kernel.org>
- <sashiko-outbox-290954@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jytXV4mkqz30YZ
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 10:56:26 +1100 (AEDT)
+Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso8734185e9.0
+        for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 15:56:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798502181; x=1799106981; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YAhIUvM6XFTTvflaoqJwfk6/614RbmnowcIHD9Ckra8=;
+        b=KUzFCwg+oURB68DkIjf3JxUP+vv2DIkOvQ0P8w3VJqpDBEK7XckzSmETEl4EXfWos3
+         SQGIyXoSfm++PynM2ls6ywYwnTbFv3RPqoUuQQQMsVaECBdZn145TU8nD7dU8xLWjlXk
+         +q9T8f3X3Ou1/A4t+rtnMlEuJ/K2elQqgh8seSWTw520TAt55GX9YIj93DrqDhO7OdJN
+         LV33wx38dZLERJzuilsO/Zlk2lrj2ysjb7SqL3o170ZWjgLXunu50Dg2w5grFX2ST/sq
+         fbTZSAjet9bhNaTtx+RnVDYSEqbGRi+mmweqAsXeXV0vSV9TN+q9Xh2hZaNhVktjJCM7
+         JVGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798502181; x=1799106981;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YAhIUvM6XFTTvflaoqJwfk6/614RbmnowcIHD9Ckra8=;
+        b=dgjYhwINLcftIf3fPMbTlR8Ui48Ec2Fpy4UxCjbwoIrOYrRKQwGhUduX3vl0LWiQE+
+         9yrjiMRZwBGij6t14lSp1i7JYuE8nE6OUTIOU2yPfF3+5GCYgkp6llPi6rVW136X1zMe
+         lM7OUH7zzf6NybNspXTl+JwHHHtCEQFOxkhrqCM4mGzX2PJMPHRZHfZYdJKJhb9mZKbD
+         JOTNm+FcyOcKN7ag91hkqtjg9FKqC7WkzU9YyXWpw0v8lijVU9DDydXvz6ZK913M/6VU
+         GvYppWSjcASHIONoAoXZZMHlvnALzTwnv8n6Ut6dV7BVloFSmGqV+vQeFIDic2FvV1I3
+         GQaA==
+X-Forwarded-Encrypted: i=1; AL+hErEuDWMD4K36YYE0BUvQlwkeVWxQDATtrYk1KxGAvwrlhNpOmd85SaIFUqcvMYfvMPI5KoMBz/1fQGhBZIQ=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEp2i1nyvdsnaVn/fK25JllMIruw0xtNPrIosuXIAF7lHioT4j2
+	byN58HvatP1hS7e+EbIMYGTv8WMTNzCvs+4RHGoiTpR59CrmiMKcFS9+
+X-Gm-Gg: AZFdTZcjUUF0T8yNrTulMUDlQzdNelXK/voFxdqqY3nn8AgUHNqHk/zQ6zOapBEpgyg
+	GkliSt9IjT+QUaoUP0KchYA/XNdYCfQFigcpkTGhy3T08VeHW7ZMrJHxYBJC+wed0YluKJS50eF
+	8GqqKU8q7/SQ7ADU04ZqiXAOxchsm3aNbvibOsJj8nF5Ex0PwYKTk0WeZAQY6pTAQ5LFbzMRkWy
+	qJxVXspP8s02vrn2nwawL4rNm7Pbf/iGH1espQohb9amd25DnSfaoMktoXKu+UJFoDAxrNTKGiw
+	rF8y4q4GdSxpRGQHK2lIuekWM7P25jJ+VgCN/dqsh/PnUw36jsFUF+XtH3vwHzxzIszYmWUNH8f
+	Diq7Kyhg0S3Q2sRm/U5L3OXiZOjnobr8sbemiqsVF6JihxcVBZy0TFzcoScfiMoTlk+isvO+yX4
+	TxaOiorHbaf+HeMMI9N+ftbIQ1/PnFHJK0G0FMCUsTkJPa73CDiG3JS5BNZdSYm8d7Hgwnhrjq3
+	1cInHVWgatzXezuVN+XQBpqM1DbJiaNUsD4KdGe/x/cpG7hE4VkI2UND9oLf5L7PDqnAkVD4UT2
+	2wn7m432MnF9UcTkc30nvQEBnyTU75dLiaQk/CA4taizdFADbqQjjZ/0zBpcCGxuks6yW8R/HGn
+	rc6OLRO8NOVzfI27JxOD/Ats2L5Pf0GcG65T8mXGxtp8n5YKZM5xkwflt1PUD8I6kaSSAtyj5nr
+	ZeHoF5gaFDkaauzrDHoKzLjaAmIj3Ari1mwjuV07Okrq3SjjJM5w36y05GFfAl+3+8cP73Idkfm
+	Ws=
+X-Received: by 2002:a05:600c:83c8:b0:4bd:c650:f6c4 with SMTP id 5b1f17b1804b1-4bdcf8c6e6bmr347193425e9.14.1798502181132;
+        Mon, 28 Dec 2026 15:56:21 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-39a3-4045-ad43-8046.ipv6.o2.cz. [2a00:1028:8388:a84e:39a3:4045:ad43:8046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm753481595e9.4.2026.12.28.15.56.20
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 15:56:20 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Utku Erol <utkuerol71@gmail.com>
+Cc: bpf@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Hari Bathini <hbathini@linux.ibm.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Naveen N Rao <naveen@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Lukas Stockner <lukas@lukasstockner.de>
+Subject: Re: [PATCH bpf v2 0/2] bpf, powerpc: Fix two PPC32 JIT miscompilations
+Date: Tue, 29 Dec 2026 00:56:19 +0100
+Message-ID: <20261228235619.48925-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261228231150.734223-1-utkuerol71@gmail.com>
+References: <20261228221547.711994-1-utkuerol71@gmail.com> <20261228231150.734223-1-utkuerol71@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -80,73 +120,37 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-290954@kernel.org>
-X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 10:43:19PM +0000, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 40-patch series:
-> 
-> - Patches 2-7, 10-12, 14, 17-20, 27-32, and 36-39: no issues found.
-> - Patch 1 ("crypto: aes - Prioritize library modes over template..."): 2
->   potential issues (1 Medium, 1 Low)
-> - Patch 8 ("crypto: arm64/aes-neonbs - Use 32-bit registers for..."): 1
->   potential issue (1 Low)
-> - Patch 9 ("crypto: arm64/ghash-ce - Use 32-bit register for 'in..."): 1
->   potential issue (1 Low)
-> - Patch 13 ("lib/crypto: arm64/aes-cbc: Migrate optimized code in..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 15 ("lib/crypto: arm64/aes-xts: Migrate optimized code in..."):
->   1 potential issue (1 Medium)
-> - Patch 16 ("lib/crypto: arm64/aes-ccm: Migrate optimized code in..."):
->   1 potential issue (1 Medium)
-> - Patch 21 ("lib/crypto: arm/aes-ecb: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 22 ("lib/crypto: arm/aes-cbc: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 23 ("lib/crypto: arm/aes-ctr: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 24 ("lib/crypto: arm/aes-xts: Migrate optimized code into..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 25 ("lib/crypto: arm/gf128hash: Add 64-bit PMULL accelera..."):
->   1 potential issue (1 Low)
-> - Patch 26 ("lib/crypto: arm/aes-gcm: Migrate optimized code into..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 33 ("lib/crypto: powerpc/aes-ecb: Migrate optimized code..."): 1
->   potential issue (1 Medium)
-> - Patch 34 ("lib/crypto: powerpc/aes-cbc: Migrate optimized code..."): 3
->   potential issues (1 High, 2 Medium)
-> - Patch 35 ("lib/crypto: powerpc/aes-ctr: Migrate optimized code..."): 1
->   potential issue (1 Medium)
-> - Patch 40 ("crypto: aes - Drop obsolete per-architecture priorit..."):
->   1 potential issue (1 Medium)
-> 
-> Detailed reviews have been sent as separate replies to patches 1, 8, 9,
-> 13, 15, 16, 21-26, 33-35, and 40.
+On Tue, Dec 29, 2026 at 02:11:48AM +0300, Utku Erol wrote:
+> The patches were tested under QEMU only, not on
+> powerpc32 hardware.
 
-11 of the 21 findings are for the static algorithm priorities, which are
-intentional and fix a lot of cases where drivers/crypto/ was incorrectly
-overriding working and faster code.  It can be revisited if needed, but
-for the already-migrated code it's been working well so far.  Sashiko
-also often overlooks cases where drivers/crypto/ couldn't have been used
-anyway, for various reasons like incompatible flags or algorithms.
+Hi Utku,
 
-The rest is mostly a combination of known low-impact tradeoffs and some
-minor things that are worth fixing (though some belong as follow-ups).
+I tested both patches on powerpc32 hardware, a Turris 1.1 router with a
+P2020 CPU (e500v2) and Linux 6.18.68.
 
-powerpc not supporting VSX in softirq context is a pre-existing issue in
-the kernel's powerpc support.
+The merging also breaks real programs. The verifier often puts a zero
+extension (w0 = w0) behind a 32-bit move, and the JIT then drops the move.
+It is the second case in your list. In OpenWrt, the BPF program of unetd
+that lowers the MSS of TCP connections does nothing because of it, and
+tcp_in_udp_tc writes wrong checksums. With patch 1, both give the same
+results as in the interpreter.
 
-The powerpc AES-CBC alignment finding, which was the only High finding,
-is the only really interesting one.  It looks to be a pre-existing bug
-that affects OpenSSL too, and it's well-hidden from the tests...  If it
-needs fixing, which it probably does, it will be a separate bugfix.
+The shift_counts test from jit_insns fails without patch 2 and passes with
+it. I built it as a small standalone program.
 
-- Eric
+There is also a series by Lukas Stockner that keeps the merging and fixes
+it: https://lore.kernel.org/linuxppc-dev/20261201165313.413960-1-lukas@lukasstockner.de/
+
+Tested-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 
