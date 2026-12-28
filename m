@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3918F606A335
-	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D923606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1RqD9PT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jyrRx71P4z3bZs;
-	Tue, 29 Dec 2026 09:22:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798496541;
-	cv=none; b=o3VxGX1G3zBL3DXG0SsfhyPo9/CXD/8t9mNxmyOgSkoMTuURLVMJXRDL15hvtY6RVEyBpwwMTjTWCTnU/fUsq77x4bHyshV+Q4lKliaRnoZ1mwJyk6fIyXrG7h10Iy4Cyx6nmNNyoLVJeBLKYKOVrN1zFga3gOGCEtBAdDpsMAyE+sTexzxnlq4NqYAtUv0ZsfGSYl0bv44TDROZQe835YhFGaZ746KnyB/H22LuqHZnjrUEFh7YgJ2rH0JU8cqjR+7PeNJejZQiGxvyld/nvtIpsvX3Tv845Q5AikgoN4BvEZ7WKQXNS+6/79Vwc/gtPhNKC3fu0idm1JhQyrr76g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jyrRz2N9tz3bdW;
+	Tue, 29 Dec 2026 09:22:23 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798496543;
+	cv=none; b=KH1GcoQjW6EOeosE+rx7pVgfeeO4bckE+xbINYQEIn61ZKOy2iTQhrIR4kvSiYSbjpqnB0jt2CfUeuAbTR/PDHed00GW/erY126Zbck+LUJep+5oDWdfXf1iOpbTMMPgSGoR3lxzJ5nGzizUY20qrm/yv0U5BoUBWsVPlYSzkaccILt4xoEKJqikk1Y2ozYHDIjpnjTPCOiGarh8lBoa4Gyo/Z2mgaYkjbUlbxg/GIZdNot9HUFXPLQCqeduMca0vhnkBvO9KSf8+/XziV5nMAXrAtHq99nrn9C4MFOwKNHo8Wwba+hdHkVv9QgnVDdaU+QPHSMZfUWzs0qPsC+vBg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798496541; c=relaxed/relaxed;
-	bh=7/bWEHkTbrQJTLfSHTkxoy4j8JR898SUKjW6qxGEppI=;
+	t=1798496543; c=relaxed/relaxed;
+	bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=VxrnRdPzGf/RwGmr3FKGMocMQvP1XjS48GpeoyxxNarcKzuUIK2pa0L/Libl7+YjpUnyhS7E2FzaC69nBBBiShtcj+qW7EHnXplpaDlvd0b4JQqiEeViIfHvk1Y9s2aYL6z3ToS17ibCEJs04wc+rnFqKj3+UJqSau9ID9fNzOEs2JJIQi5VEC34dyhWmaThsxrcVdg3rMoHqqBImJmUImc+3TdFUzXsIoi4KBxZ14nX4NR5t6cI6j7L1YtHunAc0cAWVhyx7BY5hK7KO4l/fXGxnwhmu1uENrLC315jJVqz1RdeMm1JYxuxdeGdmXXvqw7g2grDnALQoqb6CrSctg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1RqD9PT; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=XTg+THVOroJ8jCZNn566UZh7B/yMcUu1QRSSO+9q5TbrkZa+3tm8J6Q2/QvojY588HSeuCQTB8BqlG9R0uQ569MNQf8bcxdmu0+Jh0LbqEJVuaDAKJ//ffTXYGr4kVpJR9j+hTuZhpijAvkEzVIlF0jWwyj9gEYc8uOalNFw3NxP8JtG3OnhjZjqDtL25gj2OaDEqN2IkbvFXRnDSmeREITqxXjKn8z2ddQuE4/erpDhcySUvmKwS/dLBISlD+UczGS9ofzqDPU7r4CWrsFNWWkZPEn0/Z0CAhJI1N6X7ujVw2Uyv4WElBaM4l7FxDpUNjqKEBmcDrizYl1+ia7AZg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1RqD9PT;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyrRt6HJlz30DZ
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyrRv1xwVz30Ng
 	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 09:22:18 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1198860D61;
-	Mon, 28 Dec 2026 22:22:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78DE41F000DA;
-	Mon, 28 Dec 2026 22:22:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1B2434445A;
+	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9684B1F000DD;
+	Mon, 28 Dec 2026 22:22:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496534;
-	bh=7/bWEHkTbrQJTLfSHTkxoy4j8JR898SUKjW6qxGEppI=;
+	s=k20260515; t=1798496537;
+	bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j1RqD9PTM7DWP1eolJenHKKd4vdMsfpjYykQk5y8sAweAMMSPykXeGrJt4yzjOkDv
-	 IhCCp3AT7aT79xE9TcCUjECsrNhn34KIZYE43MJfD69I8Jgj+TZmQaaiewzZeIjoWS
-	 mWf5ClX8EhgfXcgcmwMZFBMknO3bvMvCYE8OMTyYgdoNrO/ccdDI+CN1zIEk4w9gYY
-	 xxAgp4e94+8aZhug6xRvI79NwqTnpOg8JfD8Dl++u/mXUA67OSTWL0MakKP9ZsIx/H
-	 tOvNVblA8Od6xGP1NgznDNZ4mXCDZprFRZj0nP3Qykf3t+QttDJkCOm6m0r2hZ5TVQ
-	 TnldDPiUYV9iw==
+	b=a95TteGD9MJxiPchSRGZAygqVJXHSLfEiIDH84zU1oD79KJxYNZa2i4k5qypU+62m
+	 UxBf3CxeDq4C4sAPsEB3LJ1583WLpwSJA6q8mB1CgLSY0lvTdH9nuXwbl+YVSVi6vl
+	 aBsOMjCUisvin3EdGiTlit2dXduJdUGxPxbmY7vuQCNdmg0qiPvbKSBGwmE2BWqyRM
+	 Xy1C0JqSo5YgMD0UhFKAJ5gaj21DEOvk/9DelD2SNTAreaBHjKfXjogd1KOBszzoqR
+	 jJrriZDRvliqsbIrwvaSE0qGteLvW6C3+7DNhetyP+fDmHn+/qsKRvdZ+S+XvGGtI9
+	 8nNP7cHlRXoDA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -57,11 +57,10 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 03/40] crypto: powerpc/p10-aes-gcm - Avoid TOC-relative loads in assembly
-Date: Mon, 28 Dec 2026 14:21:06 -0800
-Message-ID: <20261228222145.1157409-4-ebiggers@kernel.org>
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 07/40] lib/crypto: aes-ccm: Add architecture hooks for stitched implementations
+Date: Mon, 28 Dec 2026 14:21:10 -0800
+Message-ID: <20261228222145.1157409-8-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -87,94 +86,120 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-aes-gcm-p10.S loads the vpermxor control vector 'permx' using
-TOC-relative relocations permx@toc@ha and permx@toc@l against r2.  This
-is broken when CONFIG_PPC_KERNEL_PCREL=y:
+arch/arm64/crypto/ has a "stitched" implementation of AES-CCM that does
+the AES-CBC-MAC and AES-CTR steps together.  To allow the library to use
+that code, add aes_ccm_encrypt_update_arch() and
+aes_ccm_decrypt_update_arch() hooks to lib/crypto/aes.c.  They are very
+similar to the AES-GCM update hooks.
 
-- When built as a module, loading aes-gcm-p10-crypto.ko fails with
-  -ENOEXEC because arch/powerpc/kernel/module_64.c omits R_PPC64_TOC16*
-  relocation handling.
+For now no one-shot hooks are provided.  Those are worth it for AES-GCM
+to get every last bit of performance; however, AES-CCM is not used as
+much, and only one architecture (arm64) optimizes AES-CCM specially
+anyway.  The update hooks are good enough to preserve the main benefit
+of arm64's stitched AES-CCM assembly code.
 
-- When built into vmlinux, the linker resolves the relocations, but r2
-  is no longer a TOC pointer.  The kernel poisons r2 with -1 at boot and
-  exception entry, and C code may use it as a caller-saved register.  So
-  an AES-GCM call with cryptlen >= 64 reads from a bogus address,
-  typically causing a kernel page fault or loading garbage data.
-
-This went unnoticed because CONFIG_PPC_KERNEL_PCREL defaults to n and
-requires CONFIG_POWER10_CPU=y, whereas distro kernels typically target
-POWER8 or POWER9.
-
-Replace the TOC-relative loads with PC-relative loads using 'bcl 20, 31,
-$+4', preserving LR in gcm_update where SAVE_REGS is not used.  Also
-drop the mismatched SYM_DATA_START_LOCAL(PERMX) / SYM_DATA_END(permx)
-wrappers and rename permx to the local label .Lpermx.
-
-Tested in QEMU with CONFIG_POWER10_CPU=y and CONFIG_PPC_KERNEL_PCREL=y.
-
-Fixes: 7aa747edcb26 ("crypto: powerpc/p10-aes-gcm - Re-write AES/GCM stitched implementation")
-Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- arch/powerpc/crypto/aes-gcm-p10.S | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ lib/crypto/aes.c | 72 ++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 61 insertions(+), 11 deletions(-)
 
-diff --git a/arch/powerpc/crypto/aes-gcm-p10.S b/arch/powerpc/crypto/aes-gcm-p10.S
-index 89f50eef35121..17f0444d0b565 100644
---- a/arch/powerpc/crypto/aes-gcm-p10.S
-+++ b/arch/powerpc/crypto/aes-gcm-p10.S
-@@ -598,8 +598,12 @@ SYM_FUNC_START(gcm_update)
- 	li	10, 80
- 	lxvd2x	5+32, 10, 4	# Hh
+diff --git a/lib/crypto/aes.c b/lib/crypto/aes.c
+index 82410ed593f0e..50870703ce1c3 100644
+--- a/lib/crypto/aes.c
++++ b/lib/crypto/aes.c
+@@ -1855,6 +1855,45 @@ static inline void aes_gcm_fips_test(void)
+ #endif /* !CONFIG_CRYPTO_LIB_AES_GCM */
  
--	addis	11, 2, permx@toc@ha
--	addi	11, 11, permx@toc@l
-+	mflr	0
-+	bcl	20, 31, $+4
-+1:
-+	mflr	11
-+	mtlr	0
-+	addi	11, 11, .Lpermx - 1b
- 	lxv	10, 0(11)	# vs10: vpermxor vector
+ #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CCM)
++/*
++ * Hooks for optimized AES-CCM implementations, overridable by the architecture.
++ * They are called with len > 0 && len % AES_BLOCK_SIZE == 0.  I.e. they aren't
++ * expected to handle empty inputs or partial blocks, as those cases are handled
++ * by non-arch-specific code instead.
++ *
++ * mac is the CBC-MAC accumulator, unencrypted on both entry and exit.  For each
++ * plaintext block, encrypt mac and XOR the block into it.
++ *
++ * ctr is the big-endian counter block for the first block to process and must
++ * be advanced past the processed blocks.  Incrementing only the low 64 bits of
++ * ctr without carry suffices, as CCM's counter field is at most 8 bytes.
++ *
++ * Returning false causes the fallback implementation to be used instead.  In
++ * that case, mac and ctr must be left unmodified.
++ *
++ * These hooks are used only for en/decrypted data.  For the associated data
++ * aes_cbcmac_blocks() is called instead, so aes_cbcmac_blocks_arch() should be
++ * implemented too.
++ */
++#ifndef aes_ccm_encrypt_update_arch
++static bool aes_ccm_encrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					u8 mac[AES_BLOCK_SIZE],
++					u8 ctr[AES_BLOCK_SIZE],
++					const struct aes_enckey *key)
++{
++	return false;
++}
++#endif
++#ifndef aes_ccm_decrypt_update_arch
++static bool aes_ccm_decrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					u8 mac[AES_BLOCK_SIZE],
++					u8 ctr[AES_BLOCK_SIZE],
++					const struct aes_enckey *key)
++{
++	return false;
++}
++#endif
++
+ int aes_ccm_preparekey(struct aes_ccm_key *key, const u8 *in_key,
+ 		       size_t key_len, size_t authtag_len)
+ {
+@@ -2004,7 +2043,7 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+ 						 size_t len, bool enc)
+ {
+ 	size_t partial_len = ctx->partial_len;
+-	size_t n, nblocks;
++	size_t n;
  
- 	li	9, 64
-@@ -666,8 +670,10 @@ SYM_FUNC_START(aes_p10_gcm_encrypt)
- 	vspltisb 22, 1
- 	vsldoi	31, 31, 22,1	# counter 1
+ 	if (unlikely(len == 0))
+ 		return;
+@@ -2049,16 +2088,27 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
  
--	addis	11, 2, permx@toc@ha
--	addi	11, 11, permx@toc@l
-+	bcl	20, 31, $+4
-+1:
-+	mflr	11
-+	addi	11, 11, .Lpermx - 1b
- 	lxv	10, 0(11)	# vs10: vpermxor vector
- 	li	11, 0
- 
-@@ -944,8 +950,10 @@ SYM_FUNC_START(aes_p10_gcm_decrypt)
- 	vspltisb 22, 1
- 	vsldoi	31, 31, 22,1	# counter 1
- 
--	addis	11, 2, permx@toc@ha
--	addi	11, 11, permx@toc@l
-+	bcl	20, 31, $+4
-+1:
-+	mflr	11
-+	addi	11, 11, .Lpermx - 1b
- 	lxv	10, 0(11)	# vs10: vpermxor vector
- 	li	11, 0
- 
-@@ -1228,9 +1236,7 @@ __Invalid_msg_len:
- 	blr
- SYM_FUNC_END(aes_gcm_out)
- 
--SYM_DATA_START_LOCAL(PERMX)
- .align 4
- # for vector permute and xor
--permx:
-+.Lpermx:
- .long 0x4c5d6e7f, 0x08192a3b, 0xc4d5e6f7, 0x8091a2b3
--SYM_DATA_END(permx)
+ 	if (len >= AES_BLOCK_SIZE) {
+ 		n = round_down(len, AES_BLOCK_SIZE);
+-		nblocks = len / AES_BLOCK_SIZE;
+-		if (enc)
+-			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
+-					  nblocks, /* enc_before= */ true,
+-					  /* enc_after= */ false);
+-		aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
+-		if (!enc)
+-			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
+-					  nblocks, /* enc_before= */ true,
+-					  /* enc_after= */ false);
++		if (enc) {
++			if (unlikely(!aes_ccm_encrypt_update_arch(
++				    dst, src, n, ctx->mac, ctx->ctr,
++				    &ctx->key->aes))) {
++				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
++						  n / AES_BLOCK_SIZE,
++						  /* enc_before= */ true,
++						  /* enc_after= */ false);
++				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
++			}
++		} else {
++			if (unlikely(!aes_ccm_decrypt_update_arch(
++				    dst, src, n, ctx->mac, ctx->ctr,
++				    &ctx->key->aes))) {
++				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
++				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
++						  n / AES_BLOCK_SIZE,
++						  /* enc_before= */ true,
++						  /* enc_after= */ false);
++			}
++		}
+ 		dst += n;
+ 		src += n;
+ 		len -= n;
 -- 
 2.98.0
 
