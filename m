@@ -1,96 +1,109 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3258606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 00:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8290D606A68A
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 09:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CLS3IqS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QT9+xgDl
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jyv2M3hqWz30VT;
-	Tue, 29 Dec 2026 11:18:51 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::729" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798503531;
-	cv=pass; b=LIxf8drP7dllhbV3mmCGuGC4tSHBA49YhML4L1Mrx8LJdppZWaCU/KrWktNUnKfpUTHk1AorMEzzbWeJYSmTWKtK/Fc2BiTA7vdNM0Qx2lHelkIZcgIDYb2ehqKPUUf357BxZIgQXw1kub+1S80PHKheAfyG1LAz1Di1fMqM6UECfrYYj2/IBwvaG6qmgNch5811jqETxF0JHyJSVOpGkKJbAll5ENSL90LWSWdep00abROOjTTLq1VxHvB8Te/Qt/Osz4XFdKaQoWBGwgEVbS5VVUE8BuVo28BclXnW/K+76E7OID4qZKJCVbQmqq3wNSjt588WIHUF4vN89SWmNQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798503531; c=relaxed/relaxed;
-	bh=vdHi91z3CT8LxLujoG6/iTWIro7gu6tQgH0bcK4/AMU=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=YTx7BxZ4lQFFQIm3PfVOV6zYX52Wp2Q8SnhB4DS3xLj6OTfGKFZ3s38fSwiM/b4za9ztJ67O+d34Zetp3ByzCPz10v6tYWF9cvkir8Gg4HbUSfm4L+wy74QH6Wg9MYT9pQYUelylkZZ9dGvjUEICu3B2ipz5tM3A6PPVpVIqR1wAUrSwqj3HhcOwKcDfvfqm4Qy14L6ZtXVIuOVpzzrU6j0h+z3wIqVdKpVDvCSW7GFWvVeVuTZ2qZNU/Wvl3UQyjhbXSO7uBxZY9CWMcc6OnQ9JJKIQrq9WCakvlO4/8zh50qPBHa7XDQg3bEHcmFRd4F9/t29PwkKGD0I+5cE5TA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CLS3IqS; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::729; helo=mail-qk1-x729.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jz7fZ2Nbfz2yjm;
+	Tue, 29 Dec 2026 20:47:34 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::530"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798537654;
+	cv=none; b=Zmc3YHjOrJk10xqIXMd4nD9C3ThdB7DssXps3Er1lxmGBcnEwyedTlb3YPLHxwRsphu3W/2zYdqdQZpbUo1nJeNuZmBWCMUoPKhdmx+PRXF3ch1LeYLGxKEdFVlsoxGR7qSxh4BLlse8NKOjaoaqDvHyU1omffBCbr0R5NEMa/MbDC4Yl3fSISOH84KpvQ1Hf/sJH0ADOyesaQ9MRPE1Mx5WCwJsqbCBMXbYtzdlaOuF7uRMIKfoBf+fo+HXGungrftfaKEbkGgpdFgmWMvUTK1nVcD3OtEHan7JKyQcJaM1m/8yGRV9vAA/tELL5z8FxpL3pQy4x9O7w3GbV58bHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798537654; c=relaxed/relaxed;
+	bh=9qP/+hUWk7Oxwt6GmpCp42R7oZDd7IFqoMdHjCyFI54=;
+	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 MIME-Version; b=HuJ8jDYLcFl738Bz+xeQ+Z3Bz7EnFrM5NQsachA8BBzgYXdus/C1HKvAtd746gRAcEyiXQsjf1CVW+8/CoRWam4j3NdZJZgF98sVamsqYweozDO1MJjNDEhd7xRu32PxF7ui3g09teNOuFHIywVxX4byodLyikWPSzxD/uQK4o+6cMyVj3JSmCLcaz4K/tcDydjFAfKzp8jjkKKG9nQmH2Sqce7YgZwzkqoliBij4JlFH0tIblKGOHudFo0htyPtIDtcel0fMzG9HjFHPeHzQbqzvYMHFvDIiv3J3XhT3axy2rMb6wGw/mJi5Zkq9oOPX73hEvad32I9EP99qlALgg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QT9+xgDl; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CLS3IqS;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QT9+xgDl;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::729; helo=mail-qk1-x729.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-qk1-x729.google.com (mail-qk1-x729.google.com [IPv6:2607:f8b0:4864:20::729])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com [IPv6:2a00:1450:4864:20::530])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyv2L5s0Fz30FB
-	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 11:18:50 +1100 (AEDT)
-Received: by mail-qk1-x729.google.com with SMTP id af79cd13be357-95270c9b52eso641731585a.0
-        for <linuxppc-dev@lists.ozlabs.org>; Mon, 28 Dec 2026 16:18:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798503527; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HaV8L//HikdsHbK5aYLjLxZpNiGt+/o1OKbswTL/Mcc8sX+zokaPjJkETPoIYOPTG3
-         K6DEdWtF6XdAU61DjOuZK60BgLmpmkzNxiSImmtNXIHQMNzlxS5n+w3UiU1ViaWVcDSz
-         3G7RKEPv+2K1UqbZdiLVl1mr3QL4neqxkN9sJD6J4lR85oHaeqlMI3ghVYyqjueX5c+K
-         ajgclf01SgyrspKdIb7hHO5JaujWvnmCdL4Xan9X8NuqZ+80Atw3HO/rfAZyzjA6u9zV
-         wsQp/tsxARS9eeOzBNhvkxattEquwrddAhaBEystduEDfHrPi4mbF6zlQ5BvSvs+8Vln
-         Cw1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=vdHi91z3CT8LxLujoG6/iTWIro7gu6tQgH0bcK4/AMU=;
-        fh=t0AwQSsaV68N+NmJ+mqIk1KndfgqBKjJw9QCohyqa8g=;
-        b=PTE4cssxe4gVFlztRhVl4QFXwLxmXR2czM89Mr8CVIQczQQI0gUhlpw+kWRExpuGd2
-         ZcIiQHOsS2jq87WrobWFTxl1Mv28waXhxOC/K2M+qu327Q24e0fC4c41tH91v/IS0WoU
-         iROBktJXLuy8VpG0BftPj8C42ImgwQ+MWyOa/rMOhgRMpwtzf31FTxe7Cd/AhwIns9M9
-         iTGWY4UYC4t4LrwMAiRYDGNnMiydfKCKDm3wIevxeOYgot8r3QPYnnjD3YsoyIaeWZhI
-         FwmPPZSNK93YeT/wciFuxu+bBpYsXDQt7TaGuaKEUz4vbWs45IM3uo/uPda55jyKZTRW
-         aPiQ==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jz7fX46H6z2yPq
+	for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 20:47:31 +1100 (AEDT)
+Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so4035591a12.2
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 01:47:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798503527; x=1799108327; darn=lists.ozlabs.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vdHi91z3CT8LxLujoG6/iTWIro7gu6tQgH0bcK4/AMU=;
-        b=0CLS3IqSoEBYakV6XDuLoGZXdlaZT62CgJPamtURAvXCJWvHxJmSzPkEYJeVBVCJyR
-         i5N96Fr9Vc/hSIajzuUYh7ST6AHjnF4TY/xIl89IGzeeYliGroHgrYF5eBwPnAeW/zcp
-         /7ccRAxooTsLcyhQilPw2lMl8/mUxO/D9vSGzYUAAJArTf0bpyvFGIViPV1w5f6xVkEX
-         5Ugj5uw3qitV2ywXMwi7eTAtn7oGucWIpB++rjn1fwa/6wg3sLBTz9Qez4MpbBGrFOD3
-         RBcSYql7oc/unabiaFQ302EHPxfg21/hP6gP2SrUirwFJehWkqi/1hchVgMjORX4LXVv
-         OUXQ==
+        d=gmail.com; s=20260707; t=1798537646; x=1799142446; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9qP/+hUWk7Oxwt6GmpCp42R7oZDd7IFqoMdHjCyFI54=;
+        b=QT9+xgDl9oUFRrgdaetqs+XdRKqx4LyFWQPwtdhQuTucfZd4noxn9CzvV4Z6DdM0gQ
+         FBVIfMGXEKoNUWs9lOXUD50PtrrIG0qgEcL0ZFiJnz59UPS85XVGJhpRuI4T93rrllcx
+         ua7CI6qFBqiOcpJa2tP8180LbdBQ3FhTopLP8eD3nnJfyg4ZQae7g9dHwgHi4EecqCsE
+         i2cqz21UKVdGQn/Z3BkKEfZzYW5MBQLMmvv+RyO3rZrGnYqUP8PFoQMT8Aiup8gTwCaV
+         fiUgfVntEolNJ6GC7V36L6RIP6kozpGUdrVxJepft9KQMSr17XVToDcpwQV0Cy7eLO51
+         2WDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798503527; x=1799108327;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vdHi91z3CT8LxLujoG6/iTWIro7gu6tQgH0bcK4/AMU=;
-        b=mKwAkE366AReaEpgM0du48sqcKQCDrL2QUK6TFbupVZLKE7PihJbOpWqh7mZWtl5KN
-         8R36qx2B6W8jKguZaTCWFD5hdfiD9aIg8Y50UdwNP8AW03rNWtxX/fFXGc1hfOxFVHO0
-         16zQJrGecAYHwFF+zkFk7ABohY2qhLYdItUmKdzNFSQbZR785y/xflCB2/OBoc6xNOLn
-         UywEerTinkCFS+/mQ+/rK+5WQQTyF/M9omKGihKKpfG5ymhLg6itEhed4BfjnpcXnk4W
-         a7VWkxdRYraqx12ElLidRR/CSxo/5LK8DP3BQl4FscubOEyiY2ztvyZ5rFYfyDaqk4XS
-         9JMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpNBQ3iUz0HrpbSD/k85gARW3WJN+LZYnVYGRTaDs+KjOx4Fqp2WjF2aUhWyUCdVAbdn2l15mIL7GVE90=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHZdRCi/gL5oBJGpPCSw0mguy7MZ7bz5V9E3HP4inkJbx1jOeby
-	qczNmS+qQl7UKq95k1VD3t2+ewwmXTCRgVofWmedwJBwbu0gTlxFS3IaZuEDsLdudkG8GubYOjs
-	A1uNhaTCevhSYanJxpjbGBf7LgyWH2jI=
-X-Gm-Gg: AZFdTZcD6Ji6IBBT3XrEmtnQmS7K52mZo9rhUNVRjUlIUBsY9n0/hmrJgrOIE/xxsQ9
-	cfrzOioFxmnOtyiHIE9gPfjYrIsNPVe29y/XEBO/xABBKhx3bEGNDXx48aBQoUV5uV0BFepHwga
-	oY4Hfd9hcxiiDG9GX7Swk7F+sDRNXcVf2qCy9WbfOULx5ote3B0eo2dgbOklH9d6vSIz/mP1I54
-	4FbS7zfkq3Haq9lQBgRPUPtY0tcLNFsacLgUW8TUzqLnxTHxODv7QQ8/J2h1ooaSNvEQZVE/NUl
-	Jkmuz4H7I3jDiUPpu1mUTdW01GtOaiucrD8T8EMQkQPO3LLdf5zlrK0DPjc60wn1/bwP5AWyW9f
-	Fttayd8f9Y1Ice8IRF25TiPQjuhXNVrLoW5egVD6PPnlXa0mES72hsoPMcwI2j2GCa5dCb36Ykw
-	MtDXUJpehv8/fzIL5Qv81OyVyMgv4EfWBjnHyRmZcTmcLB3cCUCnQHNc8b8zSkYrMLvo9EGqobj
-	Nn7iw5dGXVbSRgV+cfYmp+Pe4/jhM/EWnFIlZ+0Xz4alr1s/Y+0
-X-Received: by 2002:a05:620a:4448:b0:93e:c12c:f148 with SMTP id
- af79cd13be357-9562bf09f0amr3561188785a.82.1798503527170; Mon, 28 Dec 2026
- 16:18:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798537646; x=1799142446;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9qP/+hUWk7Oxwt6GmpCp42R7oZDd7IFqoMdHjCyFI54=;
+        b=HrazS4mcpFY5ffHIXoyt55kzfX82YFu7g5HoDJGfWgcWieQmIFZZ8Og1DaNM+fUCKl
+         1+kH5Q6FQEIuLQzcXKUucgOova2CbnLmJVvPg9vMw5Orm+vqklhva49Az5uLCbqYWhHv
+         99Rs7NinTYtIVLHd6SwzW1gbog55BywQUiBmQ0mtXN0vhJRo1GFVxPKccBX6k2hjbdwW
+         pFFCJ62nedVsOK+ftbFBYW4annEDPSywwnDsPbE2JrSKqNWjcLiCNMihbW3wJvXEHuum
+         ldme6hhT35+gW/5McrSOuAp9q7d1d+enBgT8r507Sbg1MjAj3sUOPD5P04pmpctUCtQv
+         Xz4g==
+X-Gm-Message-State: AB4q+uF5eTk9LDgvRAFjWNuKfisWpYevg7wdCyUnLImePz2RpemboZsY
+	iU1Z4iZUIPVfCBy2dUPB53/LyMjoFZ0nqKMG+XpI9o0DYaXB8c4gVoNk
+X-Gm-Gg: AZFdTZfz+jOzn+t27tsm6BF4DfOBHNWCXEUEfq5ZFmUiv/z1qCipWHr69nxgiDMDVYE
+	KHCg3GPN1xE4qU2K3J7b1z9JCR9REKf2WGsLzQSFXmcth/OayV+JZ8cjs1huXNdSzsupQNF+WFp
+	xB3YuO00FwaPzvRrnDbM5n80LTCTTOkwrVWkF8v/rdK1H9mb6Wc80FWs/SsGiUQQR16tEsw5NEP
+	dGwexPEsFpMArDBOguD+7snK1y0pU8Nwcbc4n/zIf6RQ3hmhupJeKMZiZNRGiOFLV9vW95HS5K2
+	iktwgptk+/+GH9C9P/GVw2o+XsdddH1PlFTRd0NeQp1oKDCuvEz/IuDdPcjP7duAilTe9QSVgcE
+	gLp9HOXO7B/jY91XPsEIu2PhIKGebAcwqC1fVdYgW2CpjoZ41G1p4g2gvg5AZQk37psi/k5Os0D
+	RD5HkozN9n59moFzj37dsmlfCyYx7q1eA0KN1GZuUUyijmjrSeV1YSQhGgIyhZHDPxCbN1LTzZQ
+	Wq+Osm4GpSH3zoMSvpxYYIXH5+C9rJ7Cy/sVHrKI7xt4tXRZXPN2WFa9bqWP+FwqVnbPih0gnA4
+	34frZu5skIxkDuxLzKdc0u13umU69UK+elIZ9sJjxsb6IQ57meeWTWYyRTe4WqQG2qecLZiuWxx
+	cnsvRrh5tKFDVMxrJV8YRnarog4fDU0NRbjRALt6oZBeg/jHyEMcMm8JdCmaVoip57Lues829SY
+	s1Csn2oMNb5tWD9NY86wrgXPI0/huLuwiRGSrnr84m
+X-Received: by 2002:a05:6402:2422:b0:6bd:2ed4:d103 with SMTP id 4fb4d7f45d1cf-6d2ffabbd70mr11194128a12.33.1798537646293;
+        Tue, 29 Dec 2026 01:47:26 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6dfc85045f2sm254071a12.16.2026.12.29.01.47.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 01:47:25 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: bpf@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	hbathini@linux.ibm.com,
+	chleroy@kernel.org,
+	naveen@kernel.org,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	lukas@lukasstockner.de,
+	pepe.schlehofer@gmail.com
+Subject: Re: [PATCH bpf v3 0/2] bpf, powerpc: Fix two PPC32 JIT miscompilations
+Date: Tue, 29 Dec 2026 12:47:18 +0300
+Message-Id: <20261229094718.825342-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261229001500.742424-1-utkuerol71@gmail.com>
+References: <20261229001500.742424-1-utkuerol71@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,164 +117,36 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261228221547.711994-1-utkuerol71@gmail.com> <20261228231150.734223-1-utkuerol71@gmail.com>
- <20261228235619.48925-1-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261228235619.48925-1-pepe.schlehofer@gmail.com>
-From: Utku Erol <utkuerol71@gmail.com>
-Date: Tue, 29 Dec 2026 03:18:36 +0300
-X-Gm-Features: Aa3M54oWcrOEUdfkIiYwawEJ9sITyyfNt0foMIg_0BhXzfUWL3PgUMoy2xaidng
-Message-ID: <CAGReD-RVvsK7pNO9ZnOMwnJbtebUGv=KVhuUMFFJRqeSpSdygg@mail.gmail.com>
-Subject: Re: [PATCH bpf v2 0/2] bpf, powerpc: Fix two PPC32 JIT miscompilations
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: bpf@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Hari Bathini <hbathini@linux.ibm.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
-	Naveen N Rao <naveen@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	Lukas Stockner <lukas@lukasstockner.de>
-Content-Type: multipart/alternative; boundary="000000000000dd492a0663babbd5"
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000dd492a0663babbd5
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-Thanks, Josef - much appreciated, especially the testing on real hardware
-and the unetd/CLAT data points.
+Follow-up on the out-of-bounds part, since the CI review of the related
+series raised it as a possibility:
 
-I should have found Lukas Stockner's series earlier; apologies for the
-overlap. For those following, Lukas's series
+  https://lore.kernel.org/linuxppc-dev/1596cf168f1ad8603d53fa2d9bee7fdc55a46b2391939e37b384d1b908196e4d@mail.kernel.org/
 
+With the fold in place the JIT computes a different offset than the one the
+verifier tracks, and the bounds check is passed on the verifier's value. A
+socket filter that reads a map value at verifier offset 0 reads at 2^29
+instead and oopses:
 
-https://lore.kernel.org/linuxppc-dev/20261201165313.413960-1-lukas@lukassto=
-ckner.de/
+  jit_enable=0: retval=0, no fault
+  jit_enable=1: BUG: unable to handle kernel data access on read,
+                pc in bpf_prog_...
 
-fixes the same MOV-folding miscompilation by keeping the optimization and
-adding the missing conditions (MOVSX off=3D=3D0, ALU src =3D=3D MOV dst, sr=
-c2_reg
-for all ALU ops, and a jump-target check), and also fixes three unrelated
-subprogram calling-convention bugs that my series does not touch.
+Same program, same kernel, only the JIT toggle differs. qemu-system-ppc
+(mac99, G4), KASAN kernel, unpatched source.
 
-My patch 1 removes the folding instead. I think removal is worth
-considering on its own merits: the bpf-ci review already found two further
-holes in the keep-and-fix version (patch 7) - classic BPF has no verifier
-env, so the jump-target check is skipped (reachable from seccomp/socket
-filters), and the verifier's zext rewrite moves the jump_target aux so a
-rewritten target is missed. Removing the fold avoids that whole class and
-is trivial to backport; the cost is one register move where the fold was
-valid. I'll defer to the maintainers on which approach they prefer.
-
-My patch 2 (masking the 32-bit shift count) is independent and isn't
-covered by Lukas's series, so it should stand regardless.
+So this is not only a wrong-value bug: the bounds established by the
+verifier do not hold at run time. Reproducer on request.
 
 Thanks,
 Utku
-
-Josef Schlehofer <pepe.schlehofer@gmail.com>, 29 Ara 2026 Sal, 02:56
-tarihinde =C5=9Funu yazd=C4=B1:
-
-> On Tue, Dec 29, 2026 at 02:11:48AM +0300, Utku Erol wrote:
-> > The patches were tested under QEMU only, not on
-> > powerpc32 hardware.
->
-> Hi Utku,
->
-> I tested both patches on powerpc32 hardware, a Turris 1.1 router with a
-> P2020 CPU (e500v2) and Linux 6.18.68.
->
-> The merging also breaks real programs. The verifier often puts a zero
-> extension (w0 =3D w0) behind a 32-bit move, and the JIT then drops the mo=
-ve.
-> It is the second case in your list. In OpenWrt, the BPF program of unetd
-> that lowers the MSS of TCP connections does nothing because of it, and
-> tcp_in_udp_tc writes wrong checksums. With patch 1, both give the same
-> results as in the interpreter.
->
-> The shift_counts test from jit_insns fails without patch 2 and passes wit=
-h
-> it. I built it as a small standalone program.
->
-> There is also a series by Lukas Stockner that keeps the merging and fixes
-> it:
-> https://lore.kernel.org/linuxppc-dev/20261201165313.413960-1-lukas@lukass=
-tockner.de/
->
-> Tested-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
->
-
---000000000000dd492a0663babbd5
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Thanks, Josef - much appreciated, especially the testing o=
-n real hardware and the unetd/CLAT data points.<br><br>I should have found =
-Lukas Stockner&#39;s series earlier; apologies for the overlap. For those f=
-ollowing, Lukas&#39;s series<br><br>=C2=A0 <a href=3D"https://lore.kernel.o=
-rg/linuxppc-dev/20261201165313.413960-1-lukas@lukasstockner.de/">https://lo=
-re.kernel.org/linuxppc-dev/20261201165313.413960-1-lukas@lukasstockner.de/<=
-/a><br><br>fixes the same MOV-folding miscompilation by keeping the optimiz=
-ation and adding the missing conditions (MOVSX off=3D=3D0, ALU src =3D=3D M=
-OV dst, src2_reg for all ALU ops, and a jump-target check), and also fixes =
-three unrelated subprogram calling-convention bugs that my series does not =
-touch.<br><br>My patch 1 removes the folding instead. I think removal is wo=
-rth considering on its own merits: the bpf-ci review already found two furt=
-her holes in the keep-and-fix version (patch 7) - classic BPF has no verifi=
-er env, so the jump-target check is skipped (reachable from seccomp/socket =
-filters), and the verifier&#39;s zext rewrite moves the jump_target aux so =
-a rewritten target is missed. Removing the fold avoids that whole class and=
- is trivial to backport; the cost is one register move where the fold was v=
-alid. I&#39;ll defer to the maintainers on which approach they prefer.<br><=
-br>My patch 2 (masking the 32-bit shift count) is independent and isn&#39;t=
- covered by Lukas&#39;s series, so it should stand regardless.<br><br>Thank=
-s,<br>Utku=C2=A0</div><br><div class=3D"gmail_quote gmail_quote_container">=
-<div dir=3D"ltr" class=3D"gmail_attr">Josef Schlehofer &lt;<a href=3D"mailt=
-o:pepe.schlehofer@gmail.com">pepe.schlehofer@gmail.com</a>&gt;, 29 Ara 2026=
- Sal, 02:56 tarihinde =C5=9Funu yazd=C4=B1:<br></div><blockquote class=3D"g=
-mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
-,204,204);padding-left:1ex">On Tue, Dec 29, 2026 at 02:11:48AM +0300, Utku =
-Erol wrote:<br>
-&gt; The patches were tested under QEMU only, not on<br>
-&gt; powerpc32 hardware.<br>
-<br>
-Hi Utku,<br>
-<br>
-I tested both patches on powerpc32 hardware, a Turris 1.1 router with a<br>
-P2020 CPU (e500v2) and Linux 6.18.68.<br>
-<br>
-The merging also breaks real programs. The verifier often puts a zero<br>
-extension (w0 =3D w0) behind a 32-bit move, and the JIT then drops the move=
-.<br>
-It is the second case in your list. In OpenWrt, the BPF program of unetd<br=
->
-that lowers the MSS of TCP connections does nothing because of it, and<br>
-tcp_in_udp_tc writes wrong checksums. With patch 1, both give the same<br>
-results as in the interpreter.<br>
-<br>
-The shift_counts test from jit_insns fails without patch 2 and passes with<=
-br>
-it. I built it as a small standalone program.<br>
-<br>
-There is also a series by Lukas Stockner that keeps the merging and fixes<b=
-r>
-it: <a href=3D"https://lore.kernel.org/linuxppc-dev/20261201165313.413960-1=
--lukas@lukasstockner.de/" rel=3D"noreferrer" target=3D"_blank">https://lore=
-.kernel.org/linuxppc-dev/20261201165313.413960-1-lukas@lukasstockner.de/</a=
-><br>
-<br>
-Tested-by: Josef Schlehofer &lt;<a href=3D"mailto:pepe.schlehofer@gmail.com=
-" target=3D"_blank">pepe.schlehofer@gmail.com</a>&gt;<br>
-</blockquote></div>
-
---000000000000dd492a0663babbd5--
 
