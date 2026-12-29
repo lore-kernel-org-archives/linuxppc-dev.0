@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DB2606A335
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 22:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CC9606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 22:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhvIiAtB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCmnNMYb
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzSt24gr6z2yQn;
-	Wed, 30 Dec 2026 09:43:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::535"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798584218;
-	cv=none; b=cqzTRn3lgoVvQxnpp6WS7A81hUeB0WjJqUtPzEV4eoxhRr3pXkHIgeedMKOMhAQXfEvku5A0K6Z6JsQPxYJiRvgdffvdPNqLSa6INXIerwp506J8aBPcmoWPMMSurLM83Xx/Xn25hR3LjDZVw7EGMVjz0nu9g+x/ET+WrSfBGE6AZVMkvF1HoR3zOOLRZjIg2dW2tyP2tpAEN8oArHN7GUXmz/JyXu/gV2g7S8lGZ1rqPNuJkNOeuxwdhap8miJg8dxXNqTKmIiAF3BxxRmuZQeZ14yJkDBTon28kDHcfJi2G8DxO7NjzCNpPTVWjgCTf1qqRIV/8lZMfFSGoO3VoQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzSt54pFbz3bf8;
+	Wed, 30 Dec 2026 09:43:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::633"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798584221;
+	cv=none; b=inqEdAny/2MK+QBoX2aaRAFU9H1eKJ/Wua5sQuc7kA8Sm5eX8vtZ3ngPGCC8i/qjNSok5GMJyEPchwGHcDTsWgma0UfwpSQ4tBwRUMTFV48Rh5z7kQjwcaVsC9FL5K63zyzQdA7gc7gcdFu8E07as9HRrkVL6fr9RWr82U6kwnQWDlDfJEaVCe6aaQiQhxPzn4ZxpiO+iNX2zlJVGJdeFjL7MgnPaE5qOUnPi5qnraCy5rdv7WwTka6AfWpkotbglF3e/zHihBkWQ0TCG/7jnuMc/Q0+Sm0AoQDSbRqka6O27NMpws6nuCOXN2A08ltTDEo7NZkFjc/YrgiF1cP8Nw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798584218; c=relaxed/relaxed;
-	bh=FDHBYwBt0sKMCaE+r/fjkZpBR6/bKUrRIx6ua2vHdmY=;
+	t=1798584221; c=relaxed/relaxed;
+	bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
 	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 MIME-Version; b=AON7iLTPDdm9Dn3RfghNPycqAwPzlmwc+Z9brmvVXAF3BGZS3u7kNvbGo+vk7VhgViHbODvAMS71d2spBMKDPDn9nCND497KT6s3AJIVspQ7hL1iuJxDmNWwxyh9HNTrwJVvOIdt7xLkAkmvjh+O5GbaMih+go8MUgvkzN1rCHA3XoT6OSvwDWqQN6xW3eJjbKJapHgcjVLLVKtF61R5JRhOrbOhs43oPuAo/dZD9Ql1VPAxWcT5xbt+sne7Uck78Ny2JlGT9qjuczX0tjLrFB+sqIT9BK2weEzbRAvaX0agAcLWufdB0VtZceWlEZhsQVMtCQVY8wqr9iHj2Toqjg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhvIiAtB; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::535; helo=mail-ed1-x535.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=fPkIgZv6wdJM3Co7gQnoZHvi/sMdu/Ou3Iutxwq5pcINAVa3m/pmlivCZdwuPzIZprt2bZuGF6GfwlWrfO4vCa8qGtwqemqd8YcSVoRnErQWrXCD7B/urZR+KFK2Qeb7ZlyNAJeYFM9lUj8f/XQ/b5AOSoVhu12/SnQODkmXSh5cs0kKjNFJqtlDNBF271hkxMbZeThbtXi9vRFqtfT0wIH+yW89xblFyr3dIbTqJfXQqPSO6h6Ws3hDcNyXo5+qweeWGgZzBGmRh2E+MlLEgAMoCQBYPOYgb+JqK50odN/HGsEvkVEDrdjDTToP6j9HUci10lOG0XA43eMqppajFQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCmnNMYb; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::633; helo=mail-ej1-x633.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhvIiAtB;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCmnNMYb;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::535; helo=mail-ed1-x535.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ed1-x535.google.com (mail-ed1-x535.google.com [IPv6:2a00:1450:4864:20::535])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::633; helo=mail-ej1-x633.google.com; envelope-from=utkuerol71@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-x633.google.com (mail-ej1-x633.google.com [IPv6:2a00:1450:4864:20::633])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzSt14S9pz30hC
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 09:43:37 +1100 (AEDT)
-Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6de3cd256a3so2374640a12.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 14:43:37 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzSt4526Vz30hC
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 09:43:40 +1100 (AEDT)
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c521de65d01so894756066b.1
+        for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 14:43:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798584214; x=1799189014; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1798584217; x=1799189017; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FDHBYwBt0sKMCaE+r/fjkZpBR6/bKUrRIx6ua2vHdmY=;
-        b=NhvIiAtBQJ8mvFsB5lwnQiX6cI7RBbSPotIsdwFKvyBPpjs0gWxqnB9HgjKPZ8IAX1
-         FOGSr6pZqOwdv9R9F1bCn9i3wCwqSEeMeAzpQdNbksSh3ovwFD8guQRnXzk/qvrPrmfj
-         NDzEDbKmkuY1bzeU6KyKY1IwrtFz3z4pdpMTdJP525y0r8rxwapDsXI1xjvYZHbt3ofk
-         B+uE7pM1JmmaLl2ldjOyFezjnax178ztmD5MnvfChhTwHkwJgiKn6YZ6SjiEPGShl/jG
-         k8OQnG8LdNhrtlU+jwJ/eoUMYWQ0kKOxnh9pqB2mzweyLyUFDxbBlOgPRyotfHf1oRMy
-         2osQ==
+        bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
+        b=QCmnNMYbqLR0xHFlYv5srxXhutLn7lcRGAsYZxDnVg8F/aKssWvjtwFIHkxG6ijcju
+         uViH02AmAk/sQkXTxUqNxQ1v12X+ACl3/m0Y+wkyRaPSF2942MkXWbfsD+p8LBJzzM4R
+         +HiUdW9w4etcHkB/UpxeBCFWEkZ7oDrycjQv1+iPrjalavaz68OMJ4r7l8ihi37pvdJY
+         /vtlWC+jvVK+LCEJXC6Y7aGpnkZMG1s3U+SmqjPfgLcc3Si/qeJo0obYbzcw3Oj+KN1K
+         JZmJyCDeMhfCOQLsRuJSF44P7CIJ9CTCWkM2d38FBPMOk0fn3uTfomaZE7guHOaJgFp3
+         sMyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798584214; x=1799189014;
+        d=1e100.net; s=20260707; t=1798584217; x=1799189017;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FDHBYwBt0sKMCaE+r/fjkZpBR6/bKUrRIx6ua2vHdmY=;
-        b=KdJNMXczDDkUGsqgTveXUZ7HzfDwwgXkkNatKa+QwLrr39x0Z4TAM5g6Jx0imHELRs
-         wz/dD5MsKDpEZhYaVFW1qoefp1mu3hiy2CNIDUJCCD025OTHKq5LWiADsIUucRM9alRf
-         iHo657kRBqSOkS5oohlAWlcn5KQ1T8rSSoTUDc0mmKzHjOiGry2zUx740r62iR7QHNVz
-         JzJaRH+NOGEDziqdNXdNBNOysQCQpVxMJjT4jobfbKA/wfT64ZQXversQU+l/JDCSaiW
-         UAYt5kYVBGwr7lc9S2gAfXCr9Fkp8A7aPc8YZz0L0R4GK4cZdPp/C1w4DwrbrtFIHer3
-         2q/g==
-X-Forwarded-Encrypted: i=1; AL+hErF6UA2PBBvODNUM8Zy5lLtfVB5mEaciI6p4AVcE0rzcpiuPocpN5NyMjUMCjUYu7DOoP9IO84/Cy+I+F3M=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFTy852Pm8SVp2fN7plklCzehd85vCD5znwBUj3AkjL62nSN8lF
-	0ekIxMMjiq36OQpVfesidj5leYsIeQmSSTsGB0VoEdgznqF5fx3Yl4gM
-X-Gm-Gg: AZFdTZf3tUSnGUXm1wWftaczjlg4/Z/9AioV7XZuXi1EsHfX7MxtcPZtiFKzOjpuNJg
-	T88eMlsSQ9OZUX56zHUDMaJ7iqQdtIrGNprgp19JMcoJeiVxnzgFF8U8UpX4EYMVH/GwOpDz9MK
-	wlu8Dg/EYsue1xq/CxKUpV2TLRne4aDqkhK7w0QJ3E5Z1/CSsxqVW5A4PtbngiGeenN2gGoYALY
-	RqxZrbLV9rdUhZJQzAVab1LJP5PFHzJBe0lm6rjpJ+A5YRYxpEMmSHMSqSHhxZ7dbM9cj54YVqL
-	nGrww/IaxFn40CRjWRXmFCxatZjfn7bn1+SkQjz1hVfd6uEQD32yJKFB1tq84ukXZj5ax7uvr6q
-	mEqz9Al2vdKEaAbN87IgHaFwQPPfFa+F94yLD8Y12S3vVfimOtY6g6q3W8HdCZF+wuMbvKRsHPj
-	MpaLPAYKDMmA8uqNQjZX2QysQQbfOJVOwtXlr3V4c+xKPtXKDRCqqyNiUd173VEpaTaCksZNSrq
-	aLkn1YMv4m7sd2Wure6qfb2hhT7yvRugP7FonwmofvVAECe0OQ0CENMRhqKJ7Gmqp/CvbR9bVdv
-	zx4QJrwrEp566y1IUCObg6mihBivApogs4qvX0OM1dWDmP30CT2s9Xlwbf2iQS8044koWwvcK7l
-	RFT2/UH1eQ2dnPB4omrfWAF/3pcW48sUfPPe5sQFFuykKyFbsl8FxOB4l9kb9Z7fgYiheO7eLIg
-	cq6pMsq3Azu4qm9rowfjmqto9wtxwaKLRMazOYTTmc
-X-Received: by 2002:a05:6402:1ecf:b0:6bb:aaf:5d94 with SMTP id 4fb4d7f45d1cf-6d2ff8cb12fmr13200574a12.25.1798584214366;
-        Tue, 29 Dec 2026 14:43:34 -0800 (PST)
+        bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
+        b=ZQRsE7z0JEDNpudR/bNlZS65Uz9PlHJNpT97Cuobh8lXZV++lxCjBIgG+2MDlXCB3Q
+         1J7u/DUpG57Nzk78NQPzX833Nh6whGZ72x9i5BzaFxCwwiLM/tqOmOF+LRXDToBjKhb6
+         qGEVDSqDgQrIx2dKINDkyeCQrIQowrisP4gyxunKP8ztWNi7lXh6+nF52dj+iL7dV73d
+         QyZwOlhx6GJ2YNT1eB7EJQe/bC+Int4/+nbvUdTW97IfyVmscv/T6KSh/RCA19RH7z+c
+         oE8e8iNHbWRSEm72eKLEAgnJW+g+ajQRMOYo4/q57IMWYhRgmiXRlBdaJNLeyiMI+u+w
+         Xw5w==
+X-Forwarded-Encrypted: i=1; AL+hErFi/rIUl6Qq4902UT724oLq953OplOLWHfgeatafAtuH0lxNZKchQGHaJ57/zCFAdrZpI/slgkZJ3mksBg=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uE9zRWZkdRAbR0FQdXKesRHiCWN33U/0Km/halvRIDkviQiQlGq
+	pRmwV1CzDtZQvxrV9awUOj35sZFvv7PghuX8ijw7hzFFPYTaID4NvR5w
+X-Gm-Gg: AZFdTZfSYi7Flo6eHkYKljqJ7L4dQmg/3VhfQS+aaeHUg9CEsoAGrOwtJNEG8e4kUKo
+	FES6CD83yfGSM/K2FcVZI/1lkn0pkDGYHY/JLGeGkC3SGGqxX/G3dHeYzFuSg15MN7oUzXDKSdA
+	IfwAVeCSFJoWHsYwdz9GdxrqxOeaipsVKu9AyG6fnr5FtnmzWXU8fnKFZdU9ww/L17xUCwMaC3I
+	/7ZNoRjA4fws190IjATqG82X+CU2QIYlqOBDP/fenzRY4fo5UsgyCFp5NfgFMuPwlUV1RUF5S2y
+	hxrlBuGun4PaEZoHJYvOwdcdd41XqnRx68pC7XoXMGkjruSkNIdfGPoAHXP0MV10cWpHg0qcbxd
+	pNEBxPYYsc5Kq6LzxzB1P7uCbaoTImaFJZIfqUhUWkZtUHgQFbuGLTq148si0ZGUq03qUdUANZ2
+	AFcwwT4gvS6XBHgNVZcdwP/Qc/zvV0ajITQmJw8b6bSqt2Y2Vb1JlnAyWid+3q4xewBmvRlKzAz
+	mWKPkBoa2/BOZ3gHLxIPgVq/OqvVVKggvYjGdox3hEicPFDPx/i2gQNNzQyFNC0DeBvSX1HMJN/
+	CGw8GjplRm+7zKCAFf+a7NkiysU6Ualo9FSutJTroKrO6CQEMd2KtRKy16bYQYTKFWAfM055/vU
+	C74501F7YB/LHxTLj77/1UrR0I65t46mpuhwOPbCLN59jqRknU/5o25IzvLBg6/eqBhUSRGj9ES
+	ZmIwEBHm4GMpdPKxY/y21/iH8/IE1kmmP/gS6j/I2k
+X-Received: by 2002:a17:907:7904:b0:c52:590f:5919 with SMTP id a640c23a62f3a-c59ea803c29mr1518967366b.13.1798584217237;
+        Tue, 29 Dec 2026 14:43:37 -0800 (PST)
 Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm8084924a12.25.2026.12.29.14.43.31
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm8084924a12.25.2026.12.29.14.43.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:43:34 -0800 (PST)
+        Tue, 29 Dec 2026 14:43:36 -0800 (PST)
 From: Utku Erol <utkuerol71@gmail.com>
 To: ast@kernel.org,
 	daniel@iogearbox.net,
@@ -99,9 +99,9 @@ Cc: martin.lau@linux.dev,
 	linuxppc-dev@lists.ozlabs.org,
 	Utku Erol <utkuerol71@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH bpf 2/3] bpf, powerpc: Fix 64-bit right shifts by the same register on PPC32
-Date: Wed, 30 Dec 2026 01:43:22 +0300
-Message-Id: <20261229224323.1656722-3-utkuerol71@gmail.com>
+Subject: [PATCH bpf 3/3] bpf, powerpc: Always sign extend BPF_MEMSX loads on PPC32
+Date: Wed, 30 Dec 2026 01:43:23 +0300
+Message-Id: <20261229224323.1656722-4-utkuerol71@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261229224323.1656722-1-utkuerol71@gmail.com>
 References: <20261229224323.1656722-1-utkuerol71@gmail.com>
@@ -127,75 +127,41 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The 64-bit right shifts by register write the low word of dst before the
-last use of the shift count. When dst and src are the same register, the
-count is overwritten and the high word is shifted by a wrong amount. For
-example, r1 >>= r1 with r1 = 0x5892c1e70000ffff gives 0x5892c1e700000000
-instead of 0.
+The JIT writes the high word of the destination of a sign-extending load
+only if the verifier does not insert zero extensions. But BPF_MEMSX
+defines a 64-bit register, so the verifier never inserts anything for it,
+and the high word keeps its old value.
 
-Write the low word after the last use of the count. The left shift
-already does that.
+Always write the high word.
 
 Found using my test setup and fixed with AI assistance (Claude).
 Tested by comparing the JIT with the interpreter under qemu-system-ppc
-(mac99) with BPF_JIT_ALWAYS_ON=n, over three boots each: 105 test cases
+(mac99) with BPF_JIT_ALWAYS_ON=n, over three boots each: 240 test cases
 gave a different result than the interpreter before, and none after.
+BPF_PROBE_MEMSX was not tested.
 
-Fixes: 51c66ad849a7 ("powerpc/bpf: Implement extended BPF on PPC32")
+Fixes: 8ecf3c1dab1c ("powerpc/bpf/32: Fix failing test_bpf tests")
 Cc: stable@vger.kernel.org
 Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 ---
- arch/powerpc/net/bpf_jit_comp32.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ arch/powerpc/net/bpf_jit_comp32.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-index f83787234474..3acef5dac17c 100644
+index 3acef5dac17c..856727bf97d1 100644
 --- a/arch/powerpc/net/bpf_jit_comp32.c
 +++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -735,14 +735,15 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			break;
- 		case BPF_ALU64 | BPF_RSH | BPF_X: /* dst >>= src */
- 			bpf_set_seen_register(ctx, tmp_reg);
-+			/* dst_reg may be src_reg: write it last */
- 			EMIT(PPC_RAW_SUBFIC(_R0, src_reg, 32));
--			EMIT(PPC_RAW_SRW(dst_reg, src2_reg, src_reg));
- 			EMIT(PPC_RAW_ADDI(tmp_reg, src_reg, 32));
- 			EMIT(PPC_RAW_SLW(_R0, src2_reg_h, _R0));
--			EMIT(PPC_RAW_SRW(tmp_reg, dst_reg_h, tmp_reg));
--			EMIT(PPC_RAW_OR(dst_reg, dst_reg, _R0));
-+			EMIT(PPC_RAW_SRW(tmp_reg, src2_reg_h, tmp_reg));
-+			EMIT(PPC_RAW_OR(_R0, _R0, tmp_reg));
- 			EMIT(PPC_RAW_SRW(dst_reg_h, src2_reg_h, src_reg));
--			EMIT(PPC_RAW_OR(dst_reg, dst_reg, tmp_reg));
-+			EMIT(PPC_RAW_SRW(dst_reg, src2_reg, src_reg));
-+			EMIT(PPC_RAW_OR(dst_reg, dst_reg, _R0));
- 			break;
- 		case BPF_ALU | BPF_RSH | BPF_K: /* (u32) dst >>= (u32) imm */
- 			if (imm)
-@@ -774,16 +775,18 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			break;
- 		case BPF_ALU64 | BPF_ARSH | BPF_X: /* (s64) dst >>= src */
- 			bpf_set_seen_register(ctx, tmp_reg);
-+			/* dst_reg may be src_reg: write it after the last use of src_reg */
- 			EMIT(PPC_RAW_SUBFIC(_R0, src_reg, 32));
--			EMIT(PPC_RAW_SRW(dst_reg, src2_reg, src_reg));
-+			EMIT(PPC_RAW_SRW(tmp_reg, src2_reg, src_reg));
- 			EMIT(PPC_RAW_SLW(_R0, src2_reg_h, _R0));
-+			EMIT(PPC_RAW_OR(_R0, _R0, tmp_reg));
- 			EMIT(PPC_RAW_ADDI(tmp_reg, src_reg, 32));
--			EMIT(PPC_RAW_OR(dst_reg, dst_reg, _R0));
--			EMIT(PPC_RAW_RLWINM(_R0, tmp_reg, 0, 26, 26));
- 			EMIT(PPC_RAW_SRAW(tmp_reg, src2_reg_h, tmp_reg));
- 			EMIT(PPC_RAW_SRAW(dst_reg_h, src2_reg_h, src_reg));
--			EMIT(PPC_RAW_SLW(tmp_reg, tmp_reg, _R0));
--			EMIT(PPC_RAW_OR(dst_reg, dst_reg, tmp_reg));
-+			EMIT(PPC_RAW_ADDI(dst_reg, src_reg, 32));
-+			EMIT(PPC_RAW_RLWINM(dst_reg, dst_reg, 0, 26, 26));
-+			EMIT(PPC_RAW_SLW(tmp_reg, tmp_reg, dst_reg));
-+			EMIT(PPC_RAW_OR(dst_reg, _R0, tmp_reg));
- 			break;
- 		case BPF_ALU | BPF_ARSH | BPF_K: /* (s32) dst >>= imm */
- 			if (imm)
+@@ -1099,8 +1099,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 					EMIT(PPC_RAW_LWZ(dst_reg, src_reg, off));
+ 					break;
+ 				}
+-				if (!fp->aux->verifier_zext)
+-					EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
++				/* A 64-bit result: the verifier does not extend it */
++				EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
+ 
+ 			} else {
+ 				switch (size) {
 -- 
 2.34.1
 
