@@ -2,95 +2,102 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75772606A687
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 16:57:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE2E606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 18:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wNb5+19s
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q5JETgkQ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzKBw3hfbz30B9;
-	Wed, 30 Dec 2026 03:57:44 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::b130" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798563464;
-	cv=pass; b=mxmn1sO7nTWH/QzODVS/07lo8J1+HiOLT0OjIQkvMFyqo5g/vpcPkEJlWYiW5Se5W64nGkkM9YPU0ZfjLTvmid8hr/T4pZCFuCrZYD8TY3HNbIOcLfb5rUYv/ZXQ1auYq1XLPYgnItmSMRltULalcw9xFPVPCnMzW/dffm9zXtLRjwjs6/Nz3Eo4EgK9/ADTzsemW4UrvN9oBzuIDcyVNga0061F2bFj0ttxg2CnXnndWBHiVDCru+63bbHGOepNIw/gkQVXFNeNhsFrGNOuFIBkiYJkQmdpcTYpzl64tdHcy+Jnnlwy/rKtYNh/XeZI5ByqkYhd4a5Gd08WFagCQQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798563464; c=relaxed/relaxed;
-	bh=zc/NbFAwQdSo8OCwMnT0d8nPGqErPNOQDHZnc0JDJTc=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=JrOAPP7ESKxI1K2rQHnlodAIQEbW5UU83/Yo/TznHvqM856eoGIJ1V29LufRGvk1eEq2P2lnXHCIGC8FWPO5Mjg04nkV+Egx0nGSPFjVksE8lBWo4STpCFUqdLQBcEJS1labAYp5S3fYhCwRROvH5FKjWFwN2FCLWczunlytPC6X4JLpgLX/BxAvtIDoDkCKgoSTp+Wn1D/NnpgRw1AOyHkcC0yWwdRUrnc32kauyCzZM8W460s/4D88E50QjfihE/DgBEvuLwPJ3ZQCI72+o+o64X4mCmrKrAMmIhDZSi/c2ntXgHMDHZP3wo1eyljQ8G+7vzRfiTA4dH8nMRj8zQ==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wNb5+19s; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::b130; helo=mail-yx1-xb130.google.com; envelope-from=bestswngs@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzLfG4PfJz2ySk;
+	Wed, 30 Dec 2026 05:03:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::6"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798567382;
+	cv=none; b=AT8l4Fp01XdcbbyCVAi9ECvYwlJMFOwC+Sru+XGNNHvwK9qqZSa8u2VF4olpfoK5O0him0bZS1V/gNNwKtozzscF/BXE65AIChQNTXBO4HpSJxD9UlZBRtOD1ZgMrMGc9WZrQPwobUY7zR9MezWl59K19s7FR5AmUrZwLHhOznWfOlaj72u978GjPOv9lmjRt0HsZiZDiGgdFbz1ZkpIicZSElbRKu8D8Z8TNopw/Avb1WZk/TKWwnjebXiaTqp7haQcHwFux+ChBN49a8DdwZGSpNca31ESyDOgmCZUHKQxcbDbaT6OD5JRUr8aqR364VySQZzit16dF4sgBzqNeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798567382; c=relaxed/relaxed;
+	bh=eIZFvLK458PpW+EWTQxQJhsrlGWnUJwe5rd+3H29ptg=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=X9FhxXWPid7Pb4oWVXy58c7Fb54Lh6svCgAr4J9BGhA/eSrqGyGB5mL5bBvzI4iBvVfub9C50Ls59saIguFf+IBJl4hDQtgjC2bpH0Vvo3UOFoEOplh876ceeLYR8J3EptrN8vXxyvTmc03clHNdsgplHtwKbzmNoz/qzpiq1w8dySOfpnp46QGOAqQPUXbcmLuzvqSO81DfJEySxiQSii3n3PpoY2QuKod4Qvykchx4uikbqn+RbdryWWa8wT6L/jjErDqrF3vQ4tdpF/rO2NgeD1QQNqWMi9SlSxeTzbKXjs8czXOv2tA0qIJeTSSn/8pINh29B7j/j/a35JtaUw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q5JETgkQ; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::6; helo=out-6.mta0.migadu.com; envelope-from=usama.arif@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wNb5+19s;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q5JETgkQ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::b130; helo=mail-yx1-xb130.google.com; envelope-from=bestswngs@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-yx1-xb130.google.com (mail-yx1-xb130.google.com [IPv6:2607:f8b0:4864:20::b130])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::6; helo=out-6.mta0.migadu.com; envelope-from=usama.arif@linux.dev; receiver=lists.ozlabs.org)
+Received: from out-6.mta0.migadu.com (out-6.mta0.migadu.com [IPv6:2001:41d0:1004:224b::6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp384r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzKBv0BHyz30B0
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 03:57:42 +1100 (AEDT)
-Received: by mail-yx1-xb130.google.com with SMTP id 956f58d0204a3-682570df1feso2225718d50.1
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 08:57:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798563459; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q3tGZTf1WbOtRs/BnDozgeqY73lk3IHgmkFwPG3jFd1bJ10Z1fWXnqFBsdnD9lU4XE
-         K76eqjhYoOSLTIhxgxoMx+S8KbcEK5IRnfymsYem5yN4uc8DBYXqnIzGYheXCcfpM1ht
-         DwYUoLnViRAVYJzL5RA4oPMBzSEPu1w7iGC/BApmyK2Q5wnwnmjgn4aFE8Qb4njG3YJv
-         k3p+ISOdhPbI6qcFRb7F3ovMQRBSLNEl4C0k1lqb0TQsci5drtKE0JFefRE5WNS7ZTKv
-         k7TclXhTc2TOzQZ7s4owAZWkip6EXquUw49zWK82QfsYlDMSHeA2KsnnarAKb5Foz5RK
-         sxwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zc/NbFAwQdSo8OCwMnT0d8nPGqErPNOQDHZnc0JDJTc=;
-        fh=WvSbDsT1pspNyHt++4kX9INKcr6v87ltLa8XE8U9RKE=;
-        b=j47bVhE4T1k8xlLa/XM19YzIL2iEMLO/1yfGQiCAHmMyvsO3TrH+qgmi3suwphd4Cb
-         Dlbg46A/OxYDqzovLKeNjLR+bNzqYraDvWQttGFP7pTBbG2wGWeNHvtlLKBPyQSrlw87
-         49T74w3mnxdUiUYbfs2eRK5AZDDLpqoCH6zn/haCkM0KYBSkSfSHZAWs6R8mUqC4DBgP
-         1klCFaWXUBFZdPCKDtj1Hb1GFP76DYtc2YdCncKpoyTBlzsfk1/i1N09qk6vXaN4zsjV
-         tLEVwQYhUnPKFnouHPUllRYVJ6kOvEjMsTq8Tzz8bMTTiDoTpxd3HWxu88I2KEVuqkG6
-         UqSw==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798563459; x=1799168259; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zc/NbFAwQdSo8OCwMnT0d8nPGqErPNOQDHZnc0JDJTc=;
-        b=wNb5+19sei+b5xcQrWlqG5Ws0llfoVkytLtW68hpXqk/efZKg93H5LFFXQEjTKrnCY
-         HcibNI6zHIad4WXbDkC1DAmqhLl+VCgiHKd+ANqUez1jmD1ikMK2QxeuwlXg9ZfY9gY7
-         0y0banLOyGK2fNRH3HQrG3maptVx66K4Ns/PnJjLqHNiGbDLrk9tNG48zVEuRQ+dbQx7
-         cAjA5d42nyTg4FE5DtRPscUp0wDUAAAb3IEzxCdI9cYlSnc4pVw5kgseuw0kZzVFxzvO
-         ZEqTf5HZ0qRhyNjJoMQtEPbsTe+Dj9lQtOu1Xya0WHjRrqcgaVKH1DxH3ILXyydRVMVk
-         W8lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563459; x=1799168259;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zc/NbFAwQdSo8OCwMnT0d8nPGqErPNOQDHZnc0JDJTc=;
-        b=n7b0/eEYuFunovpVxU9F0bP4SpzgE4ymx3oD0H0L+7Rg4xdt5Vyqu//zzXSgRl7q3V
-         Pq3QSFFTmj+z2QZc+Lhk3VMDfxBOjy7XDGkbelXgDcERfIxARRfYoRnQcAiWCR05pdRy
-         BQhVSJqEyHRIffnDJhiQ9NPHbTHChmmF5rihdZpGdSZWdFTf6dQkt3JQVSr2QdMPOJvm
-         20O96/COart2tmwsCxzc9X2rt9+lPPSbEs5kR4iESF/xgU0qwo50cHix0x/MyJcXHK5K
-         mR5nEX9uyRq8lji7t2nKXSsnR/vZm2xAS+sRUYfV5jzKXm22zHicxP1GMu8XO6gfVcSJ
-         WHbw==
-X-Forwarded-Encrypted: i=1; AL+hErGyw/OcX4+RA5hRjJ4Jd9wPy0H45QZZ7EiFsKYiTczM3JwiY0VMgpJ3/9A+I98IvRLif61cevTltFXfeWw=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEQSjx6yo/LJgyRV1akXv29iFd82dZ0ykjqH+v9K2ULgj8NqrrZ
-	ymWAjdXcnSqr0nhmcYPKO2236nCZnQXagLQYRBoIuK8ckVE3TMLARfnnw65DTtvSYI/mVuop/PB
-	zV4uSfJ7YSJaabGGWOmnVJnDU4E6wNhSdu/uDVWY=
-X-Gm-Gg: AZFdTZejp6jpkyLprC7wPu5DxdNQBRhkOI23ZLoUYWe0860EPhmZRIYrE6161nlsV7x
-	nEVcSXH17ZaZZew6UFebh5gIhi0Bnx7wpCX9sF6X15Qgubl7N46LM2oSsTta30sUmiQz40PokU8
-	lVS6sU5klVuXA2OEbjHhPnb4dZ60an4VKKAE9xtiupN0ibG7ssddb+SLgCzUtOVt9A1kgeBQvkA
-	EAFFzx8DkMdNkuf+2DUUuruIbIyt0jJScmF7IC9lL1U2JRIZ1bJgUHyo+oU7UkD+HGGVMMBS6Wh
-	GBukhPnJetLxWgG9RucQaOibDoiwR+oT3aNDpIZcKTFnGCizonZvkurLz/ubT8422wyPpuxy+2f
-	Xl+IxDGLw9N+25qqTt4PwASZ+zaBVV29i/zx6Ht3blVUmK3XwybSI3TPrRhzQcVi5ZyKcLWhqcx
-	Bd4bMm5fnBj/vEh2k=
-X-Received: by 2002:a05:690e:190d:b0:67b:f935:8639 with SMTP id
- 956f58d0204a3-6820eb71ab0mr8395052d50.63.1798563459063; Tue, 29 Dec 2026
- 08:57:39 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzLfC0RkXz2xtC
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 05:02:58 +1100 (AEDT)
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+DKIM-Signature: a=rsa-sha256; bh=4E17x7O6XqKPZKGUcGI5fHOxncDlk5vrqsKTxVyjkLo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798567360; v=1; x=1799172160;
+ b=q5JETgkQ/zovjN3e+WYowLtbxGalFIPZH0rlOlJ9tKjtr3aRmz7T7g1O0idT+YtXUJf4Vstb
+ TSV2J1FgouE3Xy247OAcRyT2ctJbqiz8RQW1JVMyolppChgogyBULIT+oLRVbApFaj++aSC/L2/
+ il2cigLCE3+weS1iRL9r6QRY=
+X-Envelope-To: linuxppc-dev@lists.ozlabs.org
+Received: by mta11.migadu.com with ESMTPS id 7caa1a5e61bea27a;
+	Tue, 29 Dec 2026 18:01:14 +0000
+X-Mizu-Trace-ID: 7caa1a5e61bea27a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Hugh Dickins <hughd@google.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Alistair Popple <apopple@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Byungchul Park <byungchul@sk.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Rik van Riel <riel@surriel.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-btrfs@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-sh@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios except hugetlb
+Date: Tue, 29 Dec 2026 10:01:06 -0800
+Message-ID: <20261229180107.906818-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+References: 
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -104,122 +111,144 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261228174911.1571684-3-bestswngs@gmail.com> <azPNKQGfRZ9D6_0T@kernel.org>
-In-Reply-To: <azPNKQGfRZ9D6_0T@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Wed, 30 Dec 2026 00:57:02 +0800
-X-Gm-Features: Aa3M54q6MGc5TKl35AGj3gjNTAzUrLggjFZQ__JEvgw-hMB2pkXExoAtsN-Lpso
-Message-ID: <CANgPUi0BDDOhREfR5MM-giPCOvpQMF826qsHoDAnuKyn4jYprA@mail.gmail.com>
-Subject: Re: [PATCH v2] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ interrupts
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Peter Huewe <peterhuewe@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, linux-integrity@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	Xiang Mei <xmei5@asu.edu>, co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 11:09=E2=80=AFPM Jarkko Sakkinen <jarkko@kernel.org=
-> wrote:
->
-> On Mon, Dec 28, 2026 at 09:49:13AM -0800, Weiming Shi wrote:
-> > tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), an=
-d
-> > calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
-> > VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
-> > completion after ibmvtpm_reset_crq() re-registers the queue across
-> > kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
-> >
-> >   BUG: Kernel NULL pointer dereference on read at 0x00000000
-> >   Oops: Kernel access of bad area, sig: 11 [#1]
-> >   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kerne=
-l/sched/wait.c:153)
-> >   Call Trace:
-> >    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/t=
-pm/tpm_ibmvtpm.c:579)
-> >
-> > Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
-> > registering the CRQ, which also avoids resetting crq_q->index after an
-> > early interrupt advances it.
-> >
-> > This change was developed with assistance from an LLM.
->
-> What should I make out of this comment and/or take it into account?
->
-> You did not read the code?
->
-> Br, Jarkko
-> >
-> > Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to suppor=
-t IBM vTPM")
-> > Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: <co+f1852cd9e7afa305@bugs.sh>
-> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> > ---
-> > Changes in v2:
-> > - Trim the backtrace in the commit message down to ibmvtpm_interrupt()
-> >   as suggested by Jarkko.
-> >
-> > v1: https://lore.kernel.org/r/20261217184504.3315792-3-bestswngs@gmail.=
-com
-> >
-> >  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
-> >  1 file changed, 2 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmv=
-tpm.c
-> > index 51c7e2add3d2..08efc48a5a5c 100644
-> > --- a/drivers/char/tpm/tpm_ibmvtpm.c
-> > +++ b/drivers/char/tpm/tpm_ibmvtpm.c
-> > @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_de=
-v,
-> >       }
-> >
-> >       crq_q->num_entry =3D CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
-> > +     crq_q->index =3D 0;
-> >       init_waitqueue_head(&crq_q->wq);
-> > +     init_waitqueue_head(&ibmvtpm->wq);
-> >       ibmvtpm->crq_dma_handle =3D dma_map_single(dev, crq_q->crq_addr,
-> >                                                CRQ_RES_BUF_SIZE,
-> >                                                DMA_BIDIRECTIONAL);
-> > @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_d=
-ev,
-> >               goto init_irq_cleanup;
-> >       }
-> >
-> > -     init_waitqueue_head(&ibmvtpm->wq);
-> > -
-> > -     crq_q->index =3D 0;
-> > -
-> >       dev_set_drvdata(&chip->dev, ibmvtpm);
-> >
-> >       spin_lock_init(&ibmvtpm->rtce_lock);
-> >
-> > base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> > --
-> > 2.56.1
-> >
+On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
-Hi Jarkko,
+> PG_folio is used to mark every page of a rmappable folio, except hugetlb
+> folios. hugetlb folios have their own rmap handling code, so PG_folio is
+> not set to keep the code separate from normal rmap code.
+> 
+> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
+> since PG_folio is only set at folio allocation/initialization time and
+> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
+> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+> confusion.
+> 
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: David Hildenbrand <david@kernel.org>
+> To: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Nico Pache <nico.pache@linux.dev>
+> Cc: Ryan Roberts <ryan.roberts@arm.com>
+> Cc: Dev Jain <dev.jain@arm.com>
+> Cc: Barry Song <baohua@kernel.org>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Usama Arif <usama.arif@linux.dev>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>  mm/huge_memory.c           |  1 +
+>  mm/internal.h              | 11 +++++++++--
+>  3 files changed, 31 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e230..0abc933fdb45b 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -101,7 +101,7 @@ enum pageflags {
+>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>  	PG_arch_1,
+>  	PG_reserved,
+> -	PG_folio,		/* Do not use: reserved for folio identification */
+> +	PG_folio,		/* Page belongs to an rmappable folio */
+>  	PG_private_2,		/* If pagecache, has fs aux data */
+>  	PG_reclaim,		/* To be reclaimed asap */
+>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  
+> +/*
+> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
+> + * allocation/initialization and cleared when freed to buddy allocator.
+> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+> + */
+> +static __always_inline bool PageFolio(const struct page *page)
+> +{
+> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+> +}
+> +
+> +static __always_inline void __SetPageFolio(struct page *page)
+> +{
+> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+> +}
+> +
+> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
+> +{
+> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
+> +}
+> +
+>  /*
+>   * Private page markings that may be used by the filesystem that owns the page
+>   * for its own purposes.
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  		 */
+>  		new_flags.f |= data_race(folio->flags.f) &
+>  				((1L << PG_referenced) |
+> +				 (1L << PG_folio) |
+>  				 (1L << PG_swapbacked) |
+>  				 (1L << PG_swapcache) |
+>  				 (1L << PG_mlocked) |
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+>  {
+>  	struct folio *folio = (struct folio *)page;
+>  
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
+> +
+> +		for (i = 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
 
-I did read the code, and reproduced and tested the fix in QEMU.
+Hello Zi!
 
-Because Documentation/process/generated-content.rst asks to disclose
-tool assistance, I added that note: an LLM helped spot the init-order
-bug and draft the changelog.
-
-Let me know if you prefer I reword or drop that line in v3.
+Do we need this on tail pages already? As far as I can see, the functional
+checks all use folio_test_rmappable(), which only looks at the head page.
+Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
+pages. Could marking just the head avoid the +47% on unzeroed order-9
+alloc+put, and the second set of vmemmap templates in patch 16?
+The DEBUG_VM checks would then have to test only the head instead of the
+first and last mapped page, and fsdax could mark all pages at memmap init,
+as you already plan.
 
 Thanks,
-Weiming
+Usama
+
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
+>  
+> 
+> -- 
+> 2.53.0
+> 
+> 
 
