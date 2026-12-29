@@ -1,94 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA78606A686
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 15:05:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F31B606A685
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 15:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYCKa02z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZM3GIAF
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzGjc4537z30B9;
-	Wed, 30 Dec 2026 02:05:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1031"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798556740;
-	cv=none; b=UuP6MPQqKjNeL5mSy3rw+T5rzwjF7heFxxDq+7o8RtRciSODFSgO13CD/tBsAp+raS8YjtftOfJgq/cYrmdpGKoJHvR7qNr3I6HHUDrGDR7UcspcY4hQCeTPIQI5Yydj3ldbZ+wOSSdrwnyVIHnUi1cNp4UGRpVTBjjfiTnGZix5Zx44uBdUQFOUfcIU7sHbMoHHyXyYVS5nzaWoppr8tYMFXjpRXMaHZeiX/rCc6tYPPAzWpNX+MnzhnIIjhD0nE1CHoQ0DEI3SxTZzCI53unlYMHxuWnaYxQzNGQ5idT6r6FlXIEOTW5i9YRjY4dj2/GWo/tmMj6viqhjvdl87qw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzGp95yySz30DH;
+	Wed, 30 Dec 2026 02:09:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798556977;
+	cv=none; b=h6bpJlXz1YAb9UQWM4Oj8rj/98yzn8wrR/c49/HHDm5KUe/Z2td5rsOAGDkkn6cY4Rfxd0udKBfwtYo0Lc1I/l6SamtoVuatdZxpuRMq7/SyJJPwhBFAQkmgUVWpAxXYLX4QHTeFRbx9zmzvvtaon5g5wJQzJ8fHp+xymMll5vIAFiAMeK+xi3Y+A+cjbtuN/VbMy1xU7a61kVCe5QonyX35O10bd9Ocb2Pc9TGVeGpR4PXFjauaUVkwDdbUYcIi6pz1RVDrW5EStp1Tbdd5Amv0e727P1kUYkkXl7wsCSjmEgGmqEjwqGqn/BH1034rmn5MjNHIC+yN22ccgDaDwA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798556740; c=relaxed/relaxed;
-	bh=kpOS4cHEtqZ8rEbZncQ3BEn8bRSGXwjsEkK0JUWkigM=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=V9iy6jgAgsNZF+Qd0/Djnsp1UV76hYqfkVIngCxapJi4fHsgCL8pl8lqlC2wdYtC5pj4Haw84dh0YaplkoYwpEUZq3uRyzCvjEm9lA1zQAVlFW+gGjwt10cY0fmqNJ9V6Cw4olQZ4mIiBvIscP3UrD7XksXlu1Q4Bh79vTi990Ki1xw0Ch87udtQdQqs/8Gx5G5Rn3q5gCL+nBA24IPcJScvlw+Iiwb4JZG3083OCKlnJPBWeGOpFwAJcvTBSR16/ShxiFXewQdx0bPN7lL+Pw52iAs+aFlOtyWoWyP0umm2QeUTbMZFBu2F9NwOrssi2TZi91MvrkqsQCYAtCv1Pw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYCKa02z; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1031; helo=mail-pj1-x1031.google.com; envelope-from=allen.lkml@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1798556977; c=relaxed/relaxed;
+	bh=zXIFrCXvDY1GWYYVOFpsDNXpbsJ2nTX+e+dX3Ao/9v4=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=T6CgTq+84pgL0dqNkvySJLABqJQoKmOGUAd+YP0mC+O1heCRnj7jQOYRC8SeNSRxZXcIEOfN5sQG0hWc1clliNipdZSovUhYdin66d07pwx4TXGi1qm5xc7duTp1/H5jCwYwTIURetmkj8dNwYJvxSd5UjpaIetGOiCzhxBzbAtfTZdavDLWNwqbp3yYJR7l2EYEOjincsyTxYq4Vzg0bdrVqIG/0Dh/lGqr6qpBjKAH3plKqiViB7ih4SkToaYy4ZUNYLCAD1mnHah5RAFJ+vhFopGMhnlf2RmLa48hxGOZ0yhpmu+2FVKTTnzoeUTpnsa/55dFaTcZqILc0f2p2g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZM3GIAF; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYCKa02z;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZM3GIAF;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1031; helo=mail-pj1-x1031.google.com; envelope-from=allen.lkml@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x1031.google.com (mail-pj1-x1031.google.com [IPv6:2607:f8b0:4864:20::1031])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=jarkko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzGjZ6vJ2z309N
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 02:05:38 +1100 (AEDT)
-Received: by mail-pj1-x1031.google.com with SMTP id 98e67ed59e1d1-3bca87acdd7so864039a91.0
-        for <linuxppc-dev@lists.ozlabs.org>; Tue, 29 Dec 2026 07:05:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556735; x=1799161535; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kpOS4cHEtqZ8rEbZncQ3BEn8bRSGXwjsEkK0JUWkigM=;
-        b=QYCKa02z+HC2Tu67IAM5OlhaRWfgHjOuEJvyuSRAdt83yTxjOp4l0jg6RgT0LGlFLh
-         Ghuc55hHKTvzYOGEVwQu0+ilVPE2D/XUHCVVPZLHx6GdaecdAyCgD+qUKSKEFWfXLgAY
-         wLPHig9koXZE8+aSwhE//YI3Ll5fE1F4bm0Kk0xG+uDHK69YT6mVcKbmal7DJIUF5Fhl
-         lmKuFFl72kOMZErQAC6rF+HKGHWDVSoCpEzGzEG9YSJD6kriYHtqfB6UNnpu/WmTSiZh
-         U5f9SQuTQ0NIaFzkpEWRXrZf3UVMQIYF4X72a3qOq67XVIkiZLIgZMtGZsd5v/DGfXpW
-         w3AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556735; x=1799161535;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kpOS4cHEtqZ8rEbZncQ3BEn8bRSGXwjsEkK0JUWkigM=;
-        b=YTrwV/9mm9aypHnHuOH+fAe+Zxl413Zz7s3N6NFeIzlfpP/OvkKM7h2the7qwtAewW
-         b07vFomATVBCvYEqWSEgmuEEEhrvxKhSIEte99i+W43ZwUalBaGElIBNiU0yXPqX9geh
-         NC3k8WdsQuKHErd+7jiXi5ZbcZ5JKKIewuJE/U0jM9nVYhsWdlhZBFvbtr42CraevEfR
-         cnaI3oLIHO9K3qbBzT4A54TiFNvwhclBByDOppMI+Ps787rh38BySAT6ykBBQKxrO0GF
-         GvH0E/7aJ/X1AbsGkp/A9qBmDnhim+4r+4jgHaseqZGlpF0xv8qs+1sST26HA/t/C4RS
-         Y/dQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6kJu8BKLK6ZkIuRmRdM41xcVzAkvqx0BM765SAl+urznARfP5lcKwna7fkJcR+IRK4NE16DDiwh86aLA=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGF+01nFLgtVEZZ7r9ig4p/2wl6maLuPM/4aAUZc1g4KX6F6hWe
-	akSnB0ker+E1H+/oOPeEhQ9qtsxhp/HEcpIF+cdGfyJdWWU9KC98t/cN
-X-Gm-Gg: AZFdTZeiD39NT6mWYuFA8ecNfNK6afdOYkorWoEkYYCvdef4kYtRLL/y8mZ9DGPQMCf
-	uTKQPORQ8LkpPSQrJMrKsuC99QdlS9CgeSvXJcHrXIFHKE43ZvRpYeZDslEa1oHfZRWDO3AglvF
-	NSrdXnh5a+aVMpl+ArUdVk4beOsJa7FiBTwkUL5UtM8lnt93+5XQnCgCeOKvPWc7tYKuGjENjWO
-	UaVys3OrOK9QEPRNf5PV+QFOzt1wDEcz8ymtxG/W8L2kFiKXrvDyZrqBBjYLq1BIJ6Qtb+v6PMV
-	0e6RXO6FjflyDPFbGLq/Rq6fbvriN+DZj3qNX7wjG2kj/IEHmDBT0Qa70CwZ26fl/RwuWvSt6yE
-	FRr1/YXvohSENL7tNM03mhtobI817b6tZnIEyfR5PAC5OFOukdyItFq5iKCC+wNkLKZRgWwYa1z
-	NN/0NgfxpfIylW5ocNFBuF8+G4XlecbiRH2WDRG4kh+s2PNQj3akLx4qS1LiKTnC0DDkokOu1BZ
-	vnOJ22dNHU+JoAqisy2PzY0loKtG2D8dmJ1QQql5uNXd3wKKy8EBFsoUKABOaMtFy93ryeEZNW9
-	xg1Y2RXTcYvGzerbuMC2L4wieNqkdolsMcS4QZDpQh+lFQhocAU=
-X-Received: by 2002:a17:90a:6090:b0:3bc:be52:4250 with SMTP id 98e67ed59e1d1-3bcbe52440emr601341a91.38.1798556735411;
-        Tue, 29 Dec 2026 07:05:35 -0800 (PST)
-Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.05.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:05:35 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhang Wei <zw@zh-kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v6 07/29] dmaengine: fsldma: migrate tasklet to dmaengine BH
-Date: Tue, 29 Dec 2026 07:03:39 -0800
-Message-ID: <adb23f2dd0129d91759b3684b61a6ed04574b1f6.1798555165.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
-References: <cover.1798555165.git.allen.lkml@gmail.com>
+	by lists.ozlabs.org (Postfix) with UTF8SMTPS id 4jzGp86P3cz30Cj
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 02:09:36 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id EAD226181D;
+	Tue, 29 Dec 2026 15:09:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1FF171F000D9;
+	Tue, 29 Dec 2026 15:09:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798556973;
+	bh=zXIFrCXvDY1GWYYVOFpsDNXpbsJ2nTX+e+dX3Ao/9v4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JZM3GIAF3sIeRKLlq42oOPsSqKxC8Zn82uvT5/bOB9+0T5VIY3xxROcczoK0BxvW7
+	 AkHUdyJruqZxrb9rkDfJDqapa1ffTDvhg6UNx0yZhtNoLVmFGM5Xox8Rav11QBms+P
+	 9MXGIW4LtGJIoW0Itmbl7Fj/IlRU3MQ4nmoqgY8kSWH/nGAs1VFbkjs5VIzqsfrOvj
+	 6zzwTecExcUC47bak7YblEdrzcET8/iFmURV62cwp/lGhnA4AFjh8EQUJORg+wYeR/
+	 ExNbbUSddQuCr2htn8WDqVi36pWlG3cjln7glbRsfFvCetSQjAEmiM3GKgBRL1+cey
+	 ku9CKtj3sqhGw==
+Date: Tue, 29 Dec 2026 17:09:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linux-integrity@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
+	co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH v2] tpm: ibmvtpm: Initialize waitqueue before enabling
+ CRQ interrupts
+Message-ID: <azPNKQGfRZ9D6_0T@kernel.org>
+References: <20261228174911.1571684-3-bestswngs@gmail.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -102,84 +75,84 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228174911.1571684-3-bestswngs@gmail.com>
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the per-channel tasklet with the shared dmaengine BH helper.
-The handler continues to run in softirq context while dmaengine owns
-the common scheduling and teardown mechanism.
+On Mon, Dec 28, 2026 at 09:49:13AM -0800, Weiming Shi wrote:
+> tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
+> calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
+> VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
+> completion after ibmvtpm_reset_crq() re-registers the queue across
+> kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
+> 
+>   BUG: Kernel NULL pointer dereference on read at 0x00000000
+>   Oops: Kernel access of bad area, sig: 11 [#1]
+>   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
+>   Call Trace:
+>    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
+> 
+> Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
+> registering the CRQ, which also avoids resetting crq_q->index after an
+> early interrupt advances it.
+> 
+> This change was developed with assistance from an LLM.
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
----
- drivers/dma/fsldma.c | 12 ++++++------
- drivers/dma/fsldma.h |  1 -
- 2 files changed, 6 insertions(+), 7 deletions(-)
+What should I make out of this comment and/or take it into account?
 
-diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
-index 99a878ed14445..f069d1bbff17c 100644
---- a/drivers/dma/fsldma.c
-+++ b/drivers/dma/fsldma.c
-@@ -970,18 +970,18 @@ static irqreturn_t fsldma_chan_irq(int irq, void *data)
- 		chan_err(chan, "irq: unhandled sr 0x%08x\n", stat);
- 
- 	/*
--	 * Schedule the tasklet to handle all cleanup of the current
-+	 * Queue the BH worker to handle all cleanup of the current
- 	 * transaction. It will start a new transaction if there is
- 	 * one pending.
- 	 */
--	tasklet_schedule(&chan->tasklet);
-+	dmaengine_schedule_bh(&chan->common);
- 	chan_dbg(chan, "irq: Exit\n");
- 	return IRQ_HANDLED;
- }
- 
--static void dma_do_tasklet(struct tasklet_struct *t)
-+static void dma_do_tasklet(struct dma_chan *c)
- {
--	struct fsldma_chan *chan = from_tasklet(chan, t, tasklet);
-+	struct fsldma_chan *chan = to_fsl_chan(c);
- 
- 	chan_dbg(chan, "tasklet entry\n");
- 
-@@ -1154,7 +1154,7 @@ static int fsl_dma_chan_probe(struct fsldma_device *fdev,
- 	}
- 
- 	fdev->chan[chan->id] = chan;
--	tasklet_setup(&chan->tasklet, dma_do_tasklet);
-+	dmaengine_init_bh(&chan->common, dma_do_tasklet);
- 	snprintf(chan->name, sizeof(chan->name), "chan%d", chan->id);
- 
- 	/* Initialize the channel */
-@@ -1207,7 +1207,7 @@ static int fsl_dma_chan_probe(struct fsldma_device *fdev,
- 
- static void fsl_dma_chan_remove(struct fsldma_chan *chan)
- {
--	tasklet_kill(&chan->tasklet);
-+	dmaengine_kill_bh(&chan->common);
- 	irq_dispose_mapping(chan->irq);
- 	list_del(&chan->common.device_node);
- 	iounmap(chan->regs);
-diff --git a/drivers/dma/fsldma.h b/drivers/dma/fsldma.h
-index d7b7a3138b85c..cab33d010d516 100644
---- a/drivers/dma/fsldma.h
-+++ b/drivers/dma/fsldma.h
-@@ -173,7 +173,6 @@ struct fsldma_chan {
- 	struct device *dev;		/* Channel device */
- 	int irq;			/* Channel IRQ */
- 	int id;				/* Raw id of this channel */
--	struct tasklet_struct tasklet;
- 	u32 feature;
- 	bool idle;			/* DMA controller is idle */
- #ifdef CONFIG_PM
--- 
-2.43.0
+You did not read the code?
 
+Br, Jarkko
+> 
+> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
+> Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
+> Cc: stable@vger.kernel.org
+> Reported-by: <co+f1852cd9e7afa305@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
+> Changes in v2:
+> - Trim the backtrace in the commit message down to ibmvtpm_interrupt()
+>   as suggested by Jarkko.
+> 
+> v1: https://lore.kernel.org/r/20261217184504.3315792-3-bestswngs@gmail.com
+> 
+>  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+> index 51c7e2add3d2..08efc48a5a5c 100644
+> --- a/drivers/char/tpm/tpm_ibmvtpm.c
+> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
+> @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  	}
+>  
+>  	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+> +	crq_q->index = 0;
+>  	init_waitqueue_head(&crq_q->wq);
+> +	init_waitqueue_head(&ibmvtpm->wq);
+>  	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
+>  						 CRQ_RES_BUF_SIZE,
+>  						 DMA_BIDIRECTIONAL);
+> @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  		goto init_irq_cleanup;
+>  	}
+>  
+> -	init_waitqueue_head(&ibmvtpm->wq);
+> -
+> -	crq_q->index = 0;
+> -
+>  	dev_set_drvdata(&chip->dev, ibmvtpm);
+>  
+>  	spin_lock_init(&ibmvtpm->rtce_lock);
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.56.1
+> 
 
