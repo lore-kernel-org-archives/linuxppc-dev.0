@@ -1,102 +1,52 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC35606A692
-	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 20:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73375606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Tue, 29 Dec 2026 21:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=M64VXCfG
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzPhQ5W99z2ySN;
-	Wed, 30 Dec 2026 07:20:06 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c005::5" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798575606;
-	cv=pass; b=cXRiz5MFqftBFJ9r4o1FgZnG8JNGG0cUXyvuzm7qlIf09E2yFtOGchoph+MmhUkcBI2l7abgy8JCRdSFyN+4f6R42W13AxaRxRvTDZwvugvb2eWFrDvm8X8Mh5oMm5PI4EmDQT0gXeLAyIxeV3L9PaadlRVC5tQFh4kzIFao1G2o3hYcN+zFICPtPO57qO8hEH1fV3KW9mkU1bZhL1gWb2y3gp3EqzMXSJPdDMSk6fLdXWvsdQ8fi9aWn4BCEdn1WPn4/XQnQcbdhFIa+RjThFc3MFKwl/0SLrs7sl/wxH4Ob5S1kOh60SWvwBF46sRFbBbDGaUDyR380FyAH717kw==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798575606; c=relaxed/relaxed;
-	bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=WdRuixKv5G2SAsAPggV9GTdMgCgx/3o6A/TVAYOf4ZMc7bIjjSXsKBNJOehdEwkcSRbm5SYgVXgM63FTP60r+vec5mq4JwL+djLKJ6p7ss7QTzzTwaWLg+DI2F59ZLJOjjiXrnFhTRB4Sf5V8FE7OXs2wugLIvmgTDfVTBL0umzgYTmlpTTK8cBZnSQqklHGRL0ecTqkPnGwzny2WBVPszAmPIURrsZA0qKwkJr4xkCbZOXu4i2qrif0k0yvRF4YP2/bOE4xBwnKwKgB6G/dEKeOrsOdGysaiEvGUjdxnVItc3Ozfr0nsEsW9GeRyYHfkmutW3KejGLdS6igLXfoqw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com; dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c005::5; helo=co1pr03cu002.outbound.protection.outlook.com; envelope-from=ziy@nvidia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nvidia.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzR2f01nGz2yDm;
+	Wed, 30 Dec 2026 08:20:58 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.70.43.102
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798556742;
+	cv=none; b=H2MbMAh+JlP4kQ8KOOZsUvMA0LPWupvvuTuQx5W39ZkRflPHiT2bXY1JuAYOM6X94oOM6pyx8r/Yy5En0Y/cVjfox7yW5Q5b45VuVlNDv8GbotjEe45ly17VHv0PRsdZISLCnb/zinWt6xertrnOQf5Wy8VN7xiVWC5WNlUBDtVm2HKKADfUR6XObLYV/VaLPDoMHMfljRh9dxohU5IW9U7MfkQB2xdjp2OocrLmccv82yMEUDT783n8rgLW/NifoiKpRzZkM4P8auQU5nSslcgYmCsCDm5px3JALVXeRXeM9yjGR8F9nr4D2IZjOCp3XuXIQmu6ZEDzj/CBTAFztw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798556742; c=relaxed/relaxed;
+	bh=i/b7PKx5qQ6xyOL3xb5S4eRHNMOJo+03+vAFFEn1Rlg=;
+	h=Date:To:From:Cc:Subject:Message-ID:MIME-Version:Content-Type; b=gAAMW0bOxZbPQ1g6+ewGg2AB1QnA9ubcrp1q/QTJ1P61RDaNg/ojFgmWjcWkCNq2gbQcu2DhUEYPf7RCuWsPQV6+qD8aju7xYFJ8g6rn4lURVj0cRKYxrqeEE4R4AT+++e5bbDR1nWeJqL1O5fQd1n1xMIqPVdjemJnGUbWPOIVVsiLeujH7CRxv9EcwKXh8A9Ey7WFzTJSLatNMzD1+r5NpxpaJtozqSD86rw2qcI28Vx/dO+O9qg6SUjAVLCin+uxWgDl23yRyFfk+34NSpaMCgKQE+IIzR7na480BYQNuBxy6dHEtochOxcoyPN+yBvyDSkwssRHSLiDZMQH1Hw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com; dkim=pass (2048-bit key; secure) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=M64VXCfG; dkim-atps=neutral; spf=pass (client-ip=185.70.43.102; helo=mail-43102.protonmail.ch; envelope-from=maximilian.immanuel.brandtner@protonmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=protonmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4;
+	dkim=pass (2048-bit key; secure) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=M64VXCfG;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nvidia.com (client-ip=2a01:111:f403:c005::5; helo=co1pr03cu002.outbound.protection.outlook.com; envelope-from=ziy@nvidia.com; receiver=lists.ozlabs.org)
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azlp170100005.outbound.protection.outlook.com [IPv6:2a01:111:f403:c005::5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=protonmail.com (client-ip=185.70.43.102; helo=mail-43102.protonmail.ch; envelope-from=maximilian.immanuel.brandtner@protonmail.com; receiver=lists.ozlabs.org)
+Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bit raw public key) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzPhP1Jr7z2xb9
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 07:20:04 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=miR7gQqMiB8AtM4aXP8NWycxUwIiFPPuIpDtbcWtNKH2P9npzS5njb0r8j8BLwdAORRm3BAqqS2gByrOdeRt82sg8Q0Whj6QHKHcqAJgtOE11KG3QbfoG174wbMCb6eGQtXB1fWCqZZ/c3ifxOzedUsoceKBprChEM73aUAG71BgbLLT/F9b/LuP3GP1cbx94VzsVbnp3EeAVpq+0KSgoW6mR/trUotwFgYqaryp8ARhsY7OiqUDv/tlwkrbJba/wCBD1bjI/pGlzin7ggE/QcACVfU+zUn2O4AY4ONfcfPBx74Bs5+nL/x8h8GpP8sAHQlov2rIBmbrUWR8iwW3pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=VhZioXKCYcMI+1cd4dcbNeHMxjYCNUJU4Nu+THesypo7/WLQ5O/6WfKJuS6I/VxyriVMNwng1ZWAQcyy/GDDaa5OkWIIysISGWUqbOLmjV3IbyF1Dm0ZQpkBrH1UdHxY1r+bkQIat/iy6Q8wMSaMfzV6WWJRfzTkJ+qvvTXxWPAqIUL5ylf9QCveI/xw4tfl86tafBavBWaiYOOgDWEcTZ7kompUzdCI6ICp9XpHc021sjuK1yqxE5UGbUqy5tpbw/0WUiMERx/2hNu5Ym6xNuDhG1V+p9SZ10wvLLrdsWUNlH+XF+ehsg9WhFLxLm+g8AQAp4I0xvfVa11wCznPSg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=A7NbTfI4HKA5SY7fe2448JGXHOqzSXu5YjFn7QLM/M7ThlTsoOMoql6sXXvb0Fj5JwmjmaxAi6zdUCP1BmTnA/Zwp/CeT/sJFQzJL+kweosbi7AkT58A1njb+MPse7SjwZZZ89Jfj2KJX8w+39pWEH7ELW34bJmdraKVRcX0f7yH3QNgd6OqXP4lMjhrOLvHTt2LDC7qkneZ/5I7VWazoSclAs1ObwXknkpubdL7TK36yW0h512oz67c6fOc3rIzIhwmV4bbWXOLrRwNz3dJMqvy97wmxW0L84ZPVS5L8JFNB8q3f2uc3Sqqh1XrHnYDEufqx0I24E3lIgezQu/y7Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- SN7PR12MB8060.namprd12.prod.outlook.com (2603:10b6:806:343::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 29 Dec
- 2026 20:19:40 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 20:19:39 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
- behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 15:19:35 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <ABA1C00D-405B-4225-BC12-8470001A219A@nvidia.com>
-In-Reply-To: <20261229183546.2500940-1-usama.arif@linux.dev>
-References: <20261229183546.2500940-1-usama.arif@linux.dev>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BL8PEPF00000085.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:20f:fc04::6cb) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzGjc0Npzz30B0
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 02:05:39 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798556732; x=1798815932;
+	bh=i/b7PKx5qQ6xyOL3xb5S4eRHNMOJo+03+vAFFEn1Rlg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=M64VXCfGfXkfBlQO4488zlwvo89CXfIRPG1ZPLyWzOx/UkDWp8r8XQ8EyKXRC9NiV
+	 RmVE2gG9eG0iyA8y5WO7MZE0UnCQE/V6IhntgO0/KXgMmjO9VMkOp0bd26HwFaJ/uV
+	 LXbYA+pmr6SE/6zBVnPbb5kBSKgNZvwY7ODS/V/xd4dpVTm30Bd8EUJaqNYcd+ty0/
+	 2vwRcFY0AeJ/o984ywzzpyoSqKcMVcQ9uhJ5xin3cRedC6VTeeJhTNljxbNaFXcqB4
+	 rVcdHzRH6aa6BwSXTUL2e9AI35h8IUFUAPTMWzHBTxxms05QuHMxulX4NOqXTm943q
+	 o79YpacdmIAgw==
+Date: Tue, 29 Dec 2026 15:05:24 +0000
+To: npiggin@gmail.com
+From: Max Brandtner <maximilian.immanuel.brandtner@protonmail.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>
+Subject: Re: [PATCH] powerpc: unrecoverable system reset crash fix
+Message-ID: <20261229150514.96209-1-maximilian.immanuel.brandtner@protonmail.com>
+Feedback-ID: 42508046:user:proton
+X-Pm-Message-ID: 6285ce9b709d31dc756a55c40304ae0dee8df363
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -110,248 +60,108 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|SN7PR12MB8060:EE_
-X-MS-Office365-Filtering-Correlation-Id: 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|1800799024|7416014|376014|366016|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261102123227099003|11063799006|56012099006|10067099003|22082099003|6133799003|18002099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	1kb/sVr9fIAIx3PzZJHoexxz+Ed/jVfxZffRSawFc5IKAPEx5XDCG4yglm1CQ9J4xQJz69e6ewZsn703+N5FCPYLqSvbPx0hIg37QpgAnmWG2sLsbF2wuDmgppjXGu7tHxhzPIWXbMhiWLIqXjzViithjmykWM19/dO5GWMSpQrYR1GT4l05L+3HJCxwvQfhfbExAmZYfyIbIPRppTVQyFiJ5JiT/SFY2ghT0AH8c0ifaGZuaLU2ERi5cFJbCi9+TB9ZnNuslhg3nIKGHzsCAjUcaM+ZGz4503NPfYbdXfe2zyHDOkhhzoEpbva0iocAQyRDiYeWveFIomHa4EJ0qVQWDMeDWOIW8U7Cl8fpJXlK7D9HTtK3t0H/9HjKmDXqZPVC4hvx95xhA2DCORzbtf3A1MEZok9Mpz+u5IGP64mPlFEdmSDeNkZyVXIfuaqjO5//YyCSwjGTIVed8COU40TOBwSoMBp2L8uz9CGxn26E2VX1A5Ebx3sf+4+mBHW3x4YKi/4IquRoA3p2nd5r8MGA4TocOLmGosHoX25MXiYD3+no1la4tkd4JqFNP9KsZK/dGYXd/ArcRDdVgTx9ebzfojPBJjTOl5XlfhzGad1/Mu6vNBtvFXUebrG8v3d5ATdqpnrFWfRxU2B/OzRpbmWCFGFvt0gePiHRjZJvVoY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(7416014)(376014)(366016)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(11063799006)(56012099006)(10067099003)(22082099003)(6133799003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?537dG9elOjjRRoD4AWjF/U+AZrn9km7VSuOzfQZUNTlqEeOaeDU8bzXabbJ7?=
- =?us-ascii?Q?tfseyatEKKOw0Mq3FBNMWfd5wfWpMgW9CMvJ6pssJzp7K6TPCvPVwz7aYC0W?=
- =?us-ascii?Q?xRl+OMU3+yPu24W0J446XzVkq0Rhxp8bJS0HTHEV7VJiZI8ttCOBhL6U8vO1?=
- =?us-ascii?Q?DDB3TiPEgIv20GSDQ+9sR3kL7Kl6mcTE7qiZIghvYwPFYZ+lMxJu3QVC1HaQ?=
- =?us-ascii?Q?1IsbO67qW8H/2MhF4Qx+Tj3IJxriMK4GrXWSLDAcUcXgjBjsPWsB0QbOHrot?=
- =?us-ascii?Q?cYE3xTf88RB/f553fOlORYfX4FjwJfXRDsB6m1qHakHJ/LnPKtFGJSmnQaQW?=
- =?us-ascii?Q?MGXaKU31hH3jS+Q2VIo+jt3gPlcIUEhU6QVQEqnIbEkOeWlX3n7iF8CKiieO?=
- =?us-ascii?Q?f8pG30Cciux9FdOps+NxYf4I+zRcQuukaU8Knty+t6Gisn1FAEUeyZ+aG8xn?=
- =?us-ascii?Q?Zy7qCsmq8G/O5VN5pRfRAgiKs/9k26x6/Oud1/TjjYPuKI3Vkbyyd6yYl7j1?=
- =?us-ascii?Q?sg1MXZxlZtFV1eOJhl6oPo8dsSJhI0c/tE6g79pN3/j5KbDpBKsAe3Nhm5cP?=
- =?us-ascii?Q?kbHeHiQNnG0CohTVBFgcY0wDepHn/Pq/Xco1tat/v//5oM7i1N85EUp9zx4w?=
- =?us-ascii?Q?+qez5iEKpwgxu/x6W9kLy1khbXIHLkX97jmvndciR2lUJRKG0osisYHT26j+?=
- =?us-ascii?Q?gfTmmF+H1BgQ/hOSzCOH/qkOlyqTYbeoSLUc/KNAakqi9VehSdgVCceEpD0T?=
- =?us-ascii?Q?QP21HCuTbY+AJB363h6d720hN6qzl3I7oQ6s37z+pYuZkK9n1G/v1vKdajbK?=
- =?us-ascii?Q?sC8d/mJHxs+i58ZsXhhciabUtJeHFTZsYFTvGvQIE88XOuCHiJvW7FTVDlFa?=
- =?us-ascii?Q?ubok3fbhYU8PAP/3UcLaqjBkUpz8IvWlyrlbvqhB/eRMk9eChcetIfJLgNMJ?=
- =?us-ascii?Q?gvXOb0IjbliPYL20730Mg8nzJx7+Msp0keVE0r21Xst2ymyehFyYba1O20kF?=
- =?us-ascii?Q?yqscwrcVyqRgDF5xj1QqfadGec0jG8AUQ+H/vE+VL6aoZw6S9/aFoypLuz1K?=
- =?us-ascii?Q?InP8u/7KTb8Jllbi2ngzCmMdTUMod0NQqTVDP0X4ZntmNqZ1DQF/37cyubkb?=
- =?us-ascii?Q?oiR1d/nqaV52kigGtPmo6xts/mz4itH8S1ZIgHqs57u2HK8AXXuJHVTZk9MO?=
- =?us-ascii?Q?AccQNcUPzfQNqIQQCMeIAQ0JomdwP7dgGnOX96qfGgsPMSLv2CKkYS85oyff?=
- =?us-ascii?Q?8Jf/DAenVtN1t+45EPj8fkSPAlv9hkIi7PPyCon2/kzru4RTVkvTZh+vafH3?=
- =?us-ascii?Q?X9tnMr8PCGTzO7MapmDGPNECuJ/bc1Qn++5Szq54SWW2rBINeBgi0+4N9U7Z?=
- =?us-ascii?Q?BD9wxYoa3/GGF/42YCNErZabJimk5OVulg5WUyqvusSnJuQzmJdNZOYbRZZT?=
- =?us-ascii?Q?0jsJiwCYUhZrqoGDHwm8V1K+XaSxTWSYLdMFe8PuhmJXKhmn8KLzLyIHO6Yk?=
- =?us-ascii?Q?v4o8/VNr4TXlqPZP5gfkLJ2icXdx9G+N35XIJ8+c02nJDOIbTgb8hknNQ2/1?=
- =?us-ascii?Q?bH+f/1FWVP+AvPL3+5ZA3THbkaIGCOYwPzC+GEG0+O3WKq6BVINM0XcyV269?=
- =?us-ascii?Q?qYhd0nHiFGU2pXCTRoSkrNr3kXcJUCGLJfLqLkk3KN1zwJJWsQngJ3yGTNd2?=
- =?us-ascii?Q?m1snxWdL8dEp/mXfaGo7lgdBpgO1a6wFgJycm5faB2BSQu1J?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 20:19:39.8902
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6liHLxjx78DlzMpzG4c5YrBmKL1WtoptYR2V4X3Ky4VJLSuW62khGL/K5VBWUNSA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8060
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29 Dec 2026, at 13:35, Usama Arif wrote:
+Hi,
 
-> On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
->
->> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., v=
-DSO
->> or driver-allocated pages mapped into userspace) no longer maintain a
->> mapcount or contribute to NR_FILE_MAPPED.
->>
->> Signed-off-by: Zi Yan <ziy@nvidia.com>
->> To: Andrew Morton <akpm@linux-foundation.org>
->> To: David Hildenbrand <david@kernel.org>
->> To: Jonathan Corbet <corbet@lwn.net>
->> Cc: "Liam R. Howlett" <liam@infradead.org>
->> Cc: Vlastimil Babka <vbabka@kernel.org>
->> Cc: Mike Rapoport <rppt@kernel.org>
->> Cc: Suren Baghdasaryan <surenb@google.com>
->> Cc: Michal Hocko <mhocko@suse.com>
->> Cc: Shuah Khan <skhan@linuxfoundation.org>
->> Cc: Randy Dunlap <rdunlap@infradead.org>
->> Cc: linux-mm@kvack.org
->> Cc: linux-doc@vger.kernel.org
->> Cc: linux-kernel@vger.kernel.org
->> Cc: linux-fsdevel@vger.kernel.org
->> ---
->>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->>  2 files changed, 20 insertions(+), 5 deletions(-)
->>
->> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/=
-admin-guide/mm/pagemap.rst
->> index f000296e5ab37..b48960de5d272 100644
->> --- a/Documentation/admin-guide/mm/pagemap.rst
->> +++ b/Documentation/admin-guide/mm/pagemap.rst
->> @@ -50,7 +50,9 @@ There are four components to pagemap:
->>     process. Bit 56 is clear when any page page of the larger allocati=
-on
->>     is *maybe* mapped in a different process. In some cases, a large a=
-llocation
->>     might be treated as "maybe mapped by multiple processes" even thou=
-gh this
->> -   is no longer the case.
->> +   is no longer the case. For pages that are not tracked by reverse m=
-apping
->> +   (e.g., vDSO or certain driver-allocated pages mapped into userspac=
-e), bit 56
->> +   is always clear.
->>
->>     Efficient users of this interface will use ``/proc/pid/maps`` to
->>     determine which areas of memory are actually mapped and llseek to
->> @@ -62,7 +64,9 @@ There are four components to pagemap:
->>     (e.g., THP) is mapped. In these configurations, the average number=
- of
->>     mappings per page in this larger allocation is returned instead. H=
-owever,
->>     if any page of the large allocation is mapped, the returned value =
-will
->> -   be at least 1.
->> +   be at least 1. Pages that are not tracked by reverse mapping (e.g.=
-, vDSO or
->> +   certain driver-allocated pages mapped into userspace) report 0 eve=
-n when
->> +   mapped.
->>
->>  The page-types tool in the tools/mm directory can be used to query th=
-e
->>  number of times a page is mapped.
->> @@ -183,7 +187,9 @@ LRU related page flags
->>  9 - RECLAIM
->>     The page will be reclaimed soon after its pageout IO completed.
->>  11 - MMAP
->> -   A memory mapped page.
->> +   A memory mapped page. Not set for pages that are not tracked by re=
-verse
->> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
->> +   userspace).
->>  12 - ANON
->>     A memory mapped page that is not part of a file.
->>  13 - SWAPCACHE
->> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesy=
-stems/proc.rst
->> index 8696359b06498..5c7c4c3337fd0 100644
->> --- a/Documentation/filesystems/proc.rst
->> +++ b/Documentation/filesystems/proc.rst
->> @@ -525,6 +525,11 @@ average number of mappings per page in this large=
-r allocation might be used
->>  as an approximation for the number of mappings of a page. The PSS cal=
-culation
->>  will be imprecise in this case.
->>
->> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
->> +driver-allocated pages mapped into userspace) do not maintain a mapco=
-unt.
->> +Such pages are accounted as "private" and contribute their full size =
-to PSS
->> +even when mapped multiple times.
->> +
->
-> This makes the vDSO show up as Private_Clean in every process, so it lo=
-oks
-> like memory that only that process uses. Could we account these pages a=
-s
-> shared instead, like smaps_account() already does for non-present entri=
-es
-> ("maybe shared, but not sure how often")? That would also match pagemap=
-,
-> which never reports them as exclusively mapped.
+for what it's worth I've hit this in a test in practice.
 
-OK.
+Reproducer:
 
-The code after the change is:
+qemu-args (QEMU 11.1.4, TCG on an x86_64 host; guest Alpine 3.25
+ppc64le, kernel 7.3.9-0-lts):
 
-        if (!present || !folio_test_rmappable(folio)) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ false=
-);
-                return;
-        }
-        if (folio_ref_count(folio) =3D=3D 1) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ true)=
-;
-                return;
-        }
+  qemu-system-ppc64 -machine pseries -accel tcg,thread=3Dmulti -m 2048M \
+    -smp 4 -display none -monitor none -serial stdio -no-reboot \
+    -kernel vmlinuz -initrd initramfs \
+    -append 'console=3Dhvc0 root=3D/dev/vda rootfstype=3Dext4 modules=3Dext=
+4,virtio_blk net.ifnames=3D0 quiet' \
+    -netdev user,id=3Dnet -device virtio-net-pci,netdev=3Dnet \
+    -drive file=3Ddisk.qcow2,if=3Dnone,id=3Ddisk,format=3Dqcow2 \
+    -device virtio-blk-pci,drive=3Ddisk \
+    -fsdev local,id=3Dfs0,path=3D/srv/share,security_model=3Dnone,readonly=
+=3Don \
+    -device virtio-9p-pci,fsdev=3Dfs0,mount_tag=3Dfs0
 
-It should match pagemap.
+dump:
 
->
->>  "Referenced" indicates the amount of memory currently marked as refer=
-enced or
->>  accessed.
->>
->> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->>  Note that some kernel configurations do not track the precise number =
-of times
->>  a page part of a larger allocation (e.g., THP) is mapped. In these
->>  configurations, "mapmax" might correspond to the average number of ma=
-ppings
->> -per page in such a larger allocation instead.
->> +per page in such a larger allocation instead. Pages that are not trac=
-ked by
->> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped =
-into
->> +userspace) do not maintain a mapcount and are not reflected in "mapma=
-x".
->>
->>  1.2 Kernel data
->>  ---------------
->> @@ -1191,7 +1198,9 @@ Mapped
->>                files which have been mmapped, such as libraries. Note =
-that some
->>                kernel configurations might consider all pages part of =
-a larger
->>                allocation (e.g., THP) as "mapped", as soon as a single=
- page is
->> -              mapped.
->> +              mapped. Pages that are not tracked by reverse mapping (=
-e.g.,
->> +              vDSO or certain driver-allocated pages mapped into user=
-space)
->> +              are not included.
->
-> Does Mlocked need the same note? mlock_pte_range() now skips these page=
-s,
-> so an mlocked KVM vCPU mapping, for example, still counts in VmLck but =
-no
-> longer in Mlocked.
->
+watchdog: CPU 0 detected hard LOCKUP on other CPUs 3
+watchdog: CPU 0 TB:150714765680, last SMP heartbeat TB:142646263231 (15758m=
+s ago)
+watchdog: CPU 3 Hard LOCKUP
+watchdog: CPU 3 TB:155496006298, last heartbeat TB:142646259320 (25097ms ag=
+o)
+Oops: Unrecoverable System Reset, sig: 6 [#1]
+LE PAGE_SIZE=3D64K MMU=3DRadix  SMP NR_CPUS=3D2048 NUMA pSeries
+Modules linked in: hid_generic virtio_net net_failover failover usbhid hid =
+sr_mod cdrom virtio_pci virtio_pci_legacy_dev virtio_pci_modern_dev xhci_pc=
+i xhci_hcd usbcore usb_common nls_base ibmvscsi squashfs loop virtio_blk vi=
+rtio virtio_ring ext4 crc16 mbcache jbd2
+CPU: 3 UID: 0 PID: 2676 Comm: openrc Not tainted 7.3.9-0-lts #1-Alpine PREE=
+MPTLAZY=20
+Hardware name: IBM pSeries (emulated by qemu) Power11 (architected) 0x82120=
+0 0xf000007 of:SLOF,git-47457c pSeries
+NIP:  c000000000004900 LR: c0000000006ab7fc CTR: 000000000000002b
+REGS: c00000007ff2fd60 TRAP: 0100   Not tainted  (7.3.9-0-lts)
+MSR:  8000000000001031 <SF,ME,IR,DR,LE>  CR: 24802802  XER: 00000000
+CFAR: c0000000006a45a4 IRQMASK: 3=20
+[GPRs trimmed]
+NIP [c000000000004900] exc_virt_0x4900_decrementer+0x0/0x80
+LR [c0000000006ab7fc] prep_new_page+0x4c/0x150
+Call Trace:
+[c00000000a76f2e0] [0000000000007625] 0x7625 (unreliable)
+[c00000000a76f320] [c0000000006b0f68] get_page_from_freelist+0xb18/0x2070
+[c00000000a76f4c0] [c0000000006b2820] __alloc_frozen_pages_noprof+0x1c0/0x1=
+a90
+[c00000000a76f6d0] [c000000000707288] alloc_pages_mpol+0x118/0x270
+[c00000000a76f720] [c00000000070743c] alloc_pages_noprof+0x5c/0x110
+[c00000000a76f740] [c00000000014e228] pmd_fragment_alloc+0xe8/0x260
+[c00000000a76f790] [c000000000665a54] __pmd_alloc+0x34/0x110
+[c00000000a76f7d0] [c00000000066a9a8] copy_page_range+0x1fa8/0x28d0
+[c00000000a76f9e0] [c000000000678490] dup_mmap+0x880/0x1470
+[c00000000a76fbd0] [c00000000022074c] copy_process+0x328c/0x5950
+[c00000000a76fcc0] [c000000000222fe4] kernel_clone+0xe4/0x6e0
+[c00000000a76fd50] [c000000000223a48] sys_fork+0x48/0x90
+[c00000000a76fe00] [c000000000034aa8] system_call_exception+0x178/0x500
+[c00000000a76fe50] [c00000000000c6d4] system_call_common+0xf4/0x258
+---[ end trace 0000000000000000 ]---
+[...]
+kernel BUG at kernel/entry/common.c:204!
+Oops: Exception in kernel mode, sig: 5 [#2]
+LE PAGE_SIZE=3D64K MMU=3DRadix  SMP NR_CPUS=3D2048 NUMA pSeries
+Modules linked in: hid_generic virtio_net net_failover failover usbhid hid =
+sr_mod cdrom virtio_pci virtio_pci_legacy_dev virtio_pci_modern_dev xhci_pc=
+i xhci_hcd usbcore usb_common nls_base ibmvscsi squashfs loop virtio_blk vi=
+rtio virtio_ring ext4 crc16 mbcache jbd2
+CPU: 3 UID: 0 PID: 2676 Comm: openrc Tainted: G      D             7.3.9-0-=
+lts #1-Alpine PREEMPTLAZY=20
+Tainted: [D]=3DDIE
+Hardware name: IBM pSeries (emulated by qemu) Power11 (architected) 0x82120=
+0 0xf000007 of:SLOF,git-47457c pSeries
+NIP:  c00000000134454c LR: c000000001344538 CTR: 0000000000000000
+REGS: c00000007ff2f9b0 TRAP: 0700   Tainted: G      D              (7.3.9-0=
+-lts)
+MSR:  8000000002021033 <SF,VEC,ME,IR,DR,RI,LE>  CR: 44802220  XER: 00000000
+CFAR: c000000001345a88 IRQMASK: 3=20
+[GPRs trimmed]
+NIP [c00000000134454c] irqentry_nmi_exit+0x2c/0x90
+LR [c000000001344538] irqentry_nmi_exit+0x18/0x90
+Call Trace:
+[c00000007ff2fc50] [0000000000000001] 0x1 (unreliable)
+[c00000007ff2fc70] [c00000000003005c] system_reset_exception+0x36c/0x480
+[c00000007ff2fd30] [c000000000008160] start_text+0x160/0x230
+---- interrupt: 100 at exc_virt_0x4900_decrementer+0x0/0x80
+[...]
+---[ end trace 0000000000000000 ]---
+note: openrc[2676] exited with irqs disabled
+WARNING: kernel/context_tracking.c:107 at ct_kernel_exit.isra.0+0x120/0x130=
+, CPU#3: swapper/3/0
 
-Yes. Will add the text below:
-
-    Mlocked
-                  Memory locked with mlock(). Pages that are not tracked =
-by
-                  reverse mapping (e.g., certain driver-allocated pages m=
-apped
-                  into userspace) are not included.
-
-Thank you for the review.
-
-Best Regards,
-Yan, Zi
 
