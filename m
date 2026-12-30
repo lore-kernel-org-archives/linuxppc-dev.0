@@ -2,42 +2,42 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A2B606A6A8
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 30 Dec 2026 09:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A988F60A2610
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 30 Dec 2026 09:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XaKzyM3f
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HG93bJ/l
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzkch6PPbz30VM;
-	Wed, 30 Dec 2026 20:03:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.30.98
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798621380;
-	cv=none; b=AVtWnuVQ/lCeVJI8nI5guKPrwZZKaeThYFEGQr3ROsSBeUlSfcMYScscUj/Sof09j8n7CyaNI0Zk9VX6Svi1pgyriEavdeT2r+c9tNSZR9ym/+GLAoruPQi7Pj4+gMupH5lZOuxgA+rjnkHopUN8zaoBpL0rdyvBdcCrUbwezf9qxVZUEOPDxgob3Qibn3iCCNI/m3Mg7k9NyE+H1eZhRxyMuBfa6Pe47Z5fAvz7SAefElqAMwNTDlMHrorRKXdYiXHwe2mt2MArjBbWhz97/yER9nLBHTiGGXUX2EMgQpuKU/M9XQgS3aEOoBy+XVn9JFlWrC/Ko/4wbIcHhsTscQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzkck3PVtz2yQG;
+	Wed, 30 Dec 2026 20:03:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.30.97
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798621382;
+	cv=none; b=P1nfvujfKKHWRlJS+DZvjJhL785DJVqDmEBpU8S26ZQ8XHkH1rY5zQJNQ6kNq+tJJPs3xCi4AfXnbGM3iUhle6C10kO36xr0OKsMJBdHy+lCpzGmzUrxdnTMOZ2Xolsb0MqCARKFmlNpp0se1cFold1AR3Cq9zvIE44sBLJefA95BdFKElnKVCFVO8NkGf/9lsDCwGaI8GVdENBKTIX3HZpBPMkdzQMo0wJbHYd4UKqnXBYokEnaUi4t2SOqPJL+YK63z+6yHxBZArjNsJ9a9A5E21rCAjEFn68RfmDRdIgLCh4vMOvyAXNUOep+5JunmNuH04Zy9Vn3UouE2xQbjQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798621380; c=relaxed/relaxed;
-	bh=MUhuGY08K2366fceSPH9vegeHSold7sLt2JutwkD09g=;
+	t=1798621382; c=relaxed/relaxed;
+	bh=sEAAY94Lutsf/gZ6yynBDGUD/PhBwIID/gH7dugbiUM=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=BlJqontPyIjfWmpIRKUwQCKOQfmE8m6x5Qp/3yJkkNiWT6IwjCqSouX2uvCnVJBRx0apbjla3C7irOl+J1w4qqPdzq4AuF151/KmEkukjOvSiQFRDgqsvqBMKqOnEafH3Ox4JbBOT6JsHKjLi8doxwZ2R/aTmbkHizZxeXuZ7KHZIJ5O8cYdnAEdxwo1JivfCBoUhxr3CT6IXuP8WLTlxVZ79qpx27mHDCozB+cs/XUOOEFN97rthOTE+GdlE8RyBw6a4OiOHrjCPqOGNNf2i1SpmbmAwEMRgAs/j6gfzJSst8EP+Y1XHHN5tPhwnbUU/ZmUyj+Bth2D8ZsX6cwImw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com; dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XaKzyM3f; dkim-atps=neutral; spf=pass (client-ip=115.124.30.98; helo=out30-98.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.alibaba.com
+	 MIME-Version; b=EheI31XtpL+KmVpzh+oRlV1Hf4jwRiIsWlZ+SXNU81SFlqLjyPikhfrlzkScOK0mlZuGJ4UDBXgec7z72tkIDzsX9NsAxAeork0RPt+qfuCW70v1abbkJUs7SrqrKP4BuRh5TUae5VFrVsqrjU13BjwtTxwjaY7qvwvR7bK2i/HPbknCSQmZwbZ8+nqMMg5GCYy+gMyljp8ua5QWfxDtK70RDuO2ckOTmsD6fDOL1f1BrihyPGWZc18lhb/v5OPo2j4eEcSuzSG/XSVisuNhjqC416acvWShMw6oJEVtGJWcxKb0GQdzET8DJvN0UBWTx1vn0f6fAC5TMdWuuz/0RQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com; dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HG93bJ/l; dkim-atps=neutral; spf=pass (client-ip=115.124.30.97; helo=out30-97.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.alibaba.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XaKzyM3f;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HG93bJ/l;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.alibaba.com (client-ip=115.124.30.98; helo=out30-98.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org)
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.alibaba.com (client-ip=115.124.30.97; helo=out30-97.freemail.mail.aliyun.com; envelope-from=jiangtianfeng@linux.alibaba.com; receiver=lists.ozlabs.org)
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzkcf43NGz2yQG
-	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 20:02:58 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzkcj3kvdz3bSF
+	for <linuxppc-dev@lists.ozlabs.org>; Wed, 30 Dec 2026 20:03:01 +1100 (AEDT)
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798621373; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=MUhuGY08K2366fceSPH9vegeHSold7sLt2JutwkD09g=;
-	b=XaKzyM3fhHidx140TTIW7yThzBex2LLaxWzuEFX6j4y411Q8ZIuLbAcZzzU9eRezkIrqALN3oaNFB1KaM1Sm0k4iYbMfVYpk1F2QS0zwf3+zM0q8nhxDZCeiusBoszgSBTU0vBftj4CGGMh4RKZFM8Xqqy3VfycT9Zzk2NNYkwU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XJ4xfJ9_1798621369;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ4xfJ9_1798621369 cluster:ay36)
+	t=1798621377; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=sEAAY94Lutsf/gZ6yynBDGUD/PhBwIID/gH7dugbiUM=;
+	b=HG93bJ/lfkPxVXh4GfT+BpWKOqgLvUqH/8Q2ZvlbJl+DMDZ7OLobBbV6znJX1iWJwBQpVXU3N8K3ALUf5sdB+LHbqj/yZWQHiCFcgb+X7wCCnLc4RBAQUseN02h3/m9zIHiAidCIH3BeNlOb71Nx6cM96o4oYRW9Q6R/H/K21j4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R671e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XJ4xfOK_1798621374;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ4xfOK_1798621374 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 17:02:51 +0800
+          Wed, 30 Dec 2026 17:02:55 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -76,9 +76,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v4 2/9] PCI: Retain slot and bus references during resets
-Date: Wed, 30 Dec 2026 17:02:27 +0800
-Message-ID: <0d42ad72b260bcad500cd9ed903fdf85b9c27b04.1798619407.git.jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v4 4/9] PCI: host-common: Use locked reset during root-port recovery
+Date: Wed, 30 Dec 2026 17:02:29 +0800
+Message-ID: <e02336084a3807a4a1865cd92e92d235fb4ae79e.1798619407.git.jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
 References: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
@@ -104,338 +104,28 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Slot and subordinate bus objects can be destroyed while reset probing or
-execution is outside the topology locks. Hold slot kobjects across the
-probe/reset calls, snapshot bridge slot lists, and retain the subordinate
-bus through slot and bus fallback paths.
-
-Release every referenced slot on success, fallback and error paths,
-including partial multi-slot acquisition and probe failures.
-
-Add device-based probing helpers so VFIO and the public reset entry can
-use the same referenced slot rather than reading dev->slot twice. Return
-the referenced slot on probe failure as well, with explicit caller
-ownership.
+The root-port recovery callback already holds pci_rescan_remove_lock.
+Use pci_bus_error_reset_locked() so the public bridge reset can serialize
+its subordinate bus capture without recursively taking the same lock.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/pci/pci.c   | 191 ++++++++++++++++++++++++++++++++++++++------
- drivers/pci/pci.h   |   1 +
- drivers/pci/slot.c  |   7 +-
- include/linux/pci.h |   3 +
- 4 files changed, 177 insertions(+), 25 deletions(-)
+ drivers/pci/controller/pci-host-common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..8cfa8003565c 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -4992,12 +4992,27 @@ static int pci_reset_hotplug_slot(struct hotplug_slot *hotplug, bool probe)
- 
- static int pci_dev_reset_slot_function(struct pci_dev *dev, bool probe)
- {
--	if (dev->subordinate || !dev->slot ||
--	    dev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET ||
--	    (dev->multifunction && !dev->slot->per_func_slot))
--		return -ENOTTY;
-+	struct pci_slot *slot;
-+	int rc;
- 
--	return pci_reset_hotplug_slot(dev->slot->hotplug, probe);
-+	mutex_lock(&pci_slot_mutex);
-+	slot = dev->slot;
-+	if (slot && !kobject_get_unless_zero(&slot->kobj))
-+		slot = NULL;
-+	mutex_unlock(&pci_slot_mutex);
-+	if (dev->subordinate || !slot ||
-+	    dev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET ||
-+	    (dev->multifunction && !slot->per_func_slot)) {
-+		rc = -ENOTTY;
-+	} else {
-+		rc = pci_reset_hotplug_slot(slot->hotplug, probe);
-+	}
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
- }
- 
- static u16 cxl_port_dvsec(struct pci_dev *dev)
-@@ -5643,11 +5658,58 @@ static int pci_slot_reset(struct pci_slot *slot, bool probe)
-  */
- int pci_probe_reset_slot(struct pci_slot *slot)
- {
--	return pci_slot_reset(slot, PCI_RESET_PROBE);
-+	int rc;
-+
-+	mutex_lock(&pci_slot_mutex);
-+	if (slot && !kobject_get_unless_zero(&slot->kobj))
-+		slot = NULL;
-+	mutex_unlock(&pci_slot_mutex);
-+	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_slot);
- 
--/**
-+
-+int pci_probe_reset_dev(struct pci_dev *pdev)
-+{
-+	struct pci_slot *slot;
-+	int rc;
-+
-+	mutex_lock(&pci_slot_mutex);
-+	slot = pdev->slot;
-+	if (slot && !kobject_get_unless_zero(&slot->kobj))
-+		slot = NULL;
-+	mutex_unlock(&pci_slot_mutex);
-+	rc = pci_probe_reset_slot(slot);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
-+}
-+EXPORT_SYMBOL_GPL(pci_probe_reset_dev);
-+
-+/* The caller owns and must put every non-NULL @slotp reference. */
-+int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp)
-+{
-+	struct pci_slot *slot;
-+
-+	*slotp = NULL;
-+	mutex_lock(&pci_slot_mutex);
-+	slot = pdev->slot;
-+	if (slot && !kobject_get_unless_zero(&slot->kobj))
-+		slot = NULL;
-+	mutex_unlock(&pci_slot_mutex);
-+	*slotp = slot;
-+	return pci_probe_reset_slot(slot);
-+}
-+EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);/**
-  * pci_try_reset_slot - Try to reset a PCI slot
-  * @slot: PCI slot to reset
-  *
-@@ -5682,6 +5744,26 @@ static int pci_try_reset_slot(struct pci_slot *slot)
- 	return rc;
- }
- 
-+static int pci_slot_reset_ref(struct pci_slot *slot, bool probe, bool try_reset)
-+{
-+	int rc;
-+
-+	mutex_lock(&pci_slot_mutex);
-+	if (slot && !kobject_get_unless_zero(&slot->kobj))
-+		slot = NULL;
-+	mutex_unlock(&pci_slot_mutex);
-+	if (try_reset)
-+		rc = pci_try_reset_slot(slot);
-+	else
-+		rc = pci_slot_reset(slot, probe);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
-+}
-+
- static int pci_bus_reset(struct pci_bus *bus, bool probe)
- {
+diff --git a/drivers/pci/controller/pci-host-common.c b/drivers/pci/controller/pci-host-common.c
+index 35ee51cf9d06..7885dbe0e2f7 100644
+--- a/drivers/pci/controller/pci-host-common.c
++++ b/drivers/pci/controller/pci-host-common.c
+@@ -330,7 +330,7 @@ static pci_ers_result_t pci_host_reset_root_port(struct pci_dev *dev)
  	int ret;
-@@ -5743,39 +5825,82 @@ static int pci_try_reset_bus(struct pci_bus *bus)
-  */
- static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- {
--	struct pci_bus *bus = bridge->subordinate;
-+	struct pci_bus *bus;
-+	struct pci_slot **slots = NULL;
- 	struct pci_slot *slot;
-+	unsigned int nr_slots = 0, i;
- 	int ret = 0;
  
-+	bus = pci_bus_get(bridge->subordinate);
- 	if (!bus)
- 		return -ENOTTY;
- 
- 	mutex_lock(&pci_slot_mutex);
--	if (list_empty(&bus->slots))
--		goto bus_reset;
--
- 	list_for_each_entry(slot, &bus->slots, list)
--		if (pci_probe_reset_slot(slot))
--			goto bus_reset;
--
-+		nr_slots++;
-+	if (!nr_slots || (restore && nr_slots > 1)) {
-+		mutex_unlock(&pci_slot_mutex);
-+		goto bus_reset;
-+	}
-+	slots = kcalloc(nr_slots, sizeof(*slots), GFP_KERNEL);
-+	if (!slots) {
-+		mutex_unlock(&pci_slot_mutex);
-+		ret = -ENOMEM;
-+		goto out_bus;
-+	}
-+	i = 0;
- 	list_for_each_entry(slot, &bus->slots, list) {
-+		if (!kobject_get_unless_zero(&slot->kobj))
-+			break;
-+		slots[i++] = slot;
-+	}
-+	if (i != nr_slots) {
-+		while (i)
-+			kobject_put(&slots[--i]->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+		kfree(slots);
-+		ret = -EAGAIN;
-+		goto out_bus;
-+	}
-+	mutex_unlock(&pci_slot_mutex);
-+
-+	for (i = 0; i < nr_slots; i++) {
-+		ret = pci_slot_reset_ref(slots[i], PCI_RESET_PROBE, false);
-+		if (ret)
-+			goto out_fallback;
-+	}
-+	for (i = 0; i < nr_slots; i++) {
- 		if (restore)
--			ret = pci_try_reset_slot(slot);
-+			ret = pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
-+						 true);
- 		else
--			ret = pci_slot_reset(slot, PCI_RESET_DO_RESET);
--
-+			ret = pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
-+						 false);
- 		if (ret)
- 			break;
- 	}
- 
-+	mutex_lock(&pci_slot_mutex);
-+	for (i = 0; i < nr_slots; i++)
-+		kobject_put(&slots[i]->kobj);
- 	mutex_unlock(&pci_slot_mutex);
--	return ret;
--bus_reset:
--	mutex_unlock(&pci_slot_mutex);
-+	kfree(slots);
-+	goto out_bus;
- 
-+out_fallback:
-+	mutex_lock(&pci_slot_mutex);
-+	for (i = 0; i < nr_slots; i++)
-+		kobject_put(&slots[i]->kobj);
-+	mutex_unlock(&pci_slot_mutex);
-+	kfree(slots);
-+bus_reset:
- 	if (restore)
--		return pci_try_reset_bus(bus);
--	return pci_bus_reset(bridge->subordinate, PCI_RESET_DO_RESET);
-+		ret = pci_try_reset_bus(bus);
-+	else
-+		ret = pci_bus_reset(bus, PCI_RESET_DO_RESET);
-+out_bus:
-+	pci_bus_put(bus);
-+	return ret;
- }
- 
- /**
-@@ -5788,6 +5913,12 @@ int pci_bus_error_reset(struct pci_dev *bridge)
- }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset);
- 
-+
-+int pci_bus_error_reset_locked(struct pci_dev *bridge)
-+{
-+	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
-+}
-+EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
- int pci_try_reset_bridge(struct pci_dev *bridge)
- {
- 	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-@@ -5813,8 +5944,20 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_bus);
-  */
- int pci_reset_bus(struct pci_dev *pdev)
- {
--	return (!pci_probe_reset_slot(pdev->slot)) ?
--	    pci_try_reset_slot(pdev->slot) : pci_try_reset_bus(pdev->bus);
-+	struct pci_slot *slot;
-+	int rc;
-+
-+	rc = pci_probe_reset_dev_slot(pdev, &slot);
-+	if (!rc)
-+		rc = pci_slot_reset_ref(slot, PCI_RESET_DO_RESET, true);
-+	else
-+		rc = pci_try_reset_bus(pdev->bus);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(pci_reset_bus);
- 
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 77efa4c5c960..97060012eb7f 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -244,6 +244,7 @@ bool pci_reset_supported(struct pci_dev *dev);
- void pci_init_reset_methods(struct pci_dev *dev);
- int pci_bridge_secondary_bus_reset(struct pci_dev *dev);
- int pci_bus_error_reset(struct pci_dev *dev);
-+int pci_bus_error_reset_locked(struct pci_dev *dev);
- int pci_try_reset_bridge(struct pci_dev *bridge);
- 
- struct pci_cap_saved_data {
-diff --git a/drivers/pci/slot.c b/drivers/pci/slot.c
-index 897223f01f6a..a07680a37eec 100644
---- a/drivers/pci/slot.c
-+++ b/drivers/pci/slot.c
-@@ -215,7 +215,8 @@ static struct pci_slot *get_slot(struct pci_bus *parent, int slot_nr)
- 	/* We already hold pci_slot_mutex */
- 	list_for_each_entry(slot, &parent->slots, list)
- 		if (slot->number == slot_nr) {
--			kobject_get(&slot->kobj);
-+			if (!kobject_get_unless_zero(&slot->kobj))
-+				return ERR_PTR(-EAGAIN);
- 			return slot;
- 		}
- 
-@@ -291,6 +292,10 @@ struct pci_slot *pci_create_slot(struct pci_bus *parent, int slot_nr,
- 	 * but only if not already claimed.
- 	 */
- 	slot = get_slot(parent, slot_nr);
-+	if (IS_ERR(slot)) {
-+		err = PTR_ERR(slot);
-+		goto err;
-+	}
- 	if (slot) {
- 		if (hotplug) {
- 			if (slot->hotplug) {
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 91f56604f9cc..307c7cb148da 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -1495,7 +1495,10 @@ int __pci_reset_function_locked(struct pci_dev *dev);
- int pci_reset_function(struct pci_dev *dev);
- int pci_reset_function_locked(struct pci_dev *dev);
- int pci_try_reset_function(struct pci_dev *dev);
-+extern struct mutex pci_slot_mutex;
- int pci_probe_reset_slot(struct pci_slot *slot);
-+int pci_probe_reset_dev(struct pci_dev *pdev);
-+int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp);
- int pci_probe_reset_bus(struct pci_bus *bus);
- int pci_reset_bus(struct pci_dev *dev);
- void pci_reset_secondary_bus(struct pci_dev *dev);
+ 	pci_lock_rescan_remove();
+-	ret = pci_bus_error_reset(dev);
++	ret = pci_bus_error_reset_locked(dev);
+ 	pci_unlock_rescan_remove();
+ 	if (ret) {
+ 		pci_err(dev, "Failed to reset Root Port: %d\n", ret);
 -- 
 2.47.3
 
