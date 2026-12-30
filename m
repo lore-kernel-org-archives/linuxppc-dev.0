@@ -2,72 +2,104 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08015606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 30 Dec 2026 17:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949F3606A69A
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 30 Dec 2026 17:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hAMJLKx+
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y14hfwUQ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzxc550TYz2ylm;
-	Thu, 31 Dec 2026 04:18:13 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798651093;
-	cv=none; b=JRbZt1HMyeGfn0paP+nEaiU1Hguq2cKMJeKu8AGDNaLp6Xe1smdiYjRZRkuTicEJfnYm4ooUO/YLTc6rCkv3rsaIi2+TcPbeGrQKsOa4bmN68sJnCpflZbuAC+AXPkGp5oc3RyCVKBCTEYkIVjVCzak8g1hy8aClePfzO2/n61dFlvH555ENvs8CRbTt+7yf7NZlyqTVjz9ql/0ZAvAEvpyP0F6L2Tl6UjRLHQU9hjyrie8Wr227l/3pvCWF7r6xW4aMza4gx7i8HGnoub3cbH2XQcVh3AXDjguOpguSR3RzLH46mOITKSeGxE8AFXqC3TV6RK2QHiH5vAJqvWCrOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798651093; c=relaxed/relaxed;
-	bh=yWSs3nrql+87mSQtP7JALvP0XHtjQ79vVRivsrEdPq0=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=ATr/52JVbEF1PdTYJbiSCW5m3NT1V+6zrUtqqXiEyBJBzHnz3UE1tVDlYJsx+k+bRIlg2i7uO9zeHt/zqELF90gxGhoVGk93vMDvVTdfvb2k9s0PWNoR2T5KkSui9O7sFw43PjTLv3EZTp/rxmfoRX1NjFpszFeTQ2tcX3FNH2iGh76sWUt3u+gCof1nZp1hDy6EgYgyzLZWKgrhCjqahMPv1y4jya6NskpFIUJ0/Nv8jpgzfmQo/LD6WAdTxTf6VbNkEf7xyvRYKVf3doOAixB7nbdkCkExhIbffJGTZveAJrsqeDbxrEgtQxvfB9PzqcH0Hn1KOjD92T0ZJBlEXQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hAMJLKx+; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=samir@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzy575ym0z2yTH;
+	Thu, 31 Dec 2026 04:39:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c107::3" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798652395;
+	cv=pass; b=N+tV2JNOnF2Y6IGkA+bIeZ+zpwtxQHR0b4Hh7q24AS0w0zET9SUTs8O+qhwQxLiXG1oDq/04+Z55oGVE8fgFdMoGEucobe//xWzVT6PGsNZ7lWkEgIz7vKBU7KjtOi8/uZ78CchjLGAvV5IZyRyz1Q7A0ifRjRnmZ9FM4Xl6eaXVM3U9U94dLss5n8KKNHQx0kdPkNH6tJdszNr+1oq0suLA43VIEZ8snaoP8qaca8cL3YlBk/RAj7cRI2l7/I0al85Q1GhqiLho4cUKdvgW8F3PBJLbIuPQWOqUZnSuM6S3gLKkRHeSWZSckG1PT/WrWagPCUvPVf3e4mfNJTr3hg==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798652395; c=relaxed/relaxed;
+	bh=n4niNRz0HLr5tqbU7QEzQf/a3AMbPlKgSuioIkOD5p0=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:MIME-Version; b=OKmQIhy5ObCSlPfvU4PgVGChK8aec+NqRrd/vcgG48A4dTlhYGvWbqn1kXsKBWC4XSsnxtdLpRxAcdJnuh6HSRa6uoRbgYhA4H7P1UkBwrRi6MDGCnSiUCO5VfaWT6U1oMEsv7A4X9qsJSfCwVm68/qKOBSMBwDUFK4OtItcF63foNX+7hqGX8vTyDd4WUVRSTjH+mnmpS0AGw9Ovm29zhLOz12QRVaBe5UJQvbcfivSqWSlfsSxFj7cTvbrSDj1RW8hf5JW30aQ4XloPAz1ahk2zQTgkd7eJ0fUHHmCbTrvOYkNaIJ/avbLfiWq9WQjxsaxu6/nUDZsNLTLUYFe/A==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com; dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y14hfwUQ; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c107::3; helo=ph0pr06cu001.outbound.protection.outlook.com; envelope-from=ziy@nvidia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nvidia.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hAMJLKx+;
+	dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y14hfwUQ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=samir@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nvidia.com (client-ip=2a01:111:f403:c107::3; helo=ph0pr06cu001.outbound.protection.outlook.com; envelope-from=ziy@nvidia.com; receiver=lists.ozlabs.org)
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c107::3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzxc43tH4z2xKv
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 04:18:11 +1100 (AEDT)
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUH0GOI3079209;
-	Wed, 30 Dec 2026 17:18:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=yWSs3n
-	rql+87mSQtP7JALvP0XHtjQ79vVRivsrEdPq0=; b=hAMJLKx+mSDxblz4U1ZJOS
-	fif80s0wzZQPeegO51culGXQg4AD+686op1pPo/+8Vzff6xsOr1Svlprm1desKUq
-	lHr0PTl6kDvFc5vI5rJBi/H8hnVJgN+hrqnccXwxgRCRfVy3MdvExwMwuMWaZiNg
-	TK53WDwK+SpRs8/znliMt7mb4b5a4sWNXQn/oa0ll/nymzMi7G119S4o+2MzveSX
-	ZhVN200ybnYChq1GPo16cubCHjwSpQHtKiZblq6Yj8xembdkeMlZw/1Dva38r8MM
-	l/gcv6jQnlB49U1ZMFkSy7ck6tUgaUS2w6ZiBICSg3bcCAXQ2+UfyW/bH5BQKpKQ
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt533xq8b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 17:18:01 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUH4RIA405075;
-	Wed, 30 Dec 2026 17:18:00 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvfv0krw2-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 17:18:00 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BUHHxs424118000
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 30 Dec 2026 17:17:59 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C885B58056;
-	Wed, 30 Dec 2026 17:17:59 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8503F58052;
-	Wed, 30 Dec 2026 17:17:56 +0000 (GMT)
-Received: from [9.43.82.173] (unknown [9.43.82.173])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 30 Dec 2026 17:17:56 +0000 (GMT)
-Message-ID: <584a1684-6b21-49ad-bdde-5e5717b4bf65@linux.ibm.com>
-Date: Wed, 30 Dec 2026 22:47:55 +0530
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzy560gGNz2y2T
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 04:39:52 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Gu5+7FVfsPr2MR9DfSBg016EMYOxAI5/ZA+dPtA02uitPwIUunp7K4+zWH4TIeMcl/d8r02zCXzHZOy4p2DWsXpR1yPOzn4ZHTwsTQt8po1pnxyVJQ7WGfGejK8HQqUUQ201uu0Wp2mVx8pP7NnnPYJIriS38NoR4L5WZ2q9cHK2V4WMfMY8lMN5pzM/1ItmEyIb1ddTyMGq/eYK5aQomIDazknlHsKXA9mAxX7Ez8AlCDe9IYCbn2mk8T3lYYjscSbsS6J453GRZgG/yCAA4r5Z/JkkHYBmz6V4V4rdiF27rEiogjUos6CBKhOjSitxMoXsfc2AaM/qFg4i6aK7eA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=n4niNRz0HLr5tqbU7QEzQf/a3AMbPlKgSuioIkOD5p0=;
+ b=U+VEVi+PWyFkF6IzMMt522YB+C4chA1Y8d4ZsnyuJJbEVB3LOYFXLh6Be4LHKjdX8C7anNXQXwYJlz7UOPt4ftetlzQNvmpkwnxOEazuZ2Y0tfaX2v/4ccgHkPBbrysWj8HHb8f6+PZh8R+tcZ48fkSs2Mm1//iMHfIx1bXcpMMK1KDwgRRbs5SmzLSZXyg8r0NAgWdM02vxBNw4wtJC3kOES4XZbqh/A/5IqUZvGT/kfV3aHfXUoxJvYcw/x1AuXdqx+GRDnTokl/ksJtsT/Ay5dEmb4hDV4YIhKJdgxfxJEAR+YlrtcXqnS9iMgEkCGuGWkliA/ADCmVz3ueZ+Hg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=n4niNRz0HLr5tqbU7QEzQf/a3AMbPlKgSuioIkOD5p0=;
+ b=Y14hfwUQTCaNUWIZQDJxEZVW+yufH6aQJZbGY8xYgSyaFBe2ZVdBVC8U2DzRpW2sDqCahE+Ax9vUGircdAu/V5LyGsMKNoUSfziA6T6Kc4S1aXS72vb3fgmooH4kzSqKEQsDqvMWll5K8INNPE5vsZ2osH3Fc8gQRot0FNIHMVohCN/3cx4ZE6qrHb0uVenxvwbvwlU1nrMsihy6gEGUAEt7Coek6pGumGoHES5eaZI84rheJBcdxCuxFKc7oxdFenBUeTJNdSAtMu4vW3wK3OfxMFq4gho/TkKRMWXQO05MxPIjDmzDHs3pFG2VN9nPFa6BHXPiVk790yifkBS7lg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by SJ5PPF1394451C7.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::98b) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
+ 2026 17:37:54 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 17:37:54 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
+ except hugetlb
+Date: Wed, 30 Dec 2026 12:37:52 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <568ACE3E-E9AC-48FF-B59F-42C74A5E4031@nvidia.com>
+In-Reply-To: <e8f852c8-217e-4f03-98d5-8edcd97ad502@linux.dev>
+References: <20261229180107.906818-1-usama.arif@linux.dev>
+ <EE247620-6B5E-4419-A219-1EEB0A80AD0A@nvidia.com>
+ <a2739dcb-4d32-4f48-b7f1-69d807807f8e@linux.dev>
+ <88605889-85A1-4F66-B13B-5FBB54CD22F9@nvidia.com>
+ <e8f852c8-217e-4f03-98d5-8edcd97ad502@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: IA1P220CA0005.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:208:461::13) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -81,232 +113,426 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-To: Srikar Dronamraju <srikar@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Nysal Jan <nysal@linux.ibm.com>, Haren Myneni <haren@linux.ibm.com>
-References: <20261225090913.145146-2-srikar@linux.ibm.com>
-Content-Language: en-US
-From: samir <samir@linux.ibm.com>
-In-Reply-To: <20261225090913.145146-2-srikar@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX7J67Ha2ZK1Jx
- /5yWjYsK+/kvVB9wYtkILD/Qrz5z8IYNtH2gfuOdR+cxO8cdXZZeKPgbJadlZ9tO/1iFZO+Ukoy
- Vflu17asLG/Q27xEYMgomWS9ESzCyMtw8GbNWFeSgaLFTYn0biwT8p5IPNJGmIheWrlkeju9HmQ
- fVkz+87aEC/5jnm8pbPQgyCNIiPoZ2pt3uOpDBkpmnx7AiFtyeIoMg2vPCwECENY55fGw78c8aU
- 5Iw6nYl7dbfVkS5Tw2elo8VzkZ+WJ0fqHX5wrOUeulI+BZ68+ijLt+AP3tUUj4GnU7KOhBIZRU0
- nvXcWhWpCZ/V2Hy1bwF7AyorPr7cHjY7D3Zc6ug/u1c9cuLzaCVJQANmnmcxMX8ylmFq1JvdpLT
- +nYBR7xVuegdDTZnInWwN8DdyC/CasH0vlAcgVA4+LPsRHap/KK0jxdqhBcA+fLo86mAA770OCA
- +xN4hz49XQ0Yul9H0ig==
-X-Authority-Analysis: v=2.4 cv=cLF1IVeN c=1 sm=1 tr=0 ts=6b353cc9 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=dQqi9dTdrbTLNboA4UUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: KJkT3MF3kHCGgKTD_QYD2kCAIXXmjkno
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX7poD4tHUrcUx
- HN3OBoGVwJoZVPaxKEt1GO/e14izE4Y2msOU0NxXJpXO/hsrDrxWVlD+sFRM2tff+ttGu1n8TqE
- rhxGneIqWB+BKgik5EEIxgk9JBF6ZVI=
-X-Proofpoint-ORIG-GUID: hkXzLTyhneYo3fVG-lmax-T_UG7q9q1N
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 malwarescore=0
- phishscore=0 clxscore=1015 priorityscore=1501 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300065
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SJ5PPF1394451C7:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0000e510-0d77-40d2-a7be-08df669ba279
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|261223233116899003|22082099003|18002099003|261022075727099003|10067099003|261028144727099003|261102123227099003|261009223027099003|261022113327099003|261021123027099003|261021121427099003|261022105027099003|261026140227099003|261026121527099003|261021135927099003|6133799003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	I8RF5yPRMMowgKoNKbuELsGxdKwgYKRsDRN//zeXjCMkH9BTv9PQUIynHeFcU4bW9FxI910y+3I3yCM997l26JRFQ45KxbB4bVDJCxWkBkx41CCg9K9RlhbYLj7fML1eXDW28o7XXy9O07jtoiCxMvmp01XPTRjQ+o955Y1RJnjwAjBDlETECJnlUbxuB1nCByJr1KDH89jT24G4nkApZcyT8iVxHG57C/zvUFHDD1o2Hd6LXj1o5JvI4F8424c1KA6dGxsVSlybYcJO2liaZNnVgqrwkt5uR7Xk0jVTLYaKPo29/Mt0VC5IWeHLQrbvwAG3wBDVjZAoXncr40ie7ovwFkPUraa2h9+vITfEsceFMDRXSVpKIlYWZYiMrv8xbpYz+SCWt8pagyLUa3VNVgkDImweUhjd5DgEFW7Nd88MN8yg61KOkgH4QwoaYfO38f/LcoTltC+4OAFy2I/cpkbCXzzYKa3f9QsCLkXnw8kpFMxCmmK1kdJk2+CG5cEL7C8BjGnuhT/cfWqYzjEkt6kHcvIWhMagxts/bcND4GagpTF5fyqVDICl5CmppdykhDrCek+lbVB4qYKnLLii3by7cDu3Suo1etlKiFR02SJ51k8QwbVW59qjPmRZ59cZPu8gzdW1q85PNkkVCtTaYg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(261223233116899003)(22082099003)(18002099003)(261022075727099003)(10067099003)(261028144727099003)(261102123227099003)(261009223027099003)(261022113327099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021135927099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cW9JOUY0bHViT2t5bUdhZktqZ2RQbzlzaml1c3VWQkUzWWZaVVpzNVVsYU9W?=
+ =?utf-8?B?VVJaZVRsaXk5eXQyS1pSSVBIbnRZdGJOWUhsNkpqSmE1TWxYWHV4YS8xdnpU?=
+ =?utf-8?B?Z0lNdll2cyt4N21CN0taZDZUVlRmdmtrVXZCYzdXSHorTDF3RDRscmpHOGYx?=
+ =?utf-8?B?MndYODZLbm1DRlJWYjB5VXBMU1BjYU1sUmlhYjVHYnVVZVMwdm13SU9NZDRy?=
+ =?utf-8?B?WU9rVGRTa21UbWd4enhidm5LbW5mTWVxaUZpU3BCRklveThUWTZaeDVUUnVG?=
+ =?utf-8?B?MVVxOXYzQlU2VXZZdTlEaFRWSnRTZStQUDAybnJ5Z3JWRk56T1dpRnVpVlFv?=
+ =?utf-8?B?V3hkVWE5YXdRVE81SEhpOGJGbmRzOGtmcFpROG1XbzR6aUUvcGF5WTZqdTRL?=
+ =?utf-8?B?RUpiSFZ1dUlrSlM1c0tOYXVidUdHZHhiVitFaGhwbHZSY3M3Z0c0dmszaTJ5?=
+ =?utf-8?B?V1JRZ1dGbEltdWRqV3plWHdTRGJ2NlNBMHFRMVVaM043THhRYmFPcnUwbGtR?=
+ =?utf-8?B?dmxWVkhrVTl3QXJpZGs1Z3FZYzEzOS9hTFZsUFMwRmVhY2dDRDRBeTlETkFk?=
+ =?utf-8?B?U2RHUnhPS0ZnS0xpaUh6NFZqZWZKOG13TUNsVlEvRUpIbkVNbFpUUGt0c09t?=
+ =?utf-8?B?dTFvV3d1TGNFVTQwWDJaUjlXMkc0aFdqME40VXBzcnR5c2YwNXpEZzdjd0dN?=
+ =?utf-8?B?TmRFYTRkS0x0T25XdnYwK3BhemljUWNHT0JQVkxDSHBYVXBWeXdWSjFrUTdm?=
+ =?utf-8?B?TE1HZmJVdmxJLzZPRXdRazBjSlc0d3ZPSVNIYWJrUUJKelhXa08yM3J0VG92?=
+ =?utf-8?B?dFhuWm9ZNWpscC9kTW15RndnVzZBd29CeGRIT05yaU0zZElEYXFraEdRSXAy?=
+ =?utf-8?B?ZUxTNXRKVEFQZks1cnF6d0tNT3dQTnp4OXhyM2xwanBsNy90VzV5Q2JHd0dE?=
+ =?utf-8?B?VS9rRk9oYXY3dFdtQ2pqbVR5OEVJdUJhMXU5N2xUczNxZE1ORURkTnNnK3Za?=
+ =?utf-8?B?TmowZGhCSHI2MEVPN3BnUm5CeDM2TjBpOENsR1k5bEFKcm9sK2FkSTMxR0lj?=
+ =?utf-8?B?S1JabkEraCtiNGltcm5LMG9qSk5EcGJvUWpOZjl2bHhpdHFLMlRZYjBjblNt?=
+ =?utf-8?B?aTBLRlZnWnl4MzBCQ2huUFVKb3RiUmdJWm41OHl1OEFETFFVWTBEZ3g2MWJn?=
+ =?utf-8?B?eGF5aWhuTzdBZFNnVGxuZnhSenpxTTVwbmNRaEtWeGhQRlJOSnIrN1RaV1RO?=
+ =?utf-8?B?WWxhQkMySHR0UzFJTHNML2xFTzZhN0svU2dLT2ZSQ3ZTaXMzbGF0M0pCejhY?=
+ =?utf-8?B?Y0NvMzZqT1dYcmliMnlMeFZVSWFlZHA4QUNRQlI5bVh1TlI4SjFSczVxa0Jp?=
+ =?utf-8?B?UlR0emZlZjVsQjE0bXN1YnJHSGRuT1RkNG1YanluT0g3U1ZtcHFKQVVNaXpq?=
+ =?utf-8?B?c2JJZmpUWHhaalkrQXJ6Vzg0YVczWVJ5b0JyMFJGTlZoSnFYVzBJa1d5NFgr?=
+ =?utf-8?B?ZWcwdFdJL2M3akk1aC9CVzJueTUvYlI4MXpucm9UV3NxRVdDOXBIcyttaENS?=
+ =?utf-8?B?REtFVXBSd1JpeC9BZFZLNHFVc2o1SC9JU3NFWlJCZ0hNdjVxV2tnOUFEbzcx?=
+ =?utf-8?B?OUM0aG1XZHJTVk95dXJQbHBkK0xnM1hJbzlnM0lGdnd4dGtJRjVKWGFKR1ZV?=
+ =?utf-8?B?ZTFoYjRMVFdzNDBpSHZTOExyNGZtRmgwc2FOR2c3K2FOVXZTTTRzbG5ST3ZI?=
+ =?utf-8?B?bVhrdTlQQWliYnlvZzBKZXRhSkp1blRxdFVid0lKWXlkRUZwdTJubmUxdGV2?=
+ =?utf-8?B?YWlpYlp4TU1oMEdVWTJONUV0MmVCK054UVJqblpRZHp1SHl1Z215LzFLckp3?=
+ =?utf-8?B?V2RoUXZ2SmZqOU1UMnpSTmhZUkVkZUJZMklOV2RJU29Ja3d2YmJuK3h3d2ZV?=
+ =?utf-8?B?N0VHUm5NaGJxemJmZExrRThKbWg4UnZOL2c5dFlRSjl2clYxRHh4aytqNThk?=
+ =?utf-8?B?dmpubi9TZzdjam01aWY0d1pab054K0tnWE0zV1ExMjB4QmRnQk5uRTczaURC?=
+ =?utf-8?B?cUNObkJBTjFJTVpPWitZcnFqaXhSUm9HSXBZcjJsRlhaTXBBTzNOU1M2T1VQ?=
+ =?utf-8?B?UUF3dEoyczlySXUwdXZyWVltdGJDUnlCN3d0QnFuakdJbXRZVU1jcHhMZnFh?=
+ =?utf-8?B?WkFCazlJZHY3NGhsQ2tqRHFKOTNlNVdjVFZLNGpBUU9kZEUxaCt0LzU4NFFy?=
+ =?utf-8?B?dXFPOW5oR0pPcllXN0haVktGbnlON2ZWWHdFaGgwTkNqamlmaWNHUTZRM1NN?=
+ =?utf-8?Q?yhdbA7QuxLLKGB5Qpf?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0000e510-0d77-40d2-a7be-08df669ba279
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 17:37:54.3576
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZxTCmMoaWXuHt3NFXZkxqIkVrLjBGKWcddDXnN9fz98Y2HqHLEwIHVuhRScE5ORO
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF1394451C7
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Srikar,
-On 25/12/26 2:39 pm, Srikar Dronamraju wrote:
-> In pseries DLPAR CPU add and remove paths, finds the logical CPU
-> corresponding to each interrupt server by walking cpu_present_mask.
-> Currently, the lookup starts from the beginning of the mask for every
-> thread.
+On 30 Dec 2026, at 10:57, Usama Arif wrote:
+
+> On 30/12/2026 07:20, Zi Yan wrote:
+>> On 30 Dec 2026, at 8:46, Usama Arif wrote:
+>>
+>>> On 29/12/2026 10:19, Zi Yan wrote:
+>>>> On 29 Dec 2026, at 13:01, Usama Arif wrote:
+>>>>
+>>>>> On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
+>>>>>
+>>>>>> PG_folio is used to mark every page of a rmappable folio, except hug=
+etlb
+>>>>>> folios. hugetlb folios have their own rmap handling code, so PG_foli=
+o is
+>>>>>> not set to keep the code separate from normal rmap code.
+>>>>>>
+>>>>>> For PG_folio accessors, only PageFolio() and __SetPageFolio() are ad=
+ded,
+>>>>>> since PG_folio is only set at folio allocation/initialization time a=
+nd
+>>>>>> cleared via ->flags.f directly when the folio is freed to buddy. For=
+ folio,
+>>>>>> folio_test_rmappable() is added instead of folio_test_folio() to avo=
+id
+>>>>>> confusion.
+>>>>>>
+>>>>>> Signed-off-by: Zi Yan <ziy@nvidia.com>
+>>>>>> To: David Hildenbrand <david@kernel.org>
+>>>>>> To: Zi Yan <ziy@nvidia.com>
+>>>>>> To: Andrew Morton <akpm@linux-foundation.org>
+>>>>>> Cc: "Liam R. Howlett" <liam@infradead.org>
+>>>>>> Cc: Vlastimil Babka <vbabka@kernel.org>
+>>>>>> Cc: Mike Rapoport <rppt@kernel.org>
+>>>>>> Cc: Suren Baghdasaryan <surenb@google.com>
+>>>>>> Cc: Michal Hocko <mhocko@suse.com>
+>>>>>> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+>>>>>> Cc: Nico Pache <nico.pache@linux.dev>
+>>>>>> Cc: Ryan Roberts <ryan.roberts@arm.com>
+>>>>>> Cc: Dev Jain <dev.jain@arm.com>
+>>>>>> Cc: Barry Song <baohua@kernel.org>
+>>>>>> Cc: Lance Yang <lance.yang@linux.dev>
+>>>>>> Cc: Usama Arif <usama.arif@linux.dev>
+>>>>>> Cc: Kiryl Shutsemau <kas@kernel.org>
+>>>>>> Cc: linux-mm@kvack.org
+>>>>>> Cc: linux-kernel@vger.kernel.org
+>>>>>> ---
+>>>>>>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>>>>>>  mm/huge_memory.c           |  1 +
+>>>>>>  mm/internal.h              | 11 +++++++++--
+>>>>>>  3 files changed, 31 insertions(+), 3 deletions(-)
+>>>>>>
+>>>>>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+>>>>>> index 0da1f1ec2e230..0abc933fdb45b 100644
+>>>>>> --- a/include/linux/page-flags.h
+>>>>>> +++ b/include/linux/page-flags.h
+>>>>>> @@ -101,7 +101,7 @@ enum pageflags {
+>>>>>>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>>>>>>  	PG_arch_1,
+>>>>>>  	PG_reserved,
+>>>>>> -	PG_folio,		/* Do not use: reserved for folio identification */
+>>>>>> +	PG_folio,		/* Page belongs to an rmappable folio */
+>>>>>>  	PG_private_2,		/* If pagecache, has fs aux data */
+>>>>>>  	PG_reclaim,		/* To be reclaimed asap */
+>>>>>>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+>>>>>> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>>>>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>>>>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>>>>
+>>>>>> +/*
+>>>>>> + * PG_folio is set on every page of a non-hugetlb rmappable folio a=
+t folio
+>>>>>> + * allocation/initialization and cleared when freed to buddy alloca=
+tor.
+>>>>>> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+>>>>>> + */
+>>>>>> +static __always_inline bool PageFolio(const struct page *page)
+>>>>>> +{
+>>>>>> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+>>>>>> +}
+>>>>>> +
+>>>>>> +static __always_inline void __SetPageFolio(struct page *page)
+>>>>>> +{
+>>>>>> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+>>>>>> +}
+>>>>>> +
+>>>>>> +static __always_inline bool folio_test_rmappable(const struct folio=
+ *folio)
+>>>>>> +{
+>>>>>> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE=
+));
+>>>>>> +}
+>>>>>> +
+>>>>>>  /*
+>>>>>>   * Private page markings that may be used by the filesystem that ow=
+ns the page
+>>>>>>   * for its own purposes.
+>>>>>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>>>>>> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+>>>>>> --- a/mm/huge_memory.c
+>>>>>> +++ b/mm/huge_memory.c
+>>>>>> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct foli=
+o *folio, int old_order,
+>>>>>>  		 */
+>>>>>>  		new_flags.f |=3D data_race(folio->flags.f) &
+>>>>>>  				((1L << PG_referenced) |
+>>>>>> +				 (1L << PG_folio) |
+>>>>>>  				 (1L << PG_swapbacked) |
+>>>>>>  				 (1L << PG_swapcache) |
+>>>>>>  				 (1L << PG_mlocked) |
+>>>>>> diff --git a/mm/internal.h b/mm/internal.h
+>>>>>> index 23c6b6d19b6af..eba5cff203763 100644
+>>>>>> --- a/mm/internal.h
+>>>>>> +++ b/mm/internal.h
+>>>>>> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_foli=
+o(struct page *page)
+>>>>>>  {
+>>>>>>  	struct folio *folio =3D (struct folio *)page;
+>>>>>>
+>>>>>> -	if (folio && folio_test_large(folio))
+>>>>>> -		folio_set_large_rmappable(folio);
+>>>>>> +	if (folio) {
+>>>>>> +		int i;
+>>>>>> +
+>>>>>> +		for (i =3D 0; i < folio_nr_pages(folio); i++)
+>>>>>> +			__SetPageFolio(folio_page(folio, i));
+>>>>>
+>>>>> Hello Zi!
+>>>>>
+>>>>> Do we need this on tail pages already? As far as I can see, the funct=
+ional
+>>>>
+>>>> Yes. This paves the road to memdesc where each page=E2=80=99s memdesc =
+will have
+>>>> the page=E2=80=99s type. For folios, pages within a folio will have a =
+folio page
+>>>> type (to be precise, willy=E2=80=99s memdesc has file folio and anon f=
+olio and
+>>>> hugetlb might be hugetlb folio).
+>>>>
+>>>> After this patchset, the plan is to make page_folio() to return NULL
+>>>> for non-rmappable pages, so a per-page flag is needed.
+>>>>
+>>>>> checks all use folio_test_rmappable(), which only looks at the head p=
+age.
+>>>>> Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test=
+ tail
+>>>>> pages. Could marking just the head avoid the +47% on unzeroed order-9
+>>>>> alloc+put, and the second set of vmemmap templates in patch 16?
+>>>>
+>>>> This is the performance cost of the folio page identification,
+>>>> but in reality, I am not sure when a folio will be allocated without z=
+eroing.
+>>>> So the cost might not be visible.
+>>>>
+>>>
+>>> Page cache readahead, khugepaged and THP migration all do, although the=
+ I/O
+>>> or the copy probably hides most of it (I havent measured).
+>>
+>> Got it.
+>>
+>>>
+>>>> If you have a better idea on how to reduce the overhead and keep the p=
+er-page
+>>>> identification, I would love to incorporate it into the patchset.
+>>>
+>>>
+>>> The prep_compound_tail() idea from your cover letter works well. I trie=
+d it
+>>> with a new ALLOC_ flag passed from the folio allocators to prep_new_pag=
+e(),
+>>> diff below. Allocating an order-9 folio without zeroing (batches of 128=
+, in a
+>>> VM) takes 578 ns before PG_folio, 1128 ns with this series, and 683 ns =
+with
+>>> the diff. Order-0 and order-4 don't change. Maybe this could be folded =
+into
+>>> this series instead of doing it later? (I have added the diff I used at=
+ the
+>>> end to test, generated by claude)
+>>
+>> Great! I will try to incorporate your idea. Instead of adding
+>> prep_rmappable_page(), I might change page_rmappable_folio() to call
+>> prep_compound_head() and prep_compound_tail() and move page_rmappable_fo=
+lio()
+>> inside prep_new_page(). I can also drop page_rmappable_folio_unfreeze()
+>> since folio_ref_unfreeze() will be sufficient.
+>>
 >
-> Avoid repeatedly searching from the beginning of cpu_present_mask.
-> Remember the previously matched CPU and use it as the starting point
-> for the next lookup. Use for_each_cpu_wrap() so that the entire
-> cpu_present_mask is still searched if necessary.
+> Sounds good! Yeah it was just PoC to see if the regression can go away,
+> would need to be worked on properly.
 >
-> This reduces repeated traversal of cpu_present_mask while preserving
-> the existing lookup semantics.
+>> Thank you for your review and code. :)
 >
-> Also add few changes to maintain consistency like pr_warn instead of
-> printk, check for nr_cpu_ids instead of num_possible_cpus()
+> No worries! I will try and review the rest of the patches next week,
+> The sashiko feedback on patches 20 and 22 is real, but apart from that mo=
+st
+
+I addressed them locally and will reply to the emails.
+
+> of them patches looked good to me.
 >
-> Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
-> ---
-> Changes since v2:
-> - pseries_add_processor() doesn't return -EINVAL if property is not
->    available. (Sashiko/Samir)
+> Happy holidays!
+> Usama
+
+Thanks.
+
 >
-> Changes since v1 to v2:
-> - pseries_add_processor() now returns -EINVAL if property is not
->    available or or not enough length. (Shrikanth)
-> - Use pr_warn instead of printk for consistency (Shrikanth)
-> - Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
->
-> v2: https://lkml.kernel.org/r/20261219023909.859278-2-srikar@linux.ibm.com
-> v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
->
->   arch/powerpc/platforms/pseries/hotplug-cpu.c | 21 +++++++++++++-------
->   1 file changed, 14 insertions(+), 7 deletions(-)
->
-> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> index dac2332eec71..8e2513f1df6b 100644
-> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> @@ -304,6 +304,7 @@ static void pseries_remove_processor(struct device_node *np)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -314,9 +315,11 @@ static void pseries_remove_processor(struct device_node *np)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
-> +
-> +			start_cpu = cpu + 1;
->   			BUG_ON(cpu_online(cpu));
->   			set_cpu_present(cpu, false);
->   			set_hard_smp_processor_id(cpu, -1);
-> @@ -324,7 +327,7 @@ static void pseries_remove_processor(struct device_node *np)
->   			break;
->   		}
->   		if (cpu >= nr_cpu_ids)
-> -			printk(KERN_WARNING "Could not find cpu to remove "
-> +			pr_warn("Could not find cpu to remove "
->   			       "with physical id 0x%x\n", thread);
->   	}
->   	cpu_maps_update_done();
-> @@ -337,6 +340,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -347,10 +351,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
->   
-> +			start_cpu = cpu + 1;
->   			if (!cpu_online(cpu))
->   				break;
->   
-> @@ -374,7 +379,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   			cpu_maps_update_begin();
->   			break;
->   		}
-> -		if (cpu == num_possible_cpus()) {
-> +		if (cpu >= nr_cpu_ids) {
->   			pr_warn("Could not find cpu to offline with physical id 0x%x\n",
->   				thread);
->   		}
-> @@ -393,6 +398,7 @@ static int dlpar_online_cpu(struct device_node *dn)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -403,10 +409,11 @@ static int dlpar_online_cpu(struct device_node *dn)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
->   
-> +			start_cpu = cpu + 1;
->   			if (!topology_is_primary_thread(cpu)) {
->   				if (cpu_smt_control != CPU_SMT_ENABLED)
->   					break;
-> @@ -424,8 +431,8 @@ static int dlpar_online_cpu(struct device_node *dn)
->   
->   			break;
->   		}
-> -		if (cpu == num_possible_cpus())
-> -			printk(KERN_WARNING "Could not find cpu to online "
-> +		if (cpu >= nr_cpu_ids)
-> +			pr_warn("Could not find cpu to online "
->   			       "with physical id 0x%x\n", thread);
->   	}
->   	cpu_maps_update_done();
-I have tried the above patch on a POWER8 (P8) max-config system, and no 
-issues were observed during validation.
+>>
+>>>
+>>>>
+>>>>> The DEBUG_VM checks would then have to test only the head instead of =
+the
+>>>>> first and last mapped page, and fsdax could mark all pages at memmap =
+init,
+>>>>> as you already plan.
+>>>>
+>>>>
+>>>>
+>>>>>> +
+>>>>>> +		if (folio_test_large(folio))
+>>>>>> +			folio_set_large_rmappable(folio);
+>>>>>> +	}
+>>>>>>  	return folio;
+>>>>>>  }
+>>>>>>
+>>>>>>
+>>>>>> --=20
+>>>>>> 2.53.0
+>>>>>>
+>>>>>>
+>>>>
+>>>>
+>>>> Best Regards,
+>>>> Yan, Zi
+>>>
+>>>
+>>> diff --git a/mm/compaction.c b/mm/compaction.c
+>>> index 571ab64177ba..b413dcac5559 100644
+>>> --- a/mm/compaction.c
+>>> +++ b/mm/compaction.c
+>>> @@ -1888,16 +1888,17 @@ static struct folio *compaction_alloc_noprof(st=
+ruct folio *src, unsigned long da
+>>>  	dst =3D (struct folio *)freepage;
+>>>
+>>>  	post_alloc_hook(&dst->page, order, __GFP_MOVABLE, ALLOC_DEFAULT);
+>>> -	if (order)
+>>> -		prep_compound_page(&dst->page, order);
+>>>  	cc->nr_freepages -=3D 1 << order;
+>>>  	cc->nr_migratepages -=3D 1 << order;
+>>>
+>>>  	if (page_has_movable_ops(&src->page)) {
+>>> +		if (order)
+>>> +			prep_compound_page(&dst->page, order);
+>>
+>> movable_ops has no high order pages, so this can be dropped.
+>>
+>>>  		set_page_refcounted(&dst->page);
+>>>  		return page_folio(&dst->page);
+>>>  	}
+>>>
+>>> +	prep_rmappable_page(&dst->page, order);
+>>>  	return page_rmappable_folio_unfreeze(&dst->page);
+>>>  }
+>>>
+>>> diff --git a/mm/internal.h b/mm/internal.h
+>>> index ea70b01a1d1b..68874dd4fda0 100644
+>>> --- a/mm/internal.h
+>>> +++ b/mm/internal.h
+>>> @@ -840,17 +840,19 @@ static inline struct folio *page_rmappable_folio(=
+struct page *page)
+>>>  }
+>>>
+>>>  /*
+>>> - * Turn a freshly allocated, fully prepared page that is still frozen
+>>> - * (refcount 0) into a rmappable folio with a refcount of 1. The folio=
+ is
+>>> - * set up before it is unfrozen: speculative references (e.g., GUP-fas=
+t)
+>>> + * Turn a freshly allocated page that is still frozen (refcount 0) and=
+ already
+>>> + * has PG_folio set into a rmappable folio with a refcount of 1. PG_fo=
+lio must
+>>> + * be set before the folio is unfrozen: speculative references (e.g., =
+GUP-fast)
+>>>   * can succeed as soon as the refcount is 1.
+>>>   */
+>>>  static inline struct folio *page_rmappable_folio_unfreeze(struct page =
+*page)
+>>>  {
+>>> -	struct folio *folio =3D page_rmappable_folio(page);
+>>> +	struct folio *folio =3D (struct folio *)page;
+>>>
+>>> -	if (folio)
+>>> +	if (folio) {
+>>> +		VM_WARN_ON_FOLIO(!folio_test_rmappable(folio), folio);
+>>>  		folio_ref_unfreeze(folio, 1);
+>>> +	}
+>>>  	return folio;
+>>>  }
+>>
+>> this is almost the same as folio_ref_unfreeze(), so can be dropped.
+>>
+>>>
+>>> @@ -884,6 +886,15 @@ static inline void prep_compound_tail(struct page =
+*tail,
+>>>  }
+>>>
+>>>  void __prep_compound_page(struct page *page, unsigned int order);
+>>> +void __prep_rmappable_page(struct page *page, unsigned int order);
+>>> +
+>>> +/* Prepare a page of any order as a rmappable folio, with PG_folio set=
+. */
+>>> +static inline void prep_rmappable_page(struct page *page, unsigned int=
+ order)
+>>> +{
+>>> +	__SetPageFolio(page);
+>>> +	if (order)
+>>> +		__prep_rmappable_page(page, order);
+>>> +}
+>>
+>> Basically, we clearly separate compound page preparation and rmappable f=
+olio
+>> preparation. I think it is an improvement.
+>>
+>> <snip>
+>>
+>>> diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+>>> index 5a5a90907ec1..d4632e715074 100644
+>>> --- a/mm/page_alloc.h
+>>> +++ b/mm/page_alloc.h
+>>> @@ -57,6 +57,7 @@
+>>>   * alloc_tag_sub_check().
+>>>   */
+>>>  #define ALLOC_NO_CODETAG       0x1000
+>>> +#define ALLOC_RMAPPABLE	       0x2000 /* set PG_folio, needs __GFP_COM=
+P */
+>>
+>> I think this new ALLOC_ flag clarifies the allocation intention and is a=
+ good addition.
+>>
+>>>
+>>>  /* Flags that allow allocations below the min watermark. */
+>>>  #define ALLOC_RESERVES (ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)
+>>
+>>
+>> Best Regards,
+>> Yan, Zi
 
 
-Testing was conducted in both dedicated and shared processor modes with 
-the following system configurations:
-Dedicated Mode:
-===============
-Number of cores: 100
-Memory: 1000 GB
-Kernel version: Latest upstream kernel (7.4.0+)
-
-Shared Mode:
-============
-Entitled capacity: 50 (cores)
-Virtual processors: 100 (cores)
-Memory: 1000 GB
-Kernel version: Latest upstream kernel (7.4.0+)
-
-Tests Performed:
-===============
-- Normal boot on dedicated LPAR                - SUCCESS
-- Normal boot on shared LPAR               - SUCCESS
-- DLPAR core addition/removal on dedicated LPAR             - SUCCESS
-- DLPAR core addition/removal on shared LPAR               - SUCCESS
-- SMT online/offline operations                - SUCCESS
-- Core online/offline operations               - SUCCESS
-- Verification of lscpu and dmesg outputs                - SUCCESS
-- Boot with maxcpus=N                - SUCCESS
-- CPU online/offline operations after boot with maxcpus=N   - SUCCESS
-- DLPAR core addition/removal after boot with maxcpus=N     - SUCCESS
-
-
-Test Results:
-============
-All the above tests were completed successfully in both dedicated and 
-shared processor modes. No issues or regressions were observed during 
-validation
-
-
-Regards,
-Samir
+Best Regards,
+Yan, Zi
 
