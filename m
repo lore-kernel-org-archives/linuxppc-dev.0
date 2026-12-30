@@ -2,49 +2,47 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1546C606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 30 Dec 2026 13:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A294E606A68B
+	for <linuxppc-dev@archiver.kernel.org>; Wed, 30 Dec 2026 15:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U+LtXZN4
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=LWoLt5VD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzrwX1bjzz2yDs;
-	Thu, 31 Dec 2026 00:47:08 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::12"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798638428;
-	cv=none; b=WNlt+nrRJKMjfpKQt519Mok0zh/ieB1uWN3iCa84f1T/ij2OHiYUKK00nhVnrLS373XXFTKTAha5C391KOohcUA24vHh1HkTXDG1KQ4cfD/iTv2+3onWVlUAuP5mXSyHbjcs+M6QG0GRiGTgjzoimAqzMfg/CVLbf4jA3KG+4alCJ3PwKm2Y8mKqfRiXYkzRT/QHUVCA0cIA/lzeZdNJrMPI3DV9dsrNm9D5zYvwVVSwsWVBDx+vZKYEC2CdAYQ0YAKQI/XWETg1Ey6nOAIVZlzglno0fckroDWtDEJGWB5ny7wnHSZxNsQehozcdL8sANXAdVFEjGc7ADttOkNmkg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jztgd2Wbhz2ySV;
+	Thu, 31 Dec 2026 02:06:05 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=178.251.229.89
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798643165;
+	cv=none; b=diwCQp5gC8U1iosTdLHhWcKuEcBBNQj7G2y0idabwHt66VzT8u/pza2H/gF87lj6BylFVbC+x1myBvtGI+BkgDXAO416fMOGPSfPIUBDIH1AZF/3zuEnx+8oqesze0WBeTqnhgcWZIZ6LheOt824lYV1u58TR1qwuGPi7/+UhIEDkfpruup7KqE1u/0/bXBczMT4Q2/9/Avnfs4jl6eMcXT6pbaMVD9IAaHhrq3Ozqm+L2KC9tuM4RSVtLHwggZ3g0JdS1bMSfJKMGTFId9DcOhVANd/Trlaf2wdtp1seYvtOA1nt3xcFdGmuW3C7TWar9XrA30oMajwp8DwoqTJwA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798638428; c=relaxed/relaxed;
-	bh=tx5HefpTyqB2QXHQOImn6YmNQcBZdwp1nUFq7teEtd4=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=ThrjB4t0WVOnFMKAjf4J8zgGK1H6w+QinL0kc6LJkFDIs7Qt+2ZiseSGl0bc5xpDsMjOkfp2Tv8Zq/3mkNL5dIjIet5pyQXy1yrRQ/Ci6aByv+BxcW+y6OTtgs6U1cDCxbcuD77KwsohTxbeJ0f77lA0fL7SYIBT0L0NA++iLFFn4h23XthATzN+ZCpfpBj/edbZDq5Xdz8dWdc3fE4DUt04smopdoFSb3WzkYoi6bDHaFr3IQnAtgPEhjdYDBGTYgEwW+SOfSb/PwNVlI4TWaCRa2c6iWEwregd4PM7hghyaWmlWC0ji3Qpeua5yZQ5+TyS2p2aGJK84fhdtDk3qg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U+LtXZN4; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::12; helo=out-18.mta1.migadu.com; envelope-from=usama.arif@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+	t=1798643165; c=relaxed/relaxed;
+	bh=0/dXJIz0n5/eqE1OO0C3bZ1YARwwcO5BvPa5LoBXId0=;
+	h=Message-ID:Date:MIME-Version:From:Subject:To:Cc:References:
+	 In-Reply-To:Content-Type; b=YgAk9SvmsfmO7V9tdk3QDcR7hdJWtV+SaICXh1TshrZ1s9+hRUCG+Gap9RB/Nsh++d4ivQCFjFhRcAhsnIAzDjPhP9WA4CMvFyF0gn9XDh8Q40HMv9S3q8u4QFCJxebgNKkdHLVo5/YGaWRx1ugFHSpNUDZoRJ8eWwkWW8vnwPON0XuLJaPlpkfylH2qPo8Mk9FVEWYyI1C2QqSMWakjpLAj9s+w88cDQWosc8UCpfxo9UAhfkZGfTOOuaR28M+Y0ocy+2F+RfNc+O0nz2iOx2qR6hYPZkDcarHeHKNGFVNNbmc2cos/8MRI1jW/XCz65pVJfZjVMdCdCmSxTp1rzg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com; dkim=pass (2048-bit key; unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=LWoLt5VD; dkim-atps=neutral; spf=pass (client-ip=178.251.229.89; helo=mx.nabladev.com; envelope-from=marex@nabladev.com; receiver=lists.ozlabs.org) smtp.mailfrom=nabladev.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U+LtXZN4;
+	dkim=pass (2048-bit key; unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=LWoLt5VD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::12; helo=out-18.mta1.migadu.com; envelope-from=usama.arif@linux.dev; receiver=lists.ozlabs.org)
-X-Greylist: delayed 71124 seconds by postgrey-1.37 at boromir; Thu, 31 Dec 2026 00:47:04 AEDT
-Received: from out-18.mta1.migadu.com (out-18.mta1.migadu.com [IPv6:2001:41d0:203:375::12])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nabladev.com (client-ip=178.251.229.89; helo=mx.nabladev.com; envelope-from=marex@nabladev.com; receiver=lists.ozlabs.org)
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp384r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzrwS3Hjvz2xWt
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 00:47:02 +1100 (AEDT)
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=mkAroKt09AoP6AXKcOEjhgrA5ZaTjE8bnEzh2O892ZA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798638402; v=1; x=1799243202;
- b=U+LtXZN4/qNTf9GFEPLo6K/KMPo0Vzf1x2WAPgOsswYlPogXYmG1d0QpyD2WQzcp2YgUUwfv
- RlZVlYnxBnKj7+qaZljR4SopCWLZtD+64ZkYNgbBBFmndZzDV6tNCC11AHEpXnIepmV8vKfnh9R
- 2jHr6H+nHYJfWzhjk1vsR3kg=
-X-Envelope-To: linuxppc-dev@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id e3f179e37773266a;
-	Wed, 30 Dec 2026 13:46:42 +0000
-X-Mizu-Trace-ID: e3f179e37773266a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a2739dcb-4d32-4f48-b7f1-69d807807f8e@linux.dev>
-Date: Wed, 30 Dec 2026 13:46:40 +0000
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jztgZ5VpXz2yCr
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 02:06:01 +1100 (AEDT)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A75B10CE93;
+	Wed, 30 Dec 2026 15:57:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1798642657;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=0/dXJIz0n5/eqE1OO0C3bZ1YARwwcO5BvPa5LoBXId0=;
+	b=LWoLt5VDDZ1HObYoiTo3VKs16a3OOdL8x0+zl3rCJ/xoEqHrfFlLGcTfcVEc31lkGQR9oO
+	UYtDVRB5zWWNCbmdkyN7dGb4vpS60DkFoiSD2AeWHLLVljjiNx7loXcyV+oZafz347ldw6
+	aYwOllYqmKypmLkbRN0yF6WQMZJTVnRuHitEBBlec7W+8N9o3mL5KdwExb/Fy0OURTLT4G
+	5TfSiFkygoIZehWwBJTgVP+bWeQvW+gyP+GcOXVmTl/HZQfaf4lAnKX/Bc7vSRTNzGG4Yl
+	l/78S2N14SMqABUGfuYPnXe+wOuI7gHV+gKwKJAQFL8CBkvSMxINYMxFDwY1hw==
+Message-ID: <7c5d1290-f651-49a8-afa0-87698cc7286c@nabladev.com>
+Date: Wed, 30 Dec 2026 15:57:35 +0100
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -59,487 +57,87 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
- except hugetlb
-To: Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20261229180107.906818-1-usama.arif@linux.dev>
- <EE247620-6B5E-4419-A219-1EEB0A80AD0A@nvidia.com>
+From: Marek Vasut <marex@nabladev.com>
+Subject: Re: [net-next,PATCH 2/2] enetc: Make eMDIO MDC rate configurable from
+ DT
+To: Vladimir Oltean <vladimir.oltean@nxp.com>, Wei Fang <wei.fang@nxp.com>
+Cc: "Frank Li (OSS)" <frank.li@oss.nxp.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, Frank Li <frank.li@nxp.com>,
+ Jakub Kicinski <kuba@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ "UNGLinuxDriver@microchip.com" <UNGLinuxDriver@microchip.com>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "imx@lists.linux.dev" <imx@lists.linux.dev>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>
+References: <20261016193344.115518-1-marex@nabladev.com>
+ <20261016193344.115518-2-marex@nabladev.com> <atKDNdxl0w65s8yQ@SMW015318>
+ <DB9PR04MB933217F7ADCB6223A44DACA7889A2@DB9PR04MB9332.eurprd04.prod.outlook.com>
+ <661412ff-3942-4d1c-be6f-1ef6c54620fd@nabladev.com>
+ <AS4PR04MB933821150913BDCF35C4827F88982@AS4PR04MB9338.eurprd04.prod.outlook.com>
+ <fe920b05-6d89-4dc1-83d3-0664fbc2e00c@nabladev.com>
+ <AS4PR04MB93389CB9849950CFD78411DE88672@AS4PR04MB9338.eurprd04.prod.outlook.com>
+ <ucqfjqsvvnxp7csa53lsbtxxeti4n53wdrybzuemargqkt556y@amr6rfv5oq4f>
 Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <EE247620-6B5E-4419-A219-1EEB0A80AD0A@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+In-Reply-To: <ucqfjqsvvnxp7csa53lsbtxxeti4n53wdrybzuemargqkt556y@amr6rfv5oq4f>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 10/21/26 5:15 PM, Vladimir Oltean wrote:
 
+Hello everyone,
 
-On 29/12/2026 10:19, Zi Yan wrote:
-> On 29 Dec 2026, at 13:01, Usama Arif wrote:
-> 
->> On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
+I apologize for my late reply.
+
+> On Tue, Oct 20, 2026 at 10:43:12AM +0300, Wei Fang wrote:
+>>>>>> For ENETC device, we already have a 'ref' clock in the enetc node, so
+>>>>>> devm_clk_get(dev, NULL) may get the 'ref' clock rather than the system
+>>>>>> clock of NETC.
+>>>>> Shouldn't the clock be described in the MDIO DT node ?
+>>>>
+>>>> The enetc_mdio_read_* and enetc_mdio_write_* interfaces are not only
+>>>> used by EMDIO devices, the ENETCs and NETC switches also use them.
+>>>> NETC switches and ENETCs can access external PHYs or internal PCS/Serdes
+>>>> through their own port MDIO registers, instead of through EMDIO devices.
+>>>>
+>>>> Your first patch only modified the EMDIO binding-doc, not the ENETC and
+>>>> switch binding-doc.
+>>> So I need to patch also
+>>> Documentation/devicetree/bindings/net/dsa/mscc,ocelot.yaml ? Any other
+>>> binding document ?
+>>>
 >>
->>> PG_folio is used to mark every page of a rmappable folio, except hugetlb
->>> folios. hugetlb folios have their own rmap handling code, so PG_folio is
->>> not set to keep the code separate from normal rmap code.
->>>
->>> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
->>> since PG_folio is only set at folio allocation/initialization time and
->>> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
->>> folio_test_rmappable() is added instead of folio_test_folio() to avoid
->>> confusion.
->>>
->>> Signed-off-by: Zi Yan <ziy@nvidia.com>
->>> To: David Hildenbrand <david@kernel.org>
->>> To: Zi Yan <ziy@nvidia.com>
->>> To: Andrew Morton <akpm@linux-foundation.org>
->>> Cc: "Liam R. Howlett" <liam@infradead.org>
->>> Cc: Vlastimil Babka <vbabka@kernel.org>
->>> Cc: Mike Rapoport <rppt@kernel.org>
->>> Cc: Suren Baghdasaryan <surenb@google.com>
->>> Cc: Michal Hocko <mhocko@suse.com>
->>> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
->>> Cc: Nico Pache <nico.pache@linux.dev>
->>> Cc: Ryan Roberts <ryan.roberts@arm.com>
->>> Cc: Dev Jain <dev.jain@arm.com>
->>> Cc: Barry Song <baohua@kernel.org>
->>> Cc: Lance Yang <lance.yang@linux.dev>
->>> Cc: Usama Arif <usama.arif@linux.dev>
->>> Cc: Kiryl Shutsemau <kas@kernel.org>
->>> Cc: linux-mm@kvack.org
->>> Cc: linux-kernel@vger.kernel.org
->>> ---
->>>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
->>>  mm/huge_memory.c           |  1 +
->>>  mm/internal.h              | 11 +++++++++--
->>>  3 files changed, 31 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
->>> index 0da1f1ec2e230..0abc933fdb45b 100644
->>> --- a/include/linux/page-flags.h
->>> +++ b/include/linux/page-flags.h
->>> @@ -101,7 +101,7 @@ enum pageflags {
->>>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
->>>  	PG_arch_1,
->>>  	PG_reserved,
->>> -	PG_folio,		/* Do not use: reserved for folio identification */
->>> +	PG_folio,		/* Page belongs to an rmappable folio */
->>>  	PG_private_2,		/* If pagecache, has fs aux data */
->>>  	PG_reclaim,		/* To be reclaimed asap */
->>>  	PG_swapbacked,		/* Page is backed by RAM/swap */
->>> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
->>>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
->>>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
->>>
->>> +/*
->>> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
->>> + * allocation/initialization and cleared when freed to buddy allocator.
->>> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
->>> + */
->>> +static __always_inline bool PageFolio(const struct page *page)
->>> +{
->>> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
->>> +}
->>> +
->>> +static __always_inline void __SetPageFolio(struct page *page)
->>> +{
->>> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
->>> +}
->>> +
->>> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
->>> +{
->>> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
->>> +}
->>> +
->>>  /*
->>>   * Private page markings that may be used by the filesystem that owns the page
->>>   * for its own purposes.
->>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
->>> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
->>> --- a/mm/huge_memory.c
->>> +++ b/mm/huge_memory.c
->>> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
->>>  		 */
->>>  		new_flags.f |= data_race(folio->flags.f) &
->>>  				((1L << PG_referenced) |
->>> +				 (1L << PG_folio) |
->>>  				 (1L << PG_swapbacked) |
->>>  				 (1L << PG_swapcache) |
->>>  				 (1L << PG_mlocked) |
->>> diff --git a/mm/internal.h b/mm/internal.h
->>> index 23c6b6d19b6af..eba5cff203763 100644
->>> --- a/mm/internal.h
->>> +++ b/mm/internal.h
->>> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
->>>  {
->>>  	struct folio *folio = (struct folio *)page;
->>>
->>> -	if (folio && folio_test_large(folio))
->>> -		folio_set_large_rmappable(folio);
->>> +	if (folio) {
->>> +		int i;
->>> +
->>> +		for (i = 0; i < folio_nr_pages(folio); i++)
->>> +			__SetPageFolio(folio_page(folio, i));
+>> fsl,enetc.yaml and nxp,netc-switch.yaml.
 >>
->> Hello Zi!
+>> However, once again, I don't highly recommend adding a clocks property to
+>> the DTS to obtain the MDC source clock frequency. My reasons are as follows:
 >>
->> Do we need this on tail pages already? As far as I can see, the functional
+>> 1. The MDC source clock is the NETC system clock, which is a fixed configuration
+>> with a fixed frequency for each SoC, hardcode the rate in driver is simpler.
 > 
-> Yes. This paves the road to memdesc where each page’s memdesc will have
-> the page’s type. For folios, pages within a folio will have a folio page
-> type (to be precise, willy’s memdesc has file folio and anon folio and
-> hugetlb might be hugetlb folio).
+> In the RCW project (https://github.com/nxp-qoriq/rcw), we have for LS1028A:
+> - R_SQPP_0x85bb/rcw_800_sdboot.rcw and R_SQPP_0x85bb/rcw_800_emmcboot.rcw:
+>    set CGA_PLL2_RAT=8, giving 800 / 3 = 266.67 MHz.
+> - R_SQPP_0x85bb/rcw_1500_gpu700.rcw: sets CGA_PLL2_RAT=14, giving 1400 / 3 =
+>    466.67 MHz.
 > 
-> After this patchset, the plan is to make page_folio() to return NULL
-> for non-rmappable pages, so a per-page flag is needed.
-> 
->> checks all use folio_test_rmappable(), which only looks at the head page.
->> Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
->> pages. Could marking just the head avoid the +47% on unzeroed order-9
->> alloc+put, and the second set of vmemmap templates in patch 16?
-> 
-> This is the performance cost of the folio page identification,
-> but in reality, I am not sure when a folio will be allocated without zeroing.
-> So the cost might not be visible.
-> 
+> Apart from these, yes, the other RCWs do set CGA_PLL2_RAT=12, giving 400 MHz.
+> But the statement in general is false.
 
-Page cache readahead, khugepaged and THP migration all do, although the I/O
-or the copy probably hides most of it (I havent measured).
-
-> If you have a better idea on how to reduce the overhead and keep the per-page
-> identification, I would love to incorporate it into the patchset.
-
-
-The prep_compound_tail() idea from your cover letter works well. I tried it
-with a new ALLOC_ flag passed from the folio allocators to prep_new_page(),
-diff below. Allocating an order-9 folio without zeroing (batches of 128, in a
-VM) takes 578 ns before PG_folio, 1128 ns with this series, and 683 ns with
-the diff. Order-0 and order-4 don't change. Maybe this could be folded into
-this series instead of doing it later? (I have added the diff I used at the
-end to test, generated by claude)
-
-> 
->> The DEBUG_VM checks would then have to test only the head instead of the
->> first and last mapped page, and fsdax could mark all pages at memmap init,
->> as you already plan.
-> 
-> 
-> 
->>> +
->>> +		if (folio_test_large(folio))
->>> +			folio_set_large_rmappable(folio);
->>> +	}
->>>  	return folio;
->>>  }
->>>
->>>
->>> -- 
->>> 2.53.0
->>>
->>>
-> 
-> 
-> Best Regards,
-> Yan, Zi
-
-
-diff --git a/mm/compaction.c b/mm/compaction.c
-index 571ab64177ba..b413dcac5559 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -1888,16 +1888,17 @@ static struct folio *compaction_alloc_noprof(struct folio *src, unsigned long da
- 	dst = (struct folio *)freepage;
- 
- 	post_alloc_hook(&dst->page, order, __GFP_MOVABLE, ALLOC_DEFAULT);
--	if (order)
--		prep_compound_page(&dst->page, order);
- 	cc->nr_freepages -= 1 << order;
- 	cc->nr_migratepages -= 1 << order;
- 
- 	if (page_has_movable_ops(&src->page)) {
-+		if (order)
-+			prep_compound_page(&dst->page, order);
- 		set_page_refcounted(&dst->page);
- 		return page_folio(&dst->page);
- 	}
- 
-+	prep_rmappable_page(&dst->page, order);
- 	return page_rmappable_folio_unfreeze(&dst->page);
- }
- 
-diff --git a/mm/internal.h b/mm/internal.h
-index ea70b01a1d1b..68874dd4fda0 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -840,17 +840,19 @@ static inline struct folio *page_rmappable_folio(struct page *page)
- }
- 
- /*
-- * Turn a freshly allocated, fully prepared page that is still frozen
-- * (refcount 0) into a rmappable folio with a refcount of 1. The folio is
-- * set up before it is unfrozen: speculative references (e.g., GUP-fast)
-+ * Turn a freshly allocated page that is still frozen (refcount 0) and already
-+ * has PG_folio set into a rmappable folio with a refcount of 1. PG_folio must
-+ * be set before the folio is unfrozen: speculative references (e.g., GUP-fast)
-  * can succeed as soon as the refcount is 1.
-  */
- static inline struct folio *page_rmappable_folio_unfreeze(struct page *page)
- {
--	struct folio *folio = page_rmappable_folio(page);
-+	struct folio *folio = (struct folio *)page;
- 
--	if (folio)
-+	if (folio) {
-+		VM_WARN_ON_FOLIO(!folio_test_rmappable(folio), folio);
- 		folio_ref_unfreeze(folio, 1);
-+	}
- 	return folio;
- }
- 
-@@ -884,6 +886,15 @@ static inline void prep_compound_tail(struct page *tail,
- }
- 
- void __prep_compound_page(struct page *page, unsigned int order);
-+void __prep_rmappable_page(struct page *page, unsigned int order);
-+
-+/* Prepare a page of any order as a rmappable folio, with PG_folio set. */
-+static inline void prep_rmappable_page(struct page *page, unsigned int order)
-+{
-+	__SetPageFolio(page);
-+	if (order)
-+		__prep_rmappable_page(page, order);
-+}
- 
- #if defined CONFIG_COMPACTION || defined CONFIG_CMA
- 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index dba9cd5958e2..cecbf1627298 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -2497,7 +2497,8 @@ bool mempolicy_in_oom_domain(struct task_struct *tsk,
- }
- 
- static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
--						int nid, nodemask_t *nodemask)
-+						int nid, nodemask_t *nodemask,
-+						unsigned int alloc_flags)
- {
- 	struct page *page;
- 	gfp_t preferred_gfp;
-@@ -2511,10 +2512,10 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
- 	preferred_gfp = gfp | __GFP_NOWARN;
- 	preferred_gfp &= ~(__GFP_DIRECT_RECLAIM | __GFP_NOFAIL);
- 	page = __alloc_frozen_pages_noprof(preferred_gfp, order, nid, nodemask,
--					   ALLOC_DEFAULT);
-+					   alloc_flags);
- 	if (!page)
- 		page = __alloc_frozen_pages_noprof(gfp, order, nid, NULL,
--						   ALLOC_DEFAULT);
-+						   alloc_flags);
- 
- 	return page;
- }
-@@ -2526,11 +2527,13 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
-  * @pol: Pointer to the NUMA mempolicy.
-  * @ilx: Index for interleave mempolicy (also distinguishes alloc_pages()).
-  * @nid: Preferred node (usually numa_node_id() but @mpol may override it).
-+ * @alloc_flags: ALLOC_DEFAULT, or ALLOC_RMAPPABLE for a rmappable folio.
-  *
-  * Return: The page on success or NULL if allocation fails.
-  */
- static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
--		struct mempolicy *pol, pgoff_t ilx, int nid)
-+		struct mempolicy *pol, pgoff_t ilx, int nid,
-+		unsigned int alloc_flags)
- {
- 	nodemask_t *nodemask;
- 	struct page *page;
-@@ -2538,7 +2541,8 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
- 	nodemask = policy_nodemask(gfp, pol, ilx, &nid);
- 
- 	if (pol->mode == MPOL_PREFERRED_MANY)
--		return alloc_pages_preferred_many(gfp, order, nid, nodemask);
-+		return alloc_pages_preferred_many(gfp, order, nid, nodemask,
-+						  alloc_flags);
- 
- 	if (IS_ENABLED(CONFIG_TRANSPARENT_HUGEPAGE) &&
- 	    /* filter "hugepage" allocation, unless from alloc_pages() */
-@@ -2562,7 +2566,7 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
- 			 */
- 			page = __alloc_frozen_pages_noprof(
- 				gfp | __GFP_THISNODE | __GFP_NORETRY, order,
--				nid, NULL, ALLOC_DEFAULT);
-+				nid, NULL, alloc_flags);
- 			if (page || !(gfp & __GFP_DIRECT_RECLAIM))
- 				return page;
- 			/*
-@@ -2574,7 +2578,7 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
- 		}
- 	}
- 
--	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, ALLOC_DEFAULT);
-+	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, alloc_flags);
- 
- 	if (unlikely(pol->mode == MPOL_INTERLEAVE ||
- 		     pol->mode == MPOL_WEIGHTED_INTERLEAVE) && page) {
-@@ -2594,7 +2598,7 @@ struct folio *folio_alloc_mpol_noprof(gfp_t gfp, unsigned int order,
- 		struct mempolicy *pol, pgoff_t ilx, int nid)
- {
- 	struct page *page = alloc_pages_mpol(gfp | __GFP_COMP, order, pol,
--			ilx, nid);
-+			ilx, nid, ALLOC_RMAPPABLE);
- 
- 	return page_rmappable_folio_unfreeze(page);
- }
-@@ -2631,7 +2635,8 @@ struct folio *vma_alloc_folio_noprof(gfp_t gfp, int order, struct vm_area_struct
- }
- EXPORT_SYMBOL(vma_alloc_folio_noprof);
- 
--struct page *alloc_frozen_pages_noprof(gfp_t gfp, unsigned order)
-+static struct page *alloc_pages_task_policy(gfp_t gfp, unsigned int order,
-+		unsigned int alloc_flags)
- {
- 	struct mempolicy *pol = &default_policy;
- 
-@@ -2643,7 +2648,12 @@ struct page *alloc_frozen_pages_noprof(gfp_t gfp, unsigned order)
- 		pol = get_task_policy(current);
- 
- 	return alloc_pages_mpol(gfp, order, pol, NO_INTERLEAVE_INDEX,
--				       numa_node_id());
-+				numa_node_id(), alloc_flags);
-+}
-+
-+struct page *alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order)
-+{
-+	return alloc_pages_task_policy(gfp, order, ALLOC_DEFAULT);
- }
- 
- /**
-@@ -2672,7 +2682,8 @@ EXPORT_SYMBOL(alloc_pages_noprof);
- 
- struct folio *folio_alloc_noprof(gfp_t gfp, unsigned int order)
- {
--	struct page *page = alloc_frozen_pages_noprof(gfp | __GFP_COMP, order);
-+	struct page *page = alloc_pages_task_policy(gfp | __GFP_COMP, order,
-+						    ALLOC_RMAPPABLE);
- 
- 	return page_rmappable_folio_unfreeze(page);
- }
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index d62ce3f9a4e9..fbb70fe5ff55 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -716,6 +716,23 @@ void prep_compound_page(struct page *page, unsigned int order)
- 	__prep_compound_page(page, order);
- }
- 
-+/*
-+ * prep_compound_page() that also sets PG_folio on the tail pages, in one loop
-+ * to walk the struct pages only once. Use prep_rmappable_page() instead.
-+ */
-+void __prep_rmappable_page(struct page *page, unsigned int order)
-+{
-+	int i;
-+	int nr_pages = 1 << order;
-+
-+	__SetPageHead(page);
-+	for (i = 1; i < nr_pages; i++) {
-+		prep_compound_tail(page + i, page, order);
-+		__SetPageFolio(page + i);
-+	}
-+	prep_compound_head(page, order);
-+}
-+
- static inline void set_buddy_order(struct page *page, unsigned int order)
- {
- 	set_page_private(page, order);
-@@ -1900,7 +1917,9 @@ static void prep_new_page(struct page *page, unsigned int order, gfp_t gfp_flags
- {
- 	post_alloc_hook(page, order, gfp_flags, alloc_flags);
- 
--	if (order && (gfp_flags & __GFP_COMP))
-+	if (alloc_flags & ALLOC_RMAPPABLE)
-+		prep_rmappable_page(page, order);
-+	else if (order && (gfp_flags & __GFP_COMP))
- 		prep_compound_page(page, order);
- 
- 	/*
-@@ -5531,7 +5550,8 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
- 	unsigned int zonelist_iter_cookie;
- 
- 	/* Other flags could be supported later if needed. */
--	if (WARN_ON(alloc_flags & ~(ALLOC_NOLOCK | ALLOC_NO_CODETAG)))
-+	if (WARN_ON(alloc_flags & ~(ALLOC_NOLOCK | ALLOC_NO_CODETAG |
-+				    ALLOC_RMAPPABLE)))
- 		return NULL;
- 
- 	if (!alloc_order_allowed(gfp, order, alloc_flags))
-@@ -5636,7 +5656,7 @@ struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order, int preferred_
- 		nodemask_t *nodemask)
- {
- 	struct page *page = __alloc_frozen_pages_noprof(gfp | __GFP_COMP, order,
--					preferred_nid, nodemask, ALLOC_DEFAULT);
-+					preferred_nid, nodemask, ALLOC_RMAPPABLE);
- 
- 	return page_rmappable_folio_unfreeze(page);
- }
-@@ -5859,8 +5879,10 @@ struct page *alloc_folio_pages_exact_noprof(unsigned long nr_pages, gfp_t gfp)
- 	for (last = page + nr_pages; last < page + (1UL << order); last++)
- 		free_frozen_pages(last, 0);
- 
--	for (unsigned long i = 0; i < nr_pages; i++)
-+	for (unsigned long i = 0; i < nr_pages; i++) {
-+		__SetPageFolio(page + i);
- 		page_rmappable_folio_unfreeze(page + i);
-+	}
- 
- 	return page;
- }
-diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-index 5a5a90907ec1..d4632e715074 100644
---- a/mm/page_alloc.h
-+++ b/mm/page_alloc.h
-@@ -57,6 +57,7 @@
-  * alloc_tag_sub_check().
-  */
- #define ALLOC_NO_CODETAG       0x1000
-+#define ALLOC_RMAPPABLE	       0x2000 /* set PG_folio, needs __GFP_COMP */
- 
- /* Flags that allow allocations below the min watermark. */
- #define ALLOC_RESERVES (ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)
-
-
-
+I have now submitted a V2 patchset, I hope it is a bit better than this.
 
