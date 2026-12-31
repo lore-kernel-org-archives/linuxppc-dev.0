@@ -2,61 +2,69 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2963E606A686
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 31 Dec 2026 17:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDEA606A6A7
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 31 Dec 2026 19:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB0VaDP8
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XN1P8FOt
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k0YF839fVz2ygm;
-	Fri, 01 Jan 2027 04:03:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798736636;
-	cv=none; b=Sr0BINEzbssyUYu+PmnWDRpTj7hmdIsktBIScmLnnXMne8D8pwX0405nzSQkjs9FHN0BQf1pwy629LfRXOHBIRb+IR5gPuExEHguBwJL5N2ShwwIsk4c/ww2F/lgVZqfv3kfoOFXteUMrkS2GrzStH2v3PFzLhaEaVkRy148J3RsLfcGpc+ZcjI22OxdwQd/4OOaoyGT6R0hjUTJ8dBTMwse5pLkpq70aTNu3pNf8Boj9XhnIezSxeW1/l2plc/XToPnPuDw9p5e52W+Npxo3s2+TXPeutLcQidOlDvWYIswD7CrsxXGtzXJse2v1nqWB4HelEYHTMPffQWidRkEog==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k0cF40dwMz2yfN;
+	Fri, 01 Jan 2027 06:19:04 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1046"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798744744;
+	cv=none; b=TJoCkjpPKvb42LYFYfRnz+ud7JEBCKc8pd1TGl3t1lMv7oOgZRWOV5+KDW9XXL77etZZVCOdkfPlxro0QBm2nvtf5k6DU1zkfOyZoRfbQsYDrYT6Jng0rAqud3wYPU6ym1RoCBG1umBU2QDpISLhC8ZzBMwQkYHqAmjtkhmrWSJ9/tFtuIe3tovYOsmL3FbVseeFNahBwiXPacnA5Oz81+EoDje/L9slUZjmiSpWzeIZuQNiYm9Pr9hvdfhC2J0tBiGSnCCDdvEpxgT3w9Rf9sOviFoNmHEkLP5vY9ZulBMFiNymSvXtl4nAdkcDHcNjC9gDJjBvhFtXQPDQkS1daA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798736636; c=relaxed/relaxed;
-	bh=hsRkYEybTim1Mi7sGgeLFkxZ3nQtQN32GrwMjpaHLSQ=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=IlU65n86pR2vixyD+lhvjvT7UJ43jRNokcjtcT2ucTRH4MU5lGtzNo4nsPMQ4BmdEIi0lE0hdB1lpGjXA6FQJPbEniHinXoZLne87ioA7m0blX55+5ZCeAPkdboGZ5qIKBjkDXOEUlTUhwW3LtMkDFw1M0IJg2gAuhI+II4eqH/2ELLJaKmr0kR1zYAR3UgUJR36I0XTO7DSyv1tQdOauxzj4/rXjamTl+Lhf9xXp2v3+xAKkohDI7LWrYiDWK1PGujwC+g3OdN4F5BN/+67OiIgQeqQlaDm4DBpo9e1JNnsP2sxVGk8uGdUmnEi0xNxFxj7QP4jCUrHIgBB4Bv1PQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB0VaDP8; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=frederic@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1798744744; c=relaxed/relaxed;
+	bh=DYw+yaD0x39gZ4wlaMu8y/t/CDzkKq5Q3ag943gzRxA=;
+	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
+	 To:Cc:Content-Type; b=aEVjt9fp3JDDI/Q/hvgTXQN2KHLj34GjgbsjfwKD6pKmkmMAoG3f0jJInmfnYtAi9D4XL8o6mWZsYi2F4KRUFsXhf1Sqj0ovNdLuzslo9CjNTV8zokR2Q9Q77JIdDSww7ke2PLDGG0ymV49d/M26/gzWzSmGqKx+nwcqIOOHAY1MzEMsMzpoVygefi4tyzsFqzY21XSZzIjfYmMbLf1CmKl58bk3eaikcFR9VQYE6hDvLnRsN1L4ydoclG6DI3Cvy/xZQpLHRRbdEld3QCbXI2Zrs/rwv5+7Sp9perv6MNsKV8qiNlREPkaIuSNWm1TZ6JKjckw0oHIYtXb7RvPoAw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XN1P8FOt; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1046; helo=mail-pj1-x1046.google.com; envelope-from=3pko2aw0kdduirkyfugizprebxffxcv.tfdczeloggt-uvmczjkj.fqcrsj.fix@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB0VaDP8;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XN1P8FOt;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=frederic@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::1046; helo=mail-pj1-x1046.google.com; envelope-from=3pko2aw0kdduirkyfugizprebxffxcv.tfdczeloggt-uvmczjkj.fqcrsj.fix@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x1046.google.com (mail-pj1-x1046.google.com [IPv6:2607:f8b0:4864:20::1046])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0YF72lWBz2yQl
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 01 Jan 2027 04:03:55 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 89DFA609D9;
-	Thu, 31 Dec 2026 17:03:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8854D1F000C4;
-	Thu, 31 Dec 2026 17:03:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798736632;
-	bh=hsRkYEybTim1Mi7sGgeLFkxZ3nQtQN32GrwMjpaHLSQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LB0VaDP8/9oQChcOuSdlLaUfMyilY1Y8yQK1j4rcPL7r1LBwqqHKCeScJUPjoG51w
-	 qPq5Nr1Wq5TRuQNeh/9oNH5KdNFRXDq6xf6sigwoR9zKF+b/0JoZcENFJ9+3PJspRf
-	 AXKKMrPYghDc70ZWz8BBI6y9kHIKctg5Lru+MfbIpXmlQn7dsxiYmoiQfyLKk6qwg+
-	 xg2+x2Xn92T0eB60gE8Z+bQ0LBz8brrEHoN3GBRQasCbWiFSBrqfsQX67ST4YPUxx9
-	 rFLN+5JibtCGVtyfR4biL0X6FLlOI5YXKK3WpJh7DS/hjV/AzPbcjLw2PaI2tfu+Y+
-	 EXoATdxPWP8eA==
-Date: Thu, 31 Dec 2026 18:03:49 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Amit Machhiwal <amachhiw@linux.ibm.com>
-Cc: Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Thomas Gleixner <tglx@kernel.org>, linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Harsh Prateek Bora <harshpb@linux.ibm.com>,
-	Anushree Mathur <anushree.mathur@linux.ibm.com>,
-	Gautam Menghani <gautam@linux.ibm.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] timers/migration: Size the hierarchy for uneven NUMA CPU
- distribution
-Message-ID: <azaK9TZeTXeKCl_Q@localhost.localdomain>
-References: <20261215194938.27061-1-amachhiw@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0cF26WsPz2yMk
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 01 Jan 2027 06:19:02 +1100 (AEDT)
+Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-3bbdf41fc50so8512273a91.3
+        for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 11:19:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798744740; x=1799349540; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DYw+yaD0x39gZ4wlaMu8y/t/CDzkKq5Q3ag943gzRxA=;
+        b=XN1P8FOtKaExr40PkEwN4DMICU1Zn448TzvXDRhMoNwswpA8z8V9hIkm8kvcadE+8m
+         7pPuU5lkdo7EwEaaFSGXZxeARIOh5biBl1Pf1lPeE6aIqPolitTXN2uhkEcL91ofqgzZ
+         pEP6xmvnCY+zBxVnh+NUIe1r+Ux+TSH5AeLgPyQ5iyT5EAc9y06u2OVyNh3m64OKmdC4
+         4VjQEoP/NTuL4vzGbHuWNOMTI2kh9ja4kyWUq7m6boX7YuQm0SQNLl+ngHanxl9yaHru
+         3EJcSDHj+Qvtc53MrdrKb5kSMmKTdP+4cH82rh+/ZS8lkgUJG7GYysQb72ttxcXciWg+
+         z8YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798744740; x=1799349540;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DYw+yaD0x39gZ4wlaMu8y/t/CDzkKq5Q3ag943gzRxA=;
+        b=PfUr4Gdw1JjB30/u3yJcNrydoCITHp1qUkIgyhhdCHmcq4yw1/vdbMotaufuIP6PNS
+         MiXMOp3qMCo2BCt57LVogATMEXkPteH/QKLhdE5ib1D0go9fEOtaOgBbdbwpOOYiRCEd
+         iGjvkJocT7st4WbRQuCYmmS86ZKogBQ09A643W1Hl7bBSpzbEQuByt5/ryXbcp6G7u5c
+         BoACJ1R/ibrCqVmwab/ZPXt+I6vMPGv0+dW2BVJygxZsC2III9T2BZmt+/LjrIhnaNgd
+         +r8/HHyrdrq899grH+SNazq4d1I9G37IdSH0BRbTlAHB2zbldny/YqtDyQrrHW1LTA+X
+         QceA==
+X-Forwarded-Encrypted: i=1; AL+hErEUwxqANUkYvWyE5djJB+rnwxQE4FUMwVqbFQ1kFes55aqB6ivBcFHTneezUUj/i376zHc3pWxE51T2ARA=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHAgGVhGE+YHwj0EdiBvsJcuYK1U/kbxr45jqZkZ/5m3axERNyI
+	edaWdvAxzx9OUG0VgnRP0WuZPnapHJb9TIGjMBvqTZaP5nj9ELN6recRHVk8l92IhvoGf9Tv4yL
+	mD7HOjMWr8+3GG0nPwP87KuB9ZsoxAahD8Q==
+X-Received: from pgha32-n2.prod.google.com ([2002:a05:6a02:8720:20b0:ce4:2d4:947f])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:48:b0:3b9:be4b:9850 with SMTP id 98e67ed59e1d1-3bbbb43f497mr22390787a91.14.1798744740124;
+ Thu, 31 Dec 2026 11:19:00 -0800 (PST)
+Date: Thu, 31 Dec 2026 19:18:58 +0000
+In-Reply-To: <20261231191856.396318-4-rathodpriyank@google.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -69,183 +77,213 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215194938.27061-1-amachhiw@linux.ibm.com>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Mime-Version: 1.0
+References: <20261231191856.396318-4-rathodpriyank@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261231191856.396318-5-rathodpriyank@google.com>
+Subject: [PATCH 1/2] PCI/AER: Serialize AER register updates with saved state
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, 
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, Dan Williams <djbw@kernel.org>, 
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Terry Bowman <terry.bowman@amd.com>, Robert Richter <rrichter@amd.com>, 
+	Sourabh Jain <sourabhjain@linux.ibm.com>, "Oliver O'Halloran" <oohall@gmail.com>, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Le Wed, Dec 16, 2026 at 01:19:38AM +0530, Amit Machhiwal a écrit :
-> tmigr_init() computes the number of hierarchy levels once, at early
-> boot, from the number of possible CPUs and possible nodes.  It assumes
-> that CPUs are spread evenly across nodes: the node-local levels (cpulvl)
-> are sized for DIV_ROUND_UP(ncpus, nnodes) CPUs per node, and the levels
-> that connect the nodes (nodelvl) are sized from nnodes alone.
-> 
-> Groups below tmigr_crossnode_level are never shared between NUMA nodes,
-> so each node rounds up on its own and may leave a partially filled group
-> behind at every node-local level.  When nodes have different sizes, the
-> number of groups at the last node-local level can exceed what a single
-> crossnode group (TMIGR_CHILDREN_PER_GROUP children) can take, although
-> nnodes alone suggests that one level above is enough.
-> 
-> This was seen on a ppc64le KVM guest with 512 possible CPUs, 64 CPUs
-> online at boot and 8 NUMA nodes of very different sizes, when the guest
-> is grown to 512 CPUs with CPU hot-add.  The same topology fails the same
-> way on x86_64 (QEMU Q35, ACPI CPU hot-add), so this is not specific to
-> the architecture or the hotplug driver:
-> 
->   node:  0  1  2  3    4    5   6    7
->   CPUs:  8  8  8  8  169  101  99  111
-> 
->   cpus_per_node = 64 -> cpulvl = 2, nodelvl = 1, 3 levels, crossnode = 2
-> 
-> but the topology needs 66 groups at level 0, 13 at level 1, 2 at level 2
-> and one root at level 3, which does not exist.  The single crossnode
-> group at level 2 takes 8 level-1 groups: one each for nodes 0-3, three
-> for node 4 and one for node 5.  CPU 265 is the 65th CPU of node 5, needs
-> a 9th level-1 group, and the setup runs out of levels in
-> tmigr_setup_groups():
-> 
->   WARNING: kernel/time/timer_migration.c:1850 at tmigr_setup_groups+0x6d0/0x820
->   Workqueue: pseries hotplug workqueue pseries_hp_work_fn
->    tmigr_setup_groups+0x1a0/0x820
->    tmigr_add_cpu+0xec/0x4f0
->    tmigr_cpu_prepare+0x8c/0xd0
->    cpuhp_invoke_callback+0x1e0/0xa00
->    ...
->    dlpar_online_cpu+0x210/0x290
->    dlpar_cpu_add+0x218/0x660
->   pseries-hotplug-cpu: Failed to online cpu PowerPC,POWER11, rc: -22,
->   drc index: 10000109
-> 
-> The WARN_ON_ONCE(i >= tmigr_hierarchy_levels) fires and the function
-> returns -EINVAL from the CPUHP_TMIGR_PREPARE callback.  The CPU hotplug
-> operation fails, and so does every following CPU (265 to 511 here), so
-> the guest stays at 265 CPUs instead of the requested 512.  Kernels
-> without this check (added by commit 6c181b5667ee ("timers/migration:
-> Convert "while" loops to use "for"")) do not fail the CPU hotplug
-> operation: the hierarchy ends up with a second parentless top level
-> group.  Depending on the version this is reported by the single root
-> assertion added by commit 868c9037df62 ("timers/migration: Fix
-> off-by-one root mis-connection") and by a follow-up WARN in
-> __walk_groups(), as observed with a RHEL 10.2 guest, or not at all.
-> 
-> Fix this by sizing the crossnode levels from a bound on the number of
-> groups at the last node-local level instead of from nnodes.  Per-node
-> CPU counts are not available at this point, because CPUs that are
-> possible but not yet present have no meaningful node, so the bound can
-> only use ncpus and nnodes: ncpus divided by the number of CPUs a group
-> at that level can hold, rounded up, plus one partially filled group for
-> every node but one.
-> 
-> For the topology above this gives 4 levels (cpulvl = 2, nodelvl = 2).
-> For evenly distributed systems the tree built at runtime is unchanged,
-> because tmigr_setup_groups() stops at the first level with a single
-> group.  At most one level is added, which costs one more entry in
-> hier->level_list[] and in the temporary stack array.
-> 
-> The bound is conservative and not tight: it may allocate one level more
-> than strictly needed for some layouts.
-> 
-> Tested on KVM guests with the topology above, 64 CPUs at boot and
-> hot-add to 512 CPUs:
-> 
->   ppc64le (v7.4-rc7)
->     without this patch: "Timer migration: 3 hierarchy levels", WARN at
->                         CPU 265 as above, nproc stops at 265
->     with this patch:    "Timer migration: 4 hierarchy levels; 8 children
->                         per group; 2 crossnode level", all 512 CPUs come
->                         online, no warning in the kernel log
-> 
->   x86_64, QEMU Q35 (v7.4-rc7)
->     without this patch: 3 hierarchy levels, same WARN at line 1850 from
->                         online_store(), nproc stops at 288 (nodes 0-7
->                         have 8/8/8/8/128/64/64/0 CPUs online)
->     with this patch:    4 hierarchy levels, all 512 CPUs come online,
->                         no warning in the kernel log
-> 
-> Fixes: 7ee988770326 ("timers: Implement the hierarchical pull model")
-> Cc: stable@vger.kernel.org
-> Reported-by: Anushree Mathur <anushree.mathur@linux.ibm.com>
-> Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
-> ---
->  kernel/time/timer_migration.c | 18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/kernel/time/timer_migration.c b/kernel/time/timer_migration.c
-> index f920e73fff51..d3903a7ecd1b 100644
-> --- a/kernel/time/timer_migration.c
-> +++ b/kernel/time/timer_migration.c
-> @@ -2109,7 +2109,7 @@ static int tmigr_cpu_prepare(unsigned int cpu)
->  
->  static int __init tmigr_init(void)
->  {
-> -	unsigned int cpulvl, nodelvl, cpus_per_node;
-> +	unsigned int cpulvl, nodelvl, cpus_per_node, ngroups;
->  	unsigned int nnodes = num_possible_nodes();
->  	unsigned int ncpus = num_possible_cpus();
->  	int ret = -ENOMEM;
-> @@ -2141,8 +2141,20 @@ static int __init tmigr_init(void)
->  	cpulvl = DIV_ROUND_UP(order_base_2(cpus_per_node),
->  			      ilog2(TMIGR_CHILDREN_PER_GROUP));
->  
-> -	/* Calculate the extra levels to connect all nodes */
-> -	nodelvl = DIV_ROUND_UP(order_base_2(nnodes),
-> +	/*
-> +	 * Groups below the crossnode level are never shared between NUMA
-> +	 * nodes, so every node may leave one partially filled group behind at
-> +	 * the last node-local level. When the CPUs are not spread evenly, a
-> +	 * node can also need more groups than a single crossnode group can
-> +	 * take as children. Bound the number of groups at the last node-local
-> +	 * level and calculate the extra levels needed to connect them.
-> +	 */
-> +	ngroups = DIV_ROUND_UP(ncpus, 1U << (ilog2(TMIGR_CHILDREN_PER_GROUP) * cpulvl));
-> +	if (cpulvl)
-> +		ngroups += nnodes - 1;
-> +
-> +	/* Calculate the extra levels to connect all groups */
-> +	nodelvl = DIV_ROUND_UP(order_base_2(ngroups),
->  			       ilog2(TMIGR_CHILDREN_PER_GROUP));
+pci_save_aer_state() and pci_restore_aer_state() access the AER registers
+and the saved AER capability state without serialization, and
+pci_store_saved_state() and pci_load_saved_state() copy the saved AER
+state with a plain memcpy().  Upcoming runtime updates of AER registers
+need to keep the hardware and the saved state consistent.
 
-I'm not sure I understand everything. But if the problem is that CPUs
-can be distributed randomly to nodes, we can meet the following scenario:
+Add a spinlock to struct aer_info and hold it while saving or restoring
+the AER registers and while copying the saved AER state.  Take it with
+spin_lock_irqsave() because pci_restore_state() may run in softirq
+context.
 
-ncpus: 16 nnodes: 2
-node 0: 0-8 (that's 9 CPUs so this needs two CPU levels)
-node 1: 9:15 (that's 7 CPUs so this needs only one CPU level)
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+ drivers/pci/pci.c      | 13 ++++++++++--
+ drivers/pci/pci.h      |  6 ++++++
+ drivers/pci/pcie/aer.c | 48 +++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 64 insertions(+), 3 deletions(-)
 
-And yet the result I get with your computation is:
-
-ncpus: 16 nnodes: 2
-cpus_per_node: 8
-order_base_2(cpus_per_node): 3
-ilog2(TMIGR_CHILDREN_PER_GROUP): 3
-cpulvl: 1
-ngroups: 16 / 8 = 2
-ngroups += 2 - 1: 3
-nodelvl = 1
-
-Did I get something wrong on the way? Anyway node 0 would need
-two CPU levels.
-
-What kind of assumption can we make wrt. nodes and the minimal
-number of CPUs? Is it possible to have nodes with a single CPUs?
-Or even zero CPU? Or at least 2 CPUs?
-
-Let's say that number is X. As in: nodes must have at least X CPUs.
-Then we must prepare each node so that it can host at most
-nr_possible_cpus() - (X * (nr_possible_nodes() - 1))
-
-Careful though, I'm terrible at maths...
-
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index ab4d40500bf9..bb5b10d30dc8 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -2086,7 +2086,12 @@ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev)
+ 	cap = state->cap;
+ 	hlist_for_each_entry(tmp, &dev->saved_cap_space, next) {
+ 		size_t len = sizeof(struct pci_cap_saved_data) + tmp->cap.size;
+-		memcpy(cap, &tmp->cap, len);
++
++		if (IS_ENABLED(CONFIG_PCIEAER) && tmp->cap.cap_extended &&
++		    tmp->cap.cap_nr == PCI_EXT_CAP_ID_ERR)
++			pci_aer_store_saved_state(dev, cap, &tmp->cap);
++		else
++			memcpy(cap, &tmp->cap, len);
+ 		cap = (struct pci_cap_saved_data *)((u8 *)cap + len);
+ 	}
+ 	/* Empty cap_save terminates list */
+@@ -2121,7 +2126,11 @@ int pci_load_saved_state(struct pci_dev *dev,
+ 		if (!tmp || tmp->cap.size != cap->size)
+ 			return -EINVAL;
+ 
+-		memcpy(tmp->cap.data, cap->data, tmp->cap.size);
++		if (IS_ENABLED(CONFIG_PCIEAER) && cap->cap_extended &&
++		    cap->cap_nr == PCI_EXT_CAP_ID_ERR)
++			pci_aer_load_saved_state(dev, &tmp->cap, cap);
++		else
++			memcpy(tmp->cap.data, cap->data, tmp->cap.size);
+ 		cap = (struct pci_cap_saved_data *)((u8 *)cap +
+ 		       sizeof(struct pci_cap_saved_data) + cap->size);
+ 	}
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 339ecad8c191..704af574e896 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -1432,6 +1432,12 @@ static inline void of_pci_make_host_bridge_node(struct pci_host_bridge *bridge)
+ static inline void of_pci_remove_host_bridge_node(struct pci_host_bridge *bridge) { }
+ #endif
+ 
++void pci_aer_store_saved_state(struct pci_dev *dev,
++			       struct pci_cap_saved_data *dst,
++			       const struct pci_cap_saved_data *src);
++void pci_aer_load_saved_state(struct pci_dev *dev,
++			      struct pci_cap_saved_data *dst,
++			      const struct pci_cap_saved_data *src);
+ #ifdef CONFIG_PCIEAER
+ void pci_no_aer(void);
+ void pci_aer_init(struct pci_dev *dev);
+diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+index b657055772f9..bf47d01307f0 100644
+--- a/drivers/pci/pcie/aer.c
++++ b/drivers/pci/pcie/aer.c
+@@ -30,6 +30,7 @@
+ #include <linux/kfifo.h>
+ #include <linux/ratelimit.h>
+ #include <linux/slab.h>
++#include <linux/spinlock.h>
+ #include <linux/vmcore_info.h>
+ #include <acpi/apei.h>
+ #include <acpi/ghes.h>
+@@ -56,7 +57,11 @@ struct aer_rpc {
+ 	DECLARE_KFIFO(aer_fifo, struct aer_err_source, AER_ERROR_SOURCES_MAX);
+ };
+ 
+-/* AER info for the device */
++/*
++ * AER info for the device.  pci_aer_init() allocates it before setting
++ * dev->aer_cap, and it is only freed when the pci_dev is released, so it is
++ * always valid when dev->aer_cap is set.
++ */
+ struct aer_info {
+ 
+ 	/*
+@@ -94,6 +99,13 @@ struct aer_info {
+ 	/* Ratelimits for errors */
+ 	struct ratelimit_state correctable_ratelimit;
+ 	struct ratelimit_state nonfatal_ratelimit;
++
++	/*
++	 * Serializes AER register RMWs with the saved AER capability state.
++	 * pci_restore_state() may run in softirq context, so use
++	 * spin_lock_irqsave().  Lock order: pci_cfg_access_lock -> lock.
++	 */
++	spinlock_t lock;
+ };
+ 
+ #define AER_ANFE			(PCI_ERR_UNC_UNX_COMP |		\
+@@ -359,6 +371,7 @@ void pci_save_aer_state(struct pci_dev *dev)
+ {
+ 	int aer = dev->aer_cap;
+ 	struct pci_cap_saved_state *save_state;
++	unsigned long flags;
+ 	u32 *cap;
+ 
+ 	if (!aer)
+@@ -369,18 +382,21 @@ void pci_save_aer_state(struct pci_dev *dev)
+ 		return;
+ 
+ 	cap = &save_state->cap.data[0];
++	spin_lock_irqsave(&dev->aer_info->lock, flags);
+ 	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, cap++);
+ 	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, cap++);
+ 	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, cap++);
+ 	pci_read_config_dword(dev, aer + PCI_ERR_CAP, cap++);
+ 	if (pcie_cap_has_rtctl(dev))
+ 		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, cap++);
++	spin_unlock_irqrestore(&dev->aer_info->lock, flags);
+ }
+ 
+ void pci_restore_aer_state(struct pci_dev *dev)
+ {
+ 	int aer = dev->aer_cap;
+ 	struct pci_cap_saved_state *save_state;
++	unsigned long flags;
+ 	u32 *cap;
+ 
+ 	if (!aer)
+@@ -391,12 +407,41 @@ void pci_restore_aer_state(struct pci_dev *dev)
+ 		return;
+ 
+ 	cap = &save_state->cap.data[0];
++	spin_lock_irqsave(&dev->aer_info->lock, flags);
+ 	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, *cap++);
+ 	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, *cap++);
+ 	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, *cap++);
+ 	pci_write_config_dword(dev, aer + PCI_ERR_CAP, *cap++);
+ 	if (pcie_cap_has_rtctl(dev))
+ 		pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, *cap++);
++	spin_unlock_irqrestore(&dev->aer_info->lock, flags);
++}
++
++/*
++ * The AER saved-state buffer is only allocated by pci_aer_init() after
++ * dev->aer_info, so dev->aer_info is valid here.
++ */
++void pci_aer_store_saved_state(struct pci_dev *dev,
++			       struct pci_cap_saved_data *dst,
++			       const struct pci_cap_saved_data *src)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&dev->aer_info->lock, flags);
++	memcpy(dst, src, sizeof(*src) + src->size);
++	spin_unlock_irqrestore(&dev->aer_info->lock, flags);
++}
++
++void pci_aer_load_saved_state(struct pci_dev *dev,
++			      struct pci_cap_saved_data *dst,
++			      const struct pci_cap_saved_data *src)
++{
++	struct aer_info *info = dev->aer_info;
++	unsigned long flags;
++
++	spin_lock_irqsave(&info->lock, flags);
++	memcpy(dst->data, src->data, dst->size);
++	spin_unlock_irqrestore(&info->lock, flags);
+ }
+ 
+ void pci_aer_init(struct pci_dev *dev)
+@@ -410,6 +455,7 @@ void pci_aer_init(struct pci_dev *dev)
+ 	if (!dev->aer_info)
+ 		return;
+ 
++	spin_lock_init(&dev->aer_info->lock);
+ 	ratelimit_state_init(&dev->aer_info->correctable_ratelimit,
+ 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
+ 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
 -- 
-Frederic Weisbecker
-SUSE Labs
+2.98.0.rc2.307.g244b56dba8-goog
+
 
