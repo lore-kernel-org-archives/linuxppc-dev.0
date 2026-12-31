@@ -1,63 +1,66 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086B3606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Wed, 30 Dec 2026 21:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A81606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Thu, 31 Dec 2026 00:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6EsxLom
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PacP/6U7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k02c05VsQz2yMK;
-	Thu, 31 Dec 2026 08:03:28 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798664608;
-	cv=none; b=Jg1Ud454lNSHwdQQyQFhSG0Z939/EfliW0XnZdbh+onlQS5IrOIZcUlhOKgBtFcZGZ52babCs5VnKv5UWwaXjxzLX7OzGmmJ+tknnJmsgHHmDc09L5HVYDOJboQn1T1fm9/R2yLP/i91bk4lSwdRJMgft+ZMRWZVWjDVHOVlMkxL+eduav+VDbLJyifIl9QjjqT2IkhF/TGVenQ3fV+Hd6pYkjY81x/6XLHsQDbtaXfew3BlLmkhTEgFGa7cCvgKEu3d/fjBQEYwNTHLOaDyGTK0v7QTSfOk3GFiB04E+bjLTURmIQNfFj6cPvOAliHh4IELs2bmZyxqSDUv9PS1Nw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k06hg6rMfz2ySm;
+	Thu, 31 Dec 2026 11:07:47 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798675667;
+	cv=none; b=TYkSoWl0kw36SnklZ7p6TAI1qzNazbfplYDYF9NObyV+NJOqyeYM+w2t6U/lH2c1e3k91DTlmoOgcgCkIqwPOwP3HQVvqALrMZBGtSCU1DU+ArdaBXDWgHOX39zKbyHNqvCYE1Dw2qL6JUPZ3H1ulUwzuuk5cRgoiE8RPnbLkOj+m7pB/n8SnO1MEOaR4RQXibkas735X5z0MOdv1SPuWI9o+wou3md80/YBGC6ehUCtqpZ2H/LqgniFxAJGGAaxjEXCToWoJ54/6mmxWnKkSXZ+d7U7M3XwrsWSgADQOKCFhGZxn7aSRG81lv8zNqfQJfORZNUd+Br2MPkrfxorOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798664608; c=relaxed/relaxed;
-	bh=t6bmm1dRQZRh/UsIq5Hy6Em3OfZ7maL7x523DD2kYQo=;
+	t=1798675667; c=relaxed/relaxed;
+	bh=JrUOK+q1qZHtjKT//dvnUM++mlqbjtBSWxa0OIPCpfs=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=UrdMMujj3OGhVQ/JmeiTUQ7JhMXHOMwtcgDpU0bHtr0QMS+gMED2ONBeLjEqaoKovPg1ydsWHugG8O8anAn3e8WVZBSJocVTPjMs+R5Tf9OS3Fw7sXxXaf3AMOhXPmGKND63irfk+djdSIbHVwtt5E+MxNqGVrNJt+UYF58D8szgC5MkbvE1a4Gd9uiScbaGlAr/DwccS5estApJlkZiKREajgop3ym3X7w0JXMz5zCqYWx/+BLMOFdUHyadfHLskP48HfEFLUzI1CPDhYCJffq73kERelb51Sw+raG3IsTMKTewYh+UnVLuCoX+vAvT2q7y/9lewUjq2jFzWAXbkA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6EsxLom; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 Content-Type:Content-Disposition:In-Reply-To; b=YofHQOc7MSn9zsoP5fYPyLSP1evapbYVE14TpdPfthrYlNMONDpWt5KFUMnPhj883+D9pSoDQPx59frJ5TcgrNGjCc8H84PC823HslpEJvs95baXHmQQXihO83hgDMFLwA+G3kje468eDehOQjADP4qMd1Dh4WtZBkBYFo1OTx4+xNDrRAiHVqLbkbWc3SzYT9d6aikXOMwsG46W8GGr+bZqprpOPtlzq+W1eVsBbLh6K9eKX5ESGYQYBrEpXsiwh8iz0O9Ek+kHkCtsbolyDhuPmU8BNztqtYrTaeZg/V3wRsYc9kbQRUjUfmwkD/Fv9F73WeVjMA55dpmKMjLsnA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PacP/6U7; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6EsxLom;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PacP/6U7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=ebiggers@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k02c01ZCJz2y2T
-	for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 08:03:28 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k06hg083Vz2ySb
+	for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 11:07:46 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7D4F060603;
-	Wed, 30 Dec 2026 21:03:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51BF1F000DB;
-	Wed, 30 Dec 2026 21:03:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EDA2260087;
+	Thu, 31 Dec 2026 00:07:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7C31F000DA;
+	Thu, 31 Dec 2026 00:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798664605;
-	bh=t6bmm1dRQZRh/UsIq5Hy6Em3OfZ7maL7x523DD2kYQo=;
+	s=k20260515; t=1798675662;
+	bh=JrUOK+q1qZHtjKT//dvnUM++mlqbjtBSWxa0OIPCpfs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J6EsxLomJvCcGrZxUouWC1dZb3wcwi85n6A8oat1gETSXEYfEt1hSvdyl/5ogFj7e
-	 a9uHpdlMj3rjSHjhnY4kNGOCBojYOILFSVvyrF0esmyKH5Q2IE86FLNlPRvE9POth7
-	 vLpqWzz2QSTNnGoJpc1jKGZslX/arfyiBAhbdrLyHWhlbjxiwH2DbYb8SoGMyom3dF
-	 NoYRpmh/OSG54bC/tYO+8dESuwV/3wRKMM/F3/7I2FirMUgjzkDdBy2ro88n144JNH
-	 1aXL/T5BJFrRvbTyEmWAO4TxtgnqMFJrEYeO6p1VAWva6cJDgBsqI3wGWaoca31nCt
-	 EHEfNZ4c4kaeg==
-Date: Wed, 30 Dec 2026 13:03:23 -0800
+	b=PacP/6U7ec0LnKnaXSGrxFDNmsZGR9JfxfySAEn4l6Nu0Jn5M2Kxib4o7Z4tWTtzE
+	 icVSLmHR+4EgihfDaaEm+QWw6Trr6HvJQo+XP/luBdcYRH3Op8arbGYgdizV/98otC
+	 eSAJ5hqLpTe8hNPk8EO6FLjYYLBlQQ64O+w6QbksePZ5lkPEiVb71YRBTxSl9Jha91
+	 9zX254WGWShaBnIbkShWChVdUuCvEp0D4o7QjufQZWnTn6jCZoLunQY5Tey36v8Dq0
+	 uumy6bAuXW9LOKW0Bc7MXV0VTx0d6Z3bUDwyZb31MNfa/FnS7PWVONDNVPYkkmZT0w
+	 KXpcjX8QyLY1A==
+Date: Wed, 30 Dec 2026 16:07:40 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>, Josef Bacik <josef@bacik.io>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH net] net: kunit: align build_skb() sizes in
- gso_test_func()
-Message-ID: <20261230210323.GC2538@quark>
-References: <20261224030047.407161-1-ebiggers@kernel.org>
- <20261230125648.50cbca03@kernel.org>
+To: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
+	Breno Leitao <leitao@debian.org>, Nayna Jain <nayna@linux.ibm.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>
+Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into
+ lib/crypto/
+Message-ID: <20261231000740.GA139478@quark>
+References: <20261228222145.1157409-1-ebiggers@kernel.org>
+ <20261229203230.21820-1-laveeshb@laveeshbansal.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -73,7 +76,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230125648.50cbca03@kernel.org>
+In-Reply-To: <20261229203230.21820-1-laveeshb@laveeshbansal.com>
 X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
@@ -81,20 +84,35 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026 at 12:56:48PM -0800, Jakub Kicinski wrote:
-> On Wed, 23 Dec 2026 19:00:47 -0800 Eric Biggers wrote:
-> > gso_test_func() passes misaligned frag_size values to build_skb(), which
-> > places the skb_shared_info at a misaligned address.  This causes a crash
-> > in frag_list_non_uniform_sg on ppc64le due to a misaligned access fault
-> > when executing atomic_inc(&skb_shinfo(skb)->dataref).
-> 
-> No longer applies, please rebase on latest net/main & resend
+On Tue, Dec 29, 2026 at 12:32:30PM -0800, Laveesh Bansal wrote:
+> On dm-crypt with the workqueues off XTS was no slower. ESSIV reads with
+> 512 byte sectors were 6% to 7% slower.
 
-Looks like someone else fixed it first:
+If it matters enough, we could add a template-free implementation of
+essiv(cbc(aes),sha256) to crypto/aes.c.
 
-commit dcf01c1acc95f3f9bdb8b6f951cc35aaa28b94db
-Author: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Date:   Tue Dec 22 03:04:40 2026 +0000
+But IMO we should not nitpick the performance of obsolete stuff like
+this.  ESSIV is obsolete, as are 512-byte sectors.  What matters is
+AES-XTS with 4096-byte sectors.
 
-    net: net_test: fix skb_shared_info alignment in gso_test_func()
+> I checked sashiko's Kconfig point on patch 15 and it holds. I ran
+> olddefconfig on a minimal config with DM_CRYPT and
+> CRYPTO_AES_ARM64_CE_BLK and got neither CRYPTO_AES nor CRYPTO_XTS. I saw
+> no such problem with a config based on the arm64 defconfig.
+
+kconfig backwards compatibility is not guaranteed, and transitional
+symbols are cruft that have to be cleaned up later.
+
+A lot of algorithms have already been migrated in previous releases
+without transitional symbols, with no complaints.
+
+I just recently added one for the x86_64 AES-XTS case, since that's the
+most likely to affect end users.  That makes LLMs think they need to be
+there in every case.
+
+I would suggest it's worth it in other cases only if a human (such as
+one of the arch maintainers) actually asks for them.  Note that this
+series already takes care to update most of the defconfigs.
+
+- Eric
 
