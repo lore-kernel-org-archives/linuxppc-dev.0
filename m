@@ -2,81 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2656F606A69C
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  1 Jan 2027 13:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC45F606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  1 Jan 2027 13:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K8IDArhM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k147n3Szyz30gY;
-	Sat, 02 Jan 2027 00:16:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798809365;
-	cv=none; b=P/fpcdY2V7WFKXb6atQVU5y9jO3nPUOOJlNabWCf0tZQ6DqBAVs8PYNCXp+Fgz9bXLq3m3cBW/iSqcqgXkzZsWXW0P3bi6ZrrBdGcRjo6ouBpUCv5jG6i72G3SYB37NSMjHSk/OzC44ht2TuXkG0JCJOuNlS+NWgtUccEOA7/P/PbV0uwmP2HpCx/B71VW9rnMgXyLszR2CXFupo7ULdZO7TReXbzUfuRwziq399Btsof9L/QOov7qwIdJmTj+pi8S038i2UDV9BbqUoQ4QgvU6PaVYYK4AotXFRaljcoLoBVBhvpHEjtYQsPSpAZ8uuIpmNNqvJKme+BNfFwZL62A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k149d392zz30VM;
+	Sat, 02 Jan 2027 00:17:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798809461;
+	cv=none; b=WNDzqEpNXwEhESSn0dToksJ0+SHy1tJudyau2hFOW4hSGcx57zHpjNaGGCNAlsrnMFSOOzvLEKgcHq36kOZm7iPZ/JPdxZRCXs+1laWxGX8npjPQ1BySdIL9/yMWyNQszjZSdMJq6xpqgQyL9/ID+8YWkWK/qcytCcffYL8VU/9zLpmqSjPHEhdN1+vLXSJ+pL0Sa4faSBslFWVIH5bO5b5tQnHa6ZqOoJYGIKXLsu36VfibMluSWwRHfrEPpJIrjJ7qE+k6XYsIGvT+scxZkhcGLdjbLDU+lufndZxwc1Tdanzq+IpkitHIHXwwVluSDOiJ2YUnqr8Rs3SFf/fTqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798809365; c=relaxed/relaxed;
-	bh=VjOBbHWkSlJhBU9Cwmi1qI0FP9JzbK47uoJHfWMc7nE=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=h0HnRu9sgYI/c5+OhadMZ7RONxuVe46xqEsUtUK0K3v5VPIu6/9Vg8dkdRAGwsn51WOkVHDObhzmFJ6IylqQuqOfxcp9CDDSd5lkraR+SBwlKAvofPz36AhFkdNTWUJ56Yz5KPqVmodp8rtbDHJ/iFZSlhJ+j2jc5wD6cQDzWiTPWKeS7WfHecfP+dqGhLV/HDnHRFGqW7PUtX4wNLybuo32h/h13MyPhCzIcXS+m7nR5Wp8tKhqGfT1ezxW6BaEUPcmAM8hqXGo7ntDDrKqKIxjEoQE9ovnV06xQg2MxqpTEnwLmdS0DFTtWMJdnlH/Vr5CUF3fDENG7GEPJ8DhmA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K8IDArhM; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1798809461; c=relaxed/relaxed;
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=SNFTqp+nzkBFn7Wlm3JtvS/ZZIs0b55QHp6+vucRWP/GmRmx+vtr0WcT6PiQNVd0/zO1/qAO+ObgqmJPI++qIX1LXMtJ/DnmLucvb0yM5adzIMKc3obHsUjMU3DRJaVmcGJkBHTBO16vhDAiwyP4BwYnNsiCX27BihwHC9TO4WWGXNBYonUFc3nmsKrnozsl1of2Kgy922GtfsU8xIifdzB2SWRkFbiNC2nqEkLcnoKPTsjNIt/gVV+OJRZ5dzq1jeeKxBTf/YfJU6Er+LWlbG0F9uhspKwlW1lxtM1xbnM2sJU5ejrKnc5NrGSmIGaOUUbnActc+7B8dvNlNJuMwA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chenhuacai@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K8IDArhM;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chenhuacai@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k147m58Mjz30g6
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 02 Jan 2027 00:16:04 +1100 (AEDT)
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701B0wvw2377192;
-	Fri, 1 Jan 2027 13:15:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=VjOBbHWkSlJhBU9Cw
-	mi1qI0FP9JzbK47uoJHfWMc7nE=; b=K8IDArhMBgtbxp4699NwyUymeB1kZ7/m9
-	fZvjwTT7MetmXnB4bY0aZBvz4aQo7NRX+N5PrAb1HV/bG7Jbqjxaz794/dFiF5mP
-	+BeYEQ3aT9g1q+rOVhrEpWiTTR5H9A1zfZBgNUrM+Rc6NBAF8ooe8ipT+lafAAiK
-	ynLPvdWhw7yVzRNeJuZoaK7xlfj48ScE/XCczzmiEzNp4XdHNzQjR49yso+L2RZ5
-	kKq7/jz2TVjN3+Iwbuy7JQZV/ZiGi6zfe1bkNQhEx6neESyyZl8rMX2u4JZXB8oe
-	rxXrp8ioV/yEMpg+RJnFFm/WqJabhW1sz1Rxx4EbNWd62aYMGZuJg==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ed06f-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 13:15:53 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 701AnHt53175629;
-	Fri, 1 Jan 2027 13:15:52 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jx7g9ruwm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 13:15:52 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 701DFpS552298174
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 13:15:52 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9ACB85808F;
-	Fri,  1 Jan 2027 13:15:51 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AA48958086;
-	Fri,  1 Jan 2027 13:15:46 +0000 (GMT)
-Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.damusercontent.com (unknown [9.39.27.61])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  1 Jan 2027 13:15:46 +0000 (GMT)
-From: Gautam Menghani <gautam@linux.ibm.com>
-To: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-        chleroy@kernel.org, ritesh.list@gmail.com, atrajeev@linux.ibm.com,
-        amachhiw@linux.ibm.com, sshegde@linux.ibm.com
-Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v4 4/4] KVM: PPC: Book3S HV: Refcount VPA L2 latency counter enablement
-Date: Fri,  1 Jan 2027 18:45:02 +0530
-Message-ID: <20270101131508.215467-5-gautam@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20270101131508.215467-1-gautam@linux.ibm.com>
-References: <20270101131508.215467-1-gautam@linux.ibm.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k149b6bTQz2ySN
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 02 Jan 2027 00:17:39 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 268264446A
+	for <linuxppc-dev@lists.ozlabs.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1A71F000D8
+	for <linuxppc-dev@lists.ozlabs.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798809457;
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HBNQj2V+PEegrJad9eEh2k2k93knkhrj0dI55iiXUIc7EY9WyZVIMeIU+TKLiNmPz
+	 daxOakXv8eEIhdvFtOeoDKsBg9H6T+CU22NCC6GnersQwqX7wglFDXijpIv6n181EQ
+	 5U9tSxg8FPoEHQUvOlqga5WQ6MYvo/vbqtjAPtjHXZ4v6DE3q17IpX6Hg/+9m08BdZ
+	 VAa2sTzk9UoGi8/M/ZDIZm25KhGejHcU2q2qouZhbFIU/953zBSLBuKRNhd+HnjAmi
+	 qBU6ZaqByxWVKZyOvpe52WcwxZ83tKCmfvwaccX0YFYx+Bkgg9aUr2KgCF1N4J/asl
+	 qWpvdjlC89cdA==
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c59f95a796eso1062434066b.1
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 01 Jan 2027 05:17:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG8Pj7t+VN32GXpz+vLaOyhpJgwwLq9ZAt91FuYamUp8indfgow9nFXIhUn+jw4FeP6Md6c9s0vdUUw1oM=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFb5y01ZCEIdb13FdMI9P1ussI7jnY0LcR/HeJJFYFu17+0cyic
+	xk2vm2QTfUxZ6qyR9BZybd+6H3mFAnB/nkm6iVtLFw7KPCp4R2i81G1F+9ffuV3i9aZp6vixXSE
+	Lttg0vn7RaMLI4gjTHVf77YjGyojXlnc=
+X-Received: by 2002:a17:907:948e:b0:c56:8583:6322 with SMTP id
+ a640c23a62f3a-c59ea943240mr2040215466b.39.1798809454933; Fri, 01 Jan 2027
+ 05:17:34 -0800 (PST)
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -90,111 +66,298 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfX59TzN2Sa2qEb
- r4EZwYkeY7mKx/6vwQyBw6g2WbXiTx2oW2YtZAxIH2MgaeADHX2R0VIvoCcKV6WF/t/5rfdz01s
- B5eQ1tL3XjJNr8GdWPWZfaM4FGz7PQc=
-X-Proofpoint-ORIG-GUID: u8tdW5XWK6J0auLE8QfsJs0n58f5ERVp
-X-Proofpoint-GUID: mbERhidv_jMxRaiwqsS81oH75JdF5ykH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfXw9nWj1TOhm+W
- gH9NqPQxYDO1gRcfqCXv8wzsPlHWFL/YgNLox2WLpFsQQjPhxN7aWQW/jICR5pU0pjF8VUqVV9P
- DOaPBtE0xgIc1IOMDq515gbZhPBIJApTUtQeX2cJHIoc7PyK/NoW/TcJK8GDAhjcXqfZYbeSDLP
- 0h/D7pykZrzMdxBPSYJikWbOb5IotrQZD8ucoNqSBJF4DZmWCarDVqWi7b3lcu/OAfvEZdW5V+7
- xZR68CsvwE8bp5nfhkAmNGQ8/rEbFF2gy3g8YGAU+SjWlr3DZRx3cU46Tzw7wdD9iQCHGvnTkRI
- IU7my+/FYYYe17cKCjgE193dqO1he/jiPDnbYytdCZdqnr+mNZ1hXmDhmhSQgobSlcnB86CZZTC
- FVQG4A6pcDJyMTOIvrkQ7NyZz3hkEN9ZgEU0rRiJQnOhEzvrHX3rSoQt0hly8LfieUEAwbcvjn0
- N8QTocmxUu6vyHq4cIg==
-X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b37a70a cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=f4v6RthTjv56RzkSuCIA:9 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010051
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-5-ruanjinjie@huawei.com> <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+In-Reply-To: <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 1 Jan 2027 21:17:23 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+X-Gm-Features: Aa3M54r9HMWYpZgINnHnj9Hh1gBdjnP0qT9Sm0PBh9Qpet_u1Mt261tIUySPD6E
+Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+Subject: Re: [PATCH v9 04/11] LoongArch: kexec_file: Load the other segments
+ with common helpers
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, 
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org, 
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev, 
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, 
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com, blum@kernel.org, 
+	hbathini@linux.ibm.com, qirui.001@bytedance.com, hui.wang@canonical.com, 
+	sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
+	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, 
+	ardb@kernel.org, arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, 
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com, 
+	shradhagupta@linux.microsoft.com, thuth@redhat.com, ebiggers@kernel.org, 
+	me@linux.beauty, mclapinski@google.com, graf@amazon.com, 
+	tangyouling@kylinos.cn, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, kexec@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kvmppc_vcpu_stats tracepoint and the vpa-pmu driver can independently
-enable and disable the VPA L2 latency counters via
-kvmhv_set_l2_counters_status(). Currently, any caller disabling the
-counters unconditionally clears lppaca->l2_counters_enable, prematurely
-stopping counter accumulation for other active users.
+Hi, Jinjie,
 
-Maintain a per-CPU reference count protected by a per-CPU raw spinlock,
-and only toggle lppaca_of(cpu).l2_counters_enable between 0 and 1 on
-0 <-> 1 transitions. Using a per-CPU lock avoids cross-CPU contention on
-task context switches, and keeping the refcount in kernel memory avoids
-u8 overflow when more than 255 users enable the counters concurrently.
+Just some bikesheedings.
 
-Fixes: 176cda0619b6 ("powerpc/perf: Add perf interface to expose vpa counters")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
----
- arch/powerpc/kvm/book3s_hv.c | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+On Mon, Dec 14, 2026 at 4:02=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
+ wrote:
+>
+>
+>
+> =E5=9C=A8 2026/11/27 18:09, Jinjie Ruan =E5=86=99=E9=81=93:
+> > Use the common segment helpers to load the elf core header and the init=
+rd
+> > instead of open coding them. The initrd and the command line come from
+> > the image.
+> >
+> > Cc: Huacai Chen <chenhuacai@kernel.org>
+> > Cc: Andrew Morton <akpm@linux-foundation.org>
+> > Cc: Baoquan He <baoquan.he@linux.dev>
+> > Cc: Mike Rapoport <rppt@kernel.org>
+> > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> > ---
+>
+> Hi Huacai, Xuerui,
+>
+> Do you agree with this rework? As Mike pointed out, your acked-by and
+> reviewed-by are very much needed.
+>
+> Thanks,
+> Jinjie
+>
+>
+> >  arch/loongarch/include/asm/kexec.h         |  3 +-
+> >  arch/loongarch/kernel/kexec_efi.c          |  3 +-
+> >  arch/loongarch/kernel/kexec_elf.c          |  3 +-
+> >  arch/loongarch/kernel/machine_kexec_file.c | 71 +++++++---------------
+> >  4 files changed, 25 insertions(+), 55 deletions(-)
+> >
+> > diff --git a/arch/loongarch/include/asm/kexec.h b/arch/loongarch/includ=
+e/asm/kexec.h
+> > index 6be136e9f0a0..b000e97c95f6 100644
+> > --- a/arch/loongarch/include/asm/kexec.h
+> > +++ b/arch/loongarch/include/asm/kexec.h
+> > @@ -51,8 +51,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage =
+*image);
+> >  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_=
+cleanup
+> >
+> >  extern int load_other_segments(struct kimage *image,
+> > -             unsigned long kernel_load_addr, unsigned long kernel_size=
+,
+> > -             char *initrd, unsigned long initrd_len, char *cmdline, un=
+signed long cmdline_len);
+> > +             unsigned long kernel_load_addr, unsigned long kernel_size=
+);
+> >  #endif
+> >
+> >  typedef void (*do_kexec_t)(unsigned long efi_boot,
+> > diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/=
+kexec_efi.c
+> > index 28a1d0420ba3..4824c47907ac 100644
+> > --- a/arch/loongarch/kernel/kexec_efi.c
+> > +++ b/arch/loongarch/kernel/kexec_efi.c
+> > @@ -77,8 +77,7 @@ static void *efi_kexec_load(struct kimage *image,
+> >               /* Try to load additional data */
+> >               kernel_segment =3D &image->segment[kernel_segment_number]=
+;
+> >               ret =3D load_other_segments(image, kernel_segment->mem,
+> > -                                       kernel_segment->memsz, initrd,
+> > -                                       initrd_len, cmdline, cmdline_le=
+n);
+> > +                                       kernel_segment->memsz);
+This can be put in one line because no 80 chars limit now.
 
-diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-index 42848ddefb56..fbda3434b3cd 100644
---- a/arch/powerpc/kvm/book3s_hv.c
-+++ b/arch/powerpc/kvm/book3s_hv.c
-@@ -4143,20 +4143,39 @@ static DEFINE_PER_CPU(u64, l1_to_l2_cs);
- static DEFINE_PER_CPU(u64, l2_to_l1_cs);
- static DEFINE_PER_CPU(u64, l2_runtime_agg);
- 
-+struct l2_counters_ctrl {
-+	raw_spinlock_t lock;
-+	unsigned int refcnt;
-+};
-+
-+static DEFINE_PER_CPU(struct l2_counters_ctrl, l2_counters_ctrl) = {
-+	.lock = __RAW_SPIN_LOCK_UNLOCKED(l2_counters_ctrl.lock),
-+};
-+
- int kvmhv_get_l2_counters_status(void)
- {
- 	return firmware_has_feature(FW_FEATURE_LPAR) &&
--		get_lppaca()->l2_counters_enable;
-+		READ_ONCE(get_lppaca()->l2_counters_enable);
- }
- 
- void kvmhv_set_l2_counters_status(int cpu, bool status)
- {
-+	struct l2_counters_ctrl *ctrl;
-+	unsigned long flags;
-+
- 	if (!firmware_has_feature(FW_FEATURE_LPAR))
- 		return;
--	if (status)
--		lppaca_of(cpu).l2_counters_enable = 1;
--	else
--		lppaca_of(cpu).l2_counters_enable = 0;
-+
-+	ctrl = per_cpu_ptr(&l2_counters_ctrl, cpu);
-+	raw_spin_lock_irqsave(&ctrl->lock, flags);
-+	if (status) {
-+		if (ctrl->refcnt++ == 0)
-+			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 1);
-+	} else {
-+		if (ctrl->refcnt > 0 && --ctrl->refcnt == 0)
-+			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 0);
-+	}
-+	raw_spin_unlock_irqrestore(&ctrl->lock, flags);
- }
- EXPORT_SYMBOL(kvmhv_set_l2_counters_status);
- 
--- 
-2.56.0
+> >               if (!ret)
+> >                       break;
+> >
+> > diff --git a/arch/loongarch/kernel/kexec_elf.c b/arch/loongarch/kernel/=
+kexec_elf.c
+> > index 1b6b64744c7f..6fda49de330f 100644
+> > --- a/arch/loongarch/kernel/kexec_elf.c
+> > +++ b/arch/loongarch/kernel/kexec_elf.c
+> > @@ -83,8 +83,7 @@ static void *elf_kexec_load(struct kimage *image,
+> >
+> >       /* Load additional data */
+> >       kernel_segment =3D &image->segment[kernel_segment_number];
+> > -     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz,
+> > -                               initrd, initrd_len, cmdline, cmdline_le=
+n);
+> > +     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz);
+> >       if (ret < 0)
+> >               goto out;
+> >
+> > diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarc=
+h/kernel/machine_kexec_file.c
+> > index f16d9ab14726..00940f20b45e 100644
+> > --- a/arch/loongarch/kernel/machine_kexec_file.c
+> > +++ b/arch/loongarch/kernel/machine_kexec_file.c
+> > @@ -115,19 +115,20 @@ static void cmdline_add_elfcorehdr(struct kimage =
+*image, unsigned long *cmdline_
+> >   * locations, this function will undo changes to the image and return =
+non zero.
+> >   */
+> >  int load_other_segments(struct kimage *image,
+> > -                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size,
+> > -                     char *initrd, unsigned long initrd_len, char *cmd=
+line, unsigned long cmdline_len)
+> > +                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size)
+> >  {
+> > -     int ret =3D 0;
+> > +     struct kexec_buf kbuf =3D {
+> > +             .image =3D image,
+> > +             /* Don't allocate anything below the kernel */
+> > +             .buf_min =3D kernel_load_addr + kernel_size,
+> > +             .buf_max =3D ULONG_MAX,
+> > +     };
+> >       unsigned long cmdline_tmplen =3D 0;
+> >       unsigned long initrd_load_addr =3D 0;
+> >       unsigned long orig_segments =3D image->nr_segments;
+> > +     char *cmdline =3D image->cmdline_buf;
+> >       char *modified_cmdline =3D NULL;
+> > -     struct kexec_buf kbuf =3D {};
+> > -
+> > -     kbuf.image =3D image;
+> > -     /* Don't allocate anything below the kernel */
+> > -     kbuf.buf_min =3D kernel_load_addr + kernel_size;
+> > +     int ret =3D 0;
+Just my own preference, I want to declare variables from simple to
+complex, so I want to keep ret at the beginning and kbuf at the end.
 
+I know there is a "reverse fir tree" style, but I don't like it ...
+
+> >
+> >       modified_cmdline =3D kzalloc(COMMAND_LINE_SIZE, GFP_KERNEL);
+> >       if (!modified_cmdline)
+> > @@ -140,79 +141,51 @@ int load_other_segments(struct kimage *image,
+> >  #ifdef CONFIG_CRASH_DUMP
+> >       /* Load elf core header */
+> >       if (image->type =3D=3D KEXEC_TYPE_CRASH) {
+> > -             void *headers;
+> > -             unsigned long headers_sz;
+> > -
+> > -             ret =3D crash_prepare_headers(true, &headers, &headers_sz=
+, NULL);
+> > -             if (ret < 0) {
+> > -                     pr_err("Preparing elf core header failed\n");
+> > +             ret =3D kexec_prepare_elf_core_header(image, true, NULL);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> >
+> > -             kbuf.buffer =3D headers;
+> > -             kbuf.bufsz =3D headers_sz;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D headers_sz;
+> >               kbuf.buf_align =3D SZ_64K; /* largest supported page size=
+ */
+> > -             kbuf.buf_max =3D ULONG_MAX;
+> >               kbuf.top_down =3D true;
+> > +             kbuf.memsz =3D image->elf_headers_sz;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0) {
+> > -                     vfree(headers);
+> > +             ret =3D kexec_add_elf_core_header(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> > -
+> > -             if (unlikely(image->elf_headers))
+> > -                     vfree(image->elf_headers);
+> > -
+> > -             image->elf_headers =3D headers;
+> > -             image->elf_load_addr =3D kbuf.mem;
+> > -             image->elf_headers_sz =3D headers_sz;
+> > -
+> > -             kexec_dprintk("Loaded elf core header at 0x%lx bufsz=3D0x=
+%lx memsz=3D0x%lx\n",
+> > -                           image->elf_load_addr, kbuf.bufsz, kbuf.mems=
+z);
+> >
+> >               /* Add the mem=3Dsize@start parameter to the command line=
+ */
+> >               cmdline_add_mem(&cmdline_tmplen, modified_cmdline);
+> >
+> >               /* Add the elfcorehdr=3Dsize@start parameter to the comma=
+nd line */
+> > -             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline, headers_sz);
+> > +             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline,
+> > +                                    image->elf_headers_sz);
+The same, this can be put in one line.
+
+
+Huacai
+
+> >       }
+> >  #endif
+> >
+> >       /* Load initrd */
+> > -     if (initrd) {
+> > -             kbuf.buffer =3D initrd;
+> > -             kbuf.bufsz =3D initrd_len;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D initrd_len;
+> > +     if (image->initrd_buf) {
+> >               kbuf.buf_align =3D 0;
+> >               /* within 1GB-aligned window of up to 32GB in size */
+> >               kbuf.buf_max =3D round_down(kernel_load_addr, SZ_1G) + (u=
+nsigned long)SZ_1G * 32;
+> >               kbuf.top_down =3D false;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0)
+> > +             ret =3D kexec_add_initrd(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> >               initrd_load_addr =3D kbuf.mem;
+> >
+> > -             kexec_dprintk("Loaded initrd at 0x%lx bufsz=3D0x%lx memsz=
+=3D0x%lx\n",
+> > -                           initrd_load_addr, kbuf.bufsz, kbuf.memsz);
+> > -
+> >               /* Add the initrd=3Dstart,size parameter to the command l=
+ine */
+> >               cmdline_add_initrd(image, &cmdline_tmplen, modified_cmdli=
+ne, initrd_load_addr);
+> >       }
+> >
+> > -     if (cmdline_len + cmdline_tmplen > COMMAND_LINE_SIZE) {
+> > +     if (image->cmdline_buf_len + cmdline_tmplen > COMMAND_LINE_SIZE) =
+{
+> >               pr_err("Appending command line exceeds COMMAND_LINE_SIZE\=
+n");
+> >               ret =3D -EINVAL;
+> >               goto out_err;
+> >       }
+> >
+> > -     memcpy(modified_cmdline + cmdline_tmplen, cmdline, cmdline_len);
+> > -     cmdline =3D modified_cmdline;
+> > -     image->arch.cmdline_ptr =3D (unsigned long)cmdline;
+> > +     memcpy(modified_cmdline + cmdline_tmplen, cmdline, image->cmdline=
+_buf_len);
+> > +     image->arch.cmdline_ptr =3D (unsigned long)modified_cmdline;
+> >
+> >       return 0;
+> >
+>
 
