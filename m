@@ -1,67 +1,73 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EFC606A685
-	for <linuxppc-dev@archiver.kernel.org>; Thu, 31 Dec 2026 19:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E47606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  1 Jan 2027 09:27:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEomJ6OX
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=k/SQdEby
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k0cF61RKgz3bcf;
-	Fri, 01 Jan 2027 06:19:06 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1046"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798744746;
-	cv=none; b=FqnvNaEu49DEILXXA4y1Rc5ommnLpyBLBIX9MYKIKsZteeF2J5HsLzUqK78PI6sDEAq8INlWUHjqjz/hvMxebZioeQYX602nx0JMolI+nqho8+1J+7WgaSnb7YraupJ7oBdN2rvzBAi8AzRAvijkbuOEt08mhcUiYVPvM/D7CuVW8jnBTrTmLfBMKipxmN+pack8lw3di30DlAkgju5WwE5hQBol1/z/d2XKYNQvF5RTmnwKta39SliKwIg+oh4t+e0m8738u6HJgGvqjj9r4+XCc93pJzHD751Cs51971yom43/G67EAIengEsYTTkJjhGOwHV+sNhMH/kpHg/JMw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k0z3h61Pmz2yMk;
+	Fri, 01 Jan 2027 20:27:12 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798795632;
+	cv=none; b=VdviI1lVpdhWhLI53IjIo8Yd2T/oSQa2LbfQAi2ezTTeOlgXF2Wiym4VVEOfSM8WnPIXcJsjj33uuijCM7YHdEYwi1Wekw0awZQIDMd98ia5hQtadJMqAUU0PHBHZj78fr5rilIQW394KIA2KmXYDycZ+3F5ObR+2vPF38f9t38W8+DkLrGsgLwTsVcl0kTyvJm4S6tjPcH6ANKqzojFh1/r67gGFPJm5GU2r7Fr8LSr5Q6HdvViM7dbrNdBvy0KRQZpY78tZDO2H3Xqx5ZD+b+LvJh0q7wf3VoT/uC34tJ18vwqsI24hAc5ay8QhTTMIFmgGkeSQBNVrv2i6kjW3w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798744746; c=relaxed/relaxed;
-	bh=VTnguWvgytB/lzPiiGzbaonZ0FSJr+wjPQH5gPzxBPU=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=GtMH/uWqyQNtwfBoBEIeG9jW9e8aWD6FXI2CM8VVpOOck65hK6sy6pEvX4nBDqr0o8M23EjOqqmfeDdDiTsUEijE8orCEb4z17amiVTg7HR+g7lkHA1P8CaZ7GfFOpxl5GYYM8mS5kZEn/L4tj4rBqB9otGRlJx+LXAdOA5s6PjHznKR/fIF0llQfE/VDX6v6SBXdcN8vpl1RuP1Yx0DL6atI/Nl2ukbrAZABZuBMmWyUiIQZL6BP+Raq+TRAQOSLeW3P0FibG8e1g45TbdJm5DTXLt8hH/A4eStKVUr/twxPJrOifNZcFLf7j4TJoDMuUnIyFtIW23mhq88Rj5TjQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEomJ6OX; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1046; helo=mail-pj1-x1046.google.com; envelope-from=3pqo2aw0kddcktmahwikbrtgdzhhzex.vhfebgnqiiv-wxoeblml.hsetul.hkz@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1798795632; c=relaxed/relaxed;
+	bh=S9281MOUFl7Kh+Q3EAXMjUil09KMQ+3oAcuBbnU2hHo=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=mKKUcUlauv34zsBhcsEoZiD2NEV2Yo5VVfOIkOxmvOqQ+zm4Thd/q6aZ84lJghrbalfDFcwuzUoevoPdAWItdSdTo0wgy6mmGzNrwu3c/rFrblwomYcgazGGdC1gzo45CyImsZzW2AQdox2qqOm6neFxCYN2sMf+MyUYVAWBhM4ntduRW7ETsZAqLwQCBfaDciNycBgdebDs8sqBkFYun96yn3SZsBH3ldTlBiv40bbgUL7e8CKCL25qU6NLFqi5RGACqmZ5KdfYgqmeuig71beb1fyyBRJPc6GHbSGHitqUdXLNyDqkd2MBU0pL3zLTiqZQE38cMrdiP+xtjpo1yw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=k/SQdEby; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEomJ6OX;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=k/SQdEby;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::1046; helo=mail-pj1-x1046.google.com; envelope-from=3pqo2aw0kddcktmahwikbrtgdzhhzex.vhfebgnqiiv-wxoeblml.hsetul.hkz@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x1046.google.com (mail-pj1-x1046.google.com [IPv6:2607:f8b0:4864:20::1046])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=sshegde@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0cF51HHLz30gY
-	for <linuxppc-dev@lists.ozlabs.org>; Fri, 01 Jan 2027 06:19:04 +1100 (AEDT)
-Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-3bb93a6b92eso9986758a91.0
-        for <linuxppc-dev@lists.ozlabs.org>; Thu, 31 Dec 2026 11:19:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798744743; x=1799349543; darn=lists.ozlabs.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VTnguWvgytB/lzPiiGzbaonZ0FSJr+wjPQH5gPzxBPU=;
-        b=pEomJ6OXoI+vBMBd4QYSUjNrMRQ/sUOnm+LtwP4DDA9/eLqDzecwWszTbdTF3GLlrk
-         /XHg/NHGdl0rbF6ZKxx+knr3ujRoqN8F1cD8+0Qr0NF9pTOrbc/4oLDTxADY+mnBt5sI
-         xwdf21bg/5SelhA6/cxWRMdO+bd+REXYx5EbDCRwkuxEY2+K95gI84PbetrbQZv3xHyD
-         PN3kVaA10tRphlNm0NFD3T6jsWVeALy9kkpGz3qWDVfqsbcnsijC89fs25u20Z/SmI+y
-         7X2vDiS1UlJ0hSYvs5Jsswr407yrFWCXgixGM1STk7ZYscZTSkEuYq6+hCwAckLryjQR
-         En3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798744743; x=1799349543;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VTnguWvgytB/lzPiiGzbaonZ0FSJr+wjPQH5gPzxBPU=;
-        b=iQghmWNBxRJ/85w5b63dlmy843H3amq/V7V4zJbVIJsa6V//wn/qqshvXPcGUPeAKc
-         gFOQuUBN3B7oKy7LUq+ZBBev723Rtln8swFyV+xwryNCjDn2IQjw3pGMNlK3tyB+Zemm
-         j91LMEt+kscpqZ7E5/pHsybBx4Us+0LMKtcuW2cbt3zkHTr94ChopsHcGa5trh43Pfe0
-         eD4fc90rItbZPdjBzaS80ssZyeO+InyjpP+4gVJoYMvRpcRMXE6dzsXuhOFFl1+mKyj6
-         StsqkREdIppPFYnYPhEHluNVVfSZz7AJlFI6UjoyVKOSaFi684GxS8OBqg9B86Bvl/+Q
-         1HSA==
-X-Forwarded-Encrypted: i=1; AL+hErFaMSyN9NIQ+JISroXEkIoSzswdDEkdD76QfPQvQUmQKAdq6TkgPkHRljU8F3W6IpfLAZOQnm9UnZuqBKc=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGIFXHnoOKQYC9RzXGoCH83kOfidkFSqrwLsElRUP3erJ9eLA1x
-	NU/HgHxvuyfqqqisMmziyz/+JOeX5TZkrqUdmCk3Jkzblp03znWOkjp8UMdSo9hx0Ay7VjBG4Hc
-	qxZC0zjrL5qJUURCkNW5j+aDHMENeOs8Wig==
-X-Received: from pjbin17.prod.google.com ([2002:a17:90b:4391:b0:3b4:c0b:389d])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:52d0:b0:3bb:72b1:2445 with SMTP id 98e67ed59e1d1-3bbbb7d61demr24404471a91.46.1798744742647;
- Thu, 31 Dec 2026 11:19:02 -0800 (PST)
-Date: Thu, 31 Dec 2026 19:19:02 +0000
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0z3h0Pl3z2xdV
+	for <linuxppc-dev@lists.ozlabs.org>; Fri, 01 Jan 2027 20:27:11 +1100 (AEDT)
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170HiG1913071;
+	Fri, 1 Jan 2027 09:26:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=S9281M
+	OUFl7Kh+Q3EAXMjUil09KMQ+3oAcuBbnU2hHo=; b=k/SQdEbyB+v5MlXmNIKyDH
+	BdIw1R6u3tNsKmMp/ZQKzqQbWZgkUd6DJO7EmmM6KfDI5vafUpuwsTF9oxsbvMh4
+	ouphoAg/vfuh2a8+5z6lypEbPT9epcWoXH6iln6ICat2sZWT4ALiI2ndS4g4iX1i
+	QD0rAm5BqiP5PikWLoiiF58r6SmibRxHd5fZpYg10h8QAPl8GGZ/bqalY1p4w8Yg
+	UK6gHfVIN11pLnYhM6hPeZ3oRx1eYT8ayBc2CirJF33Z4WiB47ubYBvhOEnm3MGO
+	4bLs5J+pw59rKhgBSkp+wmwYyVAd1I1rS6K2FrSsDduSc4IOzW1l3Gu54RYUXc2g
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ecg6y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 09:26:38 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 7016nNQ2295849;
+	Fri, 1 Jan 2027 09:26:37 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jx4yr8q0b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 09:26:37 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7019QXD948365928
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 09:26:33 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2E84B20043;
+	Fri,  1 Jan 2027 09:26:33 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BCF8920040;
+	Fri,  1 Jan 2027 09:26:17 +0000 (GMT)
+Received: from [9.39.27.106] (unknown [9.39.27.106])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  1 Jan 2027 09:26:17 +0000 (GMT)
+Message-ID: <2320221a-6a45-406f-a932-9553ec573fb7@linux.ibm.com>
+Date: Fri, 1 Jan 2027 14:56:16 +0530
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -74,182 +80,114 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261231191901.396714-2-rathodpriyank@google.com>
-Subject: [PATCH] PCI/AER: Expose AER mask and severity registers in sysfs
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
-	Sourabh Jain <sourabhjain@linux.ibm.com>, "Oliver O'Halloran" <oohall@gmail.com>, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: samir <samir@linux.ibm.com>
+Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        jhladky@redhat.com, blum@kernel.org, mattst88@gmail.com,
+        venkat88@linux.ibm.com, maddy@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+        gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+        johan@kernel.org, driver-core@lists.linux.dev, mingo@kernel.org,
+        peterz@infradead.org, tglx@kernel.org, sudeep.holla@kernel.org
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzNSBTYWx0ZWRfX1mKbBIYh7JrR
+ /S+z3nRANFSCjYzoNnnMEbUAtREltIzMm0vDAd7g3KmyhSD0NrWhvBbDYx6PFSXwNNFsy8WLGEi
+ EVuXcXAz2i8WxZgnGlK1ZU9TGhGX8d4=
+X-Proofpoint-ORIG-GUID: UfgvsVkRnauTVVYjSE4VldiqSLqQrsUX
+X-Proofpoint-GUID: VYTs0ErOY02Y_3GcoNeokaoPjoLdlBUg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzNSBTYWx0ZWRfXzamhFtOazE5B
+ qG1VcZlEQgAV2xCLs0AIsvim5JxTh3Yd58GYL8DOfpTxTqo7tOJi+yi/CoowsKFOH/zC39qEB0M
+ m7gesVnhfwUtLD3E2pqt8YpzbJI5QkyPFd+Qj2osaHHFmEgeFiDMgHQ97NvlGG6ByBM9uzPtlNw
+ UVz5l3Y4u/Ikvr0k3hozrtbakvOb5q+zXa1TtL3t0uH8UoIeowtttK9m6558PwbjampeAGFhmGH
+ S6F6QWUi0+fyJ9PI5JnjJLJcZTkrB3HoRHGit2MblMMd2AxyBeNWdOJrmA+FyIed/hwrskOsg8E
+ zsRdQAFNMlvD9TvyqD5IDwSDV2fmZVKGPppwN0/R35vdr8PiUp4zVwMpQGiNM2GMkID3GbDRp0j
+ SxDmz7qjar1eqB6Onh5H0chypZxcro+50Rha9TIYrPM6Fz0rDRckMToSU0CaOAYMk0z63hqBPaN
+ lPShq6TJ2YT6//xleFA==
+X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b37714e cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=tqzrcHbF_LedwTUyNW0A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010035
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AER Uncorrectable Error Mask, Uncorrectable Error Severity, and
-Correctable Error Mask registers (PCIe r7.0, sec 7.8.4.3, 7.8.4.4, 7.8.4.6)
-can currently only be inspected with setpci.
+Hi Samir,
 
-Add admin-only read-only uncorrectable_mask, uncorrectable_severity, and
-correctable_mask attributes to /sys/bus/pci/devices/<dev>/aer/ for devices
-with an AER Capability, along with their ABI documentation.  Reads follow
-existing PCI config sysfs readers using pci_config_pm_runtime_get() and
-pci_user_read_config_dword(), failing with -EACCES in D3cold and -ENODEV
-after a surprise removal.
+> I have tested this patch on a Power11 PowerVM system in both dedicated and shared processor modes. All the tests passed, and no issues were observed.
+> 
+> Below are the system configurations and test results.
+> 
+> System Configuration
+> ====================
+> Dedicated LPAR:
+> 
+>   * Processor mode: Dedicated
+>   * Number of cores: 20
+>   * Kernel version: Latest upstream kernel (7.4.0+)
+> 
+> Shared LPAR:
+> 
+>   * Processor mode: Shared
+>   * Entitled capacity (EC): 10
+>   * Virtual processors (VP): 20
+>   * Kernel version: Latest upstream kernel (7.4.0+)
+> 
+> 
+> Testing
+> =======
+> The following tests were performed on the Power11 LPARs in both dedicated and shared processor modes:
+> 
+>   * Normal boot on dedicated LPAR - PASS
+>   * Normal boot on shared LPAR - PASS
+>   * Shrikanth’s validation script - PASS
+>   * Cache ID and shared CPU list consistency validation - PASS
+>   * Cache sysfs values against device tree validation - PASS
+>   * CPU hotplug (offline/online of all hotpluggable CPUs) - PASS
+>   * Boot with maxcpus=N, followed by onlining the remaining CPUs - PASS
+>   * SMT mode transitions (1/2/4/8 and back) - PASS
+>   * DLPAR CPU remove and add operations - PASS
+>   * DLPAR addition of CPUs not present at boot - PASS
+>   * DLPAR reuse of CPU IDs from another NUMA node - PASS
+>   * Stress testing with concurrent cache sysfs readers and CPU hotplug
+>     operations (10 runs) - PASS
+> 
+> Validation script reference:
+> https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ibm.com/
+> 
+> 
 
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
-Standalone patch on pci/next (82b2a2eebcde); has no dependency on the
-saved-state serialization series and applies cleanly alongside it.
+Thanks a lot for testing.
 
-Testing:
-  - Verified standalone build and boot in QEMU q35 (lockdep enabled) on
-    pci/next (82b2a2eebcde): attributes appear with mode 0400 on
-    AER-capable devices, return hardware register values, and reject
-    writes with zero dmesg or lockdep splats.
-  - Verified W=1 C=2 KCFLAGS="-Werror", get_abi.py validate,
-    checkpatch.pl --strict, and Kconfig matrix (CONFIG_PCIEAER=n,
-    CONFIG_PM=n, CONFIG_PCI_IOV=n, CONFIG_PCI=n).
- .../ABI/testing/sysfs-bus-pci-devices-aer     | 17 +++++
- drivers/pci/pcie/aer.c                        | 72 ++++++++++++++++++-
- 2 files changed, 88 insertions(+), 1 deletion(-)
+> All the above test scenarios completed successfully in both dedicated and shared processor modes. No issues were observed during the validation.
+> 
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-pci-devices-aer b/Documentation/ABI/testing/sysfs-bus-pci-devices-aer
-index 1d7d91a564c1..ae6b7eddae12 100644
---- a/Documentation/ABI/testing/sysfs-bus-pci-devices-aer
-+++ b/Documentation/ABI/testing/sysfs-bus-pci-devices-aer
-@@ -178,3 +178,20 @@ Description:	Ratelimit burst for non-fatal uncorrectable error logs.
- 
- 		Writing 0, or any negative value, suppresses all logs
- 		unless the interval attribute is also 0.
-+
-+PCIe AER register configuration
-+-------------------------------
-+
-+These attributes show up under PCIe devices that have an AER Capability.
-+
-+What:		/sys/bus/pci/devices/<dev>/aer/uncorrectable_mask
-+What:		/sys/bus/pci/devices/<dev>/aer/uncorrectable_severity
-+What:		/sys/bus/pci/devices/<dev>/aer/correctable_mask
-+Date:		December 2026
-+KernelVersion:	7.5.0
-+Contact:	linux-pci@vger.kernel.org
-+Description:	Read the AER Uncorrectable Error Mask, Uncorrectable Error
-+		Severity, and Correctable Error Mask registers (PCIe r7.0,
-+		sec 7.8.4.3, 7.8.4.4, 7.8.4.6) as hexadecimal values.
-+		Visible on devices with an AER Capability; reading requires
-+		CAP_SYS_ADMIN.
-diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index b657055772f9..1afcd98c290c 100644
---- a/drivers/pci/pcie/aer.c
-+++ b/drivers/pci/pcie/aer.c
-@@ -16,6 +16,7 @@
- #define dev_fmt pr_fmt
- 
- #include <linux/bitops.h>
-+#include <linux/capability.h>
- #include <linux/cper.h>
- #include <linux/dev_printk.h>
- #include <linux/pci.h>
-@@ -781,11 +782,63 @@ const struct attribute_group aer_stats_attr_group = {
- aer_ratelimit_attrs(correctable)
- aer_ratelimit_attrs(nonfatal)
- 
-+static int aer_config_read(struct pci_dev *pdev, int reg, u32 *val)
-+{
-+	int ret;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!pdev->aer_cap || pci_dev_is_disconnected(pdev))
-+		return -ENODEV;
-+
-+	pci_config_pm_runtime_get(pdev);
-+	if (pci_dev_is_disconnected(pdev))
-+		ret = -ENODEV;
-+	else if (pdev->current_state == PCI_D3cold)
-+		ret = -EACCES;
-+	else
-+		ret = pci_user_read_config_dword(pdev, pdev->aer_cap + reg,
-+						 val);
-+	pci_config_pm_runtime_put(pdev);
-+	if (!ret && PCI_POSSIBLE_ERROR(*val))
-+		return -ENODEV;
-+
-+	return ret;
-+}
-+
-+static ssize_t aer_reg_show(struct device *dev, int reg, char *buf)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = aer_config_read(to_pci_dev(dev), reg, &val);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "0x%08x\n", val);
-+}
-+
-+#define AER_REG_ATTR(name, reg)						\
-+static ssize_t name##_show(struct device *dev,				\
-+			   struct device_attribute *attr, char *buf)	\
-+{									\
-+	return aer_reg_show(dev, PCI_ERR_##reg, buf);			\
-+}									\
-+static DEVICE_ATTR_ADMIN_RO(name)
-+
-+AER_REG_ATTR(uncorrectable_mask, UNCOR_MASK);
-+AER_REG_ATTR(uncorrectable_severity, UNCOR_SEVER);
-+AER_REG_ATTR(correctable_mask, COR_MASK);
-+
- static struct attribute *aer_attrs[] = {
- 	&dev_attr_correctable_ratelimit_interval_ms.attr,
- 	&dev_attr_correctable_ratelimit_burst.attr,
- 	&dev_attr_nonfatal_ratelimit_interval_ms.attr,
- 	&dev_attr_nonfatal_ratelimit_burst.attr,
-+	&dev_attr_uncorrectable_mask.attr,
-+	&dev_attr_uncorrectable_severity.attr,
-+	&dev_attr_correctable_mask.attr,
- 	NULL
- };
- 
-@@ -796,7 +849,24 @@ static bool aer_group_visible(struct kobject *kobj)
- 	return !!pdev->aer_info;
- }
- 
--DEFINE_SIMPLE_SYSFS_GROUP_VISIBLE(aer);
-+static umode_t aer_attr_visible(struct kobject *kobj,
-+				struct attribute *a, int n)
-+{
-+	struct pci_dev *pdev = to_pci_dev(kobj_to_dev(kobj));
-+
-+	if (a == &dev_attr_correctable_ratelimit_interval_ms.attr ||
-+	    a == &dev_attr_correctable_ratelimit_burst.attr ||
-+	    a == &dev_attr_nonfatal_ratelimit_interval_ms.attr ||
-+	    a == &dev_attr_nonfatal_ratelimit_burst.attr)
-+		return a->mode;
-+
-+	if (!pdev->aer_cap)
-+		return 0;
-+
-+	return a->mode;
-+}
-+
-+DEFINE_SYSFS_GROUP_VISIBLE(aer);
- 
- const struct attribute_group aer_attr_group = {
- 	.name = "aer",
+One observation: You didn't provide your "Tested-by" tag. I see similarly
+in few more threads. (You have done the testing, but no tag)
 
-base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+If you want maintainers/authors pick it, you need to explicitly provide it.
 
