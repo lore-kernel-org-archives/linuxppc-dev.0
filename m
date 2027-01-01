@@ -1,58 +1,82 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6361E606A31F
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  1 Jan 2027 13:17:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3312D606A688
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  1 Jan 2027 14:16:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/WfmVYT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BYr6lk7z
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k149n14cMz3bYf;
-	Sat, 02 Jan 2027 00:17:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798809469;
-	cv=none; b=izjF2mpE9Nf1ieP9k2baJQjvotad29Fmwk9iHaX/bVLtZVgaMKvDG6j6WKuCWDovU50R2+8HRDoBfII4ktf8nUpWEcfpewhcG/jZt2oxRm4doGgFfBbsfw/BnacACOEq3fZ5+gAeIcnQMTKW/F7MRcxeY8erHdvDlL9iWylJezhFHXIY5YQpzj56fRVwlRXZPQdXW3I+0QqIRBqVDfIx7s8xRxBrRZa9qcY4a3zlA3loUUzAZa+HDxS9urci1x50dhAVbymS34MnR9TZtRv6kH2eA1O7Z1dD6NU0CxeGzahz5jU9/6vqnaKGD+qYE0M7Rob90i7YrMOuHFinDo5uZA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k15Tz4PcHz2yl0;
+	Sat, 02 Jan 2027 01:16:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798813015;
+	cv=none; b=YhaOGW/ZNEZvQYC6ZROF7uWebKO4TksStscq8HHmHcWUH0FTgdeOGlSyNZ5GsAS8UHvse38NyjKxL/yuFS5kyRoKWILx/uhwE7Cg6anEHmgeLp5E0b6ZfoHif3gN8KLNjuSPaQZhra2RGqX4Dex0jFLZ6c0KbzApK0Ei8ykdOO5eV0WATz6/Bk04uemugx5mTSkX7+XpBmrISaL5OZ3jL08pvY7NPJ1Fvf1wkn6PYQ47xs8WB5LjlHfFXBJkeajREPIOey89Wy5T98Y6W7M7esdbWJsotjsGYAlC8OnLK1qjDhXD+bfpoWcD+IFNiqzBIBUPwDQNRDwnv+QLzpK3iA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798809469; c=relaxed/relaxed;
-	bh=9jmskdALJgckHr7lcR/2SmcKqqTXpPV65fdaGG5beEA=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=mvXQ91TUw7i4FqDi+txaeYCo614EbiC16hO06LYI4imgf+AL30/Fc2z5bKv6BWy+n1NT0q/0S58h4InEWIGc2zWgnnMQCHS1bzNF9B6nUOSPJYYRKJWh/C6OL01yyKL+wfP5mCzyCSuhZHNWCPCt2VDFGSOtWj6C9Hw8PqgzO1dUFxRLpUh+ARp58e4CbaXzakcHZ1xvtM5ZRIzRifeR7O+DEqeOhwnzyatCSmv31ADJfjb35q9LKz8IJYqYzPH8ab/WtgDXWdouRQw21iB/Mgh68UvoltjtWtrje8kKoKt/bc79W0dv4etNe1jQzVi3cRQ32Axa1s67gdsTjUU9qw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/WfmVYT; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chenhuacai@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1798813015; c=relaxed/relaxed;
+	bh=Oh7vgpRzauopVN8xrNxEnRW+YU3aw84Z5XszgAkB3rA=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=Mxsn14Rj1gaqYF8o8U45buIHvHtrYlgOsxmAgvHvZ6EFZHKYq/ADGtMozS/bMyiukDMFINGRz9j7zttkZdNc22j9wMr77H3LFp6GRr8/TPpEUndKL8OQCqrrspzuzwxJtIh6fuAKDoecLGMvvkpJgGgPppcWBK5fXdkSM3hOfbR5AMfvXtX7AINknZMA3z36uN5i4NKWQX9As3gicACP9LImDUxGJyXVq5EW7eHZqEcazfMqsUDJ8xi67T8F0yuXB7FoSTj9soLFzjN530r5ZmR3DofkHFzPqmhY6kaYFi7X3FV4xRQt+k2En4mW5URv6Gqer+CAFBju6MKtgVsBKg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BYr6lk7z; dkim-atps=neutral; spf=pass (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/WfmVYT;
+	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BYr6lk7z;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chenhuacai@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.156.1; helo=mx0a-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org)
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k149m10N3z2ySN
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 02 Jan 2027 00:17:48 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 34FDE44408
-	for <linuxppc-dev@lists.ozlabs.org>; Fri,  1 Jan 2027 13:17:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032311F00A03
-	for <linuxppc-dev@lists.ozlabs.org>; Fri,  1 Jan 2027 13:17:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798809465;
-	bh=9jmskdALJgckHr7lcR/2SmcKqqTXpPV65fdaGG5beEA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=F/WfmVYT2Kpw9usj4+lgjG8qlBiudPt37ieNK983cREhHFTb/TYD5khQmTPHaYamo
-	 T8uCNh0Uv08tPKqNOAcp46Tsd6mKpgXJJM3CSFAkCKU0U47u9WmGjIF1CxLq3Y4obD
-	 +p7bASaO3gysJSqf7+W8IRQzD3WB4A11LhZEAI+ILsAK/1TlsH4iSWr0zyTl5xBC45
-	 ptoA7iMUUV0yhFcp8CoA4Q0zqkB2EpPSKArofy5f33kD+jja4X1vMRsm5UJve28jXF
-	 dwaeDYuoUc+TbCd8ZuMsLoEoupMCVC+VmSjNxNqJZUarC4q3n6NVfmwSmPUtdmuYqg
-	 iDCwHSnTQQWuw==
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so13855195a12.0
-        for <linuxppc-dev@lists.ozlabs.org>; Fri, 01 Jan 2027 05:17:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHe3g5gYSYYoarat1qatMaX5GSGrXhcuyFK3y8KNCpqBLl3yFJ6PL+tpD7rUZj22CCYqfNlQnARB2Fs5TA=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHfFHgV4DYRS1b0kZf3czVQJqoXNsPrOUTNfVmk5sxkDYMfH/Y1
-	1i+a6Kw+lN4e1I+8IuI0w6OmGysrNeQ4bbbAzh+Ht5UwBHnohiGAIDWenbaTA3Sb2Vtcnh8MuwX
-	4/xXfY+14M+zk/lr5ExJd0cagSuareFM=
-X-Received: by 2002:a05:6402:2811:b0:6d4:55ba:6443 with SMTP id
- 4fb4d7f45d1cf-6d455ba6786mr14062971a12.20.1798809463623; Fri, 01 Jan 2027
- 05:17:43 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k15Ty2pDkz2yCQ
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 02 Jan 2027 01:16:53 +1100 (AEDT)
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701B0EOa2080066;
+	Fri, 1 Jan 2027 14:16:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=Oh7vgpRzauopVN8xrNxEnRW+YU3aw8
+	4Z5XszgAkB3rA=; b=BYr6lk7zPb/fo2rkBql3uoL0/Ad86E7anu6y/vt6zwousE
+	OVXhyqdFxBimvs62B0/TPjvYkUiDXTpHFTRkLnc66br5q62vqEF8PmTvLE1i2dco
+	qhhbecPsmI3YDVy85VrDx5F0SLH61GytX0EBVaWKYsNRr4Tlh91A07pep8LlC5sp
+	XZp93gpJUYPX2iC/OtheVm8C1smRh9rhkO5Fi2xQEhwy6VLpIX8wXUfbm0oTOyV6
+	s9cnp6b/ygSo+g2UD0mSnwb+L+3/FDB5fYW/lEA0BXI5/m+EYPtHG1KW56RrsyxB
+	uVCVocrzxzms8d6LEi4Jp/v9McYz/h4eA23kU8kg==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58rdahf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 14:16:43 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 701AnIYj3175648;
+	Fri, 1 Jan 2027 14:16:43 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jx7g9s0yt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 14:16:43 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 701EGfag38076864
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 14:16:41 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5F1645805B;
+	Fri,  1 Jan 2027 14:16:41 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ED83958059;
+	Fri,  1 Jan 2027 14:16:36 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.39.27.61])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  1 Jan 2027 14:16:36 +0000 (GMT)
+Date: Fri, 1 Jan 2027 19:46:32 +0530
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, atrajeev@linux.ibm.com,
+        amachhiw@linux.ibm.com, sshegde@linux.ibm.com
+Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/4] Revert "powerpc/kvm: Add vpa latency counters to
+ kvm_vcpu_arch"
+Message-ID: <aze0yeLY-PEfpOzp@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+References: <20270101131508.215467-1-gautam@linux.ibm.com>
+ <20270101131508.215467-3-gautam@linux.ibm.com>
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -66,143 +90,55 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com> <20261127100925.3019877-12-ruanjinjie@huawei.com>
-In-Reply-To: <20261127100925.3019877-12-ruanjinjie@huawei.com>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 1 Jan 2027 21:17:32 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7ZxwYB0Wa08XjJmTB6h66HiJm5qNB448rCquD7OfZV-A@mail.gmail.com>
-X-Gm-Features: Aa3M54qvMvAUnginbKZvwzOuKnHBIPVB3viL2z2_-Qn97vtMSsvPegV14iMEoHo
-Message-ID: <CAAhV-H7ZxwYB0Wa08XjJmTB6h66HiJm5qNB448rCquD7OfZV-A@mail.gmail.com>
-Subject: Re: [PATCH v9 11/11] LoongArch: kexec_file: Fix CMA segment placement retries
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
-	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, 
-	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org, 
-	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev, 
-	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
-	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, 
-	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com, blum@kernel.org, 
-	hbathini@linux.ibm.com, qirui.001@bytedance.com, hui.wang@canonical.com, 
-	sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
-	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, 
-	ardb@kernel.org, arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, 
-	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com, 
-	shradhagupta@linux.microsoft.com, thuth@redhat.com, ebiggers@kernel.org, 
-	me@linux.beauty, mclapinski@google.com, graf@amazon.com, 
-	tangyouling@kylinos.cn, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, kexec@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101131508.215467-3-gautam@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfX7jDWP2GF6J6Q
+ h8yG3O+ZJ+muGDGEwQeSkPNFxwYqfbOny0qAp3e0dYJZ8V3okBisKVRuUhz4Y0lW8ELELkqUA7C
+ EWmlzop/79c7TE2CsRRfe2fLD/YWxrBKUiLbzgJKCNCnGoqgJS03vKaYP1EwQdaFbqGxtGvRxM3
+ hr8fj0eIfZ09hAskd7nh8/0BykYyDP7td9lvTyBx34irKShwpP0d4GsKDqlbEm4aCOCQCKSauCW
+ 7crBxKQN6AtBrHxYN0DHAJOgLoP1Xe9aivkK6YN/BYZdLRXblHlDh8QKBrhQApc5izhuCR5DM1B
+ oqLtAJosf11oSDVCYbhzJjMvVjZ7fwL8TVa9PSQN0VPkb7DHjDOC42sbvlvcY2sW8/Pas6oeYHZ
+ Siyu6pFFaMG459OOjapwJy2AJ3SKutX4LteOev2J5oO5tiwJBqKg32KZcCJv9OZvVh+vVF/w1JV
+ yCC7CFnTSjMOFQFcRNw==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b37b54c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
+ a=VnNF1IyMAAAA:8 a=JQ4jFZ65FENJkhqXtSUA:9 a=CjuIK1q_8ugA:10
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-GUID: yvMrzpQ7bo-6E996vsBmhLrkxoA_1eCI
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfXzSi3j3LSiLqH
+ EqcdYePO3o9l4nuh0VsPktYqNXWfpRIqhcZWGGOVTLF9b7S2sTAn4Jakv5rY+jNmv0veZVliAOd
+ GiFFAQaydSZyMDxzU/qbZigrK7qtmIY=
+X-Proofpoint-ORIG-GUID: bNUmfYG0vSPrveMuOkkmlWEPKUvvoOqz
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010055
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Acked-by: Huacai Chen <chenhuacai@loongson.cn>
-
-
-On Fri, Nov 27, 2026 at 6:10=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
- wrote:
->
-> The file-based kexec system call places segments with kexec_add_buffer(),
-> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
-> copying the payload at kexec time.
->
-> When load_other_segments() cannot place the initrd, the segments of the
-> attempt are dropped but their CMA pages are leaked.  Release them with
-> kexec_rollback_segments() in the retry loop and in the error path of
-> load_other_segments().
->
-> The loop makes progress by advancing buf_min past a segment placed by the
-> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
-> segment are released, the next attempt can get the same region again and
-> the retry makes no progress.  Disable CMA for the retry.
->
-> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
-> raise the walk's lower bound close to the top of memory and leave the
-> retry with too little space for the initrd, failing with -EADDRNOTAVAIL.
-> Only advance buf_min for segments found by the walk.
->
-> Tested with a non-crash kexec_file_load() on QEMU virt, 2 GiB RAM and
-> cma=3D64M@0xe8000000, which leaves only 64 MiB above the CMA area.
->
-> Before the fix:
->         The retry leaks the CMA pages and kexec_file_load() returns
->         -EADDRNOTAVAIL even though RAM below CMA is free.
->
-> After the fix:
->         The kernel and initrd are placed below CMA and the second
->         kernel boots.
->
-> Fixes: 55d990f0084c ("LoongArch: Add EFI binary support for kexec_file")
-> Cc: Huacai Chen <chenhuacai@kernel.org>
-> Cc: WANG Xuerui <kernel@xen0n.name>
-> Cc: Youling Tang <tangyouling@kylinos.cn>
-> Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> Cc: Sourabh Jain <sourabhjain@linux.ibm.com>
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Link: https://sashiko.dev/#/patchset/20260729031235.2840255-1-ruanjinjie%=
-40huawei.com
+On Fri, Jan 01, 2027 at 06:45:00PM +0530, Gautam Menghani wrote:
+> This reverts commit 5f0b48c6a168994cc09d02888c2d939eba2af193.
+> 
+> The counters introduced for storing latency values in struct
+> kvm_vcpu_arch are no longer needed since the code using them has been
+> removed.
+> 
+> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
 > ---
->  arch/loongarch/kernel/kexec_efi.c          | 12 ++++++++----
->  arch/loongarch/kernel/machine_kexec_file.c |  2 +-
->  2 files changed, 9 insertions(+), 5 deletions(-)
->
-> diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/ke=
-xec_efi.c
-> index 4824c47907ac..1fbd0ee1deb6 100644
-> --- a/arch/loongarch/kernel/kexec_efi.c
-> +++ b/arch/loongarch/kernel/kexec_efi.c
-> @@ -82,11 +82,15 @@ static void *efi_kexec_load(struct kimage *image,
->                         break;
->
->                 /*
-> -                * We couldn't find space for the other segments; erase t=
-he
-> -                * kernel segment and try the next available hole.
-> +                * kexec_alloc_contig() ignores buf_min and always return=
-s
-> +                * CMA memory, so disable it and keep buf_min.
->                  */
-> -               image->nr_segments -=3D 1;
-> -               kbuf.buf_min =3D kernel_segment->mem + kernel_segment->me=
-msz;
-> +               if (image->segment_cma[kernel_segment_number])
-> +                       image->no_cma =3D true;
-> +               else
-> +                       kbuf.buf_min =3D kernel_segment->mem + kernel_seg=
-ment->memsz;
-> +
-> +               kexec_rollback_segments(image, kernel_segment_number);
->                 kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
->         }
->
-> diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/=
-kernel/machine_kexec_file.c
-> index 00940f20b45e..adf7416ff49f 100644
-> --- a/arch/loongarch/kernel/machine_kexec_file.c
-> +++ b/arch/loongarch/kernel/machine_kexec_file.c
-> @@ -190,7 +190,7 @@ int load_other_segments(struct kimage *image,
->         return 0;
->
->  out_err:
-> -       image->nr_segments =3D orig_segments;
-> +       kexec_rollback_segments(image, orig_segments);
->         kfree(modified_cmdline);
->         return ret;
->  }
-> --
-> 2.34.1
->
->
+
+I missed adding the Fixes and Cc: stable tags, will wait for review
+comments before sending a new version.
 
