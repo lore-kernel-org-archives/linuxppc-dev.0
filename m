@@ -1,81 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8838F606A688
-	for <linuxppc-dev@archiver.kernel.org>; Fri,  1 Jan 2027 14:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3CB606A31F
+	for <linuxppc-dev@archiver.kernel.org>; Fri,  1 Jan 2027 22:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eJd7tGB0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pVZH8lZ7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k15Yf1gDYz308Q;
-	Sat, 02 Jan 2027 01:20:06 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798813206;
-	cv=none; b=Wz7gDC+ng4cB2sp10I4rwP/apqo8RKG26jmRpj4kKxNE7pBLFv/gRi7BpKJL+pf/J0GWr+y74s0VvI4eqAhc/I7fX3FSDiy8N+tRI6TWdt3sQlT0YAlVKCsYgNunWhg5LadSt7NbrDNtqLwowMX7JGzymUiP4rfmq7je/yV2dkFgjj3Mc7vTnxKI5+sbub8Eb1mE2FS7YOqUxXiZtrwRDXrF/TwaMJfQs9ynZIxn1QX/cGzn77yk1Tp57HhZB2oYUBYuiAxonTWECTQsQpSa0A+RdU6pyI3lLRFF8Oc13qv/0c3ybVCY40hGNLoVXKlwmTDM+quUzaY01PLieQ4Kcw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k1Jb93Msbz304x;
+	Sat, 02 Jan 2027 09:37:09 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1048"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798843029;
+	cv=none; b=nWS2QerBsyXMHX+igStHYyTJlEQOR18O2JZHAQ9DnkJ86n65hWcZhuqSscHDyam9A+iOHo+4Tz1DOuhzshHkZUSiP8MsbST81GYMVqW3DGkkMVZVTm9GAOD0pQbBXRfmcG+69IQ1Jj6ZWUUBodMT4F73POF7WnDmcFsq7JrGWKe/W0NH2ki9tYXDumfaHMDZYbBojGBzn+xdF60FmRNPW9kgn+dWVSmPG7UM9k/cLR2ZqL8h1UBpRsoeuSGRk1BHYOe4msliZ4gwsjDBvSOhqOmi/n2yyV+/likgXHIUMo3szjMLBhYp+bXsoyGYtNNVxF4ERx+lGd7idcabDOsINw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798813206; c=relaxed/relaxed;
-	bh=cdIwTOfMoSfWI1n6JlG+OZsbmxGeBe9HWRvnVZkJFO8=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=Evyt6QP7q2n0xBCdlWBcHCix4yq5CWxutBZcii7X1wX8TXZNwC9jKO7E0saYMjwe0C+t2I7wTQdXnIOooVfjCwlQbdZi6L9MMB+kpC2uJkUrLrLoAfdud1xNUdufn0NnyTUdhdp3JpL6Ld7KF3VjaRZorrZq0obW3JMTs8K8haa5ETszLL3YfTc7szMnr49dW/Mi91WzaH3O0NAx1IcSV2TYJ3xkTI2JA720GVersoV8xvdj8z08wYt5kimyVqMH0rwmycabRqwaF0q6N1jll9b6anOs1jdhWwl9RzBGjWD07dCpPI0ly6k+FYRIDlhmwlV6q7vNhh+bx3rODbDmTQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com; dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eJd7tGB0; dkim-atps=neutral; spf=pass (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.ibm.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+	t=1798843029; c=relaxed/relaxed;
+	bh=xONGhgvMg2Bu34qI0gTrikdXygpqfCXoAu4fr5RxwYY=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=RM1dgf6VFNNYBzhId72iBjYrL9dO3tovXg+ka2xEJ48M9BvuP7q4hqPyzarWfSfR+SbsOsqS8jWS4hb8Mc6phT7pJQ5qG//jUDd0lKuxJ3h0nGwv1HpURiCutMW4ANY4Eq5DnptfSKTy8eoJt7oKvrIwvO+m59xq1d5TzNuq+QbKkHf4VUUsCW2IjegtkmjUwoC3gwY/gxheEYBm4rUa2hud7GdcARuZqbpcuHeRlkN/bliU3yGNO3l2JaO+qFtcO51BTgVD2K+CdXGS5iXKGk8SmAn/yqHk0pbABiuPe+GiSdA/JrNaWFG1WRu9VxbWnsaQILAWVsnFg6kzOOFeNg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pVZH8lZ7; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1048; helo=mail-pj1-x1048.google.com; envelope-from=3kco4aw0kdccudwkrgsulbdqnjrrjoh.frpolqxassf-ghyolvwv.rcodev.ruj@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eJd7tGB0;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pVZH8lZ7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.ibm.com (client-ip=148.163.158.5; helo=mx0b-001b2d01.pphosted.com; envelope-from=gautam@linux.ibm.com; receiver=lists.ozlabs.org)
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--rathodpriyank.bounces.google.com (client-ip=2607:f8b0:4864:20::1048; helo=mail-pj1-x1048.google.com; envelope-from=3kco4aw0kdccudwkrgsulbdqnjrrjoh.frpolqxassf-ghyolvwv.rcodev.ruj@flex--rathodpriyank.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x1048.google.com (mail-pj1-x1048.google.com [IPv6:2607:f8b0:4864:20::1048])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k15Yc5XjRz2yl0
-	for <linuxppc-dev@lists.ozlabs.org>; Sat, 02 Jan 2027 01:20:04 +1100 (AEDT)
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701B0Vsr3709224;
-	Fri, 1 Jan 2027 14:20:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=cdIwTO
-	fMoSfWI1n6JlG+OZsbmxGeBe9HWRvnVZkJFO8=; b=eJd7tGB0Z1jxB4oV+xwUgG
-	BYbliKcj3g7KgVzvmfD9d9Knl98EmfbEWNS6Hj5FJ9lD18eXS6o1s9u8VS26JrRs
-	S0ewu7Vfb0D6J/KkmCEFTrcAb3oxR2aFL2XtZNMyj9xqO3bsbLeZTgvKMXl/cJHe
-	nEQD5h89PnjlKwbmlTGj8TLgNOuOFszXrHDqqMP3aekINpYWdxxnPQ6jMi9G6S2T
-	iXhJHyk6U02Ondrkvcfklj6IDf1rLi4ZX5+6v/iDBsLCRGL0AKDy8fQCzINySAsc
-	v7QYnj2b6f4fh6juD4Lvde1hdKNo0u2jpA0s1E06C932wqRgEuO88iVJ+gLd++kw
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30j5byh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 14:19:59 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 701AnKMV2116159;
-	Fri, 1 Jan 2027 14:19:59 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpqusdr0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 14:19:59 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 701EJwFV30081728
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 14:19:58 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 66C1B5805C;
-	Fri,  1 Jan 2027 14:19:58 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A54DB5805A;
-	Fri,  1 Jan 2027 14:19:56 +0000 (GMT)
-Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.39.27.61])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  1 Jan 2027 14:19:56 +0000 (GMT)
-Date: Fri, 1 Jan 2027 19:49:52 +0530
-From: Gautam Menghani <gautam@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev, linuxppc-dev@lists.ozlabs.org
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH v4 4/4] KVM: PPC: Book3S HV: Refcount VPA L2 latency
- counter enablement
-Message-ID: <aze1mNOAPiEEtFhg@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
-References: <20270101131508.215467-1-gautam@linux.ibm.com>
- <20270101131508.215467-5-gautam@linux.ibm.com>
- <sashiko-outbox-294741@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k1Jb76xMbz2yS4
+	for <linuxppc-dev@lists.ozlabs.org>; Sat, 02 Jan 2027 09:37:07 +1100 (AEDT)
+Received: by mail-pj1-x1048.google.com with SMTP id 98e67ed59e1d1-3bba327a527so12049954a91.3
+        for <linuxppc-dev@lists.ozlabs.org>; Fri, 01 Jan 2027 14:37:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798843025; x=1799447825; darn=lists.ozlabs.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xONGhgvMg2Bu34qI0gTrikdXygpqfCXoAu4fr5RxwYY=;
+        b=pVZH8lZ7x8NfGIkoNDAOPTn4yqPBoWBGjup6mu/yTdh+eGV/jDJkcUIrMFHOpqtSng
+         sYTq9oca3CUCZfSbv/UAGdyowgotXOlBovVJqkuFYGqW3jGCQy5m4lyGxIvfsdje6I3a
+         VYY5+Bf2/nxpzdmo1rCqPa2j1yu5CFanXIsWb1WFMxi4eaHs8JxCAJne19R6D4gAHBvn
+         akPR70WrbQLU2arYea8R0ilDse7MammBI8M1MscxMCmuU1JzcNTm+MZtEqzwiCaqaf4W
+         oE7y4g+Izmg97keMO4Dxq3Kecba8sOnI2petJ/HEUwk08xuqN9FJF9DjoTUFTcmvchMG
+         w/ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798843025; x=1799447825;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xONGhgvMg2Bu34qI0gTrikdXygpqfCXoAu4fr5RxwYY=;
+        b=iuobrkzPLmEZ8NB9DbrL3OZ6GFWyE8i75CrytuwjdW6B48wDde/FrGcQ4Nvu2+L+5d
+         Yx+NxWAMzikpXiMbBgW8Lm6MLx1AtxPAGp+tFCAygp8c2vrnCXgka3XduIvaovFJRAq6
+         CiYc7ZarAFd98svpsXGROp1Wqa8RXqdGWQnwyDXK924xRtohvzPgAdnQRocpKWDQTsui
+         +OwTwWgqQcev1yZfoqqhsteVEI80PW2ZozEi+JbFJQDt8etZMZf96y51/4QOT9iRcu48
+         /iGJLHUYCrPwErUnICxNR9GrfzOpSB9tjKqAED/51ztEZcz0xlt6sGXbqiWXtjdDX0K0
+         8X6w==
+X-Forwarded-Encrypted: i=1; AL+hErHtZqAZdLp9cnaEGMIOT7LIZyFyXEiH4R1ZDyDbhV6EZLKW/acUSsGZ536cPwr0UQN23BEhl1WVYJZbt00=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uG8+7rK+Ym11ZkktUu3qWMltFYdYQALPlTYxXpY3DTfP7rikwDK
+	huBOr/qj9ql5qlWnyeBehO0xLzLXwhYHhZotuACgs4LavxfM4nWVMpexgfVgchqkLDUIyDrUWrY
+	TFSC8EHv+ozSS2FUZ9s7mUDNZs+CqEDL9Fw==
+X-Received: from pjkk8.prod.google.com ([2002:a17:90b:57e8:b0:3be:db9e:9962])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:48c7:b0:3b9:47e8:159a with SMTP id 98e67ed59e1d1-3bbbb48d814mr23464078a91.20.1798843024621;
+ Fri, 01 Jan 2027 14:37:04 -0800 (PST)
+Date: Fri,  1 Jan 2027 22:37:03 +0000
 X-Mailing-List: linuxppc-dev@lists.ozlabs.org
 List-Id: <linuxppc-dev.lists.ozlabs.org>
 List-Help: <mailto:linuxppc-dev+help@lists.ozlabs.org>
@@ -88,121 +74,329 @@ List-Subscribe: <mailto:linuxppc-dev+subscribe@lists.ozlabs.org>,
   <mailto:linuxppc-dev+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-294741@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfX3o1N/SRy6XUD
- zFA1nDXky5abMQhx071haJhquDs2ydvXoyrZosUicvtmPe/Y5jTj2/Vw+On/KpsTAJa6/VpfmDW
- J0pqTk3bcGSFKfXAJzivL70U+MwNOLU=
-X-Proofpoint-GUID: gRQpvOnt7YIytVLOMCZHRWStZ2PiY6Na
-X-Proofpoint-ORIG-GUID: gRQpvOnt7YIytVLOMCZHRWStZ2PiY6Na
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfX/1leKNGkkZqI
- hhqKnF2h5MeS5bc6YThQIxy7jTrxgU19M+NEqxy2eDF/l4+FUwJjBPCUdtA8TRRIugmtjA20Vi7
- u9KWgOA5ByijJWDzEb1VlzdCAMQU+WgR0Kf9kV4eD85AFdVU5TN5F9OSTibZrnlmvWiP/3UhM6G
- CbhTbY60qorQlquoPbjrOcLqhRk3g2xFcrEBy77WEjiQKfJteYM5vmKmYM2xWsKbgEKIs6Ih8bz
- +TmgV0Mc9uwBcDGgufLwQ88MNDOMl5+Ks6E9pkUUN+BJcg9JLpPHaoAsPx4I186lrBvT06x9NHA
- jVziK8hfYjGPgjKTg/yweip5nvcxOafnmjAXhk4h0ELiN1Gr5FhqMGmVFlmjzNDLogAnFUPctIK
- TBNu3DDHpZUiVgVTLuHYGTRJzJol/LetjNKe3d24Fct5nIwogpXT3+herBW/yQxqBVvoBLHPCB8
- hPeuaeN0NAR4RpPCaGQ==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b37b610 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=8nJEP1OIZ-IA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22
- a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=H_zZRYI2jXuuNcyQcTYA:9
- a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010055
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20270101223702.2292953-2-rathodpriyank@google.com>
+Subject: [PATCH] PCI/portdrv: Unlink RCiEPs from their RCEC on removal and shutdown
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, 
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, Sean V Kelley <sean.v.kelley@intel.com>, 
+	Qiuxu Zhuo <qiuxu.zhuo@intel.com>, Sourabh Jain <sourabhjain@linux.ibm.com>, 
+	"Oliver O'Halloran" <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Jan 01, 2027 at 01:58:54PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] KVM: PPC: l2_counters_ctrl refcnt imbalance across DLPAR CPU
->   hotplug
-> --
-> 
-> commit c583fe0890814e20d582a7572b70b12e797241f2
-> Author: Gautam Menghani <gautam@linux.ibm.com>
-> 
-> KVM: PPC: Book3S HV: Refcount VPA L2 latency counter enablement
-> 
-> This commit adds per-CPU reference counting under a per-CPU raw spinlock to
-> kvmhv_set_l2_counters_status(), so lppaca_of(cpu).l2_counters_enable is only
-> toggled on 0 <-> 1 transitions.
-> 
-> > diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-> > index 42848ddefb569..fbda3434b3cd1 100644
-> > --- a/arch/powerpc/kvm/book3s_hv.c
-> > +++ b/arch/powerpc/kvm/book3s_hv.c
-> > @@ -4143,20 +4143,39 @@ static DEFINE_PER_CPU(u64, l1_to_l2_cs);
-> [ ... ]
-> >  void kvmhv_set_l2_counters_status(int cpu, bool status)
-> >  {
-> > +	struct l2_counters_ctrl *ctrl;
-> > +	unsigned long flags;
-> > +
-> >  	if (!firmware_has_feature(FW_FEATURE_LPAR))
-> >  		return;
-> > -	if (status)
-> > -		lppaca_of(cpu).l2_counters_enable = 1;
-> > -	else
-> > -		lppaca_of(cpu).l2_counters_enable = 0;
-> > +
-> > +	ctrl = per_cpu_ptr(&l2_counters_ctrl, cpu);
-> > +	raw_spin_lock_irqsave(&ctrl->lock, flags);
-> > +	if (status) {
-> > +		if (ctrl->refcnt++ == 0)
-> > +			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 1);
-> > +	} else {
-> > +		if (ctrl->refcnt > 0 && --ctrl->refcnt == 0)
-> > +			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 0);
-> > +	}
-> > +	raw_spin_unlock_irqrestore(&ctrl->lock, flags);
-> >  }
-> 
-> [Severity: Medium]
-> Can DLPAR CPU hotplug leave ctrl->refcnt imbalanced now that
-> kvmhv_set_l2_counters_status() requires paired enable and disable calls per
-> CPU?
-> 
-> kvmhv_counters_tracepoint_regfunc() and kvmhv_counters_tracepoint_unregfunc()
-> still iterate for_each_present_cpu(cpu) without CPU hotplug exclusion, while
-> pseries_add_processor() and pseries_remove_processor() mutate
-> cpu_present_mask on pSeries LPARs.
-> 
-> If a CPU is hot-added while the kvmppc_vcpu_stats tracepoint is enabled and
-> vpa_pmu_add() takes a reference on that CPU, unregistering the tracepoint
-> visits the newly present CPU and decrements ctrl->refcnt to 0, prematurely
-> clearing lppaca_of(cpu).l2_counters_enable while vpa-pmu is still active.
-> 
-> Conversely, if a CPU is hot-removed while the tracepoint is enabled,
-> kvmhv_counters_tracepoint_unregfunc() skips it and leaks ctrl->refcnt,
-> leaving l2_counters_enable stuck at 1 across re-addition since vpa_init()
-> does not clear it.
-> 
-> Since smp_setup_pacas() allocates lppaca_ptr for every possible CPU at boot,
-> using for_each_possible_cpu(cpu) in both tracepoint callbacks would keep
-> per-CPU refcounts paired across hotplug.
+pcie_link_rcec() sets dev->rcec of each RCiEP associated with an RCEC,
+but nothing clears it if the RCEC's portdrv probe fails or the RCEC is
+removed or shut down, leaving RCiEPs with a dangling pointer to a device
+that may be freed.  Existing readers in aer_root_reset() and aer_inject()
+also dereference dev->rcec across sleeping calls without taking a
+reference on the RCEC.
 
-DLPAR operations are not supported on an LPAR with KVM enabled. So this
-scenario will never arise.
+Protect struct pci_dev.rcec updates and reference acquisition with a
+spinlock in rcec.c, and add pcie_unlink_rcec() to clear dev->rcec on
+portdrv probe failure, removal, and shutdown (after removing port
+services so active AER handlers drain first).  Clear dev->rcec under
+pci_bus_sem via pcie_clear_rcec() when an RCiEP is destroyed, and convert
+aer_root_reset() and aer_inject() to look up and pin the RCEC via
+pcie_get_rcec() and release the reference when done.
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20270101131508.215467-1-gautam@linux.ibm.com?part=4
+Fixes: 507b460f8144 ("PCI/ERR: Add pcie_link_rcec() to associate RCiEPs")
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Testing:
+  - Reproduced before this patch in QEMU q35 (-smp 2, lockdep enabled) on
+    pci/next (82b2a2eebcde): after linking an RCiEP to an RCEC and running
+    pcie_portdrv_remove() via device_release_driver(), RCiEP dev->rcec
+    remained dangling (dangling=1 cleared=0).
+  - Verified after this patch in QEMU q35 (-smp 2, lockdep enabled,
+    aer_inject=m loaded via EXPORT_SYMBOL_FOR_MODULES): pcie_portdrv_remove()
+    cleared dev->rcec to NULL (dangling=0 cleared=1 get_null=1),
+    pcie_unlink_rcec() preserved unrelated RCEC pointers and handled
+    rcec_ea == NULL safely, pcie_clear_rcec() cleared RCiEP dev->rcec, and
+    a 2-CPU 5,000-cycle link/unlink/clear vs pcie_get_rcec() stress test
+    completed cleanly (got_rcec=7309 got_null=9583 bad_ptr=0) with 0
+    dmesg/lockdep splats.
+  - Verified W=1 C=2 KCFLAGS="-Werror" across rcec.o, portdrv.o, remove.o,
+    aer.o, and aer_inject.ko (0 sparse warnings), kernel-doc -Werror,
+    checkpatch --strict, and Kconfig matrix (CONFIG_PCIEPORTBUS=y/n,
+    CONFIG_PCIEAER=n, CONFIG_PCIEAER_INJECT=m/y).
+ drivers/pci/pci.h             | 10 +++++
+ drivers/pci/pcie/aer.c        |  6 ++-
+ drivers/pci/pcie/aer_inject.c |  9 ++--
+ drivers/pci/pcie/portdrv.c    | 11 ++++-
+ drivers/pci/pcie/rcec.c       | 81 +++++++++++++++++++++++++++++++++++
+ drivers/pci/remove.c          |  1 +
+ 6 files changed, 112 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 339ecad8c1914..14f018a05bbdd 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -979,6 +979,9 @@ static inline bool pci_dpc_recovered(struct pci_dev *pdev) { return false; }
+ void pci_rcec_init(struct pci_dev *dev);
+ void pci_rcec_exit(struct pci_dev *dev);
+ void pcie_link_rcec(struct pci_dev *rcec);
++void pcie_unlink_rcec(struct pci_dev *rcec);
++void pcie_clear_rcec(struct pci_dev *dev);
++struct pci_dev *pcie_get_rcec(struct pci_dev *dev);
+ void pcie_walk_rcec(struct pci_dev *rcec,
+ 		    int (*cb)(struct pci_dev *, void *),
+ 		    void *userdata);
+@@ -987,6 +990,13 @@ bool pci_rcec_associated(struct pci_dev *rcec, u16 id);
+ static inline void pci_rcec_init(struct pci_dev *dev) { }
+ static inline void pci_rcec_exit(struct pci_dev *dev) { }
+ static inline void pcie_link_rcec(struct pci_dev *rcec) { }
++static inline void pcie_unlink_rcec(struct pci_dev *rcec) { }
++static inline void pcie_clear_rcec(struct pci_dev *dev) { }
++
++static inline struct pci_dev *pcie_get_rcec(struct pci_dev *dev)
++{
++	return NULL;
++}
+ static inline void pcie_walk_rcec(struct pci_dev *rcec,
+ 				  int (*cb)(struct pci_dev *, void *),
+ 				  void *userdata) { }
+diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+index b657055772f92..41def3347cf08 100644
+--- a/drivers/pci/pcie/aer.c
++++ b/drivers/pci/pcie/aer.c
+@@ -1921,9 +1921,9 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
+ 	 * the RCEC.
+ 	 */
+ 	if (type == PCI_EXP_TYPE_RC_END)
+-		root = dev->rcec;
++		root = pcie_get_rcec(dev);
+ 	else
+-		root = pcie_find_root_port(dev);
++		root = pci_dev_get(pcie_find_root_port(dev));
+ 
+ 	/*
+ 	 * If the platform retained control of AER, an RCiEP may not have
+@@ -1955,6 +1955,8 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
+ 		aer_enable_irq(root);
+ 	}
+ 
++	pci_dev_put(root);
++
+ 	return rc ? PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_RECOVERED;
+ }
+ 
+diff --git a/drivers/pci/pcie/aer_inject.c b/drivers/pci/pcie/aer_inject.c
+index a71313964c66e..1119d26c52f5a 100644
+--- a/drivers/pci/pcie/aer_inject.c
++++ b/drivers/pci/pcie/aer_inject.c
+@@ -25,6 +25,7 @@
+ #include <linux/stddef.h>
+ #include <linux/device.h>
+ 
++#include "../pci.h"
+ #include "portdrv.h"
+ 
+ /*
+@@ -379,10 +380,11 @@ static int aer_inject(struct aer_error_inj *einj)
+ 	dev = pci_get_domain_bus_and_slot(einj->domain, einj->bus, devfn);
+ 	if (!dev)
+ 		return -ENODEV;
+-	rpdev = pcie_find_root_port(dev);
++	rpdev = pci_dev_get(pcie_find_root_port(dev));
+ 	/* If Root Port not found, try to find an RCEC */
+-	if (!rpdev)
+-		rpdev = dev->rcec;
++	if (!rpdev && pci_is_pcie(dev) &&
++	    pci_pcie_type(dev) == PCI_EXP_TYPE_RC_END)
++		rpdev = pcie_get_rcec(dev);
+ 	if (!rpdev) {
+ 		pci_err(dev, "Neither Root Port nor RCEC found\n");
+ 		ret = -ENODEV;
+@@ -507,6 +509,7 @@ static int aer_inject(struct aer_error_inj *einj)
+ out_put:
+ 	kfree(err_alloc);
+ 	kfree(rperr_alloc);
++	pci_dev_put(rpdev);
+ 	pci_dev_put(dev);
+ 	return ret;
+ }
+diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
+index f1beb440a3dce..92ec73093d5e7 100644
+--- a/drivers/pci/pcie/portdrv.c
++++ b/drivers/pci/pcie/portdrv.c
+@@ -694,8 +694,11 @@ static int pcie_portdrv_probe(struct pci_dev *dev,
+ 		pcie_link_rcec(dev);
+ 
+ 	status = pcie_port_device_register(dev);
+-	if (status)
++	if (status) {
++		if (type == PCI_EXP_TYPE_RC_EC)
++			pcie_unlink_rcec(dev);
+ 		return status;
++	}
+ 
+ 	pci_save_state(dev);
+ 
+@@ -728,6 +731,9 @@ static void pcie_portdrv_remove(struct pci_dev *dev)
+ 
+ 	pcie_port_device_remove(dev);
+ 
++	if (pci_pcie_type(dev) == PCI_EXP_TYPE_RC_EC)
++		pcie_unlink_rcec(dev);
++
+ 	pci_disable_device(dev);
+ }
+ 
+@@ -740,6 +746,9 @@ static void pcie_portdrv_shutdown(struct pci_dev *dev)
+ 	}
+ 
+ 	pcie_port_device_remove(dev);
++
++	if (pci_pcie_type(dev) == PCI_EXP_TYPE_RC_EC)
++		pcie_unlink_rcec(dev);
+ }
+ 
+ static pci_ers_result_t pcie_portdrv_error_detected(struct pci_dev *dev,
+diff --git a/drivers/pci/pcie/rcec.c b/drivers/pci/pcie/rcec.c
+index 88070ef0019c4..c833908fb3d66 100644
+--- a/drivers/pci/pcie/rcec.c
++++ b/drivers/pci/pcie/rcec.c
+@@ -9,12 +9,17 @@
+  * Copyright (C) 2020 Intel Corp.
+  */
+ 
++#include <linux/export.h>
+ #include <linux/kernel.h>
+ #include <linux/pci.h>
+ #include <linux/pci_regs.h>
++#include <linux/spinlock.h>
+ 
+ #include "../pci.h"
+ 
++/* Protects pci_dev.rcec updates and reference acquisition */
++static DEFINE_SPINLOCK(rcec_lock);
++
+ struct walk_rcec_data {
+ 	struct pci_dev *rcec;
+ 	int (*user_callback)(struct pci_dev *dev, void *data);
+@@ -59,7 +64,11 @@ static int link_rcec_helper(struct pci_dev *dev, void *data)
+ 
+ 	if ((pci_pcie_type(dev) == PCI_EXP_TYPE_RC_END) &&
+ 	    rcec_assoc_rciep(rcec, dev)) {
++		unsigned long flags;
++
++		spin_lock_irqsave(&rcec_lock, flags);
+ 		dev->rcec = rcec;
++		spin_unlock_irqrestore(&rcec_lock, flags);
+ 		pci_dbg(dev, "PME & error events signaled via %s\n",
+ 			pci_name(rcec));
+ 	}
+@@ -67,6 +76,23 @@ static int link_rcec_helper(struct pci_dev *dev, void *data)
+ 	return 0;
+ }
+ 
++static int unlink_rcec_helper(struct pci_dev *dev, void *data)
++{
++	struct walk_rcec_data *rcec_data = data;
++	struct pci_dev *rcec = rcec_data->rcec;
++
++	if (pci_is_pcie(dev) && pci_pcie_type(dev) == PCI_EXP_TYPE_RC_END) {
++		unsigned long flags;
++
++		spin_lock_irqsave(&rcec_lock, flags);
++		if (dev->rcec == rcec)
++			dev->rcec = NULL;
++		spin_unlock_irqrestore(&rcec_lock, flags);
++	}
++
++	return 0;
++}
++
+ static int walk_rcec_helper(struct pci_dev *dev, void *data)
+ {
+ 	struct walk_rcec_data *rcec_data = data;
+@@ -135,6 +161,61 @@ void pcie_link_rcec(struct pci_dev *rcec)
+ 	walk_rcec(link_rcec_helper, &rcec_data);
+ }
+ 
++/**
++ * pcie_unlink_rcec - Unlink RCiEP devices associated with RCEC.
++ * @rcec: RCEC whose RCiEP devices should be unlinked.
++ *
++ * Clear @rcec from each associated RCiEP device under rcec_lock.
++ */
++void pcie_unlink_rcec(struct pci_dev *rcec)
++{
++	struct walk_rcec_data rcec_data;
++
++	if (!rcec->rcec_ea)
++		return;
++
++	rcec_data.rcec = rcec;
++	rcec_data.user_callback = NULL;
++	rcec_data.user_data = NULL;
++
++	walk_rcec(unlink_rcec_helper, &rcec_data);
++}
++
++/**
++ * pcie_clear_rcec - Clear the associated RCEC pointer on a removed device.
++ * @dev: PCI device being removed from its bus.
++ */
++void pcie_clear_rcec(struct pci_dev *dev)
++{
++	unsigned long flags;
++
++	if (!pci_is_pcie(dev) || pci_pcie_type(dev) != PCI_EXP_TYPE_RC_END)
++		return;
++
++	spin_lock_irqsave(&rcec_lock, flags);
++	dev->rcec = NULL;
++	spin_unlock_irqrestore(&rcec_lock, flags);
++}
++
++/**
++ * pcie_get_rcec - Look up and pin the RCEC associated with an RCiEP.
++ * @dev: RCiEP device.
++ *
++ * Return: a referenced pointer to the associated RCEC, or NULL if none.
++ */
++struct pci_dev *pcie_get_rcec(struct pci_dev *dev)
++{
++	struct pci_dev *rcec;
++	unsigned long flags;
++
++	spin_lock_irqsave(&rcec_lock, flags);
++	rcec = pci_dev_get(dev->rcec);
++	spin_unlock_irqrestore(&rcec_lock, flags);
++
++	return rcec;
++}
++EXPORT_SYMBOL_FOR_MODULES(pcie_get_rcec, "aer_inject");
++
+ /**
+  * pcie_walk_rcec - Walk RCiEP devices associating with RCEC and call callback.
+  * @rcec:	RCEC whose RCiEP devices should be walked
+diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
+index e711ac1d4e38a..b63e171d39072 100644
+--- a/drivers/pci/remove.c
++++ b/drivers/pci/remove.c
+@@ -48,6 +48,7 @@ static void pci_destroy_dev(struct pci_dev *dev)
+ 
+ 	down_write(&pci_bus_sem);
+ 	list_del(&dev->bus_list);
++	pcie_clear_rcec(dev);
+ 	up_write(&pci_bus_sem);
+ 
+ 	pci_doe_destroy(dev);
+
+base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
 
